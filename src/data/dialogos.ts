@@ -105,7 +105,7 @@ export const PUERTO = {
   hablar: 'Hablar con', pastor: 'El pastor', seguir: 'Continuar', cerrar: 'Cerrar',
   objetivo: 'Encuentra las cabras en las dunas de Maspalomas.',
   alimana: 'Espanta a la alimaña de las dunas.', entrega: 'Vuelve a hablar con el pastor.', completada: 'Has reunido al rebaño.',
-  mapa: 'Mapa de la isla', dia: 'Día', noche: 'Noche', luz: 'Luz del puerto',
+  mapa: 'Mapa de la isla', dia: 'Día', noche: 'Noche', luz: 'Luz del puerto', pantalla: 'Pantalla completa',
   controles: 'Controles', ayuda: 'Toca el paseo para caminar. Arrastra para girar la vista. Con teclado, muévete con WASD o las flechas, gira con Q y R y habla con E.',
   izquierda: 'Girar a la izquierda', derecha: 'Girar a la derecha', cerca: 'Acercar la vista', lejos: 'Alejar la vista',
   escena: 'Puerto de Mogán en tres dimensiones', salir: 'Volver al mapa',
