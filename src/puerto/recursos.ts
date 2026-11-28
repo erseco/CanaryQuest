@@ -12,7 +12,10 @@ export async function cargarRecursos() {
         mapa.colorSpace = T.SRGBColorSpace;
         mapa.wrapS = mapa.wrapT = T.MirroredRepeatWrapping;
         mapa.anisotropy = 4;
-        return new T.MeshStandardMaterial({ map: mapa, roughness: 0.94, side: T.DoubleSide });
+        // Rugosidad propia de cada material (sin mapas de rugosidad: no hay assets).
+        // La cal es un enlucido mate y áspero; el adoquín, pisado, queda algo más liso.
+        const rugosidad: Record<string, number> = { cal: 0.96, adoquin: 0.85, basalto: 0.94, teja: 0.9 };
+        return new T.MeshStandardMaterial({ map: mapa, roughness: rugosidad[nombre] ?? 0.94, side: T.DoubleSide });
       }),
     ),
     Promise.all(

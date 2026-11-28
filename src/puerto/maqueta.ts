@@ -112,6 +112,11 @@ export function crearMaqueta(
   cristal.emissiveIntensity = 0.16;
   let semilla = 241;
   const azar = () => (semilla = (Math.imul(semilla, 1664525) + 1013904223) >>> 0) / 4294967296;
+  // Flujo determinista propio para el jitter de color por pieza. No consume `azar()`
+  // para no desplazar su secuencia: así las posiciones y el recuento de piezas (el
+  // trazado de los pueblos) quedan idénticos a los de antes de este cambio.
+  let semillaJitter = 0x6d2b79f5;
+  const azarJitter = () => (semillaJitter = (Math.imul(semillaJitter, 1664525) + 1013904223) >>> 0) / 4294967296;
   const caja = new T.BoxGeometry();
   const esfera = new T.IcosahedronGeometry(1, 0);
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 9);
@@ -139,9 +144,41 @@ export function crearMaqueta(
         new T.Vector3(w, h, d),
       ),
     );
+    // Oclusión ambiental horneada en el color de vértice, calculada sobre la
+    // geometría ya escalada y colocada para leer alturas y bordes en unidades del
+    // mundo. El multiplicador queda entre 0.82 (esquina baja, la zona más ocluida)
+    // y 1 (lo más alto e interior), sin bandas que rompan la paleta.
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox!;
+    const sizeX = bb.max.x - bb.min.x,
+      sizeY = bb.max.y - bb.min.y,
+      sizeZ = bb.max.z - bb.min.z;
+    const huella = Math.max(sizeX, sizeZ); // referencia para el ancho de arista en XZ
+    // Variación sutil por pieza: solo piezas decorativas repetidas en serie (esferas
+    // y postes); las cajas y pirámides de la arquitectura conservan su color.
+    const organica = forma === esfera || forma === poste;
+    const jitter = organica ? 1 + (azarJitter() - 0.5) * 0.06 : 1; // ±3% de luminancia
+    const pos = geo.attributes.position;
     const rgb = new T.Color(color);
-    const colores = new Float32Array(geo.attributes.position.count * 3);
-    for (let i = 0; i < colores.length; i += 3) rgb.toArray(colores, i);
+    const colores = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const px = pos.getX(i),
+        py = pos.getY(i),
+        pz = pos.getZ(i);
+      // 0 = pegado al suelo, 1 = lo más alto de la pieza.
+      const ny = sizeY > 1e-6 ? (py - bb.min.y) / sizeY : 0.5;
+      // 0 = en la arista del rectángulo XZ, 1 = lejos de ella.
+      const alBorde = Math.min(px - bb.min.x, bb.max.x - px, pz - bb.min.z, bb.max.z - pz);
+      const ne = huella > 1e-6 ? Math.min(1, alBorde / (huella * 0.22)) : 1;
+      // El contacto con el suelo pesa en toda la base; las aristas pesan más cuanto
+      // más abajo están, donde se acumula la oclusión real.
+      const ao = 1 - (0.12 * (1 - ny) + 0.06 * (1 - ne) * (0.35 + 0.65 * (1 - ny)));
+      const factor = Math.min(1, Math.max(0.82, ao)) * jitter;
+      const o = i * 3;
+      colores[o] = rgb.r * factor;
+      colores[o + 1] = rgb.g * factor;
+      colores[o + 2] = rgb.b * factor;
+    }
     geo.setAttribute('color', new T.BufferAttribute(colores, 3));
     piezas.push(geo);
   }
