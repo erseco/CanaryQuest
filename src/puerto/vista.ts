@@ -23,7 +23,26 @@ import { esLugarTramo } from '../sistemas/TramoCanario';
 import { crearVistaTramo } from './tramo/vista';
 import { crearRetratosDialogo } from './retratosDialogo';
 import { crearCuaderno, nombreObjeto } from './cuaderno';
+import { crearMedidor } from './rendimiento';
 import './puerto.css';
+
+/**
+ * Perfil gráfico central del puerto: toda la configuración de renderizado pasa
+ * por aquí para ajustarla desde un solo sitio. Los valores por defecto
+ * reproducen exactamente el comportamiento anterior (sin cambio de aspecto).
+ */
+const PERFIL = {
+  /** Tope del `devicePixelRatio`: la resolución nunca sube de 1.6×. */
+  maxPixelRatio: 1.6,
+  antialias: true,
+  /** 'none' deja la salida lineal actual; 'aces' aplica ACES Filmic. */
+  toneMapping: 'none' as 'none' | 'aces',
+  toneMappingExposure: 1.0,
+  /** Factor de resolución de las sombras: 1 mantiene los 1024/2048 actuales. */
+  sombras: 1,
+  /** Resolución dinámica con histéresis: desactivada hasta validarla en navegador. */
+  adaptativo: false,
+};
 
 export async function abrirPuerto(
   hablar: (npc?: string) => void,
@@ -47,7 +66,15 @@ export async function abrirPuerto(
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
   const recursos = await cargarRecursos();
-  const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
+  const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
+  // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
+  // a ojo en el navegador; por eso esas intensidades no se tocan aquí.
+  if (PERFIL.toneMapping === 'aces') {
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = PERFIL.toneMappingExposure;
+  }
+  const debug = new URLSearchParams(location.search).has('debug');
+  const medidor = crearMedidor(debug);
   const root = document.createElement('section');
   root.className = escaparate ? 'puerto escaparate' : 'puerto';
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
@@ -91,11 +118,11 @@ export async function abrirPuerto(
       sol.position.set(fx - 41.6, 33.8, fz + 20.8);
       Object.assign(sol.shadow.camera, { left: -50, right: 50, top: 38, bottom: -38, far: 170 });
     }
-    sol.shadow.mapSize.set(2048, 2048);
+    sol.shadow.mapSize.set(2048 * PERFIL.sombras, 2048 * PERFIL.sombras);
   } else {
     sol.position.set(-16, 13, 8);
     Object.assign(sol.shadow.camera, { left: -19, right: 19, top: 16, bottom: -16, far: 65 });
-    sol.shadow.mapSize.set(1024, 1024);
+    sol.shadow.mapSize.set(1024 * PERFIL.sombras, 1024 * PERFIL.sombras);
   }
   sol.shadow.normalBias = 0.035;
   sol.shadow.radius = 1.65;
@@ -242,8 +269,19 @@ export async function abrirPuerto(
     finDialogo: (() => void) | undefined,
     /** Dónde está quien habla: su diálogo sale en un bocadillo encima. Sin él, en el panel. */
     hablante: T.Vector3 | undefined,
+    /** El último personaje de rincón al que se ha ido a ver. */
     npcRincon: Rincon | undefined,
     retratos: HTMLElement | undefined;
+  // Movimiento con inercia (Fase 02): velocidad escalar, peso de la animación de
+  // caminar y fase que solo avanza cuando el viajero se desplaza de verdad.
+  let velocidad = 0,
+    pesoCaminar = 0,
+    faseCaminar = 0;
+  // Resolución dinámica con histéresis (desactivada por defecto): baja o sube el
+  // pixel ratio un escalón tras N fotogramas seguidos fuera del presupuesto.
+  let ratioActual = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio),
+    lentas = 0,
+    rapidas = 0;
   const centro = new T.Vector3(0, 2.2, -1.9);
   const accion = root.querySelector<HTMLButtonElement>('[data-accion="accion"]')!;
   const cabecera = root.querySelector('header')!,
@@ -796,7 +834,10 @@ export async function abrirPuerto(
   function tamano() {
     ancho = root.clientWidth;
     alto = root.clientHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+    // Con la resolución adaptativa activada se parte del ratio nativo y `frame` lo
+    // ajusta; sin ella, queda fijado en el tope del perfil.
+    ratioActual = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio);
+    renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
     camara.updateProjectionMatrix();
@@ -812,11 +853,39 @@ export async function abrirPuerto(
     const dt = Math.min(0.06, (ahora - previo) / 1000);
     previo = ahora;
     tiempo += dt;
+    medidor.frame(dt);
+    if (PERFIL.adaptativo) {
+      // Presupuesto de 16.7 ms (≈60 fps): se baja el ratio tras N fotogramas
+      // lentos seguidos y solo se sube tras N holgados, para no oscilar.
+      const presupuesto = 16.7,
+        ms = dt * 1000,
+        n = 30;
+      if (ms > presupuesto) {
+        lentas++;
+        rapidas = 0;
+      } else {
+        rapidas++;
+        lentas = 0;
+      }
+      if (lentas >= n && ratioActual > 1.0) {
+        ratioActual = Math.max(1.0, ratioActual - 0.25);
+        lentas = 0;
+        renderer.setPixelRatio(ratioActual);
+      } else if (rapidas >= n && ratioActual < PERFIL.maxPixelRatio) {
+        ratioActual = Math.min(PERFIL.maxPixelRatio, ratioActual + 0.25);
+        rapidas = 0;
+        renderer.setPixelRatio(ratioActual);
+      }
+    }
     if (escaparate) angulo += dt * 0.05;
     const antes = cercano(),
       pos = jugador.position;
     let dx = 0,
       dz = 0;
+    // Posición antes de las colisiones: sirve para medir el desplazamiento efectivo
+    // y que empujar contra una pared no reproduzca la animación de andar.
+    const x0 = pos.x,
+      z0 = pos.z;
     if (!dialogo.length) {
       const h = pulsada('KeyD', 'ArrowRight') - pulsada('KeyA', 'ArrowLeft'),
         v = pulsada('KeyS', 'ArrowDown') - pulsada('KeyW', 'ArrowUp');
@@ -827,24 +896,41 @@ export async function abrirPuerto(
         const giro = angulo;
         dx = h * Math.cos(giro) + v * Math.sin(giro);
         dz = -h * Math.sin(giro) + v * Math.cos(giro);
-      } else if (ruta.length) {
-        dx = ruta[0].x - pos.x;
-        dz = ruta[0].z - pos.z;
-        if (Math.hypot(dx, dz) < 0.008) {
-          ruta.shift();
-          dx = dz = 0;
-        }
       }
-      const largo = Math.hypot(dx, dz);
-      if (largo > 0) {
-        const paso = Math.min(largo, dt * 3.8);
+      const libre = (x: number, z: number) =>
+        casaActual ? sueloInterior(x, z) : transitable(x, z, pueblo);
+      // Velocidad escalar con inercia: acelera y frena sin saltar de 0 a 3.8.
+      const intencion = h || v || ruta.length;
+      velocidad = T.MathUtils.damp(velocidad, intencion ? 3.8 : 0, 10, dt);
+      let resto = velocidad * dt;
+      // Reparte el paso entre waypoints: al alcanzar uno, la fracción sobrante del
+      // paso se aplica hacia el siguiente, sin un fotograma parado.
+      while (resto > 0 && (h || v || ruta.length)) {
+        if (ruta.length) {
+          dx = ruta[0].x - pos.x;
+          dz = ruta[0].z - pos.z;
+        }
+        const largo = Math.hypot(dx, dz);
+        if (largo <= 0) {
+          if (ruta.length) {
+            ruta.shift();
+            continue;
+          }
+          break;
+        }
+        const paso = Math.min(largo, resto);
         const nx = pos.x + (dx / largo) * paso,
           nz = pos.z + (dz / largo) * paso;
-        const libre = (x: number, z: number) =>
-          casaActual ? sueloInterior(x, z) : transitable(x, z, pueblo);
         if (libre(nx, pos.z)) pos.x = nx;
         if (libre(pos.x, nz)) pos.z = nz;
-        jugador.rotation.y = Math.atan2(dx, dz);
+        resto -= paso;
+        if (ruta.length && paso >= largo) ruta.shift();
+      }
+      // Rotación progresiva hacia la dirección de avance por el arco más corto.
+      if (Math.hypot(dx, dz) > 0) {
+        const objetivo = Math.atan2(dx, dz);
+        const diff = Math.atan2(Math.sin(objetivo - jugador.rotation.y), Math.cos(objetivo - jugador.rotation.y));
+        jugador.rotation.y += diff * (1 - Math.exp(-12 * dt));
       }
       if (alLlegar && !ruta.length) {
         const activar = alLlegar;
@@ -853,10 +939,14 @@ export async function abrirPuerto(
       }
     }
     if (antes !== cercano()) refrescar();
-    jugador.caminar(tiempo * 11, dx || dz ? 0.48 : 0);
+    // Desplazamiento efectivo tras la colisión: solo cuenta lo que realmente se avanzó.
+    const desplazado = Math.hypot(pos.x - x0, pos.z - z0);
+    pesoCaminar = T.MathUtils.damp(pesoCaminar, desplazado > 0 ? 1 : 0, 12, dt);
+    faseCaminar += dt * 11 * pesoCaminar;
+    jugador.caminar(faseCaminar, 0.48 * pesoCaminar);
     pos.y =
       (casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo)) +
-      (dx || dz ? Math.abs(Math.sin(tiempo * 11)) * 0.055 : 0);
+      Math.abs(Math.sin(faseCaminar)) * 0.055 * pesoCaminar;
     marca.position.y = 1.83 + Math.sin(tiempo * 2.4) * 0.07;
     marca.rotation.y = tiempo;
     barcosVisibles.forEach((b, i) => {
@@ -976,6 +1066,7 @@ export async function abrirPuerto(
       sol.shadow.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
+      medidor.destruir();
       root.remove();
     },
   };
