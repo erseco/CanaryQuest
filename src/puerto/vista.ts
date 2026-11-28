@@ -1,5 +1,8 @@
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { cargarRecursos } from './recursos';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
@@ -47,6 +50,9 @@ const PERFIL = {
    * N > 0 = refrescar la textura del reflejo solo cada N fotogramas (el shader de
    * agua —olas, costa, tiempo, oscuridad— sigue animándose cada frame). */
   reflejoFrecuencia: 0,
+  /** Oclusión ambiental opcional: 'ninguna' (comportamiento actual) o 'gtao'
+   * (cadena GTAOPass → OutputPass). Se activa sin tocar código con `?ao=gtao`. */
+  ao: new URLSearchParams(location.search).get('ao') === 'gtao' ? 'gtao' : 'ninguna',
 };
 
 export async function abrirPuerto(
@@ -930,6 +936,11 @@ export async function abrirPuerto(
   window.addEventListener('blur', () => teclas.clear(), opts);
   let ancho = 0,
     alto = 0;
+  // Compositores de la oclusión ambiental GTAO (opcional). Se declaran aquí,
+  // antes de `tamano()`, para que el primer resize pueda consultarlos sin TDZ;
+  // se crean justo después del primer `tamano()`, cuando ya hay tamaño real.
+  let composer: EffectComposer | undefined;
+  let gtaoPass: GTAOPass | undefined;
   function medirBocadillo() {
     semianchoBocadillo = bocadillo.offsetWidth / 2;
     altoBocadillo = bocadillo.offsetHeight;
@@ -944,6 +955,13 @@ export async function abrirPuerto(
     ratioActual = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio);
     renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
+    if (composer) {
+      // Mantiene el compositor alineado con el tamaño y el pixel ratio del
+      // renderer; `composer.setSize` delega el nuevo tamaño en cada pass,
+      // incluido `gtaoPass.setSize`.
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(ancho, alto);
+    }
     camara.aspect = ancho / alto;
     camara.updateProjectionMatrix();
     if (!bocadillo.hidden) medirBocadillo();
@@ -951,6 +969,18 @@ export async function abrirPuerto(
   window.addEventListener('resize', tamano, opts);
   tamano();
   refrescar();
+  // Oclusión ambiental GTAO opcional (activada con `?ao=gtao`): el compositor se
+  // crea tras el primer `tamano()` para heredar el tamaño y el pixel ratio reales
+  // del renderer. La cadena es GTAOPass → OutputPass; OutputPass aplica el tone
+  // mapping (incluido ACES) a partir de `renderer.toneMapping`, sin tocar la
+  // lógica existente de tone mapping.
+  if (PERFIL.ao === 'gtao') {
+    composer = new EffectComposer(renderer);
+    gtaoPass = new GTAOPass(escena, camara, ancho, alto);
+    gtaoPass.output = GTAOPass.OUTPUT.Default;
+    composer.addPass(gtaoPass);
+    composer.addPass(new OutputPass());
+  }
   const pulsada = (...codigos: string[]) => Number(codigos.some((c) => teclas.has(c)));
   const posicionSombra = new T.Vector3();
   let giroSombra = 0;
@@ -1157,7 +1187,8 @@ export async function abrirPuerto(
       posicionSombra.copy(pos);
       giroSombra = jugador.rotation.y;
     }
-    renderer.render(escena, camara);
+    if (composer) composer.render();
+    else renderer.render(escena, camara);
     if (hablante && !bocadillo.hidden) {
       const p = hablante.clone().setY(hablante.y + 2.3).project(camara);
       const margenLateral = semianchoBocadillo + 12,
@@ -1216,6 +1247,9 @@ export async function abrirPuerto(
       if (renderTargetAgua) renderTargetAgua.dispose();
       else (mar as Reflector).getRenderTarget().dispose();
       sol.shadow.dispose();
+      // El compositor libera sus propios render targets y el `copyPass` interno;
+      // es independiente del `renderer.dispose()` que va justo después.
+      composer?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       medidor.destruir();
