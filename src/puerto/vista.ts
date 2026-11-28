@@ -42,6 +42,10 @@ const PERFIL = {
   sombras: 1,
   /** Resolución dinámica con histéresis: desactivada hasta validarla en navegador. */
   adaptativo: false,
+  /** Reflejo del agua: 0 = Reflector cada fotograma (comportamiento actual);
+   * N > 0 = refrescar la textura del reflejo solo cada N fotogramas (el shader de
+   * agua —olas, costa, tiempo, oscuridad— sigue animándose cada frame). */
+  reflejoFrecuencia: 0,
 };
 
 export async function abrirPuerto(
@@ -199,50 +203,149 @@ export async function abrirPuerto(
   const personaje = barrio.personaje;
   pastor.visible = !!personaje;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
-  const mar = new Reflector(new T.PlaneGeometry(240, 240), {
-    textureWidth: 512,
-    textureHeight: 512,
-    multisample: 0,
-    clipBias: 0.002,
-    shader: {
-      name: 'Agua del puerto',
-      uniforms: {
-        color: { value: null },
-        tDiffuse: { value: null },
-        textureMatrix: { value: null },
-        tiempo: { value: 0 },
-        oscuridad: { value: 0 },
-        costaZ: { value: plano.costa ?? 3.7 },
-        orilla: {
-          value: plano.suelos
-            ? new T.Vector2(-32, 14)
-            : grande
-              ? new T.Vector2(-31, Math.max(...plano.orillas) + 8.1)
-              : new T.Vector2(-8, 8),
-        },
+  // El agua refleja la escena. Con `reflejoFrecuencia: 0` (por defecto) se usa el
+  // Reflector tal cual: renderiza el reflejo en cada fotograma. Con N > 0, el
+  // reflejo se redibuja a un WebGLRenderTarget propio solo cada N fotogramas y el
+  // shader de agua (olas, costa, tiempo, oscuridad…) sigue animándose cada frame.
+  const geometriaAgua = new T.PlaneGeometry(240, 240);
+  const shaderAgua = {
+    name: 'Agua del puerto',
+    uniforms: {
+      color: { value: null },
+      tDiffuse: { value: null },
+      textureMatrix: { value: null },
+      tiempo: { value: 0 },
+      oscuridad: { value: 0 },
+      costaZ: { value: plano.costa ?? 3.7 },
+      orilla: {
+        value: plano.suelos
+          ? new T.Vector2(-32, 14)
+          : grande
+            ? new T.Vector2(-31, Math.max(...plano.orillas) + 8.1)
+            : new T.Vector2(-8, 8),
       },
-      vertexShader: `uniform mat4 textureMatrix; varying vec4 reflejado; varying vec3 pos; void main(){reflejado=textureMatrix*vec4(position,1.);vec4 p=modelMatrix*vec4(position,1.);pos=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
-      fragmentShader: `uniform sampler2D tDiffuse; varying vec4 reflejado; varying vec3 pos; uniform float tiempo; uniform float oscuridad; uniform vec2 orilla; uniform float costaZ;
-      void main(){vec2 p=pos.xz; float a=sin(p.y*5.+sin(p.x*1.8+tiempo*.5)*.6-tiempo*.85);
-        float b=sin(p.y*8.+p.x*.4+sin(p.x*3.-tiempo*.33)-tiempo);
-        float costa=exp(-max(0.,p.y-costaZ)*.28)*smoothstep(orilla.x-4.,orilla.x,p.x)*(1.-smoothstep(orilla.y,orilla.y+4.,p.x));
-        vec3 c=mix(vec3(.025,.34,.39),vec3(.12,.60,.55),costa*.72+.16*sin(p.x*.18+p.y*.21));
-        c+=vec3(.19,.22,.18)*smoothstep(.88,1.,a)*smoothstep(.45,.95,b);
-        c=mix(c,c*vec3(.23,.34,.49),oscuridad);
-        float reflejo=exp(-abs(abs(p.x)-3.)*2.)*exp(-abs(p.y-4.)*.48);
-        c+=vec3(.8,.38,.08)*reflejo*smoothstep(.45,1.,a)*oscuridad;
-        float bruma=smoothstep(25.,90.,length(p));
-        c=mix(c,mix(vec3(.49,.75,.74),vec3(.04,.08,.16),oscuridad),bruma);
-        vec2 uv=reflejado.xy/reflejado.w;
-        vec2 onda=vec2(sin(p.y*3.+tiempo*.8)+a,b+a)*.0027;
-        vec3 espejo=texture2D(tDiffuse,uv+onda).rgb;
-        c=mix(c,espejo,.37+.25*oscuridad);
-        gl_FragColor=vec4(c,1.);
-        #include <colorspace_fragment>
-      }`,
     },
-  });
-  const aguaMaterial = mar.material as T.ShaderMaterial;
+    vertexShader: `uniform mat4 textureMatrix; varying vec4 reflejado; varying vec3 pos; void main(){reflejado=textureMatrix*vec4(position,1.);vec4 p=modelMatrix*vec4(position,1.);pos=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec4 reflejado; varying vec3 pos; uniform float tiempo; uniform float oscuridad; uniform vec2 orilla; uniform float costaZ;
+    void main(){vec2 p=pos.xz; float a=sin(p.y*5.+sin(p.x*1.8+tiempo*.5)*.6-tiempo*.85);
+      float b=sin(p.y*8.+p.x*.4+sin(p.x*3.-tiempo*.33)-tiempo);
+      float costa=exp(-max(0.,p.y-costaZ)*.28)*smoothstep(orilla.x-4.,orilla.x,p.x)*(1.-smoothstep(orilla.y,orilla.y+4.,p.x));
+      vec3 c=mix(vec3(.025,.34,.39),vec3(.12,.60,.55),costa*.72+.16*sin(p.x*.18+p.y*.21));
+      c+=vec3(.19,.22,.18)*smoothstep(.88,1.,a)*smoothstep(.45,.95,b);
+      c=mix(c,c*vec3(.23,.34,.49),oscuridad);
+      float reflejo=exp(-abs(abs(p.x)-3.)*2.)*exp(-abs(p.y-4.)*.48);
+      c+=vec3(.8,.38,.08)*reflejo*smoothstep(.45,1.,a)*oscuridad;
+      float bruma=smoothstep(25.,90.,length(p));
+      c=mix(c,mix(vec3(.49,.75,.74),vec3(.04,.08,.16),oscuridad),bruma);
+      vec2 uv=reflejado.xy/reflejado.w;
+      vec2 onda=vec2(sin(p.y*3.+tiempo*.8)+a,b+a)*.0027;
+      vec3 espejo=texture2D(tDiffuse,uv+onda).rgb;
+      c=mix(c,espejo,.37+.25*oscuridad);
+      gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+    }`,
+  };
+  let mar: Reflector | T.Mesh;
+  let aguaMaterial: T.ShaderMaterial;
+  let renderTargetAgua: T.WebGLRenderTarget | undefined;
+  if (PERFIL.reflejoFrecuencia > 0) {
+    // Modo throttle: un Mesh plano con el MISMO ShaderMaterial de agua, cuyo
+    // `onBeforeRender` redibuja el reflejo a `destino` solo cada N fotogramas.
+    const destino = new T.WebGLRenderTarget(512, 512, { type: T.HalfFloatType });
+    renderTargetAgua = destino;
+    const textureMatrix = new T.Matrix4();
+    const camaraReflejo = camara.clone();
+    // Matemática de cámara espejada y plano de recorte oblicuo, copiada del
+    // `onBeforeRender` de three/examples/jsm/objects/Reflector.js.
+    const normal = new T.Vector3(),
+      posicionReflector = new T.Vector3(),
+      posicionCamara = new T.Vector3(),
+      matrizRotacion = new T.Matrix4(),
+      mirada = new T.Vector3(0, 0, -1),
+      planoRecorte = new T.Vector4(),
+      vista = new T.Vector3(),
+      objetivo = new T.Vector3(),
+      q = new T.Vector4(),
+      planoReflector = new T.Plane();
+    const clipBias = 0.002;
+    // Arranca “vencido” para que el primer fotograma ya dibuje el reflejo y el
+    // agua no aparezca un frame sin textura; después refresca cada N fotogramas.
+    let fotogramaReflejo = PERFIL.reflejoFrecuencia;
+    aguaMaterial = new T.ShaderMaterial({
+      name: shaderAgua.name,
+      uniforms: T.UniformsUtils.clone(shaderAgua.uniforms),
+      vertexShader: shaderAgua.vertexShader,
+      fragmentShader: shaderAgua.fragmentShader,
+    });
+    aguaMaterial.uniforms.tDiffuse.value = destino.texture;
+    aguaMaterial.uniforms.textureMatrix.value = textureMatrix;
+    const agua = new T.Mesh(geometriaAgua, aguaMaterial);
+    mar = agua;
+    agua.onBeforeRender = (renderer, scene, camera) => {
+      fotogramaReflejo++;
+      if (fotogramaReflejo < PERFIL.reflejoFrecuencia) return;
+      fotogramaReflejo = 0;
+      posicionReflector.setFromMatrixPosition(agua.matrixWorld);
+      posicionCamara.setFromMatrixPosition(camera.matrixWorld);
+      matrizRotacion.extractRotation(agua.matrixWorld);
+      normal.set(0, 0, 1).applyMatrix4(matrizRotacion);
+      vista.subVectors(posicionReflector, posicionCamara);
+      // Si el plano queda de espaldas a la cámara no hay reflejo que dibujar.
+      if (vista.dot(normal) > 0) return;
+      vista.reflect(normal).negate().add(posicionReflector);
+      matrizRotacion.extractRotation(camera.matrixWorld);
+      mirada.set(0, 0, -1).applyMatrix4(matrizRotacion).add(posicionCamara);
+      objetivo.subVectors(posicionReflector, mirada).reflect(normal).negate().add(posicionReflector);
+      camaraReflejo.position.copy(vista);
+      camaraReflejo.up.set(0, 1, 0).applyMatrix4(matrizRotacion).reflect(normal);
+      camaraReflejo.lookAt(objetivo);
+      camaraReflejo.far = (camera as T.PerspectiveCamera).far;
+      camaraReflejo.updateMatrixWorld();
+      camaraReflejo.projectionMatrix.copy(camera.projectionMatrix);
+      textureMatrix.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+      textureMatrix.multiply(camaraReflejo.projectionMatrix);
+      textureMatrix.multiply(camaraReflejo.matrixWorldInverse);
+      textureMatrix.multiply(agua.matrixWorld);
+      // Plano de recorte oblicuo: no se refleja lo que queda bajo el agua.
+      planoReflector.setFromNormalAndCoplanarPoint(normal, posicionReflector);
+      planoReflector.applyMatrix4(camaraReflejo.matrixWorldInverse);
+      planoRecorte.set(planoReflector.normal.x, planoReflector.normal.y, planoReflector.normal.z, planoReflector.constant);
+      const proyeccion = camaraReflejo.projectionMatrix;
+      q.x = (Math.sign(planoRecorte.x) + proyeccion.elements[8]) / proyeccion.elements[0];
+      q.y = (Math.sign(planoRecorte.y) + proyeccion.elements[9]) / proyeccion.elements[5];
+      q.z = -1.0;
+      q.w = (1.0 + proyeccion.elements[10]) / proyeccion.elements[14];
+      planoRecorte.multiplyScalar(2.0 / planoRecorte.dot(q));
+      proyeccion.elements[2] = planoRecorte.x;
+      proyeccion.elements[6] = planoRecorte.y;
+      proyeccion.elements[10] = planoRecorte.z + 1.0 - clipBias;
+      proyeccion.elements[14] = planoRecorte.w;
+      agua.visible = false;
+      const destinoActual = renderer.getRenderTarget();
+      const xrActual = renderer.xr.enabled;
+      const sombrasActual = renderer.shadowMap.autoUpdate;
+      renderer.xr.enabled = false;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.setRenderTarget(destino);
+      renderer.state.buffers.depth.setMask(true);
+      if (renderer.autoClear === false) renderer.clear();
+      renderer.render(scene, camaraReflejo);
+      renderer.xr.enabled = xrActual;
+      renderer.shadowMap.autoUpdate = sombrasActual;
+      renderer.setRenderTarget(destinoActual);
+      agua.visible = true;
+    };
+  } else {
+    // Comportamiento por defecto: el Reflector renderiza el reflejo cada fotograma.
+    mar = new Reflector(geometriaAgua, {
+      textureWidth: 512,
+      textureHeight: 512,
+      multisample: 0,
+      clipBias: 0.002,
+      shader: shaderAgua,
+    });
+    aguaMaterial = mar.material as T.ShaderMaterial;
+  }
   mar.rotation.x = -Math.PI / 2;
   mar.position.y = -0.84;
   mar.visible = !plano.sinMar;
@@ -849,6 +952,15 @@ export async function abrirPuerto(
   const pulsada = (...codigos: string[]) => Number(codigos.some((c) => teclas.has(c)));
   const posicionSombra = new T.Vector3();
   let giroSombra = 0;
+  // Estado previo de cada barco visible, CUANTIZADO a un paso de 0.01, para saber
+  // si un barco se movió de verdad (no solo el vaivén del seno) y solo entonces
+  // recalcular el mapa de sombras. Ver el bloque de sombras en `frame`.
+  const PASO_BARCO = 0.01,
+    EPSILON_POSICION = 0.001,
+    EPSILON_ROTACION = 0.002;
+  const cuantizar = (valor: number) => Math.round(valor / PASO_BARCO) * PASO_BARCO;
+  const posicionBarco = barcosVisibles.map((b) => new T.Vector3(cuantizar(b.position.x), cuantizar(b.position.y), cuantizar(b.position.z)));
+  const rotacionBarco = barcosVisibles.map((b) => new T.Euler(cuantizar(b.rotation.x), cuantizar(b.rotation.y), cuantizar(b.rotation.z)));
   function frame(ahora: number) {
     const dt = Math.min(0.06, (ahora - previo) / 1000);
     previo = ahora;
@@ -1003,7 +1115,41 @@ export async function abrirPuerto(
     );
     camara.lookAt(centro);
     // Los barcos y el viajero son los únicos objetos animados que proyectan sombra.
-    if ((!casaActual && barcosVisibles.length) || (jugador.visible && (dx || dz || !posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y))) {
+    // Solo se recalcula el mapa de sombras cuando un objeto dinámico se movió de
+    // verdad: el viajero se compara con su última posición/giro y cada barco con su
+    // transformación previa cuantizada, de modo que el vaivén sutil del oleaje NO
+    // redibuja las sombras cada fotograma (un puerto con barcos ya no anula el
+    // `sol.shadow.autoUpdate = false`).
+    const viajeroCambio = jugador.visible && (dx || dz || !posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y);
+    let barcoCambio = false;
+    if (!casaActual) {
+      barcosVisibles.forEach((b, i) => {
+        // Se redondea a un paso grueso (0.01) antes de comparar: el balanceo de los
+        // senos (±0.045 en Y y ±0.035 en Z) apenas cruza de paso de vez en cuando,
+        // así que la sombra solo se refresca con un desplazamiento real del barco.
+        const cx = cuantizar(b.position.x),
+          cy = cuantizar(b.position.y),
+          cz = cuantizar(b.position.z);
+        const rx = cuantizar(b.rotation.x),
+          ry = cuantizar(b.rotation.y),
+          rz = cuantizar(b.rotation.z);
+        const p = posicionBarco[i],
+          r = rotacionBarco[i];
+        if (
+          Math.abs(p.x - cx) > EPSILON_POSICION ||
+          Math.abs(p.y - cy) > EPSILON_POSICION ||
+          Math.abs(p.z - cz) > EPSILON_POSICION ||
+          Math.abs(r.x - rx) > EPSILON_ROTACION ||
+          Math.abs(r.y - ry) > EPSILON_ROTACION ||
+          Math.abs(r.z - rz) > EPSILON_ROTACION
+        ) {
+          barcoCambio = true;
+          p.set(cx, cy, cz);
+          r.set(rx, ry, rz);
+        }
+      });
+    }
+    if (viajeroCambio || barcoCambio) {
       sol.shadow.needsUpdate = true;
       posicionSombra.copy(pos);
       giroSombra = jugador.rotation.y;
@@ -1062,7 +1208,10 @@ export async function abrirPuerto(
         cartel.material.dispose();
       }
       recursos.horizonte.dispose();
-      mar.getRenderTarget().dispose();
+      // En modo throttle el target es propio; en el comportamiento por defecto
+      // pertenece al Reflector.
+      if (renderTargetAgua) renderTargetAgua.dispose();
+      else (mar as Reflector).getRenderTarget().dispose();
       sol.shadow.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

@@ -101,6 +101,28 @@ export function crearMaqueta(
     roughness: 1,
     side: T.DoubleSide,
   });
+  // Vegetación aparte: las frondas se hornean con su propio material para poder
+  // mecerlas al viento en el vertex shader, sin animar nada por CPU ni por hoja.
+  const mateVegetacion = mate.clone();
+  const uniformesViento = { uTiempo: { value: 0 } };
+  mateVegetacion.onBeforeCompile = (shader) => {
+    shader.uniforms.uTiempo = uniformesViento.uTiempo;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float uTiempo;')
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+        // Balanceo de viento sutil: mueve más lo alto y deja quieta la base.
+        vec3 posMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;
+        float altura = max(posMundo.y, 0.0);
+        transformed.x += sin(posMundo.x * 0.5 + uTiempo * 0.8) * 0.04 * altura;
+        transformed.z += cos(posMundo.z * 0.45 + uTiempo * 0.65) * 0.03 * altura;`,
+      );
+  };
+  // El uniform se actualiza aquí de forma autocontenida: no hace falta tocar `vista.ts`.
+  mateVegetacion.onBeforeRender = () => {
+    uniformesViento.uTiempo.value = performance.now() / 1000;
+  };
   const { plano, inicio = INICIO } = PUEBLOS[pueblo];
   // Extremos del muelle: el relieve del fondo, el matorral y las rocas de la costa los acompañan.
   const oeste = plano.playa ? -31 : Math.min(...plano.orillas) - 6.7,
@@ -121,8 +143,12 @@ export function crearMaqueta(
   const esfera = new T.IcosahedronGeometry(1, 0);
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 9);
   const piramide = new T.ConeGeometry(1, 1, 4);
-  let piezas: T.BufferGeometry[] = [];
-  function pieza(
+  const piezas: T.BufferGeometry[] = [];
+  // Frondas y hojas que van aparte para poder mecerlas al viento en el shader.
+  const piezasVegetacion: T.BufferGeometry[] = [];
+  // Núcleo compartido por `pieza` (malla principal) y `piezaVegetal` (vegetación):
+  // clona, coloca, hornea el AO y escribe el color por vértice sobre el lote `destino`.
+  function apilar(
     forma: T.BufferGeometry,
     color: string,
     x: number,
@@ -131,9 +157,10 @@ export function crearMaqueta(
     w: number,
     h: number,
     d: number,
-    rx = 0,
-    ry = 0,
-    rz = 0,
+    rx: number,
+    ry: number,
+    rz: number,
+    destino: T.BufferGeometry[],
   ) {
     const geo = forma.index ? forma.toNonIndexed() : forma.clone();
     geo.deleteAttribute('uv');
@@ -180,12 +207,42 @@ export function crearMaqueta(
       colores[o + 2] = rgb.b * factor;
     }
     geo.setAttribute('color', new T.BufferAttribute(colores, 3));
-    piezas.push(geo);
+    destino.push(geo);
   }
-  function hornear(parent: T.Object3D, material = mate) {
-    const mesh = new T.Mesh(mergeGeometries(piezas), material);
-    for (const geo of piezas) geo.dispose();
-    piezas = [];
+  function pieza(
+    forma: T.BufferGeometry,
+    color: string,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+  ) {
+    apilar(forma, color, x, y, z, w, h, d, rx, ry, rz, piezas);
+  }
+  function piezaVegetal(
+    forma: T.BufferGeometry,
+    color: string,
+    x: number,
+    y: number,
+    z: number,
+    w: number,
+    h: number,
+    d: number,
+    rx = 0,
+    ry = 0,
+    rz = 0,
+  ) {
+    apilar(forma, color, x, y, z, w, h, d, rx, ry, rz, piezasVegetacion);
+  }
+  function hornear(parent: T.Object3D, material = mate, lista = piezas) {
+    const mesh = new T.Mesh(mergeGeometries(lista), material);
+    for (const geo of lista) geo.dispose();
+    lista.length = 0;
     mesh.castShadow = mesh.receiveShadow = true;
     parent.add(mesh);
     return mesh;
@@ -602,13 +659,66 @@ export function crearMaqueta(
     pieza(poste, '#795c47', x, -0.24, 3.96, 0.23, 1.72, 0.23);
     for (const y of [0.23, 0.29, 0.35]) pieza(poste, '#bca479', x, y, 3.96, 0.26, 0.04, 0.26);
   }
-  // Costa irregular: bolos de basalto, matorral sobre las laderas y espuma al pie.
-  for (let i = 0; i < 90; i++) {
-    const z = -9 + azar() * 10,
-      x = i % 2 ? este + 0.2 + azar() * 3.1 : oeste - 0.2 - azar() * 3.1;
-    const r = 0.34 + azar() * 0.83;
-    const tono = plano.lava ? (i % 3 ? '#3f3733' : '#544842') : i % 3 ? '#8b7a69' : '#aa9680';
-    pieza(esfera, tono, x, -0.69, z, r, 0.46 + azar() * 0.58, r * 0.84);
+  // Costa irregular: bolos de basalto instanciados, matorral sobre las laderas y espuma al pie.
+  // Un solo `InstancedMesh` dibuja los ~90 cantos; el color por instancia conserva el
+  // tono y el jitter, y el AO horneado va en el color de vértice de la geometría base.
+  {
+    const geoBolo = esfera.index ? esfera.toNonIndexed() : esfera.clone();
+    geoBolo.deleteAttribute('uv');
+    // El bolo es una esfera achatada en Z (d = w * 0.84): horneamos el AO sobre esa
+    // forma para que coincida con el de `pieza`, y la matriz de instancia aplica el
+    // achate real con escala (r, h, r) sobre la base ya achatada.
+    geoBolo.scale(1, 1, 0.84);
+    geoBolo.computeBoundingBox();
+    const bb = geoBolo.boundingBox!;
+    const sizeX = bb.max.x - bb.min.x,
+      sizeY = bb.max.y - bb.min.y,
+      sizeZ = bb.max.z - bb.min.z;
+    const huella = Math.max(sizeX, sizeZ);
+    const pos = geoBolo.attributes.position;
+    const aoBolo = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const px = pos.getX(i),
+        py = pos.getY(i),
+        pz = pos.getZ(i);
+      const ny = sizeY > 1e-6 ? (py - bb.min.y) / sizeY : 0.5;
+      const alBorde = Math.min(px - bb.min.x, bb.max.x - px, pz - bb.min.z, bb.max.z - pz);
+      const ne = huella > 1e-6 ? Math.min(1, alBorde / (huella * 0.22)) : 1;
+      const ao = 1 - (0.12 * (1 - ny) + 0.06 * (1 - ne) * (0.35 + 0.65 * (1 - ny)));
+      const factor = Math.min(1, Math.max(0.82, ao));
+      aoBolo[i * 3] = factor;
+      aoBolo[i * 3 + 1] = factor;
+      aoBolo[i * 3 + 2] = factor;
+    }
+    geoBolo.setAttribute('color', new T.BufferAttribute(aoBolo, 3));
+    const matrices: T.Matrix4[] = [];
+    const colores: T.Color[] = [];
+    for (let i = 0; i < 90; i++) {
+      const z = -9 + azar() * 10,
+        x = i % 2 ? este + 0.2 + azar() * 3.1 : oeste - 0.2 - azar() * 3.1;
+      const r = 0.34 + azar() * 0.83;
+      const h = 0.46 + azar() * 0.58;
+      const tono = plano.lava ? (i % 3 ? '#3f3733' : '#544842') : i % 3 ? '#8b7a69' : '#aa9680';
+      // El jitter por pieza consume `azarJitter()` una vez, igual que hacía `pieza`.
+      const jitter = 1 + (azarJitter() - 0.5) * 0.06;
+      colores.push(new T.Color(tono).multiplyScalar(jitter));
+      matrices.push(
+        new T.Matrix4().compose(
+          new T.Vector3(x, -0.69, z),
+          new T.Quaternion(),
+          new T.Vector3(r, h, r),
+        ),
+      );
+    }
+    const bolo = new T.InstancedMesh(geoBolo, mate, 90);
+    bolo.castShadow = bolo.receiveShadow = true;
+    for (let i = 0; i < 90; i++) {
+      bolo.setMatrixAt(i, matrices[i]);
+      bolo.setColorAt(i, colores[i]);
+    }
+    bolo.instanceMatrix.needsUpdate = true;
+    if (bolo.instanceColor) bolo.instanceColor.needsUpdate = true;
+    escena.add(bolo);
   }
   for (let i = 0; i < Math.round(largo * 4.2); i++) {
     const x = medio + (azar() - 0.5) * (largo + 7),
@@ -761,7 +871,7 @@ export function crearMaqueta(
       const geo = new T.BufferGeometry();
       geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
       geo.computeVertexNormals();
-      pieza(geo, j % 2 ? '#447e5b' : '#70944f', x + 0.18, h, z, 1, 1, 1, 0, a);
+      piezaVegetal(geo, j % 2 ? '#447e5b' : '#70944f', x + 0.18, h, z, 1, 1, 1, 0, a);
       geo.dispose();
     }
   }
@@ -770,6 +880,7 @@ export function crearMaqueta(
   }
   if (sitio) plantar();
   hornear(escena);
+  if (piezasVegetacion.length) hornear(escena, mateVegetacion, piezasVegetacion);
   for (const [x, y, z, w, h, d] of ventanas) pieza(caja, '#ffc572', x, y, z, w, h, d);
   hornear(escena, cristal);
   const barcos = recursos.barcos.map((modelo, i) => {
