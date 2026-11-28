@@ -83,10 +83,11 @@ function crearLagarto(material: T.MeshStandardMaterial) {
 
 /**
  * Crea la fauna ambiental y devuelve su actualización por fotograma.
- * `conMar` activa las gaviotas (solo sobre el agua); el lagarto vive siempre
- * junto a la costa o un muro soleado.
+ * `conMar` activa las gaviotas (solo sobre el agua); `conPlaya` activa el
+ * lagarto (solo donde hay una playa de arena plana, que es donde la posición
+ * fija junto a la costa queda a ras de suelo).
  */
-export function crearFauna(exterior: T.Object3D, conMar: boolean): { actualizar(dt: number, tiempo: number): void } {
+export function crearFauna(exterior: T.Object3D, conMar: boolean, conPlaya: boolean): { actualizar(dt: number, tiempo: number): void } {
   // Materiales compartidos por toda la fauna: pocos materiales, poca memoria.
   const pluma = new T.MeshStandardMaterial({ color: 0xf2f1ec, flatShading: true, roughness: 1 });
   const ala = new T.MeshStandardMaterial({ color: 0xc9c8c2, flatShading: true, roughness: 1 });
@@ -112,7 +113,8 @@ export function crearFauna(exterior: T.Object3D, conMar: boolean): { actualizar(
   // El lagarto corretea por un tramo corto de la arena junto a la costa. La base
   // queda a ras de suelo (y un pelo por encima para no luchar contra el plano).
   const { grupo: lagarto, cabeza, cola } = crearLagarto(lagartoMate);
-  exterior.add(lagarto);
+  // Solo se muestra donde hay playa: en el resto la arena no existe y quedaría flotando.
+  if (conPlaya) exterior.add(lagarto);
   const tramoInicio = -20.5,
     tramoFin = -17.5,
     zCosta = -0.5,

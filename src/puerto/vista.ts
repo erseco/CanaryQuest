@@ -196,7 +196,7 @@ export async function abrirPuerto(
     return luz;
   });
   const { jugador, pastor, barcos, cristal, fachadas } = crearMaqueta(exterior, recursos, pueblo);
-  const fauna = crearFauna(exterior, !plano.sinMar);
+  const fauna = crearFauna(exterior, !plano.sinMar, !!plano.playa);
   const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
