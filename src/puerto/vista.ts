@@ -2,6 +2,7 @@ import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
 import { crearMaqueta } from './maqueta';
+import { crearFauna } from './fauna';
 import {
   alturaPaseo,
   camino,
@@ -195,6 +196,7 @@ export async function abrirPuerto(
     return luz;
   });
   const { jugador, pastor, barcos, cristal, fachadas } = crearMaqueta(exterior, recursos, pueblo);
+  const fauna = crearFauna(exterior, !plano.sinMar);
   const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
@@ -1066,6 +1068,7 @@ export async function abrirPuerto(
       b.rotation.z = 0.035 * Math.sin(tiempo + i);
       b.rotation.y = b.userData.rumbo ?? 1.15 + i * 0.55;
     });
+    fauna.actualizar(dt, tiempo);
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
