@@ -31,6 +31,8 @@ export const SITIOS = {
   'gran-tarajal': { isla: 'fuerteventura', carta: proyectarLugar(geografia.fuerteventura['gran-tarajal']) },
   betancuria: { isla: 'fuerteventura', carta: proyectarLugar(geografia.fuerteventura.betancuria) },
   'puerto-de-la-cruz': { isla: 'tenerife', carta: proyectarLugar(geografia.tenerife['puerto-de-la-cruz']) },
+  'risco-san-nicolas': { isla: 'gran-canaria', carta: proyectarLugar(geografia['gran-canaria']['risco-san-nicolas']) },
+  triana: { isla: 'gran-canaria', carta: proyectarLugar(geografia['gran-canaria'].triana) },
 } as const;
 export type Sitio = keyof typeof SITIOS;
 

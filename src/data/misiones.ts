@@ -132,4 +132,14 @@ export const MISIONES: Record<string, Mision> = {
     ],
     recompensa: 'simbolo-tenerife',
   },
+  'bizcocho': {
+    id: 'bizcocho',
+    isla: 'gran-canaria',
+    titulo: 'Rescata a Bizcocho',
+    pasos: [
+      { tipo: 'hablar', npc: 'bizcocho', dialogo: 'bizcocho-encargo' },
+      { tipo: 'hablar', npc: 'bizcocho', dialogo: 'bizcocho-gracias' },
+    ],
+    recompensa: 'corazon',
+  },
 };
