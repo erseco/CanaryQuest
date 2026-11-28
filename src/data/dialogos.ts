@@ -78,6 +78,15 @@ export const DIALOGOS: Record<string, string[]> = {
     '¿Vinieron en Binter o en barco? Da igual: el chiste del retraso es el mismo.',
     '¡Gracias, Chistera! La propina, en aplausos.',
   ],
+  // Las Palmas de Gran Canaria — Rescata a Bizcocho
+  'bizcocho-encargo': [
+    '¡Miau! Me subí a esta tapia y ahora no sé cómo bajar.',
+    'Acércate y ayúdame, viajero.',
+  ],
+  'bizcocho-gracias': [
+    '¡Miau! Gracias por bajarme. Toma, un corazón: así aguantarás más golpes.',
+  ],
+  'bizcocho-completada': ['Bizcocho ronronea desde la tapia, ya sin miedo.'],
 };
 
 /** Pantalla de ayuda del menú de pausa (ESC). */
@@ -229,6 +238,14 @@ export const VISITAS = {
   'puerto-de-la-cruz': {
     nombre: 'Puerto de la Cruz', zona: 'Casco y costa · Tenerife',
     descripcion: 'Pasea del muelle de las barcas a la plaza del Charco y al Lago Martiánez, con el Teide al fondo del valle.',
+  },
+  'risco-san-nicolas': {
+    nombre: 'Risco de San Nicolás', zona: 'Las Palmas · Gran Canaria',
+    descripcion: 'Sube por las cuestas entre casitas de colores hasta el castillo de Mata, y busca a Bizcocho.',
+  },
+  triana: {
+    nombre: 'Triana', zona: 'Las Palmas · Gran Canaria',
+    descripcion: 'Pasea por la calle Mayor de Triana entre comercios con toldos, hasta el teatro Pérez Galdós.',
   },
 };
 
