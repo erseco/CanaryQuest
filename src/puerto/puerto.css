@@ -175,41 +175,45 @@
 }
 @media (max-width: 640px) {
   .puerto header {
-    top: 14px;
+    top: max(12px, env(safe-area-inset-top));
   }
   .puerto .marca {
-    font-size: 19px;
+    font-size: 17px;
     gap: 5px;
   }
   .puerto header button {
-    padding: 7px 10px;
-    font-size: 13px;
+    padding: 6px 9px;
+    font-size: 12px;
+    min-height: 34px;
   }
   .puerto aside {
-    top: 13%;
+    top: 12%;
+    max-width: 46%;
   }
   .puerto h1 {
-    font-size: 39px;
+    font-size: 31px;
+    margin-top: 4px;
   }
   .puerto footer {
-    bottom: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
     flex-wrap: wrap-reverse;
     justify-content: space-between;
   }
   .puerto article {
-    max-width: min(76vw, 320px);
+    max-width: min(72vw, 300px);
     font-size: 13px;
-    padding: 10px 13px;
+    padding: 9px 12px;
   }
   .puerto h2 {
-    font-size: 19px;
+    font-size: 18px;
   }
   .puerto .camara {
     margin-left: auto;
   }
   .puerto .camara button {
-    width: 36px;
-    min-height: 36px;
+    width: 34px;
+    min-height: 34px;
+    font-size: 16px;
   }
 }
 @media (max-height: 500px) {
@@ -312,20 +316,25 @@
     font-size: 0;
   }
   .puerto .marca .rosa {
-    font-size: 26px;
+    font-size: 24px;
   }
   .puerto .acciones {
     flex-wrap: wrap;
     justify-content: flex-end;
-    max-width: 82vw;
+    max-width: 80vw;
+    gap: 4px;
   }
   .puerto header button {
-    padding: 6px 10px;
-    font-size: 12px;
-    min-height: 34px;
+    padding: 5px 9px;
+    font-size: 11px;
+    min-height: 32px;
+  }
+  .puerto h1 {
+    font-size: 27px;
   }
   .puerto .destinos {
-    top: 98px;
+    top: 72px;
+    right: 12px;
   }
 }
 

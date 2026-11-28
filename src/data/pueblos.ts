@@ -14,7 +14,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz';
+export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -32,7 +32,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz';
+  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -3359,6 +3359,125 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Plaza del Mentidero', cartel: true, x: 7, z: 0, texto: 'En esta plaza de Taibique se juntan los vecinos y los caminos que cruzan El Pinar.' },
       { nombre: 'Bar Chachi', cartel: true, x: -1.8, z: -6, texto: 'En el número 48 de la Travesía del Pino sirven arepas y carne en vueltas.' },
       { nombre: 'Bar El Mentidero', cartel: true, x: -1.8, z: -1.4, texto: 'Uno de los bares más antiguos de la isla. Aquí se para a tomar un café o un bocadillo antes de seguir camino.' },
+    ],
+  },
+  // Gran Canaria, Las Palmas: el Risco de San Nicolás, la ladera de casitas de colores al oeste del
+  // barranco de Guiniguada, coronada por el castillo de Mata. El conjunto sube de sur a norte; sobre
+  // una tapia del rellano espera Bizcocho, el gato de la misión. Trazado en `sitios/risco.ts`.
+  'risco-san-nicolas': {
+    nombre: 'Risco de San Nicolás',
+    isla: 'gran-canaria',
+    municipio: 'Las Palmas de Gran Canaria',
+    poi: 'risco-san-nicolas',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'risco',
+      sinMar: true,
+      sinFaroles: true,
+      cuesta: { desnivel: 8, picado: 0.46 },
+      bruma: [42, 150],
+      palmeras: [],
+      foco: [0, 0],
+      suelos: [
+        { r: [-4, 4.8, 4, 7] },                                    // calle baja, al pie del Risco
+        { r: [-4, 1.8, 4, 5.2], y: 1.2, y2: 0, eje: 'z' },         // primera cuesta
+        { r: [-4, -1.2, 4, 2.2], y: 1.2 },                         // rellano del medio
+        { r: [-4, -4.2, 4, -0.8], y: 2.6, y2: 1.2, eje: 'z' },     // segunda cuesta
+        { r: [-4, -6.2, 4, -3.8], y: 2.6 },                        // rellano alto
+        { r: [-4, -10.2, 4, -5.8], y: 4.2, y2: 2.6, eje: 'z' },    // subida estrecha al castillo
+        { r: [-7, -14.5, 7, -9.5], y: 4.2 },                       // plazoleta del castillo de Mata
+      ],
+      vallas: [
+        [-1.8, -14.3, 1.8, -10.7],                                  // torre del castillo de Mata
+        [2.8, 0.4, 4.0, 1.6],                                       // tapia donde espera Bizcocho
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 0, z: 6 },
+    rincones: [
+      {
+        nombre: 'Bizcocho',
+        x: 2.5,
+        z: 1,
+        texto: 'Un gato naranja se ha subido a una tapia y maúlla con ganas de que lo bajen.',
+        npc: 'bizcocho',
+      },
+      {
+        nombre: 'Castillo de Mata',
+        x: 0,
+        z: -10,
+        texto: 'Torre defensiva del siglo XVI, en lo alto del Risco. Hoy guarda el Archivo Histórico Provincial de Las Palmas.',
+        vista: 0,
+      },
+      {
+        nombre: 'Las casitas de colores',
+        x: -3.2,
+        z: 1,
+        texto: 'El Risco de San Nicolás crece ladera arriba: casitas pequeñas, de fachadas pintadas, apiladas entre callejones estrechos.',
+      },
+      {
+        nombre: 'Mirador del Risco',
+        x: -6.5,
+        z: -11.6,
+        texto: 'Desde la plazoleta del castillo se ve el barranco de Guiniguada y, al otro lado, Vegueta y Triana.',
+        vista: Math.PI,
+      },
+    ],
+  },
+  // Gran Canaria, Triana: la calle comercial al otro lado del barranco de Guiniguada, con el teatro
+  // Pérez Galdós al fondo. Trazado mínimo en `sitios/triana.ts`.
+  triana: {
+    nombre: 'Triana',
+    isla: 'gran-canaria',
+    municipio: 'Las Palmas de Gran Canaria',
+    poi: 'triana',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'triana',
+      sinMar: true,
+      sinFaroles: true,
+      palmeras: [
+        [-4.8, -7, 4.6],
+        [4.8, -7, 4.8],
+        [-4.8, 7, 4.4],
+        [4.8, 7, 4.6],
+      ],
+      foco: [0, 0],
+      suelos: [
+        { r: [-4.2, -14, 4.2, 14] },   // calle Mayor de Triana
+      ],
+      vallas: [
+        [-4.2, -14, 4.2, -10],         // teatro Pérez Galdós
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 0, z: 0 },
+    rincones: [
+      {
+        nombre: 'Calle Mayor de Triana',
+        x: 0,
+        z: -4,
+        texto: 'La calle comercial de la ciudad: comercios históricos, toldos de rayas y balcones de madera sobre las aceras.',
+        vista: Math.PI,
+      },
+      {
+        nombre: 'Teatro Pérez Galdós',
+        x: 0,
+        z: -9.2,
+        texto: 'El gran teatro de la ciudad, con su fachada clasicista. Se inauguró en 1890 y toma el nombre del novelista grancanario.',
+        vista: 0,
+      },
+      {
+        nombre: 'Comercios históricos',
+        x: 0,
+        z: 5,
+        texto: 'Tiendas que llevan más de un siglo en Triana: sombrererías, librerías y confiterías entre escaparates y letreros.',
+        vista: -0.6,
+      },
     ],
   },
 };

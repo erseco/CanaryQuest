@@ -89,7 +89,7 @@ export async function abrirPuerto(
   const root = document.createElement('section');
   root.className = escaparate ? 'puerto escaparate' : 'puerto';
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
-    <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="lugares">${LUGARES.boton}</button><button data-accion="mapa">${t.mapa} ↗</button>
+    <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="lugares">${LUGARES.boton}</button><button data-accion="mapa">${t.mapa} ↗</button><button data-accion="pantalla" aria-label="${t.pantalla}">⛶</button>
     ${datosPartida ? `<button data-accion="inventario">${CUADERNO.inventario}</button><button data-accion="misiones">${CUADERNO.misiones}</button>` : ''}
     <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div></header>
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
@@ -751,6 +751,12 @@ export async function abrirPuerto(
           const btn = root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!;
           btn.textContent = destinoLuz ? '☾ ' + t.noche : '☀ ' + t.dia;
           btn.setAttribute('aria-pressed', String(!!destinoLuz));
+          break;
+        }
+        case 'pantalla': {
+          // Pantalla completa del navegador, además del interruptor que ya hay en el menú de pausa.
+          if (document.fullscreenElement) void document.exitFullscreen();
+          else void document.documentElement.requestFullscreen?.();
           break;
         }
         case 'izq':
