@@ -10,11 +10,14 @@ describe('Risco de San Nicolás', () => {
     expect(pisa(33.8, -8.2)).toBe(true); // Explanada Gasolinera Moeve
     expect(pisa(34.1, -10.3)).toBe(false); // Isla de surtidores Moeve
     expect(pisa(37.6, -12.3)).toBe(false); // Tienda Moeve
+    expect(pisa(-14.0, -11.0)).toBe(true); // Subida de Mata (oeste)
+    expect(pisa(40.0, 4.0)).toBe(true); // Calle Bravo Murillo (este)
     expect(pisa(6.5, -6.5)).toBe(true); // Plazoleta del Castillo de Mata
     expect(pisa(5.4, -0.8)).toBe(false); // Baluarte del Castillo de Mata
     expect(pisa(21.0, 10.0)).toBe(true); // Escaleras de Primero de Mayo al Risco
     expect(pisa(14.5, 3.0)).toBe(true); // Calle Domingo Guerra del Río
     expect(pisa(6.5, 9.8)).toBe(true); // Calle Turia
+    expect(pisa(5.5, 10.0)).toBe(true); // Calle Turia, 3
     expect(pisa(5.5, 19.0)).toBe(true); // Calle Tajo
     expect(pisa(5.0, 27.5)).toBe(true); // Calle Venus
     expect(pisa(5.0, 41.8)).toBe(true); // Fondo del callejón Saturno (Bizcocho)
@@ -24,7 +27,9 @@ describe('Risco de San Nicolás', () => {
 
   it('las cotas suben desde Primero de Mayo hacia el Castillo de Mata y el Risco', () => {
     expect(alturaPaseo(29.5, 16.0, 'risco-san-nicolas')).toBe(0);
+    expect(alturaPaseo(40.0, 4.0, 'risco-san-nicolas')).toBe(0);
     expect(alturaPaseo(6.5, -6.5, 'risco-san-nicolas')).toBeCloseTo(1.6, 2);
+    expect(alturaPaseo(-14.0, -11.0, 'risco-san-nicolas')).toBeCloseTo(2.1, 1);
     expect(alturaPaseo(14.5, 9.8, 'risco-san-nicolas')).toBeCloseTo(2.4, 2);
     expect(alturaPaseo(14.5, 19.0, 'risco-san-nicolas')).toBeCloseTo(3.1, 2);
     expect(alturaPaseo(14.5, 27.5, 'risco-san-nicolas')).toBeCloseTo(3.8, 2);

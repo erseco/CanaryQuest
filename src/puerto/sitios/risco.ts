@@ -136,7 +136,7 @@ export function trazarRisco(t: Taller): Sitio {
   const altura = terreno(
     t,
     'risco-san-nicolas',
-    [-12, -24, 52, 54],
+    [-20, -24, 54, 54],
     (x, z) => {
       const esPrimero = Math.max(0, Math.min(1, (26 - x) / 10));
       const subidaSur = Math.max(0, z + 10) * 0.075;
@@ -152,7 +152,7 @@ export function trazarRisco(t: Taller): Sitio {
   suelos.forEach((s, idx) => {
     const [x0, z0, x1, z1] = s.r;
     const cuesta = s.y2 !== undefined;
-    // Primero de Mayo (0), Carretera de Mata (2,3,4) y Domingo Guerra del Río (7,8,10,11,13,14,16,17) llevan asfalto.
+    // Primero de Mayo (0), Carretera de Mata (2,3,4), Bravo Murillo (20) y Domingo Guerra del Río (7,8,10,11,13,14,16,17) llevan asfalto.
     const esAvenida =
       idx === 0 ||
       idx === 2 ||
@@ -165,7 +165,8 @@ export function trazarRisco(t: Taller): Sitio {
       idx === 13 ||
       idx === 14 ||
       idx === 16 ||
-      idx === 17;
+      idx === 17 ||
+      idx === 20;
     const color = idx === 1 ? '#8f8b85' : idx === 5 ? '#b6ab99' : esAvenida ? '#52545a' : cuesta ? '#9b9187' : '#a89a84';
     losa(t, s, color, 0.02);
 
@@ -250,35 +251,43 @@ export function trazarRisco(t: Taller): Sitio {
   }
 
   // --- Castillo de Mata: baluarte poligonal del siglo XVI y Museo de la Ciudad y del Mar ---
-  // Situado en x ∈ [1, 12], z ∈ [-4.2, 2.5], y = 1.6, mirando a Carretera de Mata y Domingo Guerra del Río.
+  // Se alza sobre su plazoleta mirando a Carretera de Mata y a la Subida de Mata; el Museo queda al este.
   {
     const cbase = 1.6;
-    // Cuerpo principal del baluarte (cantería parda/grisácea)
-    superficie(caja, canteria, 5.4, cbase + 1.85, -0.8, 6.8, 3.7, 5.2, 2.4);
-    // Saliente poligonal / proa abaluartada mirando al oeste-norte
-    superficie(caja, canteria, 1.8, cbase + 1.8, -0.8, 2.8, 3.6, 3.6, 2.2, Math.PI / 4);
-    // Zócalo inferior en talud
-    pieza(caja, '#6e665e', 5.0, cbase + 0.35, -0.8, 7.6, 0.7, 5.8);
-    // Pretil superior del adarve
-    pieza(caja, '#9c9388', 5.4, cbase + 3.9, -0.8, 7.0, 0.45, 5.4);
-    pieza(caja, '#cfc5b6', 5.4, cbase + 4.15, -0.8, 7.1, 0.1, 5.5);
-    // Garita esquinera mirando hacia el cruce de Carretera de Mata y Domingo Guerra del Río
-    pieza(poste, '#9a9085', 8.7, cbase + 4.0, -3.3, 0.95, 1.6, 0.95);
-    pieza(piramide, '#a46449', 8.7, cbase + 5.1, -3.3, 0.78, 0.7, 0.78, 0, Math.PI / 4);
-    // Edificio anexo del Museo de la Ciudad y del Mar (lado este del conjunto, hacia Domingo Guerra del Río)
-    pieza(caja, '#ebe3d3', 10.2, cbase + 2.3, -0.6, 3.4, 4.6, 4.4);
-    pieza(caja, '#cfc5b6', 10.2, cbase + 4.68, -0.6, 3.6, 0.16, 4.6);
-    for (const vz of [-1.8, -0.6, 0.6]) {
-      pieza(caja, '#534134', 11.92, cbase + 2.7, vz, 0.06, 1.1, 0.7);
-      ventanas.push([11.94, cbase + 2.7, vz, 0.04, 0.9, 0.56]);
+    // Zócalo inferior en talud de cantería oscura.
+    pieza(caja, '#6e665e', 5.4, cbase + 0.5, -0.9, 8.4, 1.0, 6.6);
+    // Cuerpo principal del baluarte, alto y macizo.
+    superficie(caja, canteria, 5.4, cbase + 3.0, -0.9, 7.4, 5.0, 6.0, 2.4);
+    // Proa abaluartada mirando al oeste-norte, hacia la Subida de Mata.
+    superficie(caja, canteria, 1.6, cbase + 2.9, -0.9, 3.2, 4.8, 4.2, 2.2, Math.PI / 4);
+    // Adarve con pretil y almenas hacia el norte.
+    pieza(caja, '#9c9388', 5.4, cbase + 5.7, -0.9, 7.8, 0.5, 6.4);
+    for (let ax = 1.8; ax <= 9.0; ax += 0.9) pieza(caja, '#cfc5b6', ax, cbase + 6.1, -3.95, 0.5, 0.4, 0.5);
+    // Garitas en las esquinas del adarve.
+    for (const [gx, gz] of [
+      [2.4, -3.4],
+      [8.8, -3.4],
+      [2.4, 1.6],
+      [8.8, 1.6],
+    ] as const) {
+      pieza(poste, '#9a9085', gx, cbase + 5.6, gz, 0.9, 1.3, 0.9);
+      pieza(piramide, '#a46449', gx, cbase + 6.5, gz, 0.7, 0.6, 0.7, 0, Math.PI / 4);
     }
-    // Puerta histórica de acceso desde la plazoleta norte (z = -4.5)
-    pieza(caja, '#6d645b', 6.5, cbase + 1.35, -3.45, 1.6, 2.7, 0.18);
-    pieza(caja, '#3d2c20', 6.5, cbase + 1.2, -3.48, 1.15, 2.2, 0.12);
-    // Cañoneras / troneras en el muro norte
-    for (const dx of [3.5, 8.2]) {
-      pieza(caja, '#2c2724', dx, cbase + 2.9, -3.44, 0.36, 0.55, 0.15);
+    // Bandera de la ciudad en lo alto.
+    pieza(poste, '#5f564d', 5.4, cbase + 6.6, -0.9, 0.06, 1.1, 0.06);
+    pieza(caja, '#2f6f9f', 5.4, cbase + 7.15, -0.7, 0.5, 0.32, 0.06);
+    // Edificio anexo del Museo de la Ciudad y del Mar (lado este, hacia Domingo Guerra del Río).
+    pieza(caja, '#ebe3d3', 10.4, cbase + 2.4, -0.5, 3.4, 4.8, 4.2);
+    pieza(caja, '#cfc5b6', 10.4, cbase + 4.95, -0.5, 3.6, 0.16, 4.4);
+    for (const vz of [-1.7, -0.5, 0.7]) {
+      pieza(caja, '#534134', 12.1, cbase + 2.8, vz, 0.06, 1.2, 0.75);
+      ventanas.push([12.12, cbase + 2.8, vz, 0.04, 1.0, 0.6]);
     }
+    // Puerta histórica de acceso desde la plazoleta norte.
+    pieza(caja, '#6d645b', 6.5, cbase + 1.4, -4.0, 1.8, 2.9, 0.2);
+    pieza(caja, '#3d2c20', 6.5, cbase + 1.25, -4.03, 1.3, 2.4, 0.14);
+    // Cañoneras / troneras en el muro norte.
+    for (const dx of [3.5, 7.6]) pieza(caja, '#2c2724', dx, cbase + 3.1, -3.95, 0.4, 0.6, 0.16);
   }
 
   // --- Muro de contención del talud entre Domingo Guerra del Río (alto) y Primero de Mayo (bajo) ---
@@ -289,6 +298,12 @@ export function trazarRisco(t: Taller): Sitio {
     pieza(caja, '#8e8477', 21.5, 1.2, (z0 + z1) / 2, 0.6, 2.4, z1 - z0);
     pieza(caja, '#cfc5b6', 21.5, 2.45, (z0 + z1) / 2, 0.7, 0.1, z1 - z0);
   }
+
+  // --- Subida de Mata: la carretera que trepa por el oeste, con su murete y su aparcamiento en alto ---
+  pieza(caja, '#8e8477', -12, 1.9, -11.2, 8, 0.5, 1.6);
+  pieza(caja, '#cfc5b6', -12, 2.18, -11.2, 8.2, 0.1, 1.7);
+  pieza(caja, '#7d7770', -16.5, 2.15, -10.5, 3.2, 0.14, 2.0); // aparcamiento de la Subida de Mata
+  for (const dx of [-1.0, 0.0, 1.0]) pieza(caja, '#9b9187', -16.5 + dx, 2.1, -10.5, 0.08, 0.05, 2.0);
 
   // --- Árboles urbanos en Primero de Mayo y farolas ---
   for (const [ax, az] of [
@@ -449,6 +464,26 @@ export function trazarRisco(t: Taller): Sitio {
   ] as [number, number, Frente][]) {
     casita(x, z, 2.8, 3.0, 3.1, f);
   }
+
+  // Calle Turia, 3: la casita del vecino, con su número junto a la puerta.
+  {
+    const bx = 5.8,
+      bz = 7.8,
+      by = altura(bx, bz);
+    casita(bx, bz, 2.8, 3.0, 2.8, 's');
+    pieza(caja, '#f6f1e6', bx + 1.0, by + 1.4, bz + 1.42, 0.32, 0.26, 0.06);
+    pieza(caja, '#4a3b30', bx + 1.0, by + 1.4, bz + 1.46, 0.22, 0.18, 0.03);
+  }
+
+  // Calle Bravo Murillo: casas escalonadas al este de la gasolinera.
+  for (const [z, h] of [
+    [-10.0, 3.0],
+    [-5.5, 3.2],
+    [-1.0, 3.0],
+    [3.5, 3.2],
+    [8.0, 3.0],
+  ] as [number, number][])
+    casita(44.5, z, 3.0, 3.0, h, 'o');
 
   // --- Callejón sin salida de Calle Saturno (x ∈ [3.5, 6.5], z ∈ [36.8, 43.0], y = 5.0) ---
   casita(1.5, 38.8, 2.8, 3.0, 3.2, 'e', 5.0);

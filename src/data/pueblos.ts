@@ -3446,7 +3446,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [31.5, -14.5, 39.5, -6.5] },                              // Explanada Gasolinera Moeve
         { r: [12.5, -13.5, 27.5, -9.0], y: 1.4, y2: 0, eje: 'x' },     // Carretera de Mata (tramo este)
         { r: [11.5, -13.5, 16.5, -8.5], y: 1.4 },                      // Enlace norte Domingo Guerra del Río
-        { r: [-4.0, -13.5, 12.5, -9.0], y: 2.2, y2: 1.4, eje: 'x' },   // Carretera de Mata (frente al Castillo)
+        { r: [-18.0, -13.5, 12.5, -9.0], y: 2.2, y2: 1.4, eje: 'x' },  // Carretera de Mata (frente al Castillo, prolongada a la Subida de Mata)
         { r: [1.0, -9.5, 13.0, -4.5], y: 1.6 },                        // Plazoleta del Castillo de Mata
         { r: [15.5, 8.5, 27.0, 11.5], y: 2.4, y2: 0, eje: 'x' },       // Escaleras de Primero de Mayo al Risco
         { r: [12.5, -9.0, 16.5, 9.0], y: 1.4, y2: 2.4, eje: 'z' },     // Domingo Guerra del Río (tramo 1)
@@ -3462,6 +3462,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [11.5, 34.5, 17.5, 39.0], y: 4.6 },                       // Mirador alto de Domingo Guerra del Río
         { r: [4.0, 34.8, 13.0, 37.5], y: 5.0, y2: 4.6, eje: 'x' },     // Ramificación: Calle Saturno
         { r: [3.5, 36.8, 6.5, 43.0], y: 5.0 },                         // Fondo del callejón Saturno (Bizcocho)
+        { r: [37.0, -14.5, 42.5, 12.0], y: 0 },                        // Calle Bravo Murillo (al este de la gasolinera)
       ],
       vallas: [
         [33.0, -10.8, 35.2, -9.8],                                     // Isla de surtidores Moeve
@@ -3485,6 +3486,18 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'La estación de servicio de la esquina norte de Primero de Mayo, junto al enlace hacia Carretera de Mata y Bravo Murillo.',
       },
       {
+        nombre: 'Subida de Mata',
+        x: -14.0,
+        z: -11.0,
+        texto: 'La carretera trepa por el oeste del castillo, con su aparcamiento en la cota alta. Por aquí se subía desde la costa hasta el baluarte.',
+      },
+      {
+        nombre: 'Calle Bravo Murillo',
+        x: 40.0,
+        z: 4.0,
+        texto: 'La calle que sube por el este, entre la gasolinera y las casas del Risco, paralela a la Avenida Primero de Mayo.',
+      },
+      {
         nombre: 'Castillo de Mata',
         x: 6.5,
         z: -6.5,
@@ -3498,10 +3511,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'Bordea el Castillo de Mata y trepa por la ladera del Risco de San Nicolás, dejando callejones y escalinatas a su paso.',
       },
       {
-        nombre: 'Calle Turia y las ramificaciones',
-        x: 7.5,
-        z: 9.8,
-        texto: 'Desde Domingo Guerra del Río salen las calles Turia, Tajo, Venus y Saturno, entre casitas de colores apiñadas en la ladera.',
+        nombre: 'Calle Turia, 3',
+        x: 5.5,
+        z: 10.0,
+        texto: 'Una casita de colores apiñada en la Calle Turia, con la puerta abierta al callejón. Desde aquí salen las ramificaciones de Tajo, Venus y Saturno.',
       },
       {
         nombre: 'Mirador del Risco',
