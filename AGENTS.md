@@ -86,7 +86,7 @@ rectangulares genéricas — afinar con Tiled copiando el patrón de
 
 Los lugares 3D son pueblos de `src/data/pueblos.ts` montados con la maqueta
 del puerto (ADR-10). En Gran Canaria: Mogán, Agaete, Las Palmas (Vegueta), La Isleta,
-Las Canteras, las dunas de Maspalomas y Teror. En Tenerife: Santa Cruz, La Laguna,
+Las Canteras, las dunas de Maspalomas, Teror, Risco de San Nicolás y Triana. En Tenerife: Santa Cruz, La Laguna,
 Las Teresitas, Puerto de la Cruz, Loro Parque, Garachico, Las Cañadas, Los Gigantes y
 Los Cristianos. En Lanzarote: Yaiza y Playa Blanca. En Fuerteventura: Puerto del
 Rosario, Corralejo, Betancuria, Pájara, Ajuy, Gran Tarajal y Cofete. En La Gomera:
@@ -99,10 +99,12 @@ está en curso, el rincón «Rastro de las cabras» abre su mapa de tiles.
 En desarrollo (o con `?debug=1`) el desplegable «Ir a…» y `window.irA(escena,
 datos)` saltan a cualquier lugar: `irA('Puerto', { pueblo: 'valverde' })`.
 
-Lugar 3D nuevo:
+Lugar 3D nuevo (o mejora de uno existente — ver skill `canaryquest-escenarios-3d`):
+- Entorno real primero: `python3 scripts/importar-entorno.py <lugar> --radio 150` descarga huellas de edificios (Catastro INSPIRE), viales/POIs (OSM Overpass), elevación (IGN) y Google Places opcional en `src/data/entornos/<lugar>.json`, proyectados a metros locales de Three.js (`+x` este, `-z` norte).
 - Datos: entrada al final de `PUEBLOS` (con su `municipio`, que se enseña junto a la isla), ids en las uniones `Pueblo` y `sitio`, una rama en el despacho de `maqueta.ts`.
+- Suelos y rampas: los rectángulos de `plano.suelos` deben solapar en los cruces; en `alturaPaseo()`, `eje: 'x'` interpola `y` en `x0` → `y2` en `x1`, y `eje: 'z'` interpola `y` en `z0` → `y2` en `z1`. Añadir `tests/<lugar>.test.ts` verificando `transitable`, `alturaPaseo` y `rutaPuerto` hacia todos los `rincones`.
 - Mapa: punto en el `.tmj` de la isla (id único, subir `nextobjectid`), `geografia.json`, `SITIOS` y `VISITAS`; una sola línea `zonas` por isla en `islas.ts`.
 - Con ferry: `poi` igual a la terminal, `salidas.mar: 'ferry'` y `embarcadero` transitable; `puebloDeTerminal()` lo enlaza y el barco sale de `sitios/ferry.ts`.
-- Misiones en un rincón: `npc` habla al llegar, `poi` cuenta un `llegar` al cerrar el texto, `llegar` lo cuenta al llegar, `rastro` abre un mapa de tiles; `anfitrion` para alguien dentro de una casa.
+- Misiones y actores: `npc` habla al llegar, `poi` cuenta un `llegar` al cerrar el texto, `llegar` lo cuenta al llegar, `rastro` abre un mapa de tiles; `anfitrion` para alguien dentro de una casa. Para actores dinámicos del lugar (p. ej. Bizcocho en `risco.ts`), `Sitio` expone `actualizar(...)` y `puntoHablante(npc)`.
 - Cámara y relieve: `cuesta.picado`/`cuesta.mirada` (inclinación), `cumbre` (luz fría y estrellas), `horizonte` (baja el fondo pintado), `plano.cota` (altura del suelo).
 - El horizonte pintado es el de Gran Canaria y lo comparten todas las islas.
