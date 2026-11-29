@@ -137,7 +137,7 @@ export const MISIONES: Record<string, Mision> = {
     isla: 'gran-canaria',
     titulo: 'Rescata a Bizcocho',
     pasos: [
-      { tipo: 'hablar', npc: 'bizcocho', dialogo: 'bizcocho-encargo' },
+      { tipo: 'hablar', npc: 'vecina-risco', dialogo: 'bizcocho-encargo' },
       { tipo: 'hablar', npc: 'bizcocho', dialogo: 'bizcocho-gracias' },
     ],
     recompensa: 'corazon',

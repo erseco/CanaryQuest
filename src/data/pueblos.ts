@@ -3361,13 +3361,22 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Bar El Mentidero', cartel: true, x: -1.8, z: -1.4, texto: 'Uno de los bares más antiguos de la isla. Aquí se para a tomar un café o un bocadillo antes de seguir camino.' },
     ],
   },
-  // Gran Canaria, Las Palmas: el Risco de San Nicolás, la ladera de casitas de colores al oeste del
-  // barranco de Guiniguada, coronada por el castillo de Mata. El conjunto sube de sur a norte; sobre
-  // una tapia del rellano espera Bizcocho, el gato de la misión. Trazado en `sitios/risco.ts`.
+  // Gran Canaria, Las Palmas: entrada por la calle Primero de Mayo hacia el cruce de Mata, con la
+  // gasolinera, el baluarte abaluartado del castillo de Mata, la subida por Domingo Guerra del Río
+  // y las ramificaciones entre casitas de colores del Risco de San Nicolás. Trazado en `sitios/risco.ts`.
   'risco-san-nicolas': {
     nombre: 'Risco de San Nicolás',
     isla: 'gran-canaria',
     municipio: 'Las Palmas de Gran Canaria',
+    personaje: {
+      npc: 'vecina-risco',
+      nombre: 'Doña Carmen',
+      x: 3.2,
+      z: 7.2,
+      encargo: 'Rescata a Bizcocho',
+      buscar: 'Doña Carmen busca a su gatito junto al cruce de Mata.',
+      mision: 'bizcocho',
+    },
     poi: 'risco-san-nicolas',
     plano: {
       orillas: [],
@@ -3376,52 +3385,75 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sinMar: true,
       sinFaroles: true,
       cuesta: { desnivel: 8, picado: 0.46 },
-      bruma: [42, 150],
+      bruma: [48, 165],
       palmeras: [],
       foco: [0, 0],
       suelos: [
-        { r: [-4, 4.8, 4, 7] },                                    // calle baja, al pie del Risco
-        { r: [-4, 1.8, 4, 5.2], y: 1.2, y2: 0, eje: 'z' },         // primera cuesta
-        { r: [-4, -1.2, 4, 2.2], y: 1.2 },                         // rellano del medio
-        { r: [-4, -4.2, 4, -0.8], y: 2.6, y2: 1.2, eje: 'z' },     // segunda cuesta
-        { r: [-4, -6.2, 4, -3.8], y: 2.6 },                        // rellano alto
-        { r: [-4, -10.2, 4, -5.8], y: 4.2, y2: 2.6, eje: 'z' },    // subida estrecha al castillo
-        { r: [-7, -14.5, 7, -9.5], y: 4.2 },                       // plazoleta del castillo de Mata
+        { r: [-10, 8, 22, 13] },                                    // calle Primero de Mayo
+        { r: [-4, 4.5, 6, 8.5] },                                   // cruce / plaza de Mata
+        { r: [5.5, 2.5, 14, 8.5] },                                 // explanada de la gasolinera
+        { r: [-2.5, 1.5, 2.5, 5.0], y: 1.0, y2: 0, eje: 'z' },      // Domingo Guerra del Río (tramo 1)
+        { r: [-2.5, -1.5, 2.5, 2.0], y: 1.0 },                      // rellano bajo (cruce castillo / callejón)
+        { r: [-8.0, -1.2, -2.0, 1.8], y: 2.2, y2: 1.0, eje: 'x' },  // subida oeste al castillo de Mata
+        { r: [-14.5, -1.8, -7.5, 4.5], y: 2.2 },                    // plazoleta del castillo de Mata
+        { r: [2.0, -1.2, 9.5, 1.4], y: 1.0, y2: 1.6, eje: 'x' },    // ramificación este baja
+        { r: [7.0, -7.5, 9.8, -0.8], y: 1.6 },                      // callejón este bajo
+        { r: [-2.5, -8.5, 2.5, -1.0], y: 3.0, y2: 1.0, eje: 'z' },  // Domingo Guerra del Río (tramo 2)
+        { r: [-2.5, -11.5, 2.5, -8.0], y: 3.0 },                    // rellano medio
+        { r: [-10.5, -11.2, -2.0, -8.4], y: 3.6, y2: 3.0, eje: 'x' }, // ramificación oeste alta
+        { r: [-12.5, -15.5, -9.8, -8.4], y: 3.6 },                  // callejón oeste alto
+        { r: [-2.5, -16.5, 2.5, -11.0], y: 4.8, y2: 3.0, eje: 'z' }, // Domingo Guerra del Río (tramo 3)
+        { r: [-2.5, -19.5, 2.5, -16.0], y: 4.8 },                   // rellano alto
+        { r: [2.0, -19.0, 9.5, -16.4], y: 4.8, y2: 5.2, eje: 'x' }, // ramificación este alta
+        { r: [6.8, -24.5, 9.6, -16.4], y: 5.2 },                    // callejón sin salida de Bizcocho
+        { r: [-2.5, -24.5, 2.5, -19.0], y: 6.2, y2: 4.8, eje: 'z' }, // Domingo Guerra del Río (tramo 4)
+        { r: [-4.5, -27.5, 4.5, -24.0], y: 6.2 },                   // mirador alto del Risco
       ],
       vallas: [
-        [-1.8, -14.3, 1.8, -10.7],                                  // torre del castillo de Mata
-        [2.8, 0.4, 4.0, 1.6],                                       // tapia donde espera Bizcocho
+        [6.8, 4.8, 9.0, 5.6],                                       // isla de surtidores de la gasolinera
+        [9.5, 2.7, 13.5, 5.2],                                      // tienda de la gasolinera
       ],
     },
     salidas: {},
     casas: [],
-    inicio: { x: 0, z: 6 },
+    inicio: { x: 14, z: 10.5 },
     rincones: [
       {
-        nombre: 'Bizcocho',
-        x: 2.5,
-        z: 1,
-        texto: 'Un gato naranja se ha subido a una tapia y maúlla con ganas de que lo bajen.',
-        npc: 'bizcocho',
+        nombre: 'Calle Primero de Mayo',
+        x: 13,
+        z: 10.5,
+        texto: 'La avenida comercial sube desde Triana hacia el cruce de Mata, flanqueada por fachadas altas, árboles y comercios.',
+      },
+      {
+        nombre: 'Gasolinera de Mata',
+        x: 8.2,
+        z: 6.2,
+        texto: 'La estación de servicio de la esquina de Mata, punto de referencia antes de encarar la subida al Risco.',
       },
       {
         nombre: 'Castillo de Mata',
-        x: 0,
-        z: -10,
-        texto: 'Torre defensiva del siglo XVI, en lo alto del Risco. Hoy guarda el Archivo Histórico Provincial de Las Palmas.',
+        x: -10.5,
+        z: 1.5,
+        texto: 'Baluarte abaluartado del siglo XVI en piedra de cantería, con su garita y cuerpo anexo, que defendía la puerta norte de la ciudad.',
         vista: 0,
       },
       {
+        nombre: 'Calle Domingo Guerra del Río',
+        x: 0,
+        z: -4.5,
+        texto: 'La arteria principal que trepa por la ladera del Risco de San Nicolás, dejando callejones y escalinatas a ambos lados.',
+      },
+      {
         nombre: 'Las casitas de colores',
-        x: -3.2,
-        z: 1,
-        texto: 'El Risco de San Nicolás crece ladera arriba: casitas pequeñas, de fachadas pintadas, apiladas entre callejones estrechos.',
+        x: 8.4,
+        z: -4.5,
+        texto: 'En las ramificaciones del Risco se apiñan casas pequeñas de fachadas pintadas entre recodos estrechos y macetas.',
       },
       {
         nombre: 'Mirador del Risco',
-        x: -6.5,
-        z: -11.6,
-        texto: 'Desde la plazoleta del castillo se ve el barranco de Guiniguada y, al otro lado, Vegueta y Triana.',
+        x: 0,
+        z: -26,
+        texto: 'Desde lo alto del Risco se domina la bajada de Domingo Guerra del Río, el castillo de Mata y el barranco de Guiniguada.',
         vista: Math.PI,
       },
     ],

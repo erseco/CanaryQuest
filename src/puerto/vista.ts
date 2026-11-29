@@ -195,7 +195,11 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas } = crearMaqueta(exterior, recursos, pueblo);
+  const { jugador, pastor, barcos, cristal, fachadas, actualizarSitio, puntoSitio } = crearMaqueta(
+    exterior,
+    recursos,
+    pueblo,
+  );
   const fauna = crearFauna(exterior, !plano.sinMar, !!plano.playa);
   const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
@@ -1075,6 +1079,13 @@ export async function abrirPuerto(
       b.rotation.y = b.userData.rumbo ?? 1.15 + i * 0.55;
     });
     fauna.actualizar(dt, tiempo);
+    actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
+      if (dialogo.length > 0) return;
+      ruta = [];
+      alLlegar = undefined;
+      teclas.clear();
+      avisar?.('npc-hablar', { npc });
+    });
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
@@ -1187,6 +1198,7 @@ export async function abrirPuerto(
         if (!casaActual) {
           if (rincon) hablante = new T.Vector3(rincon.x, alturaPaseo(rincon.x, rincon.z, pueblo), rincon.z);
           else if (vecino && pastor.visible && pos.distanceTo(pastor.position) < 3) hablante = pastor.position.clone();
+          else hablante = puntoSitio?.(npc);
         }
         retratos = crearRetratosDialogo(npc, quienHabla);
         (hablante ? textoBocadillo : parrafo).before(retratos);

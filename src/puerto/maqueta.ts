@@ -80,6 +80,7 @@ export interface Taller {
   materiales: Record<'cal' | 'adoquin' | 'basalto' | 'teja', T.MeshStandardMaterial>;
   blanco: string;
   madera: string;
+  escena: T.Group;
 }
 /** Lo que un trazado propio devuelve además de sus piezas: dónde van los barcos. */
 export interface Sitio {
@@ -89,6 +90,16 @@ export interface Sitio {
   enSeco: [number, number, number, number, number][];
   /** Barco de línea hecho con piezas propias: pasa a ser el barco 0, el que se toca para embarcar. */
   ferry?: T.Group;
+  /** Actualización por fotograma para actores propios del lugar (p. ej. Bizcocho en el Risco). */
+  actualizar?: (
+    dt: number,
+    tiempo: number,
+    posJugador: T.Vector3,
+    enDialogo: boolean,
+    hablarNpc: (npc: string) => void,
+  ) => void;
+  /** Posición actual de un interlocutor dinámico para colocar el bocadillo. */
+  puntoHablante?: (npc: string) => T.Vector3 | undefined;
 }
 
 // La maqueta se hornea en mallas con color por vértice para dibujar el pueblo en pocas llamadas.
@@ -502,6 +513,7 @@ export function crearMaqueta(
     materiales: { cal, adoquin, basalto, teja },
     blanco,
     madera,
+    escena,
   };
   if (plano.sitio === 'restinga') sitio = trazarRestinga(taller);
   else if (plano.sitio === 'orchilla') sitio = trazarOrchilla(taller);
@@ -947,5 +959,13 @@ export function crearMaqueta(
     pastor = persona(PASTOR.x, PASTOR.z, true);
   escena.add(jugador, pastor);
   for (const geo of [caja, esfera, poste, piramide]) geo.dispose();
-  return { jugador, pastor, barcos, cristal, fachadas };
+  return {
+    jugador,
+    pastor,
+    barcos,
+    cristal,
+    fachadas,
+    actualizarSitio: sitio?.actualizar,
+    puntoSitio: sitio?.puntoHablante,
+  };
 }

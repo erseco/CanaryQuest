@@ -3,31 +3,39 @@ import { PUEBLOS } from '../src/data/pueblos';
 import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
 
 const pisa = (x: number, z: number) => transitable(x, z, 'risco-san-nicolas');
-const rincon = (nombre: string) => PUEBLOS['risco-san-nicolas'].rincones.find((r) => r.nombre === nombre)!;
 
 describe('Risco de San Nicolás', () => {
-  it('se sube por las cuestas hasta la plazoleta y no se entra en el castillo ni en la tapia', () => {
-    expect(pisa(0, 6)).toBe(true); // calle baja
-    expect(pisa(0, 3.5)).toBe(true); // primera cuesta
-    expect(pisa(2.5, 1)).toBe(true); // rellano, junto a Bizcocho
-    expect(pisa(0, -2.5)).toBe(true); // segunda cuesta
-    expect(pisa(0, -8)).toBe(true); // subida al castillo
-    expect(pisa(-6.5, -11.6)).toBe(true); // plazoleta, mirador
-    expect(pisa(0, -12.5)).toBe(false); // la torre de Mata
-    expect(pisa(3.4, 1)).toBe(false); // la tapia de Bizcocho
+  it('conecta Primero de Mayo, la gasolinera, el Castillo de Mata, Domingo Guerra del Río y sus ramificaciones', () => {
+    expect(pisa(14, 10.5)).toBe(true); // Calle Primero de Mayo (inicio)
+    expect(pisa(8.2, 6.2)).toBe(true); // Explanada de la gasolinera
+    expect(pisa(7.9, 5.2)).toBe(false); // Isla de surtidores
+    expect(pisa(11.5, 4.0)).toBe(false); // Tienda de la gasolinera
+    expect(pisa(-10.5, 1.5)).toBe(true); // Plazoleta del Castillo de Mata
+    expect(pisa(-11, -4.5)).toBe(false); // Baluarte del Castillo de Mata
+    expect(pisa(0, -4.5)).toBe(true); // Calle Domingo Guerra del Río
+    expect(pisa(8.4, -4.5)).toBe(true); // Ramificación este baja
+    expect(pisa(-11, -13.2)).toBe(true); // Ramificación oeste alta
+    expect(pisa(8.2, -23.4)).toBe(true); // Fondo del callejón sin salida de Bizcocho
+    expect(pisa(8.2, -25.2)).toBe(false); // Muro al fondo del callejón
+    expect(pisa(0, -26)).toBe(true); // Mirador alto del Risco
   });
 
-  it('la cuesta sube de la calle al castillo', () => {
-    expect(alturaPaseo(0, 6, 'risco-san-nicolas')).toBe(0);
-    expect(alturaPaseo(0, 1, 'risco-san-nicolas')).toBeCloseTo(1.2, 2);
-    expect(alturaPaseo(0, -5, 'risco-san-nicolas')).toBeCloseTo(2.6, 2);
-    expect(alturaPaseo(0, -12, 'risco-san-nicolas')).toBeCloseTo(4.2, 2);
+  it('la cuesta sube desde Primero de Mayo hasta el mirador alto del Risco', () => {
+    expect(alturaPaseo(14, 10.5, 'risco-san-nicolas')).toBe(0);
+    expect(alturaPaseo(0, 0, 'risco-san-nicolas')).toBeCloseTo(1.0, 2);
+    expect(alturaPaseo(-10.5, 1.5, 'risco-san-nicolas')).toBeCloseTo(2.2, 2);
+    expect(alturaPaseo(0, -10, 'risco-san-nicolas')).toBeCloseTo(3.0, 2);
+    expect(alturaPaseo(8.2, -23.4, 'risco-san-nicolas')).toBeCloseTo(5.2, 2);
+    expect(alturaPaseo(0, -26, 'risco-san-nicolas')).toBeCloseTo(6.2, 2);
   });
 
-  it('desde la calle se llega andando a cada rincón', () => {
+  it('desde Primero de Mayo se llega andando a cada rincón y al callejón sin salida', () => {
+    const origen = inicio('risco-san-nicolas');
     for (const r of PUEBLOS['risco-san-nicolas'].rincones) {
-      expect(rutaPuerto(inicio('risco-san-nicolas'), r, 'risco-san-nicolas').at(-1)).toEqual(r);
+      expect(rutaPuerto(origen, r, 'risco-san-nicolas').at(-1)).toEqual(r);
     }
-    expect(rincon('Bizcocho').npc).toBe('bizcocho');
+    const callejon = { x: 8.2, z: -23.4 };
+    expect(rutaPuerto(origen, callejon, 'risco-san-nicolas').at(-1)).toEqual(callejon);
+    expect(PUEBLOS['risco-san-nicolas'].personaje?.npc).toBe('vecina-risco');
   });
 });

@@ -80,13 +80,17 @@ export const DIALOGOS: Record<string, string[]> = {
   ],
   // Las Palmas de Gran Canaria — Rescata a Bizcocho
   'bizcocho-encargo': [
-    '¡Miau! Me subí a esta tapia y ahora no sé cómo bajar.',
-    'Acércate y ayúdame, viajero.',
+    '¡Ay, viajero! Mi gatito Bizcocho se asustó con el tráfico de Primero de Mayo y echó a correr por Domingo Guerra del Río arriba.',
+    'Es muy desconfiado: cada vez que alguien se acerca se aparta. Si lo vas empujando hacia algún callejón sin salida de lo alto del Risco, seguro que logras cogerlo.',
+  ],
+  'bizcocho-en-curso': [
+    '¿Viste a Bizcocho? Subió por Domingo Guerra del Río y se mete por las callejuelas de colores.',
   ],
   'bizcocho-gracias': [
-    '¡Miau! Gracias por bajarme. Toma, un corazón: así aguantarás más golpes.',
+    '¡Miau! (Bizcocho ya no tiene adónde escapar en el callejón y se deja coger entre ronroneos.)',
+    'Al volver a los brazos de Doña Carmen, te regala un corazón: así aguantarás más golpes.',
   ],
-  'bizcocho-completada': ['Bizcocho ronronea desde la tapia, ya sin miedo.'],
+  'bizcocho-completada': ['Bizcocho ronronea tranquilo junto a Doña Carmen, ya sin miedo.'],
 };
 
 /** Pantalla de ayuda del menú de pausa (ESC). */
