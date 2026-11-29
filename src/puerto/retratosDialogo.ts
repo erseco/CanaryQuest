@@ -60,6 +60,11 @@ const PERFILES: Record<string, Perfil> = {
     fondo: ['#bcad85', '#867b70'], piel: ['#efb582', '#d09164', '#a36049'],
     pelo: ['#8c684d', '#59463d'], ropa: ['#71856b', '#52665c'], acento: '#dfa65b',
   },
+  'vecina-risco': {
+    fondo: ['#e2b488', '#a86f68'], piel: ['#f3bc88', '#d28f64', '#a85f48'],
+    pelo: ['#b7a39e', '#7e6b6b'], ropa: ['#c96d54', '#8f4739'], acento: '#f0cc75',
+    melena: true, tocado: 'pañuelo',
+  },
 };
 
 function pintarRetrato(ctx: CanvasRenderingContext2D, perfil: Perfil): void {
@@ -175,7 +180,43 @@ function pintarRetrato(ctx: CanvasRenderingContext2D, perfil: Perfil): void {
   }
 }
 
-function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string): HTMLElement {
+function pintarGato(ctx: CanvasRenderingContext2D): void {
+  const rect = (x: number, y: number, ancho: number, alto: number, color: string) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, ancho, alto);
+  };
+  rect(0, 0, TAMANO, TAMANO, '#8fa69d');
+  rect(1, 0, 31, 24, '#c7d6be');
+  // Cuerpo y cuello
+  rect(9, 27, 18, 9, CONTORNO);
+  rect(10, 28, 16, 8, '#e8873a');
+  rect(14, 29, 8, 7, '#f4c890');
+  // Orejas puntiagudas
+  rect(8, 6, 6, 8, CONTORNO);
+  rect(22, 6, 6, 8, CONTORNO);
+  rect(9, 7, 4, 6, '#e8873a');
+  rect(23, 7, 4, 6, '#e8873a');
+  rect(10, 9, 2, 3, '#e39a93');
+  rect(24, 9, 2, 3, '#e39a93');
+  // Cabeza
+  rect(8, 11, 20, 16, CONTORNO);
+  rect(9, 12, 18, 14, '#e8873a');
+  rect(12, 12, 12, 3, '#f2a154');
+  // Manchas atigradas
+  rect(17, 12, 2, 3, '#b85b24');
+  rect(10, 17, 3, 2, '#b85b24');
+  rect(23, 17, 3, 2, '#b85b24');
+  // Hocico crema, ojos verdes y nariz rosada
+  rect(13, 19, 10, 6, '#f4c890');
+  rect(12, 16, 3, 3, '#5c9c64');
+  rect(21, 16, 3, 3, '#5c9c64');
+  rect(13, 17, 1, 2, CONTORNO);
+  rect(22, 17, 1, 2, CONTORNO);
+  rect(17, 20, 2, 2, '#d86d6d');
+  rect(16, 22, 4, 1, CONTORNO);
+}
+
+function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string, gato = false): HTMLElement {
   const figura = document.createElement('figure');
   const lienzo = document.createElement('canvas');
   lienzo.className = 'retrato-dialogo';
@@ -184,7 +225,10 @@ function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string): HTMLEle
   lienzo.setAttribute('role', 'img');
   lienzo.setAttribute('aria-label', etiqueta);
   const contexto = lienzo.getContext('2d');
-  if (contexto) pintarRetrato(contexto, perfil);
+  if (contexto) {
+    if (gato) pintarGato(contexto);
+    else pintarRetrato(contexto, perfil);
+  }
   const nombreVisible = document.createElement('figcaption');
   nombreVisible.textContent = nombre;
   figura.append(lienzo, nombreVisible);
@@ -197,7 +241,7 @@ export function crearRetratosDialogo(id: string, nombre: string): HTMLElement {
   const perfil = Object.hasOwn(PERFILES, id) ? PERFILES[id] : PERFILES.vecino;
   retratos.append(
     crearRetrato(PERFILES.viajero, 'Viajero', 'Retrato del viajero'),
-    crearRetrato(perfil, nombre, `Retrato de ${nombre}`),
+    crearRetrato(perfil, nombre, `Retrato de ${nombre}`, id === 'bizcocho'),
   );
   return retratos;
 }
