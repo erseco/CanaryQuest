@@ -163,6 +163,10 @@ export const VISITAS = {
   valverde: {
     nombre: 'Valverde', zona: 'Capital · El Hierro',
     descripcion: 'Sube por las calles empinadas hasta la iglesia de la Concepción, entre casas encaladas y bruma.',
+  },
+  frontera: {
+    nombre: 'La Frontera', zona: 'La Frontera · El Hierro',
+    descripcion: 'Recorre el paseo litoral de La Maceta a Las Puntas: las piscinas de marea, la ermita de San Juan y el hotel más pequeño del mundo.',
   },  'la-laguna': {
     nombre: 'San Cristóbal de La Laguna', zona: 'Casco histórico · Tenerife',
     descripcion: 'Recorre La Carrera desde la plaza del Adelantado hasta la torre de la Concepción, entre casas de colores y balcones de madera.',

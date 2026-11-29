@@ -9,6 +9,7 @@ import { trazarOrchilla } from './sitios/orchilla';
 import { trazarElPinar } from './sitios/el-pinar';
 import { trazarValverde } from './sitios/valverde';
 import { trazarCaleta } from './sitios/caleta';
+import { trazarFrontera } from './sitios/frontera';
 import { trazarAgaete } from './sitios/agaete';
 import { trazarVegueta } from './sitios/vegueta';
 import { trazarPlayaBlanca } from './sitios/playa-blanca';
@@ -520,6 +521,7 @@ export function crearMaqueta(
   else if (plano.sitio === 'el-pinar') sitio = trazarElPinar(taller);
   else if (plano.sitio === 'valverde') sitio = trazarValverde(taller);
   else if (plano.sitio === 'caleta') sitio = trazarCaleta(taller);
+  else if (plano.sitio === 'frontera') sitio = trazarFrontera(taller);
   else if (plano.sitio === 'agaete') sitio = trazarAgaete(taller);
   else if (plano.sitio === 'vegueta') sitio = trazarVegueta(taller);
   else if (plano.sitio === 'playa-blanca') sitio = trazarPlayaBlanca(taller);

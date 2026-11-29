@@ -14,7 +14,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
+export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -32,7 +32,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
+  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -537,6 +537,58 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Escalera al mar', x: -6.6, z: 22.2, texto: 'Unos peldaños bajan desde la plataforma directos al océano. Solo para los días de mar en calma.' },
       { nombre: 'Camino de la costa', x: 38, z: 5.2, texto: 'En las rocas de esta costa los bimbaches grabaron letreros líbico-bereberes; muchos acabaron hechos grava para la carretera en 1920.' },
       { nombre: 'Cancha de La Caleta', x: 12.2, z: -6.5, texto: 'La cancha del barrio, junto al cruce donde aparcan los que bajan a bañarse.' },
+    ],
+  },
+  // El Hierro, municipio de La Frontera. El paseo litoral que une las piscinas de La Maceta con
+  // Las Puntas y la Punta Grande, trazado sobre OpenStreetMap y comprimido a lo largo del eje x:
+  // la carretera general discurre tierra adentro, el paseo va pegado al acantilado de lava y la
+  // ladera del Valle de El Golfo sube al norte. El mar queda al sur (+z).
+  frontera: {
+    nombre: 'La Frontera',
+    isla: 'el-hierro',
+    municipio: 'La Frontera',
+    poi: 'frontera',
+    plano: {
+      orillas: [],
+      canales: [],
+      lava: true,
+      sitio: 'frontera',
+      estilo: 'blanca',
+      costa: 9,
+      foco: [0, 0],
+      palmeras: [
+        [-77, 0.5, 4.6],
+        [33, 0.8, 4.2],
+        [40, -1.2, 4.6],
+        [58, 0.8, 4.4],
+        [-12, 0.5, 4.4],
+      ],
+      suelos: [
+        { r: [-86, -1, 86, 5], y: 0.4 }, // paseo litoral y carretera general, de La Maceta a Punta Grande
+        { r: [-86, -3, -62, 8.5], y: 0.4 }, // explanada de La Maceta, con sus piscinas al sur
+        { r: [-62, 2.5, -54, 7.5], y: 0.4 }, // mirador Punta del Pozo
+        { r: [14, -1, 44, 5], y: 0.4 }, // plaza de Las Puntas
+        { r: [44, -2, 60, 5], y: 0.4 }, // plazoleta de la ermita
+        { r: [72, -1, 86, 9], y: 0.4 }, // Punta Grande
+      ],
+      vallas: [
+        [-85, 5, -77, 8.2], // piscina grande de La Maceta
+        [-74, 4.5, -66, 7.7], // piscina pequeña de La Maceta
+        [47, 1, 53, 4.5], // ermita de San Juan Bautista
+        [76, 2, 81, 4.5], // hotel Punta Grande
+        [81.6, 1.5, 84.6, 3.8], // su restaurante
+      ],
+    },
+    salidas: {},
+    casas: [],
+    inicio: { x: 18, z: 2 },
+    rincones: [
+      { nombre: 'Piscinas de La Maceta', x: -80, z: 3, texto: 'Charcos de marea esculpidos en la lava, al borde mismo del océano. Con la pleamar, las olas saltan el pretil y renuevan el agua.' },
+      { nombre: 'Mirador Punta del Pozo', x: -58, z: 5, texto: 'Un saliente de lava sobre el mar, al norte de La Maceta. De aquí se ve la costa hasta Las Puntas y, al fondo, los Roques de Salmor.' },
+      { nombre: 'Paseo litoral', x: 0, z: 3, texto: 'El paseo que une La Maceta con Las Puntas: losas junto al acantilado, barandilla blanca y el mar batiendo abajo.' },
+      { nombre: 'Plaza de Las Puntas', x: 30, z: 1, texto: 'El corazón del barrio costero: casas encaladas, el supermercado y la parada de la guagua que recorre el Golfo.' },
+      { nombre: 'Ermita de San Juan Bautista', x: 50, z: 0.5, texto: 'La ermita moderna de Las Puntas, obra del arquitecto canario Alejandro Beautell: un triángulo blanco y austero, con la luz cenital cayendo sobre el presbiterio.' },
+      { nombre: 'Hotel Punta Grande', x: 78, z: 0.5, texto: 'El hotel más pequeño del mundo, según el Guinness: una casita de dos plantas sobre la punta, con el restaurante al lado y las olas batiendo en la roca.' },
     ],
   },
   // Gran Canaria, Vegueta. La plaza de Santa Ana girada 30° para que su eje corra de oeste a
