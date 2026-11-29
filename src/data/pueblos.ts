@@ -3361,9 +3361,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Bar El Mentidero', cartel: true, x: -1.8, z: -1.4, texto: 'Uno de los bares más antiguos de la isla. Aquí se para a tomar un café o un bocadillo antes de seguir camino.' },
     ],
   },
-  // Gran Canaria, Las Palmas: entrada por la calle Primero de Mayo hacia el cruce de Mata, con la
-  // gasolinera, el baluarte abaluartado del castillo de Mata, la subida por Domingo Guerra del Río
-  // y las ramificaciones entre casitas de colores del Risco de San Nicolás. Trazado en `sitios/risco.ts`.
+  // Gran Canaria, Las Palmas: trazado real rotado +30° para alinear Avenida Primero de Mayo y
+  // Calle Domingo Guerra del Río con el eje Z: Primero de Mayo al este, Gasolinera Moeve al norte
+  // del cruce, Carretera de Mata y Castillo de Mata al noroeste/centro, y las ramificaciones reales
+  // del Risco (Turia, Tajo, Venus, Saturno). Trazado en `sitios/risco.ts`.
   'risco-san-nicolas': {
     nombre: 'Risco de San Nicolás',
     isla: 'gran-canaria',
@@ -3371,10 +3372,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     personaje: {
       npc: 'vecina-risco',
       nombre: 'Doña Carmen',
-      x: 3.2,
-      z: 7.2,
+      x: 29.0,
+      z: 4.0,
       encargo: 'Rescata a Bizcocho',
-      buscar: 'Doña Carmen busca a su gatito junto al cruce de Mata.',
+      buscar: 'Doña Carmen busca a su gatito en la Avenida Primero de Mayo.',
       mision: 'bizcocho',
     },
     poi: 'risco-san-nicolas',
@@ -3385,76 +3386,77 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sinMar: true,
       sinFaroles: true,
       cuesta: { desnivel: 8, picado: 0.46 },
-      bruma: [48, 165],
+      bruma: [55, 180],
       palmeras: [],
-      foco: [0, 0],
+      foco: [18, 4],
       suelos: [
-        { r: [-10, 8, 22, 13] },                                    // calle Primero de Mayo
-        { r: [-4, 4.5, 6, 8.5] },                                   // cruce / plaza de Mata
-        { r: [5.5, 2.5, 14, 8.5] },                                 // explanada de la gasolinera
-        { r: [-2.5, 1.5, 2.5, 5.0], y: 1.0, y2: 0, eje: 'z' },      // Domingo Guerra del Río (tramo 1)
-        { r: [-2.5, -1.5, 2.5, 2.0], y: 1.0 },                      // rellano bajo (cruce castillo / callejón)
-        { r: [-8.0, -1.2, -2.0, 1.8], y: 2.2, y2: 1.0, eje: 'x' },  // subida oeste al castillo de Mata
-        { r: [-14.5, -1.8, -7.5, 4.5], y: 2.2 },                    // plazoleta del castillo de Mata
-        { r: [2.0, -1.2, 9.5, 1.4], y: 1.0, y2: 1.6, eje: 'x' },    // ramificación este baja
-        { r: [7.0, -7.5, 9.8, -0.8], y: 1.6 },                      // callejón este bajo
-        { r: [-2.5, -8.5, 2.5, -1.0], y: 3.0, y2: 1.0, eje: 'z' },  // Domingo Guerra del Río (tramo 2)
-        { r: [-2.5, -11.5, 2.5, -8.0], y: 3.0 },                    // rellano medio
-        { r: [-10.5, -11.2, -2.0, -8.4], y: 3.6, y2: 3.0, eje: 'x' }, // ramificación oeste alta
-        { r: [-12.5, -15.5, -9.8, -8.4], y: 3.6 },                  // callejón oeste alto
-        { r: [-2.5, -16.5, 2.5, -11.0], y: 4.8, y2: 3.0, eje: 'z' }, // Domingo Guerra del Río (tramo 3)
-        { r: [-2.5, -19.5, 2.5, -16.0], y: 4.8 },                   // rellano alto
-        { r: [2.0, -19.0, 9.5, -16.4], y: 4.8, y2: 5.2, eje: 'x' }, // ramificación este alta
-        { r: [6.8, -24.5, 9.6, -16.4], y: 5.2 },                    // callejón sin salida de Bizcocho
-        { r: [-2.5, -24.5, 2.5, -19.0], y: 6.2, y2: 4.8, eje: 'z' }, // Domingo Guerra del Río (tramo 4)
-        { r: [-4.5, -27.5, 4.5, -24.0], y: 6.2 },                   // mirador alto del Risco
+        { r: [26.5, -12.5, 32.5, 24.0] },                              // Avenida Primero de Mayo
+        { r: [31.5, -14.5, 39.5, -6.5] },                              // Explanada Gasolinera Moeve
+        { r: [12.5, -13.5, 27.5, -9.0], y: 1.4, y2: 0, eje: 'x' },     // Carretera de Mata (tramo este)
+        { r: [11.5, -13.5, 16.5, -8.5], y: 1.4 },                      // Enlace norte Domingo Guerra del Río
+        { r: [-4.0, -13.5, 12.5, -9.0], y: 2.2, y2: 1.4, eje: 'x' },   // Carretera de Mata (frente al Castillo)
+        { r: [1.0, -9.5, 13.0, -4.5], y: 1.6 },                        // Plazoleta del Castillo de Mata
+        { r: [15.5, 8.5, 27.0, 11.5], y: 2.4, y2: 0, eje: 'x' },       // Escaleras de Primero de Mayo al Risco
+        { r: [12.5, -9.0, 16.5, 9.0], y: 1.4, y2: 2.4, eje: 'z' },     // Domingo Guerra del Río (tramo 1)
+        { r: [12.5, 8.0, 16.5, 12.0], y: 2.4 },                        // Rellano 1 (Escaleras / Calle Turia)
+        { r: [4.5, 8.5, 13.0, 11.2], y: 3.0, y2: 2.4, eje: 'x' },      // Ramificación: Calle Turia
+        { r: [12.5, 11.5, 16.5, 18.0], y: 2.4, y2: 3.1, eje: 'z' },    // Domingo Guerra del Río (tramo 2)
+        { r: [12.5, 17.5, 16.5, 20.5], y: 3.1 },                       // Rellano 2 (Calle Tajo)
+        { r: [3.5, 17.7, 13.0, 20.3], y: 3.8, y2: 3.1, eje: 'x' },     // Ramificación: Calle Tajo
+        { r: [12.5, 20.0, 16.5, 26.5], y: 3.1, y2: 3.8, eje: 'z' },    // Domingo Guerra del Río (tramo 3)
+        { r: [12.5, 26.0, 16.5, 29.0], y: 3.8 },                       // Rellano 3 (Calle Venus)
+        { r: [3.0, 26.2, 13.0, 28.8], y: 4.5, y2: 3.8, eje: 'x' },     // Ramificación: Calle Venus
+        { r: [12.5, 28.5, 16.5, 35.0], y: 3.8, y2: 4.6, eje: 'z' },    // Domingo Guerra del Río (tramo 4)
+        { r: [11.5, 34.5, 17.5, 39.0], y: 4.6 },                       // Mirador alto de Domingo Guerra del Río
+        { r: [4.0, 34.8, 13.0, 37.5], y: 5.0, y2: 4.6, eje: 'x' },     // Ramificación: Calle Saturno
+        { r: [3.5, 36.8, 6.5, 43.0], y: 5.0 },                         // Fondo del callejón Saturno (Bizcocho)
       ],
       vallas: [
-        [6.8, 4.8, 9.0, 5.6],                                       // isla de surtidores de la gasolinera
-        [9.5, 2.7, 13.5, 5.2],                                      // tienda de la gasolinera
+        [33.0, -10.8, 35.2, -9.8],                                     // Isla de surtidores Moeve
+        [36.0, -13.8, 39.2, -10.8],                                    // Tienda y cafetería Moeve
       ],
     },
     salidas: {},
     casas: [],
-    inicio: { x: 14, z: 10.5 },
+    inicio: { x: 29.5, z: 16.0 },
     rincones: [
       {
-        nombre: 'Calle Primero de Mayo',
-        x: 13,
-        z: 10.5,
-        texto: 'La avenida comercial sube desde Triana hacia el cruce de Mata, flanqueada por fachadas altas, árboles y comercios.',
+        nombre: 'Avenida Primero de Mayo',
+        x: 29.5,
+        z: 10.0,
+        texto: 'La avenida comercial sube hacia el cruce de Mata con edificios urbanos, árboles y las escaleras que conectan con el Risco.',
       },
       {
         nombre: 'Gasolinera de Mata',
-        x: 8.2,
-        z: 6.2,
-        texto: 'La estación de servicio de la esquina de Mata, punto de referencia antes de encarar la subida al Risco.',
+        x: 33.8,
+        z: -8.2,
+        texto: 'La estación de servicio de la esquina norte de Primero de Mayo, junto al enlace hacia Carretera de Mata y Bravo Murillo.',
       },
       {
         nombre: 'Castillo de Mata',
-        x: -10.5,
-        z: 1.5,
-        texto: 'Baluarte abaluartado del siglo XVI en piedra de cantería, con su garita y cuerpo anexo, que defendía la puerta norte de la ciudad.',
-        vista: 0,
+        x: 6.5,
+        z: -6.5,
+        texto: 'Baluarte poligonal del siglo XVI en piedra de cantería, junto a la Carretera de Mata. Hoy alberga el Museo de la Ciudad y del Mar.',
+        vista: Math.PI,
       },
       {
         nombre: 'Calle Domingo Guerra del Río',
-        x: 0,
-        z: -4.5,
-        texto: 'La arteria principal que trepa por la ladera del Risco de San Nicolás, dejando callejones y escalinatas a ambos lados.',
+        x: 14.5,
+        z: 3.0,
+        texto: 'Bordea el Castillo de Mata y trepa por la ladera del Risco de San Nicolás, dejando callejones y escalinatas a su paso.',
       },
       {
-        nombre: 'Las casitas de colores',
-        x: 8.4,
-        z: -4.5,
-        texto: 'En las ramificaciones del Risco se apiñan casas pequeñas de fachadas pintadas entre recodos estrechos y macetas.',
+        nombre: 'Calle Turia y las ramificaciones',
+        x: 7.5,
+        z: 9.8,
+        texto: 'Desde Domingo Guerra del Río salen las calles Turia, Tajo, Venus y Saturno, entre casitas de colores apiñadas en la ladera.',
       },
       {
         nombre: 'Mirador del Risco',
-        x: 0,
-        z: -26,
-        texto: 'Desde lo alto del Risco se domina la bajada de Domingo Guerra del Río, el castillo de Mata y el barranco de Guiniguada.',
-        vista: Math.PI,
+        x: 14.5,
+        z: 37.5,
+        texto: 'Desde lo alto de Domingo Guerra del Río se divisa todo el trazado del Risco, el Castillo de Mata y la Avenida Primero de Mayo abajo.',
+        vista: 0,
       },
     ],
   },
