@@ -2,10 +2,10 @@
 description: 'Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environment lighting and tone mapping. Use when a mesh renders black or washed out, shadows are missing or full of acne, or EffectComposer darkens the image. Not for renderer setup (`threejs-scene-setup`), model loading (`threejs-gltf-loading`) or custom shaders (`shader-programming`).'
 metadata:
     github-path: skills/web-engines/threejs-materials-lighting
-    github-ref: refs/tags/v2.0.0
+    github-ref: refs/tags/v3.0.1
     github-repo: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
     github-repo-id: "1278883735"
-    github-tree-sha: 9cc53d4f39c1086c10debcb578aec5d85b33c290
+    github-tree-sha: 34aa250b221d7764ebd8c3d875db3d048bb5b694
 name: threejs-materials-lighting
 ---
 # three.js materials and lighting
@@ -125,11 +125,10 @@ No HDR file? The reference shows `RoomEnvironment` through `PMREMGenerator`.
 ## Verify
 
 1. `npm run build` (or `npx tsc --noEmit`) passes.
-2. Probe the lighting state in the running page. Expose `renderer` and `scene` on `window`
-   (`Object.assign(window, { renderer, scene })`). Then pass this expression to Playwright's
-   `page.evaluate` as a string, so it runs in the page and not in Node (the smoke script in
-   `threejs-scene-setup` works), or ask the user to paste it into the browser console and
-   report the output:
+2. Probe the running **test build**. Make `renderer` and `scene` available to a temporary
+   test entry point (`Object.assign(window, { renderer, scene })`). After scene loading,
+   run the expression below through Playwright `page.evaluate`. Inspect the returned
+   values alongside a rendered frame. Keep test globals out of the release build.
 
 ```js
 (() => {
@@ -191,8 +190,10 @@ No HDR file? The reference shows `RoomEnvironment` through `PMREMGenerator`.
 
 ## Related skills
 
+- `game-visuals` can help identify which highlight, reflection or shadow the player wants.
 - `threejs-scene-setup`: renderer, camera and loop.
-- `threejs-gltf-loading`: models arrive with PBR materials this skill tunes.
+- For a black imported model, use `threejs-gltf-loading` to inspect the mesh materials in
+  `gltf.scene`. Try a known light and environment before replacing the original textures.
 - `shader-programming`: custom shader effects as a technique.
 
 ## Version notes
