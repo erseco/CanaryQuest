@@ -65,7 +65,9 @@
   con flechas o con E. Cada hallazgo se guarda en `sellos`. El tercero
   entrega una única postal en relieve. Se comprobó la vuelta desde las
   piscinas, la partida interrumpida tras el primer sello, cinco tamaños,
-  movimiento reducido y 20 reaperturas. El paso lateral lleva al pescante.
+  movimiento reducido y 20 reaperturas. Se probaron por separado los
+  40 toques de los ocho peldaños y la salida con E desde la alfombra.
+  El paso lateral lleva al pescante.
 - **El pescante**. La falúa se descarga en tres viajes. Con oleaje se
   calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
   Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,

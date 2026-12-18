@@ -5,10 +5,10 @@ import { terreno } from '../src/puerto/sitios/terreno';
 import { GOLFO } from '../src/data/dialogos';
 import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta } from '../src/puerto/sitios/maceta-plano';
 import { ejeSendero, MIRADORES, SEMIANCHO, SUELOS_SENDERO } from '../src/puerto/sitios/sendero-plano';
-import { ACCESO_MACETA, escalaDelPaseo, PORTAL } from '../src/puerto/sitios/frontera-plano';
+import { ACCESO_MACETA, escalaDelPaseo, escaleraHotel, PORTAL } from '../src/puerto/sitios/frontera-plano';
 import { cotaGolfo } from '../src/puerto/sitios/escarpe';
 import { PUEBLOS } from '../src/data/pueblos';
-import { alturaPaseo, inicio, rutaPuerto, sueloInterior, transitable, umbral } from '../src/puerto/paseo';
+import { alturaPaseo, enPuertaInterior, inicio, juntoALaMesa, rutaPuerto, sueloInterior, transitable, umbral } from '../src/puerto/paseo';
 
 const pisa = (x: number, z: number) => transitable(x, z, 'frontera');
 const alto = (x: number, z: number) => alturaPaseo(x, z, 'frontera');
@@ -82,6 +82,18 @@ describe('Las Puntas y el embarcadero', () => {
       expect(ruta.at(-1)).toEqual(b);
       expect(ruta.some(p => p.x > 83.44)).toBe(true);
     }
+  });
+
+  it('el toque del tercer peldaño y la tecla de salir no activan la placa ni la mesa', () => {
+    const casa = PUEBLOS.frontera.casas.find(c => c.interior === 'coleccion')!;
+    const placa = rincon(GOLFO.hotel);
+    expect(escaleraHotel(80.333, 11.39)).toBe(true);
+    expect(escaleraHotel(placa.x, placa.z)).toBe(false);
+    for (const x of [-0.84, 0, 0.544, 0.84]) {
+      expect(enPuertaInterior(x, 2.588)).toBe(true);
+      expect(juntoALaMesa(x, 2.588, casa)).toBe(false);
+    }
+    expect(juntoALaMesa(1.13, 1, casa)).toBe(true);
   });
 
   it('sube los ocho peldaños por el centro hasta el umbral, también desde el sendero', () => {

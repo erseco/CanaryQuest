@@ -32,6 +32,11 @@ const entrada: Suelo[] = [
   { r: [79.7, 9.79, 81, PORTAL.rellano], y: PORTAL.alto },
   { r: [79.7, PORTAL.rellano, 81, PORTAL.inicio], y: PORTAL.alto, y2: 0.4, eje: 'z' },
 ];
+/** Al tocar un escalón se camina hasta él. La placa de historia queda al pie. */
+export function escaleraHotel(x: number, z: number) {
+  return entrada.some(({ r }) => x >= r[0] && z >= r[1] && x <= r[2] && z <= r[3]);
+}
+
 export const SUELOS: Suelo[] = [...entrada, ...SUELOS_MACETA, ...PLAZAS, ...SUELOS_SENDERO];
 export const VALLAS: Suelo['r'][] = [
   ...VALLAS_MACETA,

@@ -288,7 +288,11 @@ export function sueloInterior(x: number, z: number, casa?: CasaPuerto) {
   );
 }
 
+export function enPuertaInterior(x: number, z: number) {
+  return Math.abs(x) < 0.85 && z > 2.45;
+}
+
 export function juntoALaMesa(x: number, z: number, casa: CasaPuerto) {
   const m = plantaInterior(casa);
-  return x > m.x - m.ancho / 2 - 1.15 && Math.abs(z - m.z) < m.fondo / 2 + 0.8;
+  return !enPuertaInterior(x, z) && x > m.x - m.ancho / 2 - 1.15 && Math.abs(z - m.z) < m.fondo / 2 + 0.8;
 }

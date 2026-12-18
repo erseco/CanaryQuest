@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
-import { ACCESO_MACETA, escalaDelPaseo } from './sitios/frontera-plano';
+import { ACCESO_MACETA, escalaDelPaseo, escaleraHotel } from './sitios/frontera-plano';
 import { horizonteGolfo } from './sitios/escarpe';
 import { horizonteTamaduste } from './sitios/tamaduste';
 import { horizonteRestinga } from './sitios/malpaisRestinga';
@@ -35,7 +35,7 @@ import { reunirCabras } from './rebano';
 import {
   alturaPaseo,
   tocarPaseo,
-  juntoALaMesa,
+  enPuertaInterior, juntoALaMesa,
   camino,
   muelle,
   umbral,
@@ -1289,7 +1289,7 @@ export async function abrirPuerto(
       if (objetoDisponible() && ray.intersectObjects(habitacion.objeto.children).some(({ object }) => object.visible))
         return { gesto: 'usar', hacer: recogerObjeto };
       if (!punto || !sueloInterior(punto.x, punto.z, casaActual)) return { gesto: 'andar' };
-      const puerta = Math.abs(punto.x) < 0.85 && punto.z > 2.45;
+      const puerta = enPuertaInterior(punto.x, punto.z);
       return {
         gesto: puerta ? 'salir' : 'andar',
         hacer: () => {
@@ -1327,6 +1327,8 @@ export async function abrirPuerto(
       if (indice >= 0) return { gesto: lugares[indice].gesto, hacer: () => visitar(indice) };
     }
     if (!punto) return { gesto: 'andar' };
+    if (litoral && escaleraHotel(punto.x, punto.z) && transitable(punto.x, punto.z, pueblo))
+      return { gesto: 'andar', hacer: () => ir(punto) };
     // Un rincón no tiene objeto propio: se señala el suelo de alrededor.
     let rincon = -1, minimo = 1.3;
     lugares.forEach((l, i) => {
@@ -1407,7 +1409,7 @@ export async function abrirPuerto(
       }
       teclas.add(e.code);
       if (!e.repeat && e.code === 'KeyE') {
-        if (!dialogo.length && enColeccion() && pos.z < 2.45) {
+        if (!dialogo.length && enColeccion() && !enPuertaInterior(pos.x, pos.z)) {
           const pieza = pos.x < -0.934 ? 'arturo' : pos.x > 0.911 ? pos.z < 0 ? 'telegrafo' : 'brujula' : undefined;
           examinar(pieza);
         } else if (!dialogo.length && casaActual && conMesa() &&
