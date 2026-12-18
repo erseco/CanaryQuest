@@ -2,11 +2,11 @@ import * as T from 'three';
 
 /** Empedrado irregular con junta de mortero. Se recorta cada piedra por las
  * mediatrices de sus vecinas y se pinta una sola baldosa repetible por lugar. */
-export function lajasDeCosta() {
+export function lajasDeCosta(muro = false) {
   const lienzo = document.createElement('canvas');
   lienzo.width = lienzo.height = 384;
   const c = lienzo.getContext('2d')!;
-  c.fillStyle = '#bfaf98';
+  c.fillStyle = muro ? '#352f35' : '#bfaf98';
   c.fillRect(0, 0, 384, 384);
   c.lineJoin = 'round';
   type Punto = [number, number];
@@ -15,7 +15,9 @@ export function lajasDeCosta() {
   const centros: Punto[] = [];
   for (let j = -2; j < 10; j++) for (let i = -2; i < 13; i++)
     centros.push([35 * (i + azar() * 0.9), 48 * (j + azar() * 0.94)]);
-  const tonos = ['#716b66', '#8e8880', '#887e78', '#938e84', '#847870', '#625f61', '#706c6c'];
+  const tonos = muro
+    ? ['#57535b', '#4c4a4b', '#585456', '#686363', '#655958', '#776a62', '#544e51']
+    : ['#716b66', '#8e8880', '#887e78', '#938e84', '#847870', '#625f61', '#706c6c'];
   for (const [x, y] of centros) {
     if (x < -38 || x > 422 || y < -52 || y > 436) continue;
     let puntos: Punto[] = [[-53, -66], [53, -66], [53, 66], [-53, 66]];

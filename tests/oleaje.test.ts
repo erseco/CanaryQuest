@@ -93,3 +93,23 @@ describe('Oleaje de los puertos', () => {
     expect(b.rotation.y).toBe(0);
   });
 });
+
+it('mantiene la espuma en los dos extremos de El Golfo sin ampliar la textura', () => {
+  const costa = new T.Group(), piedra = new T.BoxGeometry(2, 1, 2), m = new T.MeshStandardMaterial();
+  for (const x of [-80, 80]) {
+    const bloque = new T.Mesh(piedra, m);
+    bloque.position.set(x, NIVEL_MAR, 0);
+    costa.add(bloque);
+  }
+  const mapa = huellaCosta(costa, [], 216);
+  const { data, width } = mapa.image;
+  if (!data) throw new Error('Falta el mapa de la costa de El Golfo');
+  expect(data.byteLength).toBeLessThanOrEqual(512 * 1024);
+  for (const x of [-81, 81]) {
+    const i = Math.floor(width * (0.5 + x / 216));
+    expect(data[width * width + i * 2]).toBe(255);
+  }
+  mapa.dispose();
+  piedra.dispose();
+  m.dispose();
+});

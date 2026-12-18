@@ -89,6 +89,8 @@ export interface Taller {
 export interface Sitio {
   /** Superficies del lugar que admiten el mismo recorte que las fachadas. */
   recortables?: T.MeshStandardMaterial[];
+  /** Partes de un hito que se pueden tocar para llegar a su rincón. */
+  hitos?: { nombre: string; superficies: T.Mesh[] }[];
   /** Fachadas visitables de trazado propio, en el orden de las casas del pueblo. */
   fachadas?: T.Mesh[];
   /** Barcos a flote, que cabecean: modelo, x, z y, si va alineado con un muelle, su rumbo. */
@@ -998,6 +1000,7 @@ export function crearMaqueta(
     barcos,
     cristal,
     fachadas: sitio?.fachadas ?? fachadas,
+    hitos: sitio?.hitos ?? [],
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,

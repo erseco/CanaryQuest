@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
+import { horizonteGolfo } from './sitios/escarpe';
 import { horizonteRestinga } from './sitios/malpaisRestinga';
 import { horizonteMogan } from './sitios/mogan';
 import { horizonteOceano } from './horizonte';
@@ -9,7 +10,7 @@ import { crearFauna } from './fauna';
 import { DISTANCIA_INICIAL, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
-import { colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
+import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import './diorama.css';
@@ -94,11 +95,12 @@ export async function abrirPuerto(
   const barrio = PUEBLOS[pueblo];
   const { plano, salidas } = barrio;
   /** Con playa o tercer barrio, la cámara, las sombras y el horizonte abarcan más. */
+  const litoral = pueblo === 'frontera';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
   const pintar = pueblo === 'mogan' ? horizonteMogan
-    : pueblo === 'la-restinga' ? horizonteRestinga : undefined;
+    : pueblo === 'la-restinga' ? horizonteRestinga : litoral ? horizonteGolfo : undefined;
   const recursos = await cargarRecursos(pintar);
   const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
   // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
@@ -187,7 +189,10 @@ export async function abrirPuerto(
   horizonte.scale.setScalar(grande ? 1.6 : 1);
   horizonte.position.y = (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
   horizonte.rotation.y = giroPintura;
-  exterior.add(horizonte);
+  // En El Golfo se camina más allá del radio del cielo en los dos sentidos.
+  const fondo = litoral ? new T.Group() : exterior;
+  if (litoral) exterior.add(fondo);
+  fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
   if (medioMar) {
     // Se solapa un poco con la pintura y se funde en los extremos, como una punta que se pierde en la bruma.
@@ -198,7 +203,7 @@ export async function abrirPuerto(
     );
     mar.scale.copy(horizonte.scale);
     mar.position.copy(horizonte.position);
-    exterior.add(mar);
+    fondo.add(mar);
   }
   // Estrellas y Vía Láctea sobre el mar de nubes, delante del fondo pintado: salen con la noche.
   let estrellas: T.PointsMaterial | undefined;
@@ -226,7 +231,7 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, despejar, actualizarSitio, puntoSitio } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, actualizarSitio, puntoSitio } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
@@ -252,20 +257,24 @@ export async function abrirPuerto(
   // reflejo se redibuja a un WebGLRenderTarget propio solo cada N fotogramas y el
   // shader de agua (olas, costa, tiempo, oscuridad…) sigue animándose cada frame.
   mecerBarcos(barcosVisibles, 0, true);
-  const huella = plano.sinMar ? undefined : huellaCosta(exterior, barcosVisibles);
-  const geometriaAgua = new T.PlaneGeometry(240, 240, 40, 40);
+  const anchoCosta = litoral ? 216 : ANCHO_COSTA;
+  const huella = plano.sinMar ? undefined : huellaCosta(exterior, barcosVisibles, anchoCosta);
+  const geometriaAgua = new T.PlaneGeometry(litoral ? 360 : 240, 240, litoral ? 60 : 40, 40);
   const shaderAgua = {
     name: 'Agua del puerto',
     uniforms: {
       color: { value: null },
       tDiffuse: { value: null },
       huella: { value: null },
+      anchoCosta: { value: anchoCosta },
+      centroCosta: { value: 0 },
       textureMatrix: { value: null },
       tiempo: { value: 0 },
       oscuridad: { value: 0 },
       costaZ: { value: plano.costa ?? 3.7 },
       orilla: {
-        value: plano.suelos
+        // En El Golfo la profundidad la marca la huella de lava. No hay un muelle recto.
+        value: litoral ? new T.Vector2(6, -6) : plano.suelos
           ? new T.Vector2(-32, 14)
           : grande
             ? new T.Vector2(-31, Math.max(...plano.orillas) + 8.1)
@@ -390,8 +399,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = -0.36,
-    distancia = escaparate ? 40 : pueblo === 'garajonay' ? 19.5 : DISTANCIA_INICIAL,
+  let angulo = litoral ? 0.21 : -0.36,
+    distancia = escaparate ? 40 : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : DISTANCIA_INICIAL,
     luz = 0,
     destinoLuz = 0,
     animacion = 0,
@@ -740,6 +749,12 @@ export async function abrirPuerto(
     return rotulo;
   });
   const senales = rotulos.map(r => r.cartel);
+  const aRincon = new Map<T.Object3D, number>();
+  for (const { nombre, superficies } of hitos) {
+    const indice = lugares.findIndex(l => l.nombre === nombre);
+    if (indice >= 0) for (const m of superficies) aRincon.set(m, indice);
+  }
+  const relieves = [...aRincon.keys()];
   lugares.forEach((l, i) => selector.add(new Option(l.nombre, String(i))));
   selector.addEventListener(
     'change',
@@ -1037,17 +1052,18 @@ export async function abrirPuerto(
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
       plano.sitio === 'restinga' ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z)) : undefined);
     const elegido = ray.intersectObjects(
-      [...fachadas, ...(indiceBarco >= 0 && barcos[0].visible ? [barcos[0]] : []),
+      [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0].visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
-    ).find(hit => !fachadas.includes(hit.object as T.Mesh) || !paredRecortada(camara, pos, hit.point));
+    ).find(hit => (!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object))
+      || !paredRecortada(camara, pos, hit.point));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
     // Evita pulsar un cartel o una puerta al otro lado de un desnivel.
     const objeto = elegido && (!punto || elegido.distance <= punto.distancia + 0.06) ? elegido.object : null;
     for (let obj: T.Object3D | null = objeto; obj; obj = obj.parent) {
-      const i = fachadas.indexOf(obj as T.Mesh);
+      const i = aRincon.get(obj) ?? fachadas.indexOf(obj as T.Mesh);
       const cartel = senales.indexOf(obj as T.Sprite);
       const indice =
         i >= 0
@@ -1340,6 +1356,17 @@ export async function abrirPuerto(
       camara.lookAt(centro);
     } else {
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
+    }
+    if (litoral) {
+      fondo.position.x = centro.x;
+      aguaMaterial.uniforms.centroCosta.value = centro.x;
+      // Cambiar de sector con margen para que la sombra no tiemble a cada paso.
+      if (Math.abs(sol.target.position.x - centro.x) > 18) {
+        const x = 24 * Math.round(centro.x / 24);
+        sol.position.x = x - 41.6;
+        sol.target.position.x = x;
+        sol.shadow.needsUpdate = true;
+      }
     }
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);

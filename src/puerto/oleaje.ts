@@ -1,22 +1,24 @@
 import * as T from 'three';
 
 export const NIVEL_MAR = -0.84;
-const LADO = 512, ANCHO = 108, PIXEL = ANCHO / LADO;
+const LADO = 512;
+export const ANCHO_COSTA = 108;
 const ALCANCE = 4;
 
 /** Intersección de las caras con el nivel del agua. Las piezas ya están
  * combinadas en lotes, así que también se leen los salientes y las escolleras. */
-export function huellaCosta(exterior: T.Group, barcos: T.Group[]) {
+export function huellaCosta(exterior: T.Group, barcos: T.Group[], ancho = ANCHO_COSTA) {
+  const pixel = ancho / LADO;
   exterior.updateMatrixWorld(true);
   const datos = new Uint8Array(LADO * LADO * 2);
   const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
   const p = new T.Vector3(), q = new T.Vector3();
   const matriz = new T.Matrix4();
   function segmento(canal: number) {
-    const n = Math.max(1, Math.ceil(Math.hypot(p.x - q.x, p.z - q.z) * 2 / PIXEL));
+    const n = Math.max(1, Math.ceil(Math.hypot(p.x - q.x, p.z - q.z) * 2 / pixel));
     for (let i = 0; i <= n; i++) {
-      const x = Math.floor(T.MathUtils.lerp(p.x, q.x, i / n) / PIXEL + LADO / 2);
-      const z = Math.floor(T.MathUtils.lerp(p.z, q.z, i / n) / PIXEL + LADO / 2);
+      const x = Math.floor(T.MathUtils.lerp(p.x, q.x, i / n) / pixel + LADO / 2);
+      const z = Math.floor(T.MathUtils.lerp(p.z, q.z, i / n) / pixel + LADO / 2);
       if (x >= 0 && x < LADO && z >= 0 && z < LADO) datos[2 * (z * LADO + x) + canal] = 255;
     }
   }
@@ -49,7 +51,7 @@ export function huellaCosta(exterior: T.Group, barcos: T.Group[]) {
   }
   for (const o of exterior.children) if (o.visible) malla(o, 0);
   for (const barco of barcos) barco.traverseVisible(o => malla(o, 1));
-  extender(datos);
+  extender(datos, pixel);
   const mapa = new T.DataTexture(datos, LADO, LADO, T.RGFormat);
   mapa.minFilter = mapa.magFilter = T.LinearFilter;
   mapa.needsUpdate = true;
@@ -58,8 +60,8 @@ export function huellaCosta(exterior: T.Group, barcos: T.Group[]) {
 
 /** Dos barridos de distancia. Rojo para la costa, verde para los cascos.
  * Un único muestreo del mapa por fragmento con independencia del número de barcos. */
-function extender(datos: Uint8Array) {
-  const coste = Math.round(255 * PIXEL / ALCANCE);
+function extender(datos: Uint8Array, pixel: number) {
+  const coste = Math.round(255 * pixel / ALCANCE);
   const diagonal = Math.round(coste * Math.SQRT2);
   for (const sentido of [1, -1]) {
     const dx = 2 * sentido, dz = dx * LADO;
@@ -107,13 +109,14 @@ export const verticeAgua = `
 
 export const colorAgua = `
   uniform sampler2D tDiffuse, huella;
-  uniform float tiempo, oscuridad, costaZ;
+  uniform float tiempo, oscuridad, costaZ, anchoCosta;
   uniform vec2 orilla;
+  uniform float centroCosta;
   varying vec4 reflejado;
   varying vec3 pos;
   void main() {
     vec2 p = pos.xz;
-    vec2 uvCosta = p / ${ANCHO.toFixed(1)};
+    vec2 uvCosta = p / anchoCosta;
     float dentro = 1. - smoothstep(.44, .498, max(abs(uvCosta.x), abs(uvCosta.y)));
     vec2 cercania = texture2D(huella, uvCosta + .5).rg * dentro;
     float arena = cercania.r, casco = cercania.g;
@@ -147,7 +150,7 @@ export const colorAgua = `
     c = mix(c, mix(vec3(.87, .97, .87), vec3(.18, .35, .39), oscuridad), min(.88, espuma));
     float luz = exp(-abs(abs(p.x) - 3.) * 2.) * exp(-abs(p.y - 4.) * .48);
     c += vec3(.8, .38, .08) * luz * smoothstep(.45, 1., a) * oscuridad;
-    float bruma = smoothstep(25., 90., length(p)) * (1. - max(arena, casco));
+    float bruma = smoothstep(25., 90., length(p - vec2(centroCosta, 0.))) * (1. - max(arena, casco));
     c = mix(c, mix(vec3(.49, .75, .74), vec3(.04, .08, .16), oscuridad), bruma);
     gl_FragColor = vec4(c, 1.);
     #include <colorspace_fragment>

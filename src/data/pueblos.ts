@@ -1,7 +1,8 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, DIQUE, EJE, FAROLAS } from '../puerto/sitios/restinga-plano';
-import { RASTRO, RESTINGA, TRAMO } from './dialogos';
+import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
+import { GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -555,12 +556,9 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Cancha de La Caleta', x: 12.2, z: -6.5, texto: 'La cancha del barrio, junto al cruce donde aparcan los que bajan a bañarse.' },
     ],
   },
-  // El Hierro, municipio de La Frontera. El paseo litoral que une las piscinas de La Maceta con
-  // Las Puntas y la Punta Grande, trazado sobre OpenStreetMap y comprimido a lo largo del eje x:
-  // la carretera general discurre tierra adentro, el paseo va pegado al acantilado de lava y la
-  // ladera del Valle de El Golfo sube al norte. El mar queda al sur (+z).
+  // En las partidas v1 esta visita a Las Puntas se guarda como «frontera».
   frontera: {
-    nombre: 'La Frontera',
+    nombre: GOLFO.hotel,
     isla: 'el-hierro',
     municipio: 'La Frontera',
     poi: 'frontera',
@@ -570,41 +568,26 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       lava: true,
       sitio: 'frontera',
       estilo: 'blanca',
-      costa: 9,
-      foco: [0, 0],
-      palmeras: [
-        [-77, 0.5, 4.6],
-        [33, 0.8, 4.2],
-        [40, -1.2, 4.6],
-        [58, 0.8, 4.4],
-        [-12, 0.5, 4.4],
-      ],
-      suelos: [
-        { r: [-86, -1, 86, 5], y: 0.4 }, // paseo litoral y carretera general, de La Maceta a Punta Grande
-        { r: [-86, -3, -62, 8.5], y: 0.4 }, // explanada de La Maceta, con sus piscinas al sur
-        { r: [-62, 2.5, -54, 7.5], y: 0.4 }, // mirador Punta del Pozo
-        { r: [14, -1, 44, 5], y: 0.4 }, // plaza de Las Puntas
-        { r: [44, -2, 60, 5], y: 0.4 }, // plazoleta de la ermita
-        { r: [72, -1, 86, 9], y: 0.4 }, // Punta Grande
-      ],
-      vallas: [
-        [-85, 5, -77, 8.2], // piscina grande de La Maceta
-        [-74, 4.5, -66, 7.7], // piscina pequeña de La Maceta
-        [47, 1, 53, 4.5], // ermita de San Juan Bautista
-        [76, 2, 81, 4.5], // hotel Punta Grande
-        [81.6, 1.5, 84.6, 3.8], // su restaurante
-      ],
+      marAbierto: Math.PI,
+      foco: [72, 10],
+      bruma: [33, 99],
+      sinFaroles: true,
+      palmeras: [[40, 6.1, 4.4], [32, 5.7, 4.6], [60.2, 11.4, 4.7]],
+      suelos: GOLFO_FISICO.SUELOS,
+      vallas: GOLFO_FISICO.VALLAS,
     },
     salidas: {},
     casas: [],
-    inicio: { x: 18, z: 2 },
+    inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
-      { nombre: 'Piscinas de La Maceta', x: -80, z: 3, texto: 'Charcos de marea esculpidos en la lava, al borde mismo del océano. Con la pleamar, las olas saltan el pretil y renuevan el agua.' },
-      { nombre: 'Mirador Punta del Pozo', x: -58, z: 5, texto: 'Un saliente de lava sobre el mar, al norte de La Maceta. De aquí se ve la costa hasta Las Puntas y, al fondo, los Roques de Salmor.' },
-      { nombre: 'Paseo litoral', x: 0, z: 3, texto: 'El paseo que une La Maceta con Las Puntas: losas junto al acantilado, barandilla blanca y el mar batiendo abajo.' },
-      { nombre: 'Plaza de Las Puntas', x: 30, z: 1, texto: 'El corazón del barrio costero: casas encaladas, el supermercado y la parada de la guagua que recorre el Golfo.' },
-      { nombre: 'Ermita de San Juan Bautista', x: 50, z: 0.5, texto: 'La ermita moderna de Las Puntas, obra del arquitecto canario Alejandro Beautell: un triángulo blanco y austero, con la luz cenital cayendo sobre el presbiterio.' },
-      { nombre: 'Hotel Punta Grande', x: 78, z: 0.5, texto: 'El hotel más pequeño del mundo, según el Guinness: una casita de dos plantas sobre la punta, con el restaurante al lado y las olas batiendo en la roca.' },
+      { nombre: GOLFO.maceta, x: -80, z: 3, vista: 2.9, texto: GOLFO.agua },
+      { nombre: 'Mirador Punta del Pozo', x: -58, z: 5, texto: 'Un saliente de lava sobre el mar. Desde aquí se ve la costa hasta Las Puntas y, al fondo, los Roques de Salmor.' },
+      { nombre: GOLFO.paseo, x: 0, z: 3, texto: GOLFO.basalto },
+      { nombre: 'Plaza de Las Puntas', x: 30, z: 1, texto: 'El corazón del barrio costero, con casas encaladas y la parada de la guagua que recorre el Golfo.' },
+      { nombre: 'Ermita de San Juan Bautista', x: 50, z: 0.5, vista: 2.9, texto: 'La ermita moderna de Las Puntas, obra del arquitecto canario Alejandro Beautell. La luz cae desde arriba sobre el presbiterio.' },
+      { nombre: GOLFO.mirador, x: 77.3, z: 17.2, texto: GOLFO.camino, vista: -0.16 },
+      { nombre: GOLFO.pescante, x: 78, z: 0.5, texto: GOLFO.muelle, vista: 2.62, cartel: true },
+      { nombre: GOLFO.hotel, x: 80.4, z: 12.65, texto: GOLFO.escalera, vista: 0.47 },
     ],
   },
   // Gran Canaria, Vegueta. La plaza de Santa Ana girada 30° para que su eje corra de oeste a

@@ -238,9 +238,10 @@ export const VISITAS = {
     descripcion: 'Sube por las calles empinadas hasta la iglesia de la Concepción, entre casas encaladas y bruma.',
   },
   frontera: {
-    nombre: 'La Frontera', zona: 'La Frontera · El Hierro',
-    descripcion: 'Recorre el paseo litoral de La Maceta a Las Puntas: las piscinas de marea, la ermita de San Juan y el hotel más pequeño del mundo.',
-  },  'la-laguna': {
+    nombre: 'Hotel Puntagrande', zona: 'La Frontera · El Hierro',
+    descripcion: 'Ven al antiguo embarcadero de Las Puntas y sigue la costa de El Golfo hasta las piscinas de La Maceta.',
+  },
+  'la-laguna': {
     nombre: 'San Cristóbal de La Laguna', zona: 'Casco histórico · Tenerife',
     descripcion: 'Recorre La Carrera desde la plaza del Adelantado hasta la torre de la Concepción, entre casas de colores y balcones de madera.',
   },
@@ -659,6 +660,23 @@ export const CUADERNO = {
     'agua-jameos': 'Agua de los Jameos',
     'fragmento-petroglifo': 'Fragmento de petroglifo',
   } as Record<string, string>,
+};
+
+export const GOLFO = {
+  hotel: 'Hotel Puntagrande',
+  rotulo: 'HOTEL',
+  escalera: 'Estás al pie del que fue el hotel más pequeño del mundo. En 1884 se levantó aquí un almacén que también sirvió de aduana. ¿Te imaginas descargar un barco con estas olas?',
+  pescante: 'El pescante',
+  muelle: 'En 1908 instalaron aquí un pescante como este. Las falúas, unas barcas pequeñas, traían la carga de los barcos fondeados. El pescante la subía al muelle.',
+  letrero: 'LA FRONTERA',
+  aMaceta: 'La Maceta',
+  aPuntas: 'Las Puntas',
+  mirador: 'Mirador de Puntagrande',
+  camino: 'La escalera del hotel queda al final del istmo. Sigue el sendero con el mar a tu derecha para llegar a los charcos de La Maceta.',
+  maceta: 'Piscinas de La Maceta',
+  agua: 'El mar llena los charcos entre las coladas. Mira cómo cambia el agua al pasar la espuma por encima del borde.',
+  paseo: 'Sendero litoral',
+  basalto: 'Las olas abren huecos en la lava. Las puntas de roca que resisten el oleaje dibujan este borde de sierra.',
 };
 
 export const RESTINGA = {

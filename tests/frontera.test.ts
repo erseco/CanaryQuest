@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { GOLFO } from '../src/data/dialogos';
+import { cotaGolfo } from '../src/puerto/sitios/escarpe';
 import { PUEBLOS } from '../src/data/pueblos';
 import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
 
@@ -31,5 +33,43 @@ describe('La Frontera (El Hierro)', () => {
     // El recorrido avanza de La Maceta al hotel: los rincones quedan en orden a lo largo del eje x.
     const xs = rincones.map((r) => r.x);
     expect(xs).toEqual([...xs].sort((a, b) => a - b));
+  });
+});
+
+describe('Las Puntas y el embarcadero', () => {
+  const rincon = (nombre: string) => PUEBLOS.frontera.rincones.find(r => r.nombre === nombre)!;
+
+  it('el hotel queda entre dos ensenadas y se rodea por el pasillo lateral', () => {
+    const hotel = rincon(GOLFO.hotel), grua = rincon(GOLFO.pescante);
+    expect(PUEBLOS.frontera.nombre).toBe(GOLFO.hotel);
+    expect(Math.hypot(inicio('frontera').x - hotel.x, inicio('frontera').z - hotel.z)).toBeLessThan(7);
+    for (const x of [72, 89]) {
+      expect(cotaGolfo(x, 6)).toBeLessThan(-1);
+      expect(pisa(x, 6)).toBe(false);
+    }
+    expect(pisa(80, 11)).toBe(false);
+    expect(pisa(84, 5)).toBe(true);
+    for (const [a, b] of [[hotel, grua], [grua, hotel]]) {
+      const ruta = rutaPuerto(a, b, 'frontera');
+      expect(ruta.at(-1)).toEqual(b);
+      expect(ruta.some(p => p.x > 83.44)).toBe(true);
+    }
+  });
+
+  it('se puede hacer el recorrido de ida y vuelta hasta las piscinas sin cortar por el agua', () => {
+    const hotel = rincon(GOLFO.hotel), charcos = rincon(GOLFO.maceta);
+    for (const [a, b] of [[hotel, charcos], [charcos, hotel]]) {
+      const ruta = rutaPuerto(a, b, 'frontera');
+      expect(ruta.at(-1)).toEqual(b);
+      let origen: { x: number; z: number } = a;
+      for (const p of ruta) {
+        const n = Math.ceil(12 * Math.hypot(p.x - origen.x, p.z - origen.z));
+        for (let i = 1; i < n; i++) {
+          const x = origen.x + (p.x - origen.x) * i / n, z = origen.z + (p.z - origen.z) * i / n;
+          if (!pisa(x, z)) throw new Error(`Tramo fuera del sendero en (${x}, ${z})`);
+        }
+        origen = p;
+      }
+    }
   });
 });

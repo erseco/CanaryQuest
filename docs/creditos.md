@@ -902,3 +902,19 @@ y el [panorama de Felipe Lorenzo en el solárium](https://www.google.com/maps/@?
 No se incluyen imágenes de Google en el juego. Información del
 [Cabildo sobre las piscinas](https://elhierro.travel/piscinas-naturales/el-hierro/piscinas-de-la-caleta/)
 y del [Ayuntamiento de Valverde sobre las mejoras del recinto](https://aytovalverde.org/ayuntamiento-valverde-renueva-mejora-las-piscinas-la-caleta-entorno/).
+
+## Las Puntas y la costa de El Golfo
+
+El exterior de piedra del Hotel Puntagrande, las escotillas, el rótulo, el
+muelle, las letras, los roques y la panorámica del escarpe son modelos y
+texturas originales de CanaryQuest (GPL-3.0). La escala y el trazado se
+adaptaron a la marcha. El pescante se representa en su época de uso.
+
+- [Decreto 170/2018, historia del embarcadero y del edificio](https://www.gobiernodecanarias.org/boc/2018/238/016.html)
+  y [Punta Grande, Turismo de El Hierro](https://elhierro.travel/lugares-con-encanto/el-hierro/punta-grande/).
+  El juego evoca el récord histórico. [Guinness registra otro establecimiento](https://www.guinnessworldrecords.com/world-records/smallest-hotel).
+- [Ubicación de la punta, Meridiano](https://www.meridianosau.es/ruta-de-la-serie-temporadas/hotel-punta-grande-la-frontera-t1/)
+  y [letras del mirador, Ayuntamiento de La Frontera](https://www.aytofrontera.org/noticias/turismo/la-frontera-renueva-sus-letras-gigantes-con-un-diseno-mas-resistente-y-sostenible-en-el-mirador-de-puntagrande.html).
+- Referencias visuales de las ensenadas en [Google Maps](https://www.google.com/maps/@27.79722,-17.99228,190m/data=!3m1!1e3)
+  y de la [aproximación por el istmo en Street View, julio de 2012](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7969791,-17.991774&heading=299&pitch=2).
+  No se incorporan imágenes ni modelos de Google al juego.

@@ -29,6 +29,11 @@
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
   sentidos. Desde el vial inferior se ven los barquitos de papel.
+- **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
+  la clave `frontera`. Se toca su fachada para llegar a la escalera o la
+  señal para caminar hasta La Maceta. El paso lateral conduce al pescante.
+  El horizonte, la bruma y las sombras siguen al viajero por El Golfo.
+  Ida, vuelta y selección táctil simuladas en cuatro formatos.
 
 ## Navegación, costa y comprobaciones
 
@@ -54,7 +59,8 @@
 
 ## Prioridades
 
-- Conectar el Hotel Punta Grande de Las Puntas con las piscinas de La Maceta.
+- Dar al sendero de Las Puntas sus miradores, pasarelas y coladas.
+  Completar los tres vasos de La Maceta y la maniobra del pescante.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
