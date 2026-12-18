@@ -2,7 +2,7 @@ import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
-import { GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
+import { CALETA, GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -560,6 +560,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     rincones: [
       { nombre: 'Piscinas de La Caleta', x: 5.6, z: 15.6, texto: 'Tres vasos de agua de mar sobre la lava. Con la pleamar las olas saltan el muro y se forma una cascada.' },
       { nombre: 'Mirador de las piscinas', x: 11.6, z: 4, texto: 'Desde la azotea de la caseta redonda se ven los tres vasos sobre la lava, la carretera de curvas y la rompiente del este.' },
+      { ...CALETA.horno, x: -7.985, z: -0.98, vista: -2.4675 },
       { nombre: 'Solárium de las jardineras', x: -11.7, z: 9.4, texto: 'Cuatro jardineras redondas, tres de picón negro y una de tierra, entre parterres de tabaibas y verodes.' },
       { nombre: 'Escalera al mar', x: -6.6, z: 22.2, texto: 'Unos peldaños bajan desde la plataforma directos al océano. Solo para los días de mar en calma.' },
       { nombre: 'Camino de la costa', x: 38, z: 5.2, texto: 'En las rocas de esta costa los bimbaches grabaron letreros líbico-bereberes; muchos acabaron hechos grava para la carretera en 1920.' },

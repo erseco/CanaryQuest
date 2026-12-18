@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
 import { terreno } from './terreno';
 import { aparcar } from './coches';
+import { calleDelHorno, solarPedregoso } from './el-horno';
 import { lajasDeCosta } from './lajas';
 import { piscinas } from './piscinas';
 import { losaPlana } from './vasos';
@@ -104,7 +105,7 @@ export function trazarCaleta(t: Taller): Sitio {
   };
   const lava = tenido(basalto, '#4d4a4c'),
     losas = tenido(cal, '#b4b8bd'),
-    asfalto = tenido(cal, '#55524f'),
+    asfalto = tenido(cal, '#596c8a'),
     muroBlanco = tenido(cal, '#ffffff'),
     muroOcre = tenido(cal, '#e3ad6a');
   muroBlanco.color.setRGB(1.45, 1.45, 1.5);
@@ -132,7 +133,14 @@ export function trazarCaleta(t: Taller): Sitio {
     }
     return y;
   };
-  const altura = terreno(t, 'la-caleta', [-62, -62, 62, 54], ladera, lava, 1.5, undefined, vaciarVasos);
+  const picon = tenido(basalto, '#ffffff');
+  picon.vertexColors = true;
+  const rocaAzul = new T.Color('#504e5b'), tierra = new T.Color('#9c826c');
+  const estrato = (x: number, y: number, z: number) => {
+    const bancos = Math.sin(2.16 * y + x * 0.35) + 0.79 * Math.cos(0.79 * z);
+    return rocaAzul.clone().lerp(tierra, suave(1.05, 7.83, y + 0.54 * bancos));
+  };
+  const altura = terreno(t, 'la-caleta', [-62, -62, 62, 54], ladera, picon, 1.5, estrato, vaciarVasos);
   /** Altura más baja bajo un rectángulo: donde apoya una casa en la pendiente. */
   const apoyo = (x: number, z: number, w: number, d: number) =>
     Math.min(...[-0.5, 0.5].flatMap((i) => [-0.5, 0.5].map((j) => altura(x + i * w, z + j * d))), altura(x, z));
@@ -318,19 +326,22 @@ export function trazarCaleta(t: Taller): Sitio {
   function cinta(camino: Paso[], ancho: number, material: T.MeshStandardMaterial, alto = 0.05, escala = 4) {
     const v: number[] = [];
     const puntos = muestrear(camino, 0.8);
-    const borde = (p: (typeof puntos)[number], lado: number, dy: number) => [
-      p.x - p.dz * lado * ancho,
-      p.y + alto + dy,
-      p.z + p.dx * lado * ancho,
-    ];
+    const borde = (p: (typeof puntos)[number], lado: number, dy: number) => {
+      const x = p.x - p.dz * lado * ancho, z = p.z + p.dx * lado * ancho;
+      const cruce = camino === carretera && lado > 0 && x > 13.72 && z > -19.5;
+      const y = cruce ? Math.min(p.y, 4.55 - (z + 19.5) / 11) : p.y;
+      return [x, y + alto + dy, z];
+    };
     for (let i = 1; i < puntos.length; i++) {
       const a = puntos[i - 1],
         b = puntos[i];
       const [al, ar, bl, br] = [borde(a, -1, 0), borde(a, 1, 0), borde(b, -1, 0), borde(b, 1, 0)];
-      v.push(...al, ...bl, ...ar, ...ar, ...bl, ...br);
+      // En XZ, el cruce entre la normal lateral y la tangente mira hacia +Y.
+      v.push(...al, ...ar, ...bl, ...ar, ...br, ...bl);
       for (const lado of [-1, 1]) {
         const [a0, b0, a1, b1] = [borde(a, lado, 0), borde(b, lado, 0), borde(a, lado, -0.6), borde(b, lado, -0.6)];
-        v.push(...a0, ...a1, ...b0, ...b0, ...a1, ...b1);
+        if (lado === 1) v.push(...a0, ...a1, ...b0, ...b0, ...a1, ...b1);
+        else v.push(...a0, ...b0, ...a1, ...b0, ...b1, ...a1);
       }
     }
     const geo = new T.BufferGeometry();
@@ -353,13 +364,20 @@ export function trazarCaleta(t: Taller): Sitio {
     }
   }
   const carretera = [...CARRETERA_OESTE, ...DIAGONAL.slice(1), ...CARRETERA_NORTE.slice(1)];
-  const via = cinta(carretera, 1.9, asfalto);
-  cinta(RAMAL, 2, asfalto);
+  const via = cinta(carretera, 2.4, asfalto, 0.036);
+  const horno = muestrear(DIAGONAL, 0.534);
+  calleDelHorno(t, horno);
+  solarPedregoso(t, horno, altura);
+  // El ramal se funde con la diagonal. Enterrar la esquina alta
+  // que antes sobresalía por encima del carril de bajada.
+  cinta([[16, -19.5, 4.449], ...RAMAL.slice(1)], 2, asfalto);
   cinta(CALLE_ESTE, 1.5, asfalto);
   // Muretes blancos a los dos lados de la serpentina, como en la ortofoto, abiertos en los cruces.
   const cruces: Punto[] = [[16.5, -19.5], [18, -21.5], [14, -18.6]];
-  pretil(carretera, 2, -1, 0.35, '#efeae0', cruces);
-  pretil(carretera, 2, 1, 0.5, '#f4f0e6', [...cruces, [-19, 7], [-17.5, 5.6]]);
+  for (const tramo of [CARRETERA_OESTE, CARRETERA_NORTE]) {
+    pretil(tramo, 2.4, -1, 0.35, '#efeae0', cruces);
+    pretil(tramo, 2.4, 1, 0.5, '#f4f0e6', [...cruces, [-19, 7], [-20.72, 8.53]]);
+  }
   pretil(CALLE_ESTE, 1.6, -1, 0.15, '#e4ded3');
   pretil(CALLE_ESTE, 1.6, 1, 0.15, '#e4ded3');
   // Raya discontinua en el eje de la carretera del pueblo.
@@ -375,7 +393,7 @@ export function trazarCaleta(t: Taller): Sitio {
   }
   // Farolas del lado del mar, cada tanto a lo largo de la carretera, y en la calle del este.
   muestrear(carretera, 7).forEach((p, i) => {
-    if (i % 2 === 0 && p.z > -40) farola(p.x - p.dz * 2.45, p.z + p.dx * 2.45);
+    if (i % 2 === 0 && p.z > -40 && (p.x < -22 || p.z < -23)) farola(p.x - p.dz * 2.633, p.z + p.dx * 2.633);
   });
   for (const [x, z] of [
     [32, -1.7],
@@ -389,19 +407,25 @@ export function trazarCaleta(t: Taller): Sitio {
   }
   // Coches aparcados en la diagonal, del lado de la montaña, y a los dos lados del ramal.
   muestrear(DIAGONAL, 2.6).forEach((p, i) => {
-    if (i === 0 || i > 14 || i === 6) return;
-    coche(p.x + p.dz * 1.85, p.z - p.dx * 1.85, Math.atan2(p.dx, p.dz), p.y, i % 4 === 1);
+    if (i === 0 || i > 14 || [3, 6, 9, 10, 13].includes(i)) return;
+    coche(p.x + p.dz * 1.782, p.z - p.dx * 1.782, Math.atan2(p.dx, p.dz), p.y + 0.044, i % 4 === 1);
   });
   muestrear(RAMAL, 2.4).forEach((p, i) => {
-    if (i < 1 || i > 6) return;
-    for (const lado of i % 2 ? [-1, 1] : [1]) coche(p.x - p.dz * lado * 1.65, p.z + p.dx * lado * 1.65, Math.atan2(p.dx, p.dz), p.y);
+    if (i < 2 || i > 6) return;
+    for (const lado of i % 2 ? [-1, 1] : [1]) {
+      if (lado === 1 && p.z > -8.7) continue; // El acceso a la cancha queda libre.
+      coche(p.x - p.dz * lado * 1.73, p.z + p.dx * lado * 1.73, Math.atan2(p.dx, p.dz), p.y + 0.045);
+    }
   });
   for (const [x, z] of APARCADOS) coche(x, z, 0, 1.9);
   coche(-41.6, -3.6, 0.5);
   coche(21.3, -29, 0.3);
   coche(34, 0.2, Math.PI / 2 + 0.2);
   // Aparcamiento y escalinata al solárium.
-  pieza(caja, '#6a6662', -18.75, 1.85, 8.6, 5.5, 0.1, 2.8);
+  pieza(caja, '#646970', -18.75, 1.819, 8.61, 5.63, 0.164, 2.89);
+  pieza(caja, '#d7c4a4', -17.5, 1.82, 6.431, 2.376, 0.282, 2.276, Math.atan2(0.135, 2.05));
+  for (let k = 0; k < 5; k++)
+    pieza(caja, '#f6f0dc', -18.313 + k * 0.417, 1.923, 8.636, 0.181, 0.044, 2.458);
   for (let k = 0; k < 8; k++) {
     const x = -16 + (k + 0.5) * (3.4 / 8),
       y = 1.9 + (ALTA - 1.9) * ((k + 0.5) / 8);
@@ -537,6 +561,10 @@ export function trazarCaleta(t: Taller): Sitio {
       z = -45 + azar() * 70,
       y = altura(x, z);
     if (y < 0.3 || (x > -14 && x < 16 && z > -2 && z < 24)) continue;
+    if (cerca(x, z, carretera)[0] < 3.42 || cerca(x, z, RAMAL)[0] < 2.64 ||
+      cerca(x, z, CALLE_ESTE)[0] < 2.69 || cerca(x, z, SENDA)[0] < 1.54 ||
+      cerca(x, z, ACCESO)[0] < 1.5 || cerca(x, z, ORILLA)[0] < 1.61 ||
+      (x > 8 && x < 16 && z > -10 && z < -3)) continue;
     if (i % 4 === 0) cardon(x, y, z, 0.9 + azar() * 0.8);
     else tabaiba(x, y, z, 0.3 + azar() * 0.25);
   }

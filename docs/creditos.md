@@ -1049,3 +1049,12 @@ No se incluyen fotos, teselas ni modelos de Google.
 - Naira, vestuario, cámara, animales, entorno, luz submarina, animación y
   copias en relieve son creaciones originales del proyecto (GPL-3.0).
   Las fotos se reconstruyen dentro del juego a partir de la partida.
+
+### La Caleta · calle El Horno
+
+La [vista de Street View de junio de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8007961,-17.8879363&heading=208&pitch=-25)
+sirvió de referencia para los perfiles de las luminarias negras, la
+baranda, el pavimento, la pintura vial y la vegetación del solar sobre
+la acera. La carretera conserva la base PNOA. Se adaptan las pendientes,
+las plazas de aparcamiento y el paso de cebra para unir los dos recorridos.
+Materiales, piezas de las farolas, piedras y hojas en roseta originales (GPL-3.0).

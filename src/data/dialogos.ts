@@ -892,3 +892,10 @@ export const FOTOSUB = {
   foto: (i: number, total: number) => `Foto ${i} de ${total}`,
   cuenta: (n: number) => `${n} de 3`,
 };
+
+export const CALETA = {
+  horno: {
+    nombre: 'Calle El Horno',
+    texto: 'Mira hacia el mar desde la baranda. ¿Distingues los tres vasos a dos alturas? Sigue la acera cuesta abajo y baja por la escalera hasta las cuatro jardineras.',
+  },
+};

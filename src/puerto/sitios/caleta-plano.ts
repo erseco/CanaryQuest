@@ -60,6 +60,14 @@ export const DIAGONAL: Paso[] = [
   [-20, 6, 1.95], [-16, 3.3, 2.1], [-12, 0.2, 2.4], [-6, -4.3, 2.9], [0, -9.8, 3.35], [6, -14, 3.8],
   [12, -17.5, 4.25], [16, -19.5, 4.55],
 ];
+/** Acera de El Horno, desplazada hacia el mar respecto al carril.
+ * En el cruce termina antes de las plazas del ramal de la cancha. */
+export const ACERA: Paso[] = DIAGONAL.slice(0, -1).map(([x, z, y], i) => {
+  const antes = DIAGONAL[Math.max(0, i - 1)], despues = DIAGONAL[i + 1];
+  const dx = despues[0] - antes[0], dz = despues[1] - antes[1];
+  const k = 1.23 / Math.hypot(dx, dz);
+  return [x - dz * k, z + dx * k, y + 0.06];
+});
 /** Del cruce sigue hacia el pueblo, al norte. */
 export const CARRETERA_NORTE: Paso[] = [
   [16, -19.5, 4.55], [18.5, -23, 4.95], [20.5, -27, 5.45], [22, -31, 6], [23.5, -38, 7.4], [25, -46, 9.2],
@@ -134,7 +142,11 @@ export const SUELOS: Suelo[] = [
   llano(-10.5, 14.6, 6, 18, BAJA),
   llano(-9.4, 18, 1.5, 21, BAJA),
   llano(-8.6, 21, -2.5, 22.6, BAJA),
-  ...tira(DIAGONAL, 1, 1.2),
+  // Descansillo entre los coches y el primer peldaño. Une la calle
+  // y el solárium sin obligar a dar la vuelta por la playa.
+  rampa([-18.62, 5.42, -16.38, 7.47], 2.035, 1.9),
+  ...tira(DIAGONAL, 0.87, 0.44),
+  ...tira(ACERA, 0.91, 0.43),
   ...tira(RAMAL, 1),
   ...tira(CALLE_ESTE, 1, 2),
   ...tira(ACCESO, 0.7),
@@ -146,6 +158,7 @@ export const SUELOS: Suelo[] = [
 export const VALLAS: Rect[] = [
   ...VASOS.flatMap((v) => franjas(v)),
   ...PARTERRES,
+  [-12.66, 3.31, -11.811, 3.95], // muro de contención de la calle El Horno
   ...JARDINERAS.map(([x, z, r]): Rect => [x - r + 0.1, z - r + 0.1, x + r - 0.1, z + r - 0.1]),
   ...APARCADOS.map(([x, z]): Rect => [x - 0.5, z - 1, x + 0.5, z + 1]),
 ];

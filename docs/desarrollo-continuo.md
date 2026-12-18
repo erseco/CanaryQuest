@@ -25,6 +25,9 @@
   al empedrado del solárium. Dos golpes de ola rompen en el pretil, salvo
   con movimiento reducido. Se verificaron 881 puntos mediante rayos y se
   protegieron las aristas donde el viajero podía pisar el agua.
+  El Horno conecta por la acera y el paso de cebra con el aparcamiento.
+  La vista hacia el mar reúne los tres vasos. Comprobados 106.408 puntos
+  en la calle y la subida táctil desde el solárium en cuatro formatos.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
@@ -102,7 +105,7 @@
 
 ## Prioridades
 
-- Afinar el paseo alto de La Caleta y observar las aves entre las piedras.
+- Seguir el paseo bajo de La Caleta y observar las aves entre las piedras.
   Contrastar la costa, la piscina natural y el caserío de El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

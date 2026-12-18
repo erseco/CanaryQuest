@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Group } from 'three';
-import { transitable } from '../src/puerto/paseo';
-import { pulsoCaleta, VASOS } from '../src/puerto/sitios/caleta-plano';
+import { alturaPaseo, rutaPuerto, transitable } from '../src/puerto/paseo';
+import { ACERA, pulsoCaleta, VASOS } from '../src/puerto/sitios/caleta-plano';
 import { pleamar } from '../src/puerto/sitios/pleamar';
 
 describe('Piscinas de La Caleta', () => {
@@ -20,6 +20,24 @@ describe('Piscinas de La Caleta', () => {
   it('deja libre el camino entre el pretil y los vasos a ambas alturas', () => {
     for (const [x, z] of [[6.2, 10.5], [5.6, 15.6], [9.1, 8.5], [-4.1, 17.5], [3, 10]]) {
       expect(transitable(x, z, 'la-caleta')).toBe(true);
+    }
+  });
+
+  it('une El Horno a la escalinata por el paso de cebra en ambos sentidos', () => {
+    const inicio = { x: -17.7, z: 8.5 }, final = { x: -16, z: 3.3 };
+    for (const [a, b] of [[inicio, final], [final, inicio]]) {
+      const ruta = rutaPuerto(a, b, 'la-caleta');
+      expect(ruta.at(-1)).toMatchObject(b);
+      let anterior = a, metros = 0;
+      for (const p of ruta) {
+        metros += Math.hypot(p.x - anterior.x, p.z - anterior.z);
+        anterior = p;
+      }
+      expect(metros).toBeLessThan(7);
+    }
+    for (const [x, z, y] of ACERA) {
+      expect(transitable(x, z, 'la-caleta')).toBe(true);
+      expect(Math.abs(alturaPaseo(x, z, 'la-caleta') - y)).toBeLessThan(0.13);
     }
   });
 
