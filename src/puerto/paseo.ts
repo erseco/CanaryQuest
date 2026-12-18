@@ -175,7 +175,10 @@ type Vector = PuntoPuerto & { y: number };
 
 /** Primera superficie bajo el puntero. Dirección unitaria en coordenadas del mundo.
  * Una pasarela solapada tiene la misma prioridad que al caminar por ella. */
-export function tocarPaseo(origen: Vector, dir: Vector, pueblo: Pueblo, alcance: number) {
+export function tocarPaseo(
+  origen: Vector, dir: Vector, pueblo: Pueblo, alcance: number,
+  recortado?: (x: number, y: number, z: number) => boolean,
+) {
   const { suelos, cota } = PUEBLOS[pueblo].plano;
   let distancia = alcance;
   let punto: (PuntoPuerto & { distancia: number }) | undefined;
@@ -184,6 +187,8 @@ export function tocarPaseo(origen: Vector, dir: Vector, pueblo: Pueblo, alcance:
     const x = origen.x + t * dir.x, z = origen.z + t * dir.z;
     if (!dentro(r, x, z, MARGEN_SUELO)) return;
     if (Math.abs(origen.y + t * dir.y - alturaPaseo(x, z, pueblo)) > 0.001) return;
+    // El peldaño que se ha recortado para ver al viajero tampoco recoge el toque.
+    if (recortado?.(x, origen.y + t * dir.y, z)) return;
     distancia = t;
     punto = { x, z, distancia };
   };

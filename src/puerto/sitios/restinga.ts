@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { espaldon } from './espaldon';
 import { lajiales } from './malpaisRestinga';
 import type { Sitio, Taller } from '../maqueta';
 
@@ -11,7 +12,7 @@ import type { Sitio, Taller } from '../maqueta';
  */
 export function trazarRestinga(t: Taller): Sitio {
   const { pieza, superficie, casa, farol, maceta, azar, ventanas, blanco, madera } = t;
-  const { caja, esfera, poste, piramide } = t.formas;
+  const { caja, esfera, poste } = t.formas;
   const { cal, adoquin, basalto } = t.materiales;
   const tenido = (base: T.MeshStandardMaterial, color: string) => {
     const m = base.clone();
@@ -125,42 +126,32 @@ export function trazarRestinga(t: Taller): Sitio {
   pieza(caja, '#6f6862', 6.5, -0.76, 28.2, 61, 1.35, 4.4);
   superficie(caja, asfalto, 6.5, -0.09, 28, 61, 0.18, 4, 5);
   pieza(caja, '#c9c2b5', 6.5, 0.02, 26.12, 61, 0.1, 0.3);
-  pieza(caja, '#cfc8bb', 6.5, 1.25, 30.4, 61, 2.5, 0.8);
-  pieza(caja, '#e2dccf', 6.5, 2.55, 30.4, 61, 0.12, 1);
-  for (let x = -22; x <= 36; x += 4.5) pieza(caja, '#c4bdb0', x, 0.9, 29.9, 0.4, 1.8, 0.5);
+  const frenteDique = espaldon(t);
   for (let x = -21; x <= 34; x += 6) {
     pieza(poste, '#5a4a3f', x, 0.2, 26.45, 0.22, 0.42, 0.22);
     pieza(poste, '#2b2b2b', x, 0.4, 26.45, 0.28, 0.05, 0.28);
   }
-  for (const x of [-17.5, -12.4, -7.3]) {
-    pieza(caja, '#eeebe4', x, 0.62, 29.35, 4.2, 1.2, 0.9);
-    pieza(caja, azul, x, 0.62, 28.88, 4.2, 0.18, 0.03);
-  }
-  // Morro del dique, con su baliza verde.
-  pieza(poste, '#6f6862', -24, -0.72, 28.2, 7, 1.5, 7);
-  pieza(poste, '#6a6663', -24, 0.03, 28.2, 6.6, 0.1, 6.6);
-  for (let j = 0; j < 4; j++)
-    pieza(poste, j % 2 ? blanco : '#2e8b57', -25.2, 0.45 + j * 0.7, 28.2, 0.9 - j * 0.08, 0.7, 0.9 - j * 0.08);
-  ventanas.push([-25.2, 3.3, 28.2, 0.36, 0.44, 0.36]);
-  pieza(piramide, '#2e8b57', -25.2, 3.75, 28.2, 0.4, 0.42, 0.4, 0, Math.PI / 4);
+  // El giro bajo la baliza comunica el asfalto con la escalera de poniente.
+  pieza(poste, '#6f6862', -24, -0.75, 28.2, 7.4, 1.47, 7.4);
+  pieza(poste, '#6a6663', -24, -0.029, 28.2, 7.33, 0.074, 7.33);
   for (let i = 0; i < 360; i++) {
     // Los primeros rodean el morro; el resto se apila contra el muro, más bajos mar adentro.
     let x: number, z: number, lejos: number;
     if (i < 80) {
       const a = Math.PI * (0.5 + azar()),
-        r = 3.7 + azar() * 3;
+        r = 4.52 + azar() * 2.58;
       x = -24 + Math.cos(a) * r;
       z = 28.2 + Math.sin(a) * r;
-      lejos = r - 3.7;
+      lejos = r - 4.52;
     } else {
       x = -24 + azar() * 62;
       lejos = azar() * 4;
-      z = 31 + lejos;
+      z = 32.4 + lejos;
     }
     const s = 0.75 + azar() * 0.55;
     pieza(
       caja,
-      ['#4a4744', '#5b5753', '#3e3b39'][i % 3],
+      ['#646265', '#747176', '#54535a'][i % 3],
       x,
       0.75 - lejos * 0.42 + azar() * 0.3,
       z,
@@ -197,5 +188,6 @@ export function trazarRestinga(t: Taller): Sitio {
       [0, 8.5, 24.3, Math.PI / 2],
     ],
     enSeco,
+    recortables: [frenteDique],
   };
 }

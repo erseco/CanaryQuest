@@ -660,3 +660,14 @@ export const CUADERNO = {
     'fragmento-petroglifo': 'Fragmento de petroglifo',
   } as Record<string, string>,
 };
+
+export const RESTINGA = {
+  paseo: {
+    nombre: 'Paseo alto del dique',
+    texto: 'Desde aquí se ve cómo el dique resguarda a las barcas. Al otro lado de la bocana, el mar se abre hacia el sur.',
+  },
+  papel: {
+    nombre: 'Barquitos de papel',
+    texto: '¡Una flota de papel sobre el basalto! Mira las proas. ¿Has visto cómo se enroscan las olas bajo los barcos?',
+  },
+};

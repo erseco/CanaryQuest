@@ -102,6 +102,12 @@ La carta sitúa el puerto en las coordenadas redondeadas de la
 (© Instituto Geográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)).
 La llegada al paseo usa el plano del juego.
 
+Para el paseo alto, la baliza y el friso se consultaron la
+[descripción de la intervención en el espaldón](https://www.eldiario.es/canariasahora/politica/inaugurada-remodelacion-balizamiento-restinga-hierro_1_5356957.html)
+y la [vista desde la zona de servicio](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6393965,-17.979313&heading=187&pitch=11).
+La interpretación en relieve y los volúmenes del juego son originales
+(GPL-3.0). La posición de ambas escaleras se adaptó al circuito jugable.
+
 - [Ficha de campo del IGN en Orchilla](https://www.ign.es/web/resources/gravimetria/absoluta/HIER_FARO.pdf) y [descripción del faro en CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Faro_de_Orchilla).
 - [Ficha y visita panorámica del puerto de La Restinga, Puertos Canarios](https://puertoscanarios.es/project/la-restinga/).
 - [Monumento al Meridiano Cero, El Hierro Travel](https://elhierro.travel/en/what-to-do/monumento-al-meridiano-cero) y [Embarcadero del Faro de Orchilla, Hello Canary Islands](https://www.hellocanaryislands.com/natural-pools/el-hierro/embarcadero-del-faro-de-orchilla/).

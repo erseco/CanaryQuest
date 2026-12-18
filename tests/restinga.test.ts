@@ -4,6 +4,8 @@ import { SITIOS } from '../src/atlas/carta';
 import { puntoCarta } from '../src/data/islas';
 import { PUEBLOS } from '../src/data/pueblos';
 import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
+import { alturaPaseo, inicio, rutaPuerto, tocarPaseo, transitable } from '../src/puerto/paseo';
+import { CORONA, EJE } from '../src/puerto/sitios/restinga-plano';
 import { cotaRestinga } from '../src/puerto/sitios/malpaisRestinga';
 
 const puerto = PUEBLOS['la-restinga'];
@@ -35,5 +37,33 @@ describe('La Restinga vista desde el dique', () => {
       expect(pico.y).toBeGreaterThan(0.4);
       expect(pos.clone().project(camara).y).toBeGreaterThan(-0.45);
     }
+  });
+});
+
+describe('Paseo del espaldón', () => {
+  const id = 'la-restinga';
+  it('sube por cualquiera de los dos pies y mantiene el camino de servicio', () => {
+    const arriba = { x: 6, z: EJE };
+    expect(alturaPaseo(arriba.x, arriba.z, id)).toBeCloseTo(CORONA);
+    for (const x of [-19, 31]) {
+      expect(alturaPaseo(x, EJE, id)).toBeCloseTo(CORONA / 2);
+      expect(alturaPaseo(x, 28, id)).toBe(0);
+      expect(transitable(x, 29.2, id)).toBe(false);
+    }
+    for (const x of [-23, 35]) {
+      const ruta = rutaPuerto({ x, z: 28 }, arriba, id);
+      expect(ruta.at(-1)).toEqual(arriba);
+      expect(ruta.some(p => p.z >= 29.9 && Math.abs(p.x - x) <= 1.1)).toBe(true);
+    }
+    for (const p of puerto.rincones) expect(rutaPuerto(inicio(id), p, id).at(-1)).toEqual(p);
+  });
+
+  it('atraviesa un peldaño oculto al pulsar en la calzada que se ve detrás', () => {
+    const origen = new Vector3(-19, 5, 38), fin = new Vector3(-19, 0, 28);
+    const dir = fin.clone().sub(origen).normalize();
+    const escalon = tocarPaseo(origen, dir, id, 100);
+    expect(escalon?.z).toBeCloseTo(30.44);
+    const calzada = tocarPaseo(origen, dir, id, 100, (_x, y) => y > 1);
+    expect(calzada?.z).toBeCloseTo(28);
   });
 });

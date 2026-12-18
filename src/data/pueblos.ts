@@ -1,6 +1,7 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
-import { RASTRO, TRAMO } from './dialogos';
+import { BALIZA, DIQUE, EJE, FAROLAS } from '../puerto/sitios/restinga-plano';
+import { RASTRO, RESTINGA, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -385,9 +386,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-3.5, 12.5, 0.6, 13.5], y: -0.6 }, // su brazo
         { r: [-19, 3.4, -17, 17.6] }, // muelle viejo
         { r: [13, -3.1, 36.5, 26.3] }, // explanada del puerto
-        { r: [-26.5, 26.3, 36.5, 28.7] }, // dique rompeolas, hasta las casetas del muro
+        ...DIQUE,
       ],
       vallas: [
+        [BALIZA.x - 0.9, BALIZA.z - 0.95, BALIZA.x + 0.9, BALIZA.z + 0.95],
+        ...FAROLAS.map((x): [number, number, number, number] => [x - 0.27, 28.41, x + 0.27, 29.15]),
         [19.5, 3, 34.5, 14.5], // varadero
         [23.8, 16.3, 34.2, 21.7], // nave de la cofradía
       ],
@@ -409,6 +412,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Pantalán', x: 1.2, z: 18.6, texto: 'Las barcas de pesca y las zodiacs de los buceadores se mecen amarradas a los dos lados.' },
       { nombre: 'Muelle viejo', x: -18, z: 16.6, texto: 'El primer abrigo que tuvo el pueblo, antes de que levantaran el dique.' },
       { nombre: 'Varadero', x: 17.6, z: 9, texto: 'Aquí sacan los barcos a tierra para carenarlos. El pórtico azul los levanta del agua.' },
+      { ...RESTINGA.papel, x: 2.33, z: 28.33, vista: Math.PI },
+      { ...RESTINGA.paseo, x: -15.1, z: EJE, vista: -0.12 },
       { nombre: 'Dique rompeolas', x: -21, z: 28, vista: -0.19, texto: 'Al otro lado del muro rompe el mar abierto. Frente a esta punta nació en 2011 el volcán Tagoro.' },
     ],
   },

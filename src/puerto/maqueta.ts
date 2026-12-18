@@ -87,6 +87,8 @@ export interface Taller {
 }
 /** Lo que un trazado propio devuelve además de sus piezas: dónde van los barcos. */
 export interface Sitio {
+  /** Superficies del lugar que admiten el mismo recorte que las fachadas. */
+  recortables?: T.MeshStandardMaterial[];
   /** Fachadas visitables de trazado propio, en el orden de las casas del pueblo. */
   fachadas?: T.Mesh[];
   /** Barcos a flote, que cabecean: modelo, x, z y, si va alineado con un muelle, su rumbo. */
@@ -996,7 +998,7 @@ export function crearMaqueta(
     barcos,
     cristal,
     fachadas: sitio?.fachadas ?? fachadas,
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos]),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,
   };
