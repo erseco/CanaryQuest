@@ -1,4 +1,6 @@
 import * as T from 'three';
+import type { Pueblo } from '../data/pueblos';
+import { MIRADORES } from './sitios/sendero-plano';
 import { tallerDePiezas } from './piezas';
 
 /** Gaviota patiamarilla. La cola y los extremos de las alas se afinan en planta.
@@ -160,7 +162,7 @@ function vuelo(
   };
 }
 
-export function avesDelPuerto(exterior: T.Object3D, mogan: boolean, costa: number) {
+export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: number) {
   const modelo = modeloGaviota();
   const aves: ReturnType<typeof vuelo>[] = [];
   function anadir(puntos: Punto[], poste: boolean, velocidad: number, fase: number) {
@@ -168,7 +170,7 @@ export function avesDelPuerto(exterior: T.Object3D, mogan: boolean, costa: numbe
     exterior.add(ave);
     aves.push(vuelo(ave, plumaje(ave, aves.length > 0), puntos, poste, velocidad, fase));
   }
-  if (mogan) {
+  if (pueblo === 'mogan') {
     const muelle: Punto = [-4.4, 0.84, 3.96], espigon: Punto = [24.12, 0.63, 5.4];
     anadir([muelle, [-3.1, 2, 4.65], [-1, 3.3, 8], [-3, 2.9, 12], [-11, 0.65, 12],
       [-14, 2.6, 7], [-10, 4.1, 3.8], [-6, 2.45, 3.92], muelle], true, 4.1, 4.2);
@@ -176,6 +178,25 @@ export function avesDelPuerto(exterior: T.Object3D, mogan: boolean, costa: numbe
       [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
     anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
       [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else if (pueblo === 'frontera') {
+    // Los dos posaderos pisan el pasamanos de la tarima. Despegan hacia el
+    // mar y se aproximan desde fuera, sin sobrevolar los bancos ni las lamas.
+    for (const m of MIRADORES) {
+      if (m.id !== 'gusmines' && m.id !== 'puntas') continue;
+      const x = m.x + 1.26, y = m.y + 1.165, z = m.borde - m.fondo + 0.09;
+      const poste: Punto = [x, y, z];
+      anadir([poste, [x + 0.47, y + 0.78, z - 1.4], [x + 3.9, y + 1.2, z - 4.1],
+        [x + 5.7, y + 1.8, z - 9.7], [x - 2, 2.4, z - 14], [x - 8.5, 1.34, z - 11.6],
+        [x - 10.1, y + 1.1, z - 8.4], [x - 2.7, y + 1.7, z - 4.7],
+        [x - 0.68, y + 0.82, z - 1.47], poste], true, 4.4, m.x > 0 ? 6.7 : 2.1);
+    }
+    anadir([[-94, 5.1, -6.4], [-82, 2.6, -7.3], [-73, 4.8, -9.1], [-56, 3.13, -5],
+      [-46, 5.2, -14], [-54, 2.8, -23], [-78, 0.74, -18], [-91, 4.2, -14]], false, 5.1, 0.86);
+    anadir([[-27, 6.4, -7.2], [-20, 5.87, -5.3], [-8, 4.12, -9.24], [1, 4.2, -12],
+      [-3, 1.28, -16.3], [-22, 1.16, -18.4], [-33, 4.1, -12.1]], false, 5.35, 3.1);
+    anadir([[21, 2.9, -10], [34, 5.6, -9.1], [49, 3.5, -12.7], [66, 2.86, 2.8],
+      [77, 3.3, -9.6], [90, 4.4, -8.1], [86, 1.1, -17.5], [52, 4.2, -18.6],
+      [30, 0.7, -18], [18, 1.83, -16.2]], false, 5.86, 10.3);
   } else {
     for (let i = 0; i < 3; i++) {
       const y = 8.4 + i * 2.1, z = costa + 5 + i * 3;

@@ -38,6 +38,10 @@
   Lugares. La partida v1 conserva en `escala` la entrada alternativa al
   llegar a los charcos. Se probaron la vuelta y «Continuar» en la portada.
   Se verificaron 1.137 puntos de agua y 873 de suelo.
+- **Sendero litoral**. Ocho tarimas táctiles, lavaderos, finca, arco,
+  prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
+  gobierna tanto el terreno como las colisiones. Se probaron los 32
+  toques, 240 recorridos, 5.572 apoyos y las doce paradas intermedias.
 
 ## Navegación, costa y comprobaciones
 
@@ -63,8 +67,9 @@
 
 ## Prioridades
 
-- Dar al sendero de Las Puntas sus miradores, pasarelas y coladas.
-  Recrear la maniobra del pescante y revisar el mapa de destinos.
+- Corregir la carta de lugares para que quepan los destinos y se pueda
+  elegir La Maceta. Recrear la maniobra del pescante. Revisar la línea
+  de unión entre el mar y el horizonte en las vistas más abiertas.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

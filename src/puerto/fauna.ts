@@ -33,7 +33,7 @@ function crearLagarto() {
 
 export function crearFauna(exterior: T.Object3D, pueblo: Pueblo) {
   const { plano } = PUEBLOS[pueblo];
-  const aves = plano.sinMar ? undefined : avesDelPuerto(exterior, pueblo === 'mogan', plano.costa ?? 3.7);
+  const aves = plano.sinMar ? undefined : avesDelPuerto(exterior, pueblo, plano.costa ?? 3.7);
   const reptil = plano.playa ? crearLagarto() : undefined;
   const tramoInicio = -20.5, tramoFin = -17.5, alturaBase = 0.01;
   if (reptil) {

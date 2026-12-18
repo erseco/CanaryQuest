@@ -672,7 +672,7 @@ export const GOLFO = {
   aMaceta: 'La Maceta',
   aPuntas: 'Las Puntas',
   salida: 'Toca la fachada para ir al hotel o la señal de La Maceta para seguir la costa.',
-  travesia: 'Sigue la costa o elige un mirador en la lista de destinos.',
+  travesia: 'Toca una tarima para asomarte o elige un mirador en la lista de destinos.',
   vuelta: 'Toca el agua para acercarte a los charcos. La señal de arriba te lleva a Las Puntas.',
   mirador: 'Mirador de Puntagrande',
   camino: 'La escalera del hotel queda al final del istmo. Sigue el sendero con el mar a tu derecha para llegar a los charcos de La Maceta.',
@@ -685,6 +685,56 @@ export const GOLFO = {
   cresta: 'Sigue con la vista el dique que sale de la piscina. Al otro lado de la rompiente asoma el lomo de piedra del Dragón. ¿Ves la cresta?',
   agua: 'El mar llena los charcos entre las coladas. Mira cómo cambia el agua al pasar la espuma por encima del borde.',
   paseo: 'Sendero litoral',
+  plaza: {
+    nombre: 'Plaza de Las Puntas',
+    texto: 'El corazón del barrio costero, con casas encaladas y la parada de la guagua que recorre el Golfo.',
+  },
+  ermita: {
+    nombre: 'Ermita de San Juan Bautista',
+    texto: 'La ermita moderna de Las Puntas, obra del arquitecto canario Alejandro Beautell. La luz cae desde arriba sobre el presbiterio.',
+  },
+  lavaderos: {
+    nombre: 'Lavaderos de La Maceta',
+    texto: 'El agua del pozo era salobre, con un poco de sal. Hasta aquí bajaban las familias del valle para lavar la ropa en las pilas. Imagina la vuelta con la cesta a cuestas.',
+  },
+  finca: {
+    nombre: 'Muro de piedra seca',
+    texto: 'Las piedras se sostienen unas a otras, sin cemento. Si miras de cerca la lava, verás puntitos de color. La haüyna es azul y el olivino, verde.',
+  },
+  miradores: {
+    pozo: {
+      nombre: 'Mirador Punta del Pozo',
+      texto: 'Entra un momento en la punta. ¿Ves cómo la costa se pliega sobre sí misma? Al otro lado de la curva empiezan las terrazas de La Maceta.',
+    },
+    gusmines: {
+      nombre: 'Los Gusmines',
+      texto: 'Una lengua de lava se metió en el mar y se enfrió. A los lados, las olas han ido arrancando trozos. Hoy miras el Atlántico desde lo que quedó en pie.',
+    },
+    zamora: {
+      nombre: 'Punta de Zamora',
+      texto: 'Gira la vista hacia el valle. Las paredes de piedra que separan las fincas llegan casi hasta el borde del risco.',
+    },
+    columnas: {
+      nombre: 'Columnas de basalto',
+      texto: 'Parecen talladas a mano. Al enfriarse, la lava se contrajo y se fue agrietando en prismas. ¿Cuántos lados puedes contar en una de las columnas?',
+    },
+    izquierdo: {
+      nombre: 'Punta Izquierdo',
+      texto: 'La sombra de las tablas cae a rayas. Mira entre los postes, al pie del acantilado. Las olas dejan un hilo blanco en cada recodo de la lava.',
+    },
+    puntas: {
+      nombre: 'Mirador de Las Puntas',
+      texto: 'El sendero de tierra pasa entre dos muretes sobre el malpaís. Prueba a seguir con la vista una de las coladas hasta donde se pierde bajo el agua.',
+    },
+    rio: {
+      nombre: 'Mirador de El Río',
+      texto: 'Busca las pequeñas puntas de lava que se adentran en el agua. Son como una maqueta de toda la costa que recorre el sendero.',
+    },
+    arco: {
+      nombre: 'Arco de Las Puntas',
+      texto: '¡Una ventana en la roca! El mar ha ido abriendo este arco en la lengua de lava. Se ve mejor desde aquí, sin pisar la piedra que lo sostiene.',
+    },
+  },
   basalto: 'Las olas abren huecos en la lava. Las puntas de roca que resisten el oleaje dibujan este borde de sierra.',
 };
 

@@ -2,6 +2,7 @@ import * as T from 'three';
 import type { Taller } from '../maqueta';
 import { pintarOceano } from '../horizonte';
 import { terreno } from './terreno';
+import { ejeSendero } from './sendero-plano';
 import { rebajarMaceta } from './maceta-plano';
 
 /** Altura natural antes de encajar el sendero. Dos ensenadas flanquean el
@@ -10,12 +11,19 @@ export function cotaGolfo(x: number, z: number) {
   const diente = 0.75 * Math.sin(2.4 * x) + 1.1 * Math.sin(x * 0.93);
   const orilla = x < -62 ? 7 + 4 * Math.sin(x * 0.31) : x > 89 ? 16 + 4 * Math.sin(0.65 * x)
     : x > 54 ? Math.min(20, 0.93 * (x - 55)) : 0.25 + 2.4 * Math.sin(0.3 * x);
-  const borde = z - orilla - diente;
+  // El perfil se adelanta en las puntas, se retira en las calas y
+  // cae a plomo cuando se acaba la colada.
+  const camino = x >= -62 && x <= 20 ? ejeSendero(x) : null;
+  const punta = camino ? 2 * Math.cos(x * 0.53 - 0.3) + Math.cos(x * 1.16) : 0;
+  const borde = z - (camino ? camino.z - 5.3 + punta : orilla) - diente;
   const colada = 0.31 * Math.sin(0.84 * x + 0.37 * z) + 0.19 * Math.cos(1.63 * z - 0.8 * x);
   const falda = Math.max(0, z - 11 - 0.1 * x) * 0.067;
   const surco = Math.sin(0.39 * x + 0.16 * z) + 0.57 * Math.sin(x * 0.91);
   const pared = Math.max(0, z - 43 + 0.043 * x + 1.2 * surco);
-  return Math.min(0.5 + 0.98 * borde, 0.21 + colada + falda + pared * (0.63 + 0.15 * surco));
+  const roca = 0.21 + colada + falda + pared * (0.63 + 0.15 * surco);
+  if (!camino) return Math.min(0.5 + 0.98 * borde, roca);
+  const cota = Math.max(0, 1 - Math.abs(z - camino.z) / 18) * (camino.y - 0.29);
+  return Math.max(-4.3, Math.min(0.4 + 2.4 * borde, roca + cota));
 }
 
 export function armarGolfo(t: Taller) {

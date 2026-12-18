@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GOLFO } from '../src/data/dialogos';
 import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta } from '../src/puerto/sitios/maceta-plano';
+import { ejeSendero, MIRADORES, SEMIANCHO, SUELOS_SENDERO } from '../src/puerto/sitios/sendero-plano';
 import { cotaGolfo } from '../src/puerto/sitios/escarpe';
 import { PUEBLOS } from '../src/data/pueblos';
 import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
@@ -113,5 +114,44 @@ describe('La Maceta', () => {
         expect(Math.abs(alto(x, z) - alto(x, z + 0.1))).toBeLessThan(0.05);
       }
     }
+  });
+});
+
+describe('Sendero de Las Puntas a La Maceta', () => {
+  it('mantiene un carril continuo sobre el picón de cada curva y cada cambio de rasante', () => {
+    let anterior = 0.4;
+    for (let i = 0; i <= 1640; i++) {
+      const x = -62 + i * 0.05, { z, y } = ejeSendero(x);
+      for (const q of [z - 0.79, z, z + 0.79]) {
+        if (!pisa(x, q) || Math.abs(alto(x, q) - y) > 0.001) throw new Error('Curva sin apoyo en ' + x);
+      }
+      if (Math.abs(y - anterior) > 0.013) throw new Error('Desnivel en ' + x);
+      anterior = y;
+    }
+    expect(alto(-43, 1.8)).toBeGreaterThan(1.9);
+    expect(pisa(-37, 0)).toBe(false);
+  });
+
+  it('las esquinas de los rectángulos de marcha quedan dentro de las dos paredes', () => {
+    for (const { r, eje } of SUELOS_SENDERO) {
+      if (!eje) continue;
+      for (const x of [r[0], r[2]]) for (const z of [r[1], r[3]]) {
+        expect(Math.abs(z - ejeSendero(x).z)).toBeLessThan(SEMIANCHO - 0.24);
+      }
+    }
+  });
+
+  it('cada tarima tiene acceso desde tierra y termina antes de la rompiente', () => {
+    expect(MIRADORES).toHaveLength(8);
+    for (const { x, y, borde, fondo, parada } of MIRADORES) {
+      expect(PUEBLOS.frontera.rincones).toContainEqual(parada);
+      expect(alto(x, parada.z)).toBeCloseTo(y);
+      expect(pisa(x, borde - fondo)).toBe(false);
+      const acceso = { x, z: borde + 1.34 };
+      expect(rutaPuerto(acceso, parada, 'frontera')).toEqual([parada]);
+      expect(rutaPuerto(parada, acceso, 'frontera')).toEqual([acceso]);
+    }
+    expect(pisa(35, -11.31)).toBe(false);
+    expect(pisa(50, 4.56)).toBe(false);
   });
 });

@@ -3,25 +3,26 @@ import { armarGolfo } from './escarpe';
 import { laMaceta } from './maceta';
 import { PLAZAS } from './frontera-plano';
 import { baranda, puntagrande } from './puntagrande';
+import { senderoLitoral } from './sendero';
 import { losa } from './terreno';
 
 /** La Frontera. La costa se recorre sin corte de cámara ni cambio de escena. */
 export function trazarFrontera(t: Taller): Sitio {
-  const { pieza, superficie, casa, ventanas, blanco, maceta } = t;
+  const { pieza, superficie, casa, ventanas, maceta } = t;
   const { caja, poste } = t.formas;
   const { altura, lava } = armarGolfo(t);
   const { muro, hitos } = puntagrande(t);
   const piscinas = laMaceta(t, muro);
 
   for (const s of PLAZAS) losa(t, s, s.r[0] >= 43.8 ? '#938887' : '#b4aa9c', 0.33);
-  for (let x = -54; x <= 54; x += 6) baranda(t, x, -1.26, x + 5.95, -1.26);
+  const paradas = senderoLitoral(t, muro, altura);
+  baranda(t, 20, -1.26, 33.44, -1.26);
+  baranda(t, 38.56, -1.26, 43.55, -1.26);
+  baranda(t, 43.55, -1.26, 43.55, -2.22);
+  baranda(t, 43.55, -2.22, 60, -2.22);
   baranda(t, 67, 17.14, 74.4, 17.14);
   baranda(t, 67.25, 6.46, 67.25, 17.13);
   baranda(t, 60.25, 6.46, 67.25, 6.46);
-
-  // --- Mirador Punta del Pozo: el saliente de lava con su barandilla ---
-  pieza(caja, '#7d7873', -58, 0.44, 5, 8, 0.1, 5);
-  for (let x = -61; x <= -55; x += 0.9) pieza(caja, blanco, x, 0.72, 7.3, 0.1, 0.8, 0.1);
 
   // --- Las Puntas: casas encaladas en la ladera, tierra adentro, y la parada ---
   /** Casa blanca de azotea apoyada en la pendiente: zócalo de piedra que salva el desnivel. */
@@ -64,10 +65,10 @@ export function trazarFrontera(t: Taller): Sitio {
   pieza(caja, '#4a3b30', ex, ey + 3.3, ez + 1.73, 0.06, 0.4, 0.06);
 
   return {
-    hitos: [...hitos, ...piscinas.hitos],
+    hitos: [...hitos, ...piscinas.hitos, ...paradas],
     actualizar: piscinas.actualizar,
     recortables: [muro, cal, lava, piscinas.solarium],
-    amarres: [[1, 30, -26], [0, -40, -24]],
+    amarres: [[1, 51, -29], [0, -40, -24], [2, -95, -19]],
     enSeco: [],
   };
 }

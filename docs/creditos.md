@@ -935,3 +935,22 @@ del juego. Ni las profundidades ni el oleaje son indicaciones para bañarse.
 - Referencias visuales del [paseo alto en Street View, junio de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7864538,-18.0080442&heading=319&pitch=0)
   y del [panorama de Julio Martínez Cano a pie de piscina, marzo de 2014](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7866219,-18.0084439&heading=253&pitch=-8).
   Solo se consultaron las imágenes para observar el entorno.
+
+### Sendero litoral de El Golfo
+
+El trazado, las cotas, el arco de lava, las columnas, las fincas, las
+texturas de picón y madera, las tarimas, los lavaderos y los recorridos
+de las gaviotas son interpretaciones originales (GPL-3.0). Se han acortado
+las distancias y ampliado detalles como los minerales del muro.
+
+- [Geoparque de El Hierro, ruta La Maceta – Las Puntas](https://geoparqueelhierro.com/rutas/),
+  [guía de TransHierro, págs. 36–37](https://transhierro.com/wp-content/uploads/2024/07/GUIA_SENDEROS_TRANSHIERRO_2024_ESP_compressed.pdf#page=36)
+  y [Ayuntamiento de La Frontera, mayo de 2010, pág. 15](https://www.aytofrontera.org/revista/mayo-2010.pdf#page=15).
+- Composición de la costa en [Google Maps](https://www.google.com/maps/@27.7904,-18.00142,760m/data=!3m1!1e3)
+  y referencia para los bancos, pilares y camino en [Punta Izquierdo, panorama
+  de Luis E. Hernández Lorenzana, agosto de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.790364,-17.998876&heading=32&pitch=0).
+  No se usan capturas ni texturas de estas imágenes.
+- Orden de las puntas contrastado con OpenStreetMap a través de Mapcarta
+  ([El Río](https://mapcarta.com/es/N4616083789), [Las Puntas](https://mapcarta.com/es/N8480130017),
+  [Zamora](https://mapcarta.com/es/N4638454889), [Los Gusmines](https://mapcarta.com/es/N7334496867)
+  y [Punta del Pozo](https://mapcarta.com/es/N7334496849)).
