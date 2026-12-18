@@ -157,3 +157,18 @@ describe('AjustesStore', () => {
     expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.5 });
   });
 });
+
+describe('A salto de ola', () => {
+  it('conserva los pasos abiertos aunque aún falte regresar con el cuaderno', () => {
+    const p = SaveManager.nueva();
+    p.callaos = 3;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+    p.callaos = 0.5;
+    p.inventario.push('catalejo');
+    SaveManager.guardar(p);
+    const vuelta = SaveManager.cargar();
+    expect(vuelta?.callaos).toBeUndefined();
+    expect(vuelta?.inventario).toEqual(['catalejo']);
+  });
+});

@@ -1,0 +1,68 @@
+dialog.bajamar {
+  overflow: hidden;
+  background: linear-gradient(#022e40cd, transparent 20%, transparent 64%, #032c38e6);
+}
+.bajamar header > div:last-child { display: flex; gap: .48rem; align-items: center; }
+.bajamar header small { color: #ffdf97; }
+.bajamar .lajas { position: relative; min-height: 0; touch-action: none; cursor: pointer; }
+.bajamar .principal { min-width: 10.1em; }
+.bajamar .palanca {
+  position: relative;
+  box-sizing: border-box;
+  width: min(60vw, 19rem);
+  margin: .64rem auto .91rem;
+  height: 1.24rem;
+  border: 2px solid #fff3cc;
+  border-radius: 2rem;
+  background: #193744;
+  box-shadow: 0 2px 6px #032d38;
+}
+.bajamar .palanca span {
+  position: absolute;
+  height: 100%;
+  inset-block: 0;
+  box-sizing: border-box;
+  border-inline: 3px solid #fff;
+  background: repeating-linear-gradient(120deg, #edbf50, #edbf50 4px, #ffa54b 5px, #ffa54b 8px);
+}
+.bajamar .palanca i {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  width: 9px;
+  height: 2rem;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 2px solid #153f42;
+  box-shadow: 0 0 0 1px #fff, 0 2px 7px #184048;
+  border-radius: 12px;
+}
+.bajamar.acierto .palanca span { background: #39c18e; }
+.bajamar.acierto .principal { box-shadow: 0 0 0 3px #fff8df, 0 0 1em #ffe684; }
+@media (max-width: 450px) {
+  .bajamar header { gap: .32rem; }
+  .bajamar .principal { min-width: 8em; }
+  .bajamar header > div:last-child { gap: 5px; }
+  .bajamar header button { padding-inline: .43rem; }
+}
+@media (max-height: 500px) and (min-width: 520px) {
+  .diorama.bajamar[open] {
+    grid-template-columns: minmax(112px, 1fr) clamp(186px, 30vw, 265px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .25rem;
+    background: linear-gradient(to left, #092c3ae6, transparent 41%);
+  }
+  .bajamar .lajas { grid-area: 1 / 1 / 3 / 2; }
+  .bajamar header { flex-direction: column-reverse; text-align: center; }
+  .bajamar footer { align-self: center; width: 100%; }
+  .bajamar .palanca { width: 88%; }
+  .bajamar .mandos { flex-wrap: wrap; }
+  .bajamar footer p { max-height: 30dvh; overflow-y: auto; }
+}
+@media (min-height: 501px) and (max-height: 650px) {
+  .bajamar footer small { display: none; }
+}
+@media (forced-colors: active) {
+  .bajamar .palanca i { background: Highlight; }
+  .bajamar .palanca span { border-inline-color: ButtonText; }
+}

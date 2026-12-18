@@ -1088,3 +1088,16 @@ de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.
   cita las dos especies entre las limícolas migratorias de El Hierro.
   La laja, el encuentro de las dos aves y la cadencia del oleaje son
   una escena de juego. No indican un punto de nidificación.
+
+
+### A salto de ola
+
+- Bajío, agua, callaos, animales y animación de creación propia (GPL-3.0).
+  La cuadrícula, la marea acelerada y los pasos que surgen al volcar cada
+  piedra son una ficción jugable inspirada en el modo de comer del
+  [vuelvepiedras](https://seo.org/ave/vuelvepiedras-comun/).
+- Hábitos del [juyón, p. 8](https://www3.gobiernodecanarias.org/medusa/ecoescuela/ensenas/files/2024/11/lapescatradicionalencanariascuadernoilustrado.pdf#page=8)
+  según el Instituto Canario de Desarrollo Cultural. Consultadas las fichas
+  del [burgado](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Burgado)
+  y la [brujita de roca](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Cangrejo_ermita%C3%B1o_de_roca)
+  de CanariWiki. Se observan los animales sin recolectarlos.

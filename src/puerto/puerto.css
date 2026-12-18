@@ -516,3 +516,29 @@
   .puerto.observando article h2 { display: none; }
   .puerto.observando article p { margin: 0; font-size: 13px; line-height: 1.24; }
 }
+
+
+.puerto.observando article [data-accion="bajamar"] {
+  margin-right: 6px;
+  background: #ffcb71;
+}
+.puerto.observando article [data-accion="bajamar"]:is(:hover, :focus-visible) { background: #ffe4a8; }
+@media (max-width: 700px), (max-height: 500px) {
+  .puerto.observando article button { padding-inline: 9px; font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .puerto.observando article { max-width: calc(100vw - 58px); }
+}
+@media (max-height: 500px) and (min-width: 510px) {
+  .puerto.observando article:has([data-accion="bajamar"]:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    max-width: min(660px, calc(100vw - 205px));
+  }
+  .puerto.observando article [data-accion="bajamar"] { margin: 0; }
+}
+@media (max-height: 500px) and (min-width: 510px) and (max-width: 700px) {
+  .puerto.observando article:has([data-accion="bajamar"]:not([hidden])) {
+    grid-template-columns: max-content max-content;
+  }
+  .puerto.observando article:has([data-accion="bajamar"]:not([hidden])) p { grid-column: 1 / -1; }
+}

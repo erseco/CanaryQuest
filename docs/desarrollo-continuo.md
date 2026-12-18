@@ -21,25 +21,18 @@
   permite enrollar la pleita, orientar la pinta y marcar ambas caras.
   Se guardan los rombos y las fases en `pleita` y un único calco en el
   inventario. Se conserva el acceso al Camino del malpaís.
-- **La Caleta**. Los tres vasos tienen fondo, escalas y reflejos junto
-  al empedrado del solárium. Dos golpes de ola rompen en el pretil, salvo
-  con movimiento reducido. Se verificaron 881 puntos mediante rayos y se
-  protegieron las aristas donde el viajero podía pisar el agua.
-  El Horno conecta por la acera y el paso de cebra con el aparcamiento.
-  La vista hacia el mar reúne los tres vasos. Comprobados 106.408 puntos
-  en la calle y la subida táctil desde el solárium en cuatro formatos.
-  El paseo de la curva blanca está despejado hasta la plaza. Ajustados
-  los peldaños, las escalas metálicas y las rampas del mirador y la cancha.
-  Se revisaron 538.767 puntos y 320 recorridos de los ocho rincones.
-  Toca la azotea verde de la caseta para mirar hacia las piscinas. Desde el
-  solárium se ven tres palmeras y la jardinera pequeña de los verodes.
-  Las frondas se mecen desde el cogollo. Con movimiento reducido se paran
-  y los miradores cambian de vista sin barrido. Los siete peldaños del
-  oeste quedan a la vista de perfil hasta que los cubre el agua.
-  En «Aves de bajamar» se observa desde el paseo cómo levantan el vuelo
-  el andarríos y el vuelvepiedras. Acercar, girar y cambiar de vista
-  conserva el paseo al volver. Gaviotas en la azotea y la barandilla.
-  Se repitieron 396 recorridos y dos ciclos de oleaje en cuatro formatos.
+- **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
+  aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
+  El paseo recorre el solárium entre palmeras, verodes, pretil y olas.
+  Se puede tocar la caseta para mirar hacia los tres vasos y observar
+  los siete peldaños del oeste de perfil. Se revisaron 538.767 puntos
+  de paso y 396 recorridos. Movimiento reducido detiene viento y olas.
+  En «Aves de bajamar» se ven el andarríos y el vuelvepiedras. Toca
+  «Ser el vuelvepiedras» o pulsa B para saltar entre las lajas. Cada
+  piedra abre un paso y se guarda en `callaos`. Hay que volver a la
+  salida para recibir el cuaderno. «Sin prisa» deja las lajas secas y
+  espera el segundo toque. Probadas 4.860 vueltas, cinco tamaños,
+  reanudaciones con uno y tres hallazgos y 20 cierres.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
@@ -88,7 +81,7 @@
   las flechas, la vuelta a la posición del mapa 2D y la partida guardada
   en La Maceta. El cierre detiene también el último fotograma de la vista.
   El selector se sitúa debajo de las acciones y cede el foco al paseo al
-  elegir destino. Los tres juegos sobre el lienzo restauran el botón de origen.
+  elegir destino. Los juegos sobre el lienzo restauran el botón de origen.
 
 - La marcha usa pasos cortos, apoyo de pies y carrera con Mayús o «Correr».
   Rutas y alturas respetan el mismo margen de 1 cm. Se protegieron las
@@ -117,7 +110,6 @@
 
 ## Prioridades
 
-- Dar el control de las aves en la bajamar y seguir ampliando El Hierro.
-  Contrastar la costa, la piscina natural y el caserío de El Tamaduste.
+- Ampliar El Hierro con la costa, la piscina natural y el caserío de El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

@@ -15,6 +15,8 @@ import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgu
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import './diorama.css';
+import { CUADERNO_ORILLA } from '../sistemas/Bajamar';
+import { abrirBajamar } from './bajamar/juego';
 import { abrirFotosub } from './fotosub';
 import { ALBUM } from '../sistemas/Fotosub';
 import { abrirPescante } from './pescante';
@@ -36,7 +38,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { BAJAMAR, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -125,7 +127,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
@@ -501,6 +503,7 @@ export async function abrirPuerto(
   let giroRincon: number | undefined;
   let detalle: Rincon['detalle'];
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
+  const hacerPalanca = root.querySelector<HTMLButtonElement>('[data-accion="bajamar"]')!;
   const recoger = root.querySelector<HTMLButtonElement>('[data-accion="recoger"]')!;
   const vecina = root.querySelector<HTMLButtonElement>('[data-accion="vecina"]')!;
   function pedirConsejo() {
@@ -532,7 +535,25 @@ export async function abrirPuerto(
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => (!!datosPartida && conVecina()) || !!objetoDisponible();
-  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub> | undefined;
+  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar> | undefined;
+  const tieneCuaderno = () => !!datosPartida?.partida.inventario.includes(CUADERNO_ORILLA);
+  function jugarBajamar() {
+    if (!datosPartida || trabajo?.open || !detalle?.laja || !dialogo.length) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    giroRincon = undefined;
+    const { partida, guardar, sonido } = datosPartida;
+    hacerPalanca.focus({ preventScroll: true });
+    maqueta = abrirBajamar(root, partida.callaos ?? 0, tieneCuaderno(), (n, fin) => {
+      partida.callaos = n;
+      if (fin && !tieneCuaderno()) partida.inventario.push(CUADERNO_ORILLA);
+      guardar();
+      refrescar();
+    }, sonido);
+    trabajo = maqueta.panel;
+  }
   function descargarFalua(r: Rincon) {
     if (!datosPartida || trabajo?.open) return;
     teclas.clear();
@@ -904,6 +925,10 @@ export async function abrirPuerto(
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
+    hacerPalanca.hidden = !detalle?.laja || !datosPartida || !dialogo.length;
+    if (!hacerPalanca.hidden) {
+      hacerPalanca.textContent = tieneCuaderno() ? BAJAMAR.practicar : datosPartida?.partida.callaos ? BAJAMAR.seguir : BAJAMAR.jugar;
+    }
     recoger.hidden = !conMesa() || !!dialogo.length;
     vecina.hidden = !conVecina() || !!dialogo.length;
     if (enBuceo()) {
@@ -1046,6 +1071,9 @@ export async function abrirPuerto(
     (e) => {
       const boton = (e.target as HTMLElement).closest('button')?.dataset.accion;
       switch (boton) {
+        case 'bajamar':
+          jugarBajamar();
+          break;
         case 'accion':
           interactuar();
           break;
@@ -1299,6 +1327,11 @@ export async function abrirPuerto(
     (e) => {
       if (e.target === selector || escaparate || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!e.repeat && e.code === 'KeyB' && !hacerPalanca.hidden) {
+        e.preventDefault();
+        jugarBajamar();
+        return;
+      }
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
       if (ruta.length && ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) {
         ruta = [];
