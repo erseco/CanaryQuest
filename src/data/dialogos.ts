@@ -894,6 +894,11 @@ export const FOTOSUB = {
 };
 
 export const CALETA = {
+  aves: {
+    nombre: 'Aves de bajamar',
+    texto: 'Fíjate en las patas naranjas. El vuelvepiedras mete el pico bajo un callao y hace palanca. ¿Qué se esconde debajo?',
+    reverso: 'Su vecino tiene las patas más claras y una ceja blanca. Hasta cuando se para, el andarríos chico balancea la cabeza y la cola.',
+  },
   mirador: {
     nombre: 'Mirador de las piscinas',
     texto: 'Desde la azotea se entiende la forma de la costa. Un vaso junto a la caseta, dos al otro lado de las gradas y, al fondo, la escalera que baja directa al mar.',

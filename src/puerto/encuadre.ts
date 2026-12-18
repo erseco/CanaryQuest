@@ -77,16 +77,25 @@ export function seguirPaseo(
   return inclinacion;
 }
 
-/** Se mira por el hueco del monolito a la altura de los ojos del mero.
- * La cámara permanece dentro de las pérgolas al dar la vuelta alrededor. */
+/** Encuadres cercanos de la laja de La Caleta y del hueco del monolito
+ * de Pancho. El giro conserva ambas vistas también en vertical. */
 export function mirarDetalle(
-  camara: T.PerspectiveCamera, punto: { x: number; y: number; z: number }, angulo: number, distancia: number,
+  camara: T.PerspectiveCamera, punto: { x: number; y: number; z: number; laja?: boolean }, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
-  const zoom = Math.min(0.742, camara.aspect * 0.765) * DISTANCIA_INICIAL / distancia;
+  const escala = punto.laja ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
+  const zoom = escala * DISTANCIA_INICIAL / distancia;
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
+  }
+  if (punto.laja) {
+    // Por encima de la baranda, desde la altura de los prismáticos.
+    // Una y otra cara acercan al centro la especie de la que se habla.
+    const lado = Math.sin(angulo);
+    camara.position.set(x + 3.64 * lado, y + 2.985, z + 3.64 * Math.cos(angulo));
+    camara.lookAt(x + 0.108 * lado, y + 0.362 - 0.136 / zoom, z);
+    return;
   }
   camara.position.set(x + 2.118 * Math.sin(angulo), y + 0.289, z + 2.118 * Math.cos(angulo));
   // El extremo visible queda más cerca del objetivo que el pedestal.

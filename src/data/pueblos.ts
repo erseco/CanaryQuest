@@ -3,7 +3,7 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import { CALETA, GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
-import { PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
+import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
   SUELOS as SUELOS_TERESITAS,
@@ -132,7 +132,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number };
+  detalle?: { x: number; z: number; y: number; laja?: boolean };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -564,6 +564,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...CALETA.horno, x: -7.985, z: -0.98, vista: -2.4675 },
       { ...CALETA.solarium, x: -11.7, z: 9.4, vista: -0.555 },
       { ...CALETA.mar, x: -6.6, z: 22.2, vista: -0.911 },
+      { ...CALETA.aves, x: LAJA.x, z: 9.847, vista: Math.PI - 0.281, detalle: { ...LAJA, laja: true }, cartel: true },
       { ...CALETA.curva, x: 30.32, z: 11.11, vista: 1.305 },
       { ...CALETA.grabados, x: 38, z: 5.2 },
       { nombre: 'Cancha de La Caleta', x: 12.2, z: -6.5, texto: 'La cancha del barrio, junto al cruce donde aparcan los que bajan a bañarse.' },

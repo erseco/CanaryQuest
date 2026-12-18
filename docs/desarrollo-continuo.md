@@ -36,6 +36,10 @@
   Las frondas se mecen desde el cogollo. Con movimiento reducido se paran
   y los miradores cambian de vista sin barrido. Los siete peldaños del
   oeste quedan a la vista de perfil hasta que los cubre el agua.
+  En «Aves de bajamar» se observa desde el paseo cómo levantan el vuelo
+  el andarríos y el vuelvepiedras. Acercar, girar y cambiar de vista
+  conserva el paseo al volver. Gaviotas en la azotea y la barandilla.
+  Se repitieron 396 recorridos y dos ciclos de oleaje en cuatro formatos.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
@@ -113,7 +117,7 @@
 
 ## Prioridades
 
-- Observar las aves costeras entre las piedras del paseo.
+- Dar el control de las aves en la bajamar y seguir ampliando El Hierro.
   Contrastar la costa, la piscina natural y el caserío de El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

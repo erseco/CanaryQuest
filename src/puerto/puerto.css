@@ -498,3 +498,21 @@
 @media (max-width: 700px), (max-height: 500px) {
   .puerto .camara [data-accion="ritmo"] { font-size: 13px; padding-inline: 10px; }
 }
+
+/* En primer plano la localidad y el selector quedan encima del motivo. */
+.puerto.observando .orientacion,
+.puerto.observando header aside,
+.puerto.observando article small { display: none; }
+@media (max-height: 500px) and (min-width: 510px) {
+  .puerto.observando header { top: max(5px, env(safe-area-inset-top)); }
+  .puerto.observando article {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    max-width: min(590px, 66vw);
+    gap: 7px;
+  }
+  .puerto.observando article h2 { display: none; }
+  .puerto.observando article p { margin: 0; font-size: 13px; line-height: 1.24; }
+}

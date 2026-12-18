@@ -76,6 +76,20 @@ describe('Gaviotas del puerto', () => {
     expect(material(0).depthWrite).toBe(true);
   });
 
+  it('sale de la caseta al subir al mirador sin asustar a la gaviota de la curva', () => {
+    const costa = new Group();
+    const fauna = crearFauna(costa, 'la-caleta');
+    const [, primera, segunda] = costa.children.filter(o => o.name === 'Gaviota patiamarilla');
+    const pos = new Vector3(11.6, 1.95, 4);
+    fauna.actualizar(0, 0, pos, false);
+    const azotea = primera.position.clone(), baranda = segunda.position.clone();
+    for (let k = 1; k <= 80; k++) fauna.actualizar(0.05, k / 20, pos, false);
+    expect(primera.position.distanceTo(azotea)).toBeGreaterThan(3);
+    expect(segunda.position.distanceTo(baranda)).toBe(0);
+    fauna.actualizar(0, 3, pos, true);
+    expect(primera.position.distanceTo(azotea)).toBe(0);
+  });
+
   it('reutiliza las mallas del modelo y evita crear gaviotas en Garajonay', () => {
     const { aves } = simular(30);
     const mallas: Mesh[] = [];

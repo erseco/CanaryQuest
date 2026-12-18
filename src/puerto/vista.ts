@@ -36,7 +36,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -848,6 +848,7 @@ export async function abrirPuerto(
   const rotulos = carteles.map(({ indice, texto }) => {
     const { punto, gesto } = lugares[indice];
     const dibujo = lugares[indice].nombre === GOLFO.pescante ? 'gancho'
+      : lugares[indice].nombre === CALETA.aves.nombre ? 'ave'
       : indice === indiceBarco ? 'ancla' : indice === indiceTramo ? 'pez'
       : indice === indiceRastro ? 'huellas' : gesto === 'salir' ? 'camino' : 'lugar';
     const rotulo = crearCartel(texto, dibujo, punto, alturaPaseo(punto.x, punto.z, pueblo));
@@ -917,6 +918,7 @@ export async function abrirPuerto(
     if (oficio) recoger.textContent = (listo ? OFICIOS.practicar + ' · ' : '') + OFICIOS[oficio].titulo;
     else if (id) recoger.textContent = `${CUADERNO.recuerdos[id] ? CUADERNO.ver : CUADERNO.recoger} · ${nombreObjeto(id)}`;
     root.classList.toggle('leyendo', dialogo.length > 0);
+    root.classList.toggle('observando', !!detalle);
     if (!dialogo.length) hablante = undefined;
     const enBocadillo = !!hablante;
     root.classList.toggle('dialogo-en-bocadillo', enBocadillo);
@@ -1016,7 +1018,7 @@ export async function abrirPuerto(
     if (dialogo.length) {
       dialogo.shift();
       if (detalle) {
-        const cola = 0.656;
+        const cola = detalle.laja ? Math.PI + 0.374 : 0.656;
         if (movimientoReducido.matches) angulo = cola;
         else giroRincon = angulo + Math.atan2(Math.sin(cola - angulo), Math.cos(cola - angulo));
       }
@@ -1546,7 +1548,7 @@ export async function abrirPuerto(
     despejar(escaparate || casaActual || lance || detalle ? undefined : pos);
     if (!casaActual && rotulos.length) {
       camara.updateMatrixWorld();
-      for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, escaparate || !!lance);
+      for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, escaparate || !!lance || !!detalle);
     }
     // Un casco amarrado se mueve menos de dos centímetros en 0,2 s. En reposo,
     // basta una actualización conjunta para todos, incluso en los puertos grandes.

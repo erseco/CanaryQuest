@@ -9,6 +9,7 @@ import { calleDelHorno, solarPedregoso } from './el-horno';
 import { lajasDeCosta } from './lajas';
 import { piscinas } from './piscinas';
 import { losaPlana } from './vasos';
+import { avesDeBajamar } from './laja';
 import { pleamar } from './pleamar';
 import {
   ACCESO,
@@ -21,6 +22,7 @@ import {
   CASETA,
   DIAGONAL,
   JARDINERAS,
+  LAJA,
   MIRADOR,
   ORILLA,
   PARTERRES,
@@ -594,7 +596,8 @@ export function trazarCaleta(t: Taller): Sitio {
     const r = 0.4 + azar() * 1.1;
     const reserva = x > 10 && x < 34;
     const libre = reserva && z < 12.93 ? Math.max(z, 12.123 + r) : z;
-    roca(x, Math.max(-1.1, altura(x, libre)) + 0.05, libre, r);
+    const laja = Math.abs(x - LAJA.x) < 1.86 + r && Math.abs(libre - LAJA.z) < 0.931 + r;
+    roca(x, laja ? -1.16 : Math.max(-1.1, altura(x, libre)) + 0.05, libre, r);
   }
   // Punta de lava que entra en el mar al este del paseo, y el roque del oeste.
   for (let k = 0; k < 18; k++) roca(25.6 + Math.sin(k) * 0.4 - k * 0.05, -0.55 + Math.max(0, 0.6 - k * 0.04), 13.41 + k * 0.41, 0.8 + azar() * 0.5);
@@ -656,6 +659,7 @@ export function trazarCaleta(t: Taller): Sitio {
   rompiente.castShadow = rompiente.receiveShadow = false;
   olas.dispose();
 
+  const bajamar = avesDeBajamar(t);
   // Un pesquero faenando frente a la costa, un velero lejos y una falúa hacia el este.
   return {
     amarres: [
@@ -665,9 +669,10 @@ export function trazarCaleta(t: Taller): Sitio {
     ],
     enSeco: [],
     recortables: [salvia],
-    hitos: [{ nombre: CALETA.mirador.nombre, superficies: [caseta] }],
+    hitos: [{ nombre: CALETA.mirador.nombre, superficies: [caseta] }, bajamar.hito],
     actualizar(dt, _tiempo, pos, _dialogo, _hablar, reducir) {
       if (!reducir) reloj.value += dt;
+      bajamar.actualizar(reloj.value, reducir, pos.x, pos.z);
       desbordar(reloj.value, reducir, Math.hypot(pos.x - 7, pos.z - 17));
     },
   };

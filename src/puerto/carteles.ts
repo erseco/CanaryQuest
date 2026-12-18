@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type { PuntoPuerto } from './paseo';
 
-type Dibujo = 'ancla' | 'gancho' | 'camino' | 'pez' | 'huellas' | 'lugar';
+type Dibujo = 'ancla' | 'gancho' | 'camino' | 'pez' | 'ave' | 'huellas' | 'lugar';
 
 function pintar(c: CanvasRenderingContext2D, texto: string, dibujo: Dibujo) {
   const marco = (x: number, y: number, w: number, h: number, radio: number, color: string) => {
@@ -55,6 +55,18 @@ function pintar(c: CanvasRenderingContext2D, texto: string, dibujo: Dibujo) {
     c.strokeStyle = oro;
     c.lineWidth = 6;
     c.stroke(new Path2D('M57 49Q51 61 57 73'));
+  } else if (dibujo === 'ave') {
+    c.strokeStyle = oro;
+    c.lineWidth = 6;
+    c.stroke(new Path2D('M61 74L56 94H65 M74 75L76 94H85'));
+    c.fillStyle = oro;
+    c.fill(new Path2D('M89 36L113 42L88 47Z'));
+    c.fillStyle = cal;
+    c.fill(new Path2D('M15 52Q44 59 64 41L91 43Q84 86 55 80Q43 78 35 66L20 65Z'));
+    circulo(78, 42, 16, cal);
+    circulo(81, 41, 5, tinta);
+    c.fillStyle = tinta;
+    c.fill(new Path2D('M33 59L72 51Q56 74 33 59Z'));
   } else if (dibujo === 'huellas') {
     c.fillStyle = cal;
     c.fill(new Path2D('M37 78Q20 78 46 38Q60 78 37 78Z M56 80Q49 59 56 39Q84 81 56 80Z M84 58Q68 57 82 24Q97 55 84 58Z M98 54L90 22Q117 48 98 54Z'));

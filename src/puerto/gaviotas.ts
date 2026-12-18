@@ -96,7 +96,7 @@ function plumaje(ave: T.Group, copiar: boolean) {
 /** Un recorrido abierto parte de un noray y vuelve al mismo punto. Las aves
  * que planean en altura siguen curvas cerradas, sin saltos al cerrar la vuelta. */
 function vuelo(
-  cuerpo: T.Group, materiales: T.Material[], puntos: Punto[], posadero: boolean, velocidad: number, fase: number,
+  cuerpo: T.Group, materiales: T.Material[], puntos: Punto[], posadero: boolean, velocidad: number, fase: number, distancia = 1.72,
 ) {
   const curva = new T.CatmullRomCurve3(puntos.map(p => new T.Vector3(...p)), !posadero);
   const duracion = curva.getLength() / velocidad;
@@ -111,7 +111,7 @@ function vuelo(
     cuerpo.visible = posadero || !reducir;
     if (!cuerpo.visible) return;
     if (reducir) reloj = -fase;
-    else if (reloj < 0 && Math.hypot(x - origen.x, z - origen.z) < 1.72 && reposo >= 1.4) reloj = 0;
+    else if (reloj < 0 && Math.hypot(x - origen.x, z - origen.z) < distancia && reposo >= 1.4) reloj = 0;
     else reloj += dt;
     if (reloj >= duracion) {
       reloj = posadero ? -9 - fase : reloj % duracion;
@@ -165,10 +165,10 @@ function vuelo(
 export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: number) {
   const modelo = modeloGaviota();
   const aves: ReturnType<typeof vuelo>[] = [];
-  function anadir(puntos: Punto[], poste: boolean, velocidad: number, fase: number) {
+  function anadir(puntos: Punto[], poste: boolean, velocidad: number, fase: number, distancia?: number) {
     const ave = aves.length ? modelo.clone() : modelo;
     exterior.add(ave);
-    aves.push(vuelo(ave, plumaje(ave, aves.length > 0), puntos, poste, velocidad, fase));
+    aves.push(vuelo(ave, plumaje(ave, aves.length > 0), puntos, poste, velocidad, fase, distancia));
   }
   if (pueblo === 'mogan') {
     const muelle: Punto = [-4.4, 0.84, 3.96], espigon: Punto = [24.12, 0.63, 5.4];
@@ -178,6 +178,19 @@ export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: numbe
       [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
     anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
       [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else if (pueblo === 'la-caleta') {
+    // De la azotea al vaso grande. En el paseo una segunda gaviota
+    // se posa en el pasamanos, al este de la laja de las limícolas.
+    const caseta: Punto = [11.6, 2.73, 5.93], curva: Punto = [27.5, 1.901, 12.099];
+    anadir([[-10.84, 4.31, 24.55], [1.95, 4.88, 21.64], [12.87, 5.88, 11.6],
+      [22.47, 5.22, 16.19], [14.86, 1.96, 25.84], [2.83, 0.63, 31.52],
+      [-6.17, 1.82, 30.87]], false, 5.63, 0.34);
+    anadir([caseta, [11.49, 3.18, 7.03], [10.19, 3.67, 9.91], [4.52, 4.13, 14.45],
+      [-1.77, 2.29, 17.68], [-3.88, 2.74, 13.23], [1.73, 3.85, 7.31],
+      [7.6, 4.16, 5.82], [10.25, 3.29, 6.26], caseta], true, 4.31, 5.29, 2.16);
+    anadir([curva, [27.63, 2.88, 13.36], [28.117, 3.34, 16.8], [31.68, 3.68, 20.55],
+      [33.92, 1.34, 24.94], [28.91, 1.93, 26.92], [23.84, 3.74, 22.04],
+      [26.11, 3.41, 15.41], [27.18, 2.839, 13.54], curva], true, 4.61, 8.48);
   } else if (pueblo === 'la-restinga') {
     // Del pretil de la plaza y del noray de poniente salen hacia la bocana.
     const plaza: Punto = [-26.32, 0.701, 7.09], noray: Punto = [-19.119, 0.485, 15];

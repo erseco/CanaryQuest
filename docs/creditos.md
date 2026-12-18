@@ -1076,3 +1076,15 @@ Las palmeras bajas, el portón, el proyector, el aro y las toallas toman como
 referencia visual la [esfera de Felipe Lorenzo, septiembre de 2015](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8007605,-17.8874642&heading=230&pitch=-8)
 en Google Maps. Composición, plantas, muro, caseta y animación de las frondas
 de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.
+
+### Aves de bajamar
+
+- Modelo articulado de ambas limícolas, cangrejo, laja, animaciones,
+  trayectorias de gaviotas y pictograma originales (GPL-3.0).
+- Identificación, postura y alimentación según SEO/BirdLife,
+  [andarríos chico](https://seo.org/ave/andarrios-chico/) y
+  [vuelvepiedras común](https://seo.org/ave/vuelvepiedras-comun/).
+  El [documento ambiental de Pie de Bascos, p. 27](https://www.gobiernodecanarias.org/opvm/doc/viaria/PROYECTOS/HIERRO_Falso_t%C3%BAne_mirador_Bascos/3-BASC_Doc_ambiental.pdf#page=27)
+  cita las dos especies entre las limícolas migratorias de El Hierro.
+  La laja, el encuentro de las dos aves y la cadencia del oleaje son
+  una escena de juego. No indican un punto de nidificación.

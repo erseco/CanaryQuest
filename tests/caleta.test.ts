@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Group } from 'three';
 import { alturaPaseo, rutaPuerto, transitable } from '../src/puerto/paseo';
 import { ACERA, pulsoCaleta, VASOS } from '../src/puerto/sitios/caleta-plano';
+import { posturaLaja } from '../src/puerto/sitios/laja';
 import { pleamar } from '../src/puerto/sitios/pleamar';
 
 describe('Piscinas de La Caleta', () => {
@@ -66,6 +67,19 @@ describe('Piscinas de La Caleta', () => {
     expect(pulsoCaleta(6.58)).toBeCloseTo(0.6);
     for (const t of [0, 1, 3.9, 5.38, 8, 11.99, 12]) expect(pulsoCaleta(t)).toBe(0);
     for (let t = -7; t < 13; t += 0.07) expect(pulsoCaleta(t + 12)).toBeCloseTo(pulsoCaleta(t), 9);
+  });
+
+  it('las limícolas saltan antes de la cresta y vuelven para descubrir el cangrejo', () => {
+    const antes = posturaLaja(1.626), cima = posturaLaja(2.41), despues = posturaLaja(4.709);
+    expect(antes.alzar).toBeGreaterThan(antes.volar);
+    expect(Math.min(cima.volar, cima.alzar)).toBeGreaterThan(0.9);
+    expect(despues.rascar).toBe(1);
+    expect(despues.volar + despues.alzar).toBe(0);
+    expect(despues.abrir).toBeLessThan(0.05);
+    expect(posturaLaja(5).abrir).toBe(1);
+    expect(posturaLaja(7).abrir).toBe(0);
+    expect(posturaLaja(19, true)).toEqual(posturaLaja(0, true));
+    expect(posturaLaja(0, true).abrir).toBeGreaterThan(0.95);
   });
 
   it('apaga el desborde al reducir el movimiento o alejarse del pretil', () => {

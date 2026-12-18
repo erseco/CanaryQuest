@@ -86,6 +86,8 @@ export const RAMAL: Paso[] = [
 export const CALLE_ESTE: Paso[] = [
   [22, -2, 3.1], [30, 0, 3.1], [40, 2.1, 3.2], [48, 3.7, 3.25], [56, 5.3, 3.3],
 ];
+/** Laja de observación frente al paseo de la barandilla. */
+export const LAJA = { x: 17.58, z: 13.42, y: -0.162 };
 /** Senda que baja de la calle a la azotea del mirador. */
 export const ACCESO: Paso[] = [
   [20.4, -0.75, 3.056], [16, 0, 2.45], [10.977, 0.4, MIRADOR],
@@ -183,6 +185,8 @@ export const VALLAS: Rect[] = [
 /** Debajo de las losas se retira la lava. Un margen para las caras de la
  * retícula evita que reaparezca entre los peldaños y la lámina de agua. */
 export function vaciarVasos(x: number, z: number, y: number) {
+  // Bajo la laja de las limícolas, al otro lado de la baranda.
+  if (Math.abs(x - LAJA.x) < 3.64 && z >= 12.21 && z < 16.81) return Math.min(y, LAJA.y - 0.522);
   // Vaciado para los peldaños y los anclajes que se sumergen en el mar.
   if (Math.abs(x + 6.9) < 2.41 && z >= 21.84 && z <= 27.1)
     return Math.min(y, -0.44 - 0.47 * (z - 23.23));
