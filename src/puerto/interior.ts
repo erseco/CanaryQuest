@@ -65,7 +65,7 @@ export function crearInterior() {
   const alfombra = pieza(marco, 0, 0.012, 0, 2.9, 0.025, 1.7);
   alfombra.material = alfombra.material.clone();
   for (const x of [-1.26, 1.26]) pieza('#e8c889', x, 0.032, 0, 0.07, 0.015, 1.7);
-  pieza(madera, 2.75, 0.83, -0.6, 1.5, 0.12, 1.9);
+  const mesa = pieza(madera, 2.75, 0.83, -0.6, 1.5, 0.12, 1.9);
   for (const x of [2.18, 3.32]) for (const z of [-1.32, 0.12]) pieza(madera, x, 0.4, z, 0.11, 0.8, 0.11);
   const jarro = pieza('#be794e', 2.7, 0.9, -0.9, 1.1, 1.3, 1.1, jarra);
   const cama = pieza(madera, -3.0, 0.34, -1.4, 1.3, 0.6, 2.4);
@@ -131,6 +131,7 @@ export function crearInterior() {
   return {
     grupo,
     objeto: vitrina,
+    mesa,
     decorar(casa: CasaPuerto, disponible: boolean) {
       alfombra.material.color.set(casa.color);
       colcha.material.color.set(casa.color);

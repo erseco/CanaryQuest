@@ -1,4 +1,5 @@
 import type { IslaId } from './islas';
+import type { Oficio } from '../sistemas/OficiosMogan';
 import { TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
@@ -91,10 +92,11 @@ export interface CasaPuerto {
   fondo: number;
   color: string;
   interior?: 'marinero' | 'alfareria' | 'taberna';
+  oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
   anfitrion?: { npc: string; nombre: string };
-  /** Punto de misión que cuenta como alcanzado al entrar (`llegar`). */
+  /** Punto de misión al terminar el oficio o al entrar si no hay oficio. */
   llegar?: string;
 }
 function casa(
@@ -209,10 +211,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     casas: [
       { ...casa('Casa del pescador', -8, -2.25, 3.3, 2.6, 3.1, '#16697a'), interior: 'marinero', objeto: 'cuaderno-de-mareas' },
       casa('Casa de las buganvillas', -4.4, -2.6, 3.1, 3.5, 3.1, '#b96943'),
-      { ...casa('Taller de redes', 3.6, -2.7, 2.9, 2.4, 3.1, '#16697a'), llegar: 'taller-redes-mogan', interior: 'marinero', objeto: 'lanzadera-de-redes' },
-      { ...casa('Lonja del muelle', 7.3, -2.6, 3.4, 3.3, 3, '#bc7642'), llegar: 'lonja-mogan', interior: 'marinero' },
+      { ...casa('Taller de redes', 3.6, -2.7, 2.9, 2.4, 3.1, '#16697a'), llegar: 'taller-redes-mogan', oficio: 'red', interior: 'marinero', objeto: 'lanzadera-de-redes' },
+      { ...casa('Lonja del muelle', 7.3, -2.6, 3.4, 3.3, 3, '#bc7642'), llegar: 'lonja-mogan', oficio: 'lonja', interior: 'marinero' },
       casa('Casa de la plaza', -10, -7.7, 3.4, 2.7, 2.6, '#678e85'),
-      { ...casa('Casa del alfarero', -5.4, -7.9, 3, 3.4, 2.6, '#a86e4c'), interior: 'alfareria', objeto: 'cuenco-de-barro' },
+      { ...casa('Casa del alfarero', -5.4, -7.9, 3, 3.4, 2.6, '#a86e4c'), interior: 'alfareria', oficio: 'barro', objeto: 'cuenco-de-barro' },
       casa('Casa del reloj', -1.6, -7.7, 3, 3.6, 2.8, '#b89553'),
       casa('Casa del mirador', 4, -7.8, 3.2, 2.8, 2.4, '#658b82'),
       casa('Casa del patio', 9, -7.4, 3.8, 3, 3, '#16697a'),

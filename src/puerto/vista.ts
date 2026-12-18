@@ -12,7 +12,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { OFICIOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -24,6 +24,8 @@ import { esLugarTramo } from '../sistemas/TramoCanario';
 import { crearVistaTramo } from './tramo/vista';
 import { crearRetratosDialogo } from './retratosDialogo';
 import { crearCuaderno, nombreObjeto } from './cuaderno';
+import { entregas, reanudar, terminado } from '../sistemas/OficiosMogan';
+import { abrirOficio } from './oficios';
 import { crearMedidor } from './rendimiento';
 import './puerto.css';
 
@@ -62,7 +64,7 @@ export async function abrirPuerto(
   avisar?: (evento: 'npc-hablar' | 'llegar', datos: { npc: string } | { poi: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate = false,
-  datosPartida?: { partida: Partida; guardar: () => void },
+  datosPartida?: { partida: Partida; guardar: () => void; sonido: (fin: boolean) => void },
 ) {
   const barrio = PUEBLOS[pueblo];
   const { plano, salidas } = barrio;
@@ -423,7 +425,34 @@ export async function abrirPuerto(
     const id = casaActual?.objeto;
     return id && datosPartida && !datosPartida.partida.inventario.includes(id) ? id : undefined;
   }
+  let trabajo: HTMLDialogElement | undefined;
+  function entregar() {
+    if (pueblo !== 'mogan' || !datosPartida) return;
+    for (const poi of entregas(datosPartida.partida, barrio.casas)) avisar?.('llegar', { poi });
+  }
   function recogerObjeto() {
+    if (dialogo.length || trabajo?.open) return;
+    const casa = casaActual;
+    const oficio = casa?.oficio;
+    if (casa && oficio && datosPartida) {
+      teclas.clear();
+      ruta = [];
+      alLlegar = undefined;
+      const { partida, guardar, sonido } = datosPartida;
+      trabajo = abrirOficio(oficio, partida.oficios?.[oficio], (pasos, fin) => {
+        partida.oficios ??= {};
+        partida.oficios[oficio] = pasos;
+        if (fin) {
+          if (casa.objeto && !partida.inventario.includes(casa.objeto)) partida.inventario.push(casa.objeto);
+          habitacion.decorar(casa, false);
+          sol.shadow.needsUpdate = true;
+          entregar();
+          refrescar();
+        }
+        guardar();
+      }, sonido);
+      return;
+    }
     const id = objetoDisponible();
     if (!id || !casaActual || !datosPartida || dialogo.length) return;
     datosPartida.partida.inventario.push(id);
@@ -436,7 +465,9 @@ export async function abrirPuerto(
     accion.focus();
   }
   function entrar(c: CasaPuerto) {
-    if (c.llegar) avisar?.('llegar', { poi: c.llegar });
+    if (c.llegar && !c.oficio) avisar?.('llegar', { poi: c.llegar });
+    giroRincon = undefined;
+    centro.set(0, 0.75, 0);
     anguloCalle=angulo;angulo=-0.18;
     puntoRetorno = umbral(c);
     casaActual = c;
@@ -617,8 +648,11 @@ export async function abrirPuerto(
   function refrescar() {
     const i = cercano();
     const id = objetoDisponible();
-    recoger.hidden = !id || !!dialogo.length;
-    if (id) recoger.textContent = `${CUADERNO.recoger} ${nombreObjeto(id)}`;
+    const oficio = datosPartida && casaActual?.oficio;
+    const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
+    recoger.hidden = (!id && !oficio) || !!dialogo.length;
+    if (oficio) recoger.textContent = (listo ? OFICIOS.practicar + ' · ' : '') + OFICIOS[oficio].titulo;
+    else if (id) recoger.textContent = `${CUADERNO.recoger} ${nombreObjeto(id)}`;
     if (!dialogo.length) hablante = undefined;
     const enBocadillo = !!hablante;
     root.classList.toggle('dialogo-en-bocadillo', enBocadillo);
@@ -640,7 +674,7 @@ export async function abrirPuerto(
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
-        ? guia.enCasa
+        ? oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
         : personaje
           ? objetivo() || personaje.buscar
           : seguirRastro
@@ -664,7 +698,8 @@ export async function abrirPuerto(
     if (enBocadillo) medirBocadillo();
     if (tramo) {
       pistaTramo.textContent = tramo.objetivo();
-      botonTramo.disabled = !!dialogo.length || !!casaActual;
+      botonTramo.hidden = pistaTramo.hidden = !!casaActual;
+      botonTramo.disabled = !!dialogo.length;
     }
   }
   function ir(p: PuntoPuerto, luego?: () => void) {
@@ -689,6 +724,7 @@ export async function abrirPuerto(
     const fin = finDialogo;
     finDialogo = undefined;
     fin?.();
+    entregar();
     refrescar();
   }
   function interactuar() {
@@ -836,6 +872,8 @@ export async function abrirPuerto(
     );
     const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
     if (casaActual) {
+      if (casaActual.oficio && ray.intersectObject(habitacion.mesa).length)
+        return { gesto: 'usar', hacer: recogerObjeto };
       if (objetoDisponible() && ray.intersectObjects(habitacion.objeto.children).some(({ object }) => object.visible))
         return { gesto: 'usar', hacer: recogerObjeto };
       if (!punto || !sueloInterior(punto.x, punto.z)) return { gesto: 'andar' };
@@ -928,11 +966,14 @@ export async function abrirPuerto(
   window.addEventListener(
     'keydown',
     (e) => {
-      if (e.target === selector || escaparate || tramo?.abierta || cuaderno?.dialogo.open) return;
+      if (e.target === selector || escaparate || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
       teclas.add(e.code);
-      if (!e.repeat && e.code === 'KeyE') interactuar();
+      if (!e.repeat && e.code === 'KeyE') {
+        if (!dialogo.length && casaActual?.oficio && pos.x > 0.5 && Math.abs(pos.z + 0.6) < 1.5) recogerObjeto();
+        else interactuar();
+      }
     },
     opts,
   );
@@ -960,6 +1001,7 @@ export async function abrirPuerto(
   }
   window.addEventListener('resize', tamano, opts);
   tamano();
+  entregar();
   refrescar();
   const pulsada = (...codigos: string[]) => Number(codigos.some((c) => teclas.has(c)));
   const posicionSombra = new T.Vector3();
@@ -1010,7 +1052,7 @@ export async function abrirPuerto(
     // y que empujar contra una pared no reproduzca la animación de andar.
     const x0 = pos.x,
       z0 = pos.z;
-    if (!dialogo.length) {
+    if (!dialogo.length && !trabajo?.open) {
       const h = pulsada('KeyD', 'ArrowRight') - pulsada('KeyA', 'ArrowLeft'),
         v = pulsada('KeyS', 'ArrowDown') - pulsada('KeyW', 'ArrowUp');
       angulo += (pulsada('KeyR') - pulsada('KeyQ')) * dt * 1.4;
@@ -1208,6 +1250,8 @@ export async function abrirPuerto(
       refrescar();
     },
     destruir() {
+      trabajo?.close();
+      trabajo?.remove();
       tramo?.cerrar();
       cuaderno?.dialogo.close();
       cuaderno?.dialogo.remove();

@@ -16,9 +16,11 @@ describe('personajes de los pueblos', () => {
     });
   }
 
-  it('la pesca de Mogán se hace en el propio puerto: la lonja y el taller cuentan al entrar', () => {
+  it('la pesca de Mogán se hace en el propio puerto: la lonja y el taller se corresponden con los dos pasos', () => {
     const llegadas = PUEBLOS.mogan.casas.map((c) => c.llegar).filter(Boolean);
     const pasos = MISIONES['pesca-de-mogan'].pasos.flatMap((p) => (p.tipo === 'llegar' ? [p.poi] : []));
+    expect(pasos).toEqual(['lonja-mogan', 'taller-redes-mogan']);
     expect(llegadas).toEqual(expect.arrayContaining(pasos));
+    expect(pasos.map(poi => PUEBLOS.mogan.casas.find(c => c.llegar === poi)?.oficio)).toEqual(['lonja', 'red']);
   });
 });

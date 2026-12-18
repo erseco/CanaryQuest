@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import type { Oficio } from './OficiosMogan';
 import type { ProgresoTramo } from './TramoCanario';
 
 export interface EstadoMision {
@@ -16,6 +17,7 @@ export interface Partida {
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
   tramoCanario?: ProgresoTramo;
+  oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
 }
@@ -50,11 +52,13 @@ export const SaveManager = {
   },
 
   cargar(): Partida | null {
-    const crudo = localStorage.getItem(CLAVE);
-    if (crudo === null) return null;
     try {
+      const crudo = localStorage.getItem(CLAVE);
+      if (crudo === null) return null;
       const dato: unknown = JSON.parse(crudo);
-      return esPartidaValida(dato) ? dato : null;
+      if (!esPartidaValida(dato)) return null;
+      if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
+      return dato;
     } catch {
       return null;
     }

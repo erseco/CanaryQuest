@@ -360,3 +360,33 @@
 .cuaderno li {
   margin-block: 0.32rem;
 }
+.puerto .tramo-siguiente[hidden], .puerto button[data-accion="tramo"][hidden],
+.oficio .tramo-controles[hidden] { display: none; }
+.oficio { touch-action: pan-y; overscroll-behavior: contain; }
+.oficio .mesa { position: relative; }
+.oficio .mesa button, .oficio .mesa button:hover:not(:disabled) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  width: max(44px, 10%);
+  aspect-ratio: 1;
+  background: transparent;
+  color: transparent;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  cursor: pointer;
+}
+.oficio .mesa.sin-lienzo button { color: #183e40; background: #fffbeb; }
+.oficio .mesa button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px #143a41;
+}
+.oficio .mesa button[tabindex="0"]:hover { box-shadow: inset 0 0 0 3px #ffca70; }
+@media (forced-colors: active) {
+  .oficio .mesa button { color: ButtonText; background: ButtonFace; }
+}
+.oficio [role="status"] { min-height: 2.9em; font-weight: 600; }
+.oficio button { touch-action: manipulation; }

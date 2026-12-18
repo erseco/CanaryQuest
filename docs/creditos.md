@@ -772,3 +772,15 @@ el repositorio.
 - Puerto de la Cruz (Casa de la Real Aduana fundada en 1620; castillo de San Felipe del siglo XVII contra los piratas; Lago Martiánez de César Manrique, inaugurado en 1977; playa Jardín de Manrique; ermita de San Telmo): [Wikipedia](https://es.wikipedia.org/wiki/Puerto_de_la_Cruz).
 - Iglesia de Nuestra Señora de la Peña de Francia (1697, tres naves de teja, torre de tres cuerpos adosada a la fachada): [Wikipedia](https://es.wikipedia.org/wiki/Iglesia_de_Nuestra_Se%C3%B1ora_de_la_Pe%C3%B1a_de_Francia_(Puerto_de_la_Cruz)).
 - Plaza del Charco («del Charco de los Camarones») y sus laureles de Indias traídos de Cuba, que el juego cuenta como tradición: [CIT Puerto de la Cruz](https://citpuertodelacruz.com/plaza-del-charco-2/) y [Web Tenerife](https://www.webtenerife.co.uk/tenerife/the-island/municipalities/puerto-cruz/places-interest/plaza-charco).
+
+## Oficios del Puerto de Mogán
+
+Dibujos de los tres tableros y piezas de los interiores creados para CanaryQuest
+con Canvas y Three.js, bajo la licencia del proyecto (GPL-3.0). Los sonidos ya
+figuran en los créditos de BrowserQuest. Tomás, los vecinos y los interiores son
+ficción. Las fuentes se han consultado para el guion, sin copiar imágenes.
+
+- [Repertorio de oficios artesanos de Canarias, apartado 3](https://www.gobiernodecanarias.org/boc/2025/129/2418.html). Urdido a mano con churros, secado a la sombra, alisado y cocción.
+- [FAO, figura 27](https://www.fao.org/4/t0713s/t0713s09.htm). Enfriamiento del pescado entre capas de hielo.
+- [Ministerio de Agricultura, Pesca y Alimentación, estudio de las rederas](https://www.mapa.gob.es/dam/mapa/contenido/pesca/temas--nuevo/red-de-mujeres/documentos-y-videos/estudiorederas2012.pdf#page=28). La lanzadera. El recorrido de los tres rombos es un rompecabezas.
+- [Anexo etnográfico de Playa de Mogán, páginas 12 a 14](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/Vice_Politica_Territorial/C_planeam/2016_11101_SEGUNDO_PMM_PLAYA_DE_MOGAN/01_MEMORIA/1_4_ANEXOS/145_ANEXO_VALORES_CULTUR__ETNOGR.pdf#page=13). Piedra Picúa, la charca, la fábrica de salazón y el paseo.

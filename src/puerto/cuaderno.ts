@@ -1,6 +1,7 @@
-import { CUADERNO, PUERTO, TRAMO } from '../data/dialogos';
+import { CUADERNO, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import type { Partida } from '../sistemas/SaveManager';
+import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { PREMIOS_TRAMO, siguienteTramo } from '../sistemas/TramoCanario';
 
 export function nombreObjeto(id: string) {
@@ -44,6 +45,13 @@ export function crearCuaderno(partida: Partida) {
           p.textContent = CUADERNO.vacio;
           contenido.append(p);
         }
+        const oficios: string[] = [];
+        for (const id of ['lonja', 'red', 'barro'] as const) {
+          const pasos = reanudar(id, partida.oficios?.[id]);
+          if (pasos.length > inicioOficio(id).length)
+            oficios.push(`${OFICIOS[id].titulo} · ${terminado(id, pasos) ? OFICIOS.hecho : OFICIOS.aMedias}`);
+        }
+        lista(oficios, OFICIOS.enCurso);
       } else {
         const grupos = { activa: [] as string[], completada: [] as string[], pendiente: [] as string[] };
         const rutaCompleta = Object.values(PREMIOS_TRAMO).every(id => partida.inventario.includes(id));
@@ -52,8 +60,9 @@ export function crearCuaderno(partida: Partida) {
         );
         for (const mision of Object.values(MISIONES)) {
           const estado = partida.misiones[mision.id];
+          const pista = estado?.estado === 'activa' ? OBJETIVOS[mision.id]?.pasos[estado.paso] : undefined;
           grupos[estado?.estado ?? 'pendiente'].push(estado?.estado === 'activa'
-            ? `${mision.titulo} · ${Math.min(estado.paso + 1, mision.pasos.length)}/${mision.pasos.length}`
+            ? `${mision.titulo} · ${Math.min(estado.paso + 1, mision.pasos.length)}/${mision.pasos.length}${pista ? ' · ' + pista : ''}`
             : mision.titulo);
         }
         lista(grupos.activa, CUADERNO.activas);

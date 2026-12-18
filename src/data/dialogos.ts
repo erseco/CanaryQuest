@@ -12,11 +12,11 @@ export const DIALOGOS: Record<string, string[]> = {
   'pastor-en-curso-alimana': ['Ya solo falta espantar al bicho de las dunas.'],
   // Puerto de Mogán — La pesca del día
   'pesca-encargo': [
-    'Hoy salgo a pescar y aún no tengo hielo ni la red remendada.',
-    '¿Me traes hielo de la lonja y la red del taller?',
+    'Soy Tomás. El último tirón abrió tres rombos en la red. ¿Me echas una mano antes de zarpar?',
+    'En la lonja te darán hielo si ayudas con las cajas. Después pasa por el taller de redes, junto al puente.',
   ],
-  'pesca-de-mogan-en-curso': ['Hielo de la lonja y la red del taller: sin eso no salgo.'],
-  'pesca-gracias': ['Con hielo y red ya puedo salir. Toma, por la ayuda.'],
+  'pesca-de-mogan-en-curso': ['¿Cómo vas con los preparativos? En Misiones tienes apuntado lo que falta.'],
+  'pesca-gracias': ['¡Qué bien quedó la red! Me llevo el hielo a bordo. Tú te ganas un corazón.', 'Busca a Lidia fuera de la lonja si te apetece pescar. ¡Hasta la vuelta!'],
   'pesca-de-mogan-completada': ['Esta tarde hay pescado fresco en la lonja.'],
   'pastor-gracias': [
     '¡Mis cabras! Toma, el símbolo guanche de Gran Canaria.',
@@ -279,7 +279,7 @@ export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> 
     completada: 'Has reunido al rebaño.',
   },
   'pesca-de-mogan': {
-    pasos: ['', 'Recoge hielo en la Lonja del muelle.', 'Recoge la red en el Taller de redes.', 'Vuelve con el pescador.'],
+    pasos: ['', 'Prepara una caja con hielo en la Lonja del muelle.', 'Remienda los tres rombos en el Taller de redes.', 'Vuelve con el pescador.'],
     completada: 'El pescador ya ha salido a faenar.',
   },
 };
@@ -486,6 +486,44 @@ export const CANTERAS = {
   marcaBarquilla: 'Barquilla', premio: 'Has conseguido la Cuerda fina',
   ensayoTerminado: 'Práctica completada',
   direcciones: { arriba: 'Arriba', abajo: 'Abajo', izquierda: 'Izquierda', derecha: 'Derecha' },
+};
+
+export const OFICIOS = {
+  lonja: {
+    titulo: 'Preparar la caja',
+    inicio: 'Ayuda a enfriar los filetes de la última descarga. Hay que poner hielo por debajo y por encima.',
+    fin: 'Caja lista. Al repartir el hielo por las dos caras, el centro se enfría antes. Ya tienes hielo para Tomás.',
+  },
+  red: {
+    titulo: 'Remendar la red',
+    inicio: 'Lleva la lanzadera por las líneas de puntos. Cose los tres rombos de un tirón y vuelve al 1 sin repetir hilo.',
+    fin: 'Tres rombos de la misma medida y la red lista. Llévate la lanzadera de repuesto.',
+  },
+  barro: {
+    titulo: 'Modelar un cuenco',
+    inicio: 'En este alfar trabajamos sin torno. Ajusta cada rollo de barro, o churro, al dibujo y únelo al anterior.',
+    fin: 'Dejamos tu pieza a la sombra antes de alisarla y cocerla. Puedes llevarte un cuenco ya cocido.',
+  },
+  hielo: 'Echar hielo', pescado: 'Colocar filetes', faltaHielo: 'Primero cubre el fondo con hielo.',
+  faltaPescado: 'Ya hay hielo en el fondo. Coloca los filetes.', cubrir: 'Cubre también los filetes con hielo.',
+  estrechar: 'Estrechar', ensanchar: 'Ensanchar', unir: 'Unir el churro',
+  medida: (fila: number, ancho: number, meta: number) =>
+    `Churro ${fila}. Anchura ${ancho}. El dibujo marca ${meta}. ${ancho < meta ? 'Ensánchalo.' : ancho > meta ? 'Estréchalo.' : 'Ya encaja.'}`,
+  enCurso: 'Oficios de Mogán',
+  aMedias: 'A medias',
+  hecho: 'Terminado',
+  nudo: (n: number) => `Nudo ${n + 1}`,
+  seguir: (n: number, opciones: number[]) =>
+    `Nudo ${n + 1}. Puedes ir al ${opciones.map(i => i + 1).join(' o al ')}.`,
+  roto: 'Desde aquí no hay un hilo hasta ese nudo.',
+  atascado: 'Quedan huecos al otro lado. Deshaz puntadas hasta llegar a la bifurcación.',
+  pista: 'Pista', deshacer: 'Deshacer', reiniciar: 'Reiniciar', practicar: 'Practicar',
+  ensayo: 'Práctica terminada. Tu trabajo anterior sigue guardado.',
+  teclas: 'Usa los números del 1 al 9 y el 0 para el nudo 10, o toca los nudos.',
+  repetido: 'Ese hilo ya está cosido.',
+  faltaAjuste: 'Aún no encaja en el dibujo.',
+  faltaCapa: 'Ese no es el orden.',
+  listo: 'Trabajo terminado. Puedes practicar otra vez.',
 };
 
 export const CUADERNO = {

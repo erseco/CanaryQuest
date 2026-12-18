@@ -82,7 +82,14 @@ export class PuertoScene extends Phaser.Scene {
         seguirRastro,
         (evento, carga) => this.game.events.emit(evento, carga),
         false,
-        { partida, guardar: () => this.game.events.emit('guardar-partida') },
+        {
+          partida,
+          guardar: () => this.game.events.emit('guardar-partida'),
+          sonido: fin => {
+            if (!this.sound.locked && !this.sound.mute)
+              this.sound.play(fin ? 'sfx-achievement' : 'sfx-loot', { volume: fin ? 0.45 : 0.18 });
+          },
+        },
       );
     } catch (error) {
       console.warn('Puerto de Mogán utilizará su mapa de detalle.', error);

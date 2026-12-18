@@ -34,6 +34,15 @@ describe('SaveManager', () => {
     expect(SaveManager.cargar()).toEqual(p);
   });
 
+  it('conserva los oficios a medias y tolera una sección de oficios dañada', () => {
+    const p = SaveManager.nueva();
+    p.oficios = { red: [0, 1, 3], barro: [3] };
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+    almacen.set('canaryquest-partida', JSON.stringify({ ...p, oficios: 'incompleto' }));
+    expect(SaveManager.cargar()).toEqual(SaveManager.nueva());
+  });
+
   it('JSON corrupto devuelve null', () => {
     almacen.set('canaryquest-partida', '{esto no es json');
     expect(SaveManager.cargar()).toBeNull();
