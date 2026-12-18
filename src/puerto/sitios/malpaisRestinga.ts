@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type { Taller } from '../maqueta';
 import { pintarOceano } from '../horizonte';
+import { BAJIO, bordeVereda } from './restinga-plano';
 import { terreno } from './terreno';
 
 /** La dorsal sube al norte. El cráter queda algo descentrado y un labio
@@ -125,7 +126,7 @@ export function coladasDelMuelle(t: Taller) {
       colores.push(color.r, color.g, color.b);
     }
   }
-  for (const [oeste, este, fondo] of [[-32.21, -19.13, 6.69], [-16.86, 0.13, 3.42]]) {
+  for (const [oeste, este, fondo] of [[-32.21, -19.13, 7.041], [-16.86, 0.13, 3.42]]) {
     const n = Math.round((este - oeste) / 0.345);
     let anterior: T.Vector3[] = [];
     for (let i = 0; i <= n; i++) {
@@ -136,17 +137,19 @@ export function coladasDelMuelle(t: Taller) {
       const tira: T.Vector3[] = [];
       for (let j = 0; j <= 10; j++) {
         const s = j / 10;
-        const z = 3.622 + largo * s;
+        const z = (oeste < -30 ? 6.244 : 3.622) + largo * s;
         const grieta = Math.sin(x * 4.77 - z * 2.163);
         const y = -0.084 - 0.519 * s - 0.62 * s ** 4 - 1.12 * (1 - borde)
           + 0.141 * grieta + 0.21 * (azar() - 0.5);
-        const p = new T.Vector3(x, y, z);
+        const sendero = oeste < -30 && (Math.abs(z - bordeVereda(x)) < 1.34
+          || (Math.abs(x - BAJIO.oeste) < 1.32 && z <= BAJIO.z));
+        const p = new T.Vector3(x, sendero ? Math.min(y, BAJIO.y - 0.076) : y, z);
         tira.push(p);
         if (j && i) {
           cara(anterior[j - 1], anterior[j], p);
           cara(anterior[j - 1], p, tira[j - 1]);
         }
-        if (i > 1 && i < n - 1 && j >= 2 && j < 10 && azar() > 0.68) {
+        if (!sendero && i > 1 && i < n - 1 && j >= 2 && j < 10 && azar() > 0.68) {
           const r = 0.155 + azar() * 0.322;
           pieza(esfera, j > 6 ? '#3d3740' : azar() > 0.41 ? '#55484a' : '#705951',
             x, y - 0.04, z, r * 0.721, 0.117 + r * 0.65, r * 1.24, 0.16, -0.45, azar() * 0.813);

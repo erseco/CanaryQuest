@@ -3,11 +3,11 @@ import { PerspectiveCamera, Vector3 } from 'three';
 import { SITIOS } from '../src/atlas/carta';
 import { puntoCarta } from '../src/data/islas';
 import { PUEBLOS } from '../src/data/pueblos';
-import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
+import { DISTANCIA_INICIAL, mirarDetalle, seguirPaseo } from '../src/puerto/encuadre';
 import { alturaPaseo, inicio, rutaPuerto, tocarPaseo, transitable, umbral } from '../src/puerto/paseo';
 import {
   BAJADA, BAJADAS, BRAZOS, CANTIL, CODOS, CORONA, COTA_ARENA, EJE, FLOTANTE, LAVAPIES,
-  MADERA, MUELLE, ORIENTE, ORILLA, PIE, PUENTE, VALLAS, cotaArena,
+  BAJIO, MADERA, MUELLE, ORIENTE, ORILLA, PANCHO, PIE, PUENTE, SENDA, VALLAS, bordeVereda, cotaArena,
 } from '../src/puerto/sitios/restinga-plano';
 import { cotaRestinga } from '../src/puerto/sitios/malpaisRestinga';
 
@@ -179,6 +179,44 @@ describe('La avenida de La Restinga', () => {
       seguirPaseo(camara, pos.clone(), pos, puerto.plano, -0.18, DISTANCIA_INICIAL, h, 0.05);
       const d = camara.position.clone().sub(puerta);
       expect(puerta.y + d.y * (EJE - 1.12 - puerta.z) / d.z).toBeGreaterThan(CORONA + 0.72);
+    }
+  });
+});
+
+describe('La plaza y la vereda junto al muelle', () => {
+  const id = 'la-restinga';
+  it('baja en la plaza, cruza la colada y sube al muelle sin pisar el agua', () => {
+    const { oeste, este, z, inicio, pie, y } = BAJIO;
+    for (let i = 0; i <= 100; i++) {
+      const t = i / 100, x = oeste + (este - oeste) * t;
+      expect(transitable(x, bordeVereda(x), id)).toBe(true);
+      expect(alturaPaseo(x, bordeVereda(x), id)).toBeCloseTo(y);
+      expect(alturaPaseo(oeste, inicio + (pie - inicio) * t, id)).toBeCloseTo(y * t, 2);
+      expect(alturaPaseo(este - (este + 19) * t, z, id)).toBeCloseTo(y * (1 - t), 2);
+    }
+    const salida = { x: oeste, z: 6.61 }, muelle = { x: -18, z };
+    expect(transitable(PANCHO.x, PANCHO.z, id)).toBe(false);
+    expect(transitable(SENDA.x, SENDA.z + 1, id)).toBe(false);
+    for (const extremo of [salida, muelle]) {
+      const ida = rutaPuerto(extremo, SENDA, id), vuelta = rutaPuerto(SENDA, extremo, id);
+      expect(ida.at(-1)).toEqual(SENDA);
+      expect(vuelta.at(-1)).toEqual(extremo);
+      expect([...ida, ...vuelta].every(p => p.z > 6)).toBe(true);
+    }
+  });
+
+  it('encuadra el labio y la cola en el primer plano, incluso en un teléfono vertical', () => {
+    const plaza = puerto.rincones.find(p => p.detalle)!;
+    for (const [w, h] of [[320, 568], [390, 844], [844, 390], [1440, 900]]) {
+      const camara = new PerspectiveCamera(37, w / h, 0.5, 175);
+      for (const [angulo, x, y, z] of [[plaza.vista!, 0.16, -0.154, -1.02], [0.656, -0.14, 0, 1.147]]) {
+        mirarDetalle(camara, plaza.detalle!, angulo, DISTANCIA_INICIAL);
+        camara.updateMatrixWorld();
+        const punto = new Vector3(PANCHO.x + x, plaza.detalle!.y + y, PANCHO.z + z).project(camara);
+        expect(Math.abs(punto.x)).toBeLessThan(0.85);
+        expect(Math.abs(punto.y)).toBeLessThan(0.53);
+        expect(Math.abs(punto.z)).toBeLessThan(1);
+      }
     }
   });
 });

@@ -59,7 +59,7 @@ function calzada(t: Taller, asfalto: T.MeshStandardMaterial) {
 
 function malecon(t: Taller) {
   const { pieza, ventanas, formas: { caja, poste, esfera } } = t;
-  for (const [a, b] of [[-30, -19.4], [-16.6, -0.15]]) {
+  for (const [a, b] of [[-20.16, -19.4], [-16.6, -0.15]]) {
     const x = (a + b) / 2;
     pieza(caja, '#534e51', x, 0.208, 3.58, b - a, 0.43, 0.26);
     pieza(caja, granito, x, 0.46, 3.58, b - a + 0.025, 0.083, 0.33);

@@ -178,6 +178,17 @@ export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: numbe
       [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
     anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
       [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else if (pueblo === 'la-restinga') {
+    // Del pretil de la plaza y del noray de poniente salen hacia la bocana.
+    const plaza: Punto = [-26.32, 0.701, 7.09], noray: Punto = [-19.119, 0.485, 15];
+    anadir([plaza, [-26.38, 1.56, 8.29], [-24.61, 2.98, 11.6], [-22.38, 3.11, 14.5],
+      [-23.8, 2.72, 18.4], [-29.51, 0.83, 18.5], [-32.58, 2.23, 15.62],
+      [-28.67, 3.14, 11.09], [-26.68, 1.731, 8.62], plaza], true, 4.12, 8.31);
+    anadir([noray, [-20.67, 1.52, 15.55], [-22.94, 2.74, 19.42], [-20.54, 2.35, 23.64],
+      [-16.87, 2.44, 23.29], [-15.91, 4.29, 19.82], [-17, 5.01, 14.32],
+      [-20.99, 3.44, 11.88], [-20.81, 1.66, 14.22], noray], true, 4.55, 5.85);
+    anadir([[-10.5, 6.03, 7.56], [0.26, 3.92, 6.25], [10, 4.62, 9.91], [15.06, 6.46, 16.3],
+      [10.26, 5.28, 22.14], [-1.4, 4.21, 21.67], [-15.33, 6.43, 13.47]], false, 5.35, 2.44);
   } else if (pueblo === 'frontera') {
     // Los dos posaderos pisan el pasamanos de la tarima. Despegan hacia el
     // mar y se aproximan desde fuera, sin sobrevolar los bancos ni las lamas.

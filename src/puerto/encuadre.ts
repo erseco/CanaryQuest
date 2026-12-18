@@ -69,3 +69,22 @@ export function seguirPaseo(
   camara.lookAt(centro.x, mira, centro.z);
   return inclinacion;
 }
+
+/** Se mira por el hueco del monolito a la altura de los ojos del mero.
+ * La cámara permanece dentro de las pérgolas al dar la vuelta alrededor. */
+export function mirarDetalle(
+  camara: T.PerspectiveCamera, punto: { x: number; y: number; z: number }, angulo: number, distancia: number,
+) {
+  const { x, y, z } = punto;
+  const zoom = Math.min(0.742, camara.aspect * 0.765) * DISTANCIA_INICIAL / distancia;
+  if (camara.zoom !== zoom) {
+    camara.zoom = zoom;
+    camara.updateProjectionMatrix();
+  }
+  camara.position.set(x + 2.118 * Math.sin(angulo), y + 0.289, z + 2.118 * Math.cos(angulo));
+  // El extremo visible queda más cerca del objetivo que el pedestal.
+  // Al girar, mantenerlo en la parte central del encuadre estrecho.
+  const frente = Math.cos(angulo);
+  const foco = frente * (frente < 0 ? 0.467 : 0.761);
+  camara.lookAt(x - 0.128 * foco, y - 0.09 / zoom, z + foco);
+}

@@ -33,7 +33,10 @@
   La arena recoge la pisada de cada bota y la rejilla activa el lavapiés.
   En la avenida hay una travesía despejada entre las dos hileras de coches.
   El centro de buceo se distingue por su fachada azul. Se probaron las
-  nueve puertas a cuatro tamaños, 399 rutas y 160.417 apoyos del puerto.
+  nueve puertas a cuatro tamaños y 160.417 apoyos del puerto.
+  La plaza de Pancho y el muelle se unen por una senda sobre la colada.
+  El primer plano permite rodear el mero. Las dos gaviotas despegan
+  del pretil y del noray. Se probaron 483 rutas tras abrir el bucle.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar a la escalera o la
   señal para caminar hasta La Maceta. El paso lateral conduce al pescante.

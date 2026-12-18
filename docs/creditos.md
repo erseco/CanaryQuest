@@ -1020,3 +1020,16 @@ y [hacia la playa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint
 en Google Street View, junio de 2025, para distinguir alturas y detalles
 constructivos. Locales, distancias y cruce se adaptan al paseo del juego.
 No se incluyen fotos, teselas ni modelos de Google.
+
+### Plaza del mero Pancho
+
+- La historia del pez y el homenaje de 2019 proceden del
+  [Ayuntamiento de El Pinar](https://www.aytoelpinar.org/index.php/noticias/175-el-pinar-rinde-homenaje-al-mero-pancho-con-una-escultura-en-la-restinga).
+  Para las formas de la boca y la cola se consultó la
+  [ficha del mero del Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Mero).
+- La composición de la plaza se contrastó en [Street View desde la avenida,
+  junio de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6405109,-17.9822595&heading=181&pitch=0).
+  El [entorno del muelle viejo en Maps](https://www.google.com/maps/@27.6404,-17.98223,190m/data=!3m1!1e3)
+  sirvió de referencia para colocar la vereda sobre la colada. El recorrido
+  está simplificado y adaptado a la escala del juego. Volúmenes, acabados,
+  pez de bronce, pérgolas y vuelos son interpretaciones propias (GPL-3.0).

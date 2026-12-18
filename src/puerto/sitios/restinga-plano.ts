@@ -80,10 +80,10 @@ export const PLAYA: Suelo[] = [
 
 /** Mantener el cruce al muelle viejo, el carril junto a las terrazas y
  * todos los portales libres. Las medidas incluyen el espacio de las botas. */
-export const BANCOS = [-26.77, -14.75, -6.73, 5.79];
-export const ALUMBRADO = [-29, -23.07, -16.22, -9.1, -3.27, 2.75, 9.18];
+export const BANCOS = [-14.75, -6.73, 5.79];
+export const ALUMBRADO = [-29, -20.48, -16.22, -9.1, -3.27, 2.75, 9.18];
 export const ARAUCARIAS = [-11.74, -1.32];
-export const PALMAS: [number, number, number][] = [[-24.6, 2.67, 3.95], [10.8, 1.4, 4]];
+export const PALMAS: [number, number, number][] = [[10.8, 1.4, 4]];
 export const MESAS = [-28.27, -25.74, -8.28, -5.57];
 export const PLAZAS = [-28.17, -25.6, -23.03, -13.49, -10.92, -8.35, -5.78];
 export const COCHES = [
@@ -108,3 +108,33 @@ export const VALLAS: Limite[] = [
   ...NORAYES.map((x): Limite => [x - 0.27, 26.19, x + 0.27, 26.72]),
   ...ESCALERAS.map((x): Limite => [x - 0.18, 29.33, x + 0.18, 29.79]),
 ];
+
+/** Hacia poniente, el paseo se ensancha en la plaza del mero Pancho.
+ * Una rampa corta da a la vereda que serpentea por encima de la colada.
+ * Este trazado de juego enlaza de nuevo con el muelle viejo. */
+export const PANCHO = { x: -25.03, z: 5.12 };
+export const PERGOLAS = [-27.42, -22.64];
+export const BAJIO = { oeste: -28.15, este: -21.43, z: 9.41, y: -0.33, pie: 8.84, inicio: 6.91 };
+export const ANCHO_VEREDA = 1.48;
+export function bordeVereda(x: number) {
+  const u = Math.max(0, Math.min(1, (x - BAJIO.oeste) / (BAJIO.este - BAJIO.oeste)));
+  return BAJIO.z + 0.64 * Math.sin(u * Math.PI * 2) * Math.sin(u * Math.PI) + 0.176 * Math.sin(u * Math.PI * 4);
+}
+export const SENDA = { x: -25.85, z: bordeVereda(-25.85) };
+export const PLAZA: Suelo[] = [
+  { r: [-29.5, 3.4, -20.32, BAJIO.inicio] },
+  { r: [BAJIO.oeste - 0.57, BAJIO.inicio, BAJIO.oeste + 0.57, BAJIO.pie], y: 0, y2: BAJIO.y },
+  { r: [BAJIO.oeste - 0.57, BAJIO.pie, BAJIO.oeste, BAJIO.z + 0.57], y: BAJIO.y },
+  { r: [BAJIO.este, BAJIO.pie, -19, BAJIO.z + 0.57], eje: 'x', y: BAJIO.y, y2: 0 },
+];
+for (let i = 0; i < 24; i++) {
+  const paso = (BAJIO.este - BAJIO.oeste) / 24;
+  const x = BAJIO.oeste + i * paso;
+  const z = bordeVereda(x + paso / 2);
+  PLAZA.push({ r: [x, z - 0.548, x + paso, z + 0.548], y: BAJIO.y });
+}
+VALLAS.push(
+  [PANCHO.x - 0.77, PANCHO.z - 1.041, PANCHO.x + 0.77, PANCHO.z + 1.19],
+  ...PERGOLAS.map((x): Limite => [x - 0.456, 3.56, x + 0.456, 6.043]),
+  [-29.78, 3.51, -28.48, 5.85], [-21.55, 3.56, -20.08, 5.8],
+);

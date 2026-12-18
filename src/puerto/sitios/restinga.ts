@@ -4,6 +4,7 @@ import { casasDeLaRestinga } from './casas-restinga';
 import { NORAYES } from './restinga-plano';
 import { cabosDeLaRestinga } from './cabos';
 import { playaRestinga } from './playa-restinga';
+import { plazaPancho } from './plaza-pancho';
 import { pantalanes } from './pantalanes';
 import { espaldon } from './espaldon';
 import { lajiales, coladasDelMuelle } from './malpaisRestinga';
@@ -47,6 +48,7 @@ export function trazarRestinga(t: Taller): Sitio {
 
   // --- Orilla de lava bajo la avenida, al oeste de la rampa ---
   coladasDelMuelle(t);
+  const plaza = plazaPancho(t);
 
   // --- Playa de arena negra y pasarelas de embarque ---
   const playa = playaRestinga(t);
@@ -151,7 +153,7 @@ export function trazarRestinga(t: Taller): Sitio {
     },
     enSeco,
     fachadas: avenida.fachadas,
-    recortables: [...avenida.paredes, frenteDique, atraques.madera, hormigon, playa.arena, playa.muro],
-    hitos: [...atraques.hitos, playa.hito, { nombre: RESTINGA.viejo.nombre, superficies: [viejo] }],
+    recortables: [...plaza.recortables, ...avenida.paredes, frenteDique, atraques.madera, hormigon, playa.arena, playa.muro],
+    hitos: [...plaza.hitos, ...atraques.hitos, playa.hito, { nombre: RESTINGA.viejo.nombre, superficies: [viejo] }],
   };
 }

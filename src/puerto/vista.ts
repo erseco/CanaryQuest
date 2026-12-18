@@ -8,7 +8,7 @@ import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
-import { DISTANCIA_INICIAL, seguirPaseo } from './encuadre';
+import { DISTANCIA_INICIAL, mirarDetalle, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
 import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
@@ -497,6 +497,8 @@ export async function abrirPuerto(
     distanciaCalle = distancia;
   const centroCalle = new T.Vector3();
   let giroRincon: number | undefined;
+  let detalle: Rincon['detalle'];
+  let vistaAnterior: { angulo: number; distancia: number } | undefined;
   const recoger = root.querySelector<HTMLButtonElement>('[data-accion="recoger"]')!;
   const vecina = root.querySelector<HTMLButtonElement>('[data-accion="vecina"]')!;
   function pedirConsejo() {
@@ -754,10 +756,19 @@ export async function abrirPuerto(
   function contar(r: Rincon, luego?: () => void) {
     limpiarInterlocutor();
     quienHabla = r.nombre;
-    dialogo = [r.texto];
+    dialogo = r.reverso ? [r.texto, r.reverso] : [r.texto];
     finDialogo = luego;
     if (r.llegar) window.game.events.emit('llegar', { poi: r.llegar });
-    mirarRincon(r);
+    if (r.detalle) {
+      teclas.clear();
+      vistaAnterior = { angulo, distancia };
+      detalle = r.detalle;
+      jugador.visible = false;
+      sol.shadow.needsUpdate = true;
+      giroRincon = undefined;
+      angulo = r.vista ?? 0;
+      distancia = DISTANCIA_INICIAL;
+    } else mirarRincon(r);
     // Su personaje responde con sus propias líneas; un punto de misión cuenta al cerrar el texto.
     const { npc, poi } = r;
     npcRincon = npc ? r : undefined;
@@ -948,6 +959,15 @@ export async function abrirPuerto(
     retratos = undefined;
   }
   function cerrarDialogo() {
+    if (vistaAnterior) {
+      teclas.clear();
+      angulo = vistaAnterior.angulo;
+      distancia = vistaAnterior.distancia;
+      detalle = vistaAnterior = giroRincon = undefined;
+      jugador.visible = !escaparate;
+      sol.shadow.needsUpdate = true;
+      encuadrar();
+    }
     dialogo = [];
     limpiarInterlocutor();
     npcRincon = undefined;
@@ -964,6 +984,11 @@ export async function abrirPuerto(
     }
     if (dialogo.length) {
       dialogo.shift();
+      if (detalle) {
+        const cola = 0.656;
+        if (movimientoReducido.matches) angulo = cola;
+        else giroRincon = angulo + Math.atan2(Math.sin(cola - angulo), Math.cos(cola - angulo));
+      }
       refrescar();
       return;
     }
@@ -1444,11 +1469,17 @@ export async function abrirPuerto(
     if (!casaActual && !plano.sinMar && !cumbre) cielo.copy(cenit).multiply(paisaje.color);
     aguaMaterial.uniforms.tiempo.value = reducir ? 0 : tiempo;
     aguaMaterial.uniforms.oscuridad.value = luz;
+    if (detalle) {
+      const giro = pulsada('KeyR', 'ArrowRight') - pulsada('KeyQ', 'ArrowLeft');
+      if (giro) giroRincon = undefined;
+      angulo += giro * dt * 1.77;
+    }
     if (giroRincon !== undefined) {
       angulo = T.MathUtils.damp(angulo, giroRincon, 2.6, dt);
       if (Math.abs(giroRincon - angulo) < 0.005) giroRincon = undefined;
     }
-    if (casaActual) {
+    if (detalle) mirarDetalle(camara, detalle, angulo, distancia);
+    else if (casaActual) {
       angulo = T.MathUtils.clamp(angulo, -0.72, 0.72);
       const radio = distancia * 0.39;
       centro.x = T.MathUtils.damp(centro.x, pos.x * (distancia < 26 ? 0.35 : 0.06), 5, dt);
@@ -1470,7 +1501,7 @@ export async function abrirPuerto(
     }
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);
-    despejar(escaparate || casaActual || lance ? undefined : pos);
+    despejar(escaparate || casaActual || lance || detalle ? undefined : pos);
     if (!casaActual && rotulos.length) {
       camara.updateMatrixWorld();
       for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, escaparate || !!lance);

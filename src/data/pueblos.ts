@@ -1,6 +1,6 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
-import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PLAYA as PLAYA_RESTINGA, PONIENTE, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
+import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import { GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
@@ -131,6 +131,9 @@ export interface Rincon {
   tramo?: 'encargo' | 'espigon';
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
+  /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
+  detalle?: { x: number; z: number; y: number };
+  reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
   /** Personaje de misión que espera en el rincón: al llegar se habla con él (evento `npc-hablar`). */
@@ -384,6 +387,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-29.5, -2.813, 13, 3.4] }, // avenida marítima
         ...PLAYA_RESTINGA,
         ...TABLONES,
+        ...PLAZA_RESTINGA,
         { r: [13, -3.1, 36.5, 3.4] }, // explanada del puerto
         { r: [13.32, 3.4, 36.5, 26.3] }, // resguardo del cantil y el toldo de la playa
         ...DIQUE,
@@ -410,6 +414,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       casa('Cofradía de pescadores', 19.5, 22.6, 4.2, 2.8, 3.2, '#2f6f9f', 'marinero'),
     ],
     rincones: [
+      { ...RESTINGA.pancho, x: PANCHO.x - 0.924, z: PANCHO.z - 1.539, vista: 2.733, detalle: { ...PANCHO, y: 1.788 } },
+      { ...RESTINGA.vereda, ...SENDA, vista: -0.225 },
       { ...RESTINGA.orilla, x: 8, z: 6, vista: 0.18 },
       { ...RESTINGA.lavapies, ...LAVAPIES, vista: 0.03 },
       { ...RESTINGA.pantalan, x: ORIENTE, z: 18.6, vista: 0.51 },

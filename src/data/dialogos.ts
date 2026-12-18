@@ -793,6 +793,15 @@ export const PESCANTE = {
 };
 
 export const RESTINGA = {
+  pancho: {
+    nombre: 'Plaza del mero Pancho',
+    texto: '¡Ahí asoma Pancho! Los buceadores lo conocían en el mar de las Calmas. Fíjate en el labio de abajo. Ahora gira la vista para ver qué asoma por detrás.',
+    reverso: '¡La cola redondeada de un mero! La Restinga le dedicó esta escultura en 2019. Desde la plaza puedes seguir la senda de lava hasta el muelle viejo.',
+  },
+  vereda: {
+    nombre: 'Senda del malpaís',
+    texto: 'Desde aquí se ve el perfil de la colada, lleno de entrantes. A un lado del sendero está la plaza del mero Pancho y al otro, el muelle viejo.',
+  },
   orilla: {
     nombre: 'Playa de La Restinga',
     texto: 'Los callaos asoman en la arena negra. Prueba a caminar por la orilla y luego vuelve sobre tus huellas hasta el lavapiés, junto a la escalera.',
