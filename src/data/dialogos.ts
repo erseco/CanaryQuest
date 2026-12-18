@@ -707,7 +707,7 @@ export const GOLFO = {
   },
   ermita: {
     nombre: 'Ermita de San Juan Bautista',
-    texto: 'La ermita moderna de Las Puntas, obra del arquitecto canario Alejandro Beautell. La luz cae desde arriba sobre el presbiterio.',
+    texto: 'Mira el tejado desde la acera. ¿Ves cómo sube hacia la cruz? Alejandro Beautell aprovechó el solar triangular para que la nave se estreche y gane altura hasta llegar al altar, donde entra la luz.',
   },
   lavaderos: {
     nombre: 'Lavaderos de La Maceta',

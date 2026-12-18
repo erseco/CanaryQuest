@@ -969,3 +969,18 @@ manifiesto del inventario son recreaciones.
 La instalación del pescante en 1908, las falúas, las mercancías y la
 carretera de 1934 proceden del [Decreto 170/2018, anexo](https://www.gobiernodecanarias.org/boc/2018/238/016.html)
 y de la [reseña del Gobierno de Canarias](https://www3.gobiernodecanarias.org/noticias/hemeroteca/gobierno-declara-bien-interes-cultural-categoria-sitio-etnologico-hotel-puntagrande-hierro/).
+
+### Calle General de Las Puntas
+
+La maqueta de San Juan Bautista, los patios, la acera, la parada y el
+mobiliario son modelos originales (GPL-3.0). La planta triangular, el
+sentido ascendente, los materiales y la pila junto al acceso proceden
+del [proyecto de Alejandro Beautell de 2013](https://beautellarquitectos.com/work/st-john-baptist-chapel/)
+y de la [ficha de La Frontera](https://lafronteraturismo.com/iglesia-de-san-juan).
+Se han acortado las distancias a la costa. La apertura por proximidad
+y la distribución del aparcamiento son adaptaciones para el juego.
+
+Se consultaron visualmente [Google Maps](https://www.google.com/maps/@27.79272,-17.99117,190m/data=!3m1!1e3)
+y Street View de junio de 2025 para la [entrada desde la acera](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7926938,-17.9910297&heading=292&pitch=7)
+y el [lateral de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7928518,-17.9909306&heading=234&pitch=-2).
+No se han incorporado imágenes de esos servicios.

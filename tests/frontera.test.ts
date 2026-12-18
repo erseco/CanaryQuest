@@ -45,6 +45,24 @@ describe('La Frontera (El Hierro)', () => {
 describe('Las Puntas y el embarcadero', () => {
   const rincon = (nombre: string) => PUEBLOS.frontera.rincones.find(r => r.nombre === nombre)!;
 
+  it('se cruza la calle General y se bordea el olivo hasta el umbral de San Juan', () => {
+    const acera = rincon(GOLFO.ermita.nombre);
+    expect(pisa(50.3, 5)).toBe(false); // olivo
+    expect(pisa(54.57, 3.12)).toBe(false); // viviendas
+    expect(pisa(26.3, 0.6)).toBe(false); // marquesina
+    for (let z = 4.5; z < 12.35; z += 0.1) {
+      expect(pisa(46.5, z)).toBe(true);
+      expect(alto(46.5, z)).toBeCloseTo(0.4);
+    }
+    for (const desde of [rincon(GOLFO.plaza.nombre), { x: 54.5, z: 5.2 }, rincon(GOLFO.hotel)]) {
+      const ruta = rutaPuerto(desde, acera, 'frontera');
+      expect(ruta.at(-1)).toEqual(acera);
+      expect(ruta.every(p => pisa(p.x, p.z))).toBe(true);
+    }
+    expect(acera.z).toBeGreaterThan(4.79);
+    expect(acera.z).toBeLessThan(6.54);
+  });
+
   it('el hotel queda entre dos ensenadas y se rodea por el pasillo lateral', () => {
     const hotel = rincon(GOLFO.hotel), grua = rincon(GOLFO.pescante);
     expect(PUEBLOS.frontera.nombre).toBe(GOLFO.hotel);

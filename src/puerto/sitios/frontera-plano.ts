@@ -20,7 +20,9 @@ export const MUELLE: Suelo[] = [
 export const PLAZAS: Suelo[] = [
   { r: [20, -1, 44, 5], y: 0.4 },
   { r: [43.8, -2, 60, 5], y: 0.4 },
-  { r: [45.8, 4.94, 54.2, 6.61], y: 0.4 }, // atrio
+  { r: [45.43, 4.94, 55.2, 6.69], y: 0.4 }, // acera junto a la ermita
+  { r: [45.27, 6.51, 60, 9.84], y: 0.4 }, // cruce de la calle General
+  { r: [45.27, 9.73, 48.21, 12.35], y: 0.4 }, // llegada del paso de peatones
   ...MUELLE,
 ];
 export const SUELOS: Suelo[] = [...SUELOS_MACETA, ...PLAZAS, ...SUELOS_SENDERO];
@@ -28,6 +30,8 @@ export const VALLAS: Suelo['r'][] = [
   ...VALLAS_MACETA,
   [24.7, 0, 27.9, 1.4], // marquesina
   [46.9, 0.96, 53.1, 4.79], // ermita de San Juan Bautista
+  [49.76, 4.61, 50.92, 5.55], // alcorque
+  [53.7, 0.51, 60.05, 4.68], // patios de la calle General
   [77.1, 1.36, 83.44, 9.76], // hotel
   [78.8, 9.6, 81.9, 11.99], // escalera
 ];

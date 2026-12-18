@@ -49,6 +49,11 @@
   gobierna tanto el terreno como las colisiones. Se probaron los 32
   toques, 240 recorridos, 5.572 apoyos y las doce paradas intermedias.
 
+- **Las Puntas**. Se puede tocar la marquesina y la ermita triangular.
+  La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
+  patios tras comprobar la visibilidad desde la acera en vertical.
+  Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
+
 ## Navegación, costa y comprobaciones
 
 - La carta de las islas y Lugares comparten relieve, selector y escalas.
@@ -85,7 +90,6 @@
 
 ## Prioridades
 
-- Revisar la ermita y el entorno de la plaza de Las Puntas.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

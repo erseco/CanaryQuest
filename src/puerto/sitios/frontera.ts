@@ -3,12 +3,14 @@ import { armarGolfo } from './escarpe';
 import { laMaceta } from './maceta';
 import { PLAZAS } from './frontera-plano';
 import { baranda, puntagrande } from './puntagrande';
+import { sanJuan } from './san-juan';
+import { GOLFO } from '../../data/dialogos';
 import { senderoLitoral } from './sendero';
 import { losa } from './terreno';
 
 /** La Frontera. La costa se recorre sin corte de cámara ni cambio de escena. */
 export function trazarFrontera(t: Taller): Sitio {
-  const { pieza, superficie, casa, ventanas, maceta } = t;
+  const { pieza, superficie, casa, maceta } = t;
   const { caja, poste } = t.formas;
   const { altura, lava } = armarGolfo(t);
   const { muro, hitos, falua } = puntagrande(t);
@@ -44,31 +46,38 @@ export function trazarFrontera(t: Taller): Sitio {
   casaLadera(42.4, 5, 2.8, 3.4, '#34677b');
   pieza(caja, '#d8453b', 42.4, apoyo(42.4, 7.8, 5, 3.4) + 1.55, 9.51, 4.4, 0.7, 0.08);
   pieza(caja, '#f7f2e6', 42.4, apoyo(42.4, 7.8, 5, 3.4) + 1.55, 9.55, 3.8, 0.5, 0.04);
-  // Parada de la guagua: marquesina y banco, junto a la carretera.
-  for (const x of [25, 27.6]) pieza(poste, '#3f4648', x, 1.05, 0.1, 0.08, 2.1, 0.08);
-  pieza(caja, '#2f5f6f', 26.3, 2.16, 0.1, 2.8, 0.08, 1.6, 0.1);
-  pieza(caja, '#594632', 26.3, 0.42, 0.9, 1.8, 0.12, 0.45);
+  // La marquesina se puede tocar. Los listones y el tablón de la parada
+  // descansan en los pilares, al fondo de la zona reservada al banco.
+  const ermita = sanJuan(t, altura);
+  const techo = superficie(caja, ermita.acero, 26.3, 2.67, 0.62, 3.04, 0.11, 1.53, 2, 0.12);
+  for (const x of [25, 27.6]) {
+    pieza(poste, '#3f545c', x, 1.54, 0.23, 0.089, 2.3, 0.089);
+    pieza(caja, '#3f545c', x, 2.6, 0.61, 0.09, 0.14, 1.47, 0.12);
+    pieza(caja, '#364e4b', x, 0.64, 0.64, 0.1, 0.49, 0.51);
+  }
+  pieza(caja, '#317069', 26.3, 2.57, 1.37, 3.1, 0.25, 0.1);
+  pieza(caja, '#facc62', 26.3, 2.52, 1.43, 2.93, 0.05, 0.02);
+  pieza(caja, '#2b6b66', 25.71, 1.74, 0.24, 1.13, 0.81, 0.094);
+  pieza(caja, '#e8e4cf', 25.71, 1.74, 0.3, 0.99, 0.68, 0.05);
+  for (let i = 0; i < 4; i++) {
+    pieza(caja, i % 2 ? '#307977' : '#c06447', 25.71, 1.94 - i * 0.13, 0.33, 0.81, 0.051, 0.024);
+    pieza(caja, '#bc8050', 26.3, 0.9, 0.44 + i * 0.134, 2.78, 0.071, 0.111);
+    pieza(caja, '#a26543', 26.3, 1.02 + i * 0.127, 0.32, 2.7, 0.11, 0.088);
+  }
   for (const x of [22, 33, 40]) maceta(x, 5.6);
-
-  // --- Ermita de San Juan Bautista: triángulo blanco y austero, con su cruz ---
-  const ex = 50,
-    ez = 2.8,
-    ey = 0.4;
-  const cal = t.materiales.cal.clone();
-  cal.color.set('#f6f2e8');
-  superficie(caja, cal, ex, ey + 1.7, ez, 6, 3.4, 3.4, 2.2);
-  for (const lado of [-1, 1])
-    superficie(caja, cal, ex, ey + 3.55, ez + lado * 0.85, 6.2, 0.12, 1.9, 2, -lado * 0.28);
-  pieza(caja, '#4a3b30', ex, ey + 1.55, ez + 1.76, 0.8, 2.1, 0.06);
-  ventanas.push([ex, ey + 1.7, ez + 1.82, 0.5, 1.6, 0.05]);
-  pieza(caja, '#4a3b30', ex, ey + 3.1, ez + 1.73, 0.35, 0.06, 0.06); // la cruz de la fachada
-  pieza(caja, '#4a3b30', ex, ey + 3.3, ez + 1.73, 0.06, 0.4, 0.06);
+  for (const z of [-0.56, 1.83, 4.4])
+    pieza(caja, '#cfc2ac', 32, 0.4, z, 23.63, 0.019, 0.17);
+  for (let i = 0; i < 9; i++)
+    pieza(caja, '#ddd1b9', 21.53 + 2.64 * i, 0.398, 2, 0.14, 0.018, 5.91);
 
   return {
     falua,
-    hitos: [...hitos, ...piscinas.hitos, ...paradas],
-    actualizar: piscinas.actualizar,
-    recortables: [muro, cal, lava, piscinas.solarium],
+    hitos: [...hitos, ...piscinas.hitos, ...paradas, ermita.hito, { nombre: GOLFO.plaza.nombre, superficies: [techo] }],
+    actualizar(...args) {
+      piscinas.actualizar(...args);
+      ermita.actualizar(...args);
+    },
+    recortables: [muro, ermita.hormigon, ermita.acero, lava, piscinas.solarium],
     amarres: [[1, 51, -29], [0, -40, -24], [2, -95, -19]],
     enSeco: [],
   };
