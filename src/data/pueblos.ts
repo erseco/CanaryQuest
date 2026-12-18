@@ -2,7 +2,8 @@ import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
-import { CALETA, GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
+import * as RIO from '../puerto/sitios/tamaduste-plano';
+import { CALETA, GOLFO, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -17,7 +18,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
+export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -35,7 +36,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
+  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -555,7 +556,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       suelos: SUELOS_CALETA,
       vallas: VALLAS_CALETA,
     },
-    salidas: {},
+    salidas: { tierra: 'el-tamaduste' },
+    carretera: { x: 3, z: -11.9 },
     casas: [],
     inicio: { x: 6.2, z: 10.5 },
     rincones: [
@@ -3598,6 +3600,41 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'Tiendas que llevan más de un siglo en Triana: sombrererías, librerías y confiterías entre escaparates y letreros.',
         vista: -0.6,
       },
+    ],
+  },
+  'el-tamaduste': {
+    nombre: TAMADUSTE.nombre,
+    isla: 'el-hierro',
+    municipio: 'Valverde',
+    poi: 'el-tamaduste',
+    plano: {
+      orillas: [],
+      canales: [],
+      sitio: 'tamaduste',
+      estilo: 'blanca',
+      lava: true,
+      marAbierto: Math.PI / 2 + 0.076,
+      costa: 10,
+      foco: [1, 1],
+      cuesta: { mirada: 0.336, picado: 0.516, desnivel: 3.2 },
+      bruma: [42, 116],
+      sinFaroles: true,
+      palmeras: RIO.PALMAS,
+      suelos: RIO.SUELOS,
+      vallas: RIO.VALLAS,
+    },
+    inicio: { x: 0, z: 6.54 },
+    salidas: { tierra: 'la-caleta' },
+    carretera: { x: -38.45, z: RIO.SALIDA.z },
+    casas: [],
+    rincones: [
+      { ...TAMADUSTE.rio, x: 0, z: 6.54, vista: -1.575 },
+      { ...TAMADUSTE.gradas, x: -4.59, z: 2.45, vista: 0.831 },
+      { ...TAMADUSTE.escalera, x: 21, z: 1.05, vista: -0.721 },
+      { ...TAMADUSTE.mirador, x: 25.87, z: -1.12, vista: -2.332, cartel: true },
+      { ...TAMADUSTE.verodes, x: 10.07, z: -13.855, vista: Math.PI },
+      { ...TAMADUSTE.verano, x: -4.65, z: -9.93, vista: -0.272, cartel: true },
+      { ...TAMADUSTE.cueva, x: -24.24, z: 15.65, vista: -2.213 },
     ],
   },
 };

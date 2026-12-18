@@ -223,7 +223,11 @@ export const VISITAS = {
   'orchilla': {nombre:'Faro de Orchilla',zona:'El Pinar · El Hierro',descripcion:'Sigue el destello de la torre octogonal entre las coladas de lava.'},
   'la-caleta': {
     nombre: 'Piscinas de La Caleta', zona: 'Valverde · El Hierro',
-    descripcion: 'Tres vasos de agua marina y un paseo de piedra sobre la costa volcánica.',
+    descripcion: 'Pasea junto a las tres piscinas y prueba a saltar entre las lajas con el vuelvepiedras.',
+  },
+  'el-tamaduste': {
+    nombre: 'El Tamaduste', zona: 'Valverde · El Hierro',
+    descripcion: 'Baja desde las casas de postigos verdes al trampolín de El Río, una ensenada que se llena con el mar.',
   },
   'las-palmas': {
     nombre: 'Las Palmas de Gran Canaria', zona: 'Vegueta · Gran Canaria',
@@ -968,5 +972,41 @@ export const BAJAMAR = {
     juyon: 'Este cangrejo se refugia bajo las piedras entre la pleamar y la bajamar. ¿Lo ves caminar de lado?',
     burgado: 'El burgado tiene una concha en espiral. Cuando se recoge, un tapón llamado opérculo cierra la entrada.',
     ermitanio: 'Es un cangrejo ermitaño. Vive dentro de una concha vacía y busca otra más grande cuando crece.',
+  },
+};
+
+
+export const TAMADUSTE = {
+  nombre: 'El Tamaduste',
+  bienvenida: 'Sigue la tarima hasta la escalera azul. Arriba, las casas de postigos verdes dan a El Río.',
+  rio: {
+    nombre: 'El Río',
+    texto: '¿Dónde nace este río? Mira por dónde entra el agua. Aquí llamamos El Río al brazo de mar que se cuela entre las coladas.',
+    reverso: 'Desde el trampolín se ve la entrada. Cuando la ola rompe en la punta, al fondo de la ensenada apenas se mueve el agua.',
+  },
+  gradas: {
+    nombre: 'Gradas de la orilla',
+    texto: 'El agua oscurece la piedra. Fíjate en los peldaños mojados que han quedado al aire. ¿Hasta dónde llegó la última ola?',
+  },
+  mirador: {
+    nombre: 'Mirador del quiosco',
+    texto: 'La punta de enfrente resguarda El Río. Ahora busca el blanco de las olas en la boca de la ensenada.',
+  },
+  escalera: {
+    nombre: 'Escalera azul',
+    texto: 'En la orilla la tabla sigue la curva de la lava. Por encima del muro, los cardones crecen en bancales de piedra seca.',
+  },
+  verodes: {
+    nombre: 'Calle Los Verodes',
+    texto: 'Mira el borde de la jardinera. El verode guarda agua en sus tallos carnosos. En la estación seca puede quedarse casi sin hojas.',
+  },
+  verano: {
+    nombre: 'Las mudadas',
+    texto: 'Por San Juan, muchas familias bajaban de Valverde a pasar el verano. Aquel traslado con cestos y alforjas se llamaba la mudada.',
+    reverso: 'Algunos llegaban por el camino del Jable. Desde abajo, los niños jugaban a adivinar quién vendría al doblar la curva.',
+  },
+  cueva: {
+    nombre: 'Frente a la Cueva de los Barcos',
+    texto: 'Al otro lado del agua, en la base del risco, se abre la Cueva de los Barcos. Hay quien recuerda las paellas que se hacían a su sombra.',
   },
 };

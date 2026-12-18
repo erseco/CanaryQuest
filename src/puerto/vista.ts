@@ -3,6 +3,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
 import { ACCESO_MACETA, escalaDelPaseo } from './sitios/frontera-plano';
 import { horizonteGolfo } from './sitios/escarpe';
+import { horizonteTamaduste } from './sitios/tamaduste';
 import { horizonteRestinga } from './sitios/malpaisRestinga';
 import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, perfilMarino, horizonteOceano } from './horizonte';
@@ -38,7 +39,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { BAJAMAR, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { BAJAMAR, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -107,7 +108,8 @@ export async function abrirPuerto(
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
   const pintar = pueblo === 'mogan' ? horizonteMogan
-    : pueblo === 'la-restinga' ? horizonteRestinga : litoral ? horizonteGolfo : undefined;
+    : pueblo === 'la-restinga' ? horizonteRestinga
+    : pueblo === 'el-tamaduste' ? horizonteTamaduste : litoral ? horizonteGolfo : undefined;
   const recursos = await cargarRecursos(pintar);
   const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
   // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
@@ -412,7 +414,7 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = litoral ? 0.21 : -0.36,
+  let angulo = litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : -0.36,
     distancia = escaparate ? 40 : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : DISTANCIA_INICIAL,
     luz = 0,
     destinoLuz = 0,
@@ -974,6 +976,7 @@ export async function abrirPuerto(
             ? objetivo()
             : barrio.casas.length
               ? pueblo === 'la-restinga' && !tieneAlbum() ? FOTOSUB.buscar : guia.explorar
+              : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
               : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
                 ? conManifiesto() ? GOLFO.cargado : GOLFO.salida : GOLFO.travesia
                 : guia.recorrer);
@@ -1231,7 +1234,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      plano.sitio === 'restinga' ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z)) : undefined);
+      plano.sitio === 'restinga' || plano.sitio === 'tamaduste' ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z)) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0].visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
@@ -1359,7 +1362,9 @@ export async function abrirPuerto(
   }
   function encuadrar() {
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
-    camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78) : 1;
+    // En El Río, que también quepan las gradas desde la punta del trampolín.
+    camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
+      : plano.sitio === 'tamaduste' ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
   function tamano() {

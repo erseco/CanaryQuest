@@ -1101,3 +1101,27 @@ de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.
   del [burgado](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Burgado)
   y la [brujita de roca](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Cangrejo_ermita%C3%B1o_de_roca)
   de CanariWiki. Se observan los animales sin recolectarlos.
+
+### El Tamaduste
+
+- El punto de la carta se calculó desde el trampolín de la
+  [zona de baño de Náyade](https://nayadeciudadano.sanidad.gob.es/Splayas/ciudadano/ciudadanoVerZonaAction.do?codZona=1570)
+  (huso 28, X 214805,44 e Y 3081107,51). Para la forma de El Río,
+  [Turismo de El Hierro](https://elhierro.travel/lugares-con-encanto/el-hierro/tamaduste/)
+  y las etapas [9](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa9-circular)
+  y [10](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa10-circular)
+  del Camino Natural. El juego abrevia el trayecto entre pueblos.
+- Referencias visuales de Google Maps consultadas el 18 de diciembre de
+  2026. La [ensenada](https://www.google.com/maps/@27.8240738,-17.8951181,190m/data=!3m1!1e3),
+  [Los Verodes en Street View, junio de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8245656,-17.8948322&heading=177&pitch=0),
+  la [tarima en la esfera de Carlos Pérez, octubre de 2023](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8239835,-17.8958632&heading=85&pitch=-11)
+  y las [gradas en la de Marcel Ordóñez, agosto de 2021](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.824279,-17.8951993&heading=323&pitch=-5).
+  Maqueta, casas, mobiliario, relieves, vegetación, horizonte y vuelos de
+  creación propia (GPL-3.0). Distancias y alturas aproximadas. No se
+  incorporan imágenes, texturas ni modelos de Google.
+- [Juan Jesús Ayala, recuerdos de las mudadas](https://gacetadelmeridiano.com/en-el-camino-de-la-historia-las-mudadas-al-tamaduste/).
+  La casa de la cesta es una evocación. La
+  [Cueva de los Barcos](https://aytovalverde.org/cueva-de-los-barcos/)
+  se observa desde la orilla opuesta. Rasgos del
+  [verode](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Verol)
+  según CanariWiki.

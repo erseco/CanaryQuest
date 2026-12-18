@@ -33,6 +33,11 @@
   salida para recibir el cuaderno. «Sin prisa» deja las lajas secas y
   espera el segundo toque. Probadas 4.860 vueltas, cinco tamaños,
   reanudaciones con uno y tres hallazgos y 20 cierres.
+- **El Tamaduste**. Calle Los Verodes, quiosco y tres escaleras hasta
+  la tarima de El Río. Del trampolín a las gradas, la vista de la Cueva
+  de los Barcos y la subida al enlace con La Caleta. Siete rincones.
+  Se recorrieron 800 trayectos entre los dos pueblos, 303.843 apoyos
+  de la ensenada y 156.672 encuadres con tres formatos de pantalla.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
@@ -110,6 +115,8 @@
 
 ## Prioridades
 
-- Ampliar El Hierro con la costa, la piscina natural y el caserío de El Tamaduste.
+- Bordear la costa entre el aeropuerto y El Tamaduste al tocar el mapa.
+  Entrar en la casa de las mudadas y conducir un camión de lata.
+  Abrir el interior marinero del Hotel Puntagrande.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

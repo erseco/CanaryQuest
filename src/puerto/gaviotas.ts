@@ -178,6 +178,18 @@ export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: numbe
       [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
     anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
       [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else if (pueblo === 'el-tamaduste') {
+    // De la cuerda del trampolín a las gradas. Enfrente, otro vuelo
+    // se inicia en el murete bajo las farolas del mirador.
+    const cabo: Punto = [1.418, 1.174, 2.908], mirador: Punto = [27.09, 4.187, 0.216];
+    anadir([cabo, [1.64, 2.11, 4.32], [1.236, 3.28, 8.29], [-4.3, 3.8, 11.6],
+      [-9.13, 1.48, 10.77], [-11.4, 2.92, 14.28], [-3.1, 4.17, 15.58],
+      [3.062, 3.03, 10.34], [2.611, 2.08, 5.52], [1.627, 1.64, 3.79], cabo], true, 4.42, 4.88);
+    anadir([mirador, [27.24, 5.03, 1.719], [27.86, 5.7, 5.01], [25.56, 4.38, 9.43],
+      [19.9, 2.43, 9.02], [14.03, 1.31, 12.02], [25.02, 3.97, 13.1],
+      [31.86, 6.1, 7.18], [28.21, 5.22, 2.62], mirador], true, 4.03, 7.89, 2.18);
+    anadir([[-17, 3.71, 13.31], [-10.03, 5.06, 9.33], [7, 5.62, 6.19],
+      [16.12, 4.06, 13.01], [1.97, 1.27, 16.68], [-11.61, 2.98, 18.64]], false, 5.02, 0.748);
   } else if (pueblo === 'la-caleta') {
     // De la azotea al vaso grande. En el paseo una segunda gaviota
     // se posa en el pasamanos, al este de la laja de las limícolas.

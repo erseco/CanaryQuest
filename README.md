@@ -40,15 +40,19 @@ canaria.
 
 | Isla | Lugares en 3D |
 |---|---|
-| Gran Canaria | Puerto de Mogán, Puerto de las Nieves (Agaete), Vegueta, Las Canteras, La Isleta, Dunas de Maspalomas, Teror |
+| Gran Canaria | Puerto de Mogán, Puerto de las Nieves (Agaete), Vegueta, Las Canteras, La Isleta, Dunas de Maspalomas, Teror, Risco de San Nicolás, Triana |
 | Tenerife | Santa Cruz, La Laguna, Las Teresitas, Puerto de la Cruz, Loro Parque, Garachico, Las Cañadas del Teide, Los Gigantes, Los Cristianos |
 | Lanzarote | Yaiza, Playa Blanca |
 | Fuerteventura | Puerto del Rosario, Corralejo, Betancuria, Pájara, Ajuy, Gran Tarajal, Cofete |
 | La Gomera | San Sebastián, Garajonay, La Fortaleza de Chipude |
 | La Palma | Valle de Aridane, Roque de los Muchachos |
-| El Hierro | Valverde, La Restinga, Faro de Orchilla, Piscinas de La Caleta |
+| El Hierro | Valverde, La Restinga, Faro de Orchilla, Piscinas de La Caleta, El Tamaduste, El Pinar de El Hierro, Hotel Puntagrande y Piscinas de La Maceta |
 
-Son 34 lugares, cada uno con su municipio. Los puertos de Agaete, Santa Cruz,
+En **Lugares** hay 40 accesos a 39 escenarios. El Hotel Puntagrande y las
+piscinas de La Maceta comparten un sendero que se puede recorrer en ambos
+sentidos. En la costa de Valverde hay un enlace entre La Caleta y El Tamaduste.
+
+Los puertos de Agaete, Santa Cruz,
 Los Cristianos, San Sebastián, Playa Blanca, Corralejo y Puerto del Rosario
 enlazan con el ferry (Fred. Olsen o Baleària, según la línea real).
 

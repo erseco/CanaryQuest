@@ -55,6 +55,22 @@ export function seguirPaseo(
       * T.MathUtils.smoothstep(centro.z, 3.78, 8.67);
     inclinacion = T.MathUtils.lerp(base, 0.857, costa);
   }
+  if (plano.sitio === 'tamaduste') {
+    // Al subir desde el fondo de la ensenada hay que salvar el hombro
+    // de la ladera. La calle estrecha se mira por encima de los balcones.
+    const risco = T.MathUtils.smoothstep(centro.z, 6.96, 17.58)
+      * T.MathUtils.smoothstep(frente, -0.3, 0.59);
+    const callejon = T.MathUtils.smoothstep(-centro.z, 8.4, 17.45)
+      * T.MathUtils.smoothstep(Math.abs(lado), 0.04, 0.56);
+    const oeste = T.MathUtils.smoothstep(-centro.x, 12, 24) * T.MathUtils.smoothstep(-lado, 0.16, 0.75);
+    const lejos = T.MathUtils.smoothstep(alcance, 25.5, 43);
+    const sur = T.MathUtils.smoothstep(frente, 0.755 - 0.32 * lejos, 0.955 - 0.197 * lejos)
+      * T.MathUtils.smoothstep(alcance + centro.z, 21, 31);
+    inclinacion = T.MathUtils.lerp(base, Math.max(base, 0.694 + 0.097 * lejos), sur);
+    inclinacion = T.MathUtils.lerp(inclinacion, 0.952, Math.max(risco, callejon, oeste));
+    const palmeras = 1 - T.MathUtils.smoothstep(alcance, 17.6, 25.49);
+    inclinacion = Math.max(inclinacion, base + (0.607 - base) * palmeras);
+  }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
@@ -62,12 +78,15 @@ export function seguirPaseo(
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
   }
-  if (plano.cota || plano.sitio === 'restinga' || plano.sitio === 'caleta')
+  if (plano.cota || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   // Compensar el aumento de distancia al subir para conservar el tamaño del viajero.
   const radio = alcance * Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
   const margen = alto < 660 ? 0.026 : 0.051;
-  const mira = centro.y + Math.min(2.2, radio * margen);
+  const balcones = plano.sitio === 'tamaduste'
+    ? 1.137 * T.MathUtils.smoothstep(frente, 0.18, 0.69) * T.MathUtils.smoothstep(centro.z, -3.2, 4.1)
+      * (1 - T.MathUtils.smoothstep(centro.z, 9.6, 14.9)) : 0;
+  const mira = centro.y + Math.min(2.2, radio * margen) + balcones;
   camara.position.set(
     centro.x + lado * radio,
     mira + radio * inclinacion,
