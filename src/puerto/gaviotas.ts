@@ -1,0 +1,158 @@
+import * as T from 'three';
+import { tallerDePiezas } from './piezas';
+
+/** Gaviota patiamarilla. La cola y los extremos de las alas se afinan en planta.
+ * Pico en +Z, patas a 22 cm bajo el centro del pecho. */
+function modeloGaviota() {
+  const cuerpo = new T.Group(), cabeza = new T.Group(), patas = new T.Group();
+  const { pieza, reunir, bola } = tallerDePiezas();
+  const blanco = '#fff9e2', dorso = '#9babb7', pico = '#ffa529';
+  pieza(blanco, 0, -0.02, 0.02, 0.28, 0.26, 0.52, bola);
+  pieza(dorso, 0, 0.05, -0.045, 0.28, 0.19, 0.45, bola);
+  pieza(blanco, 0, 0.055, 0.18, 0.21, 0.25, 0.21, bola, 0.41);
+  for (const lado of [-1, 1]) {
+    pieza(blanco, lado * 0.046, 0.03, -0.24, 0.1, 0.035, 0.25, undefined, 0.15, -lado * 0.21);
+  }
+  reunir(cuerpo, false);
+
+  cabeza.name = 'Cabeza';
+  patas.name = 'Patas';
+  cabeza.position.set(0, 0.12, 0.19);
+  pieza(blanco, 0, 0.022, 0.018, 0.214, 0.214, 0.233, bola);
+  pieza(pico, 0, -0.002, 0.145, 0.068, 0.043, 0.127, undefined, 0.05);
+  pieza('#ac4634', 0, -0.023, 0.19, 0.062, 0.03, 0.039);
+  for (const lado of [-1, 1]) {
+    pieza('#f3b542', lado * 0.082, 0.038, 0.052, 0.04, 0.059, 0.056, bola);
+    pieza('#182c3f', lado * 0.092, 0.039, 0.057, 0.033, 0.046, 0.044, bola);
+  }
+  reunir(cabeza, false);
+  patas.position.y = -0.072;
+  for (const lado of [-1, 1]) {
+    pieza(pico, lado * 0.051, -0.069, -0.001, 0.025, 0.135, 0.022);
+    pieza(pico, lado * 0.051, -0.135, 0.023, 0.061, 0.026, 0.09);
+  }
+  reunir(patas, false);
+
+  // Secciones del ala desde el hombro hasta las puntas negras. Las dos caras
+  // comparten contorno, con un nervio algo más alto que el borde de salida.
+  function ala(extremo: boolean) {
+    const secciones = extremo
+      ? [[0, 0, 0.12, -0.122], [0.19, -0.03, 0.048, -0.154], [0.37, -0.085, -0.095, -0.202], [0.47, -0.13, -0.212, -0.226]]
+      : [[0, 0, 0.07, -0.125], [0.2, 0.012, 0.095, -0.19], [0.37, 0, 0.12, -0.122]];
+    const puntos: number[] = [], colores: number[] = [];
+    for (let i = 1; i < secciones.length; i++) {
+      const [x0, y0, a0, b0] = secciones[i - 1], [x1, y1, a1, b1] = secciones[i];
+      const tono = new T.Color(!extremo || i === 1 ? dorso : i === 2 ? '#304357' : blanco);
+      puntos.push(x0, y0, a0, x1, y1, a1, x0, y0 - 0.034, b0,
+        x1, y1, a1, x1, y1 - 0.034, b1, x0, y0 - 0.034, b0);
+      for (let n = 0; n < 6; n++) colores.push(tono.r, tono.g, tono.b);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(puntos, 3));
+    g.setAttribute('color', new T.Float32BufferAttribute(colores, 3));
+    g.computeVertexNormals();
+    return g;
+  }
+  const pluma = new T.MeshStandardMaterial({ side: T.DoubleSide, vertexColors: true, roughness: 1 });
+  const brazo = ala(false), extremo = ala(true);
+  for (const lado of [-1, 1]) {
+    const hombro = new T.Mesh(brazo, pluma), punta = new T.Mesh(extremo, pluma);
+    hombro.name = lado < 0 ? 'Izquierda' : 'Derecha';
+    hombro.position.set(0.081 * lado, 0.065, 0.033);
+    hombro.scale.x = lado;
+    punta.position.x = 0.37;
+    hombro.add(punta);
+    cuerpo.add(hombro);
+  }
+  cuerpo.add(cabeza, patas);
+  cuerpo.name = 'Gaviota patiamarilla';
+  return cuerpo;
+}
+
+type Punto = [number, number, number];
+const suave = (v: number) => T.MathUtils.smoothstep(v, 0, 1);
+
+/** Un recorrido abierto parte de un noray y vuelve al mismo punto. Las aves
+ * que planean en altura siguen curvas cerradas, sin saltos al cerrar la vuelta. */
+function vuelo(cuerpo: T.Group, puntos: Punto[], posadero: boolean, velocidad: number, fase: number) {
+  const curva = new T.CatmullRomCurve3(puntos.map(p => new T.Vector3(...p)), !posadero);
+  const duracion = curva.getLength() / velocidad;
+  const origen = curva.points[0];
+  const izquierda = cuerpo.getObjectByName('Izquierda')!, derecha = cuerpo.getObjectByName('Derecha')!;
+  const cabeza = cuerpo.getObjectByName('Cabeza')!, patas = cuerpo.getObjectByName('Patas')!;
+  const delante = new T.Vector3(), detras = new T.Vector3();
+  let reloj = posadero ? -fase : fase;
+  let rumbo = 0, primerFrame = true, reposo = 0;
+  cuerpo.rotation.order = 'YXZ';
+  return (dt: number, t: number, x: number, z: number, reducir: boolean) => {
+    cuerpo.visible = posadero || !reducir;
+    if (!cuerpo.visible) return;
+    if (reducir) reloj = -fase;
+    else if (reloj < 0 && Math.hypot(x - origen.x, z - origen.z) < 1.72 && reposo >= 1.4) reloj = 0;
+    else reloj += dt;
+    if (reloj >= duracion) {
+      reloj = posadero ? -9 - fase : reloj % duracion;
+      reposo = 0;
+    }
+    const quieta = reloj < 0;
+    if (quieta) reposo += dt;
+    const u = Math.max(0, reloj / duracion);
+    // Frena al llegar al poste. Cada vuelo tiene un tramo de aproximación
+    // recto y un remate de las alas antes de bajar las patas.
+    const s = posadero ? u * u * (3 - 2 * u) : u;
+    curva.getPointAt(s, cuerpo.position);
+    curva.getPointAt(Math.max(0, s - 0.006), detras);
+    curva.getPointAt(Math.min(1, s + 0.006), delante);
+    delante.sub(detras).normalize();
+    const abierto = posadero ? suave(Math.min(reloj, duracion - reloj) / 0.42) : 1;
+    const objetivo = Math.atan2(delante.x, delante.z);
+    const giro = Math.atan2(Math.sin(objetivo - rumbo), Math.cos(objetivo - rumbo));
+    rumbo = primerFrame || reducir ? objetivo : rumbo + giro * (1 - Math.exp(-dt * (quieta ? 2 : 12)));
+    primerFrame = false;
+    const planeo = 0.08 + 0.92 * suave(Math.sin(t * 1.79 + fase) * 1.4 + 0.25);
+    const fuerza = posadero && (reloj < 1.8 || duracion - reloj < 1.3) ? 1 : planeo;
+    const pulso = t * (14.2 + fase * 0.49) + fase;
+    const batir = Math.sin(pulso) * fuerza;
+    cuerpo.rotation.set(-delante.y * 0.75 * abierto, rumbo,
+      -T.MathUtils.clamp(giro * 2.3, -0.5, 0.5) * abierto);
+    cuerpo.position.y += (0.034 * Math.sin(t * 2.5 + fase) - 0.026 * batir) * abierto;
+    const plegar = 1 - abierto;
+    cabeza.rotation.y = reducir ? 0 : plegar * Math.sin(t * 1.16 + fase) * 0.69;
+    cabeza.rotation.x = reducir ? 0 : plegar * Math.pow(Math.max(0, Math.sin(t * 1.91)), 9) * 0.59;
+    patas.rotation.x = abierto * 1.34;
+    for (let i = 0; i < 2; i++) {
+      const lado = i ? 1 : -1;
+      const ala = i ? derecha : izquierda;
+      ala.rotation.set(plegar * 0.9, lado * plegar * 1.42, lado * (0.12 + batir * 0.68) * abierto, 'YZX');
+      ala.children[0].rotation.set(0, 2.91 * plegar, -0.12 + abierto * Math.sin(pulso - 1) * fuerza * 0.38, 'YZX');
+    }
+  };
+}
+
+export function avesDelPuerto(exterior: T.Object3D, mogan: boolean, costa: number) {
+  const modelo = modeloGaviota();
+  const aves: ReturnType<typeof vuelo>[] = [];
+  function anadir(puntos: Punto[], poste: boolean, velocidad: number, fase: number) {
+    const ave = aves.length ? modelo.clone() : modelo;
+    exterior.add(ave);
+    aves.push(vuelo(ave, puntos, poste, velocidad, fase));
+  }
+  if (mogan) {
+    const muelle: Punto = [-4.4, 0.84, 3.96], espigon: Punto = [24.12, 0.63, 5.4];
+    anadir([muelle, [-3.1, 2, 4.65], [-1, 3.3, 8], [-3, 2.9, 12], [-11, 0.65, 12],
+      [-14, 2.6, 7], [-10, 4.1, 3.8], [-6, 2.45, 3.92], muelle], true, 4.1, 4.2);
+    anadir([espigon, [22.9, 1.5, 5.5], [19, 3.1, 5.6], [14, 2.4, 8], [12, 0.5, 14],
+      [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
+    anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
+      [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else {
+    for (let i = 0; i < 3; i++) {
+      const y = 8.4 + i * 2.1, z = costa + 5 + i * 3;
+      anadir([[-18, y, z], [-8, y + 1, z - 3], [6, y, z - 2], [17, y + 1.2, z],
+        [11, y + 0.6, z + 6], [-8, y - 1.4, z + 5]], false, 4.3 + i * 0.55, i * 5 + 0.7);
+    }
+  }
+  return (dt: number, t: number, x: number, z: number, reducir: boolean) => {
+    for (const mover of aves) mover(dt, t, x, z, reducir);
+  };
+}

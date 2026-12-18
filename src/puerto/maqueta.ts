@@ -677,6 +677,15 @@ export function crearMaqueta(
     pieza(poste, '#795c47', x, -0.24, 3.96, 0.23, 1.72, 0.23);
     for (const y of [0.23, 0.29, 0.35]) pieza(poste, '#bca479', x, y, 3.96, 0.26, 0.04, 0.26);
   }
+  // Cabos con caída desde los norayes hasta el casco, bajo la regala.
+  if (pueblo === 'mogan') for (const [x, largo] of [[-6.3, 1.77], [-4.4, 2.64]]) {
+    const altura = (t: number) => 0.27 - 0.52 * t - 0.22 * Math.sin(t * Math.PI);
+    for (let n = 0; n < 6; n++) {
+      const a = altura(n / 6), b = altura((n + 1) / 6), dz = largo / 6;
+      pieza(caja, '#b08b5b', x, (a + b) / 2, 3.96 + dz * (n + 0.5),
+        0.04, 0.04, Math.hypot(dz, b - a) + 0.007, Math.atan2(a - b, dz));
+    }
+  }
   // Costa irregular: bolos de basalto instanciados, matorral sobre las laderas y espuma al pie.
   // Un solo `InstancedMesh` dibuja los ~90 cantos; el color por instancia conserva el
   // tono y el jitter, y el AO horneado va en el color de vértice de la geometría base.
@@ -913,7 +922,7 @@ export function crearMaqueta(
     const barco = new T.Group();
     barco.add(modelo);
     barco.scale.setScalar(escala);
-    barco.position.set([-5.25, pueblo === 'mogan' ? 7.25 : 6.6, -9.3][i], -0.85, [5.5, 6, 6.8][i]);
+    barco.position.set([-5.25, pueblo === 'mogan' ? 7.25 : 6.6, -9.3][i], -0.85, [pueblo === 'mogan' ? 6.76 : 5.5, 6, 6.8][i]);
     escena.add(barco);
     return barco;
   });

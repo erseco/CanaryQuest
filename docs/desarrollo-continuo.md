@@ -17,6 +17,11 @@
   formatos, incluida la lonja en vertical. Falta validar en navegador los controles
   superpuestos, el regreso al segundo canal y el sonido silenciado.
 
+- Las gaviotas pliegan las alas, planean y viran. En Mogán se posan en el
+  muelle y el espigón, y levantan el vuelo si se acerca el viajero. Con
+  movimiento reducido quedan solo las posadas. El barco de línea se ha
+  separado del noray y lleva dos cabos.
+
 ## Maspalomas
 
 - Hablar con el pastor descubre el rastro en la misma visita. Se guarda cada
@@ -31,7 +36,7 @@
 - Con Phaser 4.3.0, Canvas y Arcade en un DOM simulado se probó el recorrido
   desde la portada por Mogán y las dunas hasta el símbolo. La vista 3D usó
   Three.js 0.187.0 sin WebGL. Quedan pendientes el navegador, el rendimiento
-  en móvil, el sonido y los comandos de npm con las dependencias instaladas.
+  en móvil y el sonido. GitHub Actions pasó lint, las 234 pruebas y el build.
 
 ## Caminos y desniveles
 
@@ -45,5 +50,8 @@
   atascos ni saltos de más de 60 cm entre muestras separadas hasta 6 cm.
 
 ## Próximos recorridos
+
+- Afinar la marcha, el encuadre y los cambios de dirección. Llevar la pesca
+  al agua del espigón con lanzamiento y tensión del sedal.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

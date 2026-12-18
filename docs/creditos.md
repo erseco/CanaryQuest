@@ -799,3 +799,11 @@ MASDUNAS](https://masdunas.es/wp-content/uploads/2024/10/MASDUNAS-Renaturalizaci
 
 Los pretiles y pasamanos de Agaete, La Puntilla y el mirador de Maspalomas
 son piezas propias (GPL-3.0) adaptadas al paso de los personajes.
+
+## Gaviotas de los puertos
+
+Modelo articulado, plumaje, trayectorias y cabos de amarre creados para el juego
+(GPL-3.0). La silueta y los colores de la gaviota patiamarilla se inspiran en las
+fichas de [SEO/BirdLife](https://seo.org/ave/gaviota-patiamarilla/) y
+[CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Gaviota_patiamarilla).
+Los vuelos y los descansos en los norayes son una interpretación para la maqueta.

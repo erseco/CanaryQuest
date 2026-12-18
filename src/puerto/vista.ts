@@ -210,7 +210,7 @@ export async function abrirPuerto(
     recursos,
     pueblo,
   );
-  const fauna = crearFauna(exterior, !plano.sinMar, !!plano.playa);
+  const fauna = crearFauna(exterior, pueblo);
   const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
@@ -1211,7 +1211,7 @@ export async function abrirPuerto(
     if (casaActual) {
       if (!movimientoReducido.matches) habitacion.actualizar(tiempo);
     } else {
-      fauna.actualizar(dt, tiempo);
+      fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches);
       if (!movimientoReducido.matches) rebano?.(tiempo);
     }
     if (!casaActual) actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
