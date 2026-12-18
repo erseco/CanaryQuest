@@ -1,0 +1,12 @@
+.lamina-guinea {
+  background: #ffe2a4;
+  color: #442739;
+  box-shadow: 0 6px 21px #160e1e55;
+  text-align: center;
+  font: bold italic 16px/1.26 Georgia, serif;
+  margin: 15px auto;
+  padding-bottom: 5px;
+  max-width: min(100%, 340px);
+}
+.lamina-guinea svg { width: 100%; display: block; }
+.lamina-guinea figcaption { margin-top: 1px; }

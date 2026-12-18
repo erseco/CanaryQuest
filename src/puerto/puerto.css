@@ -519,11 +519,11 @@
 }
 
 
-.puerto.observando article :is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"]) {
+.puerto.observando article :is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"], [data-accion="tubo"]) {
   margin-right: 6px;
   background: #ffcb71;
 }
-.puerto.observando article :is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"]):is(:hover, :focus-visible) { background: #ffe4a8; }
+.puerto.observando article :is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"], [data-accion="tubo"]):is(:hover, :focus-visible) { background: #ffe4a8; }
 @media (max-width: 700px), (max-height: 500px) {
   .puerto.observando article button { padding-inline: 9px; font-size: 13px; }
 }
@@ -531,15 +531,15 @@
   .puerto.observando article { max-width: calc(100vw - 58px); }
 }
 @media (max-height: 500px) and (min-width: 510px) {
-  .puerto.observando article:has(:is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"]):not([hidden])) {
+  .puerto.observando article:has(:is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"], [data-accion="tubo"]):not([hidden])) {
     grid-template-columns: minmax(0, 1fr) max-content max-content;
     max-width: min(660px, calc(100vw - 205px));
   }
-  .puerto.observando article :is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"]) { margin: 0; }
+  .puerto.observando article :is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"], [data-accion="tubo"]) { margin: 0; }
 }
 @media (max-height: 500px) and (min-width: 510px) and (max-width: 700px) {
-  .puerto.observando article:has(:is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"]):not([hidden])) {
+  .puerto.observando article:has(:is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"], [data-accion="tubo"]):not([hidden])) {
     grid-template-columns: max-content max-content;
   }
-  .puerto.observando article:has(:is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"]):not([hidden])) p { grid-column: 1 / -1; }
+  .puerto.observando article:has(:is([data-accion="bajamar"], [data-accion="colada"], [data-accion="solana"], [data-accion="tubo"]):not([hidden])) p { grid-column: 1 / -1; }
 }

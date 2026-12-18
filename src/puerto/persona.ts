@@ -3,7 +3,7 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { apoyo, CADERA, HUESO, TOBILLO } from './marcha';
 import { tallerDePiezas } from './piezas';
 
-export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora') {
+export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia') {
   const { pieza, reunir, bola } = tallerDePiezas();
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 10);
   const redondo = new T.IcosahedronGeometry(0.5, 1);
@@ -18,7 +18,7 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   const buzo = oficio === 'fotografa';
   const bordadora = oficio === 'bordadora';
   const verano = oficio === 'veraneante';
-  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354' }[oficio]
+  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354', guia: '#ce5d29' }[oficio]
     : pastor ? '#c89860' : '#168897';
   const piel = '#e6a370', cuero = '#9e4c2b', hilo = '#ffae4b', pelo = bordadora ? '#575063' : verano ? '#c8b7a3' : pastor ? '#a68862' : '#4a2d23';
   const pelvis = articulacion(grupo, 0, CADERA);
@@ -60,7 +60,18 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   pieza(camisa, 0, 0.19, 0, 0.481, 0.499, 0.352, poste);
   pieza(camisa, 0, 0.37, 0, 0.555, 0.201, 0.392, redondo);
   pieza('#273643', 0, -0.015, 0, 0.433, 0.128, 0.335, poste);
-  if (buzo) {
+  if (oficio === 'guia') {
+    pieza('#143d50', 0, 0.024, 0, 0.527, 0.112, 0.381, poste);
+    for (const l of [-1, 1]) {
+      pieza('#ffce58', l * 0.136, 0.247, 0.104, 0.078, 0.338, 0.181);
+      pieza('#ffce58', l * 0.169, 0.26, -0.126, 0.081, 0.329, 0.106);
+    }
+    pieza('#fff3bc', 0, 0.203, 0, 0.532, 0.061, 0.396, poste);
+    pieza('#153445', -0.059, 0.259, 0.2, 0.128, 0.164, 0.034);
+    pieza('#fffadc', -0.059, 0.268, 0.218, 0.09, 0.072, 0.009);
+    pieza('#244451', 0.246, 0.052, 0.077, 0.102, 0.218, 0.135);
+    pieza('#382534', 0.266, 0.171, 0.083, 0.022, 0.124, 0.018);
+  } else if (buzo) {
     for (const l of [-1, 1]) {
       pieza('#08b6ba', l * 0.178, 0.246, 0.106, 0.091, 0.378, 0.091, poste, 0, 0, -l * 0.269);
       pieza('#ffb324', l * 0.079, 0.325, 0.171, 0.158, 0.055, 0.023, undefined, 0, 0, l * 0.51);
@@ -120,7 +131,13 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
     pieza('#cd7151', lado * 0.169, -0.056, 0.199, 0.072, 0.035, 0.024, bola, 0, lado * 0.59);
   }
   pieza(pelo, 0, 0.063, -0.083, 0.593, 0.538, 0.461, redondo);
-  if (bordadora) {
+  if (oficio === 'guia') {
+    pieza('#392d2c', 0, 0.147, -0.027, 0.607, 0.257, 0.574, redondo);
+    for (const lado of [-1, 1]) {
+      pieza('#37252b', lado * 0.17, 0.061, -0.206, 0.264, 0.357, 0.223, redondo);
+      pieza('#f3b84b', lado * 0.277, -0.079, 0.029, 0.061, 0.071, 0.063, redondo);
+    }
+  } else if (bordadora) {
     pieza(pelo, 0, 0.16, 0.019, 0.608, 0.347, 0.548, redondo);
     pieza('#218888', 0, 0.219, -0.059, 0.671, 0.304, 0.611, redondo, 0.236);
     pieza('#fbe6a6', 0, 0.201, 0.012, 0.656, 0.068, 0.569, poste, 0.233);
@@ -186,6 +203,15 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   reunir(ojos);
   grupo.position.set(x, 0, z);
   const modelo = Object.assign(grupo, {
+    cabeza,
+    senalar(lado: number, peso: number) {
+      const { brazo, codo } = brazos[lado > 0 ? 1 : 0];
+      brazo.rotation.x -= 0.796 * peso;
+      brazo.rotation.z += lado * 2.193 * peso;
+      codo.rotation.x -= 0.249 * peso;
+      cabeza.rotation.y += lado * 0.512 * peso;
+      cabeza.rotation.x -= 0.361 * peso;
+    },
     sujetar(altura: number, pendiente: number, distancia: number, mirada: number) {
       // Codo por debajo de la vara. Dos eslabones en el plano por delante
       // de cada hombro, con los mismos desfases que la manga y la palma.

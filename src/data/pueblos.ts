@@ -136,7 +136,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero'; segunda: number };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3664,7 +3664,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     rincones: [
       { ...GUINEA.entrada, x: 4.217, z: 6.823, vista: 0.057,
         detalle: { tema: 'rodadero', x: 0.959, z: -2.302, y: 1.856, segunda: 0.25 } },
-      { ...GUINEA.tubo, x: GUINEA_FISICA.BOCA.x, z: -4.196, vista: 0.214 },
+      { ...GUINEA.tubo, x: GUINEA_FISICA.BOCA.x, z: -4.196, vista: 0.213,
+        detalle: { tema: 'tubo', ...GUINEA_FISICA.BOCA, y: 2.624, segunda: 0.872 } },
       { ...GUINEA.lagarto, x: GUINEA_FISICA.LAGARTARIO.x, z: -3.916, vista: 0.194,
         detalle: { tema: 'lagarto', ...GUINEA_FISICA.LAGARTARIO, y: 2.562, segunda: -0.762 } },
       { ...GUINEA.aljibe, x: -17.11, z: -0.585, vista: -0.126 },

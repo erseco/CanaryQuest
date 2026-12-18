@@ -1211,3 +1211,17 @@ espada del mando son dibujos originales del juego (GPL-3.0).
   La Enciclopedia Virtual de los Vertebrados Españoles detalla
   [el uso de rocas y matorrales](https://www.vertebradosibericos.org/reptiles/comportamiento/galsimco.html)
   y [la longitud de la cola y la forma de los ocelos](https://www.vertebradosibericos.org/reptiles/identificacion/galsimid.html).
+
+- **Bajo Guinea**. Recorrido de juego inspirado en el
+  [tubo volcánico de Guinea](https://elhierro.travel/lugares-con-encanto/el-hierro/tubo-volcanico-de-guinea/).
+  La visita real, de unos 90 metros, se hace con guía.
+  [Geoparques, las cavidades de Guinea](https://geoparques.es/wp-content/uploads/2025/06/Karst-web-Courel.pdf#page=96)
+  describe los estafilitos, la burbuja y los jameos. El
+  [reportaje de Guía Repsol con el guía del ecomuseo](https://www.guiarepsol.com/es/viajar/vamos-de-excursion/ecomuseo-guinea-el-hierro/)
+  documenta los cascos, la higuera del Hoyo de Isidro y las raíces.
+  Para el contraste entre la luz baja y la bóveda se consultó la
+  [panorámica de Juan Luis Monsalve en Street View, septiembre de 2019](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7735025,-17.9996139&heading=3&pitch=0).
+  No se incorporaron imágenes ni se usó la posición de la panorámica
+  para trazar las galerías. Mara, sus palabras, la planta, las distancias
+  y los tres higos son recreaciones. Modelos, texturas, animación y
+  lámina originales del juego (GPL-3.0).

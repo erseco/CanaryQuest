@@ -2,6 +2,8 @@ import { CUADERNO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/d
 import { MISIONES } from '../data/misiones';
 import type { Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
+import { estampa } from './tubo/lamina';
+import { LAMINA } from '../sistemas/TuboGuinea';
 import { MANIFIESTO } from '../sistemas/Pescante';
 import { PREMIOS_TRAMO, siguienteTramo } from '../sistemas/TramoCanario';
 
@@ -49,6 +51,7 @@ export function crearCuaderno(partida: Partida) {
           p.textContent = CUADERNO.vacio;
           contenido.append(p);
         }
+        if (partida.inventario.includes(LAMINA)) contenido.append(estampa());
         const oficios: string[] = [];
         for (const id of ['lonja', 'red', 'barro'] as const) {
           const pasos = reanudar(id, partida.oficios?.[id]);

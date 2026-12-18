@@ -45,6 +45,12 @@
   Se guarda cada llegada en `solana`. El juguete se recibe en la
   cuarta. Se probaron las 340 posiciones de los espejos, 156.800
   toques, 20 cierres y la reanudación después de tres visitas al título.
+- **Bajo Guinea**. Desde la boca se toca un casco o se usa V. Mara
+  guía hasta las gotas de lava, la bóveda, las raíces y la higuera.
+  La linterna se mueve con arrastre, flechas o por pasos con E. Cada
+  parada completa se conserva en `tubo`. La lámina se ve en la mochila.
+  Se probaron 165 líneas de visión, 32.560 posiciones de personajes,
+  20 cierres y las dos actividades seguidas con vuelta a la portada.
 - **El Tamaduste**. Calle Los Verodes, quiosco y tres escaleras hasta
   la tarima de El Río. Del trampolín a las gradas, la vista de la Cueva
   de los Barcos y la subida al enlace con La Caleta. Siete rincones.
@@ -173,7 +179,7 @@
 
 ## Prioridades
 
-- Hacer jugable el recorrido con guía por el tubo de Guinea. Revisar
-  Valverde y Orchilla. Cargar los juegos de los pueblos bajo demanda.
+- Revisar Valverde y Orchilla con referencias del lugar. Cargar los
+  juegos de los pueblos bajo demanda para aligerar la llegada al puerto.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

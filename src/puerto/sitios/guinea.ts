@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { cascoTubo } from '../tubo/casco';
 import { GUINEA } from '../../data/dialogos';
 import type { Sitio, Taller } from '../maqueta';
 import { casasDeGuinea } from './guinea-casas';
@@ -28,14 +29,23 @@ function bocaDelTubo(t: Taller) {
     pieza(poste, '#bda777', px, 2.727, z - 0.63, 0.112, 1.497, 0.116, Math.PI / 2);
     t.ventanas.push([px, 2.347, z + 0.122, 0.276, 0.233, 0.135]);
   }
-  pieza(caja, t.madera, x + 1.932, 2.528, z + 0.054, 1.456, 0.141, 0.471);
-  for (const dx of [1.675, 2.246]) {
-    pieza(esfera, '#e99d21', x + dx, 2.657, z + 0.035, 0.265, 0.229, 0.267);
-    pieza(esfera, '#ffb937', x + dx, 2.603, z + 0.146, 0.281, 0.061, 0.27);
-    pieza(caja, '#34373e', x + dx, 2.718, z + 0.234, 0.158, 0.119, 0.097);
-    pieza(esfera, '#fff3c6', x + dx, 2.712, z + 0.293, 0.049, 0.042, 0.033);
+  const mesa = t.superficie(caja, new T.MeshStandardMaterial({ color: t.madera }),
+    x + 1.932, 2.528, z + 0.054, 1.456, 0.141, 0.471, 1);
+  const superficies = [entrada, mesa];
+  for (const [i, dx] of [1.675, 2.246].entries()) {
+    const { casco } = cascoTubo(i === 0, false);
+    casco.position.set(x + dx, 2.541, z + 0.035);
+    casco.rotation.y = i ? 0.101 : -0.164;
+    casco.scale.setScalar(0.517);
+    t.escena.add(casco);
+    casco.traverse(o => {
+      if (o instanceof T.Mesh) {
+        o.userData.casco = true;
+        superficies.push(o);
+      }
+    });
   }
-  return { nombre: GUINEA.tubo.nombre, superficies: [entrada] };
+  return { nombre: GUINEA.tubo.nombre, superficies };
 }
 
 export function trazarGuinea(t: Taller): Sitio {

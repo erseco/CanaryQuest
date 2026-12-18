@@ -1,7 +1,7 @@
 import type * as T from 'three';
 import { SOLANA as t } from '../../data/dialogos';
 import { reflejos, Solana } from '../../sistemas/Solana';
-import { mostrarDiorama } from '../diorama';
+import { mostrarDiorama, ventanaDiorama } from '../diorama';
 import { escenaSolana, type Arrastre } from './escena';
 import './juego.css';
 
@@ -256,11 +256,7 @@ export function abrirSolana(
         if (w !== ancho || h !== alto) soltar();
         ancho = Math.max(1, w);
         alto = Math.max(1, h);
-        const libre = zona.getBoundingClientRect();
-        ventana = libre.width && libre.height ? {
-          x: libre.left + libre.width / 2, y: libre.top + libre.height / 2,
-          w: libre.width, h: libre.height,
-        } : { x: ancho / 2, y: alto * 0.46, w: ancho * 0.94, h: alto * 0.696 };
+        ventana = ventanaDiorama(zona, ancho, alto);
         medir = false;
       }
       modelo.pintar(j, dt, ancho, alto, ventana, reducido.matches, dedo?.espejo);

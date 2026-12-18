@@ -136,6 +136,14 @@ export function mirarDetalle(
     camara.lookAt(x, y + risco * 8.16 * (1 - mar), z);
     return;
   }
+  if (punto.tema === 'tubo') {
+    const cerca = T.MathUtils.smoothstep(Math.sin(angulo), 0.231, 0.762);
+    const radio = 6.176 - 4.875 * cerca;
+    const px = x + 0.577 + 1.46 * cerca;
+    camara.position.set(px + radio * Math.sin(angulo), y + 1.558 - cerca * 1.021, z + radio * Math.cos(angulo));
+    camara.lookAt(px, y + 0.837 - 0.762 * cerca - (0.641 - 0.571 * cerca) / zoom, z);
+    return;
+  }
   if (punto.tema === 'lagarto') {
     // Dejar el cristal y sus montantes fuera del centro del encuadre.
     const radio = 1.776;

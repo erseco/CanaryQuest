@@ -18,6 +18,8 @@ import { prepararFaena } from './faena';
 import './diorama.css';
 import { CUADERNO_ORILLA } from '../sistemas/Bajamar';
 import { PIEZAS, POSTAL, type PiezaNaval } from '../sistemas/Postal';
+import { LAMINA } from '../sistemas/TuboGuinea';
+import { abrirTubo } from './tubo/juego';
 import { LAGARTO } from '../sistemas/Solana';
 import { abrirSolana } from './solana/juego';
 import { PANUELO } from '../sistemas/Colada';
@@ -49,7 +51,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { GUINEA, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -140,7 +142,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
@@ -520,6 +522,7 @@ export async function abrirPuerto(
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
   const irAMaquinas = root.querySelector<HTMLButtonElement>('[data-accion="correo"]')!;
   let juntoAPilas: Rincon['colada'];
+  const tubo = root.querySelector<HTMLButtonElement>('[data-accion="tubo"]')!;
   const solana = root.querySelector<HTMLButtonElement>('[data-accion="solana"]')!;
   const lola = root.querySelector<HTMLButtonElement>('[data-accion="colada"]')!;
   const hacerPalanca = root.querySelector<HTMLButtonElement>('[data-accion="bajamar"]')!;
@@ -562,9 +565,30 @@ export async function abrirPuerto(
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => enColeccion() || (!!datosPartida && conVecina()) || !!objetoDisponible();
-  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion | typeof abrirColeccion | typeof abrirCorreo | typeof abrirColada | typeof abrirSolana> | undefined;
+  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion | typeof abrirColeccion | typeof abrirCorreo | typeof abrirColada | typeof abrirSolana | typeof abrirTubo> | undefined;
   const tieneCuaderno = () => !!datosPartida?.partida.inventario.includes(CUADERNO_ORILLA);
   const conLagarto = () => !!datosPartida?.partida.inventario.includes(LAGARTO);
+  const conLamina = () => !!datosPartida?.partida.inventario.includes(LAMINA);
+  function jugarTubo() {
+    if (!datosPartida || trabajo?.open || detalle?.tema !== 'tubo' || !dialogo.length) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    giroRincon = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, guardar, sonido } = datosPartida;
+    tubo.focus({ preventScroll: true });
+    maqueta = abrirTubo(root, partida.tubo ?? 0, conLamina(), (n, fin) => {
+      partida.tubo = n;
+      if (fin && !conLamina()) partida.inventario.push(LAMINA);
+      guardar();
+      refrescar();
+    }, sonido, () => {
+      cerrarDialogo();
+      visitar(lugares.findIndex(l => l.nombre === GUINEA.lagarto.nombre));
+    });
+    trabajo = maqueta.panel;
+  }
   function jugarSolana() {
     if (!datosPartida || trabajo?.open || detalle?.tema !== 'lagarto' || !dialogo.length) return;
     teclas.clear();
@@ -1020,6 +1044,7 @@ export async function abrirPuerto(
     if (indice >= 0) for (const m of superficies) aRincon.set(m, indice);
   }
   const relieves = [...aRincon.keys()];
+  const cascos = relieves.filter(o => o.userData.casco);
   lugares.forEach((l, i) => selector.add(new Option(l.nombre, String(i))));
   selector.addEventListener(
     'change',
@@ -1062,6 +1087,9 @@ export async function abrirPuerto(
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
+    tubo.hidden = detalle?.tema !== 'tubo' || !datosPartida || !dialogo.length;
+    if (!tubo.hidden) tubo.textContent = conLamina() ? TUBO.repetir
+      : datosPartida?.partida.tubo ? TUBO.continuar : TUBO.jugar;
     solana.hidden = detalle?.tema !== 'lagarto' || !datosPartida || !dialogo.length;
     if (!solana.hidden) solana.textContent = conLagarto() ? SOLANA.practicar
       : datosPartida?.partida.solana ? SOLANA.continuar : SOLANA.jugar;
@@ -1236,6 +1264,9 @@ export async function abrirPuerto(
         case 'correo':
           jugarCorreo();
           break;
+        case 'tubo':
+          jugarTubo();
+          break;
         case 'solana':
           jugarSolana();
           break;
@@ -1379,6 +1410,10 @@ export async function abrirPuerto(
       ),
       camara,
     );
+    if (dialogo.length) {
+      if (!tubo.hidden && ray.intersectObjects(cascos, false).length) return { gesto: 'usar', hacer: jugarTubo };
+      return { gesto: 'andar', hacer: cerrarDialogo };
+    }
     if (casaActual) {
       const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
       if (enColeccion()) {
@@ -1471,7 +1506,7 @@ export async function abrirPuerto(
         if (e.pointerType !== 'mouse') return;
         if (!sobre)
           requestAnimationFrame(() => {
-            canvas.style.cursor = dialogo.length ? CURSOR.andar : CURSOR[apuntar(sobre!).gesto];
+            canvas.style.cursor = CURSOR[apuntar(sobre!).gesto];
             sobre = undefined;
           });
         sobre = e;
@@ -1501,8 +1536,6 @@ export async function abrirPuerto(
     'pointerup',
     (e) => {
       if (!canvas.hasPointerCapture(e.pointerId) || arrastre) return;
-      // Tocar fuera del diálogo lo cierra del todo; no se retoma.
-      if (dialogo.length) return cerrarDialogo();
       apuntar(e).hacer?.();
     },
     opts,
@@ -1515,6 +1548,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyT' && !irAMaquinas.hidden) {
         e.preventDefault();
         jugarCorreo();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyV' && !tubo.hidden) {
+        e.preventDefault();
+        jugarTubo();
         return;
       }
       if (!e.repeat && e.code === 'KeyG' && !solana.hidden) {

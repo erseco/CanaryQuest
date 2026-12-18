@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { galeriasGuardadas, LAMINA, PARADAS } from './TuboGuinea';
 import { LAGARTO, SOLANAS, solesGuardados } from './Solana';
 import { OJALES, PANUELO, puntadasValidas } from './Colada';
 import { CAMPANA, ORDENES, ordenesCumplidas } from './Correo';
@@ -48,6 +49,8 @@ export interface Partida {
   puntadas?: number[];
   /** Lajas alcanzadas por el juguete de Guinea. */
   solana?: number;
+  /** Paradas iluminadas bajo el poblado de Guinea. */
+  tubo?: number;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -99,6 +102,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.tubo !== undefined || dato.inventario.includes(LAMINA)) {
+        const n = dato.inventario.includes(LAMINA) ? PARADAS.length : galeriasGuardadas(dato.tubo);
+        if (n) dato.tubo = n;
+        else delete dato.tubo;
       }
       if (dato.solana !== undefined || dato.inventario.includes(LAGARTO)) {
         const n = dato.inventario.includes(LAGARTO) ? SOLANAS.length : solesGuardados(dato.solana);

@@ -1,0 +1,61 @@
+dialog.tubo {
+  background: linear-gradient(#1c1228bf, transparent 17%, transparent 76%, #100c19df);
+  overflow: auto;
+}
+.tubo header > div:last-child { display: flex; gap: .45rem; }
+.tubo header small { color: #ffe294; }
+.tubo .cueva {
+  cursor: pointer;
+  touch-action: none;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.tubo.linterna .cueva { cursor: crosshair; }
+.tubo .lamina-guinea {
+  width: min(91%, 398px, calc(125cqh - 53px));
+  margin: 0;
+  transform: rotate(-2.2deg);
+  outline: 1.5px solid #783e29;
+  box-shadow: 0 7px 32px #180b10be;
+}
+.tubo footer { width: 100%; }
+.tubo footer p {
+  box-sizing: content-box;
+  width: min(calc(100% - 2rem), 32em);
+  min-height: 2.52em;
+  display: grid;
+  align-content: center;
+  background: #422638f5;
+}
+.tubo footer small { text-shadow: 0 1px 3px #241225, 0 1px 5px #241225; }
+.tubo .mandos { flex-wrap: wrap; }
+.tubo .principal { min-width: 8rem; }
+.tubo.final .principal { min-width: 0; }
+@media (max-width: 650px), (max-height: 560px) {
+  .tubo header { gap: .28rem; }
+  .tubo footer p { min-height: 3.78em; }
+  .tubo button, .tubo .principal { padding-inline: .5rem; }
+  .tubo .mandos { gap: .34rem; }
+}
+@media (max-height: 560px) and (min-width: 510px) {
+  .diorama.tubo[open] {
+    grid-template-columns: minmax(114px, 1fr) clamp(222px, 34vw, 325px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .28rem;
+    background: linear-gradient(to left, #221229b9, transparent 57%);
+  }
+  .tubo .cueva { grid-area: 1 / 1 / 3 / 2; }
+  .tubo header { flex-direction: column-reverse; text-align: center; gap: .4rem; }
+  .tubo footer { align-self: center; }
+  .tubo footer small { display: none; }
+  .tubo footer p { min-height: 0; max-height: 24dvh; overflow-y: auto; }
+}
+@media (max-width: 430px), (max-height: 560px) {
+  .tubo.final .mandos { display: grid; grid-template-columns: auto auto; }
+}
+@media (max-height: 360px) {
+  .tubo h2 { font-size: 1rem; }
+  .tubo p { margin-block: .2rem; }
+}

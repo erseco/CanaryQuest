@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
+import { LAMINA, PARADAS } from '../src/sistemas/TuboGuinea';
 import { LAGARTO, SOLANAS } from '../src/sistemas/Solana';
 import { PANUELO } from '../src/sistemas/Colada';
 import { CAMPANA, ORDENES } from '../src/sistemas/Correo';
@@ -262,5 +263,22 @@ describe('La maqueta del lagartario', () => {
     p.inventario.push('peine-de-colmo', LAGARTO);
     SaveManager.guardar(p);
     expect(SaveManager.cargar()).toEqual({ ...p, solana: SOLANAS.length });
+  });
+});
+
+describe('Las paradas de Mara', () => {
+  it('reanuda junto a la última parada y necesita la estampa para dar por terminada la visita', () => {
+    const p = SaveManager.nueva();
+    p.tubo = 2;
+    p.solana = 1;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+    p.tubo = PARADAS.length;
+    SaveManager.guardar(p);
+    delete p.tubo;
+    expect(SaveManager.cargar()).toEqual(p);
+    p.inventario.push('peine-de-colmo', LAMINA);
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual({ ...p, tubo: PARADAS.length });
   });
 });
