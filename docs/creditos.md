@@ -796,3 +796,6 @@ BrowserQuest. El bebedero y el rebaño son ficticios. El viento y los balancones
 se describen a partir de [la ficha de la reserva de Maspalomas](https://masdunas.es/rne-de-maspalomas/).
 Para los senderos reales se consultó el [mapa de usos de
 MASDUNAS](https://masdunas.es/wp-content/uploads/2024/10/MASDUNAS-Renaturalizacion-Frente-al-Cambio.pdf#page=23).
+
+Los pretiles y pasamanos de Agaete, La Puntilla y el mirador de Maspalomas
+son piezas propias (GPL-3.0) adaptadas al paso de los personajes.

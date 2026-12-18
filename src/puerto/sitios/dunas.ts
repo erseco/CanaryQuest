@@ -610,6 +610,7 @@ export function trazarDunas(t: Taller): Sitio {
     ])
       pieza(caja, blanco, (a + b) / 2, y0 + 0.4, z1, b - a, 0.8, 0.22);
     pieza(caja, blanco, x0, y0 + 0.4, (z0 + z1) / 2, 0.22, 0.8, z1 - z0);
+    pieza(caja, blanco, x1, y0 + 0.4, z1 - 0.6, 0.22, 0.8, 1.2);
     // Prismáticos de monedas, para ver las dunas de cerca.
     pieza(poste, '#4a5a60', 9.2, y0 + 0.5, -4.3, 0.12, 1, 0.12);
     pieza(caja, '#4a5a60', 9.2, y0 + 1.1, -4.3, 0.22, 0.25, 0.42, -0.2);

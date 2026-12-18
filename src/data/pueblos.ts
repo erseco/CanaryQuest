@@ -285,6 +285,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-3, -7, 19.5, -3.5], y: 0.05, y2: -0.7 }, // playa de las Nieves
       ],
       vallas: [
+        [-7.19, 0, -6.91, 9.5], // pretil del paseo
+        [-5.39, 1.59, -3.31, 5.67], [-5.94, 6.46, -3.48, 9.52], // barquillos varados
+        [-5.64, 1.4, -2.95, 1.6], // bajada junto a la plaza
+        [-3.13, -4.13, -1.88, -3.47], // pretil sobre los callaos de las Nieves
+        [-2.13, -6.04, -1.88, -3.94],
         [-45.5, 1.5, -41, 5.5], // piscinas de las Salinas
         [-45.5, -4.5, -41, 0.5],
         [-40, -4.5, -36.5, -0.5],

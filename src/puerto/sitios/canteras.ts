@@ -490,6 +490,13 @@ export function trazarCanteras(t: Taller): Sitio {
       y = PASEO + ((arena(-42.6, 1) - PASEO) * (k + 0.5)) / 6;
     pieza(caja, '#d2c4a8', x, (y - 0.3) / 2, 0.9, 0.32, y + 0.3, 1.8);
   }
+  for (const z of [0, 1.8]) {
+    const desnivel = PASEO - arena(-42.6, 1);
+    for (const t of [0.08, 0.92])
+      pieza(poste, acero, -44.4 + t * 1.8, PASEO - t * desnivel + 0.35, z, 0.056, 0.84, 0.056);
+    pieza(caja, acero, -43.5, PASEO - desnivel / 2 + 0.73, z,
+      Math.hypot(1.8, desnivel), 0.065, 0.065, 0, 0, -Math.atan2(desnivel, 1.8));
+  }
   // Varadero de hormigón amarillento que baja al agua.
   pieza(caja, '#cdb98a', -50.8, (PASEO - 0.6) / 2 - 0.05, 6.9, 2.4, 0.12, Math.hypot(6.6, PASEO + 0.6), Math.atan2(PASEO + 0.6, 6.6));
   for (const s of [-1, 1]) pieza(caja, '#b9a77c', -50.8 + s * 1.25, 0.05, 6.9, 0.1, 0.3, 6.6, Math.atan2(PASEO + 0.6, 6.6));

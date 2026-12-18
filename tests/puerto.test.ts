@@ -110,6 +110,35 @@ it('Agaete lleva del paseo al Dedo de Dios y al ferry sin pisar el agua', () => 
   expect(alDedo.some((p) => p.z < -3.5)).toBe(true);
   expect(rutaPuerto(inicio!, embarcadero!, 'agaete').at(-1)).toEqual(embarcadero);
 });
+it('en Agaete queda un paso continuo entre el pretil y los dos barquillos de la playa', () => {
+  for (const [x, z] of [[-4.35, 3.73], [-4.69, 7.87], [-7.05, 2.7], [-2, -5]])
+    expect(transitable(x, z, 'agaete')).toBe(false);
+  const destino = { x: -6.3, z: 9.1 };
+  expect(rutaPuerto(inicio('agaete'), destino, 'agaete').at(-1)).toEqual(destino);
+  expect(rutaPuerto(destino, inicio('agaete'), 'agaete').at(-1)).toEqual(inicio('agaete'));
+});
+
+it.each([
+  ['agaete', { x: -5.5, z: -1.5 }, { x: 6, z: -5.3 }],
+  ['las-canteras', { x: -8, z: 1.6 }, { x: -50.8, z: 2.6 }],
+  ['dunas', { x: 8.67, z: -5.18 }, { x: 14, z: 8 }],
+] as const)('los accesos a la arena de %s evitan los saltos laterales', (pueblo, desde, destino) => {
+  const ruta = rutaPuerto(desde, destino, pueblo);
+  expect(ruta.at(-1)).toEqual(destino);
+  let a = desde as { x: number; z: number };
+  let h = alturaPaseo(a.x, a.z, pueblo);
+  for (const b of ruta) {
+    const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 0.06);
+    for (let i = 1; i <= n; i++) {
+      const t = i / n;
+      const siguiente = alturaPaseo(a.x + (b.x - a.x) * t, a.z + (b.z - a.z) * t, pueblo);
+      expect(Math.abs(siguiente - h)).toBeLessThan(0.35);
+      h = siguiente;
+    }
+    a = b;
+  }
+});
+
 it('La Restinga se recorre de la avenida al dique sin cruzar la bahía', () => {
   const pisa = (x: number, z: number) => transitable(x, z, 'la-restinga');
   expect(pisa(-10, 2)).toBe(true); // avenida

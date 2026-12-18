@@ -119,6 +119,10 @@ export const SUELOS: Suelo[] = [
 
 export const VALLAS: Rect[] = [
   ...ROCAS,
+  [-44.39, -0.07, -42.67, 0.055], [-44.39, 1.745, -42.67, 1.87], // pasamanos de La Puntilla
+  ...ESCALERAS.flatMap((x) => [-0.8, 0.8].map((d): Rect =>
+    [x + d - 0.06, MURO - 0.23, x + d + 0.06, -1.5])),
+
   ...VARADAS.map(([x, z]): Rect => [x - 0.6, z - 1.5, x + 0.6, z + 1.5]),
   ...TERRAZAS.map(([x0, x1]): Rect => [x0, -8, x1, -7]),
   ...SOCORRISMO.map(([x, z]): Rect => [x - 0.55, z - 0.55, x + 0.55, z + 0.55]),

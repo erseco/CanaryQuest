@@ -275,6 +275,13 @@ export function trazarAgaete(t: Taller): Sitio {
       z = -3.4 + azar() * 0.5;
     pieza(esfera, '#f1f4f1', x, -0.8, z, 0.5 + azar() * 0.6, 0.05, 0.18);
   }
+  // El pretil continúa hasta que los callaos están a la altura de la bajada.
+  for (const [x, z] of [[-3, -4], [-2, -4], [-2, -5], [-2, -6]])
+    pieza(poste, blanco, x, 0.39, z, 0.095, 0.81, 0.095);
+  for (const y of [0.35, 0.76]) {
+    pieza(caja, anil, -2.5, y, -4, 1.06, 0.08, 0.08);
+    pieza(caja, anil, -2, y, -5, 0.08, 0.08, 2.06);
+  }
   // Boyas del baño frente a la playa de las Nieves.
   for (let i = 0; i <= 14; i++) pieza(esfera, '#f0b52e', 1 + i * 1.3, -0.8, 0.6 + Math.sin(i * 0.4) * 0.6, 0.12, 0.1, 0.12);
 
@@ -354,6 +361,8 @@ export function trazarAgaete(t: Taller): Sitio {
   }
   pieza(caja, blanco, -7.05, 0.26, 4.75, 0.2, 0.52, 9.5);
   pieza(caja, anil, -7.05, 0.55, 4.75, 0.26, 0.06, 9.5);
+  pieza(caja, blanco, -4.3, 0.19, 1.5, 2.67, 0.68, 0.17);
+  pieza(caja, anil, -4.3, 0.56, 1.5, 2.7, 0.06, 0.21);
   // Taquilla azul de la naviera junto a la estación marítima.
   pieza(caja, anil, 0.6, 0.6, 14, 0.9, 1.2, 0.9);
   pieza(caja, '#f1e6c8', 0.6, 1.26, 14, 1.1, 0.12, 1.1);
@@ -451,8 +460,8 @@ export function trazarAgaete(t: Taller): Sitio {
     ],
     // Dos barquillos varados en la playa del puerto.
     enSeco: [
-      [0, -5.3, -0.25, 2.6, 1.75],
-      [2, -5.6, -0.2, 6.8, 1.4],
+      [0, -4.35, -0.51, 3.73, 0.03],
+      [2, -4.69, -0.43, 7.87, 1.45],
     ],
     // El fast ferry de Fred. Olsen, única naviera de Agaete, amarrado al costado del muelle con la
     // popa hacia la rampa.

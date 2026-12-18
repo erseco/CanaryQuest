@@ -40,8 +40,10 @@
   usan ahora el mismo margen de 1 cm que la marcha. Las rampas se limitan a
   sus extremos. Se probaron 1.513 puntos de borde y 1.206 rutas.
 
-## Próximos recorridos
+- Se han protegido los accesos laterales de Agaete, La Puntilla y el mirador
+  de Maspalomas. En la simulación de 1.206 rutas a cuatro ritmos no hubo
+  atascos ni saltos de más de 60 cm entre muestras separadas hasta 6 cm.
 
-- Revisar los escalones laterales de Agaete, La Puntilla y el mirador de las dunas.
+## Próximos recorridos
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.
