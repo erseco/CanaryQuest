@@ -32,6 +32,9 @@
   La playa y el muelle viejo quedan unidos por tres pantalanes. Los cabos
   siguen a nueve cascos. Se probaron 20 rutas sobre las tablas, las cuatro
   llegadas por toque, 66.055 apoyos y el regreso al selector.
+  En la playa, el apoyo de cada bota imprime una huella. La rejilla activa
+  el lavapiés al pisarla. Se probaron tres accesos, 43.432 puntos de suelo
+  y el corte del agua, también con movimiento reducido.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar a la escalera o la
   señal para caminar hasta La Maceta. El paso lateral conduce al pescante.
@@ -93,7 +96,7 @@
 
 ## Prioridades
 
-- Afinar el paseo alto de La Caleta, la playa y la avenida de La Restinga.
+- Afinar el paseo alto de La Caleta, la avenida de La Restinga y las terrazas.
   Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

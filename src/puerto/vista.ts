@@ -1425,7 +1425,7 @@ export async function abrirPuerto(
       alLlegar = undefined;
       teclas.clear();
       avisar?.('npc-hablar', { npc });
-    }, reducir);
+    }, reducir, faseCaminar, jugador);
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);

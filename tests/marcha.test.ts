@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Vector3 } from 'three';
-import { ANDAR, CORRER, girar, pasoViajero } from '../src/puerto/marcha';
+import { ANDAR, CORRER, girar, nuevaPisada, pasoViajero } from '../src/puerto/marcha';
 import { persona } from '../src/puerto/persona';
 
 describe('Paso del viajero', () => {
@@ -48,4 +48,32 @@ describe('Paso del viajero', () => {
     expect(girar(-3.12, 3.12, 0.05)).toBeLessThan(-3.12);
     expect(girar(girar(0, 1.4, 0.03), 1.4, 0.03)).toBeCloseTo(girar(0, 1.4, 0.06));
   });
+});
+
+it('imprime la bota adelantada una sola vez por apoyo, también al cambiar de marcha', () => {
+  const viajero = persona(0, 0, false);
+  let fase = 0, peso = 0;
+  let ultimo: string | undefined, pasos = 0;
+  for (let i = 0; i < 450; i++) {
+    const dt = [1 / 60, 1 / 20, 1 / 30][i % 3];
+    const v = i < 100 || i > 380 ? ANDAR : i < 310 ? CORRER : 0;
+    const paso = pasoViajero(fase, peso, v * dt, dt);
+    const pie = nuevaPisada(fase, paso.fase);
+    expect(nuevaPisada(fase, fase)).toBeUndefined();
+    if (v === 0) expect(pie).toBeUndefined();
+    if (pie) {
+      expect(pie).not.toBe(ultimo);
+      viajero.caminar(paso.fase, paso.peso * 0.48);
+      const apoyo = viajero.getObjectByName(pie)!.getWorldPosition(new Vector3());
+      // Al arrancar, la primera zancada todavía no alcanza la amplitud de marcha.
+      expect(apoyo.z).toBeGreaterThan(0.1 * Math.min(1, paso.peso));
+      expect(Math.sign(apoyo.x)).toBe(pie === 'Bota izquierda' ? -1 : 1);
+      expect(apoyo.y).toBeCloseTo(0.09, 2);
+      ultimo = pie;
+      pasos++;
+    }
+    fase = paso.fase;
+    peso = paso.peso;
+  }
+  expect(pasos).toBeGreaterThan(50);
 });

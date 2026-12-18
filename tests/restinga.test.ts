@@ -5,7 +5,10 @@ import { puntoCarta } from '../src/data/islas';
 import { PUEBLOS } from '../src/data/pueblos';
 import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
 import { alturaPaseo, inicio, rutaPuerto, tocarPaseo, transitable } from '../src/puerto/paseo';
-import { BAJADA, BRAZOS, CANTIL, CODOS, CORONA, EJE, FLOTANTE, MUELLE, ORIENTE, PUENTE } from '../src/puerto/sitios/restinga-plano';
+import {
+  BAJADA, BAJADAS, BRAZOS, CANTIL, CODOS, CORONA, COTA_ARENA, EJE, FLOTANTE, LAVAPIES,
+  MADERA, MUELLE, ORIENTE, ORILLA, PIE, PUENTE, cotaArena,
+} from '../src/puerto/sitios/restinga-plano';
 import { cotaRestinga } from '../src/puerto/sitios/malpaisRestinga';
 
 const puerto = PUEBLOS['la-restinga'];
@@ -115,5 +118,36 @@ describe('Las dos entradas y los tres brazos del pantalán', () => {
       const y = FLOTANTE + (camara.position.y - FLOTANTE) * (EJE - fin) / (camara.position.z - fin);
       expect(y).toBeGreaterThan(CORONA + 1);
     }
+  });
+});
+
+describe('Orilla de arena negra de La Restinga', () => {
+  const id = 'la-restinga';
+  it('solo deja bajar por la rampa y las dos escaleras, sin atravesar el muro', () => {
+    expect(BAJADAS.filter(b => b.escalones)).toHaveLength(2);
+    expect(BAJADAS.filter(b => !b.escalones)).toHaveLength(1);
+    for (const { x } of BAJADAS) {
+      for (let i = 0; i <= 30; i++) {
+        const z = MADERA + (PIE - MADERA) * i / 30;
+        expect(transitable(x, z, id)).toBe(true);
+        expect(alturaPaseo(x, z, id)).toBeCloseTo(COTA_ARENA * i / 30);
+      }
+      const partida = { x, z: 3.91 }, destino = { x, z: 6.18 };
+      expect(rutaPuerto(partida, destino, id)).toEqual([destino]);
+      expect(rutaPuerto(destino, partida, id)).toEqual([partida]);
+    }
+    for (const x of [5.6, LAVAPIES.x]) expect(transitable(x, 5.3, id)).toBe(false);
+  });
+
+  it('se recorre toda la playa y se puede regresar al lavapiés por la arena', () => {
+    for (const x of [3.1, 5.3, 8, 10.6, 12.6]) {
+      for (const z of [PIE + 0.1, 6.5, 7.38, ORILLA]) {
+        expect(transitable(x, z, id)).toBe(true);
+        expect(alturaPaseo(x, z, id)).toBeCloseTo(cotaArena(z));
+        expect(rutaPuerto({ x, z }, LAVAPIES, id)).toEqual([LAVAPIES]);
+      }
+      expect(transitable(x, ORILLA + 0.1, id)).toBe(false);
+    }
+    expect(cotaArena(ORILLA)).toBeGreaterThan(-0.79);
   });
 });

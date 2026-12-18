@@ -39,7 +39,9 @@ export function seguirPaseo(
     // entre el objetivo y las tablas. Desde el centro se ve el peine entero.
     const canal = T.MathUtils.smoothstep(centro.z, 3, 11) * (1 - T.MathUtils.smoothstep(centro.z, 20.86, 26.1));
     const brazos = T.MathUtils.smoothstep(centro.x, -22.5, -17.8) * (1 - T.MathUtils.smoothstep(centro.x, 8, 13));
-    inclinacion = T.MathUtils.lerp(base, 0.745, canal * brazos);
+    const playa = T.MathUtils.smoothstep(centro.x, 1, 4) * (1 - T.MathUtils.smoothstep(centro.x, 12.7, 16))
+      * T.MathUtils.smoothstep(centro.z, 1.8, 5.85) * (1 - T.MathUtils.smoothstep(centro.z, 9.5, 14));
+    inclinacion = T.MathUtils.lerp(T.MathUtils.lerp(base, 0.745, canal * brazos), 0.829, playa);
   }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
@@ -47,8 +49,9 @@ export function seguirPaseo(
       const cota = plano.cota(centro.x + lado * d, centro.z + frente * d);
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
-    inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   }
+  if (plano.cota || plano.sitio === 'restinga')
+    inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   // Compensar el aumento de distancia al subir para conservar el tamaño del viajero.
   const radio = alcance * Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
   const margen = alto < 660 ? 0.026 : 0.051;

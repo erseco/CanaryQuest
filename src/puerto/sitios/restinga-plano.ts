@@ -55,3 +55,25 @@ for (let i = 0; i < 9; i++) {
 function tablon(x0: number, z0: number, x1: number, z1: number) {
   TABLONES.push({ r: [x0, z0, x1, z1], y: FLOTANTE });
 }
+
+/** El paseo alto enlaza una rampa por poniente y dos escalinatas.
+ * La playa sigue un único plano hasta la zona mojada por el vaivén del agua. */
+export const MADERA = 4;
+export const PIE = 5.8;
+export const COTA_ARENA = -0.46;
+export const ORILLA = 8.67;
+export const INCLINACION = 0.095;
+export const LAVAPIES = { x: 9.69, z: 6.24 };
+export const BAJADAS = [
+  { x: 4.12, ancho: 1.65, escalones: 0 },
+  { x: 7.43, ancho: 1.96, escalones: 5 },
+  { x: 11.59, ancho: 1.57, escalones: 4 },
+];
+export const cotaArena = (z: number) => COTA_ARENA - INCLINACION * (z - PIE);
+export const PLAYA: Suelo[] = [
+  { r: [3, 3.4, 12.74, MADERA] },
+  ...BAJADAS.map(({ x, ancho }): Suelo => ({
+    r: [x - ancho / 2, MADERA, x + ancho / 2, PIE], y: 0, y2: COTA_ARENA,
+  })),
+  { r: [3, PIE, 12.7, ORILLA], y: COTA_ARENA, y2: cotaArena(ORILLA) },
+];

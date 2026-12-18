@@ -793,6 +793,14 @@ export const PESCANTE = {
 };
 
 export const RESTINGA = {
+  orilla: {
+    nombre: 'Playa de La Restinga',
+    texto: 'Los callaos asoman en la arena negra. Prueba a caminar por la orilla y luego vuelve sobre tus huellas hasta el lavapiés, junto a la escalera.',
+  },
+  lavapies: {
+    nombre: 'Lavapiés',
+    texto: 'Al pisar la rejilla, un chorro de agua te quita la arena de los zapatos. ¿Puedes volver a la avenida por la rampa junto al muelle?',
+  },
   pantalan: {
     nombre: 'Pantalán',
     texto: 'Mira las anillas de los pilotes. Guían la plataforma para que suba y baje con la marea. El muelle de hormigón se queda a la misma altura.',

@@ -1,6 +1,6 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
-import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, ORIENTE, PONIENTE, TABLONES } from '../puerto/sitios/restinga-plano';
+import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PLAYA as PLAYA_RESTINGA, PONIENTE, TABLONES } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import { GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
@@ -387,7 +387,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       ],
       suelos: [
         { r: [-29.5, -3.1, 13, 3.4] }, // avenida marítima
-        { r: [3, 3.4, 12.7, 8.6], baja: 0.141 }, // playa de arena negra
+        ...PLAYA_RESTINGA,
         ...TABLONES,
         { r: [13, -3.1, 36.5, 26.3] }, // explanada del puerto
         ...DIQUE,
@@ -412,7 +412,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       casa('Cofradía de pescadores', 19.5, 22.6, 4.2, 2.8, 3.2, '#2f6f9f', 'marinero'),
     ],
     rincones: [
-      { nombre: 'Playa de La Restinga', x: 8, z: 6, texto: 'Arena negra de volcán, al abrigo del dique. El agua aquí casi no se mueve.' },
+      { ...RESTINGA.orilla, x: 8, z: 6, vista: 0.18 },
+      { ...RESTINGA.lavapies, ...LAVAPIES, vista: 0.03 },
       { ...RESTINGA.pantalan, x: ORIENTE, z: 18.6, vista: 0.51 },
       { ...RESTINGA.centro, x: CENTRO, z: 20.23, vista: -0.24 },
       { ...RESTINGA.rampa, x: PONIENTE, z: 18.35, vista: -0.72 },

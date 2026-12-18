@@ -40,3 +40,11 @@ export function girar(rumbo: number, destino: number, dt: number) {
   const diferencia = Math.atan2(Math.sin(destino - rumbo), Math.cos(destino - rumbo));
   return rumbo + diferencia * (1 - Math.exp(-18 * dt));
 }
+
+/** En cada máximo de la zancada, la bota adelantada toca el suelo.
+ * Con el límite de tiempo del juego nunca se salta un apoyo completo. */
+export function nuevaPisada(anterior: number, fase: number) {
+  const indice = Math.floor(fase / Math.PI + 0.5);
+  if (indice <= Math.floor(anterior / Math.PI + 0.5)) return;
+  return indice % 2 ? 'Bota izquierda' : 'Bota derecha';
+}

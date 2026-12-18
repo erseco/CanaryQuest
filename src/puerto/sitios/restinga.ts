@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { RESTINGA } from '../../data/dialogos';
 import { cabosDeLaRestinga } from './cabos';
+import { playaRestinga } from './playa-restinga';
 import { pantalanes } from './pantalanes';
 import { espaldon } from './espaldon';
 import { lajiales } from './malpaisRestinga';
@@ -24,7 +25,6 @@ export function trazarRestinga(t: Taller): Sitio {
   };
   const hormigon = tenido(cal, '#b7b6b2'),
     asfalto = tenido(cal, '#6a6663'),
-    arena = tenido(cal, '#57504c'),
     lava = tenido(basalto, '#51555d');
   const azul = '#2f6fb3',
     muelle = '#8f8377';
@@ -82,7 +82,7 @@ export function trazarRestinga(t: Taller): Sitio {
   }
 
   // --- Playa de arena negra y pasarelas de embarque ---
-  superficie(caja, arena, 7.96, -0.82, 7.37, 10.12, 0.6, 7.5, 4, 0.14);
+  const playa = playaRestinga(t);
   const atraques = pantalanes(t, hormigon);
 
   // --- Muelle viejo, al oeste: el primer abrigo del pueblo ---
@@ -167,11 +167,8 @@ export function trazarRestinga(t: Taller): Sitio {
     );
   }
 
-  // Barcos en seco del varadero, sobre calzos, y dos botes varados en la playa.
-  const enSeco: Sitio['enSeco'] = [
-    [2, 5.3, -0.22, 5.5, 0.5],
-    [2, 10.6, -0.3, 6.1, -0.4],
-  ];
+  // Todos los botes en seco se apoyan en el varadero, fuera de la zona de baño.
+  const enSeco: Sitio['enSeco'] = [];
   [21, 24.2, 27.4, 30.6, 33.6].forEach((x, i) =>
     [5.7, 11.6].forEach((z, j) => {
       for (const dz of [-0.9, 0.9]) pieza(caja, madera, x, 0.2, z + dz, 1.3, 0.4, 0.22);
@@ -181,11 +178,12 @@ export function trazarRestinga(t: Taller): Sitio {
   const cabos = cabosDeLaRestinga(t);
   return {
     amarres: cabos.amarres,
-    actualizar(_dt, _tiempo, _pos, _dialogo, _hablar, reducir) {
+    actualizar(dt, tiempo, pos, dialogo, hablar, reducir, fase, viajero) {
       cabos.actualizar(reducir);
+      playa.actualizar(dt, tiempo, pos, dialogo, hablar, reducir, fase, viajero);
     },
     enSeco,
-    recortables: [frenteDique, atraques.madera, hormigon],
-    hitos: [...atraques.hitos, { nombre: RESTINGA.viejo.nombre, superficies: [viejo] }],
+    recortables: [frenteDique, atraques.madera, hormigon, playa.arena, playa.muro],
+    hitos: [...atraques.hitos, playa.hito, { nombre: RESTINGA.viejo.nombre, superficies: [viejo] }],
   };
 }

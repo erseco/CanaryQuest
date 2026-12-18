@@ -1001,3 +1001,12 @@ el acceso entre pantalanes son parte del recorrido ficticio.
 - Funcionamiento de los pilotes y anillas de guiado según el
   [catálogo de instalaciones portuarias de Almarin, pág. 33](https://www.almarin.es/docs/content/Catalogo_Marinas_Puertos_ESP.pdf#page=33)
   y la [descripción de los fondeos de Portuaria](https://portuariasl.com/sistemas-de-fondeo-para-pantalanes-la-clave-para-una-infraes/).
+
+### Playa de La Restinga
+
+La malla de arena y su grano, el muro, los accesos, el toldo, las boyas,
+el lavapiés y las impresiones de las suelas son creación propia (GPL-3.0).
+Servicios y arena negra según la [ficha de Turismo de El Hierro](https://elhierro.travel/playas/el-hierro/la-restinga/).
+La [panorámica de la playa de Jesus Ferrero Soler, marzo de 2020](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6407364,-17.9801002&heading=324&pitch=5)
+se consultó para el contraste de la orilla y el paseo. El largo de la
+rampa y la activación del chorro son adaptaciones de juego.

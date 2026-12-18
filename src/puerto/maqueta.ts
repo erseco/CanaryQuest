@@ -109,6 +109,8 @@ export interface Sitio {
     enDialogo: boolean,
     hablarNpc: (npc: string) => void,
     reducir: boolean,
+    fasePaso: number,
+    viajero: T.Group,
   ) => void;
   /** Posición actual de un interlocutor dinámico para colocar el bocadillo. */
   puntoHablante?: (npc: string) => T.Vector3 | undefined;
