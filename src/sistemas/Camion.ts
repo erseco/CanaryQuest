@@ -75,7 +75,9 @@ export class Camion {
     if (!this.pendiente) return;
     const anterior = PISTA[this.indice - 1];
     if (anterior?.tipo === 'piedra' && this.s < anterior.s + 1.48) return;
-    if (this.paso.lado && this.distancia < 2.12 && this.ladoCorrecto) return;
+    // Cambiar a «Sin prisa» en la curva puede exigir confirmar un carril
+    // que ya llevamos. Se aplaza únicamente el giro hacia el obstáculo.
+    if (this.paso.lado && this.distancia < 2.12 && this.ladoCorrecto && this.pendiente !== this.paso.lado) return;
     this.palanca = this.pendiente;
     this.pendiente = 0;
     this.preparado = this.paso.lado === this.palanca;
@@ -92,6 +94,9 @@ export class Camion {
   }
 
   pausar() {
+    // Si aún se espera una decisión no hay movimiento que interrumpir.
+    // Conservar la petición evita contar otro frenazo al recuperar el foco.
+    if (this.espera) return;
     if (this.estado === 'marcha' || this.estado === 'frenando' || this.estado === 'espera') {
       this.estado = 'parado';
       this.velocidad = 0;

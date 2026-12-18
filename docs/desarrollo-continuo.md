@@ -40,7 +40,8 @@
   se toca la bocina con teclas, gestos o botones. Cada cesto de la
   mudada vuelve a la mesa y se guarda en `mudada`. El juguete se recibe
   al cruzar la meta. Hay práctica y «Sin prisa». Se probaron 876 rutas
-  en los dos pueblos, 303.843 apoyos, 1.536 partidas y 20 reaperturas.
+  en los dos pueblos, 303.843 apoyos y 20 reaperturas. Se completaron
+  15.040 partidas al cambiar de ritmo, incluso en plena curva.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos

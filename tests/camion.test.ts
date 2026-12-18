@@ -92,6 +92,41 @@ describe('El camión de lata', () => {
       }
   });
 
+  it('acepta confirmar el mismo lado al activar Sin prisa dentro de una curva', () => {
+    for (const fps of [20, 30, 60, 120]) {
+      const j = new Camion(1);
+      j.empujar();
+      j.bocina();
+      esperar(j, () => j.s >= 27.4);
+      expect(j.ladoCorrecto).toBe(true);
+      j.tranquilo = true;
+      j.avanzar(1 / fps);
+      expect(j.espera).toBe(true);
+      j.girar(1);
+      expect(j.palanca).toBe(-1);
+      j.accion();
+      for (let i = 0; i < fps * 3; i++) j.avanzar(1 / fps);
+      expect(j.s).toBeGreaterThan(30);
+      expect(j.paso.tipo).toBe('cesto');
+    }
+  });
+
+  it('mantiene la espera sin volver a contar el frenazo al cambiar de ventana', () => {
+    const j = new Camion();
+    j.empujar();
+    esperar(j, () => j.espera);
+    const s = j.s;
+    for (let k = 0; k < 4; k++) {
+      j.pausar();
+      j.avanzar(1 / 60);
+      expect(j.espera).toBe(true);
+      expect(j.s).toBe(s);
+    }
+    j.accion();
+    esperar(j, () => j.carga === 1);
+    expect(j.paradas).toBe(1);
+  });
+
   it('todas las curvas se pueden anticipar sin frenazos', () => {
     const j = new Camion();
     let ultimo = -1;

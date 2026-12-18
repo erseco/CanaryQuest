@@ -77,6 +77,7 @@ export function escenaCamion() {
   const { marca, punta, bocina } = indicaciones();
   const respuesta = bocina.clone();
   escena.add(carro, amigo.carro, marca, punta, bocina, respuesta, ...bultos);
+  punta.name = 'Indicador';
   carro.name = 'Camión de lata';
   amigo.carro.name = 'Compañero';
   const polvo = new T.InstancedMesh(new T.IcosahedronGeometry(0.5, 0),
@@ -167,13 +168,13 @@ export function escenaCamion() {
     const final = smoothstep(s, META - 5.6, META);
     const avanzar = lerp(3.16, 1.12, final);
     mirar.set(centro(s) - sin(giro) * avanzar, altura(s) + 0.351, -s - cos(giro) * avanzar);
-    const alto = max(8.46 * h / zona.w, lerp(10.21, 7.386, final) * h / zona.h);
-    const ang = lerp(giro * 0.84, -0.143, final), inclinacion = lerp(0.947, 0.539, final);
+    const alto = max(8.46 * h / zona.w, lerp(10.55, 7.386, final) * h / zona.h);
+    const ang = lerp(giro * 0.84, -0.143, final), inclinacion = lerp(0.787, 0.539, final);
     const radio = 17.18;
     posicion.set(sin(ang) * cos(inclinacion), sin(inclinacion), cos(ang) * cos(inclinacion));
     camara.position.copy(mirar).addScaledVector(posicion, radio);
     camara.fov = 2 * Math.atan(0.5 * alto / radio) * 180 / PI;
-    camara.setViewOffset(w, h, w / 2 - zona.x, h / 2 - zona.y, w, h);
+    camara.setViewOffset(w, h, w / 2 - zona.x, h / 2 - zona.y - zona.h * 0.05 * (1 - final), w, h);
     camara.lookAt(mirar);
     camara.updateMatrixWorld();
     punta.quaternion.copy(camara.quaternion);
