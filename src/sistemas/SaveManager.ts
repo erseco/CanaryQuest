@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
 import { galeriasGuardadas, LAMINA, PARADAS } from './TuboGuinea';
 import { LAGARTO, SOLANAS, solesGuardados } from './Solana';
 import { OJALES, PANUELO, puntadasValidas } from './Colada';
@@ -51,6 +52,8 @@ export interface Partida {
   solana?: number;
   /** Paradas iluminadas bajo el poblado de Guinea. */
   tubo?: number;
+  /** Posición de las agujas y campanadas ya acertadas en la villa. */
+  reloj?: Cuerda;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -102,6 +105,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.reloj !== undefined) {
+        const cuerda = !dato.inventario.includes(RELOJ) && cuerdaValida(dato.reloj);
+        if (cuerda) dato.reloj = cuerda;
+        else delete dato.reloj;
       }
       if (dato.tubo !== undefined || dato.inventario.includes(LAMINA)) {
         const n = dato.inventario.includes(LAMINA) ? PARADAS.length : galeriasGuardadas(dato.tubo);

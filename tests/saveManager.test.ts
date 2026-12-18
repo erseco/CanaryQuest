@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
+import { RELOJ } from '../src/sistemas/Reloj';
 import { LAMINA, PARADAS } from '../src/sistemas/TuboGuinea';
 import { LAGARTO, SOLANAS } from '../src/sistemas/Solana';
 import { PANUELO } from '../src/sistemas/Colada';
@@ -281,4 +282,19 @@ describe('Las paradas de Mara', () => {
     SaveManager.guardar(p);
     expect(SaveManager.cargar()).toEqual({ ...p, tubo: PARADAS.length });
   });
+});
+
+it('conserva las agujas y campanadas y descarta avances incoherentes de la villa', () => {
+  const p = SaveManager.nueva();
+  p.reloj = { etapa: 1, paso: 144, golpes: 1 };
+  SaveManager.guardar(p);
+  expect(SaveManager.cargar()).toEqual(p);
+  p.reloj.paso--;
+  SaveManager.guardar(p);
+  expect(SaveManager.cargar()?.reloj).toBeUndefined();
+  p.reloj = { etapa: 2, paso: 81, golpes: 2 };
+  p.inventario.push(RELOJ);
+  SaveManager.guardar(p);
+  delete p.reloj;
+  expect(SaveManager.cargar()).toEqual(p);
 });

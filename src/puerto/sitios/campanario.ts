@@ -19,6 +19,7 @@ function reloj(t: Taller, hitos: T.Mesh[]) {
   const fondo = new T.Mesh(new T.CylinderGeometry(0.52, 0.5, 0.14, 32), marco);
   fondo.rotation.x = PI / 2;
   centro.add(fondo);
+  fondo.userData.esferaReloj = true;
   hitos.push(fondo);
   const cara = new T.Mesh(new T.CircleGeometry(0.441, 32),
     new T.MeshStandardMaterial({ color: '#fffbea', emissive: '#ffcf7e', emissiveIntensity: 0.44 }));

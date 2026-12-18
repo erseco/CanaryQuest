@@ -1,0 +1,51 @@
+dialog.reloj {
+  overflow: auto;
+  background: linear-gradient(#112636b8,transparent 19%,transparent 73%,#112432e0);
+}
+.reloj header > div:last-child { display: flex; gap: .42rem; }
+.reloj header small { color: #ffdc84; }
+.reloj .maquina { cursor: grab; min-height: 0; touch-action: none; }
+.reloj .maquina:active { cursor: grabbing; }
+.reloj.campanas .maquina { cursor: pointer; }
+.reloj footer { width: 100%; }
+.reloj footer p {
+  box-sizing: content-box;
+  width: min(32rem, calc(100% - 2rem));
+  min-height: 2.52em;
+  display: grid;
+  align-content: center;
+}
+.reloj .mandos { flex-wrap: wrap; }
+.reloj .principal { min-width: 6rem; }
+.reloj.bien .principal { color: #082a23; background: #92ffd5; outline: 2px solid #fff3cc; }
+.reloj .menos, .reloj .mas { font-variant-numeric: tabular-nums; }
+.reloj footer small { text-shadow: 0 1px 5px #0f2929; }
+@media (max-width: 650px), (max-height: 560px) {
+  .reloj .principal { padding-inline: .5rem; min-width: 4.9rem; }
+  .reloj footer p { min-height: 3.78em; }
+  .reloj header { gap: .32rem; }
+  .reloj header > div:last-child { gap: .26rem; }
+  .reloj h2 { font-size: 1.08rem; }
+  .reloj .mandos { gap: .3rem; }
+}
+@media (max-height: 560px) and (min-width: 510px) {
+  .diorama.reloj[open] {
+    grid-template-columns: minmax(114px,1fr) clamp(232px,35vw,352px);
+    grid-template-rows: auto minmax(0,1fr);
+    gap: .27rem;
+    background: linear-gradient(to left,#0d1936cb,transparent 55%);
+  }
+  .reloj .maquina { grid-area: 1 / 1 / 3 / 2; }
+  .reloj header { flex-direction: column-reverse; text-align: center; }
+  .reloj footer { align-self: center; }
+  .reloj footer small { display: none; }
+  .reloj footer p { min-height: 0; max-height: 22dvh; overflow-y: auto; }
+  .reloj button, .reloj .principal { min-width: 44px; padding-inline: .38rem; }
+  .reloj .principal { min-width: 4.71rem; }
+}
+@media (max-width: 440px), (max-height: 480px) {
+  .reloj.final .mandos { display: grid; grid-template-columns: repeat(2, auto); }
+  .reloj.final .repetir { grid-column: 1 / -1; }
+  .reloj h2 { font-size: 1rem; }
+  .reloj header button { padding-inline: .48rem; }
+}

@@ -57,6 +57,14 @@
   rincones, cuatro con dos vistas. Se probaron 90 rutas, 30 toques en
   seis configuraciones, 700.416 posiciones de cámara y 1.653.197 apoyos
   de suelo. Se volvió al reloj al continuar una partida desde la portada.
+  Se puede tocar un vencejo y seguir el vuelo desde la plaza. Se probaron
+  los 24 toques a distintas alturas y se revisó el encuadre con y sin zoom.
+- **El reloj de los vencejos**. En la iglesia, «Dar cuerda» o H. Arrastra
+  el minutero y repica al pasar el pájaro bajo la campana que se ilumina.
+  Tres horas, pausa, turnos y ayuda con E. `reloj` guarda la muesca y
+  el último acierto. En el inventario el premio marca la hora canaria.
+  Se simularon 16.800 partidas, 30 interrupciones de gestos, 20 aperturas
+  y cuatro regresos desde la portada. Se volvió a probar el correíllo.
 - **El Tamaduste**. Calle Los Verodes, quiosco y tres escaleras hasta
   la tarima de El Río. Del trampolín a las gradas, la vista de la Cueva
   de los Barcos y la subida al enlace con La Caleta. Siete rincones.
@@ -191,7 +199,6 @@
 
 ## Prioridades
 
-- Hacer jugable el reloj de Valverde. Revisar Orchilla y hacer visible
-  la llegada a los pueblos en conexiones lentas.
+- Hacer visible la llegada a los pueblos en conexiones lentas. Revisar Orchilla.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

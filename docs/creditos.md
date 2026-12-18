@@ -1242,3 +1242,14 @@ espada del mando son dibujos originales del juego (GPL-3.0).
   y las fichas de Meridiano sobre [La Concepción](https://www.meridianosau.es/ruta-de-la-serie-temporadas/iglesia-de-nuestra-senora-de-la-concepcion-valverde-t2/)
   y [el Ayuntamiento](https://www.meridianosau.es/ruta-de-la-serie-temporadas/ayuntamiento-de-valverde-t2/).
   Las agujas recorren una hora en dos minutos de paseo.
+
+- **Los vencejos de la villa**. Silueta, plumaje y vuelo inspirados en la
+  ficha del [vencejo unicolor de SEO/BirdLife](https://seo.org/ave/vencejo-unicolor/).
+  Modelos articulados, trayectorias y nubes propios (GPL-3.0). La bandada
+  de la plaza forma parte del relato.
+- **El reloj de los vencejos**. Esmalte, caja, agujas, engranajes, péndulo
+  y repiques sintetizados para CanaryQuest (GPL-3.0). El autómata y sus
+  horas de juego son ficticios. El relato de la donación y el arreglo de
+  la esfera procede de la ficha de Meridiano citada arriba. Véase también
+  [la descripción del campanario](https://campaners.com/php/campanar.php?numer=5752).
+  En el inventario el reloj muestra la hora de Canarias según el dispositivo.

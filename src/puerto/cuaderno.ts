@@ -3,6 +3,7 @@ import { MISIONES } from '../data/misiones';
 import type { Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { estampa } from './tubo/lamina';
+import { RELOJ } from '../sistemas/Reloj';
 import { LAMINA } from '../sistemas/TuboGuinea';
 import { MANIFIESTO } from '../sistemas/Pescante';
 import { PREMIOS_TRAMO, siguienteTramo } from '../sistemas/TramoCanario';
@@ -42,6 +43,13 @@ export function crearCuaderno(partida: Partida) {
       titulo.textContent = CUADERNO[tipo];
       contenido.replaceChildren();
       if (tipo === 'inventario') {
+        if (partida.inventario.includes(RELOJ)) {
+          const figura = document.createElement('figure');
+          contenido.append(figura);
+          void import('./reloj/bolsillo').then(({ deBolsillo }) => {
+            if (dialogo.open && figura.isConnected) deBolsillo(dialogo, figura);
+          }).catch(() => figura.remove()); // El texto del recuerdo sigue en la lista sin conexión.
+        }
         if (partida.inventario.length) lista(partida.inventario.map(id => {
           const nota = CUADERNO.recuerdos[id];
           return nota ? `${nombreObjeto(id)} · ${nota}` : nombreObjeto(id);
