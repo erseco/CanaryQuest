@@ -4,6 +4,7 @@ import { cargarRecursos } from './recursos';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
 import { prepararFaena } from './faena';
+import { reunirCabras } from './rebano';
 import {
   alturaPaseo,
   juntoALaMesa,
@@ -222,6 +223,9 @@ export async function abrirPuerto(
   pastor.visible = !!personaje && !enFaena;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
   const faena = pueblo === 'mogan' && !enFaena && !escaparate ? prepararFaena(exterior, barcos[0], pastor) : undefined;
+  const rebano = pueblo === 'dunas'
+    ? reunirCabras(exterior, datosPartida?.partida.misiones['pastor-roque-nublo'])
+    : undefined;
   // El agua refleja la escena. Con `reflejoFrecuencia: 0` (por defecto) se usa el
   // Reflector tal cual: renderiza el reflejo en cada fotograma. Con N > 0, el
   // reflejo se redibuja a un WebGLRenderTarget propio solo cada N fotogramas y el
@@ -1206,7 +1210,10 @@ export async function abrirPuerto(
     }
     if (casaActual) {
       if (!movimientoReducido.matches) habitacion.actualizar(tiempo);
-    } else fauna.actualizar(dt, tiempo);
+    } else {
+      fauna.actualizar(dt, tiempo);
+      if (!movimientoReducido.matches) rebano?.(tiempo);
+    }
     if (!casaActual) actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
       if (dialogo.length > 0) return;
       ruta = [];

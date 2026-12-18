@@ -21,6 +21,16 @@ export function cabrasPendientes(puntos: { id?: number; x?: number; y?: number }
     .filter(c => !encontradas.includes(c.origen)).slice(-faltan);
 }
 
+/** Las tres cabras de Tiled (2, 3 y 4) mantienen el pelaje al regresar al mirador. */
+export function cabrasEnElMirador(estado?: EstadoMision) {
+  const todas = [2, 3, 4];
+  if (!estado || estado.estado === 'pendiente') return [];
+  if (estado.estado === 'completada' || estado.paso >= 2) return todas;
+  if (estado.paso !== 1) return [];
+  const pendientes = cabrasPendientes(todas.map(id => ({ id })), estado);
+  return todas.filter(id => !pendientes.some(c => c.origen === 'dunas-' + id));
+}
+
 /** Pezuñas alternas en un arco que enlaza el comienzo del sendero con cada cabra. */
 export function huellas(desde: Punto, hasta: Punto) {
   const dx = hasta.x - desde.x, dy = hasta.y - desde.y;

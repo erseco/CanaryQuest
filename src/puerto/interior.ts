@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { tallerDePiezas } from './piezas';
 import type { CasaPuerto } from '../data/pueblos';
 import { plantaInterior } from './paseo';
 import { persona } from './persona';
@@ -52,33 +52,13 @@ function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Grou
   const cal = '#ffeccb', madera = '#945a39', sombra = '#583932', marco = casa.color;
   const barro = '#ba603e', mar = '#206779', oro = '#f6bc5d', hoja = '#337256', lino = '#ffe6ad';
   const mitad = Math.PI / 2;
-  const cubo = new T.BoxGeometry(), bola = new T.IcosahedronGeometry(0.5, 0);
+  const { pieza, reunir, cubo, bola } = tallerDePiezas();
   const disco = new T.CylinderGeometry(0.5, 0.5, 1, 16);
   const aro = new T.TorusGeometry(0.45, 0.05, 6, 20);
   const jarra = new T.LatheGeometry([
     [0, 0], [0.14, 0], [0.25, 0.13], [0.26, 0.3], [0.13, 0.45], [0.15, 0.51],
     [0.1, 0.51], [0.09, 0.43], [0, 0.38],
   ].map(([r, h]) => new T.Vector2(r, h)), 12);
-  const piezas: T.BufferGeometry[] = [];
-  const material = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.94 });
-  function pieza(color: string, a: number, b: number, c: number, u: number, v: number, f: number,
-    forma: T.BufferGeometry = cubo, rx = 0, ry = 0, rz = 0) {
-    const g = forma.index ? forma.toNonIndexed() : forma.clone();
-    g.scale(u, v, f).rotateX(rx).rotateY(ry).rotateZ(rz).translate(a, b, c);
-    const tintes = new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3);
-    const tono = new T.Color(color);
-    for (let i = 0; i < tintes.count; i++) tintes.setXYZ(i, tono.r, tono.g, tono.b);
-    g.setAttribute('color', tintes);
-    piezas.push(g);
-  }
-  function reunir(destino: T.Group) {
-    if (!piezas.length) return;
-    const m = new T.Mesh(mergeGeometries(piezas), material);
-    m.castShadow = destino !== pendulo;
-    m.receiveShadow = true;
-    destino.add(m);
-    piezas.length = 0;
-  }
   function maceta(a: number, b: number, c: number) {
     pieza(barro, a, b, c, 1.15, 1.17, 1.15, jarra);
     for (let i = -2; i <= 2; i++) {
@@ -298,7 +278,7 @@ function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Grou
     pendulo.position.set(-2.65, 1.6, -1.45);
     pieza(oro, 0, -0.42, 0, 0.043, 0.84, 0.04);
     pieza(oro, 0, -0.94, 0, 0.34, 0.08, 0.34, disco, mitad);
-    reunir(pendulo);
+    reunir(pendulo, false);
   }
 
   pieza(tipo === 'lonja' ? '#ebf8e6' : madera, x, 0.83, z, w, 0.12, d);

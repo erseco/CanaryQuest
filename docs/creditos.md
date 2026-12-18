@@ -790,7 +790,9 @@ puerto. La estela, la animación y el vestuario se han creado para el juego.
 
 ## Rastro de las cabras
 
-Las tres cabras de 24 px, las huellas dobles y las señales son dibujos del juego
-(GPL-3.0). Se reutiliza el cangrejo de BrowserQuest. El rebaño y su desvío son
-una ficción. Para los senderos reales se consultó el [mapa de usos de
+Las cabras de 24 px y sus modelos 3D, el bebedero, las huellas, la arena y
+las señales son originales del juego (GPL-3.0). Se reutiliza el cangrejo de
+BrowserQuest. El bebedero y el rebaño son ficticios. El viento y los balancones
+se describen a partir de [la ficha de la reserva de Maspalomas](https://masdunas.es/rne-de-maspalomas/).
+Para los senderos reales se consultó el [mapa de usos de
 MASDUNAS](https://masdunas.es/wp-content/uploads/2024/10/MASDUNAS-Renaturalizacion-Frente-al-Cambio.pdf#page=23).

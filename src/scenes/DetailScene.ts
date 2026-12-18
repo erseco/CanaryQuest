@@ -9,6 +9,7 @@ import type { QuestManager } from '../sistemas/QuestManager';
 import type { Partida } from '../sistemas/SaveManager';
 import { ESPECIES } from '../data/enemigos';
 import { RASTRO } from '../data/dialogos';
+import { pintarArena } from './arena';
 import { PASTOR, cabrasPendientes, distanciaAlCangrejo, huellas, MIN_PASO, MAX_PASO } from '../sistemas/RastroDunas';
 
 /** Salida al overworld de isla y, opcionalmente, al mapa Detail padre (interiores). */
@@ -351,6 +352,16 @@ export class DetailScene extends Phaser.Scene {
     }
 
     if (this.datos.mapaId === 'dunas') {
+      const clave = 'lomos-de-arena';
+      if (!this.textures.exists(clave)) {
+        const arena = this.textures.createCanvas(clave, 480, 352);
+        if (arena) {
+          pintarArena(arena.context);
+          arena.refresh();
+        }
+      }
+      if (this.textures.exists(clave))
+        this.add.image(0, 0, clave).setOrigin(0).setScale(2).setDepth(1);
       this.llamada = this.add.text(0, 0, RASTRO.balido, {
         fontFamily: 'monospace', fontSize: '21px', color: '#fff3bb',
         stroke: '#4b2c30', strokeThickness: 5,

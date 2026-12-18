@@ -286,6 +286,12 @@ function franjasCharca(): Rect[] {
 /** Lo que no se pisa: la Charca, el faro con la casa del torrero y la isleta de la rotonda. */
 export const VALLAS: Rect[] = [
   ...franjasCharca(),
+  // Pretil del mirador, con el paso central libre hacia la escalera.
+  [5.87, -6.68, 6.13, -3.72],
+  [6, -3.96, 7.34, -3.66], [8.66, -3.96, 10.08, -3.66],
+  [6.16, -5.67, 7.43, -4.01], // bebedero y espacio del rebaño
+  [9, -4.55, 9.4, -4.05], // prismáticos
+  [6.15, -6.37, 7.55, -5.82], [8.46, -6.37, 9.88, -5.82], // bancos
   [-46.7, 22.7, -39.3, 29],
   [ROTONDA[0] - 1.2, ROTONDA[1] - 1.2, ROTONDA[0] + 1.2, ROTONDA[1] + 1.2],
 ];

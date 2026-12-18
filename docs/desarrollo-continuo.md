@@ -25,6 +25,9 @@
 - E llama a la cabra más cercana. Tras reunir las tres hay que dejar sitio al
   cangrejo. El paso interno «derrotar» se mantiene por compatibilidad. Se vuelve
   al cartel al salir y al mapa de la isla si falló la apertura del 3D.
+- Cada cabra vuelve al bebedero con el mismo pelaje. Se ha despejado la escalera
+  del mirador y el pastor espera en lo alto. La arena se dibuja una vez por
+  partida en una textura de 480 × 352 y se reutiliza al volver.
 - Con Phaser 4.3.0, Canvas y Arcade en un DOM simulado se probó el recorrido
   desde la portada por Mogán y las dunas hasta el símbolo. La vista 3D usó
   Three.js 0.187.0 sin WebGL. Quedan pendientes el navegador, el rendimiento

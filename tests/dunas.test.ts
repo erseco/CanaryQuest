@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { PUEBLOS } from '../src/data/pueblos';
 import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
 import { TERRAZA } from '../src/puerto/sitios/dunas-plano';
+import * as T from 'three';
+import { reunirCabras } from '../src/puerto/rebano';
+import { cabrasEnElMirador } from '../src/sistemas/RastroDunas';
 
 const pisa = (x: number, z: number) => transitable(x, z, 'dunas');
 const alto = (x: number, z: number) => alturaPaseo(x, z, 'dunas');
@@ -45,6 +48,37 @@ describe('Dunas de Maspalomas', () => {
     // Las dunas suben y bajan: entre el mirador y la playa hay crestas de más de dos unidades.
     const perfil = Array.from({ length: 60 }, (_, i) => alto(14, -2 + i * 0.4));
     expect(Math.max(...perfil) - Math.min(...perfil)).toBeGreaterThan(2);
+  });
+
+  it('el pastor, el viajero y el lugar para hablar están en el mirador y fuera de los obstáculos', () => {
+    const { x, z } = PUEBLOS.dunas.personaje!;
+    for (const p of [{ x, z }, { x: x - 0.75, z }, inicio('dunas')]) {
+      expect(alto(p.x, p.z)).toBeCloseTo(TERRAZA);
+      expect(pisa(p.x, p.z)).toBe(true);
+    }
+    for (const [px, pz] of [[6.5, -4.5], [9.2, -4.3], [6.9, -6.1], [6.8, -3.8]]) {
+      expect(pisa(px, pz)).toBe(false);
+    }
+  });
+
+  it('vuelven solo las cabras rescatadas y sus cascos tocan el suelo', () => {
+    expect(cabrasEnElMirador()).toEqual([]);
+    const antes = { estado: 'activa', paso: 1, progreso: 1 } as const;
+    expect(cabrasEnElMirador(antes)).toHaveLength(1);
+    expect(cabrasEnElMirador({ ...antes, origenes: ['dunas-4'] })).toEqual([4]);
+    const grupo = new T.Group();
+    const actualizar = reunirCabras(grupo, { estado: 'completada', paso: 4, progreso: 0 });
+    for (const t of [0, 0.8, 2, 4]) {
+      actualizar(t);
+      grupo.updateMatrixWorld();
+      for (const id of [2, 3, 4]) {
+        const animal = grupo.getObjectByName('dunas-' + id)!;
+        const caja = new T.Box3().setFromObject(animal, true);
+        expect(caja.min.y).toBeCloseTo(TERRAZA + 0.03);
+        expect(caja.min.x).toBeGreaterThan(6.11);
+        expect(caja.max.z).toBeLessThan(-3.91);
+      }
+    }
   });
 
   it('se llega a cada rincón y al rastro de las cabras desde el mirador', () => {
