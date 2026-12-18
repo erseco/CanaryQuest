@@ -74,7 +74,9 @@
   el molinete suelta el ancla y llega la falúa. La campana queda en
   la sala y en la mochila. Se puede pasar directamente al pescante.
   Se probaron 15.984 partidas, cinco tamaños, 20 cierres y el regreso
-  desde la portada antes de fondear y después de descargar.
+  desde la portada antes de fondear y después de descargar. Bajar por
+  el eje deja la marcha intacta. El movimiento reducido fija los turnos
+  y al desactivarlo se recupera el ritmo elegido.
 - **El pescante**. La falúa se descarga en tres viajes. Con oleaje se
   calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
   Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,

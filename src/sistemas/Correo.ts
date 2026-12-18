@@ -29,6 +29,9 @@ export function ordenesCumplidas(valor: unknown) {
 export function muesca(x: number, y: number) {
   const d = Math.hypot(x, y);
   if (!Number.isFinite(d) || d < 0.215 || d > 1.427 || y > 0.241) return;
+  // Bajo el eje solo se admite media muesca de margen junto a los dos
+  // extremos. Un arrastre vertical por el centro no cambia de marcha.
+  if (y > d * Math.sin(PASO_MANDO / 2)) return;
   return max(-3, min(3, round(atan2(x, -y) / PASO_MANDO))) || 0;
 }
 

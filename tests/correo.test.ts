@@ -11,6 +11,16 @@ describe('El correíllo frente a Las Puntas', () => {
     for (const [x, y] of [[0, 0], [1.32, 0.4], [0, -4], [NaN, 0]]) expect(muesca(x, y)).toBeUndefined();
   });
 
+  it('pasar por debajo del eje no selecciona toda máquina, pero admite el borde de la esfera', () => {
+    for (const x of [0, -0.01, 0.01, -0.16, 0.16])
+      for (let fila = 0; fila < 40; fila++) expect(muesca(x, fila / 100)).toBeUndefined();
+    for (const lado of [-1, 1]) {
+      expect(muesca(lado * 0.42, 0.1)).toBe(lado * 3);
+      expect(muesca(lado * 0.42, 0.13)).toBeUndefined();
+      expect(muesca(lado, 0.23)).toBe(lado * 3);
+    }
+  });
+
   it('mover la palanca no da la orden hasta responder y no guarda un tramo a medias', () => {
     const j = new Correo(0);
     j.seleccionar(3);

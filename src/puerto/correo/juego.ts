@@ -57,6 +57,7 @@ export function abrirCorreo(
   const modelo = escenaCorreo();
   const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let j = new Correo(entregada ? 0 : cumplidas, reducido.matches);
+  let turnos = false;
   let practica = entregada;
   let desdeInicio = entregada || !cumplidas;
   let apagar: ReturnType<typeof campanada>, dedo: number | undefined;
@@ -92,7 +93,9 @@ export function abrirCorreo(
     maquinas.textContent = t.ordenes[3 + palanca];
     const texto = indicacion(j, practica);
     if (pista.textContent !== texto) pista.textContent = texto;
-    ritmo.hidden = pausa.hidden = fin;
+    pausa.hidden = fin;
+    ritmo.hidden = fin || reducido.matches;
+    ritmo.disabled = reducido.matches;
     ritmo.title = tranquilo ? t.normal : t.calma;
     ritmo.setAttribute('aria-pressed', String(tranquilo));
     izq.hidden = der.hidden = orden.hidden;
@@ -118,8 +121,10 @@ export function abrirCorreo(
     }
     const respuesta = j.pidiendo && j.coincide && !j.pausado && orden === 'accion';
     if (orden === 'pausa') j.pausa();
-    else if (orden === 'ritmo') j.tranquilo = !j.tranquilo;
-    else if (typeof orden === 'number') j.girar(orden);
+    else if (orden === 'ritmo') {
+      if (reducido.matches) return;
+      j.tranquilo = turnos = !turnos;
+    } else if (typeof orden === 'number') j.girar(orden);
     else j.accion();
     if (j.pausado) apagar?.();
     if (respuesta) campana(true);
@@ -194,7 +199,13 @@ export function abrirCorreo(
   window.addEventListener('blur', parar, opts);
   document.addEventListener('visibilitychange', () => { if (document.hidden) parar(); }, opts);
   window.addEventListener('resize', () => { dedo = undefined; medir = true; }, opts);
-  reducido.addEventListener('change', () => { estado = ''; dibujar = true; }, opts);
+  reducido.addEventListener('change', () => {
+    dedo = undefined;
+    j.tranquilo = reducido.matches || turnos;
+    if (reducido.matches && document.activeElement === ritmo) accion.focus({ preventScroll: true });
+    estado = '';
+    sincronizar();
+  }, opts);
   puerto.querySelector('canvas')?.addEventListener('webglcontextrestored', () => { dibujar = true; }, opts);
   sincronizar();
   const volver = mostrarDiorama(puerto, panel, accion);
