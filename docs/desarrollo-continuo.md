@@ -22,6 +22,12 @@
   movimiento reducido quedan solo las posadas. El barco de línea se ha
   separado del noray y lleva dos cabos.
 
+- Lidia enseña ahora a lanzar y controlar la tensión en el agua de la maqueta.
+  «Sin prisa» permite recoger y aflojar por turnos. Un lance interrumpido vuelve
+  al espigón. Se mantienen los pasos de identificación, elección y viaje a
+  Agaete. Se probaron en la simulación 25 cierres y reaperturas, el botón de
+  pausa, la pérdida del puntero, ambas elecciones y el catalejo único.
+
 ## Maspalomas
 
 - Hablar con el pastor descubre el rastro en la misma visita. Se guarda cada
@@ -56,7 +62,6 @@
 
 ## Próximos recorridos
 
-- Revisar el encuadre exterior y llevar la pesca al agua del espigón con
-  lanzamiento y tensión del sedal.
+- Revisar el encuadre exterior, el horizonte de Mogán, los reflejos y la espuma.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

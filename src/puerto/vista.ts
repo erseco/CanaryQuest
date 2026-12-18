@@ -26,6 +26,7 @@ import { abrirLugares } from '../lugares';
 import type { Partida } from '../sistemas/SaveManager';
 import { esLugarTramo } from '../sistemas/TramoCanario';
 import { crearVistaTramo } from './tramo/vista';
+import { abrirLance } from './tramo/lance';
 import { crearRetratosDialogo } from './retratosDialogo';
 import { crearCuaderno, nombreObjeto } from './cuaderno';
 import { entregas, reanudar, terminado } from '../sistemas/OficiosMogan';
@@ -560,6 +561,7 @@ export async function abrirPuerto(
   function sugerirLugar(destino: Pueblo) {
     abrirLugares().querySelector<HTMLButtonElement>(`[data-pueblo="${destino}"]`)?.focus();
   }
+  let lance: ReturnType<typeof abrirLance> | undefined;
   const tramo = datosPartida && esLugarTramo(pueblo) ? crearVistaTramo(
     pueblo,
     datosPartida.partida,
@@ -570,6 +572,19 @@ export async function abrirPuerto(
     },
     sugerirLugar,
     () => { if (indiceEspigon >= 0) visitar(indiceEspigon); },
+    (cuerpo, captura) => {
+      giroRincon = undefined;
+      velocidad = pesoCaminar = inclinacionGiro = 0;
+      const sesion = abrirLance(cuerpo, captura, root, exterior, jugador, camara,
+        datosPartida.sonido, movimientoReducido.matches);
+      lance = sesion;
+      sol.shadow.needsUpdate = true;
+      return () => {
+        sesion.cerrar();
+        if (lance === sesion) lance = undefined;
+        sol.shadow.needsUpdate = true;
+      };
+    },
   ) : undefined;
   const pistaTramo = document.createElement('p');
   const botonTramo = document.createElement('button');
@@ -635,6 +650,7 @@ export async function abrirPuerto(
           teclas.clear();
           ruta = [];
           alLlegar = undefined;
+          accion.focus({ preventScroll: true });
           tramo.abrir(r.tramo === 'espigon');
         } else contar(r);
       },
@@ -990,9 +1006,12 @@ export async function abrirPuerto(
     }
     if (!punto) return { gesto: 'andar' };
     // Un rincón no tiene objeto propio: se señala el suelo de alrededor.
-    const rincon = lugares.findIndex(
-      (l, i) => disponible(i) && l.gesto === 'mirar' && Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z) < 1.3,
-    );
+    let rincon = -1, minimo = 1.3;
+    lugares.forEach((l, i) => {
+      if (l.gesto !== 'mirar' || !disponible(i)) return;
+      const distancia = Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z);
+      if (distancia < minimo) { rincon = i; minimo = distancia; }
+    });
     if (rincon >= 0) return { gesto: 'mirar', hacer: () => visitar(rincon) };
     return transitable(punto.x, punto.z, pueblo) ? { gesto: 'andar', hacer: () => ir(punto) } : { gesto: 'andar' };
   }
@@ -1292,6 +1311,7 @@ export async function abrirPuerto(
       centro.z + Math.cos(giro) * radio,
     );
     camara.lookAt(centro);
+    lance?.actualizar(dt);
     // Los barcos y el viajero son los únicos objetos animados que proyectan sombra.
     // Solo se recalcula el mapa de sombras cuando un objeto dinámico se movió de
     // verdad: el viajero se compara con su última posición/giro y cada barco con su
@@ -1327,7 +1347,7 @@ export async function abrirPuerto(
         }
       });
     }
-    if (viajeroCambio || barcoCambio) {
+    if (viajeroCambio || barcoCambio || lance) {
       sol.shadow.needsUpdate = true;
       posicionSombra.copy(pos);
       giroSombra = jugador.rotation.y;

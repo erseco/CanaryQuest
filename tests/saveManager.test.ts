@@ -14,6 +14,30 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('conserva los demás tramos al reparar la partida de Lidia', () => {
+    const p = SaveManager.nueva();
+    const agaete = { fase: 'comparar' };
+    const cargar = (tramoCanario: unknown) => {
+      localStorage.setItem('canaryquest-partida', JSON.stringify({ ...p, tramoCanario }));
+      return SaveManager.cargar()!;
+    };
+    expect(cargar('error').tramoCanario).toBeUndefined();
+    expect(cargar({ mogan: null, agaete }).tramoCanario).toEqual({ agaete });
+    const partida = cargar({ mogan: { fase: 'identificar', pistas: 9 }, agaete });
+    expect(partida.tramoCanario).toEqual({ mogan: { fase: 'identificar', pistas: 0 }, agaete });
+    const recuperada = cargar({ mogan: { fase: 'completada', destino: 'guardar' }, agaete });
+    expect(recuperada.tramoCanario?.mogan).toEqual({ fase: 'soltar' });
+    expect(recuperada.inventario).toEqual([]);
+  });
+
+  it('recupera la elección si la vieja ya se soltó con el premio recibido', () => {
+    const p = SaveManager.nueva();
+    p.inventario.push('catalejo-pescadora');
+    p.tramoCanario = { mogan: { fase: 'completada', destino: 'soltar' } };
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+  });
+
   it('sin partida guardada devuelve null', () => {
     expect(SaveManager.cargar()).toBeNull();
   });

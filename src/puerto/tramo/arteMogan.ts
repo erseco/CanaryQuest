@@ -1,5 +1,3 @@
-type PuntoPesca = 'abierta' | 'piedras';
-
 const ANCHO = 400;
 const ALTO = 190;
 
@@ -34,40 +32,6 @@ function agua(ctx: CanvasRenderingContext2D) {
   }
 }
 
-export function dibujarEspigon(lienzo: HTMLCanvasElement, punto?: PuntoPesca, ondas = 0, lanzado = false) {
-  const ctx = lienzo.getContext('2d');
-  if (!ctx) return;
-  agua(ctx);
-  forma(ctx, 'M0 109 L25 91 L51 99 L71 114 L102 117 L127 142 L134 190 H0Z', '#77818a');
-  forma(ctx, 'M0 123 L26 110 L49 116 L66 132 L98 136 L116 157 L126 190 H0Z', '#394b5f');
-  forma(ctx, 'M0 139 L24 129 L43 134 L62 153 L92 155 L109 175 L116 190 H0Z', '#cbc8ac');
-  ctx.strokeStyle = '#f2e3ad';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.ellipse(264, 99, 29, 15, 0, 0, 2 * Math.PI);
-  ctx.stroke();
-  ctx.stroke(new Path2D('M150 107 L167 122 L150 137 L133 122Z'));
-  if (!punto) return;
-  const [x, y] = punto === 'abierta' ? [264, 99] : [150, 122];
-  ctx.fillStyle = '#f2e3ad';
-  ctx.fillRect(x - 2, y - 2, 4, 4);
-  if (!lanzado) return;
-  ctx.strokeStyle = '#faf3d3';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(50, 144);
-  ctx.quadraticCurveTo(128, 38, x, y);
-  ctx.stroke();
-  ctx.lineWidth = 1.7;
-  for (let i = 0; i < ondas; i++) {
-    ctx.beginPath();
-    ctx.ellipse(x, y, 36 + i * 11, 19 + i * 5, 0, 0, 2 * Math.PI);
-    ctx.stroke();
-  }
-  const boyaY = ondas === 3 ? y + 1 : y - 9;
-  forma(ctx, `M${x - 6} ${boyaY} Q${x - 5} ${boyaY - 13} ${x + 6} ${boyaY}Z`, '#f18c5b');
-}
-
 export function dibujarCaptura(lienzo: HTMLCanvasElement, ampliar: boolean, resaltar: boolean, salida = 0) {
   const ctx = lienzo.getContext('2d');
   if (!ctx) return;
@@ -77,8 +41,10 @@ export function dibujarCaptura(lienzo: HTMLCanvasElement, ampliar: boolean, resa
     ctx.translate(53, -145);
     ctx.scale(2.55, 2.55);
   } else if (salida > 0) {
-    ctx.translate(salida * 120, salida * 46);
-    ctx.scale(1 - salida * 0.42, 1 - salida * 0.42);
+    ctx.translate(200 - salida * 265, 95 + salida * 38);
+    ctx.rotate(-0.1 * Math.sin(salida * Math.PI));
+    ctx.scale(1 - salida * 0.4, 1 - salida * 0.4);
+    ctx.translate(-200, -95);
     ctx.globalAlpha = 1 - salida;
   }
   const cuerpo = 'M282 91 C254 55 205 45 161 47 C106 50 75 70 62 88 L48 100 L51 108 L67 113 C107 145 179 152 222 135 Q255 123 282 108 L291 103Z';
@@ -106,9 +72,13 @@ export function dibujarCaptura(lienzo: HTMLCanvasElement, ampliar: boolean, resa
     }
   }
   ctx.restore();
-  forma(ctx, 'M116 100 C136 93 156 103 167 113 Q142 120 120 111Z', '#bd4544');
+  ctx.save();
+  ctx.translate(116, 100);
+  ctx.rotate(Math.sin(salida * 14) * 0.32);
+  forma(ctx, 'M0 0 C20 -7 40 3 51 13 Q26 20 4 11Z', '#8b9098');
+  ctx.restore();
   forma(ctx, 'M48 100 Q55 92 62 96 L59 103 L50 106 L46 105Z', '#f3e2bb');
-  forma(ctx, 'M48 106 L59 104 L61 107 L54 111 L48 109Z', '#d2c6ab');
+  forma(ctx, 'M45 106 L59 104 L61 107 L54 111 L45 110Z', '#d2c6ab');
   forma(ctx, 'M70 86 A8 8 0 1 1 86 86 A8 8 0 1 1 70 86Z', '#f4c576');
   forma(ctx, 'M73 86 A4 4 0 1 1 81 86 A4 4 0 1 1 73 86Z', '#1c2739');
   if (resaltar) {

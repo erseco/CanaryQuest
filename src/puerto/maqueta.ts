@@ -931,7 +931,8 @@ export function crearMaqueta(
     for (const [origen, x, z] of [
       [plano.lava ? 0 : 1, plano.espigon - 3.6, 10.8],
       [2, plano.espigon + 3.1, 6.1],
-      [plano.lava ? 0 : 1, plano.espigon + 4.7, 10.8],
+      // Deja libre la zona de pesca de Lidia al este del espigón.
+      [plano.lava ? 0 : 1, plano.espigon + (pueblo === 'mogan' ? 8.6 : 4.7), pueblo === 'mogan' ? 6.2 : 10.8],
     ]) {
       const amarrado = barcos[origen].clone();
       amarrado.position.set(x, -0.85, z);

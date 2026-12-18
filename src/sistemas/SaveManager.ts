@@ -1,7 +1,7 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
 import type { Oficio } from './OficiosMogan';
-import type { ProgresoTramo } from './TramoCanario';
+import { PREMIOS_TRAMO, type ProgresoTramo } from './TramoCanario';
 
 export interface EstadoMision {
   estado: 'pendiente' | 'activa' | 'completada';
@@ -60,6 +60,15 @@ export const SaveManager = {
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
+      const tramo = dato.tramoCanario;
+      if (!tramo || typeof tramo !== 'object' || Array.isArray(tramo)) delete dato.tramoCanario;
+      else if (tramo.mogan !== undefined) {
+        const m = tramo.mogan;
+        if (!m || !['espigon', 'identificar', 'soltar', 'completada'].includes(m.fase)) delete tramo.mogan;
+        else if (m.fase === 'identificar' && ![0, 1, 2].includes(m.pistas)) m.pistas = 0;
+        else if (m.fase === 'completada' && !dato.inventario.includes(PREMIOS_TRAMO.mogan))
+          tramo.mogan = { fase: 'soltar' }; // Permite recuperar la entrega si faltaba el premio.
+      }
       for (const [id, e] of Object.entries(dato.misiones)) {
         if (!e || !['pendiente', 'activa', 'completada'].includes(e.estado) ||
           !Number.isInteger(e.paso) || e.paso < 0 || !Number.isInteger(e.progreso) || e.progreso < 0) {

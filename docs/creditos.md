@@ -812,3 +812,12 @@ Los vuelos y los descansos en los norayes son una interpretación para la maquet
 
 Los modelos de los personajes con botas articuladas, el pañuelo, la mochila
 y su animación se han creado para CanaryQuest con Three.js (GPL-3.0).
+
+## Pesca en el espigón
+
+La caña, el sedal, la boya, la vieja, el bajo de roca y las algas son modelos
+propios de CanaryQuest (GPL-3.0). La zona del lance es ficticia y se ha ampliado
+el pez para distinguirlo en la pantalla. Las pistas y los colores se basan en
+[la guía del litoral de Anaga, páginas 127 y 130](https://www.gobiernodecanarias.org/medioambiente/descargas/Cofinanciacion-europea/PLANIFICACION_BLOQUE_B/Guia-visual-sp-litoral-RBA.pdf#page=130),
+[el manual de identificación del Cabildo de Gran Canaria](https://descargas.grancanaria.com/sectorprimario/pesca/gcmegusta2021/manuales/aplica-peces.pdf)
+y [el catálogo de especies marinas de Canarias](https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/divulgacion/Especies-Marinas/SP-MARINAS_PECES-2.pdf).

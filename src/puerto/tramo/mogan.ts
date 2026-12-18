@@ -1,5 +1,5 @@
 import { ESPECIES_MOGAN, MOGAN } from '../../data/dialogos';
-import { dibujarCaptura, dibujarCatalejo, dibujarEspigon, lienzoMogan } from './arteMogan';
+import { dibujarCaptura, dibujarCatalejo, lienzoMogan } from './arteMogan';
 import type { ContextoReto } from './contrato';
 
 type PuntoPesca = 'abierta' | 'piedras';
@@ -61,7 +61,7 @@ function controles(...botones: HTMLButtonElement[]) {
   return fila;
 }
 
-export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
+export function abrirMogan(ctx: ContextoReto<EstadoMogan>, pescar: (captura: () => void) => void): void {
   let estado: ProgresoMogan = ctx.estado;
   if (ctx.practica) estado = ctx.enEspigon ? { fase: 'espigon' } : undefined;
   let ampliada = false;
@@ -98,73 +98,6 @@ export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
       ...MOGAN.encargo.map(parrafo),
       controles(boton(b.aceptar, () => paso({ tipo: 'aceptar' })), boton(b.masTarde, posponer)),
     );
-  }
-
-  function pesca() {
-    const lienzo = lienzoMogan(MOGAN.visual.espigon);
-    const aviso = parrafo(MOGAN.elegirPunto);
-    aviso.setAttribute('role', 'status');
-    let punto: PuntoPesca | undefined;
-    let ondas = 0;
-    let lanzado = false;
-
-    function elegir(elegido: PuntoPesca) {
-      punto = elegido;
-      agua.setAttribute('aria-pressed', String(punto === 'abierta'));
-      piedras.setAttribute('aria-pressed', String(punto === 'piedras'));
-      lanzar.disabled = false;
-      dibujarEspigon(lienzo, punto);
-      aviso.textContent = MOGAN.preparar;
-    }
-
-    function onda(numero: number) {
-      if (!lienzo.isConnected || ondas >= numero) return;
-      ondas = numero;
-      dibujarEspigon(lienzo, punto, ondas, lanzado);
-      if (ondas === 3) {
-        aviso.textContent = MOGAN.picada;
-        if (document.activeElement === saltar) recoger.focus();
-        saltar.disabled = true;
-      } else {
-        window.setTimeout(() => onda(numero + 1), 600);
-      }
-    }
-
-    const agua = boton(b.abierta, () => elegir('abierta'));
-    const piedras = boton(b.piedras, () => elegir('piedras'));
-    agua.setAttribute('aria-pressed', 'false');
-    piedras.setAttribute('aria-pressed', 'false');
-    const lanzar = boton(b.lanzar, () => {
-      lanzar.disabled = true;
-      if (punto === 'piedras') {
-        punto = undefined;
-        piedras.setAttribute('aria-pressed', 'false');
-        dibujarEspigon(lienzo);
-        aviso.textContent = MOGAN.piedras;
-        agua.focus();
-        return;
-      }
-      if (!punto) return;
-      lanzado = true;
-      agua.disabled = piedras.disabled = true;
-      recoger.disabled = saltar.disabled = false;
-      recoger.focus();
-      dibujarEspigon(lienzo, punto, 0, true);
-      aviso.textContent = MOGAN.lanzar;
-      window.setTimeout(() => onda(1), 600);
-    });
-    lanzar.disabled = true;
-    const recoger = boton(b.recoger, () => {
-      if (ondas < 3) {
-        aviso.textContent = MOGAN.pronto;
-        return;
-      }
-      paso({ tipo: 'recoger', punto, ondas });
-    });
-    const saltar = boton(b.saltar, () => onda(3));
-    recoger.disabled = saltar.disabled = true;
-    dibujarEspigon(lienzo);
-    mostrar(lienzo, aviso, controles(agua, piedras), controles(lanzar, recoger, saltar));
   }
 
   function identificar(pistas: 0 | 1 | 2) {
@@ -264,7 +197,7 @@ export function abrirMogan(ctx: ContextoReto<EstadoMogan>): void {
       );
     } else if (estado.fase === 'identificar') identificar(estado.pistas);
     else if (estado.fase === 'soltar') elegirDestino();
-    else pesca();
+    else pescar(() => paso({ tipo: 'recoger', punto: 'abierta', ondas: 3 }));
   }
 
   renderizar();

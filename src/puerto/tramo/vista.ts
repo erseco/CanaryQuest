@@ -23,19 +23,28 @@ export function crearVistaTramo(
   navegar: (destino: Destino) => void,
   elegirLugar: (destino: 'mogan' | 'agaete') => void,
   irAlEspigon: () => void,
+  pescar: (cuerpo: HTMLElement, captura: () => void) => () => void,
 ) {
   let panel: HTMLDialogElement | undefined;
+  let finLance: (() => void) | undefined;
+
+  function quitarCana() {
+    finLance?.();
+    finLance = undefined;
+  }
 
   function cerrar() {
     if (!panel) return;
     const actual = panel;
     panel = undefined;
+    quitarCana();
     actual.close();
     actual.remove();
   }
 
   function abrir(enEspigon = false) {
     if (panel?.open) return;
+    quitarCana();
     const ventana = document.createElement('dialog');
     panel = ventana;
     ventana.className = 'tramo';
@@ -64,8 +73,14 @@ export function crearVistaTramo(
     actualizarHerramientas();
     ventana.append(cabecera, crearRetratosDialogo(conversacion.id, conversacion.nombre), contenido, herramientas);
     ventana.addEventListener('keydown', (event) => event.stopPropagation());
+    ventana.addEventListener('cancel', () => {
+      if (panel === ventana) quitarCana();
+    });
     ventana.addEventListener('close', () => {
-      if (panel === ventana) panel = undefined;
+      if (panel === ventana) {
+        quitarCana();
+        panel = undefined;
+      }
       ventana.remove();
     });
     document.body.append(ventana);
@@ -125,7 +140,16 @@ export function crearVistaTramo(
     }
     switch (lugar) {
       case 'mogan':
-        abrirMogan(contexto(progreso.mogan, (nuevo) => { progreso.mogan = nuevo; }));
+        abrirMogan(contexto(progreso.mogan, (nuevo) => { progreso.mogan = nuevo; }), captura => {
+          if (panel !== ventana || !ventana.open) return;
+          const fin = pescar(contenido, () => {
+            if (panel !== ventana || !ventana.open || finLance !== fin) return;
+            quitarCana();
+            captura();
+            contenido.querySelector('button')?.focus();
+          });
+          finLance = fin;
+        });
         break;
       case 'agaete':
         abrirAgaete(contexto(progreso.agaete, (nuevo) => { progreso.agaete = nuevo; }));

@@ -235,7 +235,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Playa de Mogán', x: -23, z: 1.6, texto: 'La arena dorada baja mansa hasta el agua, al abrigo del espigón.' },
       { nombre: 'Faro del espigón', x: 24.9, z: 12.2, texto: 'Desde la punta del espigón se ve todo el puerto, con sus arcos de buganvilla.' },
       { nombre: TRAMO.lonja, x: 7.3, z: 2.05, texto: TRAMO.destinos.mogan, tramo: 'encargo' },
-      { nombre: TRAMO.espigon, x: 24.9, z: 10.6, texto: TRAMO.espigon, tramo: 'espigon' },
+      { nombre: TRAMO.espigon, x: 25.48, z: 10.6, texto: TRAMO.espigon, tramo: 'espigon' },
     ],
   },
   // Gran Canaria, costa noroeste. Trazado sobre la ortofoto PNOA y girado para que el mar abierto quede
