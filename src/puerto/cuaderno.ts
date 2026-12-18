@@ -39,7 +39,10 @@ export function crearCuaderno(partida: Partida) {
       titulo.textContent = CUADERNO[tipo];
       contenido.replaceChildren();
       if (tipo === 'inventario') {
-        if (partida.inventario.length) lista(partida.inventario.map(nombreObjeto));
+        if (partida.inventario.length) lista(partida.inventario.map(id => {
+          const nota = CUADERNO.recuerdos[id];
+          return nota ? `${nombreObjeto(id)} · ${nota}` : nombreObjeto(id);
+        }));
         else {
           const p = document.createElement('p');
           p.textContent = CUADERNO.vacio;

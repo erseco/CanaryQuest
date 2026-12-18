@@ -167,11 +167,31 @@ export function alturaPaseo(x: number, z: number, pueblo: Pueblo = 'mogan'): num
   return canal === undefined ? 0 : 0.38 * Math.cos(((x - canal) * Math.PI) / 4.4);
 }
 
-export function sueloInterior(x: number, z: number) {
+/** Mesa a la derecha y muebles a la izquierda. Todo punto libre conecta con el pasillo x = 0. */
+export function plantaInterior(casa?: CasaPuerto) {
+  // Centro y dimensiones de la mesa, límite lateral y fondo del mueble de la izquierda.
+  switch (casa?.interior) {
+    case 'lonja': return { x: 2.64, z: -0.3, ancho: 1.8, fondo: 3.2, lado: -1.6, hasta: 0.9 };
+    case 'redes': return { x: 2.45, z: 0.32, ancho: 2.2, fondo: 1.45, lado: -1.8, hasta: 0.5 };
+    case 'alfareria': return { x: 2.45, z: -0.4, ancho: 1.95, fondo: 1.95, lado: -1.75, hasta: 0.6 };
+    case 'patio': return { x: 2.8, z: -1, ancho: 1.4, fondo: 1.6, lado: -1.5, hasta: 0.88 };
+    case 'cocina': return { x: 2.06, z: 0.42, ancho: 2.1, fondo: 1.3, lado: -1.65, hasta: 0.3 };
+    case 'reloj': return { x: 2.24, z: -1.24, ancho: 2.54, fondo: 1.26, lado: -1.75, hasta: 0.2 };
+    case 'marinero': return { x: 2.32, z: -0.18, ancho: 2.14, fondo: 1.32, lado: -1.82, hasta: 0.4 };
+    default: return { x: 2.75, z: -0.6, ancho: 1.5, fondo: 1.9, lado: -2.05, hasta: 0.12 };
+  }
+}
+
+export function sueloInterior(x: number, z: number, casa?: CasaPuerto) {
+  const m = plantaInterior(casa);
   return (
-    Math.abs(x) <= 3.65 &&
-    Math.abs(z) <= 2.8 &&
-    !(x > 1.8 && z > -1.7 && z < 0.6) &&
-    !(x < -2.1 && z < 0)
+    Math.abs(x) <= 3.65 && z >= -2.05 && z <= 2.8 &&
+    !(x > m.x - m.ancho / 2 - 0.25 && Math.abs(z - m.z) < m.fondo / 2 + 0.25) &&
+    !(x < m.lado && z < m.hasta)
   );
+}
+
+export function juntoALaMesa(x: number, z: number, casa: CasaPuerto) {
+  const m = plantaInterior(casa);
+  return x > m.x - m.ancho / 2 - 1.15 && Math.abs(z - m.z) < m.fondo / 2 + 0.8;
 }

@@ -5,6 +5,7 @@ import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
 import {
   alturaPaseo,
+  juntoALaMesa,
   camino,
   muelle,
   umbral,
@@ -90,7 +91,7 @@ export async function abrirPuerto(
     <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div></header>
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
@@ -108,7 +109,7 @@ export async function abrirPuerto(
   const tinteDia = new T.Color(cumbre ? 0xa2c2f0 : 0xffffff);
   const dia = new T.Color(cumbre ? '#bdd5ec' : '#efd6b9'),
     noche = new T.Color(cumbre ? '#070d1f' : '#344e70');
-  const cielo = new T.Color();
+  const cielo = new T.Color(), fondoInterior = new T.Color('#568787');
   escena.background = cielo;
   escena.fog = new T.Fog(cielo, plano.bruma?.[0] ?? (grande ? 44 : 26), plano.bruma?.[1] ?? (grande ? 150 : 68));
   const ambiente = new T.HemisphereLight(cumbre ? 0xe2edff : 0xffedd4, 0x8199ae, 1.5);
@@ -366,6 +367,7 @@ export async function abrirPuerto(
   const abort = new AbortController(),
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
+  const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let angulo = -0.36,
     distancia = escaparate ? 40 : 28.5,
     luz = 0,
@@ -418,9 +420,22 @@ export async function abrirPuerto(
     selector = root.querySelector('select')!;
   const pos = jugador.position;
   const lugares: { nombre: string; punto: PuntoPuerto; activar: () => void; gesto: Gesto }[] = [];
-  let anguloCalle=angulo;
+  let anguloCalle = angulo,
+    distanciaCalle = distancia;
+  const centroCalle = new T.Vector3();
   let giroRincon: number | undefined;
   const recoger = root.querySelector<HTMLButtonElement>('[data-accion="recoger"]')!;
+  const vecina = root.querySelector<HTMLButtonElement>('[data-accion="vecina"]')!;
+  function pedirConsejo() {
+    const oficio = casaActual?.oficio;
+    if (!oficio || dialogo.length || trabajo?.open) return;
+    ruta = [];
+    alLlegar = undefined;
+    quienHabla = OFICIOS[oficio].vecina;
+    dialogo = [OFICIOS[oficio].consejo];
+    refrescar();
+    accion.focus();
+  }
   function objetoDisponible() {
     const id = casaActual?.objeto;
     return id && datosPartida && !datosPartida.partida.inventario.includes(id) ? id : undefined;
@@ -460,23 +475,29 @@ export async function abrirPuerto(
     habitacion.decorar(casaActual, false);
     sol.shadow.needsUpdate = true;
     quienHabla = CUADERNO.guardado;
-    dialogo = [nombreObjeto(id)];
+    dialogo = [CUADERNO.recuerdos[id] ?? nombreObjeto(id)];
     refrescar();
     accion.focus();
   }
   function entrar(c: CasaPuerto) {
     if (c.llegar && !c.oficio) avisar?.('llegar', { poi: c.llegar });
     giroRincon = undefined;
+    centroCalle.copy(centro);
     centro.set(0, 0.75, 0);
-    anguloCalle=angulo;angulo=-0.18;
+    anguloCalle = angulo;
+    distanciaCalle = distancia;
+    angulo = -0.18;
+    distancia = 28.5;
     puntoRetorno = umbral(c);
     casaActual = c;
+    root.classList.add('interior');
+    encuadrar();
     habitacion.decorar(c, !!objetoDisponible());
     sol.shadow.needsUpdate = true;
     habitacion.grupo.visible = true;
     exterior.visible = false;
     selector.hidden = true;
-    root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!.hidden=true;
+    root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!.hidden = true;
     pos.set(0, 0, 2.25);
     nombre.textContent = c.nombre;
     teclas.clear();
@@ -485,17 +506,24 @@ export async function abrirPuerto(
     refrescar();
     // Quien recibe en la casa habla en cuanto se entra.
     if (c.anfitrion) hablar(c.anfitrion.npc);
+    else (recoger.hidden ? accion : recoger).focus({ preventScroll: true });
   }
   function volverCalle() {
-    angulo=anguloCalle;
+    angulo = anguloCalle;
+    distancia = distanciaCalle;
+    centro.copy(centroCalle);
     casaActual = undefined;
+    root.classList.remove('interior');
+    encuadrar();
     habitacion.grupo.visible = false;
     sol.shadow.needsUpdate = true;
     exterior.visible = true;
     selector.hidden = false;
-    root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!.hidden=false;
-    pos.set(puntoRetorno.x, 0, puntoRetorno.z);
+    root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!.hidden = false;
+    teclas.clear();
+    pos.set(puntoRetorno.x, alturaPaseo(puntoRetorno.x, puntoRetorno.z, pueblo), puntoRetorno.z);
     nombre.textContent = barrio.nombre;
+    accion.focus({ preventScroll: true });
     ruta = [];
     alLlegar = undefined;
     refrescar();
@@ -651,8 +679,11 @@ export async function abrirPuerto(
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
     recoger.hidden = (!id && !oficio) || !!dialogo.length;
+    vecina.hidden = !oficio || !!dialogo.length;
+    if (oficio) vecina.textContent = `${t.hablar} ${OFICIOS[oficio].vecina.split(',')[0]}`;
     if (oficio) recoger.textContent = (listo ? OFICIOS.practicar + ' · ' : '') + OFICIOS[oficio].titulo;
-    else if (id) recoger.textContent = `${CUADERNO.recoger} ${nombreObjeto(id)}`;
+    else if (id) recoger.textContent = `${CUADERNO.recuerdos[id] ? CUADERNO.ver : CUADERNO.recoger} · ${nombreObjeto(id)}`;
+    root.classList.toggle('leyendo', dialogo.length > 0);
     if (!dialogo.length) hablante = undefined;
     const enBocadillo = !!hablante;
     root.classList.toggle('dialogo-en-bocadillo', enBocadillo);
@@ -767,6 +798,9 @@ export async function abrirPuerto(
         case 'lugares':
           abrirLugares();
           break;
+        case 'vecina':
+          pedirConsejo();
+          break;
         case 'recoger':
           recogerObjeto();
           break;
@@ -794,9 +828,11 @@ export async function abrirPuerto(
           break;
         }
         case 'izq':
+          giroRincon = undefined;
           angulo -= Math.PI / 8;
           break;
         case 'der':
+          giroRincon = undefined;
           angulo += Math.PI / 8;
           break;
         case 'menos':
@@ -817,7 +853,7 @@ export async function abrirPuerto(
     arrastre = false;
   /** Distancia de la cámara, dentro de lo que permite el lugar. */
   function acercar(nueva: number) {
-    distancia = Math.min(grande ? 58 : 42, Math.max(16, nueva));
+    distancia = casaActual ? T.MathUtils.clamp(nueva, 21, 33) : T.MathUtils.clamp(nueva, 16, grande ? 58 : 42);
   }
   const dedos = new Map<number, { x: number; y: number }>();
   let pellizco: { separacion: number; distancia: number } | undefined;
@@ -872,11 +908,13 @@ export async function abrirPuerto(
     );
     const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
     if (casaActual) {
-      if (casaActual.oficio && ray.intersectObject(habitacion.mesa).length)
+      if (casaActual.oficio && ray.intersectObject(habitacion.vecino, true).length)
+        return { gesto: 'hablar', hacer: pedirConsejo };
+      if ((casaActual.oficio || objetoDisponible()) && ray.intersectObject(habitacion.mesa, true).length)
         return { gesto: 'usar', hacer: recogerObjeto };
       if (objetoDisponible() && ray.intersectObjects(habitacion.objeto.children).some(({ object }) => object.visible))
         return { gesto: 'usar', hacer: recogerObjeto };
-      if (!punto || !sueloInterior(punto.x, punto.z)) return { gesto: 'andar' };
+      if (!punto || !sueloInterior(punto.x, punto.z, casaActual)) return { gesto: 'andar' };
       const puerta = Math.abs(punto.x) < 0.85 && punto.z > 2.45;
       return {
         gesto: puerta ? 'salir' : 'andar',
@@ -940,7 +978,10 @@ export async function abrirPuerto(
         arrastre = true;
         canvas.style.cursor = 'grabbing';
       }
-      if (arrastre) angulo -= (e.clientX - ultimoX) * 0.007;
+      if (arrastre) {
+        giroRincon = undefined;
+        angulo -= (e.clientX - ultimoX) * 0.007;
+      }
       ultimoX = e.clientX;
     },
     opts,
@@ -971,7 +1012,9 @@ export async function abrirPuerto(
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
       teclas.add(e.code);
       if (!e.repeat && e.code === 'KeyE') {
-        if (!dialogo.length && casaActual?.oficio && pos.x > 0.5 && Math.abs(pos.z + 0.6) < 1.5) recogerObjeto();
+        if (!dialogo.length && casaActual && (casaActual.oficio || objetoDisponible()) &&
+          juntoALaMesa(pos.x, pos.z, casaActual)) recogerObjeto();
+        else if (!dialogo.length && casaActual?.oficio && pos.x < -1 && Math.abs(pos.z) < 1.3) pedirConsejo();
         else interactuar();
       }
     },
@@ -987,6 +1030,11 @@ export async function abrirPuerto(
     margenSuperiorBocadillo = cabecera.offsetTop + cabecera.offsetHeight + 12;
     margenInferiorBocadillo = pie.offsetTop - 12;
   }
+  function encuadrar() {
+    // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
+    camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78) : 1;
+    camara.updateProjectionMatrix();
+  }
   function tamano() {
     ancho = root.clientWidth;
     alto = root.clientHeight;
@@ -996,7 +1044,7 @@ export async function abrirPuerto(
     renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
-    camara.updateProjectionMatrix();
+    encuadrar();
     if (!bocadillo.hidden) medirBocadillo();
   }
   window.addEventListener('resize', tamano, opts);
@@ -1055,7 +1103,9 @@ export async function abrirPuerto(
     if (!dialogo.length && !trabajo?.open) {
       const h = pulsada('KeyD', 'ArrowRight') - pulsada('KeyA', 'ArrowLeft'),
         v = pulsada('KeyS', 'ArrowDown') - pulsada('KeyW', 'ArrowUp');
-      angulo += (pulsada('KeyR') - pulsada('KeyQ')) * dt * 1.4;
+      const rotar = pulsada('KeyR') - pulsada('KeyQ');
+      if (rotar || h || v) giroRincon = undefined;
+      angulo += rotar * dt * 1.4;
       if (h || v) {
         ruta = [];
         alLlegar = undefined;
@@ -1064,7 +1114,7 @@ export async function abrirPuerto(
         dz = -h * Math.sin(giro) + v * Math.cos(giro);
       }
       const libre = (x: number, z: number) =>
-        casaActual ? sueloInterior(x, z) : transitable(x, z, pueblo);
+        casaActual ? sueloInterior(x, z, casaActual) : transitable(x, z, pueblo);
       // Velocidad escalar con inercia: acelera y frena sin saltar de 0 a 3.8.
       const intencion = h || v || ruta.length;
       velocidad = T.MathUtils.damp(velocidad, intencion ? 3.8 : 0, 10, dt);
@@ -1120,8 +1170,10 @@ export async function abrirPuerto(
       b.rotation.z = 0.035 * Math.sin(tiempo + i);
       b.rotation.y = b.userData.rumbo ?? 1.15 + i * 0.55;
     });
-    fauna.actualizar(dt, tiempo);
-    actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
+    if (casaActual) {
+      if (!movimientoReducido.matches) habitacion.actualizar(tiempo);
+    } else fauna.actualizar(dt, tiempo);
+    if (!casaActual) actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
       if (dialogo.length > 0) return;
       ruta = [];
       alLlegar = undefined;
@@ -1136,7 +1188,8 @@ export async function abrirPuerto(
     cristal.emissiveIntensity = 0.2 + luz * 2.2;
     ambiente.intensity = 1.42 - luz * 1.05;
     sol.intensity = 2.45 - luz * 2.12;
-    cielo.copy(dia).lerp(noche, luz);
+    if (casaActual) cielo.copy(fondoInterior);
+    else cielo.copy(dia).lerp(noche, luz);
     (escena.fog as T.Fog).color.copy(cielo);
     aguaMaterial.uniforms.tiempo.value = tiempo;
     aguaMaterial.uniforms.oscuridad.value = luz;
@@ -1144,13 +1197,13 @@ export async function abrirPuerto(
       angulo = T.MathUtils.damp(angulo, giroRincon, 2.6, dt);
       if (Math.abs(giroRincon - angulo) < 0.005) giroRincon = undefined;
     }
-    if(casaActual)angulo=T.MathUtils.clamp(angulo,-0.85,0.85);
-    const radio = (casaActual ? distancia/3 : distancia) * (camara.aspect < 1 ? 1.13 : 1);
+    if (casaActual) angulo = T.MathUtils.clamp(angulo, -0.72, 0.72);
+    const radio = casaActual ? distancia * 0.39 : distancia * (camara.aspect < 1 ? 1.13 : 1);
     // En un lugar en cuesta la cámara va pegada al viajero y sube y baja con la calle.
     const cuesta = !casaActual && !!plano.cuesta;
     centro.x = T.MathUtils.damp(
       centro.x,
-      casaActual ? pos.x * 0.2 : cuesta ? pos.x : pos.x * (grande ? 0.86 : camara.aspect < 1 ? 0.78 : 0.5),
+      casaActual ? pos.x * (distancia < 26 ? 0.35 : 0.06) : cuesta ? pos.x : pos.x * (grande ? 0.86 : camara.aspect < 1 ? 0.78 : 0.5),
       5,
       dt,
     );
@@ -1257,13 +1310,15 @@ export async function abrirPuerto(
       cuaderno?.dialogo.remove();
       cancelAnimationFrame(animacion);
       abort.abort();
+      const geometrias = new Set<T.BufferGeometry>();
       const materiales = new Set<T.Material>();
       escena.traverse((obj) => {
         if (obj instanceof T.Mesh || obj instanceof T.Points) {
-          obj.geometry.dispose();
+          geometrias.add(obj.geometry);
           for (const m of [obj.material].flat()) materiales.add(m);
         }
       });
+      geometrias.forEach(g => g.dispose());
       materiales.forEach((m) => {
         if (m instanceof T.MeshStandardMaterial) m.map?.dispose();
         m.dispose();

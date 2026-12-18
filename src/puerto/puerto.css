@@ -390,3 +390,50 @@
 }
 .oficio [role="status"] { min-height: 2.9em; font-weight: 600; }
 .oficio button { touch-action: manipulation; }
+.puerto.interior::after {
+  background: radial-gradient(ellipse at center, transparent 40%, #062c3699 100%);
+}
+.puerto.interior aside,
+.puerto.interior article > small,
+.puerto button[hidden] { display: none; }
+.puerto.interior article {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 38dvh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.puerto.interior article h2, .puerto.interior article p {
+  margin: 0;
+  width: 100%;
+}
+.puerto.interior article button {
+  min-height: 44px;
+  padding-inline: 12px;
+}
+.puerto.interior article [data-accion="vecina"],
+.puerto.interior article [data-accion="accion"]:not(:first-of-type) {
+  color: #fff3d4;
+  border: 1px solid #e3c589;
+  background: #18434b;
+}
+@media (max-width: 700px), (max-height: 560px) {
+  .puerto.interior:not(.leyendo) article p { display: none; }
+  .puerto.interior article {
+    max-width: 100%;
+    padding: 8px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .puerto.interior article button { padding: 5px 9px; }
+  .puerto.interior .camara { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .puerto.interior footer { gap: 6px; justify-content: center; }
+  .puerto.interior .camara { margin: auto; }
+}
+@media (max-height: 500px) and (min-width: 641px) {
+  .puerto.interior article { max-width: min(39vw, 320px); }
+  .puerto.interior header { top: max(8px, env(safe-area-inset-top)); }
+}

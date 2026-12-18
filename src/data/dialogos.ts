@@ -490,16 +490,22 @@ export const CANTERAS = {
 
 export const OFICIOS = {
   lonja: {
+    vecina: 'Nina, de la lonja',
+    consejo: 'La primera palada de hielo va al fondo. Si echas todo el hielo al final, los filetes de abajo tardan más en enfriarse.',
     titulo: 'Preparar la caja',
     inicio: 'Ayuda a enfriar los filetes de la última descarga. Hay que poner hielo por debajo y por encima.',
     fin: 'Caja lista. Al repartir el hielo por las dos caras, el centro se enfría antes. Ya tienes hielo para Tomás.',
   },
   red: {
+    vecina: 'Mila, la redera',
+    consejo: 'En la vida real paso la lanzadera por las mallas. En este juego, deja la vuelta al nudo 1 para el final.',
     titulo: 'Remendar la red',
     inicio: 'Lleva la lanzadera por las líneas de puntos. Cose los tres rombos de un tirón y vuelve al 1 sin repetir hilo.',
     fin: 'Tres rombos de la misma medida y la red lista. Llévate la lanzadera de repuesto.',
   },
   barro: {
+    vecina: 'Inés, la alfarera',
+    consejo: 'De pequeña le hacía cuencos a mi hermano Tomás. Yo subía la pared con churros y él me mojaba las manos.',
     titulo: 'Modelar un cuenco',
     inicio: 'En este alfar trabajamos sin torno. Ajusta cada rollo de barro, o churro, al dibujo y únelo al anterior.',
     fin: 'Dejamos tu pieza a la sombra antes de alisarla y cocerla. Puedes llevarte un cuenco ya cocido.',
@@ -535,8 +541,18 @@ export const CUADERNO = {
   pendientes: 'Por descubrir',
   recoger: 'Recoger',
   guardado: 'Guardado en el inventario',
+  ver: 'Examinar',
+  recuerdos: {
+    'cuaderno-de-mareas': 'Los pescadores se guiaban por la Piedra Picúa para saber si había suficiente agua para descargar la pesca.',
+    'postal-del-canal': 'Una postal de Inés para su hermano Tomás. «Si ves la buganvilla desde el barco, ya te falta poco para llegar a casa».',
+    'foto-de-la-charca': 'En la antigua charca de la playa de Mogán se varaban las barcas. Al volver de faenar, los pescadores se reunían allí.',
+    'nota-de-salazon': 'Una fecha a lápiz, 1911. Aquel año se construyó en la playa una fábrica de salazón de pescado.',
+  } as Record<string, string>,
   objetos: {
     'cuaderno-de-mareas': 'Cuaderno de mareas',
+    'postal-del-canal': 'Postal del canal',
+    'foto-de-la-charca': 'Foto de la charca',
+    'nota-de-salazon': 'Apunte sobre la salazón',
     'lanzadera-de-redes': 'Lanzadera de redes',
     'cuenco-de-barro': 'Cuenco de barro',
     espada: 'Espada',

@@ -8,8 +8,10 @@
 - En la simulación sin WebGL pasaron la misión en orden, el trabajo por adelantado
   y una partida v1 a mitad del encargo. Se montaron 38 lugares y se entró y salió
   de 84 casas. Son pruebas de navegación y estado, pendientes de contraste visual.
-- Queda verificar en navegador con ratón, teclado y tacto. Revisar la mesa de la
-  lonja en vertical, el regreso al segundo canal y la partida guardada sin sonido.
+- Las siete primeras casas tienen plantas, objetos o talleres propios. Nina, Mila e
+  Inés dan pistas. Se probaron sus mesas y salidas con eventos de puntero en cuatro
+  formatos, incluida la lonja en vertical. Falta validar en navegador los controles
+  superpuestos, el regreso al segundo canal y el sonido silenciado.
 
 ## Próximos recorridos
 

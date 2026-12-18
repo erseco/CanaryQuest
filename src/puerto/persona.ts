@@ -1,7 +1,10 @@
 import * as T from 'three';
-export function persona(x: number, z: number, pastor: boolean) {
+import type { Oficio } from '../sistemas/OficiosMogan';
+
+export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'pescador') {
   const grupo = new T.Group(),
-    camisa = pastor ? '#c89860' : '#187d99';
+    camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448' }[oficio]
+      : pastor ? '#c89860' : '#187d99';
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 9),
     esfera = new T.IcosahedronGeometry(1, 0),
     caja = new T.BoxGeometry();
@@ -79,7 +82,17 @@ export function persona(x: number, z: number, pastor: boolean) {
   pieza(pecho, poste, camisa, 0, 0, 0, 0.49, 0.54, 0.37);
   pieza(cabeza, esfera, '#d5996a', 0, 0, 0, 0.22, 0.26, 0.21);
   pieza(cabeza, esfera, pastor ? '#d0a568' : '#513f33', 0, 0.2, -0.02, 0.23, 0.13, 0.22);
-  if (pastor) {
+  if (oficio) {
+    const tela = oficio === 'barro' ? '#f0cf91' : oficio === 'red' ? '#952f52' : '#18536c';
+    pieza(pecho, caja, tela, 0, -0.04, 0.17, 0.36, 0.48, 0.065);
+    pieza(pecho, caja, '#fff1be', 0, 0, 0.21, 0.36, 0.03, 0.02);
+    pieza(cabeza, poste, tela, 0, 0.18, 0, 0.48, 0.18, 0.48);
+    if (oficio === 'pescador') {
+      pieza(cabeza, poste, tela, 0, 0.12, 0.13, 0.49, 0.045, 0.38);
+      pieza(cabeza, esfera, '#af9e87', 0, -0.15, 0.09, 0.19, 0.14, 0.14);
+    } else pieza(cabeza, esfera, tela, 0, 0.12, -0.21, 0.14, 0.12, 0.14);
+    for (const lado of [-1, 1]) pieza(cabeza, esfera, '#342824', lado * 0.074, 0.04, 0.18, 0.025, 0.026, 0.025);
+  } else if (pastor) {
     pieza(cabeza, poste, '#cfa667', 0, 0.2, 0, 0.68, 0.07, 0.65);
     pieza(cuerpo, poste, '#805c42', 0.32, 0.65, 0.1, 0.045, 1.3, 0.045);
   } else {
