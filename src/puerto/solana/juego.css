@@ -1,0 +1,43 @@
+dialog.solana {
+  overflow: auto;
+  background: linear-gradient(#1b233d84, transparent 19%, transparent 76%, #032c38ce);
+}
+.solana header > div:last-child { display: flex; gap: .45rem; }
+.solana header small { color: #ffe294; }
+.solana .tablero { cursor: pointer; touch-action: none; min-height: 0; }
+.solana footer { width: 100%; }
+.solana footer p {
+  box-sizing: content-box;
+  width: min(calc(100% - 2rem), 32em);
+  min-height: 2.52em;
+  display: grid;
+  align-content: center;
+  background: #193653fa;
+}
+.solana footer small { text-shadow: 0 1px 3px #082849, 0 1px 5px #082849; }
+.solana .mandos { flex-wrap: wrap; }
+.solana .principal { min-width: 7rem; }
+@media (max-width: 650px), (max-height: 560px) {
+  .solana header { gap: .28rem; }
+  .solana footer p { min-height: 3.78em; }
+  .solana button, .solana .principal { min-width: 0; padding-inline: .5rem; }
+  .solana .mandos { gap: .34rem; }
+}
+@media (max-height: 560px) and (min-width: 510px) {
+  .diorama.solana[open] {
+    grid-template-columns: minmax(114px, 1fr) clamp(217px, 34vw, 325px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .28rem;
+    background: linear-gradient(to left, #10243dbf, transparent 55%);
+  }
+  .solana .tablero { grid-area: 1 / 1 / 3 / 2; }
+  .solana header { flex-direction: column-reverse; text-align: center; gap: .4rem; }
+  .solana footer { align-self: center; }
+  .solana footer small { display: none; }
+  .solana footer p { min-height: 0; max-height: 24dvh; overflow-y: auto; }
+  .solana .mandos button { min-width: 42%; }
+}
+@media (max-height: 360px) {
+  .solana h2 { font-size: 1rem; }
+  .solana p { margin-block: .2rem; }
+}

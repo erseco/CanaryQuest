@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
+import { LAGARTO, SOLANAS } from '../src/sistemas/Solana';
 import { PANUELO } from '../src/sistemas/Colada';
 import { CAMPANA, ORDENES } from '../src/sistemas/Correo';
 import { PIEZAS, POSTAL } from '../src/sistemas/Postal';
@@ -245,5 +246,21 @@ describe('Las dos coladas', () => {
     p.inventario.push('catalejo', PANUELO);
     SaveManager.guardar(p);
     expect(SaveManager.cargar()).toEqual({ ...p, puntadas: [1, 0, 2] });
+  });
+});
+
+describe('La maqueta del lagartario', () => {
+  it('retoma la siguiente piedra y reserva la última para el lagarto de madera', () => {
+    const p = SaveManager.nueva();
+    p.solana = 3;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+    p.solana = SOLANAS.length;
+    SaveManager.guardar(p);
+    delete p.solana;
+    expect(SaveManager.cargar()).toEqual(p);
+    p.inventario.push('peine-de-colmo', LAGARTO);
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual({ ...p, solana: SOLANAS.length });
   });
 });

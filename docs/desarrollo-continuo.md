@@ -39,7 +39,12 @@
   el lagar, las tuneras y la puerta baja. Tras corregir los muros y
   el giro hacia el valle se comprobaron 952.634 puntos de apoyo y
   428.544 posiciones de cámara. Se probaron ocho paradas y el recuerdo
-  al volver al título y cargar la partida.
+  al volver al título y cargar la partida. Desde el cristal se abre
+  «Un palmo de sol» con el botón o G. Gira los espejos, sigue las
+  huellas del lagarto de cuerda y alcanza la flor. E ayuda por pasos.
+  Se guarda cada llegada en `solana`. El juguete se recibe en la
+  cuarta. Se probaron las 340 posiciones de los espejos, 156.800
+  toques, 20 cierres y la reanudación después de tres visitas al título.
 - **El Tamaduste**. Calle Los Verodes, quiosco y tres escaleras hasta
   la tarima de El Río. Del trampolín a las gradas, la vista de la Cueva
   de los Barcos y la subida al enlace con La Caleta. Siete rincones.
@@ -168,7 +173,7 @@
 
 ## Prioridades
 
-- Convertir la observación tras el cristal y la visita guiada del tubo
-  de Guinea en actividades jugables. Revisar Valverde y Orchilla.
+- Hacer jugable el recorrido con guía por el tubo de Guinea. Revisar
+  Valverde y Orchilla. Cargar los juegos de los pueblos bajo demanda.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

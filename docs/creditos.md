@@ -1204,3 +1204,10 @@ espada del mando son dibujos originales del juego (GPL-3.0).
   en junio de 2025. El juego no incluye capturas ni datos gráficos de Google.
   Insignia, edificios, relieve, mobiliario, animales y animaciones de
   creación propia (GPL-3.0).
+
+- **Un palmo de sol**. La caja, los espejos, la flor y el juguete de cuerda
+  son una ficción del juego. Diseños, modelos y animaciones originales
+  (GPL-3.0). La observación del animal se hace tras el cristal.
+  La Enciclopedia Virtual de los Vertebrados Españoles detalla
+  [el uso de rocas y matorrales](https://www.vertebradosibericos.org/reptiles/comportamiento/galsimco.html)
+  y [la longitud de la cola y la forma de los ocelos](https://www.vertebradosibericos.org/reptiles/identificacion/galsimid.html).

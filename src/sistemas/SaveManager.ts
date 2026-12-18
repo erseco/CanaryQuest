@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { LAGARTO, SOLANAS, solesGuardados } from './Solana';
 import { OJALES, PANUELO, puntadasValidas } from './Colada';
 import { CAMPANA, ORDENES, ordenesCumplidas } from './Correo';
 import { PIEZAS, POSTAL, sellosValidos, type PiezaNaval } from './Postal';
@@ -45,6 +46,8 @@ export interface Partida {
   correo?: number;
   /** Orden de los charcos del pañuelo. El pozo es la meta final. */
   puntadas?: number[];
+  /** Lajas alcanzadas por el juguete de Guinea. */
+  solana?: number;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -96,6 +99,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.solana !== undefined || dato.inventario.includes(LAGARTO)) {
+        const n = dato.inventario.includes(LAGARTO) ? SOLANAS.length : solesGuardados(dato.solana);
+        if (n) dato.solana = n;
+        else delete dato.solana;
       }
       if (dato.puntadas !== undefined || dato.inventario.includes(PANUELO)) {
         const orden = puntadasValidas(dato.puntadas);
