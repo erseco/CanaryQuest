@@ -68,6 +68,13 @@
   movimiento reducido y 20 reaperturas. Se probaron por separado los
   40 toques de los ocho peldaños y la salida con E desde la alfombra.
   El paso lateral lleva al pescante.
+- **El correíllo**. En la sala, pulsa T o «Al telégrafo» para responder
+  a las órdenes del puente. En «Sin prisa» las señales van por turnos.
+  Cada tramo de la maniobra se guarda en `correo`. Tras el quinto,
+  el molinete suelta el ancla y llega la falúa. La campana queda en
+  la sala y en la mochila. Se puede pasar directamente al pescante.
+  Se probaron 15.984 partidas, cinco tamaños, 20 cierres y el regreso
+  desde la portada antes de fondear y después de descargar.
 - **El pescante**. La falúa se descarga en tres viajes. Con oleaje se
   calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
   Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,
@@ -130,8 +137,8 @@
 
 ## Prioridades
 
-- Dar vida al telégrafo de máquinas del hotel. Conectar las órdenes
-  con la maniobra de un correíllo frente a Las Puntas.
+- Interpretar las columnas curvas de La Maceta con un juego que conecte
+  el paseo, las tres piscinas y Los Lavaderos.
 - Ampliar El Golfo hacia el poblado de Guinea y el lagartario.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

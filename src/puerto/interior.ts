@@ -15,16 +15,19 @@ export { sueloInterior } from './paseo';
 export function crearInterior() {
   const grupo = new T.Group(), sala = new T.Group(), mesa = new T.Group(), objeto = new T.Group();
   const pendulo = new T.Group(), vecino = new T.Group();
-  const fotos = new T.Group(), vitrinas = new T.Group();
-  grupo.add(sala, mesa, objeto, pendulo, vecino, fotos, vitrinas);
+  const fotos = new T.Group(), vitrinas = new T.Group(), campana = new T.Group();
+  grupo.add(sala, mesa, objeto, pendulo, vecino, fotos, vitrinas, campana);
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
   let marcar: ReturnType<typeof salaNaval> | undefined;
   let cargar: ((n: number) => void) | undefined;
   let artesana: ReturnType<typeof persona> | undefined;
   return {
-    grupo, mesa, objeto, vecino, fotos, vitrinas,
-    matasellos(sellos: readonly PiezaNaval[]) { marcar?.(sellos); },
+    grupo, mesa, objeto, vecino, fotos, vitrinas, campana,
+    matasellos(sellos: readonly PiezaNaval[], recibida: boolean) {
+      marcar?.(sellos);
+      campana.visible = recibida;
+    },
     mudarse(n: number) { cargar?.(n); },
     exponer(tomas: Foto[]) { if (actual?.interior === 'buceo') revelar(fotos, tomas); },
     decorar(casa: CasaPuerto, disponible: boolean) {
@@ -41,7 +44,7 @@ export function crearInterior() {
         materiales.forEach(mat => mat.dispose());
         grupo.children.forEach(g => g.clear());
         actual = casa;
-        marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas) : undefined;
+        marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana) : undefined;
         cargar = marcar ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;

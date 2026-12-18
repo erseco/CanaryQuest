@@ -940,6 +940,18 @@ imaginarias. La visita se limita a la colección.
   El [intercambio de señales entre el puente y la sala de máquinas](https://ar.culture.ru/en/subject/mashinnyy-telegraf-sudovoy)
   se ilustra en una maqueta simplificada.
 
+### El correíllo y la palanca
+
+La maniobra de 1925 es una escena ficticia inspirada en los
+[tráficos de La Punta entre 1920 y 1934](https://www.gobiernodecanarias.org/boc/2018/238/016.html).
+El casco oscuro, el puente abierto y la chimenea mostaza se inspiran en el
+[vapor La Palma en sus primeros años, Puertos de Tenerife](https://www.puertosdetenerife.org/wp-content/uploads/2023/06/Correillo-La-Palma.pdf#page=1).
+La [cronología de la Fundación Correíllo La Palma](https://correillolapalma.com/es/cronologia)
+sitúa el encargo de los vapores de la serie. El buque del juego no se
+identifica con una escala concreta del Viera y Clavijo. El dial, la secuencia
+de órdenes, la maniobra, los modelos, la animación del remero y la campana
+sintetizada son creaciones originales de CanaryQuest (GPL-3.0).
+
 ### Piscinas de La Maceta
 
 Las tres plantas de los charcos, la Y que los separa, los escalones, los

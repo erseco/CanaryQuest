@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
+import { CAMPANA, ORDENES } from '../src/sistemas/Correo';
 import { PIEZAS, POSTAL } from '../src/sistemas/Postal';
 import { FLETES, MANIFIESTO } from '../src/sistemas/Pescante';
 import { AjustesStore } from '../src/sistemas/Ajustes';
@@ -208,5 +209,24 @@ describe('Postal de Puntagrande', () => {
     p.inventario.push('catalejo', POSTAL);
     SaveManager.guardar(p);
     expect(SaveManager.cargar()).toEqual({ ...p, sellos: PIEZAS });
+  });
+});
+
+
+describe('Sala de máquinas de La Punta', () => {
+  it('permite continuar desde el molinete sin adelantar la campana', () => {
+    const p = SaveManager.nueva();
+    p.correo = ORDENES.length;
+    p.fletes = 1;
+    p.sellos = ['telegrafo'];
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+    p.correo = 2.5;
+    SaveManager.guardar(p);
+    delete p.correo;
+    expect(SaveManager.cargar()).toEqual(p);
+    p.inventario.push(CAMPANA);
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual({ ...p, correo: ORDENES.length });
   });
 });

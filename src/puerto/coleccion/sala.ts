@@ -9,7 +9,7 @@ const hierro = '#21313f', cal = '#ffeac1', mar = '#238e98', rojo = '#ce4432';
 
 /** Sala imaginada a partir de la colección de Puntagrande. La pared de
  * matrículas, las lámparas y el pasamanos enmarcan las tres piezas. */
-export function salaNaval(sala: T.Group, mesa: T.Group, vitrinas: T.Group) {
+export function salaNaval(sala: T.Group, mesa: T.Group, vitrinas: T.Group, campana: T.Group) {
   const { pieza, bola, reunir } = tallerDePiezas();
   const poste = new T.CylinderGeometry(0.5, 0.5, 1, 16);
   const aro = new T.TorusGeometry(0.448, 0.052, 6, 28);
@@ -147,6 +147,16 @@ export function salaNaval(sala: T.Group, mesa: T.Group, vitrinas: T.Group) {
     mesa.add(m);
     return m;
   });
+  // Después de la maniobra, el recuerdo del juguete se posa en su soporte.
+  const cuerpo = new T.CylinderGeometry(0.134, 0.258, 0.321, 16);
+  pieza(nogal, -1.051, 1.361, -2.605, 0.073, 0.698, 0.075);
+  pieza(bronce, -1.051, 1.685, -2.407, 0.072, 0.073, 0.511);
+  pieza(oro, -1.051, 1.589, -2.186, 0.275, 0.206, 0.268, vidrio);
+  pieza(oro, -1.051, 1.447, -2.186, 1, 1, 1, cuerpo);
+  pieza('#ffca68', -1.051, 1.288, -2.186, 0.589, 0.068, 0.589, poste);
+  pieza(hierro, -1.051, 1.23, -2.186, 0.121, 0.141, 0.119, vidrio);
+  reunir(campana);
+  cuerpo.dispose();
   poste.dispose();
   aro.dispose();
   vidrio.dispose();

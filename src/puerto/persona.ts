@@ -163,6 +163,21 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   reunir(ojos);
   grupo.position.set(x, 0, z);
   const modelo = Object.assign(grupo, {
+    remar(fase: number, manos: T.Vector3[]) {
+      const estirar = Math.sin(fase), alzar = Math.cos(fase);
+      tronco.rotation.x = 0.073 + 0.366 * estirar;
+      cabeza.rotation.x = -tronco.rotation.x * 0.613;
+      for (let i = 0; i < 2; i++) {
+        const { muslo, rodilla, bota } = piernas[i];
+        muslo.rotation.x = -1.368;
+        rodilla.rotation.x = 0.881;
+        bota.rotation.x = 0.487;
+        const { brazo, codo } = brazos[i];
+        brazo.rotation.set(-0.783 - 0.66 * estirar - 0.263 * alzar - tronco.rotation.x, 0, (i ? 1 : -1) * 0.21);
+        codo.rotation.set(-0.916 + 0.817 * estirar, 0, 0);
+        codo.localToWorld(manos[i].set(0, -0.159, 0.012));
+      }
+    },
     pescar(mano: T.Vector3, tirar: number, recoger: number) {
       // La mano derecha marca el arranque de la caña. La otra gira junto al carrete.
       tronco.rotation.x = 0.055 - tirar * 0.21;

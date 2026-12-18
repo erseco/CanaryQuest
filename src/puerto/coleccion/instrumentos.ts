@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { tallerDePiezas } from '../piezas';
+import { PASO_MANDO } from '../../sistemas/Correo';
 import type { PiezaNaval } from '../../sistemas/Postal';
 
 const { sin, cos, PI } = Math;
@@ -171,7 +172,7 @@ export function telegrafo() {
   pieza(ebano, 0, base, 0.261, 1.108, 0.063, 1.108, tubo, mitad);
   pieza(crema, 0, base, 0.297, 1.049, 0.029, 1.049, tubo, mitad);
   for (let i = -3; i <= 3; i++) {
-    const a = i * 0.525;
+    const a = i * PASO_MANDO;
     pieza(i < 0 ? rojo : i ? verde : ebano, 0.399 * sin(a), base + 0.399 * cos(a), 0.317,
       0.184, 0.188, 0.019, undefined, 0, 0, -a);
     for (let j = 0; j < Math.max(1, Math.abs(i)); j++) {
@@ -191,7 +192,6 @@ export function telegrafo() {
   pieza(oro, 0, base + 0.093, -0.296, 0.225, 0.047, 0.044);
   for (const l of [-1, 1])
     pieza(oro, l * 0.084, base - 0.125, -0.296, 0.218, 0.052, 0.044, undefined, 0, 0, l * 0.535);
-  pulir();
   function indicador(largo: number, tono: string, z: number) {
     const pivote = new T.Group();
     pivote.position.set(0, base, z);
@@ -213,6 +213,7 @@ export function telegrafo() {
   }
   mango.pieza(ebano, 0, 0.684, 0, 0.149, 0.555, 0.139, tubo, mitad);
   mango.reunir(volante);
+  pulir();
   volante.position.set(0, base, 0);
   grupo.add(volante);
   return { grupo, orden, respuesta, volante };
@@ -222,7 +223,7 @@ export function instrumento(id: PiezaNaval) {
   if (id === 'arturo') return { grupo: buzo() };
   if (id === 'brujula') return brujula();
   const { grupo, orden, respuesta, volante } = telegrafo();
-  orden.rotation.z = volante.rotation.z = -1.05;
-  respuesta.rotation.z = 0.525;
+  orden.rotation.z = volante.rotation.z = -2 * PASO_MANDO;
+  respuesta.rotation.z = PASO_MANDO;
   return { grupo };
 }

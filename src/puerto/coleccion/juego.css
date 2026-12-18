@@ -37,3 +37,6 @@
 @media (max-width: 330px) {
   .coleccion .piezas button { padding-inline: .3rem; }
 }
+
+
+.coleccion .embarcar { margin-top: .48rem; }

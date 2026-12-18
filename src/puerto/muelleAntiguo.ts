@@ -4,13 +4,21 @@ import { tallerDePiezas } from './piezas';
 
 /** Mar pequeño, con facetas más claras en los bajos y una banda de
  * reflejos al poniente. La malla también se mece junto al muelle. */
-function aguaDeLaPunta(escena: T.Scene) {
+export function aguaDeLaPunta(escena: T.Scene, juntoAlMuelle = true) {
   const geo = new T.PlaneGeometry(90, 62, 92, 82);
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, 0, 10.1);
   const pos = geo.attributes.position;
   const colores: number[] = [];
   for (let i = 0; i < pos.count; i++) {
+    // La cámara ortográfica del correíllo también ve el primer plano
+    // en pantallas altas. Estirar solo la periferia mantiene la densidad
+    // de la malla junto al casco sin multiplicar el coste del oleaje.
+    if (!juntoAlMuelle) {
+      const px = pos.getX(i), pz = pos.getZ(i);
+      if (Math.abs(px) > 32) pos.setX(i, px + Math.sign(px) * (Math.abs(px) - 32) ** 2);
+      if (pz > 24) pos.setZ(i, pz + 0.52 * (pz - 24) ** 2);
+    }
     const x = pos.getX(i), z = pos.getZ(i);
     const onda = Math.cos(1.23 * z + 0.62 * x) * 0.36 + Math.sin(0.52 * z - 2.4 * x) * 0.15;
     const cerca = T.MathUtils.clamp((z + 10) / 10 + onda * 0.31, 0, 1);
@@ -34,7 +42,7 @@ function aguaDeLaPunta(escena: T.Scene) {
     pieza(z < -6 && Math.abs(x + 3.8) < 4 ? '#ffebaa' : '#9eeadb', x, 0.062, z,
       0.62 + 0.4 * Math.cos(5.1 * i), 0.033, 0.137, bola, 0, 0.16 * Math.sin(i));
   }
-  for (let i = 0; i < 52; i++) {
+  for (let i = 0; juntoAlMuelle && i < 52; i++) {
     const u = i * 0.618;
     const x = i < 20 ? 0.036 + Math.sin(u) * 0.25 : (i - 20) * 0.34;
     const z = i < 20 ? 3 - i * 0.45 : 3.11 + 0.18 * Math.sin(u);
@@ -91,7 +99,7 @@ export function muelleAntiguo(escena: T.Scene) {
   }
   pieza('#fbe5bd', 0, 0.67, 0, 2.18, 0.45, 0.92);
   for (let i = -4; i <= 4; i++) pieza('#334554', i * 0.227, 0.73, 0.468, 0.134, 0.16, 0.037);
-  pieza('#bb4d2e', 0.36, 1.2, 0, 0.42, 0.76, 0.42, cilindro, 0, 0, -0.1);
+  pieza('#eca13c', 0.36, 1.2, 0, 0.42, 0.76, 0.42, cilindro, 0, 0, -0.1);
   pieza('#373342', 0.39, 1.58, 0, 0.45, 0.2, 0.45, cilindro, 0, 0, -0.1);
   for (const x of [-1.4, 1.4]) {
     pieza(madera, x, 1.43, 0, 0.063, 1.95, 0.063);

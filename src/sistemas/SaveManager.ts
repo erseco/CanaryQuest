@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { CAMPANA, ORDENES, ordenesCumplidas } from './Correo';
 import { PIEZAS, POSTAL, sellosValidos, type PiezaNaval } from './Postal';
 import { contarCestos } from './Camion';
 import { contarCallaos } from './Bajamar';
@@ -39,6 +40,8 @@ export interface Partida {
   mudada?: number;
   /** Marcas de la postal, en cualquier orden. */
   sellos?: PiezaNaval[];
+  /** Tramos cumplidos antes de largar el ancla en La Punta. */
+  correo?: number;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -90,6 +93,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.correo !== undefined || dato.inventario.includes(CAMPANA)) {
+        const n = dato.inventario.includes(CAMPANA) ? ORDENES.length : ordenesCumplidas(dato.correo);
+        if (n) dato.correo = n;
+        else delete dato.correo;
       }
       if (dato.mudada !== undefined) {
         const cestos = contarCestos(dato.mudada);

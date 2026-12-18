@@ -18,6 +18,8 @@ import { prepararFaena } from './faena';
 import './diorama.css';
 import { CUADERNO_ORILLA } from '../sistemas/Bajamar';
 import { PIEZAS, POSTAL, type PiezaNaval } from '../sistemas/Postal';
+import { CAMPANA } from '../sistemas/Correo';
+import { abrirCorreo } from './correo/juego';
 import { abrirColeccion } from './coleccion/juego';
 import { abrirCamion } from './mudada/juego';
 import { CAMION } from '../sistemas/Camion';
@@ -43,7 +45,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { BAJAMAR, COLECCION, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -133,7 +135,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
@@ -509,6 +511,7 @@ export async function abrirPuerto(
   let giroRincon: number | undefined;
   let detalle: Rincon['detalle'];
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
+  const irAMaquinas = root.querySelector<HTMLButtonElement>('[data-accion="correo"]')!;
   const hacerPalanca = root.querySelector<HTMLButtonElement>('[data-accion="bajamar"]')!;
   const recoger = root.querySelector<HTMLButtonElement>('[data-accion="recoger"]')!;
   const vecina = root.querySelector<HTMLButtonElement>('[data-accion="vecina"]')!;
@@ -541,6 +544,7 @@ export async function abrirPuerto(
   const enBuceo = () => !!datosPartida && casaActual?.interior === 'buceo';
   const tieneAlbum = () => !!datosPartida?.partida.inventario.includes(ALBUM);
   const enColeccion = () => !!datosPartida && casaActual?.interior === 'coleccion';
+  const conCampana = () => !!datosPartida?.partida.inventario.includes(CAMPANA);
   const conPostal = () => !!datosPartida?.partida.inventario.includes(POSTAL);
   const enMudada = () => !!datosPartida && casaActual?.interior === 'mudada';
   const conCamion = () => !!datosPartida?.partida.inventario.includes(CAMION);
@@ -548,7 +552,7 @@ export async function abrirPuerto(
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => enColeccion() || (!!datosPartida && conVecina()) || !!objetoDisponible();
-  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion | typeof abrirColeccion> | undefined;
+  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion | typeof abrirColeccion | typeof abrirCorreo> | undefined;
   const tieneCuaderno = () => !!datosPartida?.partida.inventario.includes(CUADERNO_ORILLA);
   function jugarBajamar() {
     if (!datosPartida || trabajo?.open || !detalle?.laja || !dialogo.length) return;
@@ -588,6 +592,28 @@ export async function abrirPuerto(
     }, sonido);
     trabajo = maqueta.panel;
   }
+  function jugarCorreo() {
+    if (!datosPartida || !enColeccion() || trabajo?.open || dialogo.length) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    irAMaquinas.focus({ preventScroll: true });
+    maqueta = abrirCorreo(root, partida.correo ?? 0, conCampana(), (n, fin) => {
+      partida.correo = n;
+      if (fin && !conCampana()) {
+        partida.inventario.push(CAMPANA);
+        habitacion.matasellos(partida.sellos ?? [], true);
+        sol.shadow.needsUpdate = true;
+      }
+      guardar();
+      refrescar();
+    }, sonido, () => {
+      volverCalle();
+      visitar(lugares.findIndex(l => l.nombre === GOLFO.pescante));
+    }, salidaSilbo);
+    trabajo = maqueta.panel;
+  }
   function examinar(pieza?: PiezaNaval) {
     if (!datosPartida || trabajo?.open) return;
     teclas.clear();
@@ -597,12 +623,12 @@ export async function abrirPuerto(
     recoger.focus({ preventScroll: true });
     maqueta = abrirColeccion(root, partida.sellos ?? [], (hechos, fin) => {
       partida.sellos = hechos;
-      habitacion.matasellos(hechos);
+      habitacion.matasellos(hechos, conCampana());
       sol.shadow.needsUpdate = true;
       if (fin && !conPostal()) partida.inventario.push(POSTAL);
       guardar();
       refrescar();
-    }, sonido, pieza);
+    }, sonido, jugarCorreo, pieza);
     trabajo = maqueta.panel;
   }
   function jugarMudada() {
@@ -734,7 +760,7 @@ export async function abrirPuerto(
     root.classList.add('interior');
     encuadrar();
     habitacion.decorar(c, !!objetoDisponible());
-    if (enColeccion()) habitacion.matasellos(datosPartida?.partida.sellos ?? []);
+    if (enColeccion()) habitacion.matasellos(datosPartida?.partida.sellos ?? [], conCampana());
     if (enMudada()) habitacion.mudarse(datosPartida?.partida.mudada ?? 0);
     if (enBuceo()) habitacion.exponer(datosPartida?.partida.fotosub ?? []);
     sol.shadow.needsUpdate = true;
@@ -982,7 +1008,11 @@ export async function abrirPuerto(
     }
     recoger.hidden = !conMesa() || !!dialogo.length;
     vecina.hidden = !conVecina() || !!dialogo.length;
-    if (enColeccion()) recoger.textContent = conPostal() ? COLECCION.abrir : COLECCION.ver;
+    irAMaquinas.hidden = !enColeccion() || !!dialogo.length;
+    if (enColeccion()) {
+      recoger.textContent = conPostal() ? COLECCION.abrir : COLECCION.ver;
+      irAMaquinas.textContent = conCampana() ? CORREO.otra : datosPartida?.partida.correo ? CORREO.continuar : CORREO.jugar;
+    }
     if (enMudada()) {
       vecina.textContent = MUDADA.hablar;
       recoger.textContent = conCamion() ? MUDADA.repetir : datosPartida?.partida.mudada ? MUDADA.continuar : MUDADA.abrir;
@@ -1129,6 +1159,9 @@ export async function abrirPuerto(
     (e) => {
       const boton = (e.target as HTMLElement).closest('button')?.dataset.accion;
       switch (boton) {
+        case 'correo':
+          jugarCorreo();
+          break;
         case 'bajamar':
           jugarBajamar();
           break;
@@ -1269,6 +1302,8 @@ export async function abrirPuerto(
     if (casaActual) {
       const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
       if (enColeccion()) {
+        if (habitacion.campana.visible && ray.intersectObject(habitacion.campana, true).length)
+          return { gesto: 'usar', hacer: jugarCorreo };
         const vitrinas = habitacion.vitrinas.children;
         const toque = ray.intersectObjects(vitrinas, true)[0];
         if (toque) {
@@ -1397,6 +1432,11 @@ export async function abrirPuerto(
     (e) => {
       if (e.target === selector || escaparate || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!e.repeat && e.code === 'KeyT' && !irAMaquinas.hidden) {
+        e.preventDefault();
+        jugarCorreo();
+        return;
+      }
       if (!e.repeat && e.code === 'KeyB' && !hacerPalanca.hidden) {
         e.preventDefault();
         jugarBajamar();

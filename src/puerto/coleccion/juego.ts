@@ -1,5 +1,5 @@
 import type * as T from 'three';
-import { COLECCION as t } from '../../data/dialogos';
+import { COLECCION as t, CORREO } from '../../data/dialogos';
 import { PASO, PIEZAS, Postal, type PiezaNaval, type VistaNaval } from '../../sistemas/Postal';
 import { mostrarDiorama } from '../diorama';
 import { visorNaval } from './visor';
@@ -7,7 +7,7 @@ import './juego.css';
 
 export function abrirColeccion(
   puerto: HTMLElement, sellos: PiezaNaval[], guardar: (hechos: PiezaNaval[], fin: boolean) => void,
-  sonido: (fin: boolean) => void, seleccion?: PiezaNaval,
+  sonido: (fin: boolean) => void, alTelegrafo: () => void, seleccion?: PiezaNaval,
 ) {
   const panel = document.createElement('dialog');
   panel.className = 'diorama coleccion';
@@ -25,9 +25,11 @@ export function abrirColeccion(
         <button class="principal" aria-keyshortcuts="E"></button>
         <button class="der" aria-keyshortcuts="ArrowRight D" aria-label="${t.derecha}">→</button>
       </div>
+      <button class="embarcar" hidden>${CORREO.jugar}</button>
       <small>${t.ayuda}</small>
     </footer>`;
   const salir = panel.querySelector<HTMLButtonElement>('.salir')!;
+  const embarcar = panel.querySelector<HTMLButtonElement>('.embarcar')!;
   const piezas = panel.querySelectorAll<HTMLButtonElement>('.piezas button');
   const [izq, accion, der] = panel.querySelectorAll<HTMLButtonElement>('.mandos button');
   const zona = panel.querySelector<HTMLElement>('.vitrina')!;
@@ -70,6 +72,7 @@ export function abrirColeccion(
       });
     }
     piezas.forEach((boton, i) => boton.setAttribute('aria-pressed', String(vista === PIEZAS[i])));
+    embarcar.hidden = vista !== 'telegrafo' || !encontrada;
     izq.hidden = der.hidden = vista === 'postal';
     panel.classList.toggle('postal', vista === 'postal');
     panel.classList.toggle('alineada', !encontrada && alineada && vista !== 'postal');
@@ -97,6 +100,11 @@ export function abrirColeccion(
   accion.onclick = () => actuar('accion');
   izq.onclick = () => actuar(-1);
   der.onclick = () => actuar(1);
+  embarcar.onclick = () => {
+    if (!abierto() || embarcar.hidden) return;
+    cerrar();
+    alTelegrafo();
+  };
   salir.onclick = cerrar;
   panel.oncancel = e => { e.preventDefault(); cerrar(); };
   window.addEventListener('keydown', e => {
