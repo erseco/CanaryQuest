@@ -18,6 +18,8 @@ export function terreno(
   paso = 1.3,
   /** Color de cada faceta según dónde cae su centro; el material ha de llevar `vertexColors`. */
   tono?: (x: number, y: number, z: number) => T.Color,
+  /** Excavación bajo una superficie construida, por ejemplo el fondo de un vaso. */
+  excavar?: (x: number, z: number, y: number) => number,
 ): (x: number, z: number) => number {
   const suelos = PUEBLOS[pueblo].plano.suelos ?? [];
   const altura = (x: number, z: number): number => {
@@ -35,7 +37,8 @@ export function terreno(
     // Llano hasta casi un metro del borde, para que la lava no asome sobre la pista.
     const k = Math.min(1, Math.max(0, cerca - 0.9) / 3.5),
       suave = k * k * (3 - 2 * k);
-    return (camino - 0.1) * (1 - suave) + ladera(x, z) * suave;
+    const y = (camino - 0.1) * (1 - suave) + ladera(x, z) * suave;
+    return excavar ? excavar(x, z, y) : y;
   };
   const nx = Math.ceil((x1 - x0) / paso),
     nz = Math.ceil((z1 - z0) / paso),

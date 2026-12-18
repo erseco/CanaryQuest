@@ -2,6 +2,9 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
 import { terreno } from './terreno';
+import { lajasDeCosta } from './lajas';
+import { piscinas } from './piscinas';
+import { pleamar } from './pleamar';
 import {
   ACCESO,
   ALTA,
@@ -19,6 +22,7 @@ import {
   RAMAL,
   SENDA,
   VASOS,
+  vaciarVasos,
   type Paso,
   type Punto,
 } from './caleta-plano';
@@ -99,10 +103,6 @@ function ensanchar(contorno: Punto[], d: number): Punto[] {
     return [x + (nx / l) * largo, z + (nz / l) * largo];
   });
 }
-const centro = (contorno: Punto[]): Punto => [
-  contorno.reduce((s, [x]) => s + x, 0) / contorno.length,
-  contorno.reduce((s, [, z]) => s + z, 0) / contorno.length,
-];
 /** Losa horizontal con la forma del contorno, de `arriba` a `abajo`, con huecos opcionales. */
 function losaPlana(contorno: Punto[], arriba: number, abajo: number, huecos: Punto[][] = []) {
   const forma = new T.Shape(contorno.map(([x, z]) => new T.Vector2(x, -z)));
@@ -131,7 +131,6 @@ export function trazarCaleta(t: Taller): Sitio {
     return m;
   };
   const lava = tenido(basalto, '#4d4a4c'),
-    hormigon = tenido(cal, '#6b7179'),
     losas = tenido(cal, '#b4b8bd'),
     asfalto = tenido(cal, '#55524f'),
     muroBlanco = tenido(cal, '#ffffff'),
@@ -161,7 +160,7 @@ export function trazarCaleta(t: Taller): Sitio {
     }
     return y;
   };
-  const altura = terreno(t, 'la-caleta', [-62, -62, 62, 54], ladera, lava, 1.5);
+  const altura = terreno(t, 'la-caleta', [-62, -62, 62, 54], ladera, lava, 1.5, undefined, vaciarVasos);
   /** Altura más baja bajo un rectángulo: donde apoya una casa en la pendiente. */
   const apoyo = (x: number, z: number, w: number, d: number) =>
     Math.min(...[-0.5, 0.5].flatMap((i) => [-0.5, 0.5].map((j) => altura(x + i * w, z + j * d))), altura(x, z));
@@ -184,14 +183,15 @@ export function trazarCaleta(t: Taller): Sitio {
     [-7, 12.6], [-4.4, 10.75], [9.8, 10.75], [10.3, 12.4], [8.8, 15.2], [5.2, 18.8], [1.2, 21.2], [-3, 22.6],
     [-5.8, 23.2], [-7.2, 20.4], [-8.2, 15], [-8.2, 12.6],
   ];
-  for (const [contorno, y, material] of [
-    [solarium, ALTA, losas],
-    [vasoAlto, ALTA, hormigon],
-    [paseoOeste, BAJA, losas],
-    [plataformaBaja, BAJA, hormigon],
+  const lajas = lajasDeCosta();
+  for (const [contorno, y, huecos] of [
+    [solarium, ALTA, []],
+    [vasoAlto, ALTA, [VASOS[0]]],
+    [paseoOeste, BAJA, []],
+    [plataformaBaja, BAJA, VASOS.slice(1)],
   ] as const) {
-    const geo = losaPlana(contorno, y, fondo);
-    superficie(geo, material, 0, 0, 0, 1, 1, 1, 3);
+    const geo = losaPlana(contorno, y, fondo, [...huecos]);
+    superficie(geo, lajas, 0, 0, 0, 1, 1, 1, 4.28);
     geo.dispose();
   }
   // Muro de la rompiente: un pretil de hormigón corre por el borde de la plataforma baja que da al mar.
@@ -210,90 +210,9 @@ export function trazarCaleta(t: Taller): Sitio {
   for (let k = 0; k < 2; k++)
     pieza(caja, '#c9c3b7', -10.4, BAJA + ((ALTA - BAJA) * (2 - k)) / 3 - 0.1, 12.73 + k * 0.26, 4.4, 0.2, 0.27);
 
-  // --- Vasos: agua turquesa que se oscurece hacia el centro, bordillo claro y escalas de baño ---
+  const desbordar = pleamar(t.escena, plataformaBaja[5], plataformaBaja[6]);
   const reloj = { value: 0 };
-  // El reloj del agua y la espuma avanza con cualquier malla animada que llegue a dibujarse.
-  const latir = () => {
-    reloj.value = performance.now() / 1000;
-  };
-  const agua = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.12, emissive: '#0b5a63', emissiveIntensity: 0.25 });
-  agua.onBeforeCompile = (s) => {
-    s.uniforms.reloj = reloj;
-    s.vertexShader = 'varying vec3 vSitio;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvSitio = position;');
-    s.fragmentShader =
-      'varying vec3 vSitio;\nuniform float reloj;\n' +
-      s.fragmentShader.replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        vec2 q = vSitio.xz * 2.3;
-        float c = sin(q.x + sin(q.y * 1.3 + reloj * 0.9) + reloj * 0.6) * sin(q.y * 1.1 - sin(q.x * 0.8 - reloj * 0.7) - reloj * 0.5);
-        diffuseColor.rgb += vec3(0.2, 0.25, 0.23) * smoothstep(0.3, 0.95, c);`,
-      );
-  };
-  const somero = new T.Color('#86eef0'),
-    hondo = new T.Color('#1fb4dc');
-  VASOS.forEach((vaso, i) => {
-    const y = i ? BAJA : ALTA;
-    // Tres anillos: el borde claro, uno interior más hondo y el centro.
-    const [cx, cz] = centro(vaso);
-    const anillo = (k: number) => vaso.map(([x, z]) => [cx + (x - cx) * k, cz + (z - cz) * k]);
-    const fuera = anillo(1),
-      dentro = anillo(0.62);
-    const pos: number[] = [],
-      col: number[] = [];
-    const punto = ([x, z]: number[], color: T.Color) => {
-      pos.push(x, y + 0.03, z);
-      col.push(color.r, color.g, color.b);
-    };
-    const medio = somero.clone().lerp(hondo, 0.75);
-    vaso.forEach((_, j) => {
-      const k = (j + 1) % vaso.length;
-      for (const [p, c] of [
-        [fuera[j], somero],
-        [dentro[j], medio],
-        [fuera[k], somero],
-        [fuera[k], somero],
-        [dentro[j], medio],
-        [dentro[k], medio],
-        [dentro[j], medio],
-        [[cx, cz], hondo],
-        [dentro[k], medio],
-      ] as [number[], T.Color][])
-        punto(p, c);
-    });
-    const geo = new T.BufferGeometry();
-    geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-    geo.computeVertexNormals();
-    // Los triángulos pueden quedar con la cara hacia abajo según el sentido del contorno.
-    const normales = geo.attributes.normal;
-    for (let n = 0; n < normales.count; n++) normales.setXYZ(n, 0, 1, 0);
-    const lamina = superficie(geo, agua, 0, 0, 0, 1, 1, 1, 1);
-    lamina.castShadow = false;
-    lamina.onBeforeRender = latir;
-    geo.dispose();
-    const borde = losaPlana(ensanchar(vaso, 0.28), y + 0.09, y - 0.3, [vaso]);
-    superficie(borde, losas, 0, 0, 0, 1, 1, 1, 2);
-    borde.dispose();
-  });
-  agua.side = T.DoubleSide;
-  // Escalas de acero inoxidable: dos pasamanos que salen de la plataforma y se meten en el agua.
-  for (const [x, z, giro, y] of [
-    [1.0, 4.4, Math.PI / 2, ALTA],
-    [8.75, 8.2, -Math.PI / 2 - 0.3, ALTA],
-    [-3.78, 17.6, Math.PI / 2, BAJA],
-    [5.4, 11.9, -Math.PI / 2 - 0.5, BAJA],
-  ]) {
-    const fx = Math.sin(giro),
-      fz = Math.cos(giro);
-    for (const lado of [-0.24, 0.24]) {
-      const px = x - fz * lado,
-        pz = z + fx * lado;
-      pieza(poste, '#cfd6d8', px - fx * 0.15, y + 0.45, pz - fz * 0.15, 0.05, 0.9, 0.05);
-      pieza(poste, '#cfd6d8', px + fx * 0.1, y + 0.9, pz + fz * 0.1, 0.05, 0.5, 0.05, 0, giro - Math.PI / 2, Math.PI / 2);
-      pieza(poste, '#cfd6d8', px + fx * 0.36, y + 0.55, pz + fz * 0.36, 0.05, 0.72, 0.05);
-    }
-  }
+  piscinas(t, reloj, losaPlana, ensanchar);
   // Escalera al mar al pie del paseo del oeste, con pasamanos hasta el agua.
   for (let k = 0; k < 7; k++) pieza(caja, '#a19d96', -6.9, BAJA - 0.16 * (k + 1) - 0.4, 23.45 + k * 0.34, 1.4, 0.8, 0.36);
   for (const dx of [-0.72, 0.72]) {
@@ -308,7 +227,13 @@ export function trazarCaleta(t: Taller): Sitio {
     [-1.6, 20.2, '#d8453b', 0.6],
     [4.2, 16.6, '#f2f1ec', -0.2],
   ] as const)
-    pieza(caja, color, x, (z > 10.8 ? BAJA : ALTA) + 0.02, z, 0.7, 0.02, 1.5, 0, giro);
+  {
+    const y = z > 10.8 ? BAJA : ALTA;
+    pieza(caja, color, x, y + 0.019, z, 0.718, 0.029, 1.52, 0, giro);
+    for (const d of [-0.66, -0.5, 0.5, 0.66])
+      pieza(caja, Math.abs(d) > 0.6 ? '#fff1c1' : '#1f777f', x + Math.sin(giro) * d, y + 0.039,
+        z + Math.cos(giro) * d, 0.723, 0.013, 0.079, 0, giro);
+  }
   // Duchas de agua dulce en los accesos.
   for (const [x, z, y] of [
     [-8.6, 1.6, ALTA],
@@ -661,7 +586,7 @@ export function trazarCaleta(t: Taller): Sitio {
     if (i % 4 === 0) cardon(x, y, z, 0.9 + azar() * 0.8);
     else tabaiba(x, y, z, 0.3 + azar() * 0.25);
   }
-  const espuma = new T.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, roughness: 1, depthWrite: false });
+  const espuma = new T.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.52, roughness: 1, depthWrite: false });
   espuma.onBeforeCompile = (s) => {
     s.uniforms.reloj = reloj;
     s.vertexShader =
@@ -678,7 +603,7 @@ export function trazarCaleta(t: Taller): Sitio {
   const blancas: T.BufferGeometry[] = [];
   const mancha = (x: number, z: number, r: number) => {
     const g = esfera.clone();
-    g.scale(r, 0.12, r * 0.6);
+    g.scale(r * 0.62, 0.086, r * 0.34);
     g.rotateY(azar() * Math.PI);
     g.translate(x, -0.74, z);
     blancas.push(g);
@@ -703,7 +628,6 @@ export function trazarCaleta(t: Taller): Sitio {
   for (const g of blancas) g.dispose();
   const rompiente = superficie(olas, espuma, 0, 0, 0, 1, 1, 1, 1);
   rompiente.castShadow = rompiente.receiveShadow = false;
-  rompiente.onBeforeRender = latir;
   olas.dispose();
 
   // Un pesquero faenando frente a la costa, un velero lejos y una falúa hacia el este.
@@ -714,5 +638,9 @@ export function trazarCaleta(t: Taller): Sitio {
       [2, 38, 27],
     ],
     enSeco: [],
+    actualizar(dt, _tiempo, pos, _dialogo, _hablar, reducir) {
+      if (!reducir) reloj.value += dt;
+      desbordar(reloj.value, reducir, Math.hypot(pos.x - 7, pos.z - 17));
+    },
   };
 }

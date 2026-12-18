@@ -142,19 +142,25 @@ export const SUELOS: Suelo[] = [
   llano(43, 4, 53, 6.4, 3.25), // plaza al final del camino de la barandilla
 ];
 
-/** Franjas que tapan el agua de un vaso: tiras horizontales metidas un poco dentro del borde. */
-function franjas(vaso: Punto[], alto = 0.4): Rect[] {
+/** Cada horizontal corta un solo tramo de agua en estos tres vasos.
+ * Incluye los extremos de cada arista dentro de la franja, también en
+ * los vértices. Tomar solo la sección central dejaba pisar las esquinas. */
+function franjas(vaso: Punto[]): Rect[] {
   const zs = vaso.map(([, z]) => z);
   const rects: Rect[] = [];
-  for (let z = Math.min(...zs); z < Math.max(...zs); z += alto) {
-    const medio = z + alto / 2;
-    const cortes = vaso
-      .flatMap(([x0, z0], i) => {
-        const [x1, z1] = vaso[(i + 1) % vaso.length];
-        return z0 <= medio !== z1 <= medio ? [x0 + ((medio - z0) / (z1 - z0)) * (x1 - x0)] : [];
-      })
-      .sort((a, b) => a - b);
-    for (let i = 0; i + 1 < cortes.length; i += 2) rects.push([cortes[i] + 0.08, z, cortes[i + 1] - 0.08, z + alto]);
+  const fin = Math.max(...zs), paso = 0.21, borde = 0.065;
+  for (let z = Math.min(...zs); z < fin; z += paso) {
+    const hasta = Math.min(z + paso, fin);
+    let oeste = Infinity, este = -Infinity;
+    vaso.forEach(([x0, z0], i) => {
+      const [x1, z1] = vaso[(i + 1) % vaso.length];
+      if (Math.max(z0, z1) < z || Math.min(z0, z1) > hasta) return;
+      const corte = (h: number) => x0 + Math.min(1, Math.max(0, (h - z0) / (z1 - z0))) * (x1 - x0);
+      const a = z0 === z1 ? x0 : corte(z), b = z0 === z1 ? x1 : corte(hasta);
+      oeste = Math.min(oeste, a, b);
+      este = Math.max(este, a, b);
+    });
+    rects.push([oeste - borde, z - borde, este + borde, hasta + borde]);
   }
   return rects;
 }
@@ -164,3 +170,19 @@ export const VALLAS: Rect[] = [
   ...JARDINERAS.map(([x, z, r]): Rect => [x - r + 0.1, z - r + 0.1, x + r - 0.1, z + r - 0.1]),
   ...APARCADOS.map(([x, z]): Rect => [x - 0.5, z - 1, x + 0.5, z + 1]),
 ];
+
+/** Debajo de las losas se retira la lava. Un margen para las caras de la
+ * retícula evita que reaparezca entre los peldaños y la lámina de agua. */
+export function vaciarVasos(x: number, z: number, y: number) {
+  if (x >= -1.15 && x <= 10.36 && z >= -0.22 && z <= 12.1) return Math.min(y, -0.61);
+  if (x >= -5.57 && x <= 7 && z >= 9.16 && z <= 20.86) return Math.min(y, -0.69);
+  return y;
+}
+
+/** Dos golpes de ola de distinta intensidad separados por una breve resaca.
+ * El oleaje es ambiental, no simula la tabla local de mareas. */
+export function pulsoCaleta(t: number) {
+  const fase = ((t % 12) + 12) % 12;
+  const cresta = (p: number, d: number) => p <= 0 || p >= d ? 0 : Math.sin(Math.PI * p / d) ** 2;
+  return cresta(fase - 1, 2.82) + 0.6 * cresta(fase - 5.38, 2.4);
+}

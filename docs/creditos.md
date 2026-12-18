@@ -872,3 +872,16 @@ Fuentes sobre el relieve lateral y las dos caras del queso majorero en la
 y la [guía del Consejo Regulador, p. 7](https://quesomajorero.es/wp-content/uploads/2022/12/GUIA_QUESOS_FUERTEV_digital-1.pdf#page=7).
 Contexto de la villa en el [plan especial de Betancuria](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/Beta/PEPCH/TIP/pepch_bet_mo01.pdf#page=25)
 y el [folleto del Cabildo, p. 15](https://www.cabildofuer.es/documentos/Patrimonio_cultural/recursos_documentales/folleto_municipio_betancuria.pdf#page=15).
+
+## Piscinas de La Caleta, El Hierro
+
+Sobre el plano de PNOA ya presente en el proyecto se modelaron los vasos,
+los escalones, las escalas metálicas, la piedra de las terrazas, las
+cáusticas y el desborde. Son obras originales de CanaryQuest (GPL-3.0).
+El ritmo de las olas y las profundidades se adaptaron al juego.
+Se consultaron como referencia visual [Google Maps](https://www.google.com/maps/@27.80061,-17.8874952,95m/data=!3m1!1e3),
+[Street View desde El Horno](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8007961,-17.8879363&heading=208&pitch=-25)
+y el [panorama de Felipe Lorenzo en el solárium](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8007605,-17.8874642&heading=230&pitch=-8).
+No se incluyen imágenes de Google en el juego. Información del
+[Cabildo sobre las piscinas](https://elhierro.travel/piscinas-naturales/el-hierro/piscinas-de-la-caleta/)
+y del [Ayuntamiento de Valverde sobre las mejoras del recinto](https://aytovalverde.org/ayuntamiento-valverde-renueva-mejora-las-piscinas-la-caleta-entorno/).

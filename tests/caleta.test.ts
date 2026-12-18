@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import { Group } from 'three';
+import { transitable } from '../src/puerto/paseo';
+import { pulsoCaleta, VASOS } from '../src/puerto/sitios/caleta-plano';
+import { pleamar } from '../src/puerto/sitios/pleamar';
+
+describe('Piscinas de La Caleta', () => {
+  it('cubre los vértices y las aristas oblicuas de los tres vasos', () => {
+    const fallos: number[][] = [];
+    VASOS.forEach((v, n) => v.forEach(([x, z], i) => {
+      const [x2, z2] = v[(i + 1) % v.length];
+      for (let k = 0; k <= 60; k++) {
+        const a = x + (x2 - x) * k / 60, b = z + (z2 - z) * k / 60;
+        if (transitable(a, b, 'la-caleta')) fallos.push([n, a, b]);
+      }
+    }));
+    expect(fallos).toEqual([]);
+  });
+
+  it('deja libre el camino entre el pretil y los vasos a ambas alturas', () => {
+    for (const [x, z] of [[6.2, 10.5], [5.6, 15.6], [9.1, 8.5], [-4.1, 17.5], [3, 10]]) {
+      expect(transitable(x, z, 'la-caleta')).toBe(true);
+    }
+  });
+
+  it('da dos golpes de ola diferentes, con resaca y sin saltos al repetir', () => {
+    expect(pulsoCaleta(2.41)).toBeCloseTo(1);
+    expect(pulsoCaleta(6.58)).toBeCloseTo(0.6);
+    for (const t of [0, 1, 3.9, 5.38, 8, 11.99, 12]) expect(pulsoCaleta(t)).toBe(0);
+    for (let t = -7; t < 13; t += 0.07) expect(pulsoCaleta(t + 12)).toBeCloseTo(pulsoCaleta(t), 9);
+  });
+
+  it('apaga el desborde al reducir el movimiento o alejarse del pretil', () => {
+    const escena = new Group();
+    const romper = pleamar(escena, [9, 11], [5, 15]);
+    const cresta = escena.children[0];
+    romper(2.41, false, 4);
+    expect(cresta.visible).toBe(true);
+    romper(2.41, true, 4);
+    expect(cresta.visible).toBe(false);
+    romper(2.41, false, 48);
+    expect(cresta.visible).toBe(false);
+    romper(6.58, false, 4);
+    expect(cresta.visible).toBe(true);
+    romper(9, false, 4);
+    expect(cresta.visible).toBe(false);
+  });
+});

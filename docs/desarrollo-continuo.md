@@ -21,6 +21,10 @@
   permite enrollar la pleita, orientar la pinta y marcar ambas caras.
   Se guardan los rombos y las fases en `pleita` y un único calco en el
   inventario. Se conserva el acceso al Camino del malpaís.
+- **La Caleta**. Los tres vasos tienen fondo, escalas y reflejos junto
+  al empedrado del solárium. Dos golpes de ola rompen en el pretil, salvo
+  con movimiento reducido. Se verificaron 881 puntos mediante rayos y se
+  protegieron las aristas donde el viajero podía pisar el agua.
 
 ## Navegación, costa y comprobaciones
 
@@ -43,6 +47,7 @@
 
 ## Prioridades
 
-- Contrastar La Caleta y La Restinga con el entorno real y ampliar El Hierro.
+- Afinar el paseo alto de La Caleta y el perfil del puerto de La Restinga.
+  Ampliar El Hierro después del contraste con el terreno real.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.
