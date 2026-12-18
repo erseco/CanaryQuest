@@ -894,6 +894,18 @@ export const FOTOSUB = {
 };
 
 export const CALETA = {
+  grabados: {
+    nombre: 'Camino de la costa',
+    texto: 'Los bimbaches grabaron signos en el basalto de La Caleta. Muchos se agrupan en líneas verticales. Son parte de la escritura líbico-bereber.',
+  },
+  curva: {
+    nombre: 'Curva de la barandilla',
+    texto: 'Sigue la línea blanca sobre la lava. Hacia la caseta redonda te lleva a las piscinas. Cuesta arriba, vuelve a las casas.',
+  },
+  mar: {
+    nombre: 'Escalera al mar',
+    texto: 'El pasamanos se pierde en el Atlántico. ¿Ves cómo la espuma rodea el último escalón?',
+  },
   horno: {
     nombre: 'Calle El Horno',
     texto: 'Mira hacia el mar desde la baranda. ¿Distingues los tres vasos a dos alturas? Sigue la acera cuesta abajo y baja por la escalera hasta las cuatro jardineras.',

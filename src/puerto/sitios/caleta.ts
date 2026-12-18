@@ -152,7 +152,7 @@ export function trazarCaleta(t: Taller): Sitio {
     [-12.6, 12.6],
   ];
   const vasoAlto: Punto[] = [
-    [-1.2, -0.7], [1, -0.8], [4.6, -1], [6.8, 0], [8.3, 1.6], [9.4, 3], [9.4, 6.2], [13.6, 6.2], [15.4, 6.6],
+    [-1.2, -0.7], [1, -0.8], [4.6, -1], [6.8, 0], [8.3, 1.6], [9.54, 2.972], [9.54, 6.182], [13.6, 6.2], [15.4, 6.6],
     [15.4, 10.3], [11.6, 10.75], [-1.2, 10.75],
   ];
   const paseoOeste: Punto[] = [
@@ -180,13 +180,9 @@ export function trazarCaleta(t: Taller): Sitio {
       [bx, bz] = plataformaBaja[i + 1];
     pieza(caja, '#9b978f', (ax + bx) / 2, BAJA + 0.12, (az + bz) / 2, 0.3, 0.24, Math.hypot(bx - ax, bz - az) + 0.3, 0, Math.atan2(bx - ax, bz - az));
   }
-  // Gradas entre las dos plataformas, salvo donde asoma el vaso pequeño.
-  for (const [x0, x1] of [
-    [-4.4, 1.4],
-    [5.8, 9.8],
-  ])
-    for (let k = 0; k < 2; k++)
-      pieza(caja, '#a19d96', (x0 + x1) / 2, BAJA + ((ALTA - BAJA) * (2 - k)) / 3 - 0.1, 10.88 + k * 0.26, x1 - x0, 0.2, 0.27);
+  // Dos huellas cortas antes del borde del vaso infantil.
+  for (let k = 0; k < 2; k++)
+    pieza(caja, '#a19d96', 2.7, BAJA + ((ALTA - BAJA) * (2 - k)) / 3 - 0.1, 10.825 + k * 0.149, 14.32, 0.2, 0.156);
   for (let k = 0; k < 2; k++)
     pieza(caja, '#c9c3b7', -10.4, BAJA + ((ALTA - BAJA) * (2 - k)) / 3 - 0.1, 12.73 + k * 0.26, 4.4, 0.2, 0.27);
 
@@ -202,7 +198,7 @@ export function trazarCaleta(t: Taller): Sitio {
   // Toallas de los bañistas sobre la plataforma.
   for (const [x, z, color, giro] of [
     [0.2, 9.6, '#d8453b', 0.3],
-    [1.9, 10.2, '#f0c84a', 0.1],
+    [1.9, 9.462, '#f0c84a', 0.1],
     [6.6, 13.5, '#3d7fc4', -0.4],
     [-1.6, 20.2, '#d8453b', 0.6],
     [4.2, 16.6, '#f2f1ec', -0.2],
@@ -307,8 +303,8 @@ export function trazarCaleta(t: Taller): Sitio {
     pieza(caja, puerta ? '#3f6f8f' : '#2f5f7f', px, ALTA + (puerta ? 0.6 : 0.85), pz, 0.08, puerta ? 1.2 : 0.55, puerta ? 0.75 : 0.6, 0, -a);
     if (!puerta) ventanas.push([px, ALTA + 0.85, pz, 0.1, 0.4, 0.4]);
   }
-  pieza(caja, '#9a958e', 11.6, MIRADOR - 0.06, 1.8, 1.2, 0.12, 1.8); // pasarela
-  for (const lado of [-1, 1]) pieza(caja, blanco, 11.6 + lado * 0.62, MIRADOR + 0.25, 1.8, 0.1, 0.5, 1.8);
+  pieza(caja, '#9a958e', 11.6, MIRADOR - 0.06, 1.389, 1.374, 0.12, 2.691); // pasarela
+  for (const lado of [-1, 1]) pieza(caja, blanco, 11.6 + lado * 0.62, MIRADOR + 0.25, 1.794, 0.1, 0.5, 1.198);
   // Escalera de hormigón con pasamanos, de la senda a la plataforma.
   for (let k = 0; k < 16; k++) {
     const z0 = 0.8 + (k * 7.8) / 16,
@@ -316,8 +312,8 @@ export function trazarCaleta(t: Taller): Sitio {
     pieza(caja, '#b3aea5', 14.5, (y + fondo) / 2, z0 + 0.25, 1.8, y - fondo, 0.5);
   }
   for (const x of [13.55, 15.45]) {
-    pieza(caja, blanco, x, 1.9, 4.7, 0.1, 0.1, 8.1, Math.atan2(1.65, 7.8));
-    for (let k = 0; k <= 4; k++) pieza(poste, blanco, x, 2.2 - k * 0.41, 1 + k * 1.9, 0.06, 0.8, 0.06);
+    pieza(caja, blanco, x, 2.104, 4.794, 0.1, 0.1, 7.03, Math.atan2(1.65, 7.8));
+    for (let k = 0; k <= 4; k++) pieza(poste, blanco, x, 2.471 - k * 0.356, 1.412 + k * 1.68, 0.061, 0.776, 0.061);
   }
   torre.dispose();
 
@@ -370,7 +366,7 @@ export function trazarCaleta(t: Taller): Sitio {
   solarPedregoso(t, horno, altura);
   // El ramal se funde con la diagonal. Enterrar la esquina alta
   // que antes sobresalía por encima del carril de bajada.
-  cinta([[16, -19.5, 4.449], ...RAMAL.slice(1)], 2, asfalto);
+  cinta([[16, -19.5, 4.468], ...RAMAL.slice(1, -1), [21.781, -2.247, 3.066]], 1.91, asfalto);
   cinta(CALLE_ESTE, 1.5, asfalto);
   // Muretes blancos a los dos lados de la serpentina, como en la ortofoto, abiertos en los cruces.
   const cruces: Punto[] = [[16.5, -19.5], [18, -21.5], [14, -18.6]];
@@ -379,7 +375,7 @@ export function trazarCaleta(t: Taller): Sitio {
     pretil(tramo, 2.4, 1, 0.5, '#f4f0e6', [...cruces, [-19, 7], [-20.72, 8.53]]);
   }
   pretil(CALLE_ESTE, 1.6, -1, 0.15, '#e4ded3');
-  pretil(CALLE_ESTE, 1.6, 1, 0.15, '#e4ded3');
+  pretil(CALLE_ESTE.slice(0, 3), 1.6, 1, 0.15, '#e4ded3', [[21.75, -1.18]]);
   // Raya discontinua en el eje de la carretera del pueblo.
   via.forEach((p, i) => {
     if (i % 3 === 0 && p.z < -19.6 && p.x > 15) pieza(caja, '#f1eee6', p.x, p.y + 0.07, p.z, 0.08, 0.02, 0.9, 0, Math.atan2(p.dx, p.dz));
@@ -420,7 +416,8 @@ export function trazarCaleta(t: Taller): Sitio {
   for (const [x, z] of APARCADOS) coche(x, z, 0, 1.9);
   coche(-41.6, -3.6, 0.5);
   coche(21.3, -29, 0.3);
-  coche(34, 0.2, Math.PI / 2 + 0.2);
+  pieza(caja, '#646970', 34, 2.979, -0.622, 3.28, 0.288, 1.664, 0, -0.207);
+  coche(34, -0.72, Math.PI / 2 - 0.207, 3.14);
   // Aparcamiento y escalinata al solárium.
   pieza(caja, '#646970', -18.75, 1.819, 8.61, 5.63, 0.164, 2.89);
   pieza(caja, '#d7c4a4', -17.5, 1.82, 6.431, 2.376, 0.282, 2.276, Math.atan2(0.135, 2.05));
@@ -429,28 +426,32 @@ export function trazarCaleta(t: Taller): Sitio {
   for (let k = 0; k < 8; k++) {
     const x = -16 + (k + 0.5) * (3.4 / 8),
       y = 1.9 + (ALTA - 1.9) * ((k + 0.5) / 8);
-    pieza(caja, '#c9c3b7', x, (y + fondo) / 2, 8.6, 3.4 / 8 + 0.02, y - fondo, 2.4);
+    pieza(caja, '#c9c3b7', x, (y + fondo) / 2, 8.6, 3.4 / 8 + 0.02, y - fondo, 2.468);
   }
   for (const z of [7.35, 9.85]) pieza(caja, blanco, -14.3, 1.6, z, 3.4, 0.08, 0.08, 0, 0, -Math.atan2(1.35, 3.4));
 
   // --- Senda del mirador, paseo de la orilla y camino de la barandilla blanca ---
-  cinta(ACCESO, 0.75, losas, 0.04, 3);
-  cinta(ORILLA, 0.8, losas, 0.04, 3);
-  cinta(SENDA, 0.75, losas, 0.04, 3);
-  pieza(caja, '#d8d2c6', 48, 3.22, 5.2, 10, 0.12, 2.4); // plaza
-  // Barandilla del lado del mar: pilares blancos y pasamanos.
-  for (const camino of [SENDA, ORILLA.slice(2)]) {
-    const puntos = muestrear(camino, 0.9);
-    for (let i = 1; i < puntos.length; i++) {
-      const a = puntos[i - 1],
-        b = puntos[i];
-      const [ax, az] = [a.x + a.dz * 0.82, a.z - a.dx * 0.82],
-        [bx, bz] = [b.x + b.dz * 0.82, b.z - b.dx * 0.82];
-      pieza(caja, blanco, ax, a.y + 0.42, az, 0.12, 0.84, 0.12);
-      pieza(caja, blanco, (ax + bx) / 2, (a.y + b.y) / 2 + 0.82, (az + bz) / 2, 0.08, 0.08, Math.hypot(bx - ax, bz - az), Math.atan2(a.y - b.y, Math.hypot(bx - ax, bz - az)), Math.atan2(bx - ax, bz - az));
-      pieza(caja, blanco, (ax + bx) / 2, (a.y + b.y) / 2 + 0.45, (az + bz) / 2, 0.05, 0.05, Math.hypot(bx - ax, bz - az), Math.atan2(a.y - b.y, Math.hypot(bx - ax, bz - az)), Math.atan2(bx - ax, bz - az));
-    }
+  pieza(caja, '#b4b8bd', 21.423, 3.023, -1.378, 2.452, 0.183, 2.306, 0, 0, 0.023);
+  cinta(ACCESO, 0.822, losas, 0.029, 3);
+  const vuelta = [...ORILLA, ...SENDA.slice(1)];
+  cinta(vuelta, 1.045, losas, 0.011, 3);
+  pieza(caja, '#d8d2c6', 47.912, 3.22, 5.2, 10.221, 0.12, 2.43); // plaza
+  // Al subir hacia el pueblo el mar queda a la derecha. Un único
+  // pasamanos dobla la esquina y sube con la rampa hasta la plaza.
+  const camino = muestrear(vuelta, 0.88).filter(p => p.x > 15.36);
+  const giro = new T.Euler();
+  const baranda = camino.map(p => ({ x: p.x - p.dz * 0.992, y: p.y, z: p.z + p.dx * 0.992 }));
+  for (const [i, a] of baranda.entries()) {
+    pieza(caja, blanco, a.x, a.y + 0.427, a.z, 0.106, 0.874, 0.106);
+    if (!i) continue;
+    const b = baranda[i - 1];
+    const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+    giro.set(-Math.atan2(dy, Math.hypot(dx, dz)), Math.atan2(dx, dz), 0, 'YXZ').reorder('XYZ');
+    for (const [y, lado] of [[0.862, 0.076], [0.478, 0.053], [0.121, 0.125]])
+      pieza(caja, blanco, (a.x + b.x) / 2, (a.y + b.y) / 2 + y, (a.z + b.z) / 2,
+        lado, lado, Math.hypot(dx, dy, dz) + 0.038, giro.x, giro.y, giro.z);
   }
+  pieza(caja, blanco, 43.223, 4.07, 6.135, 0.573, 0.086, 0.086, 0, -0.816);
   for (let x = 43.4; x < 53; x += 0.9) {
     pieza(caja, blanco, x, 3.67, 6.35, 0.12, 0.84, 0.12);
     pieza(caja, blanco, x + 0.45, 4.07, 6.35, 0.9, 0.08, 0.08);
@@ -458,7 +459,8 @@ export function trazarCaleta(t: Taller): Sitio {
 
   // --- Cancha del barrio, junto al cruce ---
   const yc = 3.45;
-  pieza(caja, '#8fbea0', 12.25, yc - 0.04, -6.5, 6.5, 0.1, 6);
+  pieza(caja, '#bdd3b2', 16.848, 3.367, -6.5, 2.834, 0.146, 1.462, 0, 0, -0.02);
+  pieza(caja, '#8fbea0', 12.25, yc - 0.04, -6.5, 6.58, 0.1, 6.08);
   for (const [x, z, w, d] of [
     [12.25, -9.2, 6, 0.06], [12.25, -3.8, 6, 0.06], [9.3, -6.5, 0.06, 5.4], [15.2, -6.5, 0.06, 5.4], [12.25, -6.5, 6, 0.06],
   ])
@@ -503,7 +505,7 @@ export function trazarCaleta(t: Taller): Sitio {
   casaBlanca(29.8, -12.8, 6.4, 2.6, 6.2, '#2f6f5f');
   casaBlanca(40.4, -10.6, 7, 4.6, 10.4, '#3c6f8f');
   casaTeja(23.3, 2.4, 4.4, 4.6, 2.5, true);
-  casaBlanca(27.9, 2.2, 4.2, 2.2, 3, '#7a4b3a');
+  casaBlanca(27.9, 2.78, 4.2, 2.2, 3, '#7a4b3a');
   casaTeja(14.8, -27.4, 7, 4.8, 2.6);
   casaBlanca(9.4, -29.6, 5, 2.6, 3, '#2f6f5f');
   casaTeja(29.6, -30, 5, 2.6, 2.4, true);
@@ -550,10 +552,13 @@ export function trazarCaleta(t: Taller): Sitio {
       z = zc - 1.5 + azar() * 3.2;
     // Fuera de las plataformas de las piscinas y de su escalera al mar.
     if ((x > -10 && x < 11 && z < 24) || (Math.abs(x + 6.9) < 2 && z < 27)) continue;
-    roca(x, Math.max(-1.1, altura(x, z)) + 0.05, z, 0.4 + azar() * 1.1);
+    const r = 0.4 + azar() * 1.1;
+    const reserva = x > 10 && x < 34;
+    const libre = reserva && z < 12.93 ? Math.max(z, 12.123 + r) : z;
+    roca(x, Math.max(-1.1, altura(x, libre)) + 0.05, libre, r);
   }
   // Punta de lava que entra en el mar al este del paseo, y el roque del oeste.
-  for (let k = 0; k < 18; k++) roca(25.6 + Math.sin(k) * 0.4 - k * 0.05, -0.55 + Math.max(0, 0.6 - k * 0.04), 12.2 + k * 0.48, 0.8 + azar() * 0.5);
+  for (let k = 0; k < 18; k++) roca(25.6 + Math.sin(k) * 0.4 - k * 0.05, -0.55 + Math.max(0, 0.6 - k * 0.04), 13.41 + k * 0.41, 0.8 + azar() * 0.5);
   for (let k = 0; k < 14; k++) roca(-26.6 + (azar() - 0.5) * 2.4, -0.2 + azar() * 1.4, 31.5 + (azar() - 0.5) * 2.4, 0.9 + azar() * 0.6);
   // Matorral costero: tabaibas y cardones sueltos por la lava.
   for (let i = 0; i < 160; i++) {

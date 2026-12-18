@@ -48,6 +48,13 @@ export function seguirPaseo(
     inclinacion = T.MathUtils.lerp(T.MathUtils.lerp(base, 0.745, canal * brazos), 0.829, playa);
     inclinacion = T.MathUtils.lerp(inclinacion, 0.629, explanada);
   }
+  if (plano.sitio === 'caleta') {
+    // Separa en pantalla el borde de lava y los pies, incluso cuando
+    // el pasamanos queda delante al remontar la curva de la orilla.
+    const costa = T.MathUtils.smoothstep(centro.x, 10.1, 15.54) * (1 - T.MathUtils.smoothstep(centro.x, 32, 42))
+      * T.MathUtils.smoothstep(centro.z, 3.78, 8.67);
+    inclinacion = T.MathUtils.lerp(base, 0.857, costa);
+  }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
@@ -55,7 +62,7 @@ export function seguirPaseo(
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
   }
-  if (plano.cota || plano.sitio === 'restinga')
+  if (plano.cota || plano.sitio === 'restinga' || plano.sitio === 'caleta')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   // Compensar el aumento de distancia al subir para conservar el tamaño del viajero.
   const radio = alcance * Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));

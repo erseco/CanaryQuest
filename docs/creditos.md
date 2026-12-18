@@ -1058,3 +1058,13 @@ baranda, el pavimento, la pintura vial y la vegetación del solar sobre
 la acera. La carretera conserva la base PNOA. Se adaptan las pendientes,
 las plazas de aparcamiento y el paso de cebra para unir los dos recorridos.
 Materiales, piezas de las farolas, piedras y hojas en roseta originales (GPL-3.0).
+
+### Paseo y grabados de La Caleta
+
+- Se conservan las trazas PNOA. Baranda, taludes, gradas y accesos al
+  mirador y la cancha son adaptaciones propias (GPL-3.0).
+- El texto sobre los letreros sigue a María de la Cruz Jiménez Gómez,
+  [La estación de grabados rupestres de La Caleta](https://riull.ull.es/xmlui/bitstream/handle/915/20907/04%20%28Mar%C3%ADa%20de%20la%20Cruz%20Jim%C3%A9nez%20G%C3%B3mez%29.pdf?sequence=1#page=3),
+  y a la [ficha de las piscinas del Cabildo](https://elhierro.travel/piscinas-naturales/el-hierro/piscinas-de-la-caleta/).
+  El punto del paseo sirve para contar la historia de la costa. No indica
+  la situación de un panel ni propone una lectura de los signos.

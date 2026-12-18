@@ -41,6 +41,26 @@ describe('Piscinas de La Caleta', () => {
     }
   });
 
+  it('mantiene un recorrido continuo desde la plaza a las piscinas y la cancha', () => {
+    const puntos = [[49.2, 5.2], [38, 5.2], [30.32, 11.11], [22.1, 10.52],
+      [14.5, 9.18], [14.5, 3.54], [11.6, 4], [17.71, -6.5], [12.2, -6.5]];
+    let desde = { x: 6.2, z: 10.5 };
+    for (const [x, z] of puntos) {
+      expect(transitable(x, z, 'la-caleta')).toBe(true);
+      expect(rutaPuerto(desde, { x, z }, 'la-caleta').at(-1)).toMatchObject({ x, z });
+      desde = { x, z };
+    }
+    for (const [x, z] of [[11.36, -4], [12.73, -9], [10.2, 7.4], [-11.2, 13.6], [0.98, 3.68]])
+      expect(transitable(x, z, 'la-caleta')).toBe(false);
+  });
+
+  it('hace coincidir el descenso con cada huella de las gradas', () => {
+    expect(alturaPaseo(1, 10.825, 'la-caleta')).toBeCloseTo(0.4, 2);
+    expect(alturaPaseo(1, 10.974, 'la-caleta')).toBeCloseTo(0.25, 2);
+    expect(alturaPaseo(-11, 12.73, 'la-caleta')).toBeCloseTo(0.4, 2);
+    expect(alturaPaseo(-11, 12.99, 'la-caleta')).toBeCloseTo(0.25, 2);
+  });
+
   it('da dos golpes de ola diferentes, con resaca y sin saltos al repetir', () => {
     expect(pulsoCaleta(2.41)).toBeCloseTo(1);
     expect(pulsoCaleta(6.58)).toBeCloseTo(0.6);

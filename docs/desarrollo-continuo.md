@@ -28,6 +28,9 @@
   El Horno conecta por la acera y el paso de cebra con el aparcamiento.
   La vista hacia el mar reúne los tres vasos. Comprobados 106.408 puntos
   en la calle y la subida táctil desde el solárium en cuatro formatos.
+  El paseo de la curva blanca está despejado hasta la plaza. Ajustados
+  los peldaños, las escalas metálicas y las rampas del mirador y la cancha.
+  Se revisaron 538.767 puntos y 320 recorridos de los ocho rincones.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
@@ -105,7 +108,7 @@
 
 ## Prioridades
 
-- Seguir el paseo bajo de La Caleta y observar las aves entre las piedras.
+- Completar el jardín del solárium y observar las aves entre las piedras.
   Contrastar la costa, la piscina natural y el caserío de El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.
