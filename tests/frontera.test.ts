@@ -5,10 +5,10 @@ import { terreno } from '../src/puerto/sitios/terreno';
 import { GOLFO } from '../src/data/dialogos';
 import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta } from '../src/puerto/sitios/maceta-plano';
 import { ejeSendero, MIRADORES, SEMIANCHO, SUELOS_SENDERO } from '../src/puerto/sitios/sendero-plano';
-import { ACCESO_MACETA, escalaDelPaseo } from '../src/puerto/sitios/frontera-plano';
+import { ACCESO_MACETA, escalaDelPaseo, PORTAL } from '../src/puerto/sitios/frontera-plano';
 import { cotaGolfo } from '../src/puerto/sitios/escarpe';
 import { PUEBLOS } from '../src/data/pueblos';
-import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
+import { alturaPaseo, inicio, rutaPuerto, sueloInterior, transitable, umbral } from '../src/puerto/paseo';
 
 const pisa = (x: number, z: number) => transitable(x, z, 'frontera');
 const alto = (x: number, z: number) => alturaPaseo(x, z, 'frontera');
@@ -71,13 +71,38 @@ describe('Las Puntas y el embarcadero', () => {
       expect(cotaGolfo(x, 6)).toBeLessThan(-1);
       expect(pisa(x, 6)).toBe(false);
     }
-    expect(pisa(80, 11)).toBe(false);
+    // La antigua barrera cerraba también el centro de las escaleras.
+    expect(pisa(80, 11)).toBe(true);
+    expect(pisa(79.4, 11)).toBe(false);
+    expect(pisa(81.3, 11)).toBe(false);
+    expect(pisa(80.35, 9.95)).toBe(false);
     expect(pisa(84, 5)).toBe(true);
     for (const [a, b] of [[hotel, grua], [grua, hotel]]) {
       const ruta = rutaPuerto(a, b, 'frontera');
       expect(ruta.at(-1)).toEqual(b);
       expect(ruta.some(p => p.x > 83.44)).toBe(true);
     }
+  });
+
+  it('sube los ocho peldaños por el centro hasta el umbral, también desde el sendero', () => {
+    const casa = PUEBLOS.frontera.casas.find(c => c.interior === 'coleccion')!;
+    const puerta = umbral(casa);
+    expect(puerta.x).toBe(PORTAL.x);
+    expect(pisa(puerta.x, puerta.z)).toBe(true);
+    expect(alto(puerta.x, puerta.z)).toBeCloseTo(PORTAL.alto);
+    for (let i = 0; i <= 8; i++) {
+      const z = PORTAL.inicio + (PORTAL.rellano - PORTAL.inicio) * i / 8;
+      expect(pisa(puerta.x, z)).toBe(true);
+      expect(alto(puerta.x, z)).toBeCloseTo(0.4 + 0.16 * i);
+    }
+    for (const r of [inicio('frontera'), ...PUEBLOS.frontera.rincones]) {
+      expect(rutaPuerto(r, puerta, 'frontera').at(-1)).toEqual(puerta);
+      expect(rutaPuerto(puerta, r, 'frontera').at(-1)).toEqual(r);
+    }
+    for (const [x, z] of [[-2.52, -0.65], [2.43, 1], [3.07, -1.14]])
+      expect(sueloInterior(x, z, casa)).toBe(false);
+    for (const [x, z] of [[0, 2.71], [0, -1.93], [-1.17, -0.65], [1.18, 1], [1.18, -1.14]])
+      expect(sueloInterior(x, z, casa)).toBe(true);
   });
 
   it('se puede hacer el recorrido de ida y vuelta hasta las piscinas sin cortar por el agua', () => {

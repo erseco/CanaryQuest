@@ -495,7 +495,7 @@ export function crearMaqueta(
   }
   // Estos lugares construyen las fachadas de las casas visitables en su
   // propio trazado. Conservar el orden de las piezas y el azar de los demás.
-  if (!['betancuria', 'la-restinga', 'el-tamaduste'].includes(pueblo))
+  if (!['betancuria', 'la-restinga', 'frontera', 'el-tamaduste'].includes(pueblo))
     for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
   let sitio: Sitio | undefined;
   const taller: Taller = {

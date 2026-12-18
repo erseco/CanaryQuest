@@ -36,7 +36,12 @@ export function armarGolfo(t: Taller) {
         ? new T.Color(colada < -0.5 ? '#806360' : colada > 0.5 ? '#69715a' : '#66545a')
         : new T.Color(colada < -0.5 ? '#664d48' : colada > 0.5 ? '#4d4448' : '#474048');
       return color.multiplyScalar((0.79 + 0.43 * azar()) * (y < -0.2 ? 0.67 : 1));
-    }, rebajarMaceta);
+    }, (x, z, y) => {
+      // La escalera se apoya en el muelle. La colada se queda a su pie
+      // para que la interpolación del terreno no invada los dos laterales.
+      if (x > 77 && x < 84 && z > 7 && z < 13.5) return Math.min(y, 0.3);
+      return rebajarMaceta(x, z, y);
+    });
 
   // Bolos y crestas de lava oscura a los lados del muelle. Bajo la casa,
   // un espolón estrecho que asoma por ambos extremos.

@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { PIEZAS, POSTAL, sellosValidos, type PiezaNaval } from './Postal';
 import { contarCestos } from './Camion';
 import { contarCallaos } from './Bajamar';
 import { ALBUM, ESPECIES, recuperarFotos, type Foto } from './Fotosub';
@@ -36,6 +37,8 @@ export interface Partida {
   callaos?: number;
   /** Cada cesto es una parada. El último aún queda antes de la meta. */
   mudada?: number;
+  /** Marcas de la postal, en cualquier orden. */
+  sellos?: PiezaNaval[];
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -81,6 +84,12 @@ export const SaveManager = {
       if (dato.fletes !== undefined) {
         const fletes = contarFletes(dato.fletes);
         dato.fletes = fletes === FLETES.length && !dato.inventario.includes(MANIFIESTO) ? 0 : fletes;
+      }
+      if (dato.sellos !== undefined || dato.inventario.includes(POSTAL)) {
+        const sellos = dato.inventario.includes(POSTAL) ? [...PIEZAS] : sellosValidos(dato.sellos);
+        if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
+        if (sellos.length) dato.sellos = sellos;
+        else delete dato.sellos;
       }
       if (dato.mudada !== undefined) {
         const cestos = contarCestos(dato.mudada);

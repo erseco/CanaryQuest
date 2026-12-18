@@ -17,6 +17,8 @@ import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import './diorama.css';
 import { CUADERNO_ORILLA } from '../sistemas/Bajamar';
+import { PIEZAS, POSTAL, type PiezaNaval } from '../sistemas/Postal';
+import { abrirColeccion } from './coleccion/juego';
 import { abrirCamion } from './mudada/juego';
 import { CAMION } from '../sistemas/Camion';
 import { abrirBajamar } from './bajamar/juego';
@@ -41,7 +43,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { BAJAMAR, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { BAJAMAR, COLECCION, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -538,13 +540,15 @@ export async function abrirPuerto(
   let trabajo: HTMLDialogElement | undefined;
   const enBuceo = () => !!datosPartida && casaActual?.interior === 'buceo';
   const tieneAlbum = () => !!datosPartida?.partida.inventario.includes(ALBUM);
+  const enColeccion = () => !!datosPartida && casaActual?.interior === 'coleccion';
+  const conPostal = () => !!datosPartida?.partida.inventario.includes(POSTAL);
   const enMudada = () => !!datosPartida && casaActual?.interior === 'mudada';
   const conCamion = () => !!datosPartida?.partida.inventario.includes(CAMION);
   const conVecina = () => !!casaActual?.oficio || queseria() || enBuceo() || enMudada();
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
-  const conMesa = () => (!!datosPartida && conVecina()) || !!objetoDisponible();
-  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion> | undefined;
+  const conMesa = () => enColeccion() || (!!datosPartida && conVecina()) || !!objetoDisponible();
+  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion | typeof abrirColeccion> | undefined;
   const tieneCuaderno = () => !!datosPartida?.partida.inventario.includes(CUADERNO_ORILLA);
   function jugarBajamar() {
     if (!datosPartida || trabajo?.open || !detalle?.laja || !dialogo.length) return;
@@ -582,6 +586,23 @@ export async function abrirPuerto(
       guardar();
       refrescar();
     }, sonido);
+    trabajo = maqueta.panel;
+  }
+  function examinar(pieza?: PiezaNaval) {
+    if (!datosPartida || trabajo?.open) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    const { partida, guardar, sonido } = datosPartida;
+    recoger.focus({ preventScroll: true });
+    maqueta = abrirColeccion(root, partida.sellos ?? [], (hechos, fin) => {
+      partida.sellos = hechos;
+      habitacion.matasellos(hechos);
+      sol.shadow.needsUpdate = true;
+      if (fin && !conPostal()) partida.inventario.push(POSTAL);
+      guardar();
+      refrescar();
+    }, sonido, pieza);
     trabajo = maqueta.panel;
   }
   function jugarMudada() {
@@ -663,6 +684,7 @@ export async function abrirPuerto(
   }
   function recogerObjeto() {
     if (dialogo.length || trabajo?.open) return;
+    if (enColeccion()) return examinar();
     if (enMudada()) return jugarMudada();
     if (enBuceo()) return fotografia();
     if (queseria()) return usarPinta();
@@ -712,6 +734,7 @@ export async function abrirPuerto(
     root.classList.add('interior');
     encuadrar();
     habitacion.decorar(c, !!objetoDisponible());
+    if (enColeccion()) habitacion.matasellos(datosPartida?.partida.sellos ?? []);
     if (enMudada()) habitacion.mudarse(datosPartida?.partida.mudada ?? 0);
     if (enBuceo()) habitacion.exponer(datosPartida?.partida.fotosub ?? []);
     sol.shadow.needsUpdate = true;
@@ -959,6 +982,7 @@ export async function abrirPuerto(
     }
     recoger.hidden = !conMesa() || !!dialogo.length;
     vecina.hidden = !conVecina() || !!dialogo.length;
+    if (enColeccion()) recoger.textContent = conPostal() ? COLECCION.abrir : COLECCION.ver;
     if (enMudada()) {
       vecina.textContent = MUDADA.hablar;
       recoger.textContent = conCamion() ? MUDADA.repetir : datosPartida?.partida.mudada ? MUDADA.continuar : MUDADA.abrir;
@@ -998,7 +1022,8 @@ export async function abrirPuerto(
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
-        ? enMudada() ? conCamion() ? MUDADA.hecho : MUDADA.mesa
+        ? enColeccion() ? conPostal() ? COLECCION.postal : COLECCION.buscar
+          : enMudada() ? conCamion() ? MUDADA.hecho : MUDADA.mesa
           : enBuceo() ? tieneAlbum() ? FOTOSUB.logro : FOTOSUB.mesa
           : queseria() ? conCalco() ? objetivo() : QUESERIA.mesa : oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
         : personaje
@@ -1006,11 +1031,10 @@ export async function abrirPuerto(
           : enBosque ? objetivo() || SILBO.buscar : enValle ? objetivo() || QUESERIA.buscar : rastroActivo && objetivo()
             ? objetivo()
             : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
-              : barrio.casas.length
-                ? pueblo === 'la-restinga' && !tieneAlbum() ? FOTOSUB.buscar : guia.explorar
               : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
                 ? conManifiesto() ? GOLFO.cargado : GOLFO.salida : GOLFO.travesia
-                : guia.recorrer);
+              : pueblo === 'la-restinga' && !tieneAlbum() ? FOTOSUB.buscar
+              : barrio.casas.length ? guia.explorar : guia.recorrer);
     accion.textContent = dialogo.length
       ? dialogo.length === 1
         ? t.cerrar
@@ -1025,7 +1049,7 @@ export async function abrirPuerto(
     if (dialogo.length && document.activeElement === selector) accion.focus();
     selector.disabled = !!dialogo.length;
     if (sendero) {
-      sendero.hidden = !!dialogo.length;
+      sendero.hidden = !!dialogo.length || !!casaActual;
       actualizarSendero();
     }
     if (enBocadillo) medirBocadillo();
@@ -1112,7 +1136,7 @@ export async function abrirPuerto(
           interactuar();
           break;
         case 'sendero': {
-          if (!sendero || dialogo.length) break;
+          if (!sendero || dialogo.length || casaActual) break;
           accion.focus({ preventScroll: true });
           if (ruta.length) {
             ruta = [];
@@ -1244,6 +1268,16 @@ export async function abrirPuerto(
     );
     if (casaActual) {
       const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
+      if (enColeccion()) {
+        const vitrinas = habitacion.vitrinas.children;
+        const toque = ray.intersectObjects(vitrinas, true)[0];
+        if (toque) {
+          let o = toque.object;
+          while (o.parent && o.parent !== habitacion.vitrinas) o = o.parent;
+          const pieza = PIEZAS[vitrinas.indexOf(o)];
+          return { gesto: 'usar', hacer: () => examinar(pieza) };
+        }
+      }
       if (enBuceo()) {
         const indice = habitacion.fotos.children.findIndex(o => ray.intersectObject(o, true).length > 0);
         if (indice >= 0) return { gesto: 'usar', hacer: () => fotografia(indice) };
@@ -1373,7 +1407,10 @@ export async function abrirPuerto(
       }
       teclas.add(e.code);
       if (!e.repeat && e.code === 'KeyE') {
-        if (!dialogo.length && casaActual && conMesa() &&
+        if (!dialogo.length && enColeccion() && pos.z < 2.45) {
+          const pieza = pos.x < -0.934 ? 'arturo' : pos.x > 0.911 ? pos.z < 0 ? 'telegrafo' : 'brujula' : undefined;
+          examinar(pieza);
+        } else if (!dialogo.length && casaActual && conMesa() &&
           juntoALaMesa(pos.x, pos.z, casaActual)) recogerObjeto();
         else if (!dialogo.length && conVecina() && pos.x < -1 && Math.abs(pos.z) < 1.3) pedirConsejo();
         else interactuar();

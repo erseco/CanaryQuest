@@ -1,5 +1,7 @@
 import * as T from 'three';
-import type { Taller } from '../maqueta';
+import type { Sitio, Taller } from '../maqueta';
+import { tallerDePiezas } from '../piezas';
+import { PORTAL } from './frontera-plano';
 import { AMARRE, FLETES } from '../../sistemas/Pescante';
 import { falua, mercancia } from '../falua';
 import { GOLFO } from '../../data/dialogos';
@@ -39,7 +41,7 @@ export function baranda(t: Taller, x: number, z: number, u: number, v: number, y
 export function puntagrande(t: Taller) {
   const { pieza, superficie, ventanas, formas: { caja, esfera, poste } } = t;
   const muro = lajasDeCosta(true);
-  const x = 80.35, crema = '#ebdfc9', azul = '#195676', laton = '#d7a254';
+  const x = PORTAL.x, crema = '#ebdfc9', azul = '#195676', laton = '#d7a254';
   // Macizo engastado en la punta, ligeramente retranqueado en la planta alta.
   superficie(caja, muro, x, -0.49, 5.7, 6.4, 1.68, 8.53, 3.9);
   const baja = superficie(caja, muro, x, 1.45, 5.57, 5.92, 2.26, 7.92, 3);
@@ -76,27 +78,12 @@ export function puntagrande(t: Taller) {
   }
   // Puerta azul sobre el rellano. Los escalones reciben el sol desde un lado.
   superficie(caja, muro, x, 4.73, 9.47, 4.25, 0.43, 0.43, 3);
-  pieza(caja, '#302d33', x, 2.85, 9.62, 1.82, 2.68, 0.34);
+  const entrada = portal(t);
   pieza(caja, '#c5b7a4', x, 4.22, 9.64, 2.08, 0.19, 0.48);
-  for (let i = 0; i < 10; i++) {
-    pieza(caja, i % 2 ? azul : '#265d79', x + (i - 4.5) * 0.151, 2.81, 9.81, 0.142, 2.34, 0.11);
-  }
   for (const lado of [-1, 1]) {
-    pieza(esfera, laton, x + lado * 0.14, 2.63, 9.9, 0.064, 0.061, 0.059);
-    pieza(caja, '#17364b', x + lado * 0.4, 3.36, 9.89, 0.55, 0.85, 0.04);
-    ventanas.push([x + lado * 0.4, 3.36, 9.92, 0.43, 0.72, 0.05]);
     pieza(poste, '#334047', x + lado * 1.18, 1.17, 11.57, 0.12, 1.46, 0.12);
     pieza(poste, laton, x + lado * 1.18, 1.87, 11.57, 0.34, 0.12, 0.34);
     pieza(esfera, '#fff3d4', x + lado * 1.18, 2.11, 11.57, 0.246, 0.26, 0.246);
-  }
-  for (let i = 0; i < 8; i++) {
-    const z = 11.67 - i * 0.261, h = (i + 1) * 0.158;
-    pieza(caja, '#847770', x, 0.39 + h / 2, z, 1.93, h, 0.28);
-    pieza(caja, '#c7baa5', x, 0.405 + h, z + 0.02, 1.93, 0.034, 0.3);
-    for (const lado of [-1, 1]) {
-      pieza(caja, i % 3 ? '#51494c' : '#615456', x + lado * 1.14, 0.74 + h / 2, z, 0.41, h + 0.74, 0.28);
-      pieza(caja, '#766964', x + lado * 1.14, 1.16 + h, z, 0.44, 0.11, 0.33, 0.53);
-    }
   }
   for (const dx of [-1.02, 1.02]) pieza(poste, '#32383b', x + dx, 5.05, 9.4, 0.06, 0.71, 0.06);
   pieza(caja, '#333139', x, 5.41, 9.4, 2.7, 0.8, 0.09);
@@ -167,7 +154,7 @@ export function puntagrande(t: Taller) {
   });
   descargar(0);
   bote.traverse(m => { if (m instanceof T.Mesh) pescante.push(m); });
-  return { muro, falua: { amarre, descargar }, hitos: [
+  return { muro, entrada, falua: { amarre, descargar }, hitos: [
     { nombre: GOLFO.pescante, superficies: pescante },
     { nombre: GOLFO.hotel, superficies: [alta, baja] },
     { nombre: GOLFO.maceta, superficies: [indicador] },
@@ -213,4 +200,67 @@ export function posteSendero(t: Taller, x: number, z: number, y: number, oeste: 
   senal.receiveShadow = true;
   t.escena.add(senal);
   return senal;
+}
+
+/** Subida entre pretiles, umbral y dos hojas que giran en sus goznes.
+ * La abertura iluminada es el destino táctil. El resto de la fachada
+ * mantiene la visita histórica al pie de las escaleras. */
+function portal(t: Taller) {
+  const { caja, poste } = t.formas;
+  const { x, rellano, inicio, alto, pasos } = PORTAL;
+  const d = (inicio - rellano) / pasos;
+  const h = (alto - 0.4) / pasos;
+  for (let i = 0; i <= pasos; i++) {
+    const cima = i === pasos;
+    const z = cima ? (rellano + 9.56) / 2 : inicio - (i + 0.5) * d;
+    const fondo = cima ? rellano - 9.56 : d;
+    const y = cima ? alto : 0.4 + (i + 0.5) * h;
+    t.pieza(caja, '#847770', x, (y + 0.35) / 2, z, 1.93, y - 0.39, fondo + 0.009);
+    t.pieza(caja, cima ? '#ad9380' : '#c7baa5', x, y - 0.018, z + 0.01, 1.93, 0.036, fondo + 0.021);
+    for (const lado of [-1, 1]) {
+      t.pieza(caja, i % 3 ? '#51494c' : '#615456', x + lado * 1.14, 0.563 + y / 2, z,
+        0.41, y + 0.355, fondo + 0.008);
+      t.pieza(caja, '#766964', x + lado * 1.14, y + 0.786, z, 0.44, 0.111, fondo * (cima ? 1 : 1.48),
+        cima ? 0 : Math.atan(h / d));
+    }
+  }
+  const fondo = new T.MeshStandardMaterial({ color: '#bd713c', emissive: '#844119' });
+  const puerta = t.superficie(caja, fondo, x, 2.848, 9.662, 1.848, 2.404, 0.183, 2);
+  puerta.name = 'Portal azul';
+  t.pieza(caja, '#584035', x, 1.936, 9.762, 1.798, 0.464, 0.053);
+  for (const lado of [-1, 1]) {
+    t.pieza(caja, '#473e3b', x + lado * 0.944, 2.785, 9.684, 0.122, 2.68, 0.319);
+    t.pieza(caja, '#aa703f', x + lado * 0.698, 3.029, 9.759, 0.105, 2.06, 0.053);
+  }
+  t.pieza(caja, '#594336', x, 3.779, 9.785, 0.031, 0.521, 0.038);
+  t.pieza(poste, '#f5ae45', x, 3.512, 9.786, 0.516, 0.102, 0.102);
+  t.ventanas.push([x, 3.369, 9.8, 0.308, 0.202, 0.046]);
+  t.pieza(caja, '#a63d2b', x, 1.696, 10.105, 1.362, 0.024, 0.404);
+  const { pieza, reunir, bola } = tallerDePiezas();
+  const hojas = [-1, 1].map(lado => {
+    const hoja = new T.Group();
+    hoja.position.set(x + lado * 0.883, alto, 9.906);
+    t.escena.add(hoja);
+    const centro = -lado * 0.437;
+    for (let i = 0; i < 5; i++)
+      pieza(i % 2 ? '#195676' : '#265d79', -lado * (i + 0.5) * 0.175, 1.176, 0, 0.169, 2.314, 0.089);
+    pieza('#15334b', centro, 1.618, 0, 0.672, 1.068, 0.121);
+    pieza('#67acb1', centro, 1.618, 0, 0.563, 0.924, 0.149);
+    for (const y of [1.459, 1.802]) pieza('#103e56', centro, y, 0, 0.642, 0.048, 0.183);
+    pieza('#15455c', centro, 1.618, 0, 0.061, 0.982, 0.159);
+    pieza('#0f435c', centro, 0.529, 0, 0.676, 0.73, 0.121);
+    pieza('#2a6680', centro, 0.529, 0, 0.573, 0.62, 0.133);
+    pieza('#e7af52', -lado * 0.755, 0.932, 0.092, 0.119, 0.121, 0.113, bola);
+    reunir(hoja);
+    return { hoja, lado };
+  });
+  let apertura = 0;
+  const actualizar: NonNullable<Sitio['actualizar']> = (dt, _t, pos, _texto, _hablar, reducido) => {
+    const proximo = pos.z >= 9.66 && Math.hypot(pos.x - x, pos.z - 10.23) <= 4.24;
+    const f = proximo ? 1 : 0;
+    if (apertura === f) return;
+    apertura = reducido ? f : T.MathUtils.clamp(apertura + (proximo ? dt : -dt) * 2.48, 0, 1);
+    for (const { hoja, lado } of hojas) hoja.rotation.y = lado * 1.987 * T.MathUtils.smoothstep(apertura, 0, 1);
+  };
+  return { puerta, actualizar, fondo };
 }

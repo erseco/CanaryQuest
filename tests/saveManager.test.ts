@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
+import { PIEZAS, POSTAL } from '../src/sistemas/Postal';
 import { FLETES, MANIFIESTO } from '../src/sistemas/Pescante';
 import { AjustesStore } from '../src/sistemas/Ajustes';
 
@@ -181,5 +182,31 @@ describe('A salto de ola', () => {
     const vuelta = SaveManager.cargar();
     expect(vuelta?.callaos).toBeUndefined();
     expect(vuelta?.inventario).toEqual(['catalejo']);
+  });
+});
+
+
+describe('Postal de Puntagrande', () => {
+  it('conserva los sellos de la visita por libre y recupera solo las piezas válidas', () => {
+    const p = SaveManager.nueva();
+    p.sellos = ['telegrafo'];
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+    localStorage.setItem('canaryquest-partida', JSON.stringify({ ...p, sellos: [false, 'telegrafo', 'ola', 'telegrafo'] }));
+    expect(SaveManager.cargar()).toEqual(p);
+    localStorage.setItem('canaryquest-partida', JSON.stringify({ ...p, sellos: null }));
+    expect(SaveManager.cargar()).toEqual(SaveManager.nueva());
+  });
+
+  it('la postal y las tres marcas se recuperan juntas sin regalar un objeto al cargar', () => {
+    const p = SaveManager.nueva();
+    p.sellos = [...PIEZAS];
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.sellos).toEqual(PIEZAS.slice(0, 2));
+    expect(SaveManager.cargar()?.inventario).toEqual([]);
+    delete p.sellos;
+    p.inventario.push('catalejo', POSTAL);
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual({ ...p, sellos: PIEZAS });
   });
 });

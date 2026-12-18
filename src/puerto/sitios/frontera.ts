@@ -13,7 +13,7 @@ export function trazarFrontera(t: Taller): Sitio {
   const { pieza, superficie, casa, maceta } = t;
   const { caja, poste } = t.formas;
   const { altura, lava } = armarGolfo(t);
-  const { muro, hitos, falua } = puntagrande(t);
+  const { muro, entrada, hitos, falua } = puntagrande(t);
   const piscinas = laMaceta(t, muro);
 
   for (const s of PLAZAS) losa(t, s, s.r[0] >= 43.8 ? '#938887' : '#b4aa9c', 0.33);
@@ -71,13 +71,14 @@ export function trazarFrontera(t: Taller): Sitio {
     pieza(caja, '#ddd1b9', 21.53 + 2.64 * i, 0.398, 2, 0.14, 0.018, 5.91);
 
   return {
-    falua,
+    falua, fachadas: [entrada.puerta],
     hitos: [...hitos, ...piscinas.hitos, ...paradas, ermita.hito, { nombre: GOLFO.plaza.nombre, superficies: [techo] }],
     actualizar(...args) {
       piscinas.actualizar(...args);
       ermita.actualizar(...args);
+      entrada.actualizar(...args);
     },
-    recortables: [muro, ermita.hormigon, ermita.acero, lava, piscinas.solarium],
+    recortables: [muro, entrada.fondo, ermita.hormigon, ermita.acero, lava, piscinas.solarium],
     amarres: [[1, 51, -29], [0, -40, -24], [2, -95, -19]],
     enSeco: [],
   };

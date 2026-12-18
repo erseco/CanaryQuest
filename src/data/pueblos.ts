@@ -3,7 +3,7 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { CALETA, GOLFO, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { CALETA, COLECCION, GOLFO, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -95,7 +95,7 @@ export interface CasaPuerto {
   fondo: number;
   color: string;
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -593,7 +593,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       vallas: GOLFO_FISICO.VALLAS,
     },
     salidas: {},
-    casas: [],
+    casas: [casa(COLECCION.sala, GOLFO_FISICO.PORTAL.x, 5.79, 5.74, 4.26, 7.96, '#195676', 'coleccion')],
     inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
       { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: -0.42, texto: GOLFO.sombra },

@@ -59,10 +59,13 @@
   Se comprobó el zoom en cuatro formatos, la carga desde la portada, la
   repetición con el álbum previo y la liberación tras 20 reaperturas.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
-  la clave `frontera`. Se toca su fachada para llegar a la escalera o la
-  señal para caminar hasta La Maceta. El paso lateral conduce al pescante.
-  El horizonte, la bruma y las sombras siguen al viajero por El Golfo.
-  Ida, vuelta y selección táctil simuladas en cuatro formatos.
+  la clave `frontera`. Se toca su fachada para llegar al pie de la
+  escalera, la puerta azul para entrar o la señal para caminar a La Maceta.
+  Desde la colección naval se pueden girar tres piezas con el dedo,
+  con flechas o con E. Cada hallazgo se guarda en `sellos`. El tercero
+  entrega una única postal en relieve. Se comprobó la vuelta desde las
+  piscinas, la partida interrumpida tras el primer sello, cinco tamaños,
+  movimiento reducido y 20 reaperturas. El paso lateral lleva al pescante.
 - **El pescante**. La falúa se descarga en tres viajes. Con oleaje se
   calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
   Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,
@@ -77,8 +80,7 @@
   prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
   gobierna tanto el terreno como las colisiones. Se probaron los 32
   toques, 240 recorridos, 5.572 apoyos y las doce paradas intermedias.
-
-- **Las Puntas**. Se puede tocar la marquesina y la ermita triangular.
+- **La calle General**. Se puede tocar la marquesina y la ermita triangular.
   La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
@@ -126,7 +128,8 @@
 
 ## Prioridades
 
-- Abrir el salón del Hotel Puntagrande y jugar con el telégrafo
-  de máquinas. Mantener el acceso a la escalera y la ida a La Maceta.
+- Dar vida al telégrafo de máquinas del hotel. Conectar las órdenes
+  con la maniobra de un correíllo frente a Las Puntas.
+- Ampliar El Golfo hacia el poblado de Guinea y el lagartario.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

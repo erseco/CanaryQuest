@@ -25,7 +25,14 @@ export const PLAZAS: Suelo[] = [
   { r: [45.27, 9.73, 48.21, 12.35], y: 0.4 }, // llegada del paso de peatones
   ...MUELLE,
 ];
-export const SUELOS: Suelo[] = [...SUELOS_MACETA, ...PLAZAS, ...SUELOS_SENDERO];
+// El pasillo de la escalera se interpola sobre los ocho peldaños. La
+// losa del muelle sigue debajo, en la misma cota que la base del primer paso.
+export const PORTAL = { x: 80.35, rellano: 10.316, inicio: 11.876, alto: 1.68, pasos: 8 };
+const entrada: Suelo[] = [
+  { r: [79.7, 9.79, 81, PORTAL.rellano], y: PORTAL.alto },
+  { r: [79.7, PORTAL.rellano, 81, PORTAL.inicio], y: PORTAL.alto, y2: 0.4, eje: 'z' },
+];
+export const SUELOS: Suelo[] = [...entrada, ...SUELOS_MACETA, ...PLAZAS, ...SUELOS_SENDERO];
 export const VALLAS: Suelo['r'][] = [
   ...VALLAS_MACETA,
   [24.7, 0, 27.9, 1.4], // marquesina
@@ -33,7 +40,9 @@ export const VALLAS: Suelo['r'][] = [
   [49.76, 4.61, 50.92, 5.55], // alcorque
   [53.7, 0.51, 60.05, 4.68], // patios de la calle General
   [77.1, 1.36, 83.44, 9.76], // hotel
-  [78.8, 9.6, 81.9, 11.99], // escalera
+  [78.8, 9.6, 79.82, 11.99], // pretiles, remate lateral y faroles
+  [80.88, 9.6, 81.9, 11.99],
+  [79.81, 9.7, 80.89, 10.096], // doble hoja de la entrada
 ];
 export const LLEGADA = { x: 80.82, z: 18.35 };
 export const ACCESO_MACETA = 'la-maceta';

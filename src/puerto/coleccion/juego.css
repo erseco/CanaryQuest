@@ -1,0 +1,39 @@
+.diorama.coleccion[open] {
+  grid-template-rows: auto auto minmax(112px, 1fr) auto;
+  background: radial-gradient(ellipse at center, transparent 26%, #0a233276 76%, #081c2ab5);
+}
+.coleccion header small { color: #ffdf97; }
+.coleccion .piezas { display: flex; justify-content: center; gap: .45rem; margin: .52rem auto; }
+.coleccion .piezas button { flex-shrink: 0; }
+.coleccion .vitrina { touch-action: none; cursor: grab; min-height: 0; }
+.coleccion .vitrina:active { cursor: grabbing; }
+.coleccion.postal .vitrina { cursor: auto; }
+.coleccion.postal footer small { visibility: hidden; }
+.coleccion .principal { min-width: 10rem; }
+.coleccion .izq, .coleccion .der { font: bold 1.65rem/1 sans-serif; }
+.coleccion footer p { min-height: 2.52em; display: grid; align-items: center; }
+.coleccion.alineada p { color: #fff3c1; background: #13644b; }
+@media (max-width: 540px), (max-height: 500px) {
+  .coleccion .piezas { gap: .27rem; margin: .32rem auto; }
+  .coleccion .piezas button { padding-inline: .4rem; }
+  .coleccion .principal { min-width: 8rem; }
+}
+@media (max-height: 500px) and (min-width: 520px) {
+  .diorama.coleccion[open] {
+    grid-template-columns: minmax(112px, 1fr) clamp(268px, 35vw, 374px);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: .18rem;
+  }
+  .coleccion .vitrina { grid-area: 1 / 1 / 4 / 2; }
+  .coleccion header { gap: .2rem; }
+  .coleccion header h2 { font-size: 1.05rem; }
+  .coleccion footer { align-self: center; }
+  .coleccion footer p { max-height: 29dvh; overflow-y: auto; }
+  .coleccion .piezas button { padding-inline: .26rem; }
+}
+@media (max-height: 620px) {
+  .coleccion footer small { display: none; }
+}
+@media (max-width: 330px) {
+  .coleccion .piezas button { padding-inline: .3rem; }
+}

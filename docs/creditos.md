@@ -922,6 +922,24 @@ adaptaron a la marcha. El pescante se representa en su época de uso.
   y de la [aproximación por el istmo en Street View, julio de 2012](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7969791,-17.991774&heading=299&pitch=2).
   No se incorporan imágenes ni modelos de Google al juego.
 
+### Colección naval del hotel
+
+La sala, las hojas de la puerta, el mobiliario, la escafandra, el compás,
+el telégrafo y la postal en relieve son modelos originales del juego
+(GPL-3.0). La distribución de los muebles y la búsqueda de sellos son
+imaginarias. La visita se limita a la colección.
+
+- [Historia del edificio y las escotillas](https://www3.gobiernodecanarias.org/noticias/hemeroteca/gobierno-declara-bien-interes-cultural-categoria-sitio-etnologico-hotel-puntagrande-hierro/),
+  [balaustres y raíces](https://hotelpuntagrande.com/es/history/) y
+  [colección del hotel](https://hotelpuntagrande.com/es/site-of-cultural-interest/).
+  El hotel describe las lámparas, la pared de matrículas, el buzo apodado
+  Arturo y la brújula. Atribuye el telégrafo al correo Viera y Clavijo.
+- [Escafandra y toma de aire](https://www.euskalmuseoa.eus/es/obra/escafandra/),
+  [brújulas náuticas](https://aammb.cat/es/cultura-maritima/compases/) y
+  [telégrafo de órdenes](https://museotik.euskadi.eus/titulo-telegrafo-de-ordenes/objeto-telegrafo/museotik-ca-119141/webmus00-contenedor/es/).
+  El [intercambio de señales entre el puente y la sala de máquinas](https://ar.culture.ru/en/subject/mashinnyy-telegraf-sudovoy)
+  se ilustra en una maqueta simplificada.
+
 ### Piscinas de La Maceta
 
 Las tres plantas de los charcos, la Y que los separa, los escalones, los
