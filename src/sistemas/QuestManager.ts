@@ -32,6 +32,10 @@ export class QuestManager {
     this.estado = structuredClone(estado);
   }
 
+  restaurar(estado: Record<string, EstadoMision>): void {
+    this.estado = structuredClone(estado);
+  }
+
   activar(id: string): void {
     if (!(id in MISIONES)) throw new Error(`Misión desconocida: ${id}`);
     const actual = this.estado[id];

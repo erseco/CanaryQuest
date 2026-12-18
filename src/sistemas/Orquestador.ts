@@ -13,11 +13,19 @@ type Interlocutor = Pick<EventoDialogo, 'retrato'> & { npc: string };
  * Se inicia una sola vez al empezar/continuar partida y vive en game.events.
  */
 export function iniciarOrquestador(game: Phaser.Game): void {
-  if (game.registry.get('orquestador-iniciado') === true) return;
-  game.registry.set('orquestador-iniciado', true);
-
   const partida = (): Partida => game.registry.get('partida') as Partida;
-  const qm = new QuestManager(partida().misiones);
+  const actual = partida();
+  const anterior = game.registry.get('partida-orquestada') as Partida | undefined;
+  if (actual === anterior) return;
+  game.registry.set('partida-orquestada', actual);
+  if (anterior) {
+    // Si la portada se abre sin recargar la página, los oyentes siguen
+    // vivos. Cambiar solo el estado al que apuntan, sin duplicarlos.
+    const activo = game.registry.get('quest-manager') as QuestManager;
+    activo.restaurar(actual.misiones);
+    return;
+  }
+  const qm = new QuestManager(actual.misiones);
 
   const guardar = (): void => {
     const p = partida();

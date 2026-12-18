@@ -1717,7 +1717,8 @@ export async function abrirPuerto(
         renderer.setPixelRatio(ratioActual);
       }
     }
-    if (escaparate) angulo += dt * 0.05;
+    const reducir = movimientoReducido.matches;
+    if (escaparate && !reducir) angulo += dt * 0.05;
     const antes = cercano(),
       pos = jugador.position;
     let dx = 0,
@@ -1798,7 +1799,6 @@ export async function abrirPuerto(
     faseCaminar = paso.fase;
     pesoCaminar = paso.peso;
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
-    const reducir = movimientoReducido.matches;
     jugador.caminar(faseCaminar, 0.48 * pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);

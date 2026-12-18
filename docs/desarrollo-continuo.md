@@ -197,6 +197,11 @@
   llegada. «Ir al mapa» o Escape cancela la espera. Una carga cancelada
   no crea otra vista 3D. Se simularon 41 aperturas, 123 interrupciones y
   el fallo de una textura con vuelta a la isla y nuevo intento.
+- «Continuar» muestra el nombre de la escala o del pueblo. La portada
+  pide confirmación para sobrescribir una partida. Intro y Espacio actúan
+  sobre el botón con foco. Se probaron 20 cancelaciones en La Maceta con
+  la postal y una misión iniciada, la vuelta a la partida y un reinicio
+  sin heredar las misiones. Con movimiento reducido no gira la cámara.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos

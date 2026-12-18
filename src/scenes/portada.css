@@ -159,3 +159,80 @@
   border-color: #f2c45a;
   outline: none;
 }
+
+.portada { overflow: auto; overscroll-behavior: contain; }
+.portada-centro { max-width: min(100%, 670px); min-width: 0; }
+.portada nav button { max-width: min(355px, 85vw); }
+.portada nav small {
+  display: block;
+  margin-top: 2px;
+  font-size: .79rem;
+  font-weight: 500;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.portada-lugares, .portada-sonido { min-width: 44px; min-height: 44px; }
+.portada-sonido:focus-visible, .portada-lugares:focus-visible, .nueva-partida button:focus-visible {
+  outline: 3px solid #fff3bd;
+  outline-offset: 3px;
+}
+.nueva-partida {
+  box-sizing: border-box;
+  width: min(29rem, calc(100vw - 2rem));
+  max-height: 91dvh;
+  padding: clamp(15px, 3.2vw, 29px);
+  border: 2px solid #f4cd7b;
+  border-radius: 22px;
+  text-align: center;
+  font: normal 1rem/1.42 system-ui, sans-serif;
+  color: #fff3db;
+  background: #103541;
+}
+.nueva-partida::backdrop { background: #061928ba; }
+.nueva-partida h2 { font: bold 1.7rem/1.1 Georgia, serif; margin: 0; }
+.nueva-partida b { display: block; color: #ffc97b; margin-bottom: .28rem; }
+.nueva-partida p { margin: 1rem auto; text-wrap: balance; }
+.nueva-partida button {
+  min-height: 46px;
+  border: 1px solid #f7c596;
+  border-radius: 2rem;
+  color: #ffcfb5;
+  background: #482d2b;
+  padding: .6rem .9rem;
+  font: inherit;
+  font-weight: 600;
+  margin: .38rem .2rem;
+  cursor: pointer;
+}
+.nueva-partida button:first-of-type { background: #fff0ce; color: #113740; }
+@media (max-width: 398px) {
+  .portada h1 { font-size: 12.1vw; }
+  .portada nav button { padding-inline: .85rem; }
+  .portada-islas { font-size: .7rem; letter-spacing: .13em; }
+  .portada footer { gap: .44rem; }
+  .portada-lugar { flex: 1; }
+  .portada-lema { margin-bottom: 1.15rem; }
+}
+@media (max-height: 475px) and (min-width: 505px) {
+  .portada { padding-block: 9px; }
+  .portada-centro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 37vw, 305px);
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: 1rem;
+    width: 100%;
+    max-width: 900px;
+  }
+  .portada-islas { align-self: end; letter-spacing: .14em; }
+  .portada h1 { font-size: min(6.6vw, 4.12rem); }
+  .portada-lema { margin: 8px 0; font-size: 1rem; text-wrap: balance; }
+  .portada nav { grid-area: 1 / 2 / 3; gap: .5rem; justify-content: end; }
+  .portada nav button { min-width: min(100%, 218px); max-width: 100%; padding: 8px 12px; }
+  .portada-lugares { margin: .25rem auto 0; align-self: start; }
+  .portada footer { flex-wrap: nowrap; align-items: center; }
+  .portada-controles { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portada, .portada nav button { transition: none; }
+  .portada nav button.activa, .portada nav button:focus-visible { transform: none; }
+}
