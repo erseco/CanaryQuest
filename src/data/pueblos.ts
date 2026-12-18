@@ -118,6 +118,8 @@ function casa(
 /** Lugar del pueblo al que se puede pasear y que se describe al llegar. */
 export interface Rincon {
   nombre: string;
+  /** Lola juega junto a las pilas. Desde las piscinas y la terraza se llega a pie. */
+  colada?: 'visitar' | 'jugar';
   /** Entrada alternativa desde Lugares. Identificador estable en partidas v1. */
   acceso?: string;
   /** Posición de una entrada alternativa en la carta, dentro del mismo pueblo. */
@@ -133,7 +135,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas'; segunda: number };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -597,12 +599,12 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
       { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: 0.79, texto: GOLFO.sombra },
-      { ...GOLFO.abanico, x: -83.68, z: 6.14, vista: 1.76,
+      { ...GOLFO.abanico, colada: 'visitar', x: -83.68, z: 6.14, vista: 1.76,
         detalle: { tema: 'columnas', x: -90.97, z: 3.64, y: 1.76, segunda: 0.69 } },
-      { nombre: GOLFO.maceta, acceso: GOLFO_FISICO.ACCESO_MACETA, coordenadas: [-18.00869, 27.78656], x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
+      { nombre: GOLFO.maceta, colada: 'visitar', acceso: GOLFO_FISICO.ACCESO_MACETA, coordenadas: [-18.00869, 27.78656], x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
       { nombre: GOLFO.terrazas, x: -78, z: 12.35, vista: 0.47, texto: GOLFO.vistaPiscinas },
       { nombre: GOLFO.dragon, x: -74.85, z: -0.74, vista: -0.37, texto: GOLFO.cresta },
-      { ...GOLFO.quiosco, x: -64.64, z: 11.61, vista: -1.42 },
+      { ...GOLFO.quiosco, colada: 'visitar', x: -64.64, z: 11.61, vista: -1.42 },
       ...GOLFO_FISICO.PARADAS,
       { ...GOLFO.ermita, x: 49.26, z: 6.19, vista: 0.48 },
       { nombre: GOLFO.mirador, x: 77.3, z: 17.2, texto: GOLFO.camino, vista: -0.16 },

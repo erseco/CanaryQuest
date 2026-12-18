@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { OJALES, PANUELO, puntadasValidas } from './Colada';
 import { CAMPANA, ORDENES, ordenesCumplidas } from './Correo';
 import { PIEZAS, POSTAL, sellosValidos, type PiezaNaval } from './Postal';
 import { contarCestos } from './Camion';
@@ -42,6 +43,8 @@ export interface Partida {
   sellos?: PiezaNaval[];
   /** Tramos cumplidos antes de largar el ancla en La Punta. */
   correo?: number;
+  /** Orden de los charcos del pañuelo. El pozo es la meta final. */
+  puntadas?: number[];
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -93,6 +96,13 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.puntadas !== undefined || dato.inventario.includes(PANUELO)) {
+        const orden = puntadasValidas(dato.puntadas);
+        if (dato.inventario.includes(PANUELO))
+          OJALES.forEach((_, i) => { if (!orden.includes(i)) orden.push(i); });
+        if (orden.length) dato.puntadas = orden;
+        else delete dato.puntadas;
       }
       if (dato.correo !== undefined || dato.inventario.includes(CAMPANA)) {
         const n = dato.inventario.includes(CAMPANA) ? ORDENES.length : ordenesCumplidas(dato.correo);

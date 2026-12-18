@@ -96,6 +96,13 @@
   y desde arriba. El color de los seis vasos de la isla varía con el
   calado y la distancia al borde. Se probaron los dos encuadres en cinco
   tamaños y 2.018 muestras de agua entre La Maceta y La Caleta.
+- **Las dos coladas**. En los lavaderos, Lola sujeta el bordado que
+  reproduce los tres charcos. Se mueve con el dedo o el teclado. E
+  rodea los cordones por pasos y «Sin prisa» elimina la inercia. El
+  orden se conserva en `puntadas`. Al llegar al pozo, el pañuelo queda
+  en la mochila y en el tendedero. «Ver la lava» guía hasta las columnas.
+  Probadas 11.520 partidas con ayuda, 15.840 toques sobre la malla,
+  20 cierres y 6 configuraciones, incluido el movimiento reducido.
 - **Sendero litoral**. Ocho tarimas táctiles, lavaderos, finca, arco,
   prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
   gobierna tanto el terreno como las colisiones. Se probaron los 32
@@ -150,8 +157,6 @@
 
 ## Prioridades
 
-- Usar las columnas curvas de La Maceta en un juego que conecte
-  el paseo, las tres piscinas y Los Lavaderos.
 - Ampliar El Golfo hacia el poblado de Guinea y el lagartario.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

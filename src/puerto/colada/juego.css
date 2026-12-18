@@ -1,0 +1,46 @@
+dialog.colada {
+  overflow: hidden;
+  background: linear-gradient(#38243f90, transparent 20%, transparent 76%, #381e3cb8);
+}
+.colada header > div:last-child { display: flex; gap: .45rem; }
+.colada header small { color: #ffe294; }
+.colada .patio { cursor: pointer; touch-action: none; min-height: 0; }
+.colada footer { width: 100%; }
+.colada footer p {
+  box-sizing: content-box;
+  width: min(calc(100% - 2rem), 32em);
+  min-height: 2.52em;
+  display: grid;
+  align-content: center;
+  background: #482d46f5;
+}
+.colada.final footer small { visibility: hidden; }
+.colada .principal { min-width: 7rem; }
+.colada.final .principal { min-width: 0; }
+.colada .pausa { min-width: 5rem; }
+@media (max-width: 650px), (max-height: 500px) {
+  .colada header { gap: .12rem; }
+  .colada header > div:last-child { gap: 5px; }
+  .colada footer p { min-height: 3.78em; }
+  .colada.final button { padding-inline: .39rem; }
+  .colada.final .mandos { flex-wrap: wrap; }
+}
+@media (max-height: 560px) and (min-width: 510px) {
+  .diorama.colada[open] {
+    grid-template-columns: minmax(114px, 1fr) clamp(220px, 34vw, 325px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .28rem;
+    background: linear-gradient(to left, #371d3ebf, transparent 55%);
+  }
+  .colada .patio { grid-area: 1 / 1 / 3 / 2; }
+  .colada header { flex-direction: column-reverse; text-align: center; gap: .5rem; }
+  .colada footer { align-self: center; }
+  .colada footer small { display: none; }
+  .colada footer p { max-height: 24dvh; overflow-y: auto; }
+  .colada.final .mandos { flex-wrap: wrap; }
+  .colada.final .charcos { order: -1; width: 80%; }
+}
+@media (max-height: 360px) {
+  .colada h2 { font-size: 1rem; }
+  .colada p { margin-block: .2rem; }
+}

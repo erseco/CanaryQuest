@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
+import { PANUELO } from '../src/sistemas/Colada';
 import { CAMPANA, ORDENES } from '../src/sistemas/Correo';
 import { PIEZAS, POSTAL } from '../src/sistemas/Postal';
 import { FLETES, MANIFIESTO } from '../src/sistemas/Pescante';
@@ -228,5 +229,21 @@ describe('Sala de máquinas de La Punta', () => {
     p.inventario.push(CAMPANA);
     SaveManager.guardar(p);
     expect(SaveManager.cargar()).toEqual({ ...p, correo: ORDENES.length });
+  });
+});
+
+
+describe('Las dos coladas', () => {
+  it('conserva el orden de los charcos antes de llegar al pozo y no regala un pañuelo', () => {
+    const p = SaveManager.nueva();
+    p.puntadas = [2, 0, 1];
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(p);
+    p.puntadas = [1, -1, 1.1, 1, 3, 0];
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual({ ...p, puntadas: [1, 0] });
+    p.inventario.push('catalejo', PANUELO);
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual({ ...p, puntadas: [1, 0, 2] });
   });
 });

@@ -104,7 +104,7 @@ export function seguirPaseo(
 }
 
 /** Encuadres cercanos de la laja de La Caleta, del monolito de Pancho
- * y de la pared de lava. El giro conserva el motivo también en vertical. */
+ * y de las paradas de La Maceta. El giro conserva el motivo también en vertical. */
 export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
@@ -114,6 +114,15 @@ export function mirarDetalle(
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
+  }
+  if (punto.tema === 'pilas') {
+    // De las tablas al pañuelo. Levantar la cámara sobre la baranda
+    // de la rampa al cruzar el eje de los lavaderos.
+    const cerca = T.MathUtils.smoothstep(Math.sin(angulo), -0.32, 0.53);
+    const radio = 4.367 - 1.146 * cerca;
+    camara.position.set(x + radio * Math.sin(angulo), y + 3.16 - 1.34 * cerca, z + radio * Math.cos(angulo));
+    camara.lookAt(x + 0.467 - cerca * 0.81, y - 0.324 / zoom + 0.157 * cerca, z - 0.29 + cerca * 0.537);
+    return;
   }
   if (punto.tema === 'columnas') {
     // De perfil se aprecia la curvatura. Al girar se sube por encima

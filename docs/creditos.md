@@ -988,6 +988,11 @@ texturas de picón y madera, las tarimas, los lavaderos y los recorridos
 de las gaviotas son interpretaciones originales (GPL-3.0). Se han acortado
 las distancias y ampliado detalles como los minerales del muro.
 
+El juego **Las dos coladas** y Lola son ficción. La guía de TransHierro
+describe el pozo de agua salobre y las pilas de lavar. El pañuelo toma sus
+tres siluetas de la maqueta de La Maceta. El bordado, la bolita, las figuras,
+la ropa, la cesta y el patio se han creado para el juego (GPL-3.0).
+
 - [Geoparque de El Hierro, ruta La Maceta – Las Puntas](https://geoparqueelhierro.com/rutas/),
   [guía de TransHierro, págs. 36–37](https://transhierro.com/wp-content/uploads/2024/07/GUIA_SENDEROS_TRANSHIERRO_2024_ESP_compressed.pdf#page=36)
   y [Ayuntamiento de La Frontera, mayo de 2010, pág. 15](https://www.aytofrontera.org/revista/mayo-2010.pdf#page=15).

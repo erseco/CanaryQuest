@@ -69,7 +69,8 @@ for (let i = 1; i < EJE_SENDERO.length; i++) {
 export const PARADAS: Rincon[] = [
   ...MIRADORES.map(m => m.parada),
   { ...GOLFO.plaza, x: 30, z: 1 },
-  { ...GOLFO.lavaderos, x: -61.28, z: 5.3, vista: 0.07 },
+  { ...GOLFO.lavaderos, colada: 'jugar' as const, x: -61.28, z: 5.3, vista: -0.428,
+    detalle: { tema: 'pilas' as const, x: -62.871, z: 2.913, y: 1.243, segunda: 0.648 } },
   { ...GOLFO.finca, x: -26, z: 3.61, vista: 2.84 },
   { nombre: GOLFO.paseo, x: 0, z: 3, texto: GOLFO.basalto },
 ].sort((a, b) => a.x - b.x);

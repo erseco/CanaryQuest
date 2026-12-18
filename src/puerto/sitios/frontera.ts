@@ -4,6 +4,7 @@ import { laMaceta } from './maceta';
 import { rocaCurva } from './abanico';
 import { PLAZAS } from './frontera-plano';
 import { baranda, puntagrande } from './puntagrande';
+import { tendedero } from '../colada/tendedero';
 import { sanJuan } from './san-juan';
 import { GOLFO } from '../../data/dialogos';
 import { senderoLitoral } from './sendero';
@@ -16,6 +17,7 @@ export function trazarFrontera(t: Taller): Sitio {
   const { altura, lava } = armarGolfo(t);
   const { muro, entrada, hitos, falua } = puntagrande(t);
   const piscinas = laMaceta(t, muro);
+  const patio = tendedero(t);
 
   for (const s of PLAZAS) losa(t, s, s.r[0] >= 43.8 ? '#938887' : '#b4aa9c', 0.33);
   const paradas = senderoLitoral(t, muro, altura);
@@ -72,14 +74,15 @@ export function trazarFrontera(t: Taller): Sitio {
     pieza(caja, '#ddd1b9', 21.53 + 2.64 * i, 0.398, 2, 0.14, 0.018, 5.91);
 
   return {
-    falua, fachadas: [entrada.puerta],
+    falua, tender: patio.mostrar, fachadas: [entrada.puerta],
     hitos: [
-      ...hitos, ...piscinas.hitos, ...paradas, ermita.hito,
+      ...hitos, ...piscinas.hitos, ...paradas, patio.hito, ermita.hito,
       { nombre: GOLFO.abanico.nombre, superficies: [rocaCurva(t, lava)] },
       { nombre: GOLFO.plaza.nombre, superficies: [techo] },
     ],
     actualizar(...args) {
       piscinas.actualizar(...args);
+      patio.actualizar(...args);
       ermita.actualizar(...args);
       entrada.actualizar(...args);
     },

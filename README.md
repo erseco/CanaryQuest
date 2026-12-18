@@ -50,7 +50,12 @@ canaria.
 
 En **Lugares** hay 40 accesos a 39 escenarios. El Hotel Puntagrande y las
 piscinas de La Maceta comparten un sendero que se puede recorrer en ambos
-sentidos. En la costa de Valverde hay un enlace entre La Caleta y El Tamaduste.
+sentidos. Toca el agua y elige «Ir a ver a Lola» para llegar a los lavaderos.
+En **Las dos coladas**, toca el pañuelo o usa las flechas para guiar la
+bolita por los tres aros y el pozo. E da un paso con ayuda y P pausa.
+El pañuelo se guarda en la mochila. «Ver la lava» lleva a las columnas.
+
+En la costa de Valverde hay un enlace entre La Caleta y El Tamaduste.
 En la **Casa del camión de lata** puedes hablar con Celia y conducir por su
 pista de juguete. Toca el cesto, el carril libre o el otro camión. Con teclado
 se gira con ← y →, se frena con ↓ y se empuja o pita con E. «Sin prisa»

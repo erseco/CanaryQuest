@@ -102,6 +102,8 @@ export interface Sitio {
   ferry?: T.Group;
   /** Barca de carga y su plataforma en el antiguo embarcadero. */
   falua?: { amarre: T.Group; descargar: (n: number) => void };
+  /** Bordado que conserva la vecina al volver a los lavaderos. */
+  tender?: (puntadas: number[], colgado: boolean) => void;
   /** Actualización por fotograma para actores propios del lugar (p. ej. Bizcocho en el Risco). */
   actualizar?: (
     dt: number,
@@ -1012,6 +1014,7 @@ export function crearMaqueta(
     hitos: sitio?.hitos ?? [],
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
     descargar: sitio?.falua?.descargar,
+    tender: sitio?.tender,
     mecer(dt: number) { brisa.value += dt; },
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,
