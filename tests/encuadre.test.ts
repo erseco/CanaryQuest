@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three';
 import { PUEBLOS, type Pueblo } from '../src/data/pueblos';
+import { CALETA } from '../src/data/dialogos';
+import { PALMAS } from '../src/puerto/sitios/caleta-plano';
 import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
 import { paredRecortada } from '../src/puerto/visibilidad';
 import { alturaPaseo, inicio, camino, muelle, tocarPaseo, umbral } from '../src/puerto/paseo';
@@ -103,4 +105,23 @@ it('al dejar el pescante se puede tocar la falúa en vertical', () => {
       expect(Math.abs(pieza.y)).toBeLessThan(0.72);
     }
   }
+});
+
+it('en vertical se ven las tres palmas desde el solárium y los tres vasos desde la azotea', () => {
+  const isla = PUEBLOS['la-caleta'];
+  const camara = new PerspectiveCamera(37, 390 / 844, 0.5, 175);
+  const encuadrar = (nombre: string, objetivos: number[][]) => {
+    const { x, z, vista } = isla.rincones.find(r => r.nombre === nombre)!;
+    const pos = new Vector3(x, alturaPaseo(x, z, 'la-caleta'), z);
+    seguirPaseo(camara, pos.clone(), pos, isla.plano, vista!, DISTANCIA_INICIAL, 844, 1 / 60);
+    camara.updateMatrixWorld();
+    for (const [px, pz, y] of objetivos) {
+      const p = new Vector3(px, y, pz).project(camara);
+      expect(Math.max(Math.abs(p.x), Math.abs(p.y))).toBeLessThan(0.85);
+      expect(Math.abs(p.z)).toBeLessThan(1);
+    }
+  };
+  expect(PALMAS).toHaveLength(3);
+  encuadrar(CALETA.solarium.nombre, [...PALMAS, [-9.7, 8.5, 1.27], [-14.65, 8.52, 1.395]]);
+  encuadrar(CALETA.mirador.nombre, [[4.19, 5.57, 0.51], [-1.45, 16.3, 0.07], [3.6, 12.25, 0.03]]);
 });

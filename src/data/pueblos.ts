@@ -3,7 +3,7 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import { CALETA, GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
-import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
+import { PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
   SUELOS as SUELOS_TERESITAS,
@@ -550,6 +550,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         [29, 4.7, 6.9],
         [21.4, -12.8, 8.6],
         [38.4, -4, 7.8],
+        ...PALMAS_CALETA,
       ],
       suelos: SUELOS_CALETA,
       vallas: VALLAS_CALETA,
@@ -559,10 +560,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     inicio: { x: 6.2, z: 10.5 },
     rincones: [
       { nombre: 'Piscinas de La Caleta', x: 5.6, z: 15.6, texto: 'Tres vasos de agua de mar sobre la lava. Con la pleamar las olas saltan el muro y se forma una cascada.' },
-      { nombre: 'Mirador de las piscinas', x: 11.6, z: 4, texto: 'Desde la azotea de la caseta redonda se ven los tres vasos sobre la lava, la carretera de curvas y la rompiente del este.' },
+      { ...CALETA.mirador, x: 11.6, z: 4, vista: 2.164 },
       { ...CALETA.horno, x: -7.985, z: -0.98, vista: -2.4675 },
-      { nombre: 'Solárium de las jardineras', x: -11.7, z: 9.4, texto: 'Cuatro jardineras redondas, tres de picón negro y una de tierra, entre parterres de tabaibas y verodes.' },
-      { ...CALETA.mar, x: -6.6, z: 22.2, vista: Math.PI },
+      { ...CALETA.solarium, x: -11.7, z: 9.4, vista: -0.555 },
+      { ...CALETA.mar, x: -6.6, z: 22.2, vista: -0.911 },
       { ...CALETA.curva, x: 30.32, z: 11.11, vista: 1.305 },
       { ...CALETA.grabados, x: 38, z: 5.2 },
       { nombre: 'Cancha de La Caleta', x: 12.2, z: -6.5, texto: 'La cancha del barrio, junto al cruce donde aparcan los que bajan a bañarse.' },

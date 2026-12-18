@@ -31,6 +31,11 @@
   El paseo de la curva blanca está despejado hasta la plaza. Ajustados
   los peldaños, las escalas metálicas y las rampas del mirador y la cancha.
   Se revisaron 538.767 puntos y 320 recorridos de los ocho rincones.
+  Toca la azotea verde de la caseta para mirar hacia las piscinas. Desde el
+  solárium se ven tres palmeras y la jardinera pequeña de los verodes.
+  Las frondas se mecen desde el cogollo. Con movimiento reducido se paran
+  y los miradores cambian de vista sin barrido. Los siete peldaños del
+  oeste quedan a la vista de perfil hasta que los cubre el agua.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
@@ -108,7 +113,7 @@
 
 ## Prioridades
 
-- Completar el jardín del solárium y observar las aves entre las piedras.
+- Observar las aves costeras entre las piedras del paseo.
   Contrastar la costa, la piscina natural y el caserío de El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

@@ -32,6 +32,12 @@ export const JARDINERAS: [number, number, number][] = [
   [-9.7, 8.5, 0.9],
   [-10, 11, 1.05],
 ];
+/** Palmas bajas del solárium. La tercera jardinera queda para los verodes. */
+export const PALMAS: [number, number, number][] = [3.98, 3.41, 0, 3.92].flatMap((altura, i) => {
+  const [x, z] = JARDINERAS[i];
+  return altura ? [[x, z, altura]] : [];
+});
+
 /** Parterres de lava y plantas entre los paseos del solárium. */
 export const PARTERRES: Rect[] = [
   [-7.2, 2.6, -4.6, 6.8],
@@ -177,6 +183,9 @@ export const VALLAS: Rect[] = [
 /** Debajo de las losas se retira la lava. Un margen para las caras de la
  * retícula evita que reaparezca entre los peldaños y la lámina de agua. */
 export function vaciarVasos(x: number, z: number, y: number) {
+  // Vaciado para los peldaños y los anclajes que se sumergen en el mar.
+  if (Math.abs(x + 6.9) < 2.41 && z >= 21.84 && z <= 27.1)
+    return Math.min(y, -0.44 - 0.47 * (z - 23.23));
   // En el codo la plataforma de la carretera domina la senda.
   // El talud queda justo bajo su borde, también entre dos vértices.
   if (x >= 29 && x <= 42.88 && z > 3.72 && z < 12.6) {

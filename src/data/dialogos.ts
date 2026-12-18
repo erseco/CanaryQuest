@@ -894,6 +894,14 @@ export const FOTOSUB = {
 };
 
 export const CALETA = {
+  mirador: {
+    nombre: 'Mirador de las piscinas',
+    texto: 'Desde la azotea se entiende la forma de la costa. Un vaso junto a la caseta, dos al otro lado de las gradas y, al fondo, la escalera que baja directa al mar.',
+  },
+  solarium: {
+    nombre: 'Solárium de las jardineras',
+    texto: 'Tres palmeras y cuatro jardineras. Busca la que solo tiene verodes. Entre las piedras negras del picón asoman sus rosetas de hojas verdes.',
+  },
   grabados: {
     nombre: 'Camino de la costa',
     texto: 'Los bimbaches grabaron signos en el basalto de La Caleta. Muchos se agrupan en líneas verticales. Son parte de la escritura líbico-bereber.',

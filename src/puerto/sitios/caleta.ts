@@ -1,7 +1,9 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
+import { CALETA } from '../../data/dialogos';
 import { terreno } from './terreno';
+import { paredDelSolarium } from './solarium';
 import { aparcar } from './coches';
 import { calleDelHorno, solarPedregoso } from './el-horno';
 import { lajasDeCosta } from './lajas';
@@ -190,16 +192,28 @@ export function trazarCaleta(t: Taller): Sitio {
   const reloj = { value: 0 };
   piscinas(t, reloj);
   // Escalera al mar al pie del paseo del oeste, con pasamanos hasta el agua.
-  for (let k = 0; k < 7; k++) pieza(caja, '#a19d96', -6.9, BAJA - 0.16 * (k + 1) - 0.4, 23.45 + k * 0.34, 1.4, 0.8, 0.36);
-  for (const dx of [-0.72, 0.72]) {
-    pieza(caja, '#cfd6d8', -6.9 + dx, 0.38, 24.4, 0.05, 0.05, 2.3, Math.atan2(1.1, 2.2));
-    for (const k of [0, 1, 2]) pieza(poste, '#cfd6d8', -6.9 + dx, 0.48 - k * 0.525, 23.4 + k * 1.05, 0.05, 0.8, 0.05);
+  const acero = '#d7e5e8', cotaEscalon = (k: number) => BAJA - 0.16 * (k + 1);
+  pieza(caja, '#b9afa2', -6.9, BAJA - 0.413, 23.278, 1.821, 0.834, 0.256);
+  for (let k = 0; k < 7; k++) {
+    const y = cotaEscalon(k), z = 23.574 + 0.34 * k;
+    pieza(caja, k < 4 ? '#aea59a' : '#69716b', -6.9, y - 0.438, z, 1.805, 0.876, 0.352);
+    pieza(caja, k < 4 ? '#d9d3bb' : '#8c9887', -6.9, y - 0.011, z + 0.135, 1.785, 0.035, 0.046);
+    if (k % 3 === 0) for (const x of [-7.65, -6.15]) {
+      pieza(poste, acero, x, y + 0.463, z, 0.064, 0.94, 0.064);
+      pieza(poste, '#6d7f87', x, y + 0.024, z, 0.152, 0.052, 0.152);
+      pieza(esfera, acero, x, y + 0.935, z, 0.043, 0.043, 0.043);
+    }
   }
+  for (const x of [-7.65, -6.15])
+    pieza(poste, acero, x, cotaEscalon(3) + 0.935, 24.594, 0.072, Math.hypot(2.04, 0.96), 0.072,
+      Math.PI / 2 + Math.atan2(0.16, 0.34));
   // Toallas de los bañistas sobre la plataforma.
   for (const [x, z, color, giro] of [
     [0.2, 9.6, '#d8453b', 0.3],
     [1.9, 9.462, '#f0c84a', 0.1],
-    [6.6, 13.5, '#3d7fc4', -0.4],
+    [6.6, 13.5, '#8e65ca', -0.4],
+    [-4.04, 8.623, '#25c9ca', -0.26],
+    [-3, 8.96, '#ef823f', -0.23],
     [-1.6, 20.2, '#d8453b', 0.6],
     [4.2, 16.6, '#f2f1ec', -0.2],
   ] as const)
@@ -243,13 +257,21 @@ export function trazarCaleta(t: Taller): Sitio {
     }
   };
   JARDINERAS.forEach(([x, z, r], i) => {
-    pieza(poste, '#c3bcae', x, ALTA + 0.15, z, r * 2, 0.3, r * 2);
+    pieza(poste, '#675f5e', x, ALTA + 0.135, z, r * 1.94, 0.27, r * 1.94);
+    pieza(poste, '#ddd1b9', x, ALTA + 0.266, z, r * 1.912, 0.08, r * 1.912);
     pieza(poste, i === 3 ? '#7b5a3e' : '#2f2b29', x, ALTA + 0.31, z, r * 2 - 0.22, 0.04, r * 2 - 0.22);
     for (let k = 0; k < (i === 3 ? 2 : 3); k++) {
       const a = k * 2.1 + i;
       verode(x + Math.cos(a) * r * 0.45, ALTA + 0.3, z + Math.sin(a) * r * 0.45);
     }
-    if (i === 3) tabaiba(x, ALTA + 0.32, z, 0.4);
+    if (i === 2) {
+      // La jardinera del verode se distingue por la roseta central.
+      for (let k = 0; k < 15; k++) {
+        const a = k * 2.4, r = k < 8 ? 0.161 : 0.089;
+        pieza(esfera, k < 8 ? '#62a864' : '#9ccd4d', x + Math.cos(a) * r, ALTA + 0.419 + k * 0.018,
+          z + Math.sin(a) * r, 0.25, 0.051, 0.113, 0, -a, 0.47 + k * 0.046);
+      }
+    }
   });
   PARTERRES.forEach(([x0, z0, x1, z1], i) => {
     // Contorno redondeado y algo irregular, de piedra de lava con picón dentro.
@@ -277,6 +299,7 @@ export function trazarCaleta(t: Taller): Sitio {
       else pieza(esfera, '#3e3936', px, y + 0.35, pz, 0.25 + azar() * 0.2, 0.2, 0.25);
     }
   });
+  paredDelSolarium(t);
   // El camino en curva: un bordillo de basalto que rodea el vaso alto por el norte y baja al mirador.
   const curva: Paso[] = [
     [-1, 0.3, ALTA], [0.5, -0.3, ALTA], [3, -0.5, ALTA], [5.2, -0.2, ALTA], [6.5, 1.3, ALTA], [6.3, 3.2, ALTA],
@@ -287,8 +310,10 @@ export function trazarCaleta(t: Taller): Sitio {
   // --- Caseta redonda del mirador, con azotea, pretil blanco y escalera hasta la senda ---
   const { x: mx, z: mz, r: mr } = CASETA;
   const torre = new T.CylinderGeometry(1, 1, 1, 20);
-  superficie(torre, muroBlanco, mx, (MIRADOR - 0.06 + fondo) / 2, mz, mr, MIRADOR - 0.06 - fondo, mr, 2.4);
-  pieza(torre, '#9a958e', mx, MIRADOR - 0.04, mz, mr - 0.05, 0.08, mr - 0.05);
+  const salvia = tenido(cal, '#9bd0b5');
+  const caseta = superficie(torre, salvia, mx, (MIRADOR + fondo) / 2, mz, mr, MIRADOR - fondo, mr, 2.4);
+  pieza(torre, blanco, mx, MIRADOR - 0.082, mz, mr + 0.045, 0.117, mr + 0.045);
+  pieza(torre, '#526263', mx, ALTA + 0.05, mz, mr + 0.018, 0.167, mr + 0.018);
   // Pretil curvo de la azotea, abierto al norte hacia la pasarela.
   for (let k = 0; k < 20; k++) {
     const a = (k / 20) * Math.PI * 2 + Math.PI / 20;
@@ -300,8 +325,22 @@ export function trazarCaleta(t: Taller): Sitio {
     const px = mx + Math.cos(a) * (mr + 0.02),
       pz = mz + Math.sin(a) * (mr + 0.02),
       puerta = a === Math.PI * 0.9;
-    pieza(caja, puerta ? '#3f6f8f' : '#2f5f7f', px, ALTA + (puerta ? 0.6 : 0.85), pz, 0.08, puerta ? 1.2 : 0.55, puerta ? 0.75 : 0.6, 0, -a);
-    if (!puerta) ventanas.push([px, ALTA + 0.85, pz, 0.1, 0.4, 0.4]);
+    const alto = puerta ? 1.18 : 0.57, centro = ALTA + (puerta ? 0.59 : 0.811);
+    const tabla = (largo: number, lado: number, y: number, h: number, w: number, color: string) => {
+      pieza(caja, color, px + Math.cos(a) * largo - Math.sin(a) * lado, y,
+        pz + Math.sin(a) * largo + Math.cos(a) * lado, 0.046, h, w, 0, -a);
+    };
+    tabla(-0.027, 0, centro, alto + 0.09, 0.844, blanco);
+    tabla(0, 0, centro, alto, 0.768, '#343331');
+    if (puerta) {
+      for (let i = 0; i < 6; i++) tabla(0.018, (i - 2.5) * 0.122, centro, alto - 0.031, 0.114,
+        i % 2 ? '#744631' : '#895338');
+      tabla(0.054, -0.251, centro, 0.081, 0.085, '#f5cb6b');
+    } else {
+      ventanas.push([px, centro, pz, 0.11, 0.44, 0.39]);
+      for (const lado of [-1, 1]) for (let i = 0; i < 6; i++)
+        tabla(0.022, lado * 0.268, centro + (i - 2.5) * 0.09, 0.068, 0.19, '#713d28');
+    }
   }
   pieza(caja, '#9a958e', 11.6, MIRADOR - 0.06, 1.389, 1.374, 0.12, 2.691); // pasarela
   for (const lado of [-1, 1]) pieza(caja, blanco, 11.6 + lado * 0.62, MIRADOR + 0.25, 1.794, 0.1, 0.5, 1.198);
@@ -625,6 +664,8 @@ export function trazarCaleta(t: Taller): Sitio {
       [2, 38, 27],
     ],
     enSeco: [],
+    recortables: [salvia],
+    hitos: [{ nombre: CALETA.mirador.nombre, superficies: [caseta] }],
     actualizar(dt, _tiempo, pos, _dialogo, _hablar, reducir) {
       if (!reducir) reloj.value += dt;
       desbordar(reloj.value, reducir, Math.hypot(pos.x - 7, pos.z - 17));

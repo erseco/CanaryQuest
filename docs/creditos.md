@@ -1068,3 +1068,11 @@ Materiales, piezas de las farolas, piedras y hojas en roseta originales (GPL-3.0
   y a la [ficha de las piscinas del Cabildo](https://elhierro.travel/piscinas-naturales/el-hierro/piscinas-de-la-caleta/).
   El punto del paseo sirve para contar la historia de la costa. No indica
   la situación de un panel ni propone una lectura de los signos.
+
+### Jardineras, caseta y pared del solárium
+
+La paleta se contrastó con la [calle El Horno en Street View, junio de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8007961,-17.8879363&heading=208&pitch=-25).
+Las palmeras bajas, el portón, el proyector, el aro y las toallas toman como
+referencia visual la [esfera de Felipe Lorenzo, septiembre de 2015](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8007605,-17.8874642&heading=230&pitch=-8)
+en Google Maps. Composición, plantas, muro, caseta y animación de las frondas
+de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.

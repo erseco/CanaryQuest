@@ -238,7 +238,7 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, actualizarSitio, puntoSitio } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, mecer, actualizarSitio, puntoSitio } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
@@ -776,7 +776,7 @@ export async function abrirPuerto(
   // Rincones a los que se pasea: al llegar se describen, como en una aventura gráfica.
   function mirarRincon(r: Rincon) {
     // Gira por el camino más corto hacia el encuadre del rincón.
-    if (r.vista !== undefined && !movimientoReducido.matches)
+    if (r.vista !== undefined)
       giroRincon = angulo + Math.atan2(Math.sin(r.vista - angulo), Math.cos(r.vista - angulo));
   }
   function contar(r: Rincon, luego?: () => void) {
@@ -1479,6 +1479,7 @@ export async function abrirPuerto(
     if (casaActual) {
       if (!movimientoReducido.matches) habitacion.actualizar(tiempo);
     } else if (!movimientoReducido.matches) rebano?.(tiempo);
+    if (!casaActual && !reducir) mecer(dt);
     if (!casaActual) actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
       if (dialogo.length > 0) return;
       ruta = [];
@@ -1510,7 +1511,13 @@ export async function abrirPuerto(
       angulo += giro * dt * 1.77;
     }
     if (giroRincon !== undefined) {
-      angulo = T.MathUtils.damp(angulo, giroRincon, 2.6, dt);
+      // El texto del mirador describe una vista concreta. Con movimiento
+      // reducido se llega a esa vista por corte, sin barrido ni cabeceo.
+      if (reducir) {
+        angulo = giroRincon;
+        centro.copy(pos);
+        pendiente = undefined;
+      } else angulo = T.MathUtils.damp(angulo, giroRincon, 2.6, dt);
       if (Math.abs(giroRincon - angulo) < 0.005) giroRincon = undefined;
     }
     if (detalle) mirarDetalle(camara, detalle, angulo, distancia);

@@ -131,24 +131,19 @@ export function crearMaqueta(
   // Vegetación aparte: las frondas se hornean con su propio material para poder
   // mecerlas al viento en el vertex shader, sin animar nada por CPU ni por hoja.
   const mateVegetacion = mate.clone();
-  const uniformesViento = { uTiempo: { value: 0 } };
+  const brisa = { value: 0 };
   mateVegetacion.onBeforeCompile = (shader) => {
-    shader.uniforms.uTiempo = uniformesViento.uTiempo;
+    shader.uniforms.uTiempo = brisa;
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nuniform float uTiempo;')
+      .replace('#include <common>', '#include <common>\nuniform float uTiempo;\nattribute float flexion;')
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-        // Balanceo de viento sutil: mueve más lo alto y deja quieta la base.
-        vec3 posMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;
-        float altura = max(posMundo.y, 0.0);
-        transformed.x += sin(posMundo.x * 0.5 + uTiempo * 0.8) * 0.04 * altura;
-        transformed.z += cos(posMundo.z * 0.45 + uTiempo * 0.65) * 0.03 * altura;`,
+        // La base del raquis queda atada al cogollo a cualquier cota.
+        float fase = dot(transformed.xz, vec2(.37,.16)) - uTiempo * 1.24;
+        float racha = .067 * sin(fase) + .032 * sin(2.4 * fase + uTiempo * .73);
+        transformed += flexion * vec3(racha, .047 * cos(fase + transformed.y), racha * .68);`,
       );
-  };
-  // El uniform se actualiza aquí de forma autocontenida: no hace falta tocar `vista.ts`.
-  mateVegetacion.onBeforeRender = () => {
-    uniformesViento.uTiempo.value = performance.now() / 1000;
   };
   const { plano, inicio = INICIO } = PUEBLOS[pueblo];
   // Extremos del muelle: el relieve del fondo, el matorral y las rocas de la costa los acompañan.
@@ -173,7 +168,7 @@ export function crearMaqueta(
   const piezas: T.BufferGeometry[] = [];
   // Frondas y hojas que van aparte para poder mecerlas al viento en el shader.
   const piezasVegetacion: T.BufferGeometry[] = [];
-  // Núcleo compartido por `pieza` (malla principal) y `piezaVegetal` (vegetación):
+  // Núcleo compartido por `pieza` (malla principal) y el lote de frondas:
   // clona, coloca, hornea el AO y escribe el color por vértice sobre el lote `destino`.
   function apilar(
     forma: T.BufferGeometry,
@@ -250,21 +245,6 @@ export function crearMaqueta(
     rz = 0,
   ) {
     apilar(forma, color, x, y, z, w, h, d, rx, ry, rz, piezas);
-  }
-  function piezaVegetal(
-    forma: T.BufferGeometry,
-    color: string,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    rx = 0,
-    ry = 0,
-    rz = 0,
-  ) {
-    apilar(forma, color, x, y, z, w, h, d, rx, ry, rz, piezasVegetacion);
   }
   function hornear(parent: T.Object3D, material = mate, lista = piezas) {
     const mesh = new T.Mesh(mergeGeometries(lista), material);
@@ -882,12 +862,27 @@ export function crearMaqueta(
         h / 8 + 0.025,
         0.45 - j * 0.018,
       );
+    const baja = plano.sitio === 'caleta' && h < 5;
+    if (baja) {
+      // Las bases de las hojas viejas quedan imbricadas en el tronco.
+      for (let k = 0; k < 5; k++) for (let j = 0; j < 7; j++) {
+        const a = (2 * j + k) * Math.PI / 7, y = h - 0.77 + k * 0.15;
+        pieza(esfera, (k + j) % 2 ? '#855837' : '#ac7946', x + 0.18 * (y / h) ** 2 + 0.162 * Math.cos(a),
+          y, z + 0.162 * Math.sin(a), 0.111, 0.136, 0.115, 0, -a, -0.46);
+      }
+      for (const lado of [-1, 1]) for (let k = 0; k < 8; k++) {
+        const a = 2.4 * k;
+        pieza(esfera, k % 3 ? '#ed9f27' : '#f8bf47', x + 0.18 + (0.32 + 0.1 * Math.sin(a)) * lado,
+          h - 0.2 - k * 0.046, z + 0.09 * Math.cos(a), 0.085, 0.119, 0.08);
+      }
+    }
     for (let j = 0; j < 15; j++) {
       const a = j * 2.4,
-        largo = 1.5 + azar(),
-        subida = 0.4 + azar() * 0.7;
+        largo = (1.5 + azar()) * (baja ? j < 7 ? 0.735 : 0.561 : 1),
+        subida = (0.4 + azar() * 0.7) * (baja ? j < 7 ? 0.71 : 1.12 : 1);
       const vertices: number[] = [];
-      const curva = (t: number) => subida * Math.sin(t * Math.PI) - 0.46 * t * t;
+      const caida = baja ? j < 7 ? 0.689 : 0.147 : 0.46;
+      const curva = (t: number) => subida * Math.sin(t * Math.PI) - caida * t * t;
       for (let k = 0; k < 19; k++) {
         const t = k / 19,
           siguiente = (k + 1) / 19;
@@ -902,7 +897,7 @@ export function crearMaqueta(
           curva(siguiente),
           siguiente * largo,
         );
-        const ancho = 0.43 * Math.sin(t * Math.PI) ** 0.6;
+        const ancho = (baja ? 0.341 : 0.43) * Math.sin(t * Math.PI) ** 0.6;
         for (const lado of [-1, 1])
           vertices.push(
             0,
@@ -919,7 +914,11 @@ export function crearMaqueta(
       const geo = new T.BufferGeometry();
       geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
       geo.computeVertexNormals();
-      piezaVegetal(geo, j % 2 ? '#447e5b' : '#70944f', x + 0.18, h, z, 1, 1, 1, 0, a);
+      const pesos = new Float32Array(vertices.length / 3);
+      for (let i = 0; i < pesos.length; i++) pesos[i] = Math.min(1, vertices[i * 3 + 2] / largo) ** 1.6;
+      geo.setAttribute('flexion', new T.BufferAttribute(pesos, 1));
+      const color = baja ? ['#498968', '#6b9149', '#b6bc58', '#7dad54'][j % 4] : j % 2 ? '#447e5b' : '#70944f';
+      apilar(geo, color, x + 0.18, h, z, 1, 1, 1, 0, a, 0, piezasVegetacion);
       geo.dispose();
     }
   }
@@ -1009,6 +1008,7 @@ export function crearMaqueta(
     hitos: sitio?.hitos ?? [],
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
     descargar: sitio?.falua?.descargar,
+    mecer(dt: number) { brisa.value += dt; },
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,
   };
