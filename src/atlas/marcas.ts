@@ -59,6 +59,17 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-3, -5, 6, 2, tinta);
     g.fillStyle(miel).fillTriangle(-9, -1, 0, 5, 9, -1);
     ola();
+  } else if (id === 'guinea') {
+    // Lagarto sobre el muro, con los ocelos en el costado.
+    trazo(-7, 0, -10, -5, agua);
+    trazo(-7, 0, -3, 1, agua);
+    for (const x of [-3, 4]) {
+      trazo(x, 0, x - 2, -6, agua);
+      trazo(x, 0, x - 3, 6, agua);
+    }
+    g.fillStyle(agua).fillEllipse(0, 0, 13, 7).fillCircle(7, -1, 3.87);
+    g.fillStyle(tinta).fillCircle(8, -2, 1.17);
+    for (const x of [-3, 0, 3]) g.fillStyle(miel).fillCircle(x, 0.6, 1);
   } else if (id === 'el-tamaduste') {
     caja(-9, -5, 18, 8);
     for (const x of [-4, 4]) g.fillStyle(0x125256).fillCircle(x, 2, 3);

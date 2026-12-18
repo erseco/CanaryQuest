@@ -3,6 +3,7 @@ import { tallerDePiezas } from './piezas';
 import type { CasaPuerto } from '../data/pueblos';
 import { plantaInterior } from './paseo';
 import { persona } from './persona';
+import { casaDeColmo } from './guinea/casa';
 import { casaDeVerano, jugarEnLaMesa } from './mudada/casa';
 import { camaraSubmarina, revelar, vestuario } from './buceo';
 import { salaNaval } from './coleccion/sala';
@@ -65,6 +66,10 @@ export function crearInterior() {
 
 function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Group, pendulo: T.Group) {
   const tipo = casa.interior;
+  if (tipo === 'colmo') {
+    casaDeColmo(casa, sala, mesa, objeto);
+    return;
+  }
   const { x, z, ancho: w, fondo: d } = plantaInterior(casa);
   const cal = '#ffeccb', madera = '#945a39', sombra = '#583932', marco = casa.color;
   const barro = '#ba603e', mar = '#206779', oro = '#f6bc5d', hoja = '#337256', lino = '#ffe6ad';

@@ -10,6 +10,7 @@ import { trazarRestinga } from './sitios/restinga';
 import { trazarOrchilla } from './sitios/orchilla';
 import { trazarElPinar } from './sitios/el-pinar';
 import { trazarValverde } from './sitios/valverde';
+import { trazarGuinea } from './sitios/guinea';
 import { trazarTamaduste } from './sitios/tamaduste';
 import { trazarCaleta } from './sitios/caleta';
 import { trazarFrontera } from './sitios/frontera';
@@ -497,7 +498,7 @@ export function crearMaqueta(
   }
   // Estos lugares construyen las fachadas de las casas visitables en su
   // propio trazado. Conservar el orden de las piezas y el azar de los demás.
-  if (!['betancuria', 'la-restinga', 'frontera', 'el-tamaduste'].includes(pueblo))
+  if (!['betancuria', 'la-restinga', 'frontera', 'el-tamaduste', 'guinea'].includes(pueblo))
     for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
   let sitio: Sitio | undefined;
   const taller: Taller = {
@@ -519,6 +520,7 @@ export function crearMaqueta(
   else if (plano.sitio === 'orchilla') sitio = trazarOrchilla(taller);
   else if (plano.sitio === 'el-pinar') sitio = trazarElPinar(taller);
   else if (plano.sitio === 'valverde') sitio = trazarValverde(taller);
+  else if (plano.sitio === 'guinea') sitio = trazarGuinea(taller);
   else if (plano.sitio === 'tamaduste') sitio = trazarTamaduste(taller);
   else if (plano.sitio === 'caleta') sitio = trazarCaleta(taller);
   else if (plano.sitio === 'frontera') sitio = trazarFrontera(taller);

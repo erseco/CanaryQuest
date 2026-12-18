@@ -47,7 +47,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { GUINEA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -112,12 +112,13 @@ export async function abrirPuerto(
   const { plano, salidas } = barrio;
   /** Con playa o tercer barrio, la cámara, las sombras y el horizonte abarcan más. */
   const litoral = pueblo === 'frontera';
+  const guinea = pueblo === 'guinea';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
   const pintar = pueblo === 'mogan' ? horizonteMogan
     : pueblo === 'la-restinga' ? horizonteRestinga
-    : pueblo === 'el-tamaduste' ? horizonteTamaduste : litoral ? horizonteGolfo : undefined;
+    : pueblo === 'el-tamaduste' ? horizonteTamaduste : litoral || guinea ? horizonteGolfo : undefined;
   const recursos = await cargarRecursos(pintar);
   const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
   // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
@@ -157,7 +158,7 @@ export async function abrirPuerto(
     noche = new T.Color(cumbre ? '#070d1f' : '#344e70');
   const cielo = new T.Color(), fondoInterior = new T.Color('#568787');
   const brumaBosque = new T.Color('#a1c9b9');
-  const cenit = new T.Color(pintar ? '#4993bc' : '#3f98ca');
+  const cenit = new T.Color(guinea ? '#4f9fd8' : pintar ? '#4993bc' : '#3f98ca');
   escena.background = cielo;
   escena.fog = new T.Fog(cielo, plano.bruma?.[0] ?? (grande ? 44 : 26), plano.bruma?.[1] ?? (grande ? 150 : 68));
   const ambiente = new T.HemisphereLight(cumbre ? 0xe2edff : 0xffedd4, 0x8199ae, 1.5);
@@ -197,19 +198,19 @@ export async function abrirPuerto(
   const giroPintura = -0.82,
     haciaMar = plano.marAbierto ?? 0,
     // Medio arco de mar abierto, en radianes.
-    medioMar = plano.sinMar ? 0 : SEMIARCO_MAR,
+    medioMar = plano.sinMar && !guinea ? 0 : SEMIARCO_MAR,
     arcoTierra = Math.PI * 2 - medioMar * 2;
   const horizonte = new T.Mesh(
     new T.CylinderGeometry(50, 50, 44, 96, 1, true, haciaMar + medioMar - giroPintura, arcoTierra),
     paisaje,
   );
   if (!pintar) recursos.horizonte.repeat.x = (4 * arcoTierra) / (Math.PI * 2);
-  horizonte.scale.setScalar(grande ? 1.6 : 1);
-  horizonte.position.y = (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
+  horizonte.scale.setScalar(guinea ? 2.45 : grande ? 1.6 : 1);
+  horizonte.position.y = guinea ? 31.317 : (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
   horizonte.rotation.y = giroPintura;
   // En El Golfo se camina más allá del radio del cielo en los dos sentidos.
-  const fondo = litoral ? new T.Group() : exterior;
-  if (litoral) exterior.add(fondo);
+  const fondo = litoral || guinea ? new T.Group() : exterior;
+  if (litoral || guinea) exterior.add(fondo);
   fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
   const lineaMar = perfilMarino(horizonte.position.y, horizonte.scale.y, NIVEL_MAR);
@@ -424,8 +425,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : -0.36,
-    distancia = escaparate ? 40 : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : DISTANCIA_INICIAL,
+  let angulo = litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : -0.36,
+    distancia = escaparate ? 40 : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : DISTANCIA_INICIAL,
     luz = 0,
     destinoLuz = 0,
     animacion = 0,
@@ -896,9 +897,10 @@ export async function abrirPuerto(
     lugares.push({ nombre: texto, punto: muelle(pueblo), activar: () => viajar(porMar, true), gesto: 'salir' });
   }
   if (tierra) {
-    carteles.push({ indice: lugares.length, texto: PUEBLOS[tierra].nombre });
+    const lugar = tierra === 'frontera' ? GOLFO.aPuntas : PUEBLOS[tierra].nombre;
+    carteles.push({ indice: lugares.length, texto: lugar });
     lugares.push({
-      nombre: guia.ir + ' ' + PUEBLOS[tierra].nombre,
+      nombre: guia.ir + ' ' + lugar,
       punto: camino(pueblo),
       activar: () => viajar(tierra),
       gesto: 'salir',
@@ -1089,7 +1091,8 @@ export async function abrirPuerto(
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
-        ? enColeccion() ? conPostal() ? COLECCION.postal : COLECCION.buscar
+        ? casaActual.interior === 'colmo' ? id ? GUINEA.hogar : GUINEA.hogarVisto
+          : enColeccion() ? conPostal() ? COLECCION.postal : COLECCION.buscar
           : enMudada() ? conCamion() ? MUDADA.hecho : MUDADA.mesa
           : enBuceo() ? tieneAlbum() ? FOTOSUB.logro : FOTOSUB.mesa
           : queseria() ? conCalco() ? objetivo() : QUESERIA.mesa : oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
@@ -1097,6 +1100,7 @@ export async function abrirPuerto(
           ? objetivo() || personaje.buscar
           : enBosque ? objetivo() || SILBO.buscar : enValle ? objetivo() || QUESERIA.buscar : rastroActivo && objetivo()
             ? objetivo()
+            : guinea ? GUINEA.bienvenida
             : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
               : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
                 ? conManifiesto() ? GOLFO.cargado : GOLFO.salida : GOLFO.travesia
@@ -1375,7 +1379,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || plano.sitio === 'restinga' || plano.sitio === 'tamaduste' ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z)) : undefined);
+      litoral || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z)) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0].visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
@@ -1698,7 +1702,7 @@ export async function abrirPuerto(
     if (pueblo === 'garajonay') (escena.fog as T.Fog).color.lerp(brumaBosque, (1 - luz) * 0.79);
     // El reflejo bajo la cámara ve por encima del cilindro. Prolongar el azul
     // del cielo a esa altura sin cambiar el tono cálido de la bruma lejana.
-    if (!casaActual && !plano.sinMar && !cumbre) cielo.copy(cenit).multiply(paisaje.color);
+    if (!casaActual && (!plano.sinMar || guinea) && !cumbre) cielo.copy(cenit).multiply(paisaje.color);
     aguaMaterial.uniforms.tiempo.value = reducir ? 0 : tiempo;
     aguaMaterial.uniforms.oscuridad.value = luz;
     if (detalle) {
@@ -1725,6 +1729,10 @@ export async function abrirPuerto(
       camara.lookAt(centro);
     } else {
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
+    }
+    if (guinea) {
+      // El cielo se proyecta detrás del risco incluso al levantar la mirada.
+      fondo.position.set(camara.position.x, 0, camara.position.z);
     }
     if (litoral) {
       fondo.position.x = centro.x;

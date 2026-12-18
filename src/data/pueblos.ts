@@ -2,8 +2,9 @@ import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
+import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { CALETA, COLECCION, GOLFO, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { CALETA, COLECCION, GOLFO, GUINEA, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -18,7 +19,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
+export type Pueblo = 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'guinea' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -36,7 +37,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
+  sitio?: 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'guinea' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -95,7 +96,7 @@ export interface CasaPuerto {
   fondo: number;
   color: string;
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -135,7 +136,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas'; segunda: number };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -594,7 +595,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       suelos: GOLFO_FISICO.SUELOS,
       vallas: GOLFO_FISICO.VALLAS,
     },
-    salidas: {},
+    salidas: { tierra: 'guinea' },
+    carretera: { x: 22.471, z: 0.716 },
     casas: [casa(COLECCION.sala, GOLFO_FISICO.PORTAL.x, 5.79, 5.74, 4.26, 7.96, '#195676', 'coleccion')],
     inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
@@ -3640,6 +3642,36 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...TAMADUSTE.verodes, x: 10.07, z: -13.855, vista: Math.PI },
       { ...TAMADUSTE.verano, x: -6.243, z: -10.08, vista: -0.272 },
       { ...TAMADUSTE.cueva, x: -24.24, z: 15.65, vista: -2.213 },
+    ],
+  },
+  guinea: {
+    nombre: GUINEA.nombre,
+    isla: 'el-hierro',
+    municipio: 'La Frontera',
+    poi: 'guinea',
+    plano: {
+      sitio: 'guinea', orillas: [], canales: [], lava: true,
+      foco: [-11.4, 4], bruma: [42, 141], horizonte: 4.2,
+      sinMar: true, sinFaroles: true, marAbierto: 0,
+      cuesta: { mirada: 0.432, picado: 0.595, desnivel: 1.7 },
+      palmeras: [[-5.217, 8.86, 4.331], [12.296, 3.281, 3.309], [-35.166, 3.827, 3.842]],
+      suelos: GUINEA_FISICA.SUELOS, vallas: GUINEA_FISICA.VALLAS, cota: GUINEA_FISICA.cotaGuinea,
+    },
+    inicio: GUINEA_FISICA.LLEGADA,
+    salidas: { tierra: 'frontera' },
+    carretera: GUINEA_FISICA.SALIDA,
+    casas: [{ nombre: GUINEA.casa, ...GUINEA_FISICA.CASA, color: '#945134', interior: 'colmo', objeto: 'peine-de-colmo' }],
+    rincones: [
+      { ...GUINEA.entrada, x: 4.217, z: 6.823, vista: 0.057,
+        detalle: { tema: 'rodadero', x: 0.959, z: -2.302, y: 1.856, segunda: 0.25 } },
+      { ...GUINEA.tubo, x: GUINEA_FISICA.BOCA.x, z: -4.196, vista: 0.214 },
+      { ...GUINEA.lagarto, x: GUINEA_FISICA.LAGARTARIO.x, z: -3.916, vista: 0.194,
+        detalle: { tema: 'lagarto', ...GUINEA_FISICA.LAGARTARIO, y: 2.562, segunda: -0.762 } },
+      { ...GUINEA.aljibe, x: -17.11, z: -0.585, vista: -0.126 },
+      { ...GUINEA.uva, x: -28.49, z: -2.732, vista: -0.094 },
+      { ...GUINEA.era, x: -37.324, z: -2.228, vista: 0.967 },
+      { ...GUINEA.murete, x: -30.964, z: 13.628, vista: 2.681 },
+      { ...GUINEA.tuneras, x: -20.167, z: 9.97, vista: 1.125 },
     ],
   },
 };

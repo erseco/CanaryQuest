@@ -87,8 +87,17 @@ export function seguirPaseo(
   }
   if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
+  if (plano.sitio === 'guinea') {
+    // De espaldas al risco, levantar el objetivo al alejar la cámara.
+    // La cota del paseo termina al pie del cono de derrubios.
+    const cerca = -frente * alcance - centro.z - 20.25 - 0.463 * (alcance - 16);
+    inclinacion = Math.max(inclinacion, base + 1.075 * T.MathUtils.smoothstep(cerca, -4.7, 18.37));
+  }
   // Compensar el aumento de distancia al subir para conservar el tamaño del viajero.
-  const radio = alcance * Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
+  const escala = Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
+  // En Guinea también se compensa el acortamiento aparente del cuerpo
+  // al mirar desde la parte alta del risco.
+  const radio = alcance * escala * (plano.sitio === 'guinea' ? Math.min(1, escala) : 1);
   const margen = alto < 660 ? 0.026 : 0.051;
   const balcones = plano.sitio === 'tamaduste'
     ? 1.137 * T.MathUtils.smoothstep(frente, 0.18, 0.69) * T.MathUtils.smoothstep(centro.z, -3.2, 4.1)
@@ -109,11 +118,30 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
-  const escala = punto.tema === 'aves' ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
+  const escala = punto.tema === 'lagarto' ? Math.min(1.059, camara.aspect * 0.884)
+    : punto.tema === 'rodadero' ? Math.min(0.858, Math.max(0.54, camara.aspect * 0.94))
+    : punto.tema === 'aves' ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
   const zoom = escala * DISTANCIA_INICIAL / distancia;
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
+  }
+  if (punto.tema === 'rodadero') {
+    // De los tres caminos al cono de derrubios, levantando la línea
+    // de visión por encima de los tejados del poblado.
+    const risco = T.MathUtils.smoothstep(Math.sin(angulo), 0.073, 0.242);
+    const mar = 1 - T.MathUtils.smoothstep(Math.cos(angulo), -0.513, 0.763);
+    const radio = 17.124;
+    camara.position.set(x + radio * Math.sin(angulo), 6.071 + mar * 8.917, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y + risco * 8.16 * (1 - mar), z);
+    return;
+  }
+  if (punto.tema === 'lagarto') {
+    // Dejar el cristal y sus montantes fuera del centro del encuadre.
+    const radio = 1.776;
+    camara.position.set(x + radio * Math.sin(angulo), y + 0.642, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y - 0.132 / zoom, z);
+    return;
   }
   if (punto.tema === 'pilas') {
     // De las tablas al pañuelo. Levantar la cámara sobre la baranda

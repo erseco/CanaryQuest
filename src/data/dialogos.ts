@@ -232,6 +232,10 @@ export const VISITAS = {
     nombre: 'Piscinas de La Caleta', zona: 'Valverde · El Hierro',
     descripcion: 'Pasea junto a las tres piscinas y prueba a saltar entre las lajas con el vuelvepiedras.',
   },
+  guinea: {
+    nombre: 'Ecomuseo de Guinea', zona: 'La Frontera · El Hierro',
+    descripcion: 'Descubre las casas de piedra bajo el risco, visita el lagartario y asómate al tubo volcánico.',
+  },
   'el-tamaduste': {
     nombre: 'El Tamaduste', zona: 'Valverde · El Hierro',
     descripcion: 'Baja desde las casas de postigos verdes al trampolín de El Río, una ensenada que se llena con el mar.',
@@ -663,6 +667,7 @@ export const CUADERNO = {
     'campana-del-correillo': 'Recuerdo de la maqueta de La Punta. El puente enviaba una orden por el telégrafo. Desde máquinas, otra aguja confirmaba que la habían recibido.',
     'postal-de-puntagrande': 'La postal del hotel de Las Puntas tiene los sellos de Arturo, la brújula y el telégrafo. En la colección naval puedes volver a mirar las tres piezas.',
     'camion-de-lata': 'Celia aprovechó una lata de sardinas para construirlo. Por San Juan, en El Tamaduste, el ruido de la bocina lo hacían los propios niños. Vuelve a su casa para jugar.',
+    'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
     'album-de-la-restinga': 'Un mero, un angelote y un pejeverde. En el centro de buceo de La Restinga puedes volver a ver tus fotos.',
@@ -683,6 +688,7 @@ export const CUADERNO = {
     'campana-del-correillo': 'Campana del correíllo',
     'postal-de-puntagrande': 'Postal de Puntagrande',
     'camion-de-lata': 'Camión de lata',
+    'peine-de-colmo': 'Réplica de un peine de colmo',
     'panuelo-de-las-dos-coladas': 'Pañuelo de las dos coladas',
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'album-de-la-restinga': 'Álbum de La Restinga',
@@ -1199,4 +1205,50 @@ export const COLADA = {
   ayuda: 'Flechas o WASD para inclinar · E para avanzar con Lola · P para pausar',
   ruta: 'Ver la lava',
   volver: 'Volver',
+};
+
+
+export const GUINEA = {
+  nombre: 'Ecomuseo de Guinea',
+  bienvenida: 'Sigue el camino de tierra hasta la casa del tejado de paja o sube a ver al lagarto gigante.',
+  letrero: 'ECOMUSEO DE GUINEA',
+  cartel: 'LAGARTARIO',
+  casa: 'Casa de colmo',
+  hogar: 'Al fondo está la cama. Junto al haz de centeno hay una réplica del peine que se usaba para preparar la paja del tejado.',
+  hogarVisto: 'El haz de paja queda bien sujeto entre las varas del techo. Busca junto a la casa el aljibe donde guardaban el agua.',
+  entrada: {
+    nombre: 'Recepción del ecomuseo',
+    texto: 'Desde aquí se ven tres caminos. Uno sube al tubo volcánico, otro va al lagartario y el de los muros de piedra entra en el poblado.',
+    reverso: 'Mira la ladera por encima de los tejados. ¿Ves ese abanico de piedras al pie del risco? Lo llaman el Rodadero.',
+  },
+  tubo: {
+    nombre: 'Tubo volcánico de Guinea',
+    texto: 'En la superficie, la lava se enfrió hasta formar un techo. Debajo siguió corriendo y, al vaciarse el conducto, quedó el tubo.',
+    reverso: 'Por debajo de esta ladera hay unos noventa metros de recorrido. La visita se hace con guía.',
+  },
+  lagarto: {
+    nombre: 'Lagartario',
+    texto: 'En este centro se trabaja para recuperar el lagarto gigante de El Hierro. Acércate al cristal y busca las motas amarillas del costado.',
+    reverso: 'Esas manchas redondas se llaman ocelos. Fíjate también en la cabeza ancha y en lo larga que es la cola.',
+  },
+  aljibe: {
+    nombre: 'El aljibe',
+    texto: '¿Ves el pequeño brocal? Debajo hay un depósito para guardar agua. En el poblado de Guinea se han contado catorce aljibes.',
+  },
+  uva: {
+    nombre: 'El lagar',
+    texto: 'En esta pila se pisaba la uva. Sigue la ranura de la piedra con la vista para averiguar dónde recogían el mosto.',
+  },
+  era: {
+    nombre: 'La era',
+    texto: 'Aquí se trillaba el cereal. Para hacer un techo de colmo hacía falta conservar los tallos rectos. Se sacudían las espigas de centeno a mano para soltar el grano.',
+  },
+  murete: {
+    nombre: 'La puerta baja',
+    texto: 'Mira los corrales y los patios a ambos lados del camino. Las familias se mudaban desde las tierras altas hasta El Golfo con sus cestos, sus mantas y sus animales.',
+  },
+  tuneras: {
+    nombre: 'Callejón de las tuneras',
+    texto: 'El camino se abre entre las pencas. Desde aquí puedes rodear las casas por la parte de abajo o volver a subir hacia el lagar.',
+  },
 };

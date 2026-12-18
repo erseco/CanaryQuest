@@ -46,14 +46,20 @@ canaria.
 | Fuerteventura | Puerto del Rosario, Corralejo, Betancuria, Pájara, Ajuy, Gran Tarajal, Cofete |
 | La Gomera | San Sebastián, Garajonay, La Fortaleza de Chipude |
 | La Palma | Valle de Aridane, Roque de los Muchachos |
-| El Hierro | Valverde, La Restinga, Faro de Orchilla, Piscinas de La Caleta, El Tamaduste, El Pinar de El Hierro, Hotel Puntagrande y Piscinas de La Maceta |
+| El Hierro | Valverde, La Restinga, Faro de Orchilla, Piscinas de La Caleta, El Tamaduste, El Pinar de El Hierro, Ecomuseo de Guinea, Hotel Puntagrande y Piscinas de La Maceta |
 
-En **Lugares** hay 40 accesos a 39 escenarios. El Hotel Puntagrande y las
+En **Lugares** hay 41 accesos a 40 escenarios. El Hotel Puntagrande y las
 piscinas de La Maceta comparten un sendero que se puede recorrer en ambos
 sentidos. Toca el agua y elige «Ir a ver a Lola» para llegar a los lavaderos.
 En **Las dos coladas**, toca el pañuelo o usa las flechas para guiar la
 bolita por los tres aros y el pozo. E da un paso con ayuda y P pausa.
 El pañuelo se guarda en la mochila. «Ver la lava» lleva a las columnas.
+
+Desde la plaza de Las Puntas se puede viajar al **Ecomuseo de Guinea**.
+Toca la caseta para mirar hacia el Rodadero y el cristal del lagartario
+para observar al lagarto gigante. Usa las flechas de giro para cambiar
+de ángulo. En el poblado, entra en la casa de techo de paja y examina
+el peine que hay sobre la mesa.
 
 En la costa de Valverde hay un enlace entre La Caleta y El Tamaduste.
 En la **Casa del camión de lata** puedes hablar con Celia y conducir por su

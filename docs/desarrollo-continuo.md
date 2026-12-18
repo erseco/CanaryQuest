@@ -33,6 +33,13 @@
   salida para recibir el cuaderno. «Sin prisa» deja las lajas secas y
   espera el segundo toque. Probadas 4.860 vueltas, cinco tamaños,
   reanudaciones con uno y tres hallazgos y 20 cierres.
+- **Guinea**. Enlace en ambos sentidos con Las Puntas. La recepción
+  encuadra el Rodadero. El cristal acerca al lagarto gigante. En el
+  poblado, los caminos enlazan la casa del peine, el aljibe, la era,
+  el lagar, las tuneras y la puerta baja. Tras corregir los muros y
+  el giro hacia el valle se comprobaron 952.634 puntos de apoyo y
+  428.544 posiciones de cámara. Se probaron ocho paradas y el recuerdo
+  al volver al título y cargar la partida.
 - **El Tamaduste**. Calle Los Verodes, quiosco y tres escaleras hasta
   la tarima de El Río. Del trampolín a las gradas, la vista de la Cueva
   de los Barcos y la subida al enlace con La Caleta. Siete rincones.
@@ -157,6 +164,7 @@
 
 ## Prioridades
 
-- Ampliar El Golfo hacia el poblado de Guinea y el lagartario.
+- Convertir la observación tras el cristal y la visita guiada del tubo
+  de Guinea en actividades jugables. Revisar Valverde y Orchilla.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

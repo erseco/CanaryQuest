@@ -1181,3 +1181,26 @@ de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.
 
 Las insignias, el trazo punteado, la brújula, el menú, el altavoz y la
 espada del mando son dibujos originales del juego (GPL-3.0).
+
+### El Hierro · Ecomuseo de Guinea
+
+- [Ecomuseo de Guinea, Meridiano](https://www.meridianosau.es/centros/ecomuseo-de-guinea-2/).
+  Visita del tubo, el centro de recuperación y el poblado. El emplazamiento
+  al pie del risco de Tibataje, el Rodadero y los usos de las construcciones
+  se describen en la [declaración del conjunto de Guinea](https://www.gobiernodecanarias.org/boc/2000/028/007.html).
+- La arquitectura y la preparación del centeno siguen el
+  [cuaderno de las casas de colmo, Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/ecoescuela/ensenaspatrimonio/files/2022/05/digital-dgp_cuaderno_casas_de_colmo_v19-2.pdf#page=12).
+  Rasgos del lagarto gigante de El Hierro según
+  [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Lagarto_Gigante_de_El_Hierro)
+  y la [Enciclopedia Virtual de los Vertebrados Españoles](https://www.vertebradosibericos.org/reptiles/identificacion/galsimid.html).
+- Referencia geográfica del [ecomuseo](https://mapcarta.com/es/33038488)
+  y del [lagartario](https://mapcarta.com/es/W53165377) en Mapcarta,
+  [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright).
+  Las distancias están comprimidas. La ladera, los caminos, el pabellón,
+  el interior y las construcciones son interpretaciones del juego.
+- Referencias visuales consultadas en [Google Maps](https://www.google.com/maps/@27.77415,-17.9981003,190m/data=!3m1!1e3)
+  y en Street View, [entrada con banderas](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.774267,-17.9994249&heading=94&pitch=2)
+  y [caserío desde la carretera](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7734853,-17.9997787&heading=104&pitch=1)
+  en junio de 2025. El juego no incluye capturas ni datos gráficos de Google.
+  Insignia, edificios, relieve, mobiliario, animales y animaciones de
+  creación propia (GPL-3.0).
