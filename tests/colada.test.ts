@@ -54,9 +54,27 @@ describe('El pañuelo de los lavaderos', () => {
     expect(j.vz).toEqual(0);
   });
 
+  it('la ayuda puede salir de la punta curva del primer cordón tras jugar por pasos', () => {
+    const j = new Colada([], true);
+    for (const tecla of 'WWWWAWWAAAS') j.paso(tecla === 'A' ? -1 : 0, tecla === 'W' ? -1 : tecla === 'S' ? 1 : 0);
+    const a = NUDOS[0][0];
+    expect(Math.hypot(j.x - a.x, j.z - a.z)).toBeCloseTo(CORDON + RADIO, 8);
+    for (let i = 0; i < 35 && !j.fin; i++) j.ayudar();
+    expect(j).toMatchObject({ ...POZO, fin: true });
+  });
+
   it('la ayuda rodea los nudos desde sus dos lados y los desvíos ya alcanzados', () => {
     const inicios = [{ x: 1.1240000000000003, z: 0.11299999999999996 },
       { x: -0.23199999999999998, z: 0.034999999999999976 }];
+    for (const extremos of NUDOS) for (const [a, b] of [extremos, [...extremos].reverse()]) {
+      // Probar también el semicírculo exterior, donde el ángulo de
+      // salida cambia aunque la distancia al cordón sea la misma.
+      const rumbo = Math.atan2(a.z - b.z, a.x - b.x);
+      for (let i = -4; i <= 4; i++) {
+        const arco = rumbo + i * Math.PI / 8;
+        inicios.push({ x: a.x + (CORDON + RADIO) * Math.cos(arco), z: a.z + (CORDON + RADIO) * Math.sin(arco) });
+      }
+    }
     for (const [a, b] of NUDOS) {
       const t = Math.atan2(b.z - a.z, b.x - a.x);
       for (const f of [-1, 1]) inicios.push({

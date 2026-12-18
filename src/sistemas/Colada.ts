@@ -46,7 +46,7 @@ function libre(a: PuntoPano, b: PuntoPano) {
 // Pasos de ayuda con un solo botón. Buscar primero el ojal de camino
 // más corto, rodeando el extremo de cada cordón sin atravesar el relieve.
 const PASOS = [
-  [-1.22, 0], [-0.232, 0.035], [-0.38, 0.24], [0.063, -0.06], [0.14, 0.383],
+  [-1.2, -0.26], [-1.22, 0], [-0.232, 0.035], [-0.38, 0.24], [0.063, -0.06], [0.14, 0.383],
   [-0.39, 1.025], [-0.166, 1.12], [0.056, 1.031], [1.124, 0.113], [0.798, -0.117],
   [0.579, -0.353], [1.057, -0.382], [0.682, -0.913], [0.966, -1.019], [1.177, -0.839],
 ].map(([x, z]) => ({ x, z }));

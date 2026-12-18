@@ -108,8 +108,10 @@
   rodea los cordones por pasos y «Sin prisa» elimina la inercia. El
   orden se conserva en `puntadas`. Al llegar al pozo, el pañuelo queda
   en la mochila y en el tendedero. «Ver la lava» guía hasta las columnas.
-  Probadas 11.520 partidas con ayuda, 15.840 toques sobre la malla,
-  20 cierres y 6 configuraciones, incluido el movimiento reducido.
+  La ayuda sale de la punta curva del primer cordón. Se completaron
+  23.104 situaciones de contacto y 11.520 partidas. Se probaron
+  15.840 toques sobre la malla, 20 cierres y seis configuraciones
+  con y sin movimiento reducido.
 - **Sendero litoral**. Ocho tarimas táctiles, lavaderos, finca, arco,
   prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
   gobierna tanto el terreno como las colisiones. Se probaron los 32
