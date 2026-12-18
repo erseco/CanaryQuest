@@ -923,6 +923,9 @@ export function crearMaqueta(
   if (piezasVegetacion.length) hornear(escena, mateVegetacion, piezasVegetacion);
   for (const [x, y, z, w, h, d] of ventanas) pieza(caja, '#ffc572', x, y, z, w, h, d);
   hornear(escena, cristal);
+  // Los veleros y los cascos del varadero también pueden cruzarse delante
+  // de los ojos del viajero. Sus copias comparten el material del modelo.
+  const cascos = new Set<T.MeshStandardMaterial>();
   const barcos = recursos.barcos.map((modelo, i) => {
     const limites = new T.Box3().setFromObject(modelo);
     const tamano = limites.getSize(new T.Vector3()),
@@ -930,7 +933,10 @@ export function crearMaqueta(
     const escala = [3.55, 4.65, 2.4][i] / Math.max(tamano.x, tamano.z);
     modelo.position.set(-centro.x, -limites.min.y, -centro.z);
     modelo.traverse((obj) => {
-      if (obj instanceof T.Mesh) obj.castShadow = obj.receiveShadow = true;
+      if (obj instanceof T.Mesh) {
+        obj.castShadow = obj.receiveShadow = true;
+        if (obj.material instanceof T.MeshStandardMaterial) cascos.add(obj.material);
+      }
     });
     const barco = new T.Group();
     barco.add(modelo);
@@ -990,7 +996,7 @@ export function crearMaqueta(
     barcos,
     cristal,
     fachadas: sitio?.fachadas ?? fachadas,
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja]),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos]),
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,
   };

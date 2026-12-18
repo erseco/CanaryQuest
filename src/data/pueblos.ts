@@ -368,6 +368,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       canales: [],
       lava: true,
       sitio: 'restinga',
+      bruma: [51, 166],
+      cuesta: { desnivel: 3.8, picado: 0.32 },
       estilo: 'blanca',
       palmeras: [
         [-24, 1.9, 3.8],
@@ -407,7 +409,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Pantalán', x: 1.2, z: 18.6, texto: 'Las barcas de pesca y las zodiacs de los buceadores se mecen amarradas a los dos lados.' },
       { nombre: 'Muelle viejo', x: -18, z: 16.6, texto: 'El primer abrigo que tuvo el pueblo, antes de que levantaran el dique.' },
       { nombre: 'Varadero', x: 17.6, z: 9, texto: 'Aquí sacan los barcos a tierra para carenarlos. El pórtico azul los levanta del agua.' },
-      { nombre: 'Dique rompeolas', x: -21, z: 28, texto: 'Al otro lado del muro rompe el mar abierto. Frente a esta punta nació en 2011 el volcán Tagoro.' },
+      { nombre: 'Dique rompeolas', x: -21, z: 28, vista: -0.19, texto: 'Al otro lado del muro rompe el mar abierto. Frente a esta punta nació en 2011 el volcán Tagoro.' },
     ],
   },
   // El Hierro, punta oeste. El faro sobre el malpaís, la pista que baja al embarcadero por el

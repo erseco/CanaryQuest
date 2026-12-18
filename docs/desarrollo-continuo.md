@@ -25,6 +25,9 @@
   al empedrado del solárium. Dos golpes de ola rompen en el pretil, salvo
   con movimiento reducido. Se verificaron 881 puntos mediante rayos y se
   protegieron las aristas donde el viajero podía pisar el agua.
+- **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
+  el dique se ven las casas escalonadas bajo el cono y los lajiales.
+  El velero deja libre la llegada.
 
 ## Navegación, costa y comprobaciones
 
@@ -50,7 +53,8 @@
 
 ## Prioridades
 
-- Afinar el paseo alto de La Caleta y el perfil del puerto de La Restinga.
+- Afinar el paseo alto de La Caleta y el espaldón, la avenida y los
+  pantalanes de La Restinga. Preparar una inmersión de observación.
   Ampliar El Hierro después del contraste con el terreno real.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

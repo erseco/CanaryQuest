@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { lajiales } from './malpaisRestinga';
 import type { Sitio, Taller } from '../maqueta';
 
 /**
@@ -9,7 +10,7 @@ import type { Sitio, Taller } from '../maqueta';
  * por la que se camina, hay que mover allí su rectángulo.
  */
 export function trazarRestinga(t: Taller): Sitio {
-  const { pieza, superficie, casa, farol, maceta, relieve, azar, ventanas, blanco, madera } = t;
+  const { pieza, superficie, casa, farol, maceta, azar, ventanas, blanco, madera } = t;
   const { caja, esfera, poste, piramide } = t.formas;
   const { cal, adoquin, basalto } = t.materiales;
   const tenido = (base: T.MeshStandardMaterial, color: string) => {
@@ -38,17 +39,7 @@ export function trazarRestinga(t: Taller): Sitio {
   [-24.6, -18.8, -13, -7.2, -1.5, 4.2, 9.8].forEach((x, i) =>
     casa(x, -17.2, 4.4 + (i % 2) * 0.4, 3.4 + ((i * 5) % 4) * 0.55, 3.6, tonos[(i + 2) % 5], 1.5),
   );
-  // Malpaís alrededor y, al fondo, las coladas y un cono volcánico rojizo.
-  relieve(-48, 56, -20);
-  const cono = new T.ConeGeometry(1, 1, 9);
-  pieza(cono, '#7b4b3c', 32, 2.5, -15.5, 10, 6.4, 9);
-  pieza(cono, '#693f33', 44, 1.7, -11, 7, 4.6, 7);
-  superficie(caja, lava, -38, -0.5, -4, 16, 0.9, 30, 5);
-  superficie(caja, lava, 44, -0.5, 4, 14, 0.9, 46, 5);
-  for (let i = 0; i < 46; i++) {
-    const oeste = i % 2 === 0;
-    roca(oeste ? -45 + azar() * 14 : 37.5 + azar() * 13, 0.12, -18 + azar() * (oeste ? 27 : 44), 0.5 + azar() * 0.9);
-  }
+  lajiales(t);
 
   // --- Avenida marítima: pretil blanco con pasamanos azul, farolas, bancos y terrazas ---
   for (const [x0, x1] of [
@@ -181,7 +172,6 @@ export function trazarRestinga(t: Taller): Sitio {
       azar() * 1.6,
     );
   }
-  cono.dispose();
 
   // Barcos en seco del varadero, sobre calzos, y dos botes varados en la playa.
   const enSeco: Sitio['enSeco'] = [
@@ -197,14 +187,14 @@ export function trazarRestinga(t: Taller): Sitio {
   return {
     // Pesqueros y botes a los lados del pantalán, un velero fondeado y la lancha de salvamento en el dique.
     amarres: [
-      [0, 3.7, 12.3],
-      [2, -0.7, 10.6],
-      [1, -9.5, 13],
-      [0, 3.7, 17],
-      [2, -1.4, 15.4],
-      [0, -12.5, 8.8],
-      [2, 3.3, 9.6],
-      [0, 11.5, 24.3],
+      [0, 3.76, 13.41, 0],
+      [2, -1.6, 11.02, Math.PI / 2],
+      [1, -14.65, 17.82, 0.1],
+      [0, 3.84, 18.1, 0],
+      [2, -1.4, 15.4, Math.PI / 2],
+      [0, -13.8, 12.97, -0.02],
+      [2, 6.05, 12.75, 0],
+      [0, 8.5, 24.3, Math.PI / 2],
     ],
     enSeco,
   };

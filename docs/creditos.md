@@ -91,6 +91,17 @@ al embarcadero y el monumento al meridiano cero. En La Restinga, la avenida
 marítima, la playa de arena negra, el pantalán, el muelle viejo, el varadero
 con su pórtico y el dique rompeolas con su escollera.
 
+El malpaís de La Restinga, el perfil de los conos y la pintura del
+horizonte son diseños originales de CanaryQuest (GPL-3.0). La silueta,
+las distancias y las alturas están adaptadas a la cámara. Se consultaron
+[la vista aérea de Google Maps](https://www.google.com/maps/@27.6404,-17.98223,761m/data=!3m1!1e3)
+y [Street View desde el dique](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6388928,-17.9814994&heading=2&pitch=2)
+como referencias visuales. No se distribuyen imágenes de estos servicios.
+La carta sitúa el puerto en las coordenadas redondeadas de la
+[estación permanente LRES del IGN, p. 65](https://datos-geodesia.ign.es/ERGNSS/fichas/RED_ERGNSS.pdf#page=65)
+(© Instituto Geográfico Nacional, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)).
+La llegada al paseo usa el plano del juego.
+
 - [Ficha de campo del IGN en Orchilla](https://www.ign.es/web/resources/gravimetria/absoluta/HIER_FARO.pdf) y [descripción del faro en CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Faro_de_Orchilla).
 - [Ficha y visita panorámica del puerto de La Restinga, Puertos Canarios](https://puertoscanarios.es/project/la-restinga/).
 - [Monumento al Meridiano Cero, El Hierro Travel](https://elhierro.travel/en/what-to-do/monumento-al-meridiano-cero) y [Embarcadero del Faro de Orchilla, Hello Canary Islands](https://www.hellocanaryislands.com/natural-pools/el-hierro/embarcadero-del-faro-de-orchilla/).

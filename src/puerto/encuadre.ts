@@ -22,7 +22,9 @@ export function seguirPaseo(
   // el norte puede quedar a decenas de metros y no debe volver cenital la vista.
   const calle = plano.suelos ? 0.43 : 0.31 + 0.37 * T.MathUtils.smoothstep(-centro.z, 0, 5);
   const frente = Math.cos(angulo), lado = Math.sin(angulo);
-  const base = Math.min(0.7, (plano.cuesta ? cuesta : calle) + 0.41 * Math.max(0, -frente));
+  // Desde el dique se levanta la mirada hacia las laderas de La Restinga.
+  const dique = plano.sitio === 'restinga' ? 0.114 * T.MathUtils.smoothstep(centro.z, 7, 26) * Math.max(0, frente) : 0;
+  const base = Math.min(0.7, (plano.cuesta ? cuesta : calle) - dique + 0.41 * Math.max(0, -frente));
   let inclinacion = base;
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.

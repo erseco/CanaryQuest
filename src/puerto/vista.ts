@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
+import { horizonteRestinga } from './sitios/malpaisRestinga';
 import { horizonteMogan } from './sitios/mogan';
 import { horizonteOceano } from './horizonte';
 import { crearMaqueta } from './maqueta';
@@ -96,7 +97,8 @@ export async function abrirPuerto(
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
-  const pintar = pueblo === 'mogan' ? horizonteMogan : undefined;
+  const pintar = pueblo === 'mogan' ? horizonteMogan
+    : pueblo === 'la-restinga' ? horizonteRestinga : undefined;
   const recursos = await cargarRecursos(pintar);
   const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
   // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
@@ -679,7 +681,7 @@ export async function abrirPuerto(
     finDialogo = luego;
     if (r.llegar) window.game.events.emit('llegar', { poi: r.llegar });
     // Gira por el camino más corto hacia el encuadre del rincón.
-    if (r.vista !== undefined) giroRincon = angulo + Math.atan2(Math.sin(r.vista - angulo), Math.cos(r.vista - angulo));
+    if (r.vista !== undefined && !movimientoReducido.matches) giroRincon = angulo + Math.atan2(Math.sin(r.vista - angulo), Math.cos(r.vista - angulo));
     // Su personaje responde con sus propias líneas; un punto de misión cuenta al cerrar el texto.
     const { npc, poi } = r;
     npcRincon = npc ? r : undefined;
