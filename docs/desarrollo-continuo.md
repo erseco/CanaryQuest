@@ -8,6 +8,10 @@
 - En la simulación sin WebGL pasaron la misión en orden, el trabajo por adelantado
   y una partida v1 a mitad del encargo. Se montaron 38 lugares y se entró y salió
   de 84 casas. Son pruebas de navegación y estado, pendientes de contraste visual.
+- Al cerrar la despedida Tomás se marcha en un pesquero propio. La lancha a
+  Agaete sigue disponible. Con movimiento reducido se omite la animación.
+  En la simulación se probó también reanudar la pesca de Lidia al identificar
+  el pez, conservarlo o soltarlo y recibir un único catalejo.
 - Las siete primeras casas tienen plantas, objetos o talleres propios. Nina, Mila e
   Inés dan pistas. Se probaron sus mesas y salidas con eventos de puntero en cuatro
   formatos, incluida la lonja en vertical. Falta validar en navegador los controles

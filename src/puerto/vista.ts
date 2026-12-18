@@ -3,6 +3,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
+import { prepararFaena } from './faena';
 import {
   alturaPaseo,
   juntoALaMesa,
@@ -192,7 +193,7 @@ export async function abrirPuerto(
     estrellas = new T.PointsMaterial({ size: 1.7, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false });
     exterior.add(new T.Points(geo, estrellas));
   }
-  const luces = (plano.sinFaroles ? [] : [-8.5, -3, 3, 8.5]).map((x) => {
+  const luces = (plano.sinFaroles ? [] : [-8.5, -3, pueblo === 'mogan' ? 2.03 : 3, 8.5]).map((x) => {
     const luz = new T.PointLight(0xffab52, 0, 6, 1.7);
     luz.position.set(x, 1.96, 3.35);
     escena.add(luz);
@@ -210,8 +211,12 @@ export async function abrirPuerto(
   jugador.visible = !escaparate;
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
-  pastor.visible = !!personaje;
+  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
+  const pescaLista = () => pueblo === 'mogan' && datosPartida?.partida.misiones['pesca-de-mogan']?.estado === 'completada';
+  let enFaena = pescaLista();
+  pastor.visible = !!personaje && !enFaena;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
+  const faena = pueblo === 'mogan' && !enFaena && !escaparate ? prepararFaena(exterior, barcos[0], pastor) : undefined;
   // El agua refleja la escena. Con `reflejoFrecuencia: 0` (por defecto) se usa el
   // Reflector tal cual: renderiza el reflejo en cada fotograma. Con N > 0, el
   // reflejo se redibuja a un WebGLRenderTarget propio solo cada N fotogramas y el
@@ -626,9 +631,10 @@ export async function abrirPuerto(
     carteles.push({ indice: lugares.length, texto: rastro.nombre });
     lugares.push({ nombre: rastro.nombre, punto: rastro, activar: () => contar(rastro, seguirRastro), gesto: 'mirar' });
   }
-  if (personaje)
+  const indicePersona = personaje ? lugares.length : -1;
+  if (personaje && hablarCon)
     lugares.push({
-      nombre: `${t.hablar} ${personaje.nombre.toLowerCase()}`,
+      nombre: hablarCon,
       punto: { x: personaje.x - 0.75, z: personaje.z },
       activar: () => hablar(),
       gesto: 'hablar',
@@ -665,8 +671,10 @@ export async function abrirPuerto(
     },
     opts,
   );
+  const disponible = (i: number) => i !== indicePersona || !enFaena;
   const cercano = () =>
     lugares.reduce((mejor, l, i) => {
+      if (!disponible(i)) return mejor;
       const dist = Math.hypot(pos.x - l.punto.x, pos.z - l.punto.z);
       return dist < 1.12 &&
         (mejor < 0 || dist < Math.hypot(pos.x - lugares[mejor].punto.x, pos.z - lugares[mejor].punto.z))
@@ -674,6 +682,16 @@ export async function abrirPuerto(
         : mejor;
     }, -1);
   function refrescar() {
+    if (!dialogo.length && !enFaena && pescaLista()) {
+      enFaena = true;
+      marca.visible = false;
+      faena?.zarpar(movimientoReducido.matches);
+      sol.shadow.needsUpdate = true;
+    }
+    if (indicePersona >= 0) {
+      const o = selector.options[indicePersona + 1];
+      o.hidden = o.disabled = enFaena;
+    }
     const i = cercano();
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
@@ -721,8 +739,8 @@ export async function abrirPuerto(
         ? guia.puerta
         : i >= 0
           ? lugares[i].nombre
-          : personaje && !objetivo()
-            ? `${t.hablar} ${personaje.nombre.toLowerCase()}`
+          : hablarCon && !enFaena && !objetivo()
+            ? hablarCon
             : textoLugares;
     if (dialogo.length && document.activeElement === selector) accion.focus();
     selector.disabled = !!dialogo.length;
@@ -738,7 +756,7 @@ export async function abrirPuerto(
     alLlegar = ruta.length ? luego : undefined;
   }
   function visitar(i: number) {
-    if (dialogo.length || casaActual) return;
+    if (dialogo.length || casaActual || !lugares[i] || !disponible(i)) return;
     const l = lugares[i];
     if (cercano() === i) l.activar();
     else ir(l.punto, l.activar);
@@ -774,7 +792,7 @@ export async function abrirPuerto(
     }
     const i = cercano();
     if (i >= 0) lugares[i].activar();
-    else if (pastor.visible && !objetivo()) visitar(lugares.length - 1);
+    else if (pastor.visible && !enFaena && !objetivo()) visitar(indicePersona);
     else {
       selector.focus();
       try {
@@ -925,7 +943,7 @@ export async function abrirPuerto(
       };
     }
     const elegido = ray.intersectObjects(
-      [...fachadas, barcos[0], ...senales, ...(pastor.visible ? [pastor] : [])],
+      [...fachadas, barcos[0], ...senales, ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     )[0];
     for (let obj: T.Object3D | null = elegido?.object ?? null; obj; obj = obj.parent) {
@@ -939,7 +957,7 @@ export async function abrirPuerto(
             : obj === barcos[0]
               ? indiceBarco
               : obj === pastor
-                ? lugares.length - 1
+                ? indicePersona
                 : -1;
       if (indice >= 0) return { gesto: lugares[indice].gesto, hacer: () => visitar(indice) };
     }
@@ -1170,6 +1188,10 @@ export async function abrirPuerto(
       b.rotation.z = 0.035 * Math.sin(tiempo + i);
       b.rotation.y = b.userData.rumbo ?? 1.15 + i * 0.55;
     });
+    if (faena && pastor.visible && (!movimientoReducido.matches || enFaena)) {
+      faena.actualizar(dt, tiempo);
+      if (enFaena && !casaActual) sol.shadow.needsUpdate = true;
+    }
     if (casaActual) {
       if (!movimientoReducido.matches) habitacion.actualizar(tiempo);
     } else fauna.actualizar(dt, tiempo);

@@ -279,8 +279,8 @@ export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> 
     completada: 'Has reunido al rebaño.',
   },
   'pesca-de-mogan': {
-    pasos: ['', 'Prepara una caja con hielo en la Lonja del muelle.', 'Remienda los tres rombos en el Taller de redes.', 'Vuelve con el pescador.'],
-    completada: 'El pescador ya ha salido a faenar.',
+    pasos: ['', 'Prepara una caja con hielo en la Lonja del muelle.', 'Remienda los tres rombos en el Taller de redes.', 'Lleva la red y el hielo a Tomás, junto al puente.'],
+    completada: 'Tomás ha salido a faenar. Puedes pescar con Lidia en el espigón.',
   },
 };
 

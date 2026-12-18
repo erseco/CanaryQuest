@@ -180,11 +180,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     municipio: 'Mogán',
     personaje: {
       npc: 'pescador-mogan',
-      nombre: 'El pescador',
+      nombre: 'Tomás, el pescador',
       x: 4.5,
       z: 1,
       encargo: 'La pesca del día',
-      buscar: 'El pescador espera junto al puente.',
+      buscar: 'Tomás espera junto al puente, frente al taller de redes.',
       mision: 'pesca-de-mogan',
     },
     poi: 'pueblo',

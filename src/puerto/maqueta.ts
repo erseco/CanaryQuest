@@ -574,7 +574,7 @@ export function crearMaqueta(
       z = -9 - azar() * 2.5;
     pieza(esfera, i % 2 ? '#818956' : '#667c50', x, 0.55, z, 0.6 + azar(), 0.7 + azar(), 0.65);
   }
-  for (const x of [-8.5, -3, 3, 8.5, 20.4, 29.6].filter((f) => f < este)) farol(x, 3.42);
+  for (const x of [-8.5, -3, 2.03, 8.5, 20.4, 29.6].filter((f) => f < este)) farol(x, 3.42);
   // Guirnalda entre fachadas sobre el canal.
   for (const canal of plano.canales)
     for (let i = 0; i <= 22; i++) {
@@ -913,7 +913,7 @@ export function crearMaqueta(
     const barco = new T.Group();
     barco.add(modelo);
     barco.scale.setScalar(escala);
-    barco.position.set([-5.25, 6.6, -9.3][i], -0.85, [5.5, 6, 6.8][i]);
+    barco.position.set([-5.25, pueblo === 'mogan' ? 7.25 : 6.6, -9.3][i], -0.85, [5.5, 6, 6.8][i]);
     escena.add(barco);
     return barco;
   });
@@ -958,7 +958,7 @@ export function crearMaqueta(
   // Tierra adentro no hay barcos: los del puerto quedarían asomando entre las losas.
   if (plano.sinMar) for (const barco of barcos) barco.visible = false;
   const jugador = persona(inicio.x, inicio.z, false),
-    pastor = persona(PASTOR.x, PASTOR.z, true);
+    pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'mogan' ? 'pescador' : undefined);
   escena.add(jugador, pastor);
   for (const geo of [caja, esfera, poste, piramide]) geo.dispose();
   return {

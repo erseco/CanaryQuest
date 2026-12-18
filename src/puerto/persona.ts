@@ -86,7 +86,7 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
     const tela = oficio === 'barro' ? '#f0cf91' : oficio === 'red' ? '#952f52' : '#18536c';
     pieza(pecho, caja, tela, 0, -0.04, 0.17, 0.36, 0.48, 0.065);
     pieza(pecho, caja, '#fff1be', 0, 0, 0.21, 0.36, 0.03, 0.02);
-    pieza(cabeza, poste, tela, 0, 0.18, 0, 0.48, 0.18, 0.48);
+    pieza(cabeza, poste, tela, 0, 0.205, 0, 0.52, 0.24, 0.52);
     if (oficio === 'pescador') {
       pieza(cabeza, poste, tela, 0, 0.12, 0.13, 0.49, 0.045, 0.38);
       pieza(cabeza, esfera, '#af9e87', 0, -0.15, 0.09, 0.19, 0.14, 0.14);

@@ -780,6 +780,9 @@ con Canvas y Three.js, bajo la licencia del proyecto (GPL-3.0). Los sonidos ya
 figuran en los créditos de BrowserQuest. Tomás, los vecinos y los interiores son
 ficción. Las fuentes se han consultado para el guion, sin copiar imágenes.
 
+El pesquero de Tomás reutiliza el barco de pesca de Kenney ya incluido en el
+puerto. La estela, la animación y el vestuario se han creado para el juego.
+
 - [Repertorio de oficios artesanos de Canarias, apartado 3](https://www.gobiernodecanarias.org/boc/2025/129/2418.html). Urdido a mano con churros, secado a la sombra, alisado y cocción.
 - [FAO, figura 27](https://www.fao.org/4/t0713s/t0713s09.htm). Enfriamiento del pescado entre capas de hielo.
 - [Ministerio de Agricultura, Pesca y Alimentación, estudio de las rederas](https://www.mapa.gob.es/dam/mapa/contenido/pesca/temas--nuevo/red-de-mujeres/documentos-y-videos/estudiorederas2012.pdf#page=28). La lanzadera. El recorrido de los tres rombos es un rompecabezas.
