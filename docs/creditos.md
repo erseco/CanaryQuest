@@ -828,3 +828,8 @@ El horizonte, la ladera, las fincas y el caserío del fondo son una interpretaci
 original para la maqueta (GPL-3.0). La orientación y las distancias se han adaptado
 al recorrido. Se consultó el [estudio de integración paisajística de Playa de
 Mogán, figuras 7, 20, 27 y 28](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/Vice_Politica_Territorial/SJAP_Urb_ORI/PMM/2016_11101_PMM_MOGAN_2_informacion_publica_D/01_MEMORIA/ANEXOS/6_ANEXO_ESTUDIO_DE_INTEGRACION_PAISAJISTICA.pdf#page=23).
+
+## Señales del paseo
+
+Tablas, marco y pictogramas de ancla, pez, casa, flecha y huellas dibujados para
+CanaryQuest mediante Canvas en `src/puerto/carteles.ts` (GPL-3.0).

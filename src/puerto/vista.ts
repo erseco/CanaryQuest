@@ -6,6 +6,8 @@ import { horizonteOceano } from './horizonte';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
 import { DISTANCIA_INICIAL, seguirPaseo } from './encuadre';
+import { paredRecortada } from './visibilidad';
+import { crearCartel } from './carteles';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import { reunirCabras } from './rebano';
@@ -212,7 +214,7 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, actualizarSitio, puntoSitio } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, despejar, actualizarSitio, puntoSitio } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
@@ -614,7 +616,7 @@ export async function abrirPuerto(
     lugares.push({ nombre: texto, punto: muelle(pueblo), activar: () => viajar(porMar, true), gesto: 'salir' });
   }
   if (tierra) {
-    carteles.push({ indice: lugares.length, texto: PUEBLOS[tierra].nombre + ' →' });
+    carteles.push({ indice: lugares.length, texto: PUEBLOS[tierra].nombre });
     lugares.push({
       nombre: guia.ir + ' ' + PUEBLOS[tierra].nombre,
       punto: camino(pueblo),
@@ -680,29 +682,15 @@ export async function abrirPuerto(
       activar: () => hablar(),
       gesto: 'hablar',
     });
-  const senales = carteles.map(({ indice, texto }) => {
-    const l = lugares[indice],
-      lienzo = document.createElement('canvas');
-    lienzo.width = 512;
-    lienzo.height = 92;
-    const ctx = lienzo.getContext('2d')!;
-    ctx.fillStyle = '#204f50';
-    ctx.fillRect(0, 0, 512, 92);
-    ctx.strokeStyle = '#e0c493';
-    ctx.lineWidth = 5;
-    ctx.strokeRect(4, 4, 504, 84);
-    ctx.fillStyle = '#fff0ce';
-    ctx.font = '600 32px Georgia';
-    ctx.textAlign = 'center';
-    ctx.fillText(texto, 256, 57, 472);
-    const mapa = new T.CanvasTexture(lienzo);
-    mapa.colorSpace = T.SRGBColorSpace;
-    const cartel = new T.Sprite(new T.SpriteMaterial({ map: mapa }));
-    cartel.position.set(l.punto.x, 1.45 + alturaPaseo(l.punto.x, l.punto.z, pueblo), l.punto.z);
-    cartel.scale.set(3, 0.54, 1);
-    exterior.add(cartel);
-    return cartel;
+  const rotulos = carteles.map(({ indice, texto }) => {
+    const { punto, gesto } = lugares[indice];
+    const dibujo = indice === indiceBarco ? 'ancla' : indice === indiceTramo ? 'pez'
+      : indice === indiceRastro ? 'huellas' : gesto === 'salir' ? 'camino' : 'lugar';
+    const rotulo = crearCartel(texto, dibujo, punto, alturaPaseo(punto.x, punto.z, pueblo));
+    exterior.add(rotulo.cartel);
+    return rotulo;
   });
+  const senales = rotulos.map(r => r.cartel);
   lugares.forEach((l, i) => selector.add(new Option(l.nombre, String(i))));
   selector.addEventListener(
     'change',
@@ -995,9 +983,12 @@ export async function abrirPuerto(
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far);
     const elegido = ray.intersectObjects(
       [...fachadas, ...(indiceBarco >= 0 && barcos[0].visible ? [barcos[0]] : []),
-        ...senales.filter(s => s.visible), ...(pastor.visible && !enFaena ? [pastor] : [])],
+        ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
-    )[0];
+    ).find(hit => !fachadas.includes(hit.object as T.Mesh) || !paredRecortada(camara, pos, hit.point));
+    // Tocar al viajero no activa la puerta que hay justo a su espalda.
+    const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
+    if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
     // Evita pulsar un cartel o una puerta al otro lado de un desnivel.
     const objeto = elegido && (!punto || elegido.distance <= punto.distancia + 0.06) ? elegido.object : null;
     for (let obj: T.Object3D | null = objeto; obj; obj = obj.parent) {
@@ -1300,6 +1291,11 @@ export async function abrirPuerto(
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
     }
     lance?.actualizar(dt);
+    despejar(escaparate || casaActual || lance ? undefined : pos);
+    if (!casaActual && rotulos.length) {
+      camara.updateMatrixWorld();
+      for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, escaparate || !!lance);
+    }
     // Los barcos y el viajero son los únicos objetos animados que proyectan sombra.
     // Solo se recalcula el mapa de sombras cuando un objeto dinámico se movió de
     // verdad: el viajero se compara con su última posición/giro y cada barco con su

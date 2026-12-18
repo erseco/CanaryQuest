@@ -69,9 +69,17 @@
   intersecta rampas, puentes y arena. En Chipude se probó el toque a la cima
   y en el paso estrecho, en Maspalomas por las escaleras.
 
+- En 76 de las 804 rutas a 390 × 844 una casa se interponía. El recorte deja
+  ver al viajero y el toque ignora las fachadas recortadas. El cartel de la
+  lancha se levanta por encima de su cabeza. Se comprobaron cuatro formatos,
+  incluida la entrada al patio por detrás de la lonja y la salida a Agaete.
+- Al simular la escena con el renderizador por software de macOS se vieron
+  huecos en triángulos grandes, también en un plano de prueba aislado. Para
+  revisar el reflejo se subdividió el plano solo en la simulación. Pendiente
+  contrastar en WebGL el recorte, el agua y su coste en móvil.
+
 ## Próximos recorridos
 
-- En 76 de las 804 rutas a 390 × 844 una casa se interpone entre la cámara
-  y el personaje durante parte del recorrido. Revisar también los reflejos y la espuma.
+- Revisar los reflejos, la espuma, la sombra de las embarcaciones y las palmeras.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

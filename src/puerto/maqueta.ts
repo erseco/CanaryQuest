@@ -1,5 +1,6 @@
 import { persona } from './persona';
 import { barrancoMogan } from './sitios/mogan';
+import { despejarPaseo } from './visibilidad';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { cargarRecursos } from './recursos';
@@ -979,6 +980,7 @@ export function crearMaqueta(
     barcos,
     cristal,
     fachadas,
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja]),
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,
   };

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three';
 import { PUEBLOS, type Pueblo } from '../src/data/pueblos';
 import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
+import { paredRecortada } from '../src/puerto/visibilidad';
 import { alturaPaseo, inicio, camino, muelle, tocarPaseo, umbral } from '../src/puerto/paseo';
 
 const sitios = Object.keys(PUEBLOS) as Pueblo[];
@@ -41,6 +42,19 @@ describe('Cámara del paseo', () => {
       }
     });
   }
+
+  it('deja libre al viajero sin quitar la puerta detrás ni el muro a su lado', () => {
+    const camara = new PerspectiveCamera(37, 390 / 844, 0.5, 175);
+    const pos = new Vector3(9, 0, -5.38);
+    seguirPaseo(camara, pos.clone(), pos, PUEBLOS.mogan.plano, -0.36, 25.5, 844, 1 / 60);
+    camara.updateMatrixWorld();
+    const cabeza = new Vector3(9, 1.17, -5.38);
+    const pared = cabeza.clone().lerp(camara.position, 0.076);
+    expect(paredRecortada(camara, pos, pared)).toBe(true);
+    expect(paredRecortada(camara, pos, cabeza.clone().lerp(camara.position, -0.045))).toBe(false);
+    expect(paredRecortada(camara, pos, pared.clone().setY(0))).toBe(false);
+    expect(paredRecortada(camara, pos, pared.clone().add(new Vector3(3, 0, 0)))).toBe(false);
+  });
 
   it('un toque a los pies recupera la posición 3D en todos los lugares', () => {
     const camara = new PerspectiveCamera(37, 390 / 844, 0.5, 175);
