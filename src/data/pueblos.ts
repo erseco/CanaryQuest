@@ -1809,6 +1809,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-22.5, 24, 0.5, 27.5], y: 3, y2: 6, eje: 'x' }, // subida al mirador
       ],
       vallas: [
+        [-24.12, -8, -23.08, -6.86], // la maestra y su cuaderno
         [2.2, 24.2, 5.8, 27.8], // aras del Alto
         [-29.2, 1.2, -25.8, 2.4], // Gara y Jonay
         [-14.4, 2.4, -12.6, 5.4], // coches del aparcamiento
@@ -1825,7 +1826,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         npc: 'maestra-silbo',
         x: -22.6,
         z: -6.4,
-        texto: 'Una maestra de silbo gomero espera a la entrada del sendero, con los dedos listos para silbar.',
+        texto: 'Ada, la maestra de silbo gomero, te enseña un dibujo en su cuaderno.',
       },
       {
         nombre: 'Laguna Grande',

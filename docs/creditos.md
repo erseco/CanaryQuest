@@ -840,3 +840,13 @@ La malla de arena húmeda de Mogán, las escolleras, el cálculo de la línea de
 agua, el balanceo y los sombreadores de oleaje y espuma se crearon para
 CanaryQuest (GPL-3.0). La costa y sus movimientos están simplificados para la
 maqueta. El reflejo se basa en el de Three.js acreditado arriba.
+
+## El sendero de Garajonay
+
+La paloma turqué, su vuelo entre barandas, Ada y su cuaderno, los helechos,
+la hojarasca y el til se modelaron y animaron para CanaryQuest (GPL-3.0).
+El sendero entre los claros es una interpretación de juego. Se consultaron
+las fichas de [SEO/BirdLife](https://seo.org/ave/paloma-turque/) y del
+[Parque Nacional de Garajonay](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/visita-virtual/fauna/paloma-turque.html)
+y los itinerarios de [Laguna Grande II](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/guia-visitante/ruta6.html)
+y [Raso de la Bruma](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/guia-visitante/ruta12.html).

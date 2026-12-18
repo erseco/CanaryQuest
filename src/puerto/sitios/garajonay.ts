@@ -1,7 +1,10 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PUEBLOS } from '../../data/pueblos';
-import { alturaPaseo, transitable } from '../paseo';
+import { alturaPaseo } from '../paseo';
+import { maestraDelSilbo } from './ada';
+import { vueloDelTil } from './vueloDelTil';
+import { sotobosque } from './sotobosque';
 import type { Sitio, Taller } from '../maqueta';
 import { losa, terreno } from './terreno';
 
@@ -66,7 +69,7 @@ export function trazarGarajonay(t: Taller): Sitio {
 
   // --- Vegetación: va en una malla aparte que se abre en torno al viajero si tapa la vista ---
   const ramas: T.BufferGeometry[] = [];
-  const tronco = new T.CylinderGeometry(0.42, 0.5, 1, 6);
+  const tronco = new T.CylinderGeometry(0.42, 0.5, 1, 6, 1, true);
   function colocar(forma: T.BufferGeometry, color: string, matriz: T.Matrix4) {
     const geo = forma.index ? forma.toNonIndexed() : forma.clone();
     geo.deleteAttribute('uv');
@@ -105,9 +108,9 @@ export function trazarGarajonay(t: Taller): Sitio {
     }
   }
   const COPAS = {
-    laurel: ['#2c4825', '#36552b', '#253f20', '#3e6033'],
-    til: ['#223b1e', '#2b4624', '#263f21', '#31502a'],
-    vinatigo: ['#31502a', '#2b4624', '#4b4a2a', '#385a31'],
+    laurel: ['#30593a', '#447541', '#20472e', '#488042'],
+    til: ['#1b4537', '#2e6241', '#214c32', '#376b3e'],
+    vinatigo: ['#476634', '#335435', '#645433', '#618047'],
     faya: ['#3f5c2e', '#4a6834', '#3a542b', '#52703a'],
   };
   /** Árbol de laurisilva: tronco con musgo, ramas abiertas y copa cerrada de manojos. */
@@ -216,6 +219,32 @@ export function trazarGarajonay(t: Taller): Sitio {
     ocupado.push([x - 1.6, z - 1.6, x + 1.6, z + 1.6]);
   }
   tilViejo(-11, -29);
+  // El til se reconoce ya desde el primer recodo. Aquí descansa la turqué.
+  const rama = new T.Vector3(-12.15, 0.79, -28.42);
+  const codo = new T.Vector3(-11.68, 0.74, -28.66);
+  palo(new T.Vector3(-11, -0.13, -29), codo, 0.34, '#546238');
+  palo(codo, new T.Vector3(-12.46, 0.81, -28.28), 0.18, '#637a38');
+  for (let i = 0; i < 10; i++) {
+    const a = i * 0.6283, dx = Math.cos(a), dz = Math.sin(a);
+    const salida = new T.Vector3(-11 + dx * 0.54, -1.42, -29 + dz * 0.54);
+    const medio = new T.Vector3(-11 + dx * 0.6, 0.16 + 0.5 * Math.sin(i * 5), -29 + dz * 0.6);
+    const alto = new T.Vector3(-11 + dx * 0.48, 1.85 + i % 4, -29 + dz * 0.48);
+    palo(salida, medio, 0.34, i % 2 ? '#53632c' : '#656030');
+    palo(medio, alto, 0.26, i % 2 ? '#796542' : '#5d4c33');
+    const horca = new T.Vector3(-11 + dx * 1.89, alto.y + 0.64, -29 + dz * 1.86);
+    palo(alto, horca, 0.22, '#615337');
+    palo(horca, new T.Vector3(horca.x + 0.5 * dz, horca.y + 0.9, horca.z + 0.72 * dx), 0.14, '#446337');
+    for (let j = 0; j < 4; j++) {
+      const verde = j % 2 ? '#89a044' : '#557733';
+      const h = Math.sin(i + j);
+      brote(esfera, verde, -10.96 + dx * 0.69, -1.2 + j * 0.85 + h * 0.36, -29 + dz * 0.69,
+        0.21, 0.33 + 0.13 * h, 0.26, 0, i);
+      brote(esfera, COPAS.til[j], horca.x + h * 0.8, horca.y + j * 0.31, horca.z + Math.cos(i + j),
+        0.95, 0.6, 0.92, 0, i);
+      brote(piramide, liquen[j % 3], horca.x + 0.37 * h, horca.y - 0.56, horca.z + 0.44 * Math.cos(i + j),
+        0.064, 1.25 + 0.73 * h, 0.05, Math.PI);
+    }
+  }
   for (const [x, z, alto] of [
     [-24.6, -34.6, 10.5],
     [-9.4, -34.8, 11],
@@ -356,14 +385,7 @@ export function trazarGarajonay(t: Taller): Sitio {
   // --- Laguna Grande: el claro de tierra roja, el corro de piedras, mesas, fogones y el restaurante ---
   const disco = new T.CylinderGeometry(1, 1, 1, 28);
   pieza(disco, '#8b6a4a', -23, -0.06, -1, 13.2, 0.12, 8.6);
-  for (const [x, z, rx, rz] of [
-    [-17, -5, 3.2, 2],
-    [-27.5, 3.5, 2.6, 1.6],
-    [-31, -6, 2.4, 1.4],
-    [-20, 3, 2, 1.8],
-    [-24.5, -6.8, 2.2, 1],
-  ])
-    pieza(disco, '#71844a', x, 0.005, z, rx, 0.02, rz);
+  const hojas = sotobosque(t, altura);
   // Corro de piedras, con un menhir algo más alto.
   for (let k = 0; k < 13; k++) {
     const a = (k / 13) * Math.PI * 2;
@@ -448,34 +470,7 @@ export function trazarGarajonay(t: Taller): Sitio {
   for (const lado of [-1, 1]) pieza(caja, '#4e3a28', -37.4 + lado * 0.6, yk + 2.5, 3.4, 1.5, 0.12, 3, 0, 0, -lado * 0.55);
   pieza(caja, '#e8dcc0', -36.27, yk + 1.3, 3.4, 0.04, 0.8, 1.3);
 
-  // --- La maestra silbadora, a la entrada del sendero, con los dedos en la boca ---
-  {
-    const mx = -23.6,
-      mz = -7.4,
-      g = Math.PI / 4;
-    const en = (u: number, y: number, w: number): [number, number, number] => [
-      mx + u * Math.cos(g) + w * Math.sin(g),
-      y,
-      mz - u * Math.sin(g) + w * Math.cos(g),
-    ];
-    const parte = (forma: T.BufferGeometry, color: string, u: number, y: number, w: number, a: number, b: number, c: number, rx = 0, rz = 0) => {
-      const [x, py, z] = en(u, y, w);
-      pieza(forma, color, x, py, z, a, b, c, rx, g, rz);
-    };
-    for (const s of [-0.09, 0.09]) parte(caja, '#2b2420', s, 0.05, 0.04, 0.12, 0.1, 0.22);
-    parte(poste, '#a8322b', 0, 0.42, 0, 0.6, 0.66, 0.56); // falda roja
-    parte(poste, '#efe6d2', 0, 0.2, 0, 0.62, 0.06, 0.58); // y su lista blanca
-    parte(poste, '#2a2626', 0, 0.98, 0, 0.42, 0.48, 0.32); // corpiño
-    parte(poste, '#f1ece0', 0, 1.16, 0, 0.3, 0.1, 0.26);
-    parte(esfera, '#d39a6e', 0, 1.36, 0.02, 0.15, 0.18, 0.15); // cara
-    parte(esfera, '#f1ece0', 0, 1.4, -0.03, 0.18, 0.2, 0.17); // pañuelo
-    parte(poste, '#c9a865', 0, 1.56, -0.01, 0.44, 0.04, 0.44); // sombrero
-    parte(poste, '#c9a865', 0, 1.62, -0.01, 0.22, 0.12, 0.22);
-    parte(poste, '#f1ece0', -0.25, 0.92, 0, 0.1, 0.46, 0.1, 0, 0.12); // brazo caído
-    parte(poste, '#f1ece0', 0.22, 1.08, 0.12, 0.1, 0.34, 0.1, -0.9, 0); // brazo que sube a la boca
-    parte(poste, '#f1ece0', 0.12, 1.26, 0.2, 0.09, 0.26, 0.09, 0, 0.9);
-    parte(caja, '#d39a6e', 0.04, 1.3, 0.16, 0.06, 0.06, 0.06);
-  }
+  const ada = maestraDelSilbo(t.escena);
 
   // --- Carretera dorsal: asfalto con sus marcas, que sigue al este más allá del Contadero ---
   const [c0, , c1] = suelos![7].r;
@@ -627,33 +622,18 @@ export function trazarGarajonay(t: Taller): Sitio {
         float trama = bayer2(gl_FragCoord.xy * 0.5) * 0.25 + bayer2(gl_FragCoord.xy);
         // Como en una maqueta cortada: las copas que quedan entre la cámara y el viajero, y las de su
         // alrededor, se quitan por encima de su cabeza; los troncos y el suelo del bosque se siguen viendo.
-        bool delante = k < 0.62 + 0.06 * trama || (k < 0.96 && r < (2.6 + 2.2 * k) * (0.85 + 0.15 * trama));
-        if (delante && vMundo.y > objetivoCorte.y + 1.4 + trama * 0.5) discard;`,
+        bool delante = k < 0.61 + 0.06 * trama || (k < 0.985 && r < (2.6 + 1.54 * k) * (0.85 + 0.15 * trama));
+        if (delante && vMundo.y > objetivoCorte.y + 0.58 + trama * 0.35) discard;`,
       );
   };
   const bosque = mergeGeometries(ramas);
   for (const g of ramas) g.dispose();
   const copa = superficie(bosque, follaje, 0, 0, 0, 1, 1, 1, 4);
+  copa.name = 'Laurisilva';
   bosque.dispose();
   tronco.dispose();
-  // La vista mira a un punto 5 por encima del viajero: es el primero del eje de la cámara que queda
-  // a esa altura sobre un suelo pisable.
-  const adelante = new T.Vector3(),
-    punto = new T.Vector3();
-  copa.onBeforeRender = (_r, _s, camara) => {
-    camara.getWorldDirection(adelante);
-    for (let k = 4; k < 160; k += 0.5) {
-      punto.copy(camara.position).addScaledVector(adelante, k);
-      if (!transitable(punto.x, punto.z, 'garajonay')) continue;
-      const suelo = paseo(punto.x, punto.z);
-      if (punto.y - 5 > suelo) continue;
-      objetivo.value.set(punto.x, suelo + 1, punto.z);
-      return;
-    }
-  };
-
   // --- La bruma: jirones que entran y salen entre los árboles, y el mar de nubes a sus pies ---
-  const reloj = () => performance.now() / 1000;
+  let viento = 0;
   function jirones(color: string, opacidad: number, puntos: [number, number, number, number][]) {
     const material = new T.MeshStandardMaterial({ color, transparent: true, opacity: opacidad, depthWrite: false, roughness: 1 });
     // Bordes que se desvanecen: la bruma es más tenue donde se mira de canto.
@@ -666,7 +646,7 @@ export function trazarGarajonay(t: Taller): Sitio {
     const piezas = puntos.map(([x, y, z, s]) => {
       const g = new T.IcosahedronGeometry(1, 2);
       g.setAttribute('normal', g.attributes.position.clone()); // esfera suave: la normal es la posición
-      g.scale(s * entre(1.4, 2.2), s * entre(0.35, 0.55), s * entre(0.9, 1.4));
+      g.scale(s * entre(1.4, 2.2), s * entre(0.22, 0.39), s * entre(0.9, 1.4));
       g.rotateY(azar() * 3);
       return g.translate(x, y, z);
     });
@@ -682,15 +662,15 @@ export function trazarGarajonay(t: Taller): Sitio {
       z = entre(-42, 34);
     const y = altura(x, z);
     if (y < -6 || cerca(x, z) > 10) continue;
-    bancos[n++ % 2].push([x, y + entre(1.2, 3.6), z, entre(1.8, 3.4)]);
+    bancos[n++ % 2].push([x, y + entre(2.4, 5.2), z, entre(2.2, 4.1)]);
   }
   bancos.forEach((puntos, i) => {
-    const { malla, material } = jirones('#eef0ea', 0.34, puntos);
+    const { malla, material } = jirones('#d4f5ea', 0.09, puntos);
     malla.onBeforeRender = () => {
-      const s = reloj() * (i ? 0.045 : 0.032) + i * 2;
+      const s = viento * (i ? 0.045 : 0.032) + i * 2;
       malla.position.set(Math.sin(s) * 6, Math.sin(s * 0.7) * 0.4, Math.cos(s * 0.8) * 3);
       // La niebla entra y sale: se espesa y se aclara despacio.
-      material.opacity = 0.22 + 0.16 * (0.5 + 0.5 * Math.sin(s * 2.3 + 1));
+      material.opacity = 0.06 + 0.084 * (0.5 + 0.5 * Math.sin(s * 2.3 + 1));
     };
   });
   // Mar de nubes: una lámina en la que se hunde la isla, con lomos de nube encima.
@@ -767,6 +747,7 @@ export function trazarGarajonay(t: Taller): Sitio {
 
   // Un lugar de interior no tiene barcos: los de la maqueta quedan fondeados lejos de la vista.
   disco.dispose();
+  const turque = vueloDelTil(t.escena, rama);
   return {
     amarres: [
       [0, 0, -400],
@@ -774,5 +755,15 @@ export function trazarGarajonay(t: Taller): Sitio {
       [2, 0, -400],
     ],
     enSeco: [],
+    actualizar(dt, _tiempo, pos, dialogo, _hablar, reducir) {
+      // La cámara cambia de distancia y de inclinación al andar. El centro
+      // del hueco debe seguir al viajero también al cruzar el barranco.
+      objetivo.value.copy(pos);
+      objetivo.value.y += 0.99;
+      if (!reducir) viento += dt;
+      hojas(viento, pos, reducir);
+      turque(dt, pos, reducir);
+      ada(dt, viento, pos, dialogo, reducir);
+    },
   };
 }

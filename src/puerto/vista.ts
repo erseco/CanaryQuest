@@ -127,6 +127,7 @@ export async function abrirPuerto(
   const dia = new T.Color(cumbre ? '#bdd5ec' : '#efd6b9'),
     noche = new T.Color(cumbre ? '#070d1f' : '#344e70');
   const cielo = new T.Color(), fondoInterior = new T.Color('#568787');
+  const brumaBosque = new T.Color('#a1c9b9');
   const cenit = new T.Color(pintar ? '#4993bc' : '#3f98ca');
   escena.background = cielo;
   escena.fog = new T.Fog(cielo, plano.bruma?.[0] ?? (grande ? 44 : 26), plano.bruma?.[1] ?? (grande ? 150 : 68));
@@ -381,7 +382,7 @@ export async function abrirPuerto(
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let angulo = -0.36,
-    distancia = escaparate ? 40 : DISTANCIA_INICIAL,
+    distancia = escaparate ? 40 : pueblo === 'garajonay' ? 19.5 : DISTANCIA_INICIAL,
     luz = 0,
     destinoLuz = 0,
     animacion = 0,
@@ -1240,7 +1241,7 @@ export async function abrirPuerto(
       alLlegar = undefined;
       teclas.clear();
       avisar?.('npc-hablar', { npc });
-    });
+    }, reducir);
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
@@ -1252,6 +1253,7 @@ export async function abrirPuerto(
     if (casaActual) cielo.copy(fondoInterior);
     else cielo.copy(dia).lerp(noche, luz);
     (escena.fog as T.Fog).color.copy(cielo);
+    if (pueblo === 'garajonay') (escena.fog as T.Fog).color.lerp(brumaBosque, (1 - luz) * 0.79);
     // El reflejo bajo la cámara ve por encima del cilindro. Prolongar el azul
     // del cielo a esa altura sin cambiar el tono cálido de la bruma lejana.
     if (!casaActual && !plano.sinMar && !cumbre) cielo.copy(cenit).multiply(paisaje.color);

@@ -88,6 +88,14 @@
   Se revisaron las dos orillas en la simulación y se repitieron la pesca, la
   lancha y el rescate desde la portada.
 
+## Garajonay
+
+- La turqué se adelanta por las barandas y se posa en una rama del til.
+  La niebla y las hojas se detienen con movimiento reducido. Ada mira al
+  viajero y señala el cuaderno. La cámara sigue al viajero entre las copas.
+- Se revisaron las dos explanadas y el sendero en simulación. Se probaron
+  los cambios de dirección del ave y se repitieron 1.206 rutas a cuatro ritmos.
+
 ## Próximos recorridos
 
 - Revisar el viento y la silueta de las palmeras.
