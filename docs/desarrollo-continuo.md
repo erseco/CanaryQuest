@@ -85,6 +85,11 @@
   Se verificaron 1.137 puntos de agua y 873 de suelo. Se puede iniciar
   y detener la caminata en ambas direcciones. La partida cambia de extremo
   al entrar en la explanada, incluso por el desvío del mirador al pescante.
+  Toca una mesa o su techo para subir a la terraza junto al arranque del
+  sendero. La caseta queda al otro lado de la calzada. Se probaron 20
+  toques, 464.897 puntos de paso y 2.112 trayectos en La Frontera.
+  En el camino del pozo la cámara supera la terraza y el toque excluye
+  el suelo recortado. Se simularon 71.400 posiciones de cámara.
 - **Sendero litoral**. Ocho tarimas táctiles, lavaderos, finca, arco,
   prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
   gobierna tanto el terreno como las colisiones. Se probaron los 32

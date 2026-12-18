@@ -967,7 +967,11 @@ del juego. Ni las profundidades ni el oleaje son indicaciones para bañarse.
   y [suroeste](https://mapcarta.com/es/W1234106182)).
 - Referencias visuales del [paseo alto en Street View, junio de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7864538,-18.0080442&heading=319&pitch=0)
   y del [panorama de Julio Martínez Cano a pie de piscina, marzo de 2014](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7866219,-18.0084439&heading=253&pitch=-8).
-  Solo se consultaron las imágenes para observar el entorno.
+  La [vista hacia el inicio del sendero](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7864538,-18.0080442&heading=47&pitch=0)
+  sirvió de referencia para separar la caseta, los arriates y las mesas
+  sobre la costa. Ambos techos de caña, la caseta, el pequeño arco y la
+  rampa son modelos propios (GPL-3.0). Solo se consultaron las imágenes
+  para observar el entorno.
 
 ### Sendero litoral de El Golfo
 

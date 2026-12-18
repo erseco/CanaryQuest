@@ -125,3 +125,21 @@ it('en vertical se ven las tres palmas desde el solárium y los tres vasos desde
   encuadrar(CALETA.solarium.nombre, [...PALMAS, [-9.7, 8.5, 1.27], [-14.65, 8.52, 1.395]]);
   encuadrar(CALETA.mirador.nombre, [[4.19, 5.57, 0.51], [-1.45, 16.3, 0.07], [3.6, 12.25, 0.03]]);
 });
+
+it('al girar bajo las mesas de La Maceta se toca el camino inferior a los pies del viajero', () => {
+  const camara = new PerspectiveCamera(37, 390 / 844, 0.5, 175);
+  const rayo = new Raycaster();
+  for (const [x, z] of [[-61.28, 5.3], [-62.08, 7.07], [-63.68, 6], [-64.64, 11.61]]) {
+    const pos = new Vector3(x, alturaPaseo(x, z, 'frontera'), z);
+    for (const angulo of [-0.36, 0, 0.78, 1.24, -0.97]) {
+      seguirPaseo(camara, pos.clone(), pos, PUEBLOS.frontera.plano, angulo, 25.5, 844, 1 / 60, 0.47);
+      camara.updateMatrixWorld();
+      const pie = pos.clone().project(camara);
+      rayo.setFromCamera(new Vector2(pie.x, pie.y), camara);
+      const toque = tocarPaseo(rayo.ray.origin, rayo.ray.direction, 'frontera', camara.far,
+        (a, y, b) => paredRecortada(camara, pos, new Vector3(a, y, b)));
+      expect(toque?.x).toBeCloseTo(x, 3);
+      expect(toque?.z).toBeCloseTo(z, 3);
+    }
+  }
+});

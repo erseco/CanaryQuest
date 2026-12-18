@@ -3,7 +3,7 @@ import { MeshStandardMaterial } from 'three';
 import type { Taller } from '../src/puerto/maqueta';
 import { terreno } from '../src/puerto/sitios/terreno';
 import { GOLFO } from '../src/data/dialogos';
-import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta } from '../src/puerto/sitios/maceta-plano';
+import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta, TERRAZA } from '../src/puerto/sitios/maceta-plano';
 import { ejeSendero, MIRADORES, SEMIANCHO, SUELOS_SENDERO } from '../src/puerto/sitios/sendero-plano';
 import { ACCESO_MACETA, escalaDelPaseo, escaleraHotel, PORTAL } from '../src/puerto/sitios/frontera-plano';
 import { cotaGolfo } from '../src/puerto/sitios/escarpe';
@@ -146,6 +146,29 @@ describe('La Maceta', () => {
     }
     const hotel = inicio('frontera');
     expect(rutaPuerto(acceso, hotel, 'frontera').at(-1)).toEqual(hotel);
+  });
+
+  it('llega al quiosco por la rampa y vuelve a los lavaderos sin pisar las mesas', () => {
+    const { rincones } = PUEBLOS.frontera;
+    const mesas = rincones.find(r => r.nombre === GOLFO.quiosco.nombre)!;
+    expect(alto(mesas.x, mesas.z)).toBeCloseTo(TERRAZA);
+    expect(alto(-66.31, 11.6)).toBeCloseTo(TERRAZA);
+    expect(alto(-67.08, 11.6)).toBeCloseTo((PASEO + TERRAZA) / 2);
+    expect(alto(-67.85, 11.6)).toBeCloseTo(PASEO);
+    // Mismo meridiano, camino independiente bajo la baranda.
+    expect(alto(-64.925, 6)).toBeCloseTo((PASEO + ORILLA) / 2);
+    for (const z of [9.58, 13.56]) expect(pisa(mesas.x, z)).toBe(false);
+    for (const x of [-82.5, -77.64]) expect(pisa(x, 11.46)).toBe(false);
+    for (const nombre of [GOLFO.maceta, GOLFO.lavaderos.nombre, GOLFO.hotel]) {
+      const sitio = rincones.find(r => r.nombre === nombre)!;
+      for (const [a, b] of [[sitio, mesas], [mesas, sitio]]) {
+        const ruta = rutaPuerto(a, b, 'frontera');
+        expect(ruta.at(-1)).toEqual(b);
+        expect(ruta.every(p => pisa(p.x, p.z))).toBe(true);
+        // No se salta desde el borde al camino de abajo.
+        expect(ruta.some(p => p.x <= -67.85 && p.z > 7.5)).toBe(true);
+      }
+    }
   });
 
   it('los tres vasos dejan paso por la Y y bloquean todos sus bordes', () => {

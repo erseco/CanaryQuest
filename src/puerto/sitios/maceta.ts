@@ -7,6 +7,7 @@ import { llenarVasos, losaPlana } from './vasos';
 import { pleamar } from './pleamar';
 import { baranda, posteSendero } from './puntagrande';
 import { losa } from './terreno';
+import { terraza } from './quiosco';
 
 /** La Maceta. El sendero llega por la derecha al paseo superior. La vuelta
  * de la rampa deja ver el roque y, a mano izquierda, el primer vaso. */
@@ -55,10 +56,12 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
         z0 + dz * (i + 0.5), x1 - x0 + 0.18, y + 1.64, dz);
     }
     for (const x of [x0 - 0.09, x1 + 0.09]) {
-      for (let i = 0; i <= n; i += n > 4 ? 2 : 4)
-        pieza(poste, metal, x, y0 + 0.38 + i * dy, z0 + dz * i, 0.064, 0.87, 0.064);
+      for (let i = 0; i <= n; i += n > 4 ? 2 : 4) {
+        const f = T.MathUtils.clamp(i, 0.144 / dz, n - 0.144 / dz);
+        pieza(poste, metal, x, y0 + 0.38 + f * dy, z0 + dz * f, 0.064, 0.87, 0.064);
+      }
       pieza(caja, '#e8ede7', x, (y0 + y1) / 2 + 0.82, (z0 + z1) / 2,
-        0.071, 0.073, Math.hypot(y1 - y0, z1 - z0) + 0.09, Math.atan2(y0 - y1, z1 - z0));
+        0.071, 0.073, Math.hypot(y1 - y0, z1 - z0) - 0.235, Math.atan2(y0 - y1, z1 - z0));
     }
   }
   // Seis peldaños se sumergen en el extremo curvo. A su lado una escala vertical.
@@ -97,12 +100,12 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
   }
   // Cañizo sobre vigas y pilares de basalto, encajados en el risco bajo la explanada.
   for (const x of [-89.08, -86.18, -83.26]) {
-    pieza(poste, '#825838', x, 1.2, 8.67, 0.19, 2.13, 0.19);
-    pieza(caja, '#654431', x, 2.17, 9.64, 0.16, 0.22, 2.74, -0.08);
+    pieza(poste, '#825838', x, 1.32, 8.67, 0.19, 2.37, 0.19);
+    pieza(caja, '#654431', x, 2.41, 9.64, 0.16, 0.22, 2.74, -0.08);
   }
-  pieza(caja, '#795437', -86.16, 2.08, 8.5, 6.39, 0.19, 0.17);
+  pieza(caja, '#795437', -86.16, 2.32, 8.5, 6.39, 0.19, 0.17);
   for (let i = 0; i < 46; i++)
-    pieza(poste, i % 3 ? '#bf8f54' : '#a17444', -89.31 + 0.14 * i, 2.31 + azar() * 0.045, 9.51,
+    pieza(poste, i % 3 ? '#bf8f54' : '#a17444', -89.31 + 0.14 * i, 2.55 + azar() * 0.045, 9.51,
       0.12, 2.41 + 0.18 * azar(), 0.12, Math.PI / 2 + 0.08);
   for (let i = 0; i < 12; i++)
     pieza(caja, '#d7bf9c', -82.44 + 0.71 * i, 2.49, 9.04, 0.65, 0.09, 0.36);
@@ -123,13 +126,14 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
 
   // Mirador de la HI-561. La bajada rompe la baranda junto al poste.
   baranda(t, -87.39, 10.83, -73.98, 10.83, PASEO);
-  baranda(t, -71.41, 10.91, -71.41, 4.29, PASEO);
+  baranda(t, -71.41, 10.83, -71.41, 4.29, PASEO);
   baranda(t, -71.37, 4.27, -67.9, 4.27, PASEO);
   for (const x of [-87.22, -74.26, -68.16]) {
     const z = x > -71 ? 15.15 : 10.74;
     pieza(poste, '#36383a', x, PASEO + 1.53, z, 0.096, 3.21, 0.096);
     pieza(poste, '#f2e7ca', x, PASEO + 3.08, z, 0.41, 0.11, 0.41);
-    pieza(poste, '#4d4748', x, PASEO + 3.15, z, 0.79, 0.074, 0.79);
+    pieza(caja, '#4d4748', x, PASEO + 3.15, z, 0.78, 0.074, 0.52, -0.07);
+    pieza(caja, '#505766', x, PASEO + 3.194, z, 0.716, 0.018, 0.465, -0.07);
   }
   for (const x of [-85, -80]) {
     for (const lado of [-0.77, 0.77]) pieza(caja, '#a08e80', x + lado, PASEO + 0.2, 11.44, 0.22, 0.53, 0.52);
@@ -143,10 +147,12 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
   for (const [j, color] of [[0, '#294b86'], [4, '#e8e3d4'], [5, '#5293ba'], [10, '#7b807f']] as const)
     aparcar(t, color, -86.225 + j * 1.53, PASEO, 16.47, j === 10 ? -0.08 : Math.PI, j === 4);
   const indicador = posteSendero(t, -75.95, 10.61, PASEO, false);
+  const { mesas, madera } = terraza(t, piedra);
   return {
-    solarium, actualizar,
+    solarium, madera, actualizar,
     hitos: [
       { nombre: GOLFO.maceta, superficies: [espejo] },
+      { nombre: GOLFO.quiosco.nombre, superficies: mesas },
       { nombre: GOLFO.hotel, superficies: [indicador] },
     ],
   };

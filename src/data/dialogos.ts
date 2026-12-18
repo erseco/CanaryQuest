@@ -717,6 +717,10 @@ export const GOLFO = {
   terrazas: 'Mirador de La Maceta',
   vistaPiscinas: 'Desde el paseo se distinguen los tres charcos. Baja entre las paredes de piedra y busca el paso en forma de Y que los separa.',
   merendero: 'El merendero',
+  quiosco: {
+    nombre: 'Terraza de La Maceta',
+    texto: '¡Mira entre los palos del cañizo! Por ahí baja el sendero de Las Puntas. El primer alto está junto al pozo y las dos pilas de lavar.',
+  },
   sombra: 'Bajo el cañizo se está a la sombra, pero el salitre llega hasta la mesa. Frente a ti, los dos charcos pequeños se separan del grande por una lengua de roca.',
   dragon: 'Roque del Dragón',
   cresta: 'Sigue con la vista el dique que sale de la piscina. Al otro lado de la rompiente asoma el lomo de piedra del Dragón. ¿Ves la cresta?',

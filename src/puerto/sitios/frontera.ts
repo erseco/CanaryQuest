@@ -78,7 +78,7 @@ export function trazarFrontera(t: Taller): Sitio {
       ermita.actualizar(...args);
       entrada.actualizar(...args);
     },
-    recortables: [muro, entrada.fondo, ermita.hormigon, ermita.acero, lava, piscinas.solarium],
+    recortables: [muro, entrada.fondo, ermita.hormigon, ermita.acero, lava, piscinas.solarium, piscinas.madera],
     amarres: [[1, 51, -29], [0, -40, -24], [2, -95, -19]],
     enSeco: [],
   };

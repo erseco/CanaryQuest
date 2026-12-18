@@ -34,6 +34,13 @@ export function seguirPaseo(
   let inclinacion = plano.sitio === 'frontera'
     ? T.MathUtils.lerp(base, 1.14, T.MathUtils.smoothstep(-centro.x, 61, 77)
       * (1 - 0.62 * T.MathUtils.smoothstep(distancia, 29, 58))) : base;
+  if (plano.sitio === 'frontera') {
+    // De espaldas al quiosco se veían las mesas sobre las pilas de
+    // lavar. Al bajar, la cámara salva el borde de la terraza superior.
+    const pozo = 1 - T.MathUtils.smoothstep(Math.hypot(centro.x + 63, centro.z - 5.79), 3.64, 7.3);
+    const terraza = pozo * T.MathUtils.smoothstep(frente, 0.02, 0.68);
+    inclinacion = T.MathUtils.lerp(inclinacion, 1.16, terraza);
+  }
   if (plano.sitio === 'restinga') {
     // Con la cámara a ras del mar, la coronación del dique se interponía
     // entre el objetivo y las tablas. Desde el centro se ve el peine entero.
@@ -78,7 +85,7 @@ export function seguirPaseo(
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
   }
-  if (plano.cota || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste')
+  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   // Compensar el aumento de distancia al subir para conservar el tamaño del viajero.
   const radio = alcance * Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
