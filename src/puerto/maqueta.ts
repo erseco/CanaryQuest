@@ -828,12 +828,13 @@ export function crearMaqueta(
   }
   // Palmera canaria: hojas lanceoladas con nervadura central y punta caída.
   function palmera(x: number, z: number, h: number) {
+    const cota = pueblo === 'valverde' ? alturaPaseo(x, z, pueblo) : 0;
     for (let j = 0; j < 8; j++)
       pieza(
         poste,
         j % 2 ? '#9a7952' : '#856449',
         x + 0.18 * (j / 8) ** 2,
-        (h * (j + 0.5)) / 8,
+        cota + (h * (j + 0.5)) / 8,
         z,
         0.43 - j * 0.018,
         h / 8 + 0.025,
@@ -895,7 +896,7 @@ export function crearMaqueta(
       for (let i = 0; i < pesos.length; i++) pesos[i] = Math.min(1, vertices[i * 3 + 2] / largo) ** 1.6;
       geo.setAttribute('flexion', new T.BufferAttribute(pesos, 1));
       const color = baja ? ['#498968', '#6b9149', '#b6bc58', '#7dad54'][j % 4] : j % 2 ? '#447e5b' : '#70944f';
-      apilar(geo, color, x + 0.18, h, z, 1, 1, 1, 0, a, 0, piezasVegetacion);
+      apilar(geo, color, x + 0.18, cota + h, z, 1, 1, 1, 0, a, 0, piezasVegetacion);
       geo.dispose();
     }
   }

@@ -1,5 +1,9 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { CALLES, PRINCIPAL, ALTA } from './valverde-plano';
+import { campanario } from './campanario';
+import { plazaVirrey } from './virrey';
+import { VALVERDE } from '../../data/dialogos';
 import { PUEBLOS } from '../../data/pueblos';
 import { alturaPaseo } from '../paseo';
 import type { Sitio, Taller } from '../maqueta';
@@ -38,9 +42,10 @@ interface Vivienda {
  * hay que mover allí su rectángulo.
  */
 export function trazarValverde(t: Taller): Sitio {
+  const hitos: NonNullable<Sitio['hitos']> = [];
   const { pieza, superficie, azar, ventanas, madera } = t;
   const { caja, esfera, poste, piramide } = t.formas;
-  const { cal, adoquin, basalto, teja } = t.materiales;
+  const { cal, adoquin, teja } = t.materiales;
   const tenido = (base: T.MeshStandardMaterial, color: string) => {
     const m = base.clone();
     m.color.set(color);
@@ -49,8 +54,9 @@ export function trazarValverde(t: Taller): Sitio {
   const encalado = cal.clone();
   encalado.color.setRGB(1.4, 1.44, 1.52); // por encima de 1: la cal tira a blanco
   const mamposteria = tenido(adoquin, '#8e8984'),
-    losas = tenido(adoquin, '#cfc8be'),
-    tierra = tenido(basalto, '#8f8466');
+    tierra = new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 });
+  const prado = new T.Color('#84954d'), solana = new T.Color('#b08d61');
+  const lava = new T.Color('#715a52'), tono = new T.Color();
   const suelos = PUEBLOS.valverde.plano.suelos!;
   const calle = (x: number, z: number) => alturaPaseo(x, z, 'valverde');
   const canteria = '#77716b',
@@ -148,10 +154,10 @@ export function trazarValverde(t: Taller): Sitio {
     f.pieza('#5b3a24', u, y + 2.12, 0.44, ancho + 0.24, 0.09, 0.96);
   }
   function farol(f: Fachada, u: number) {
-    f.pieza('#2b2b2b', u, 2.35, 0.16, 0.04, 0.04, 0.32);
-    f.pieza('#2b2b2b', u, 2.32, 0.32, 0.22, 0.05, 0.22);
-    f.luz(u, 2.16, 0.32, 0.15, 0.26, 0.15);
-    f.pieza('#2b2b2b', u, 2.0, 0.32, 0.2, 0.04, 0.2);
+    f.pieza('#2b2b2b', u, 2.35, 0.133, 0.04, 0.04, 0.266);
+    f.pieza('#2b2b2b', u, 2.32, 0.266, 0.22, 0.05, 0.22);
+    f.luz(u, 2.16, 0.266, 0.15, 0.26, 0.15);
+    f.pieza('#2b2b2b', u, 2.0, 0.266, 0.2, 0.04, 0.2);
   }
   /** Sillares de cantería en las esquinas, a soga y tizón. */
   function esquinas(x0: number, z0: number, x1: number, z1: number, y0: number, y1: number) {
@@ -254,16 +260,15 @@ export function trazarValverde(t: Taller): Sitio {
   puerta(instituto, 1.5, '#4f6769');
   instituto.pieza('#4f6769', 1.5, 2.23, 0.42, 2.2, 0.14, 0.85);
   hilera('s', 13.6, -28, -16.4, 3.4); // calle de las Quinteras, lado norte
-  hilera('n', 17.9, -35.6, -12.4, 3.4, undefined, true); // calle de las Quinteras y cruce alto, lado sur
+  hilera('n', 17.9, -35.6, -16.38, 3.4, undefined, true); // calle de las Quinteras y cruce alto, lado sur
   hilera('o', -12.1, -17.1, -11.2); // calle principal, acera de la iglesia, bajando del Cabildo
   hilera('e', -3.4, -17.1, -9.4, 3.4, undefined, true); // callejón, lado oeste
   hilera('o', -12.1, -0.6, 2.7, 4.2); // esquina de la calle de la iglesia
-  hilera('o', -12.1, 10.4, 13.9, 2.7); // junto al Ayuntamiento
-  hilera('o', -12.1, 14.2, 17.6, 3.4); // cruce alto
+  hilera('o', -12.1, 14.2, 17.6, 2.36); // cruce alto
   hilera('o', -0.1, -17.1, -9.4); // callejón, lado este
   hilera('n', -10.4, 3.8, 14.2, 3.4, -0.7); // tras la iglesia, ladera abajo
-  hilera('n', 10.4, -0.6, 3.0, 3.4); // plaza, junto al Ayuntamiento
-  hilera('o', 1.4, 3.4, 9.8, 3.4); // plaza, lado este
+  hilera('n', 12.98, 0.62, 5.2, 3.4, ALTA); // continuación de la casa consistorial
+  hilera('o', 5.46, 7.13, 12.61, 3.4, 2.71, true);
   hilera('n', 3.4, 5.2, 12.2, 3.4); // paseo del mirador
 
   // --- Ladera: sube al suroeste, cae al barranco por el este y al mar por el nordeste ---
@@ -277,45 +282,38 @@ export function trazarValverde(t: Taller): Sitio {
       (x > 18 && x < 46 ? 10 * Math.sin((Math.PI * (x - 18)) / 28) : 0) -
       Math.max(0, -z - 26) * 0.45 -
       Math.max(0, x - 40) * 0.4 +
-      Math.max(0, z - 30) * 0.45 +
+      Math.max(0, z - 30) * 0.286 +
       Math.max(0, -x - 46) * 0.4 +
       Math.sin(x * 0.37 + z * 0.21) * 0.35 +
       Math.sin(x * 0.13 - z * 0.41) * 0.45,
-    tierra,
-    1.4,
+    tierra, 1.4,
+    (x, y, z) => {
+      const sol = Math.sin(x * 0.53 + z * 0.32) + 0.7 * Math.cos(x * 0.37 - z * 0.61);
+      const verde = T.MathUtils.clamp(0.61 + 0.267 * sol + z * 0.006, 0.08, 1);
+      const seco = Math.sin(2.07 * y + x * 0.63) * 0.139 + (y < -5.1 ? 0.57 : 0.175);
+      return tono.copy(solana).lerp(prado, verde).lerp(lava, seco);
+    },
+    (x, z, y) => x > -13 && x < 6.72 && z > 1.4 && z < 11.59 ? Math.min(y, -0.216) : y,
   );
-
-  // --- Firme: losas en el atrio y la plaza, asfalto en la calle principal, piedra en los callejones ---
-  superficie(caja, losas, -2, -0.09, -3, 8, 0.18, 12, 2.6);
-  superficie(caja, losas, -4.5, -0.09, 6.5, 11, 0.18, 7, 2.6);
-  superficie(caja, losas, 9.5, -0.09, 1.8, 15, 0.18, 2.4, 2.6);
-  suelos.forEach((s, i) => {
-    if (i < 3 || i === 7) return; // atrio, plaza y mirador van enlosados; la escalinata, en peldaños
-    const principal = s.r[0] === -16;
-    losa(t, s, principal ? '#6d6964' : '#9c948a', 0.02);
-    if (!principal) return;
-    // Aceras a los dos lados, un dedo por encima del asfalto.
+  for (const s of CALLES) losa(t, s, '#ada194', 0.02);
+  for (const s of PRINCIPAL) {
+    losa(t, s, '#726e70', 0.02);
     for (const a of [s.r[0], s.r[2] - 0.6]) {
       const acera: Suelo = { ...s, r: [a, s.r[1], a + 0.6, s.r[3]], y: (s.y ?? 0) + 0.05 };
       if (s.y2 !== undefined) acera.y2 = s.y2 + 0.05;
-      losa(t, acera, '#b9b2a7');
+      losa(t, acera, '#d6cdb9');
     }
-  });
-  // Escalinata de la plaza: de la calle principal baja en peldaños hasta las losas.
-  for (let k = 0; k < 6; k++) {
-    const x = -12.3 + k * 0.42,
-      y = 1.28 * (1 - (k + 0.5) / 6);
-    pieza(caja, k % 2 ? '#b3aca1' : '#c4bdb2', x, y / 2 - 0.05, 7, 0.44, y + 0.1, 2);
   }
-  for (const z of [5.9, 8.1]) pieza(caja, blanco, -11.25, 0.75, z, 2.6, 1.5, 0.2);
+  const gris = plazaVirrey(t, hitos);
+
   // Peldaños de piedra cruzando el callejón, que es la cuesta más empinada del pueblo.
   for (let z = -16.9; z < -9.3; z += 0.8) pieza(caja, '#7f776e', -1.75, calle(-1.75, z) + 0.02, z, 2.5, 0.06, 0.12);
   // Pretiles encalados: el atrio sobre el callejón y el paseo sobre el barranco.
   for (const [x0, z0, x1, z1] of [
-    [-6, -9.1, -3, -9.1],
-    [-0.5, -9.1, 2, -9.1],
-    [12.4, 3.1, 17.1, 3.1],
-    [17.1, 0.5, 17.1, 3.1],
+    [-6, -9.21, -3.12, -9.21],
+    [-0.38, -9.21, 2, -9.21],
+    [12.4, 3.22, 17.21, 3.22],
+    [17.21, 0.5, 17.21, 3.22],
   ]) {
     const largo = Math.hypot(x1 - x0, z1 - z0),
       porX = x1 - x0 > z1 - z0;
@@ -324,19 +322,19 @@ export function trazarValverde(t: Taller): Sitio {
   }
 
   // --- Iglesia de Santa María de la Concepción: cal, cantería, torre con galería y campanario ---
-  bloque(muros, 8, 1.2, -3, 12, 8.4, 6.2);
-  esquinas(2, -6.1, 14, 0.1, 0, 5.4);
-  pieza(caja, cornisa, 8, 5.46, -3, 12.3, 0.16, 6.5);
-  tejado(8, 5.52, -3, 12.4, 6.6, 1.9, 2);
-  bloque(muros, 15.3, 0.8, -3, 2.6, 7.6, 4);
-  esquinas(14, -5, 16.6, -1, 0, 4.6);
-  pieza(caja, cornisa, 15.3, 4.64, -3, 2.8, 0.14, 4.2);
-  tejado(15.35, 4.7, -3, 2.9, 4.4, 1.1);
+  bloque(muros, 8.17, 0.6, -3, 11.66, 7.2, 6.2);
+  esquinas(2.34, -6.1, 14, 0.1, 0, 4.2);
+  pieza(caja, cornisa, 8.17, 4.256, -3, 11.934, 0.16, 6.5);
+  for (const z of [-5.14, -3, -0.86]) tejado(8.13, 4.32, z, 12.16, 2.214, z === -3 ? 0.99 : 0.87);
+  bloque(muros, 15.3, 0.465, -3, 2.6, 6.93, 4);
+  esquinas(14, -5, 16.6, -1, 0, 3.93);
+  pieza(caja, cornisa, 15.3, 3.96, -3, 2.8, 0.14, 4.2);
+  tejado(15.35, 4.01, -3, 2.9, 4.4, 1.032);
   // Ventanas altas de la nave, enmarcadas en cantería, y portada lateral sobre el paseo.
   for (const x of [5.6, 11.4])
     for (const z of [-6.13, 0.13]) {
-      pieza(caja, canteria, x, 3.9, z, 0.78, 1.3, 0.1);
-      ventanas.push([x, 3.9, z + Math.sign(z + 3) * 0.04, 0.48, 1, 0.06]);
+      pieza(caja, canteria, x, 3.35, z, 0.78, 1.3, 0.1);
+      ventanas.push([x, 3.35, z + Math.sign(z + 3) * 0.04, 0.48, 1, 0.06]);
     }
   const arco = new T.TorusGeometry(1, 0.14, 5, 12, Math.PI);
   function portada(f: Fachada, u: number, ancho: number, alto: number) {
@@ -348,104 +346,63 @@ export function trazarValverde(t: Taller): Sitio {
   }
   portada(fachada(9, -3, 3.1, 0, 's'), 0, 1.3, 1.9);
   // Fachada a poniente: portadas menores a los lados de la torre.
-  const oeste = fachada(8, -3, 6, 0, 'o');
+  const oeste = fachada(8, -3, 5.66, 0, 'o');
   for (const u of [-2.3, 2.3]) {
     portada(oeste, u, 0.9, 1.5);
     oeste.pieza(canteria, u, 3.5, 0.02, 0.6, 0.6, 0.08);
     oeste.luz(u, 3.5, 0.05, 0.36, 0.36, 0.04);
   }
-  // Torre: cuerpo cuadrado sobre el gran arco de medio punto, galería mirador y campanario octogonal.
-  const tx = 2.95,
-    tz = -3;
-  bloque(muros, tx, 4.3, tz, 2.7, 10.6, 2.7);
-  esquinas(tx - 1.35, tz - 1.35, tx + 1.35, tz + 1.35, 0, 9.6);
-  const torre = fachada(tx, tz, 1.35, 0, 'o');
-  portada(torre, 0, 1.4, 2.3);
-  torre.pieza(canteria, 0, 3.32, 0.05, 2.1, 0.14, 0.16);
-  torre.pieza(canteria, 0, 4.7, 0.03, 0.72, 0.72, 0.08);
-  torre.luz(0, 4.7, 0.06, 0.44, 0.44, 0.04);
-  for (const frente of ['o', 'n', 's'] as Frente[]) {
-    const cara = fachada(tx, tz, 1.35, 0, frente);
-    cara.pieza(canteria, 0, 7.6, 0.02, 0.6, 1.2, 0.08);
-    cara.luz(0, 7.6, 0.05, 0.34, 0.9, 0.04);
-  }
-  pieza(caja, cornisa, tx, 9.66, tz, 3.1, 0.18, 3.1);
-  // La galería: balcón corrido en lo alto de la torre, desde donde se oteaba el mar.
-  pieza(caja, '#cfc8bc', tx, 9.8, tz, 3.5, 0.12, 3.5);
-  for (const s of [-1, 1]) {
-    for (const [px, pz, w, d] of [
-      [tx, tz + s * 1.7, 3.5, 0.07],
-      [tx + s * 1.7, tz, 0.07, 3.5],
-    ]) {
-      pieza(caja, '#2f5a3d', px, 10.66, pz, w, 0.08, d);
-      pieza(caja, '#2f5a3d', px, 10.0, pz, w, 0.06, d);
-      for (let a = -1.6; a <= 1.6; a += 0.27)
-        pieza(caja, '#2f5a3d', w > d ? px + a : px, 10.33, w > d ? pz : pz + a, 0.04, 0.62, 0.04);
-    }
-    for (const s2 of [-1, 1]) pieza(caja, blanco, tx + s * 1.68, 10.3, tz + s2 * 1.68, 0.2, 1, 0.2);
-  }
-  const ocho = new T.CylinderGeometry(1, 1, 1, 8);
-  pieza(ocho, blanco, tx, 10.85, tz, 1.1, 2.1, 1.1, 0, Math.PI / 8);
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4,
-      b = a + Math.PI / 8;
-    pieza(caja, '#bdb5aa', tx + Math.sin(b) * 1.1, 10.85, tz + Math.cos(b) * 1.1, 0.13, 2.1, 0.13, 0, b);
-    if (k % 2) continue;
-    // Huecos de las campanas en las cuatro caras principales.
-    const x = tx + Math.sin(a) * 1.02,
-      z = tz + Math.cos(a) * 1.02;
-    pieza(caja, '#2a2522', x, 10.75, z, 0.5, 1.2, 0.06, 0, a);
-    pieza(esfera, '#2a2522', x, 11.35, z, 0.25, 0.25, 0.05, 0, a);
-    pieza(poste, '#8a6a33', tx + Math.sin(a) * 1.05, 10.7, tz + Math.cos(a) * 1.05, 0.34, 0.42, 0.1, 0, a);
-  }
-  pieza(ocho, '#cfc8bc', tx, 11.98, tz, 1.24, 0.16, 1.24, 0, Math.PI / 8);
-  const cupula = new T.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-  pieza(cupula, '#ece5d6', tx, 12.05, tz, 0.98, 0.9, 0.98);
-  // La Virgen que corona la cúpula.
-  pieza(poste, canteria, tx, 13.02, tz, 0.2, 0.2, 0.2);
-  pieza(poste, blanco, tx, 13.36, tz, 0.16, 0.5, 0.16);
-  pieza(esfera, blanco, tx, 13.68, tz, 0.08, 0.1, 0.08);
-  ocho.dispose();
-  cupula.dispose();
+  const torre = campanario(t, hitos);
 
-  // --- Casa consistorial de piedra, con balcón de madera y banderas, frente a la iglesia ---
-  bloque(piedra, -5, 1.1, 12.7, 8, 8.2, 4.6);
-  esquinas(-9, 10.4, -1, 15, 0, 5.2);
-  pieza(caja, '#867d73', -5, -0.1, 12.7, 8.06, 0.8, 4.66);
-  pieza(caja, cornisa, -5, 5.24, 12.7, 8.2, 0.14, 4.8);
-  tejado(-5, 5.3, 12.7, 8.5, 5.1, 1.35);
-  const ayto = fachada(-5, 12.7, 2.3, 0, 'n');
-  portada(ayto, 0, 1.2, 1.9);
-  for (const u of [-3, -1.6, 1.6, 3]) ventana(ayto, u, 1.25, '#5b3a24', canteria);
-  for (const u of [-3, 3]) ventana(ayto, u, 3.75, '#5b3a24', canteria);
-  balcon(ayto, 0, 2.75, 3.6, '#5b3a24');
-  for (const u of [-0.9, 0.9]) ayto.luz(u, 3.9, 0.08, 0.5, 1.1, 0.04);
-  // Ventanas también al costado y a la espalda, que es lo que se ve al llegar desde la iglesia.
-  for (const [frente, fondo, huecos] of [
-    ['o', 4, [-1.1, 1.1]],
-    ['s', 2.3, [-3, -1, 1, 3]],
-  ] as [Frente, number, number[]][]) {
-    const cara = fachada(-5, 12.7, fondo, 0, frente);
+  // --- Casa consistorial. La fachada mira al paseo sobre los arcos. ---
+  const ayto = fachada(-4.75, 15.18, 2.3, ALTA, 'n');
+  bloque(muros, -4.75, ALTA + 1.1, 15.18, 9.18, 8.2, 4.6);
+  bloque(piedra, -4.75, ALTA - 1.5, 15.18, 9.23, 3.6, 4.69);
+  pieza(caja, '#69666b', -4.75, ALTA + 2.657, 15.18, 9.27, 0.131, 4.696);
+  pieza(caja, '#59535a', -4.75, ALTA + 5.205, 15.18, 9.421, 0.174, 4.758);
+  tejado(-4.75, ALTA + 5.3, 15.18, 9.36, 4.84, 0.836);
+  for (const u of [-4.41, -1.403, 1.403, 4.41]) ayto.pieza('#4b4750', u, 2.576, 0.061, 0.367, 5.23, 0.172);
+  for (const u of [-3.61,-2.208,2.208,3.61]) {
+    for (const y of [1.357, 3.935]) {
+      ayto.pieza('#545259',u,y,0.084,1.022,1.776,0.163);
+      ayto.pieza('#624539',u,y,0.177,0.744,1.512,0.087);
+      ayto.luz(u,y+0.058,0.241,0.626,1.171,0.047);
+      ayto.pieza('#4d3832',u,y,0.27,0.052,1.405,0.036);
+      for (const d of [-0.181,0.326]) ayto.pieza('#4d3832',u,y+d,0.274,0.65,0.045,0.034);
+      ayto.pieza('#726b69',u,y-0.921,0.07,1.137,0.113,0.324);
+    }
+  }
+  ayto.pieza('#565058',0,1.292,0.06,2.527,2.58,0.13);
+  portada(ayto, 0, 1.627, 1.555);
+  const puertaAyto = t.superficie(caja, gris, -4.75, ALTA + 1.02, 12.688, 1.74, 2.046, 0.127, 1);
+  hitos.push({ nombre: VALVERDE.casa.nombre, superficies: [puertaAyto] });
+  for (const u of [-0.408,0.408]) {
+    ayto.pieza('#643622', u, 0.962, 0.286, 0.787, 1.934, 0.094);
+    for (const y of [0.53,1.366]) ayto.pieza('#87533a', u, y, 0.346, 0.552, 0.666, 0.034);
+    ayto.pieza('#bf8f4e',u*0.36,0.963,0.378,0.067,0.186,0.047);
+  }
+  for (const u of [-0.614,0.614]) {
+    ayto.pieza('#594044', u, 3.659, 0.117, 0.875, 1.797, 0.18);
+    ayto.luz(u,3.858,0.219,0.67,1.169,0.057);
+  }
+  ayto.pieza('#888084', 0, 2.66, 0.535, 3.141, 0.198, 1.128);
+  ayto.pieza('#44373a', 0, 3.493, 1.01, 3.112, 0.085, 0.08);
+  for (let k = -9; k <= 9; k++) ayto.pieza('#41363a', k/6, 3.106, 1.008, 0.041, 0.74, 0.051);
+  for (const u of [-1.52,1.52]) ayto.pieza('#44373a',u,3.482,0.54,0.086,0.086,1.08);
+  ayto.pieza('#fbf5e1',0,5.382,0.021,3.067,1.256,0.452);
+  ayto.pieza('#574f54',0,6.027,0.058,3.207,0.164,0.52);
+  ayto.pieza('#64626c',0,5.434,0.282,0.72,0.819,0.124);
+  ayto.pieza('#ebb552',0,5.467,0.362,0.485,0.54,0.063);
+  for (const [frente, fondo, huecos] of [['o', 4.59, [-1.1, 1.1]], ['s', 2.3, [-3,-1,1,3]]] as [Frente, number, number[]][]) {
+    const cara = fachada(-4.75, 15.18, fondo, ALTA, frente);
     for (const u of huecos) for (const y of [1.25, 3.75]) ventana(cara, u, y, '#5b3a24', canteria);
   }
-  // Banderas de España y de Canarias, en astas inclinadas desde la baranda.
-  const asta = (x: number, t: number) => [x, 3.65 + 0.825 * t, 9.62 - 0.565 * t] as const;
-  for (const x of [-6.7, -3.3]) {
-    const [px, py, pz] = asta(x, 0.9);
-    pieza(poste, '#d8d2c6', px, py, pz, 0.05, 1.8, 0.05, -0.6);
-  }
-  for (const [color, t, alto] of [
-    ['#c60b1e', 1.09, 0.18],
-    ['#ffc400', 1.35, 0.35],
-    ['#c60b1e', 1.61, 0.18],
-  ] as [string, number, number][]) {
-    const [px, py, pz] = asta(-7.2, t);
-    pieza(caja, color, px, py, pz, 1, alto, 0.02, -0.6);
-  }
-  ['#f4f1ea', '#0768a9', '#ffcc00'].forEach((color, k) => {
-    const [px, py, pz] = asta(-3.13 + k * 0.33, 1.35);
-    pieza(caja, color, px, py, pz, 0.33, 0.7, 0.02, -0.6);
-  });
+  // Las dos astas salen inclinadas del balcón.
+  for (const x of [-5.74,-3.76]) pieza(poste, '#524544', x, ALTA+3.823, 11.56, 0.059, 1.848, 0.059, -0.598);
+  for (const [color, y, alto] of [['#c60b1e',3.832,0.18], ['#ffc400',4.064,0.35], ['#c60b1e',4.3,0.18]] as const)
+    pieza(caja, color, -6.243, ALTA + y, 11.391 - (y-4.064)*0.681, 1, alto, 0.024, -0.598);
+  ['#f4f1ea', '#0768a9', '#ffcc00'].forEach((color, k) =>
+    pieza(caja, color, -3.58+k*0.33, ALTA+4.064, 11.391, 0.338, 0.73, 0.027, -0.598));
 
   // --- Cabildo Insular, en la calle principal junto al atrio: zócalo de piedra, balcones y escudo ---
   const cy = -0.45;
@@ -493,35 +450,8 @@ export function trazarValverde(t: Taller): Sitio {
   // Letrero del centro etnográfico, junto a la puerta.
   quinteras.pieza('#6b4528', -2.2, 2.05, 0.04, 1.2, 0.42, 0.05);
   quinteras.pieza('#e8dcc0', -2.2, 2.05, 0.07, 1, 0.26, 0.02);
-  ocupado.push([-35, 7.1, -29, 11.3], [-38.8, 13.2, -36.4, 15.8], [-12.2, -10.9, -6.9, -4.3], [-9.1, 10.3, -0.9, 15.1], [1.5, -6.2, 16.7, 0.2]);
+  ocupado.push([-35, 7.1, -29, 11.3], [-38.8, 13.2, -36.4, 15.8], [-12.2, -10.9, -6.9, -4.3], [-9.53, 12.7, 0.61, 17.68], [1.5, -6.2, 16.7, 0.2]);
   arco.dispose();
-
-  // --- Plaza: laureles de Indias, bancos y el círculo del empedrado ---
-  for (const [x, z] of [
-    [-4.5, -7.4],
-    [0.6, -7.4],
-    [-8.4, 4],
-    [-0.6, 4],
-  ]) {
-    pieza(caja, blanco, x, 0.2, z, 1.1, 0.4, 1.1);
-    pieza(poste, '#6e5a48', x, 1.1, z, 0.28, 1.8, 0.28);
-    for (let k = 0; k < 7; k++) {
-      const a = k * 0.9;
-      pieza(esfera, k % 2 ? '#3b5d36' : '#4a6d3c', x + Math.cos(a) * 0.7, 2.5 + (k % 3) * 0.25, z + Math.sin(a) * 0.7, 1.1, 0.8, 1.1);
-    }
-  }
-  [2.2, 1.7, 1.15, 0.6].forEach((r, k) =>
-    pieza(poste, k % 2 ? '#d9d3c8' : '#8f877d', -4.5, 0.005 + k * 0.004, 6.4, r * 2, 0.012, r * 2),
-  );
-  for (const [x, z, giro] of [
-    [-2.2, -8.4, 0],
-    [-5.6, -6, Math.PI / 2],
-    [-7, 9.6, 0],
-    [-2, 9.6, 0],
-  ]) {
-    pieza(caja, blanco, x, 0.22, z, 1.5, 0.44, 0.45, 0, giro);
-    pieza(caja, madera, x, 0.47, z, 1.5, 0.06, 0.45, 0, giro);
-  }
 
   // --- Barrios alrededor: casas sueltas por la ladera, pinos, tuneras y matorral ---
   for (let i = 0, puestas = 0; i < 400 && puestas < 46; i++) {
@@ -557,31 +487,57 @@ export function trazarValverde(t: Taller): Sitio {
     } else pieza(esfera, i % 2 ? '#7d8a55' : '#68794a', x, y + 0.25, z, 0.6 + azar() * 0.5, 0.45, 0.6 + azar() * 0.4);
   }
 
+  // Casas de la ladera lejana. Las fachadas dan al barranco y las
+  // paredes de piedra de los huertos dibujan las curvas de nivel.
+  for (let k = 0; k < 3; k++) {
+    for (let i = 0; i < 17; i++) {
+      const z = i * 3.64 - 28.6;
+      const x = 40.62 + k * 5.96 + 1.46 * Math.cos(z * 0.15 + k);
+      const y = altura(x, z);
+      pieza(caja, '#70605b', x, y - 0.221, z, 0.317, 1.412, 3.84, -0.128, -0.219 * Math.sin(z * 0.15 + k));
+      if ((i + k) % 4 === 2 || k === 2) {
+        for (let h = 0; h < 3; h++)
+          pieza(esfera, h % 2 ? '#6d8140' : '#486b43', x - 0.62, y + 0.1, z - 1 + h, 0.87, 0.66, 0.88);
+        continue;
+      }
+      if ((k * 7 + i) % 3 === 0) continue;
+      const alto = 1.72 + ((i + 2 * k) % 5) * 0.42;
+      const xc = x + 2, base = altura(xc, z);
+      bloque(muros, xc, base + (alto - 3) / 2, z, 3.022, alto + 3, 3.111);
+      if (i % 3) tejado(xc, base + alto, z, 3.242, 3.315, 0.76);
+      else pieza(caja, '#faeed5', xc, base + alto, z, 3.25, 0.144, 3.325);
+      for (const lado of [-1, 1])
+        pieza(caja, '#38585a', xc - 1.513, base + alto - 0.817, z + lado * 0.773, 0.069, 0.756, 0.579);
+    }
+  }
+
   // --- Mar de nubes al nordeste, por debajo del pueblo: la bruma de las medianías ---
   const nubes: T.BufferGeometry[] = [];
   for (let i = 0; i < 26; i++) {
     const g = new T.IcosahedronGeometry(1, 2);
     g.setAttribute('normal', g.attributes.position.clone()); // esfera suave: la normal es la posición
-    g.scale(5 + azar() * 6, 1 + azar() * 0.8, 4 + azar() * 4);
-    g.translate(10 + azar() * 60, -15 + azar() * 4, -58 + azar() * 52);
+    g.scale(5 + azar() * 6, 0.72 + azar() * 0.58, 4 + azar() * 4);
+    g.translate(10 + azar() * 60, -16 + azar() * 4, -60 + azar() * 52);
     nubes.push(g);
   }
-  const nube = new T.MeshStandardMaterial({ color: '#fff6ea', transparent: true, opacity: 0.42, depthWrite: false, roughness: 1 });
+  const nube = new T.MeshStandardMaterial({ color: '#fff6ea', transparent: true, opacity: 0.193, depthWrite: false, roughness: 1 });
   const merged = mergeGeometries(nubes);
-  superficie(merged, nube, 0, 0, 0, 1, 1, 1, 8).castShadow = false;
+  const bruma = superficie(merged, nube, 0, 0, 0, 1, 1, 1, 8);
+  bruma.castShadow = false;
   for (const g of [...nubes, merged]) g.dispose();
 
   cocer(muros, encalado, 2.6);
   cocer(piedra, mamposteria, 1.6);
   cocer(tejados, teja, 1.85);
 
-  // Un pueblo de interior no tiene barcos: los de la maqueta quedan fondeados lejos de la vista.
   return {
-    amarres: [
-      [0, 0, -400],
-      [1, 0, -400],
-      [2, 0, -400],
-    ],
-    enSeco: [],
+    amarres: [], enSeco: [], hitos,
+    recortables: [encalado, mamposteria, teja, tierra, gris, ...torre.materiales],
+    actualizar(_dt, tiempo, _pos, _hablando, _npc, reducir) {
+      if (reducir) return;
+      torre.marcar(tiempo);
+      bruma.position.x = Math.sin(tiempo * 0.029) * 7.6;
+      bruma.position.z = Math.cos(tiempo * 0.046) * 3.67;
+    },
   };
 }

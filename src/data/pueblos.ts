@@ -3,8 +3,9 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
+import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { CALETA, COLECCION, GOLFO, GUINEA, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { VALVERDE, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -136,7 +137,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo'; segunda: number };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -489,47 +490,27 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sinFaroles: true,
       cuesta: { desnivel: 22 },
       bruma: [30, 120],
-      palmeras: [
-        [-9.3, 9.3, 4.4],
-        [0.3, 9.3, 3.9],
-      ],
-      suelos: [
-        { r: [-6, -9, 2, 3] }, // atrio de la iglesia
-        { r: [-10, 3, 1, 10] }, // plaza del Ayuntamiento
-        { r: [2, 0.6, 17, 3] }, // paseo del mirador, al pie de la iglesia
-        { r: [-12.5, -4, -6, -1] }, // calle de la iglesia
-        { r: [-16, -4, -12.5, -1] }, // cruce frente al Cabildo
-        { r: [-16, -24, -12.5, -4], y: -3.2, y2: 0 }, // calle principal, que baja al norte hacia El Cabo
-        { r: [-16, -1, -12.5, 14], y: 0, y2: 2.4 }, // calle principal, que sube al sur
-        { r: [-12.5, 6, -10, 8], y: 1.28, y2: 0, eje: 'x' }, // escalinata de la plaza
-        { r: [-16, 14, -12.5, 17.5], y: 2.4 }, // cruce alto
-        { r: [-28, 14, -16, 17.5], y: 4.4, y2: 2.4, eje: 'x' }, // calle de las Quinteras
-        { r: [-36, 12, -28, 17.5], y: 4.4 }, // plazoleta de las Quinteras
-        { r: [-12.5, -20, -0.5, -17.5], y: -2.36 }, // calle baja
-        { r: [-3, -17.5, -0.5, -9], y: -2.36, y2: 0 }, // callejón que sube a la plaza
-        { r: [-16, 17.5, -12.5, 26], y: 2.4, y2: 3.6 }, // subida al instituto
-        { r: [-12.5, 23, -5, 26], y: 3.4 }, // entrada del instituto
-      ],
-      vallas: [
-        [-5.1, -8, -3.9, -6.8], // laureles del atrio
-        [0, -8, 1.2, -6.8],
-        [-9, 3.4, -7.8, 4.6], // laureles de la plaza
-        [-1.2, 3.4, 0, 4.6],
-        [-9.7, 8.9, -8.9, 9.7], // palmeras
-        [-0.1, 8.9, 0.7, 9.7],
-      ],
+      palmeras: VILLA.PALMAS,
+      suelos: VILLA.SUELOS,
+      vallas: VILLA.VALLAS,
     },
     salidas: {},
     casas: [],
-    inicio: { x: -3.5, z: -1.5 },
+    inicio: { x: -9.71, z: 10.838 },
     rincones: [
-      { nombre: 'Iglesia de la Concepción', x: -1.2, z: -3, texto: 'Cal en los muros y cantería en el arco y las esquinas. Desde la galería de la torre se vigilaba el mar por si asomaban velas piratas.' },
-      { nombre: 'Plaza y Ayuntamiento', x: -4.5, z: 8.4, texto: 'La casa consistorial y su balcón de madera. Se levantó en piedra tras el incendio de 1899, que se llevó el archivo de la villa.' },
-      { nombre: 'Cabildo de El Hierro', x: -14.2, z: -7.6, texto: 'Aquí se gobierna la isla. Valverde es la única capital canaria que vive de espaldas al mar, a salvo de los piratas.' },
-      { nombre: 'Casa de las Quinteras', x: -32, z: 13.6, texto: 'Una casa de familia convertida en centro etnográfico: el telar, la fragua, la loza y los aperos del campo herreño.' },
-      { nombre: 'IES Garoé', cartel: true, x: -8.8, z: 24.6, texto: 'El instituto de Valverde lleva el nombre del árbol sagrado de los bimbaches.' },
-      { nombre: 'Bar El Chavelazo', cartel: true, x: -14.2, z: -13, texto: 'Un bar de la villa con música y pista de baile.' },
-      { nombre: 'Mirador del barranco', x: 16, z: 1.8, texto: 'Bajo la plaza se abre el barranco. Cuando levanta la bruma se ve el mar del nordeste y, en los días claros, La Gomera.' },
+      { ...VALVERDE.iglesia, x: -1.2, z: -3, vista: -1.195,
+        detalle: { tema: 'torre', x: 2.95, z: -3, y: 8.81, segunda: -0.768 } },
+      { ...VALVERDE.casa, x: -4.5, z: 11.02, vista: 2.935 },
+      { ...VALVERDE.plaza, x: -8.67, z: 5.37, vista: 1.276,
+        detalle: { tema: 'terrazas', x: -5.06, z: 5.68, y: 1.23, segunda: 2.718 } },
+      { ...VALVERDE.calle, x: 3.62, z: 8.84, vista: 0.117,
+        detalle: { tema: 'cuesta', x: 3.47, z: 1.25, y: 1.02, segunda: 0.06 } },
+      { ...VALVERDE.cabildo, x: -14.2, z: -7.6, vista: -1.94 },
+      { ...VALVERDE.quinteras, x: -32, z: 13.6, vista: -0.388 },
+      { ...VALVERDE.ies, cartel: true, x: -8.8, z: 24.6, vista: 2.91 },
+      { ...VALVERDE.bar, cartel: true, x: -14.2, z: -13, vista: 1.98 },
+      { ...VALVERDE.barranco, x: 16, z: 1.8, vista: -1.318,
+        detalle: { tema: 'barranco', x: 22.72, z: -2.445, y: 1.01, segunda: -1.067 } },
     ],
   },
   // El Hierro, costa de Valverde. Tres vasos de agua de mar sobre la lava, el solárium con sus

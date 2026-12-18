@@ -78,6 +78,29 @@ export function seguirPaseo(
     const palmeras = 1 - T.MathUtils.smoothstep(alcance, 17.6, 25.49);
     inclinacion = Math.max(inclinacion, base + (0.607 - base) * palmeras);
   }
+  const plaza = plano.sitio === 'valverde'
+    ? (1 - T.MathUtils.smoothstep(Math.hypot(centro.x + 9.76, centro.z - 10.83), 1.91, 5.67))
+      * T.MathUtils.smoothstep(frente * 0.77 - lado * 0.638, 0.648, 0.946)
+      * T.MathUtils.smoothstep(centro.y, 1.72, 3.21)
+      * T.MathUtils.smoothstep(alcance, 17.5, 21.4) : 0;
+  if (plano.sitio === 'valverde') {
+    // Al pie de la arcada hay dos terrazas a distinta altura.
+    const cerca = T.MathUtils.smoothstep(centro.z, 1.29, 6.09)
+      * (1 - T.MathUtils.smoothstep(centro.z, 8.53, 9.5))
+      * T.MathUtils.smoothstep(centro.x, -11.34, -8.13)
+      * (1 - T.MathUtils.smoothstep(centro.x, 3.17, 5.86));
+    const alto = T.MathUtils.lerp(base, 1.421, cerca * T.MathUtils.smoothstep(frente, 0.08, 0.684));
+    // A zoom corto el caserío queda detrás del objetivo, salvo al
+    // subir por El Cabo y al girar hacia el lomo sobre el instituto.
+    const cercaCalle = 1 - T.MathUtils.smoothstep(alcance, 16, 23);
+    const sur = T.MathUtils.smoothstep(frente, 0.11, 0.71);
+    const monte = sur * T.MathUtils.smoothstep(centro.z, 7.72, 18.39);
+    const torre = T.MathUtils.smoothstep(lado + frente, 0.56, 1)
+      * (1 - T.MathUtils.smoothstep(centro.z, -6.79, 1.53));
+    const cuestaVilla = 0.54 + 0.237 * cercaCalle
+      + Math.max(0.33 * monte, 0.37 * torre * (1 - T.MathUtils.smoothstep(alcance, 19.8, 24.7)));
+    inclinacion = T.MathUtils.lerp(Math.max(alto, cuestaVilla), 0.302, plaza);
+  }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
@@ -85,7 +108,7 @@ export function seguirPaseo(
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
   }
-  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste')
+  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste' || plano.sitio === 'valverde')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   if (plano.sitio === 'guinea') {
     // De espaldas al risco, levantar el objetivo al alejar la cámara.
@@ -97,12 +120,13 @@ export function seguirPaseo(
   const escala = Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
   // En Guinea también se compensa el acortamiento aparente del cuerpo
   // al mirar desde la parte alta del risco.
-  const radio = alcance * escala * (plano.sitio === 'guinea' ? Math.min(1, escala) : 1);
+  const radio = alcance * escala * (plano.sitio === 'guinea' ? Math.min(1, escala)
+    : plano.sitio === 'valverde' ? Math.min(1, Math.sqrt(escala)) : 1);
   const margen = alto < 660 ? 0.026 : 0.051;
   const balcones = plano.sitio === 'tamaduste'
     ? 1.137 * T.MathUtils.smoothstep(frente, 0.18, 0.69) * T.MathUtils.smoothstep(centro.z, -3.2, 4.1)
       * (1 - T.MathUtils.smoothstep(centro.z, 9.6, 14.9)) : 0;
-  const mira = centro.y + Math.min(2.2, radio * margen) + balcones;
+  const mira = centro.y + Math.min(2.2, radio * margen) + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
   camara.position.set(
     centro.x + lado * radio,
     mira + radio * inclinacion,
@@ -125,6 +149,35 @@ export function mirarDetalle(
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
+  }
+  if (punto.tema === 'cuesta') {
+    const giro = 1 - T.MathUtils.smoothstep(angulo, 0.06, 0.117);
+    const radio = 11.281 - 0.56 * giro;
+    camara.position.set(x + radio * Math.sin(angulo) - 0.862 * giro,
+      6.741 - 1.55 * giro, z + radio * Math.cos(angulo) - 0.226);
+    camara.lookAt(x - 1.559 * giro, y + 3.91 * giro, z - 2.163 * giro);
+    return;
+  }
+  if (punto.tema === 'barranco') {
+    const giro = T.MathUtils.smoothstep(angulo, -1.318, -1.067);
+    const px = x - 7.92, pz = z + 4.384;
+    camara.position.set(px, 2.94 - 1.25 * giro, pz);
+    camara.lookAt(px - 8.714 * Math.sin(angulo), y - 2.334 * (1 - giro), pz - 8.714 * Math.cos(angulo));
+    return;
+  }
+  if (punto.tema === 'torre') {
+    const cerca = T.MathUtils.smoothstep(angulo, -1.19, -0.768);
+    const radio = 16.12 - 12.35 * cerca;
+    camara.position.set(x + radio * Math.sin(angulo), 7.84 + 1.005 * cerca, z + radio * Math.cos(angulo));
+    camara.lookAt(x, 5.425 + 2.823 * cerca, z);
+    return;
+  }
+  if (punto.tema === 'terrazas') {
+    const giro = T.MathUtils.smoothstep(angulo, 1.276, 2.71);
+    const radio = 5.743 + 3.975 * giro;
+    camara.position.set(x + radio * Math.sin(angulo), 7.196 - 1.791 * giro, z + radio * Math.cos(angulo));
+    camara.lookAt(x - 1.792 + 2.337 * giro, y - 1.733 + 1.725 * giro, z + 1.678 * giro);
+    return;
   }
   if (punto.tema === 'rodadero') {
     // De los tres caminos al cono de derrubios, levantando la línea

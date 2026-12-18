@@ -1225,3 +1225,20 @@ espada del mando son dibujos originales del juego (GPL-3.0).
   para trazar las galerías. Mara, sus palabras, la planta, las distancias
   y los tres higos son recreaciones. Modelos, texturas, animación y
   lámina originales del juego (GPL-3.0).
+
+- **Valverde, entre la villa y el barranco**. Modelado, panorama y reloj
+  animado originales (GPL-3.0). Se conserva la base PNOA y OSM. La planta,
+  las pendientes y la distancia al horizonte se adaptaron a la escala de
+  juego. Como referencias visuales se consultaron el
+  [entorno de la plaza en Maps](https://www.google.com/maps/@27.8075,-17.91472,19z)
+  y vistas de Google Street View de junio de 2025 desde
+  [Pérez Galdós, junto a la torre](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8070588,-17.9148085&heading=43&pitch=0),
+  [el pie de la cuesta](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8071283,-17.9147107&heading=357&pitch=-9)
+  y [la calle del General Rodríguez y Sánchez Espinosa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.8072918,-17.9151106&heading=129&pitch=0).
+  No se incorporaron imágenes, teselas ni panorámicas. Para los textos y
+  las formas de la torre se consultaron [el expediente del BIC](https://www.gobiernodecanarias.org/boc/2004/098/boc-2004-098-011.pdf#page=1),
+  [las tres naves y sus cubiertas](https://caminosnaturales.es/es/red-de-caminos-naturales/poi-detalle/ID.07.03.01.03/152fe892-534d-441c-9602-72aefa4b5dc0),
+  [el estudio de las campanas y el reloj](https://www3.gobiernodecanarias.org/noticias/patrimonio-cultural-amplia-el-estudio-de-las-campanas-historicas-a-el-hierro-y-la-gomera/)
+  y las fichas de Meridiano sobre [La Concepción](https://www.meridianosau.es/ruta-de-la-serie-temporadas/iglesia-de-nuestra-senora-de-la-concepcion-valverde-t2/)
+  y [el Ayuntamiento](https://www.meridianosau.es/ruta-de-la-serie-temporadas/ayuntamiento-de-valverde-t2/).
+  Las agujas recorren una hora en dos minutos de paseo.

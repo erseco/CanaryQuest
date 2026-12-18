@@ -51,6 +51,12 @@
   parada completa se conserva en `tubo`. La lámina se ve en la mochila.
   Se probaron 165 líneas de visión, 32.560 posiciones de personajes,
   20 cierres y las dos actividades seguidas con vuelta a la portada.
+- **Valverde**. Desde el paseo alto, toca el reloj o baja a la plaza Virrey
+  de Manila. Dos tramos de escaleras unen las terrazas y Pérez Galdós
+  permite subir por el otro lado. El mirador domina el barranco. Nueve
+  rincones, cuatro con dos vistas. Se probaron 90 rutas, 30 toques en
+  seis configuraciones, 700.416 posiciones de cámara y 1.653.197 apoyos
+  de suelo. Se volvió al reloj al continuar una partida desde la portada.
 - **El Tamaduste**. Calle Los Verodes, quiosco y tres escaleras hasta
   la tarima de El Río. Del trampolín a las gradas, la vista de la Cueva
   de los Barcos y la subida al enlace con La Caleta. Siete rincones.
@@ -185,7 +191,7 @@
 
 ## Prioridades
 
-- Revisar Valverde y Orchilla con referencias del lugar. Hacer visible
+- Hacer jugable el reloj de Valverde. Revisar Orchilla y hacer visible
   la llegada a los pueblos en conexiones lentas.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

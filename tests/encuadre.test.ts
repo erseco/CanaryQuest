@@ -3,7 +3,7 @@ import { PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three';
 import { PUEBLOS, type Pueblo } from '../src/data/pueblos';
 import { CALETA } from '../src/data/dialogos';
 import { PALMAS } from '../src/puerto/sitios/caleta-plano';
-import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
+import { DISTANCIA_INICIAL, mirarDetalle, seguirPaseo } from '../src/puerto/encuadre';
 import { paredRecortada } from '../src/puerto/visibilidad';
 import { alturaPaseo, inicio, camino, muelle, tocarPaseo, umbral } from '../src/puerto/paseo';
 
@@ -141,5 +141,26 @@ it('al girar bajo las mesas de La Maceta se toca el camino inferior a los pies d
       expect(toque?.x).toBeCloseTo(x, 3);
       expect(toque?.z).toBeCloseTo(z, 3);
     }
+  }
+});
+
+it('Valverde mantiene la cúpula en cuadro y acerca el reloj al avanzar el diálogo', () => {
+  const visita = PUEBLOS.valverde.rincones.find((r) => r.detalle?.tema === 'torre')!;
+  const torre = visita.detalle!;
+  for (const [ancho, alto] of [[320, 568], [390, 844], [844, 390], [1280, 720]]) {
+    const camara = new PerspectiveCamera(37, ancho / alto, 0.5, 175);
+    mirarDetalle(camara, torre, visita.vista!, DISTANCIA_INICIAL);
+    camara.updateMatrixWorld();
+    const remate = new Vector3(torre.x, 11.2, torre.z).project(camara);
+    expect(remate.y).toBeLessThan(0.94);
+    const centro = new Vector3(2.12, 8.682, -2.17);
+    const borde = centro.clone().add(new Vector3(0, 0.46, 0));
+    const radio = () => borde.clone().project(camara).y - centro.clone().project(camara).y;
+    const lejos = radio();
+    mirarDetalle(camara, torre, torre.segunda, DISTANCIA_INICIAL);
+    camara.updateMatrixWorld();
+    expect(radio()).toBeGreaterThan(lejos * 4);
+    expect(Math.abs(centro.clone().project(camara).x)).toBeLessThan(0.1);
+    expect(borde.clone().project(camara).y).toBeLessThan(0.8);
   }
 });

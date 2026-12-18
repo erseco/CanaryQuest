@@ -1354,3 +1354,35 @@ export const CARGA_JUEGO = {
   error: 'No se pudo abrir el juego. Comprueba tu conexión. Si acabamos de publicar una versión, recarga la página para actualizarla.',
   reintentar: 'Reintentar',
 };
+
+
+export const VALVERDE = {
+  iglesia: {
+    nombre: 'Iglesia de la Concepción',
+    texto: 'Mira el gran arco de cantería. Sobre él se alza una torre cuadrada. ¿Ves dónde cambia de forma?',
+    reverso: 'A partir de la galería hay ocho caras. Entre los huecos de las campanas asoma el reloj que trajeron de Francia.',
+  },
+  plaza: {
+    nombre: 'Plaza Virrey de Manila',
+    texto: 'Desde este rellano se ve el camino de las campanas. Baja entre las balaustradas blancas hasta la sombra del árbol y sigue al pie de la torre.',
+    reverso: 'Ahora mira hacia arriba. ¿Ves los arcos blancos? Por encima pasa el paseo del Ayuntamiento.',
+  },
+  casa: {
+    nombre: 'Plaza y Ayuntamiento',
+    texto: 'Un incendio se llevó las antiguas casas consistoriales y su archivo. Durante años, el Ayuntamiento pasó de casa en casa por la villa.',
+  },
+  calle: {
+    nombre: 'Calle Pérez Galdós',
+    texto: '¿Bajamos? Pérez Galdós bordea la plaza entre el Ayuntamiento y la iglesia.',
+    reverso: 'Mira más allá del campanario. Las casas blancas trepan por la loma hasta las antenas.',
+  },
+  cabildo: { nombre: 'Cabildo de El Hierro', texto: 'Aquí se gobierna la isla. De las siete capitales insulares tradicionales de Canarias, solo Valverde está tierra adentro.' },
+  quinteras: { nombre: 'Casa de las Quinteras', texto: 'Una casa de familia convertida en centro etnográfico. Hay un telar, una fragua, loza y aperos del campo herreño.' },
+  ies: { nombre: 'IES Garoé', texto: 'El instituto de Valverde lleva el nombre del árbol sagrado de los bimbaches.' },
+  bar: { nombre: 'Bar El Chavelazo', texto: 'Un bar de la villa con música y pista de baile.' },
+  barranco: {
+    nombre: 'Mirador del barranco',
+    texto: 'Aquí, detrás de la iglesia, se acaba de golpe la calle. Al otro lado del barranco vuelven a asomar las casas.',
+    reverso: 'Cuando levanta la bruma se ve el mar del nordeste. ¿Distingues esa raya casi violeta? En los días claros asoma La Gomera.',
+  },
+};

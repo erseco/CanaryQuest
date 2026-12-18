@@ -8,7 +8,7 @@ const alto = (x: number, z: number) => alturaPaseo(x, z, 'valverde');
 describe('Valverde', () => {
   it('se pisan las calles y las plazas, no las casas ni el barranco', () => {
     expect(pisa(-2, -3)).toBe(true); // atrio de la iglesia
-    expect(pisa(-4.5, 6.5)).toBe(true); // plaza del Ayuntamiento
+    expect(pisa(-4.5, 6.5)).toBe(true); // plaza baja
     expect(pisa(16, 1.8)).toBe(true); // paseo del mirador
     expect(pisa(-14.2, -20)).toBe(true); // calle principal, abajo
     expect(pisa(-1.75, -14)).toBe(true); // callejón
@@ -36,6 +36,23 @@ describe('Valverde', () => {
       [-1.75, -9], // callejón y atrio
     ])
       expect(Math.abs(alto(x - 0.01, z - 0.01) - alto(x + 0.01, z + 0.01))).toBeLessThan(0.25);
+  });
+
+  it('las terrazas se conectan por dos tramos de escaleras y por la cuesta de Pérez Galdós', () => {
+    const cruces = [[-12.5, 6.29], [-10.2, 7], [-7.42, 5.41], [-5.47, 5.78],
+      [-12.5, 11], [-10.37, 11], [3.7, 9.5], [3.7, 3], [-12.5, 25.9]];
+    for (const [x, z] of cruces) {
+      expect(pisa(x, z)).toBe(true);
+      expect(Math.abs(alto(x - 0.01, z - 0.01) - alto(x + 0.01, z + 0.01))).toBeLessThan(0.013);
+    }
+    const abajo = alto(3.66, 2.98), arriba = alto(-4.5, 11.02);
+    expect(alto(3.66, 6.25)).toBeCloseTo((abajo + arriba) / 2);
+    expect(alto(-8.67, 5.37)).toBeGreaterThan(abajo);
+    expect(alto(-8.67, 5.37)).toBeLessThan(arriba);
+    expect(pisa(-14.97, 18.18)).toBe(true);
+    expect(pisa(0.63, 5.61)).toBe(false); // árbol inclinado
+    expect(pisa(-1.27, 8.06)).toBe(false); // banco
+    expect(pisa(2.19, 6.53)).toBe(false); // muro entre la cuesta y la plaza baja
   });
 
   it('se llega del inicio a cada rincón, y de la calle baja a las Quinteras subiendo', () => {
