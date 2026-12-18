@@ -28,8 +28,6 @@ const ESCAPARATE: Pueblo[] = [
 export class TitleScene extends Phaser.Scene {
   private botones: HTMLButtonElement[] = [];
   private seleccion = 0;
-  /** Cuenta las aperturas: un fondo 3D que termina de cargar tarde sabe que ya no hace falta. */
-  private turno = 0;
   private eligiendo = false;
 
   constructor() {
@@ -100,20 +98,24 @@ export class TitleScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-SPACE', () => this.elegir(this.seleccion));
 
     // El lugar 3D de fondo, sin interfaz, con la cámara girando despacio.
-    const turno = ++this.turno;
+    const fondo3d = new AbortController();
     let vista: { destruir(): void } | undefined;
     const nada = () => {};
     void import('../puerto/vista')
-      .then((m) => m.abrirPuerto(nada, nada, () => '', pueblo, nada, undefined, undefined, undefined, true))
+      .then(m => fondo3d.signal.aborted ? undefined :
+        m.abrirPuerto(nada, nada, () => '', pueblo, nada, undefined, undefined, undefined, true, undefined, fondo3d.signal))
       .then((v) => {
-        if (turno !== this.turno) return v.destruir();
+        if (!v) return;
+        if (fondo3d.signal.aborted) return v.destruir();
         vista = v;
         portada.querySelector<HTMLElement>('.portada-lugar')!.hidden = false;
       })
-      .catch((error) => console.warn('Portada sin fondo 3D', error));
+      .catch(error => {
+        if (!fondo3d.signal.aborted) console.warn('Portada sin fondo 3D', error);
+      });
 
     this.events.once('shutdown', () => {
-      this.turno++;
+      fondo3d.abort();
       carta?.close();
       vista?.destruir();
       portada.remove();

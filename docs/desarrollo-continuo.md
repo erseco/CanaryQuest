@@ -193,6 +193,10 @@
   el fondo en la compilación en memoria. Se recorrieron 40 lugares y 88
   casas con el mismo número de mallas y triángulos visibles. Se probaron
   los once juegos, reintentos, cancelaciones y regreso desde la portada.
+- Si una visita tarda más de 185 ms aparece su isla con el alfiler de
+  llegada. «Ir al mapa» o Escape cancela la espera. Una carga cancelada
+  no crea otra vista 3D. Se simularon 41 aperturas, 123 interrupciones y
+  el fallo de una textura con vuelta a la isla y nuevo intento.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
@@ -201,6 +205,6 @@
 
 ## Prioridades
 
-- Hacer visible la llegada a los pueblos en conexiones lentas. Revisar Orchilla.
+- Revisar la presentación de las visitas en la portada y el faro de Orchilla.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

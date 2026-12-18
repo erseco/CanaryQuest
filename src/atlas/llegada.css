@@ -1,0 +1,100 @@
+.llegada::backdrop {
+  background: radial-gradient(ellipse at 50% 40%, #185064, #102634 67%, #0c202a);
+}
+.llegada[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: clamp(.55rem, 3dvh, 1.65rem);
+  margin: auto;
+  max-width: 90vw;
+  max-height: 92dvh;
+  border: none;
+  padding: .5rem;
+  background: transparent;
+  color: #ffefd5;
+  font: normal 1rem/1.26 system-ui, sans-serif;
+}
+.llegada div {
+  position: relative;
+  width: min(60vw, 42dvh, 335px);
+  flex: none;
+}
+.llegada canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 11px #050e1888);
+}
+.llegada div::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid transparent;
+  border-top-color: #ffdc8a;
+  border-radius: 50%;
+  animation: rumbo-isla 2.7s linear infinite;
+}
+@keyframes rumbo-isla {
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .llegada div::after { display: none; }
+}
+.llegada h1 {
+  margin: 0;
+  font: bold clamp(1.6rem, 5vw, 3.15rem)/1.08 Georgia, serif;
+  outline: none;
+  text-wrap: balance;
+}
+.llegada small {
+  display: block;
+  margin: 0 auto .67rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #ffce77;
+  font: bold .8rem/1.25 system-ui, sans-serif;
+}
+.llegada p { margin: .55rem 0 1.15rem; color: #b4e5e3; text-wrap: balance; }
+.llegada button {
+  min-height: 44px;
+  border: 1.5px solid #bee8e499;
+  background: #103744;
+  padding: .66rem 1.3rem;
+  color: #fff3da;
+  font: inherit;
+  font-weight: bold;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.llegada button:is(:hover, :focus-visible) {
+  background: #ffce77;
+  color: #122a33;
+  outline: 2px solid #fff3cc;
+  outline-offset: 3px;
+}
+@media (min-aspect-ratio: 5/4) and (max-height: 595px) {
+  .llegada[open] { flex-direction: row; gap: 5vw; }
+  .llegada div { width: min(34vw, 69dvh); }
+  .llegada section { max-width: 45vw; }
+}
+.sin-vista {
+  z-index: 80;
+  pointer-events: none;
+  position: fixed;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(78vw, 27rem);
+  margin: 0;
+  padding: .65rem 1.1rem;
+  background: #102832f2;
+  color: #fff2d6;
+  border: 1px solid #e3b46b;
+  border-radius: 12px;
+  text-align: center;
+  font: 600 1rem/1.3 system-ui, sans-serif;
+}

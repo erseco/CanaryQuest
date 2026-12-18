@@ -1350,6 +1350,12 @@ export const TUBO = {
   ir: 'Al lagartario',
 };
 
+export const LLEGADA = {
+  viaje: 'Viajando a',
+  mapa: 'Ir al mapa',
+  sinVista: (nombre: string) => 'No se pudo abrir la vista en 3D de ' + nombre + '. Puedes seguir jugando en 2D.',
+};
+
 export const CARGA_JUEGO = {
   abriendo: 'Preparando el juego…',
   volver: 'Volver',

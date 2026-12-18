@@ -1254,3 +1254,8 @@ espada del mando son dibujos originales del juego (GPL-3.0).
   la esfera procede de la ficha de Meridiano citada arriba. Véase también
   [la descripción del campanario](https://campaners.com/php/campanar.php?numer=5752).
   En el inventario el reloj muestra la hora de Canarias según el dispositivo.
+
+## Llegada a una isla
+
+El medallón, el alfiler de la carta y su animación son propios (GPL-3.0).
+El fondo reutiliza el relieve de cada isla y el punto de su mapa Tiled.

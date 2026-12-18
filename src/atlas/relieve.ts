@@ -33,6 +33,31 @@ function rosa(c: CanvasRenderingContext2D, x: number, y: number, radio: number) 
   c.restore();
 }
 
+export function alfiler(c: CanvasRenderingContext2D, p: Punto, escala: number) {
+  c.save();
+  c.translate(p.x, p.y);
+  c.scale(escala, escala);
+  c.beginPath();
+  c.ellipse(0, 0, 7, 3.2, 0, 0, Math.PI * 2);
+  c.fillStyle = '#142c37a8';
+  c.fill();
+  c.strokeStyle = tinta;
+  c.lineWidth = 1.7;
+  c.beginPath();
+  c.moveTo(0, 0);
+  c.bezierCurveTo(-3, -4, -8, -8, -8, -13);
+  c.arc(0, -13, 8, Math.PI, 2 * Math.PI);
+  c.bezierCurveTo(8, -8, 3, -4, 0, 0);
+  c.fillStyle = '#f1734d';
+  c.fill();
+  c.stroke();
+  c.beginPath();
+  c.arc(0, -13, 3.49, 0, 2 * Math.PI);
+  c.fillStyle = '#fff6db';
+  c.fill();
+  c.restore();
+}
+
 /** Solo se redibuja al cambiar de isla, de lugar o de tamaño. El relieve
  * del IGN es el mismo que Phaser ya cargó para las líneas de ferry. */
 export function dibujarCarta(lienzo: HTMLCanvasElement, imagen: CanvasImageSource,
@@ -65,28 +90,7 @@ export function dibujarCarta(lienzo: HTMLCanvasElement, imagen: CanvasImageSourc
   }
   const p = posicionCarta(punto, ancho);
   // Un único alfiler, incluso si varios pueblos comparten el mismo píxel.
-  c.save();
-  c.translate(p.x, p.y);
-  c.scale(letra / 14, letra / 14);
-  c.beginPath();
-  c.ellipse(0, 0, 7, 3.2, 0, 0, Math.PI * 2);
-  c.fillStyle = '#142c37a8';
-  c.fill();
-  c.strokeStyle = tinta;
-  c.lineWidth = 1.7;
-  c.beginPath();
-  c.moveTo(0, 0);
-  c.bezierCurveTo(-3, -4, -8, -8, -8, -13);
-  c.arc(0, -13, 8, Math.PI, 2 * Math.PI);
-  c.bezierCurveTo(8, -8, 3, -4, 0, 0);
-  c.fillStyle = '#f1734d';
-  c.fill();
-  c.stroke();
-  c.beginPath();
-  c.arc(0, -13, 3.49, 0, 2 * Math.PI);
-  c.fillStyle = '#fff6db';
-  c.fill();
-  c.restore();
+  alfiler(c, p, letra / 14);
 
   for (const i of Object.values(ISLAS)) {
     const { x, y } = nombreCarta(i.id, ancho);

@@ -9,11 +9,10 @@ import type { abrirPuerto } from '../puerto/vista';
 import type { Partida } from '../sistemas/SaveManager';
 import { PUEBLOS, type Pueblo } from '../data/pueblos';
 import { camino, muelle, type PuntoPuerto } from '../puerto/paseo';
-import type { Punto } from '../data/islas';
+import { ISLAS, type Punto } from '../data/islas';
+import { avisarSinVista, esperarLlegada } from '../atlas/llegada';
 
 export class PuertoScene extends Phaser.Scene {
-  /** Cuenta las aperturas: una vista que termina de cargar tarde sabe que ya no es la vigente. */
-  private turno = 0;
   constructor() {
     super('Puerto');
   }
@@ -70,16 +69,33 @@ export class PuertoScene extends Phaser.Scene {
           }
         : undefined;
     let vista: Awaited<ReturnType<typeof abrirPuerto>>;
-    const turno = ++this.turno;
-    this.events.once('shutdown', () => this.turno++);
+    const viaje = new AbortController();
+    const alMapa = () => {
+      iniciarUI();
+      this.scene.start('Island', { islaId, lugar: partida.escala ?? poi });
+    };
+    const nombre = acceso?.nombre ?? PUEBLOS[pueblo].nombre;
+    const quitarLlegada = esperarLlegada(nombre, PUEBLOS[pueblo].municipio, ISLAS[islaId].nombre, () => {
+      const imagen = this.textures.get('isla-' + islaId).getSourceImage() as HTMLImageElement;
+      const { layers } = this.cache.tilemap.get('map-' + islaId).data as {
+        layers: { name: string; objects: (Punto & { name: string })[] }[];
+      };
+      const punto = layers.find(l => l.name === 'pois')?.objects.find(p => p.name === (acceso?.acceso ?? poi));
+      return { imagen, punto };
+    }, () => {
+      viaje.abort();
+      alMapa();
+    });
+    this.events.once('shutdown', () => {
+      viaje.abort();
+      quitarLlegada();
+    });
     try {
       const modulo = await import('../puerto/vista');
+      if (viaje.signal.aborted) return;
       vista = await modulo.abrirPuerto(
         (npc = personaje?.npc ?? 'pastor') => this.game.events.emit('npc-hablar', { npc }),
-        () => {
-          iniciarUI();
-          this.scene.start('Island', { islaId, lugar: partida.escala ?? poi });
-        },
+        alMapa,
         objetivo,
         pueblo,
         (destino, porMar = false) => {
@@ -108,9 +124,11 @@ export class PuertoScene extends Phaser.Scene {
               this.sound.play(fin ? 'sfx-achievement' : 'sfx-loot', { volume: fin ? 0.45 : 0.18 });
           },
         },
+        viaje.signal,
       );
     } catch (error) {
-      if (turno !== this.turno) return;
+      if (viaje.signal.aborted) return;
+      avisarSinVista(nombre);
       console.warn('No se pudo abrir la vista 3D de', pueblo, error);
       // Sin 3D, la misión de las cabras sigue en su mapa de tiles.
       if (seguirRastro && enRastro()) {
@@ -122,11 +140,11 @@ export class PuertoScene extends Phaser.Scene {
         this.scene.start('TravelMap', { origen: islaId, terminal: poi });
         return;
       }
-      iniciarUI();
       if (pueblo !== 'mogan') {
-        this.scene.start('Island', { islaId, lugar: partida.escala ?? poi });
+        alMapa();
         return;
       }
+      iniciarUI();
       const puntoPueblo = this.make
         .tilemap({ key: 'map-gran-canaria' })
         .getObjectLayer('pois')
@@ -134,8 +152,10 @@ export class PuertoScene extends Phaser.Scene {
       const entrada = datos.entrada ?? { x: puntoPueblo!.x!, y: puntoPueblo!.y! };
       this.scene.start('Detail', { mapaId: 'pueblo', retorno: { islaId, ...entrada } });
       return;
+    } finally {
+      quitarLlegada();
     }
-    if (turno !== this.turno) {
+    if (viaje.signal.aborted) {
       vista.destruir();
       return;
     }

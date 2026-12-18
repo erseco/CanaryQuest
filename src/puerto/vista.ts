@@ -99,6 +99,7 @@ export async function abrirPuerto(
     enRastro?: () => boolean;
     salidaSilbo?: () => SalidaSilbo | undefined;
   },
+  viaje?: AbortSignal,
 ) {
   const barrio = PUEBLOS[pueblo];
   const { plano, salidas } = barrio;
@@ -118,6 +119,8 @@ export async function abrirPuerto(
     cargarRecursos(pintar, !plano.sinMar),
     plano.sitio ? trazados[plano.sitio]() : undefined,
   ]);
+  // Si el viajero ya cambió de lugar, ni siquiera pedir un contexto a la GPU.
+  if (viaje?.aborted) throw viaje.reason;
   const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
   // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
   // a ojo en el navegador; por eso esas intensidades no se tocan aquí.
@@ -140,9 +143,7 @@ export async function abrirPuerto(
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
-  if (cuaderno) document.body.append(cuaderno.dialogo);
   root.prepend(renderer.domElement);
-  document.body.append(root);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', barrio.nombre);
   const escena = new T.Scene(),
@@ -1668,6 +1669,8 @@ export async function abrirPuerto(
     encuadrar();
     if (!bocadillo.hidden) medirBocadillo();
   }
+  if (cuaderno) document.body.append(cuaderno.dialogo);
+  document.body.append(root);
   window.addEventListener('resize', tamano, opts);
   tamano();
   entregar();
