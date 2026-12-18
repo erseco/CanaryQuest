@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { avanceQueso } from './Queso';
 import { recuperarSilbo, type Leccion } from './Silbo';
 import type { Oficio } from './OficiosMogan';
 import { PREMIOS_TRAMO, type ProgresoTramo } from './TramoCanario';
@@ -21,6 +22,7 @@ export interface Partida {
   misiones: Record<string, EstadoMision>;
   tramoCanario?: ProgresoTramo;
   silbo?: Leccion;
+  pleita?: number;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -62,6 +64,7 @@ export const SaveManager = {
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
+      if (dato.pleita !== undefined) dato.pleita = avanceQueso(dato.pleita);
       const silbo = recuperarSilbo(dato.silbo);
       if (silbo) dato.silbo = silbo;
       else delete dato.silbo;

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { DIALOGOS, OBJETIVOS } from '../data/dialogos';
+import { ID_QUESO } from '../sistemas/Queso';
 import { ID_SILBO } from '../sistemas/Silbo';
 import { MISIONES } from '../data/misiones';
 import type { QuestManager } from '../sistemas/QuestManager';
@@ -27,7 +28,7 @@ export class PuertoScene extends Phaser.Scene {
     this.game.events.emit('guardar-partida');
     // El personaje del lugar lleva su misión; el rastro de las cabras sigue siendo del pastor.
     const personaje = PUEBLOS[pueblo].personaje;
-    const mision = personaje?.mision ?? (pueblo === 'garajonay' ? ID_SILBO : 'pastor-roque-nublo');
+    const mision = personaje?.mision ?? (pueblo === 'garajonay' ? ID_SILBO : pueblo === 'betancuria' ? ID_QUESO : 'pastor-roque-nublo');
     const cabras = 'pastor-roque-nublo';
     if (this.scene.isActive('UI')) this.scene.sleep('UI');
 

@@ -26,3 +26,19 @@ export function tallerDePiezas() {
   }
   return { pieza, reunir, cubo, bola };
 }
+
+/** Las maquetas de actividad comparten piezas, pero no texturas ni mallas
+ * con el paseo. Cada recurso compartido se libera una sola vez. */
+export function desmontarPiezas(grupo: T.Object3D) {
+  const geos = new Set<T.BufferGeometry>(), materiales = new Set<T.Material>();
+  grupo.traverse(o => {
+    if (o instanceof T.Mesh) {
+      if (o instanceof T.InstancedMesh) o.dispose();
+      geos.add(o.geometry);
+      for (const m of [o.material].flat()) materiales.add(m);
+    }
+  });
+  geos.forEach(g => g.dispose());
+  materiales.forEach(m => m.dispose());
+  grupo.clear();
+}

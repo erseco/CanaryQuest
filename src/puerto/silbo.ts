@@ -13,7 +13,7 @@ export function abrirSilbo(
   salida?: () => SalidaSilbo | undefined,
 ) {
   const panel = document.createElement('dialog');
-  panel.className = 'vuelo-silbo';
+  panel.className = 'diorama vuelo-silbo';
   panel.setAttribute('aria-labelledby', 'titulo-silbo');
   panel.setAttribute('aria-describedby', 'guia-silbo');
   panel.innerHTML = `<header><div><small></small><h2 id="titulo-silbo"></h2></div>
@@ -53,7 +53,7 @@ export function abrirSilbo(
     callar();
     panel.close();
     panel.remove();
-    puerto.classList.remove('en-silbo');
+    puerto.classList.remove('en-diorama');
     arte.destruir();
   }
   function texto() {
@@ -209,7 +209,7 @@ export function abrirSilbo(
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); }, opts);
   window.addEventListener('blur', pausar, opts);
   document.body.append(panel);
-  puerto.classList.add('en-silbo');
+  puerto.classList.add('en-diorama');
   dibujar();
   panel.showModal();
   principal.focus({ preventScroll: true });

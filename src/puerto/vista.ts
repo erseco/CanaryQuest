@@ -11,6 +11,9 @@ import { crearCartel } from './carteles';
 import { colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
+import './diorama.css';
+import { abrirQueseria } from './queseria';
+import { CALCO, PASOS_QUESO } from '../sistemas/Queso';
 import { abrirSilbo } from './silbo';
 import type { SalidaSilbo } from './vozSilbo';
 import { CLARO, ECO, ID_SILBO, MAESTRA, leccion, turnoSilbo } from '../sistemas/Silbo';
@@ -26,7 +29,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { SILBO, OFICIOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -449,11 +452,16 @@ export async function abrirPuerto(
   const vecina = root.querySelector<HTMLButtonElement>('[data-accion="vecina"]')!;
   function pedirConsejo() {
     const oficio = casaActual?.oficio;
-    if (!oficio || dialogo.length || trabajo?.open) return;
+    if ((!oficio && !queseria()) || dialogo.length || trabajo?.open) return;
     ruta = [];
     alLlegar = undefined;
-    quienHabla = OFICIOS[oficio].vecina;
-    dialogo = [OFICIOS[oficio].consejo];
+    if (oficio) {
+      quienHabla = OFICIOS[oficio].vecina;
+      dialogo = [OFICIOS[oficio].consejo];
+    } else {
+      quienHabla = casaActual!.anfitrion!.nombre;
+      dialogo = [...DIALOGOS[conCalco() ? 'quesera-calco' : 'quesera-taller']];
+    }
     refrescar();
     accion.focus();
   }
@@ -462,7 +470,26 @@ export async function abrirPuerto(
     return id && datosPartida && !datosPartida.partida.inventario.includes(id) ? id : undefined;
   }
   let trabajo: HTMLDialogElement | undefined;
-  let silbo: ReturnType<typeof abrirSilbo> | undefined;
+  const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
+  const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
+  const conMesa = () => (!!datosPartida && !!casaActual?.oficio) || queseria() || !!objetoDisponible();
+  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria> | undefined;
+  function usarPinta() {
+    if (!datosPartida || trabajo?.open) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    const { partida, guardar, sonido } = datosPartida;
+    recoger.focus({ preventScroll: true });
+    const pasos = partida.pleita === PASOS_QUESO && !conCalco() ? 0 : partida.pleita ?? 0;
+    maqueta = abrirQueseria(root, pasos, conCalco(), (n, fin) => {
+      partida.pleita = n;
+      if (fin && !conCalco()) partida.inventario.push(CALCO);
+      guardar();
+      refrescar();
+    }, sonido);
+    trabajo = maqueta.panel;
+  }
   function cuadernoDeAda(rincon: Rincon) {
     if (pueblo !== 'garajonay' || !datosPartida || trabajo?.open) return false;
     const { partida, guardar, sonido, salidaSilbo } = datosPartida;
@@ -475,7 +502,7 @@ export async function abrirPuerto(
     const inicio = practica || !partida.silbo || (tipo === 'clase' && partida.silbo.ronda >= ECO)
       ? leccion() : partida.silbo;
     accion.focus({ preventScroll: true });
-    silbo = abrirSilbo(root, inicio, practica, (leccion, fin) => {
+    maqueta = abrirSilbo(root, inicio, practica, (leccion, fin) => {
       partida.silbo = leccion;
       if (!fin) return guardar();
       // Confirmar el dibujo y el paso de misión en el mismo guardado.
@@ -484,7 +511,7 @@ export async function abrirPuerto(
         avisar?.('npc-hablar', { npc: MAESTRA });
       } else avisar?.('llegar', { poi: CLARO });
     }, sonido, salidaSilbo);
-    trabajo = silbo.panel;
+    trabajo = maqueta.panel;
     return true;
   }
   function entregar() {
@@ -493,6 +520,7 @@ export async function abrirPuerto(
   }
   function recogerObjeto() {
     if (dialogo.length || trabajo?.open) return;
+    if (queseria()) return usarPinta();
     const casa = casaActual;
     const oficio = casa?.oficio;
     if (casa && oficio && datosPartida) {
@@ -749,8 +777,12 @@ export async function abrirPuerto(
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
-    recoger.hidden = (!id && !oficio) || !!dialogo.length;
-    vecina.hidden = !oficio || !!dialogo.length;
+    recoger.hidden = !conMesa() || !!dialogo.length;
+    vecina.hidden = (!oficio && !queseria()) || !!dialogo.length;
+    if (queseria()) {
+      vecina.textContent = QUESERIA.rosa;
+      recoger.textContent = (conCalco() ? OFICIOS.practicar + ' · ' : '') + QUESERIA.trabajo;
+    }
     if (oficio) vecina.textContent = `${t.hablar} ${OFICIOS[oficio].vecina.split(',')[0]}`;
     if (oficio) recoger.textContent = (listo ? OFICIOS.practicar + ' · ' : '') + OFICIOS[oficio].titulo;
     else if (id) recoger.textContent = `${CUADERNO.recuerdos[id] ? CUADERNO.ver : CUADERNO.recoger} · ${nombreObjeto(id)}`;
@@ -764,23 +796,23 @@ export async function abrirPuerto(
       textoBocadillo.textContent = dialogo[0];
       siguienteBocadillo.hidden = dialogo.length < 2;
     }
-    const enBosque = pueblo === 'garajonay';
+    const enBosque = pueblo === 'garajonay', enValle = pueblo === 'betancuria';
     titulo.textContent = dialogo.length && !enBocadillo
       ? quienHabla
       : casaActual
         ? casaActual.nombre
         : personaje
           ? personaje.encargo
-          : enBosque ? SILBO.titulo : plano.sitio
+          : enBosque ? SILBO.titulo : enValle ? QUESERIA.titulo : plano.sitio
             ? barrio.nombre
             : guia.muelle;
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
-        ? oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
+        ? queseria() ? conCalco() ? objetivo() : QUESERIA.mesa : oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
         : personaje
           ? objetivo() || personaje.buscar
-          : enBosque ? objetivo() || SILBO.buscar : rastroActivo && objetivo()
+          : enBosque ? objetivo() || SILBO.buscar : enValle ? objetivo() || QUESERIA.buscar : rastroActivo && objetivo()
             ? objetivo()
             : barrio.casas.length
               ? guia.explorar
@@ -984,9 +1016,9 @@ export async function abrirPuerto(
     );
     if (casaActual) {
       const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
-      if (casaActual.oficio && ray.intersectObject(habitacion.vecino, true).length)
+      if ((casaActual.oficio || queseria()) && ray.intersectObject(habitacion.vecino, true).length)
         return { gesto: 'hablar', hacer: pedirConsejo };
-      if ((casaActual.oficio || objetoDisponible()) && ray.intersectObject(habitacion.mesa, true).length)
+      if (conMesa() && ray.intersectObject(habitacion.mesa, true).length)
         return { gesto: 'usar', hacer: recogerObjeto };
       if (objetoDisponible() && ray.intersectObjects(habitacion.objeto.children).some(({ object }) => object.visible))
         return { gesto: 'usar', hacer: recogerObjeto };
@@ -1098,9 +1130,9 @@ export async function abrirPuerto(
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
       teclas.add(e.code);
       if (!e.repeat && e.code === 'KeyE') {
-        if (!dialogo.length && casaActual && (casaActual.oficio || objetoDisponible()) &&
+        if (!dialogo.length && casaActual && conMesa() &&
           juntoALaMesa(pos.x, pos.z, casaActual)) recogerObjeto();
-        else if (!dialogo.length && casaActual?.oficio && pos.x < -1 && Math.abs(pos.z) < 1.3) pedirConsejo();
+        else if (!dialogo.length && (casaActual?.oficio || queseria()) && pos.x < -1 && Math.abs(pos.z) < 1.3) pedirConsejo();
         else interactuar();
       }
     },
@@ -1146,13 +1178,13 @@ export async function abrirPuerto(
     previo = ahora;
     tiempo += dt;
     medidor.frame(dt);
-    if (silbo?.panel.open) {
-      silbo.actualizar(dt, renderer, ancho, alto);
+    if (maqueta?.panel.open) {
+      maqueta.actualizar(dt, renderer, ancho, alto);
       animacion = requestAnimationFrame(frame);
       return;
     }
-    if (silbo && trabajo === silbo.panel) trabajo = undefined;
-    silbo = undefined;
+    if (maqueta && trabajo === maqueta.panel) trabajo = undefined;
+    maqueta = undefined;
     if (PERFIL.adaptativo) {
       // Presupuesto de 16.7 ms (≈60 fps): se baja el ratio tras N fotogramas
       // lentos seguidos y solo se sube tras N holgados, para no oscilar.
@@ -1366,7 +1398,7 @@ export async function abrirPuerto(
       refrescar();
     },
     destruir() {
-      silbo?.cerrar();
+      maqueta?.cerrar();
       trabajo?.close();
       trabajo?.remove();
       tramo?.cerrar();

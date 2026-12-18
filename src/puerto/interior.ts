@@ -31,7 +31,8 @@ export function crearInterior() {
         grupo.children.forEach(g => g.clear());
         actual = casa;
         amueblar(casa, sala, mesa, objeto, pendulo);
-        artesana = casa.oficio ? persona(-2.39, -0.15, false, casa.oficio) : undefined;
+        const ocupacion = casa.interior === 'queseria' ? 'quesera' : casa.oficio;
+        artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;
         if (artesana) {
           artesana.rotation.y = 0.67;
           vecino.add(artesana);
@@ -121,7 +122,40 @@ function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Grou
     pieza(madera, a, 1.28, -2.76, 1.92, 0.1, 0.44);
   }
   if (tipo !== 'reloj' && tipo !== 'patio' && !casa.anfitrion) ventana(-2.55);
-  if (tipo === 'patio') {
+  function rueda(a: number, b: number, c: number, tono: string) {
+    pieza(tono, a, b + 0.124, c, 0.69, 0.248, 0.69, disco);
+    pieza('#c58332', a, b + 0.25, c, 0.513, 0.514, 0.17, aro, mitad);
+    pieza('#c58332', a, b + 0.252, c, 0.146, 0.016, 0.146, disco);
+    for (let k = 0; k < 8; k++) {
+      const u = k * Math.PI / 4;
+      pieza('#b9742f', a + Math.sin(u) * 0.158, b + 0.255, c + Math.cos(u) * 0.158, 0.044, 0.02, 0.11, bola, 0, u);
+    }
+  }
+  if (tipo === 'queseria') {
+    // Deja el centro despejado entre la zona de curado y la mesa de prácticas.
+    ventana(-2.55);
+    pieza(sombra, 1.3, 1.41, -2.91, 4.7, 2.72, 0.12);
+    for (const a of [-1.04, 1.3, 3.64]) pieza(madera, a, 1.42, -2.586, 0.12, 2.84, 0.716);
+    for (let j = 0; j < 4; j++) {
+      const b = 0.307 + 0.643 * j;
+      pieza(madera, 1.29, b, -2.59, 4.83, 0.151, 0.822);
+      pieza('#de9b61', 1.29, b + 0.02, -2.161, 4.83, 0.091, 0.064);
+      for (let k = 0; k < 6; k++) {
+        const a = -0.604 + 0.753 * k + (k >= 3 ? 0.14 : 0);
+        if (j === 2 && k === 4) continue;
+        rueda(a, b + 0.08, -2.56, ['#efbc65', '#ed9654', '#ffecb3'][(j + Math.floor(k / 3)) % 3]);
+      }
+    }
+    // Cántaras de leche con tapa y asas, un cesto y una pleita enrollada.
+    for (const a of [-3.35, -2.42]) {
+      pieza('#789898', a, 0.443, -1.73, 0.754, 0.892, 0.754, disco);
+      pieza('#a7baba', a, 0.857, -1.73, 0.797, 0.11, 0.797, disco);
+      pieza('#93abaa', a, 0.961, -1.73, 0.539, 0.202, 0.539, disco);
+      pieza('#d3ded5', a, 1.084, -1.73, 0.64, 0.068, 0.64, disco);
+      for (const s of [-1, 1]) pieza('#526973', a + s * 0.375, 0.768, -1.73, 0.193, 0.261, 0.45, aro);
+    }
+    for (let i = 0; i < 6; i++) pieza(i % 2 ? '#f2bd61' : '#c3843b', -3.49, 0.051 + i * 0.087, -0.35, 0.82, 0.82, 1, aro, mitad);
+  } else if (tipo === 'patio') {
     // Galería con celosía, un arco y flores que caen desde las vigas.
     for (const a of [-3.6, -1.65]) {
       pieza(cal, a, 1.15, -1.38, 0.3, 2.3, 0.32);
@@ -284,7 +318,18 @@ function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Grou
   pieza(tipo === 'lonja' ? '#ebf8e6' : madera, x, 0.83, z, w, 0.12, d);
   for (const i of [-1, 1]) for (const j of [-1, 1])
     pieza(sombra, x + i * (w / 2 - 0.14), 0.4, z + j * (d / 2 - 0.14), 0.12, 0.8, 0.12);
-  if (tipo === 'lonja') {
+  if (tipo === 'queseria') {
+    pieza(marco, x - 0.18, 0.902, z, 1.2, 0.025, d);
+    for (const s of [-1, 1]) pieza(lino, x - 0.18 + s * 0.5, 0.927, z, 0.042, 0.024, d);
+    pieza('#cf874b', x - 0.2, 0.966, z + 0.27, 1.032, 0.099, 1.032, disco);
+    rueda(x - 0.2, 1.02, z + 0.27, '#ffdc77');
+    pieza(lino, x + 0.666, 1.035, z - 0.32, 0.694, 0.299, 0.694, disco);
+    for (let i = 0; i < 3; i++)
+      pieza('#ab702c', x + 0.666, 0.949 + i * 0.087, z - 0.32, 0.723, 0.723, 0.655, aro, mitad);
+    pieza(sombra, x - 0.214, 0.972, z - 0.578, 0.628, 0.11, 0.628, disco);
+    pieza(madera, x - 0.214, 1.124, z - 0.578, 0.186, 0.27, 0.186, disco);
+    pieza(oro, x - 0.214, 1.231, z - 0.578, 0.262, 0.094, 0.262, disco);
+  } else if (tipo === 'lonja') {
     pieza(mar, x, 0.41, z, w - 0.13, 0.82, d - 0.14);
     for (const c of [-0.48, 0.48]) cajaDePescado(x, 1.01, z + c);
   } else if (tipo === 'redes') {

@@ -860,3 +860,15 @@ pretenden transcribir los fonemas del español silbado. Referencias de contexto
 en la [ficha de la UNESCO](https://ich.unesco.org/es/RL/el-silbo-gomero-lenguaje-silbado-de-la-isla-de-la-gomera-islas-canarias-00172),
 los [materiales didácticos del Gobierno de Canarias, pp. 24–28](https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/programas-redes-educativas/_galerias/galeria_documentos/contenidos-canarios/libro-silbo-gomero.pdf#page=24)
 y las [recomendaciones del Parque Nacional de Garajonay](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/guia-visitante/recomendaciones.html).
+
+## Betancuria
+
+El taller, Rosa, la mesa, el calco, la pinta con un sol de ocho rayos y la
+animación de la pleita son diseños originales de CanaryQuest (GPL-3.0).
+El porche y el taller son ficticios, independientes del Museo Arqueológico.
+El ejercicio simplifica el moldeado. Las doce posiciones son guías del juego.
+Fuentes sobre el relieve lateral y las dos caras del queso majorero en la
+[ficha del Gobierno de Canarias](https://www.gobiernodecanarias.org/agpsa/icca/temas/productos_calidad/quesos/majorero.html)
+y la [guía del Consejo Regulador, p. 7](https://quesomajorero.es/wp-content/uploads/2022/12/GUIA_QUESOS_FUERTEV_digital-1.pdf#page=7).
+Contexto de la villa en el [plan especial de Betancuria](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/Beta/PEPCH/TIP/pepch_bet_mo01.pdf#page=25)
+y el [folleto del Cabildo, p. 15](https://www.cabildofuer.es/documentos/Patrimonio_cultural/recursos_documentales/folleto_municipio_betancuria.pdf#page=15).

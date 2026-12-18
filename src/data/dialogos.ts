@@ -67,12 +67,15 @@ export const DIALOGOS: Record<string, string[]> = {
 
   // Fuerteventura — El queso majorero robado
   'quesera-encargo': [
-    'Me robaron los quesos majoreros que llevaba a Betancuria.',
-    'Un cabrero del camino del este vio algo. Pregúntale.',
+    'Soy Rosa. Me han robado los quesos que llevaba a la plaza. Cada uno tiene un sol en las dos caras.',
+    'En mi taller de Betancuria puedes probar la pinta de madera con la que los marqué.',
+    'Busca al cabrero por el camino del malpaís. Desde allí vio a los ladrones.',
   ],
   'testigo-pista': ['Vi a unos tipos corriendo con quesos hacia Betancuria, al norte.'],
-  'queso-majorero-en-curso': ['Mis quesos están en Betancuria, al norte.'],
-  'quesera-gracias': ['¡Mis quesos! Toma, el símbolo guanche de Fuerteventura.'],
+  'queso-majorero-en-curso': ['¿Has hablado ya con el cabrero? El rastro lleva a Betancuria.'],
+  'quesera-taller': ['Con esta maqueta verás cómo la pleita trenzada marca el borde. Después gira la pinta para grabar el sol en las dos caras.'],
+  'quesera-calco': ['Tu calco tiene ocho rayos, como mi pinta. Otras queseras usan también la pleita de palma. Fíjate en las caras.'],
+  'quesera-gracias': ['¡Mis quesos! Ten, este es el símbolo de Fuerteventura. Gracias por traerlos de vuelta.'],
   'queso-majorero-completada': ['¿Un trocito de queso? Invita la casa.'],
 
   'proximamente': ['Esta isla llegará pronto.'],
@@ -146,6 +149,36 @@ export const CARTA = {
   fuente: 'Relieve · MDT200 © Instituto Geográfico Nacional', sitios: 'Lugares visitables',
   ayuda: 'Toca el suelo para caminar. Arrastra para girar. Flechas o WASD para moverte.',
 };
+export const QUESERIA = {
+  titulo: 'El queso majorero',
+  buscar: 'Cruza el puente y entra en el taller de la quesera, junto al museo.',
+  trabajo: 'Marcar el queso',
+  mesa: 'En la mesa de la derecha puedes probar la pleita y la pinta de Rosa.',
+  taller: 'El taller de Rosa',
+  rosa: 'Hablar con Rosa',
+  fases: {
+    pleita: 'La pleita',
+    arriba: 'La pinta · cara 1',
+    vuelta: 'El primer sol',
+    abajo: 'La pinta · cara 2',
+    listo: 'Los dos soles',
+  },
+  recordatorio: 'Arrastra o usa ← → para girar · E para actuar · Esc para salir',
+  pleita: (n: number) => n
+    ? `Sigue hacia la derecha. La pleita de palma ya ha dejado ${n === 1 ? 'un rombo' : n + ' rombos'} de doce.`
+    : 'Desliza a la derecha para rodear el queso con la pleita de palma trenzada.',
+  ajuste: (n: number) => `Gira la pinta de madera hasta las doce. ${n === 1 ? 'Está a la una.' : 'Está a las ' + n + '.'}`,
+  error: 'Todavía no encaja. ',
+  apretar: '¡Encaja! Desliza hacia abajo o pulsa «Prensar» para dejar la huella.',
+  vuelta: 'Ya se ve el sol de Rosa. Desliza hacia arriba o pulsa «Voltear» para marcar la otra cara.',
+  listo: 'La pleita deja los rombos del borde y la pinta marca las dos caras. Guardas un calco del sol.',
+  repaso: 'Dos soles y una vuelta completa de rombos. El calco sigue en tu inventario.',
+  derecha: 'Girar a la derecha',
+  izquierda: 'Girar a la izquierda',
+  acciones: { pleita: 'Enrollar', arriba: 'Prensar', vuelta: 'Voltear', abajo: 'Prensar', listo: 'Volver' },
+  repetir: 'Otra vez',
+};
+
 export const SILBO = {
   titulo: 'El silbo del bosque',
   buscar: 'Encuentra a Ada, la maestra silbadora, al pie del sendero de Laguna Grande.',
@@ -314,6 +347,16 @@ export const PORTADA = {
 
 /** Lo que pide el diario de viaje en cada paso de las misiones de los personajes de los pueblos. */
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'queso-majorero': {
+    pasos: [
+      'Entra en el taller de la quesera, al otro lado del puente.',
+      'Busca al cabrero por el Camino del malpaís.',
+      'Acércate a la Iglesia de Santa María.',
+      'Sigue a los ladrones por el Camino del malpaís.',
+      'Vuelve al taller para entregarle los quesos a Rosa.',
+    ],
+    completada: 'Has devuelto los quesos. Puedes volver a practicar con la pinta de Rosa.',
+  },
   'silbo-del-bosque': {
     pasos: ['', 'Practica los dos primeros vuelos con Ada, en Laguna Grande.', 'Busca el Corazón del bosque al norte del claro.'],
     completada: 'Has recuperado el símbolo de La Gomera. Con Ada puedes repasar los dibujos.',
@@ -597,6 +640,7 @@ export const CUADERNO = {
   guardado: 'Guardado en el inventario',
   ver: 'Examinar',
   recuerdos: {
+    'calco-de-pinta': 'El sol de ocho rayos de la pinta de madera de Rosa. En el canto quedan los rombos de la pleita.',
     'cuaderno-de-mareas': 'Los pescadores se guiaban por la Piedra Picúa para saber si había suficiente agua para descargar la pesca.',
     'postal-del-canal': 'Una postal de Inés para su hermano Tomás. «Si ves la buganvilla desde el barco, ya te falta poco para llegar a casa».',
     'foto-de-la-charca': 'En la antigua charca de la playa de Mogán se varaban las barcas. Al volver de faenar, los pescadores se reunían allí.',
@@ -609,6 +653,7 @@ export const CUADERNO = {
     'nota-de-salazon': 'Apunte sobre la salazón',
     'lanzadera-de-redes': 'Lanzadera de redes',
     'cuenco-de-barro': 'Cuenco de barro',
+    'calco-de-pinta': 'Calco de la pinta de Rosa',
     espada: 'Espada',
     lente: 'Lente',
     'agua-jameos': 'Agua de los Jameos',

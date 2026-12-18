@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { barrancoDeAda } from './barrancoDeAda';
 import { palomaTurque } from './turque';
-import { tallerDePiezas } from './piezas';
+import { desmontarPiezas, tallerDePiezas } from './piezas';
 import { EJERCICIOS, type VueloSilbo } from '../sistemas/Silbo';
 
 function puerta(tono: number) {
@@ -168,18 +168,6 @@ export function paisajeDelSilbo() {
   }
   return {
     escena, camara, medir, pintar,
-    destruir() {
-      const geos = new Set<T.BufferGeometry>(), materiales = new Set<T.Material>();
-      escena.traverse(o => {
-        if (o instanceof T.Mesh) {
-          if (o instanceof T.InstancedMesh) o.dispose();
-          geos.add(o.geometry);
-          for (const m of [o.material].flat()) materiales.add(m);
-        }
-      });
-      geos.forEach(g => g.dispose());
-      materiales.forEach(m => m.dispose());
-      escena.clear();
-    },
+    destruir: () => desmontarPiezas(escena),
   };
 }

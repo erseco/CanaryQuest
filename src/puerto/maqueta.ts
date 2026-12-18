@@ -87,6 +87,8 @@ export interface Taller {
 }
 /** Lo que un trazado propio devuelve además de sus piezas: dónde van los barcos. */
 export interface Sitio {
+  /** Fachadas visitables de trazado propio, en el orden de las casas del pueblo. */
+  fachadas?: T.Mesh[];
   /** Barcos a flote, que cabecean: modelo, x, z y, si va alineado con un muelle, su rumbo. */
   amarres: [number, number, number, number?][];
   /** Barcos en tierra: modelo, x, y, z y giro. */
@@ -502,7 +504,8 @@ export function crearMaqueta(
       );
     }
   }
-  for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
+  if (pueblo !== 'betancuria')
+    for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
   let sitio: Sitio | undefined;
   const taller: Taller = {
     pieza,
@@ -986,7 +989,7 @@ export function crearMaqueta(
     pastor,
     barcos,
     cristal,
-    fachadas,
+    fachadas: sitio?.fachadas ?? fachadas,
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja]),
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,

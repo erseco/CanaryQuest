@@ -92,7 +92,7 @@ export interface CasaPuerto {
   fondo: number;
   color: string;
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -3166,10 +3166,16 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         [-5.6, 4.4, -4.4, 5.6], // laureles de la plaza
         [2.4, 4.4, 3.6, 5.6],
         [-1.6, 8.4, -0.4, 9.6], // cruz de la plaza
+        [22, -1, 23.55, 0.1], [26.45, -1, 28, 0.1], // porche de la quesería
       ],
     },
     salidas: {},
-    casas: [],
+    casas: [
+      {
+        ...casa('Taller de la quesera', 25, -2.6, 5.94, 3.04, 3.4, '#176650', 'queseria'),
+        anfitrion: { npc: 'quesera', nombre: 'Rosa, la quesera' },
+      },
+    ],
     inicio: { x: -3, z: 7.5 },
     rincones: [
       {
@@ -3232,7 +3238,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         nombre: 'Convento de San Buenaventura',
         x: 4,
         z: -53,
-        texto: 'Primer convento franciscano de Canarias, de 1416. Arrasado en 1593, nunca se rehízo: quedan los muros de su iglesia, sin techo.',
+        texto: 'En 1416 se autorizó este convento franciscano. Los frailes vivieron aquí hasta el siglo XIX. Hoy la iglesia está a cielo abierto.',
         vista: 0,
       },
     ],

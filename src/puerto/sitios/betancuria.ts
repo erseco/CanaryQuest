@@ -256,7 +256,43 @@ export function trazarBetancuria(t: Taller): Sitio {
   hilera('s', -10.4, -7, 8.6); // tras la iglesia, al norte
   hilera('o', 28.4, -1.4, 0.9, 3.4); // junto al museo
   hilera('o', 28.4, 9.2, 12.4, 3.4);
-  hilera('s', -1.4, 22.4, 28.4, 3.4); // explanada del museo, al norte
+  // Taller ficticio de Rosa, en el lado norte de la explanada del museo.
+  // El sol de ocho rayos de la pinta se repite sobre la puerta del porche.
+  const taller = PUEBLOS.betancuria.casas[0];
+  const { x, z, ancho: w, fondo: d, alto: h, color: verde } = taller;
+  const frente = z + d / 2;
+  ocupado.push([x - w / 2, z - d / 2, x + w / 2, frente]);
+  const muro = superficie(caja, encalado, x, h / 2 - 0.4, z, w, h + 0.8, d, 2.6);
+  tejado(x, h, z, w + 0.33, d + 0.28, 1.18);
+  esquinas(x - w / 2, z - d / 2, x + w / 2, frente, 0, h);
+  const porche = fachada(x, z, d / 2, 0, 's');
+  puerta(porche, 0, verde);
+  porche.pieza(madera, 0, 2.3, 0.7, w - 0.23, 0.17, 0.16);
+  for (let i = -7; i <= 7; i++) porche.pieza(madera, 0.376 * i, 2.46, 0.46, 0.12, 0.15, 1.17);
+  for (const s of [-1, 1]) {
+    ventana(porche, s * 1.65, 1.29, verde, '#ac9075');
+    for (const lado of [-1, 1]) {
+      porche.pieza(verde, s * 1.65 + lado * 0.5, 1.29, 0.14, 0.28, 0.86, 0.09);
+      for (let i = 0; i < 3; i++)
+        porche.pieza('#49845a', s * 1.65 + lado * 0.5, 1.1 + i * 0.19, 0.19, 0.18, 0.065, 0.044);
+    }
+    const a = x + s * 2.48;
+    pieza(poste, canteria, a, 0.25, frente + 0.67, 0.4, 0.5, 0.4);
+    porche.pieza(madera, s * 2.48, 1.36, 0.67, 0.15, 1.9, 0.15);
+    porche.pieza(madera, s * 2.48, 2.16, 0.67, 0.54, 0.13, 0.17);
+    porche.pieza('#ac6538', s * 1.8, 0.27, 0.52, 0.74, 0.54, 0.57);
+    for (let k = -2; k <= 2; k++) {
+      pieza(esfera, '#427342', x + s * 1.8 + k * 0.14, 0.61, frente + 0.52, 0.19, 0.175, 0.23);
+      pieza(esfera, k % 2 ? '#f09b34' : '#c3422a', x + s * 1.8 + k * 0.17, 0.743,
+        frente + 0.6 + Math.cos(k * 1.6) * 0.1, 0.13, 0.12, 0.13);
+    }
+  }
+  pieza(poste, verde, x, 2.35, frente + 0.92, 0.842, 0.11, 0.842, Math.PI / 2);
+  pieza(poste, '#ffd965', x, 2.35, frente + 1, 0.262, 0.069, 0.262, Math.PI / 2);
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    pieza(caja, '#ffc842', x + Math.sin(a) * 0.25, 2.35 + Math.cos(a) * 0.25, frente + 1, 0.075, 0.162, 0.054, 0, 0, -a);
+  }
 
   // --- Firme: losas en la plaza; piedra en las calles y el camino; tierra en la explanada del convento ---
   superficie(caja, losas, -1.5, -0.09, 5.5, 21, 0.18, 9, 2.6);
@@ -692,6 +728,7 @@ export function trazarBetancuria(t: Taller): Sitio {
 
   // Un pueblo de interior no tiene barcos: los de la maqueta quedan fondeados lejos de la vista.
   return {
+    fachadas: [muro],
     amarres: [
       [0, 0, -400],
       [1, 0, -400],

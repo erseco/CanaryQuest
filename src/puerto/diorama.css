@@ -1,0 +1,92 @@
+.puerto.en-diorama > :not(canvas) { display: none; }
+.puerto.en-diorama::after, .diorama::backdrop { background: transparent; }
+dialog.diorama {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  margin: 0;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: linear-gradient(#103d48a6, transparent 22%, transparent 69%, #082c2ee0);
+  font: 600 16px/1.26 'Avenir Next', 'Trebuchet MS', sans-serif;
+  color: #fff8df;
+  user-select: none;
+  overscroll-behavior: contain;
+}
+.diorama[open] {
+  display: grid;
+  grid-template-rows: auto minmax(112px, 1fr) auto;
+}
+.diorama header, .vuelo-silbo header > div:last-child,
+.diorama .mandos, .diorama .tonos:not([hidden]) {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  justify-content: center;
+}
+.diorama header { justify-content: space-between; gap: .6rem; }
+.diorama h2, .diorama small { text-shadow: 0 1px 3px #153d3f, 0 2px 6px #153d3f; }
+.diorama h2 { font: bold clamp(20px, 3.2vw, 30px)/1.08 Georgia, serif; margin: 2px 0; }
+.diorama button {
+  min-height: 44px;
+  min-width: 46px;
+  color: #fbf8dc;
+  border: 1.5px solid #e8dfb2;
+  background: #103c40f5;
+  box-shadow: 0 3px #0e2d32b5;
+  padding: 6px 15px;
+  font: inherit;
+  border-radius: 2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.diorama button:hover:not(:disabled) { background: #246557; }
+.diorama button:disabled { opacity: .8; }
+.diorama button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.diorama button b { color: #ffce68; }
+.diorama button[aria-pressed="true"], .diorama .principal {
+  color: #392709;
+  background: #ffcf69;
+  border-color: #fff1bd;
+  box-shadow: 0 3px #ad6723;
+}
+.diorama button[aria-pressed="true"] b { color: inherit; }
+.diorama button.principal:hover:not(:disabled), .diorama button[aria-pressed="true"]:hover:not(:disabled) {
+  background: #ffdd90;
+}
+.diorama .principal { padding-inline: 1.42rem; }
+.diorama .aire { touch-action: none; cursor: ns-resize; }
+.diorama footer {
+  justify-self: center;
+  text-align: center;
+  max-width: min(100%, 45rem);
+}
+.diorama p {
+  margin: .25rem auto .5rem;
+  background: #123d3ef5;
+  padding: .48rem .91rem;
+  border-radius: .95rem;
+  width: fit-content;
+}
+.diorama.corregir p { background: #783723; }
+.diorama footer small { display: block; margin-top: .52rem; }
+@media (max-width: 650px), (max-height: 500px) {
+  dialog.diorama {
+    padding: max(5px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right))
+      max(7px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    font-size: 14px;
+  }
+  .diorama footer small { display: none; }
+  .diorama h2 { font-size: 19px; }
+  .diorama button, .diorama .principal { padding: .22rem .58rem; }
+  .diorama p { padding: .29rem .56rem; margin-block: .22rem; }
+  .diorama .mandos, .diorama .tonos:not([hidden]) { gap: .31rem; }
+}
+@media (forced-colors: active) {
+  .diorama button[aria-pressed="true"] { outline: 3px solid Highlight; }
+}

@@ -1,0 +1,15 @@
+dialog.queseria {
+  background: linear-gradient(#432014cc, transparent 22%, transparent 68%, #362116dc);
+}
+.queseria .banco { touch-action: none; cursor: grab; }
+.queseria .banco:active { cursor: grabbing; }
+.queseria h2, .queseria small { text-shadow: 0 1px 3px #371418, 0 2px 6px #371418; }
+.queseria .mandos button[hidden] { display: none; }
+.queseria .sentido { font: bold 23px/1 'Trebuchet MS', sans-serif; min-width: 52px; }
+.queseria .principal { min-width: 7em; }
+.queseria .principal:disabled { background: #fae3b2; opacity: 1; }
+.queseria .mandos { flex-wrap: wrap; }
+@media (max-height: 480px) {
+  .queseria header small { display: none; }
+  .queseria .mandos { gap: .75rem; }
+}

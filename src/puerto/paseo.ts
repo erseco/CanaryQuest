@@ -246,6 +246,7 @@ export function tocarPaseo(origen: Vector, dir: Vector, pueblo: Pueblo, alcance:
 export function plantaInterior(casa?: CasaPuerto) {
   // Centro y dimensiones de la mesa, límite lateral y fondo del mueble de la izquierda.
   switch (casa?.interior) {
+    case 'queseria': return { x: 2.43, z: 0.14, ancho: 2.16, fondo: 1.94, lado: -1.65, hasta: 0.67 };
     case 'lonja': return { x: 2.64, z: -0.3, ancho: 1.8, fondo: 3.2, lado: -1.6, hasta: 0.9 };
     case 'redes': return { x: 2.45, z: 0.32, ancho: 2.2, fondo: 1.45, lado: -1.8, hasta: 0.5 };
     case 'alfareria': return { x: 2.45, z: -0.4, ancho: 1.95, fondo: 1.95, lado: -1.75, hasta: 0.6 };
