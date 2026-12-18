@@ -153,7 +153,8 @@ export function alturaPaseo(x: number, z: number, pueblo: Pueblo = 'mogan'): num
   if (suelos) {
     // En un cruce manda el suelo que se pisa. Solo al salir por milímetros se
     // prolonga la cota del borde, sin tomar la altura de una rampa vecina.
-    const s = suelos.find((s) => dentro(s.r, x, z))
+    // Al reproyectar un borde exacto, la cámara puede introducir redondeos de 10⁻¹².
+    const s = suelos.find((s) => dentro(s.r, x, z, 1e-8))
       ?? suelos.find((s) => dentro(s.r, x, z, MARGEN_SUELO));
     if (!s) return cota?.(x, z) ?? 0;
     const [x0, z0, x1, z1] = s.r;
@@ -168,6 +169,77 @@ export function alturaPaseo(x: number, z: number, pueblo: Pueblo = 'mogan'): num
   if (Math.abs(z - 1) > 0.85) return 0;
   const canal = canales.find((c) => Math.abs(x - c) < 2.2);
   return canal === undefined ? 0 : 0.38 * Math.cos(((x - canal) * Math.PI) / 4.4);
+}
+
+type Vector = PuntoPuerto & { y: number };
+
+/** Primera superficie bajo el puntero. Dirección unitaria en coordenadas del mundo.
+ * Una pasarela solapada tiene la misma prioridad que al caminar por ella. */
+export function tocarPaseo(origen: Vector, dir: Vector, pueblo: Pueblo, alcance: number) {
+  const { suelos, cota } = PUEBLOS[pueblo].plano;
+  let distancia = alcance;
+  let punto: (PuntoPuerto & { distancia: number }) | undefined;
+  const probar = (t: number, r: Rect) => {
+    if (!(t > 0 && t <= distancia)) return;
+    const x = origen.x + t * dir.x, z = origen.z + t * dir.z;
+    if (!dentro(r, x, z, MARGEN_SUELO)) return;
+    if (Math.abs(origen.y + t * dir.y - alturaPaseo(x, z, pueblo)) > 0.001) return;
+    distancia = t;
+    punto = { x, z, distancia };
+  };
+
+  if (suelos && !cota) {
+    for (const { r, y = 0, y2, eje, baja } of suelos) {
+      // Intersección exacta con una losa horizontal o con el plano de una rampa.
+      if (y2 === undefined) {
+        probar((y - origen.y) / dir.y, r);
+        if (baja) probar((y - origen.y - baja * (origen.z - 3.7)) / (dir.y + baja * dir.z), r);
+      } else {
+        const c = eje === 'x' ? 0 : 1;
+        const pendiente = (y2 - y) / (r[c + 2] - r[c]);
+        const lado = eje === 'x' ? 'x' : 'z';
+        probar((y - origen.y + pendiente * (origen[lado] - r[c])) / (dir.y - pendiente * dir[lado]), r);
+      }
+    }
+    return punto;
+  }
+
+  // Los puentes curvos y las dunas no son planos. Buscar solo en las franjas
+  // que atraviesa el rayo y afinar el primer cruce con el relieve.
+  const final = { x: origen.x + alcance * dir.x, z: origen.z + alcance * dir.z };
+  const diferencia = (t: number) => {
+    const x = origen.x + t * dir.x, z = origen.z + t * dir.z;
+    return origen.y + t * dir.y - (cota ? cota(x, z) : alturaPaseo(x, z, pueblo));
+  };
+  for (const { r } of suelos ?? [{ r: zonas[pueblo] }]) {
+    const tramoEnSuelo = tramo(origen, final, r);
+    if (!tramoEnSuelo) continue;
+    const hasta = Math.min(distancia, tramoEnSuelo[1] * alcance);
+    let antes = tramoEnSuelo[0] * alcance;
+    if (antes > hasta) continue;
+    let anterior = diferencia(antes);
+    if (Math.abs(anterior) < 2e-6) probar(antes, r);
+    while (antes < hasta && antes < distancia) {
+      // Cerca de las crestas el rayo puede rozar dos veces la arena en pocos centímetros.
+      const paso = Math.min(0.7, Math.max(0.004, Math.abs(anterior) * 0.34));
+      const t = Math.min(hasta, antes + paso);
+      const siguiente = diferencia(t);
+      if (Math.abs(siguiente) < 2e-6) probar(t, r);
+      if ((anterior > 0) !== (siguiente > 0)) {
+        let a = antes, b = t;
+        for (let k = 0; k < 15; k++) {
+          const mitad = (a + b) / 2;
+          if ((diferencia(mitad) > 0) === (anterior > 0)) a = mitad;
+          else b = mitad;
+        }
+        probar((a + b) / 2, r);
+        if (distancia <= b) break;
+      }
+      antes = t;
+      anterior = siguiente;
+    }
+  }
+  return punto;
 }
 
 /** Mesa a la derecha y muebles a la izquierda. Todo punto libre conecta con el pasillo x = 0. */

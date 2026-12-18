@@ -5,11 +5,13 @@ import { horizonteMogan } from './sitios/mogan';
 import { horizonteOceano } from './horizonte';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
+import { DISTANCIA_INICIAL, seguirPaseo } from './encuadre';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import { reunirCabras } from './rebano';
 import {
   alturaPaseo,
+  tocarPaseo,
   juntoALaMesa,
   camino,
   muelle,
@@ -388,7 +390,7 @@ export async function abrirPuerto(
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let angulo = -0.36,
-    distancia = escaparate ? 40 : 28.5,
+    distancia = escaparate ? 40 : DISTANCIA_INICIAL,
     luz = 0,
     destinoLuz = 0,
     animacion = 0,
@@ -416,7 +418,9 @@ export async function abrirPuerto(
   let ratioActual = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio),
     lentas = 0,
     rapidas = 0;
-  const centro = new T.Vector3(0, 2.2, -1.9);
+  let pendiente: number | undefined;
+  const centro = jugador.position.clone();
+  centro.y = alturaPaseo(centro.x, centro.z, pueblo);
   const accion = root.querySelector<HTMLButtonElement>('[data-accion="accion"]')!;
   const cabecera = root.querySelector('header')!,
     pie = root.querySelector('footer')!,
@@ -970,8 +974,8 @@ export async function abrirPuerto(
       ),
       camara,
     );
-    const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
     if (casaActual) {
+      const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
       if (casaActual.oficio && ray.intersectObject(habitacion.vecino, true).length)
         return { gesto: 'hablar', hacer: pedirConsejo };
       if ((casaActual.oficio || objetoDisponible()) && ray.intersectObject(habitacion.mesa, true).length)
@@ -988,11 +992,15 @@ export async function abrirPuerto(
         },
       };
     }
+    const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far);
     const elegido = ray.intersectObjects(
-      [...fachadas, barcos[0], ...senales.filter(s => s.visible), ...(pastor.visible && !enFaena ? [pastor] : [])],
+      [...fachadas, ...(indiceBarco >= 0 && barcos[0].visible ? [barcos[0]] : []),
+        ...senales.filter(s => s.visible), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     )[0];
-    for (let obj: T.Object3D | null = elegido?.object ?? null; obj; obj = obj.parent) {
+    // Evita pulsar un cartel o una puerta al otro lado de un desnivel.
+    const objeto = elegido && (!punto || elegido.distance <= punto.distancia + 0.06) ? elegido.object : null;
+    for (let obj: T.Object3D | null = objeto; obj; obj = obj.parent) {
       const i = fachadas.indexOf(obj as T.Mesh);
       const cartel = senales.indexOf(obj as T.Sprite);
       const indice =
@@ -1241,8 +1249,8 @@ export async function abrirPuerto(
     const reducir = movimientoReducido.matches;
     jugador.caminar(faseCaminar, 0.48 * pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
-    marca.position.y = 1.83 + Math.sin(tiempo * 2.4) * 0.07;
-    marca.rotation.y = tiempo;
+    marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
+    marca.rotation.y = reducir ? 0 : tiempo;
     barcosVisibles.forEach((b, i) => {
       b.position.y = -1.03 + 0.045 * Math.sin(tiempo * 1.6 + i);
       b.rotation.z = 0.035 * Math.sin(tiempo + i);
@@ -1282,38 +1290,15 @@ export async function abrirPuerto(
       angulo = T.MathUtils.damp(angulo, giroRincon, 2.6, dt);
       if (Math.abs(giroRincon - angulo) < 0.005) giroRincon = undefined;
     }
-    if (casaActual) angulo = T.MathUtils.clamp(angulo, -0.72, 0.72);
-    const radio = casaActual ? distancia * 0.39 : distancia * (camara.aspect < 1 ? 1.13 : 1);
-    // En un lugar en cuesta la cámara va pegada al viajero y sube y baja con la calle.
-    const cuesta = !casaActual && !!plano.cuesta;
-    centro.x = T.MathUtils.damp(
-      centro.x,
-      casaActual ? pos.x * (distancia < 26 ? 0.35 : 0.06) : cuesta ? pos.x : pos.x * (grande ? 0.86 : camara.aspect < 1 ? 0.78 : 0.5),
-      5,
-      dt,
-    );
-    centro.z = T.MathUtils.damp(centro.z, casaActual ? 0 : cuesta ? pos.z : pos.z * 0.55 - 2.5, 5, dt);
-    centro.y = casaActual
-      ? 0.75
-      : cuesta
-        ? T.MathUtils.damp(centro.y, 5 + alturaPaseo(pos.x, pos.z, pueblo), 5, dt)
-        : 2.2;
-    const giro = angulo;
-    // Con `mirada`, la cámara va baja a ras del mar y recobra su inclinación al subir un par de metros.
-    const mirada = plano.cuesta?.mirada,
-      // En la cumbre la cámara se tumba un poco más, para que asomen el horizonte y el mar de nubes.
-      picado = plano.cuesta?.picado ?? (plano.cumbre ? 0.42 : 0.54);
-    const inclinacion =
-      mirada === undefined ? picado : mirada + (picado - mirada) * T.MathUtils.clamp((centro.y - 5) / 2.2, 0, 1);
-    const elevacion = casaActual
-      ? 0.77
-      : (cuesta ? inclinacion : 0.32) + Math.max(0, -Math.cos(giro)) * 0.58 + (cuesta ? 0 : Math.max(0, -pos.z) * 0.09);
-    camara.position.set(
-      centro.x + Math.sin(giro) * radio,
-      centro.y + radio * elevacion,
-      centro.z + Math.cos(giro) * radio,
-    );
-    camara.lookAt(centro);
+    if (casaActual) {
+      angulo = T.MathUtils.clamp(angulo, -0.72, 0.72);
+      const radio = distancia * 0.39;
+      centro.x = T.MathUtils.damp(centro.x, pos.x * (distancia < 26 ? 0.35 : 0.06), 5, dt);
+      camara.position.set(centro.x + Math.sin(angulo) * radio, 0.75 + radio * 0.77, Math.cos(angulo) * radio);
+      camara.lookAt(centro);
+    } else {
+      pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
+    }
     lance?.actualizar(dt);
     // Los barcos y el viajero son los únicos objetos animados que proyectan sombra.
     // Solo se recalcula el mapa de sombras cuando un objeto dinámico se movió de

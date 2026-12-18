@@ -63,9 +63,15 @@
   poses y las rutas se repitieron a cuatro ritmos corriendo. El viajero usa 14
   mallas, incluida la mochila, los ojos y los dos brazos articulados.
 
+- La cámara se centra al llegar, sigue la altura y se levanta ante una duna.
+  En vertical se salía del encuadre en 53 de 440 puntos. Se comprobaron los
+  440 y 804 rutas en cuatro formatos con el nuevo seguimiento. El puntero
+  intersecta rampas, puentes y arena. En Chipude se probó el toque a la cima
+  y en el paso estrecho, en Maspalomas por las escaleras.
+
 ## Próximos recorridos
 
-- Con la cámara inicial, en 390 × 844 el viajero se sale del encuadre en 53
-  de 440 puntos. Revisar también el toque en laderas, los reflejos y la espuma.
+- En 76 de las 804 rutas a 390 × 844 una casa se interpone entre la cámara
+  y el personaje durante parte del recorrido. Revisar también los reflejos y la espuma.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

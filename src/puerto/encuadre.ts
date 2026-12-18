@@ -1,0 +1,46 @@
+import * as T from 'three';
+import type { Plano } from '../data/pueblos';
+
+export const DISTANCIA_INICIAL = 25.5;
+
+/** Sigue al viajero también en llano. El centro conserva la cota del camino
+ * para que cambiar el zoom no altere la inclinación de las cuestas. */
+export function seguirPaseo(
+  camara: T.PerspectiveCamera, centro: T.Vector3, pos: T.Vector3, plano: Plano,
+  angulo: number, distancia: number, alto: number, dt: number, pendienteAnterior?: number,
+) {
+  const alcance = distancia * (camara.aspect < 1 ? 1.06 : 1);
+  // Amortiguar las pisadas sin perder de vista al viajero en una rampa corta.
+  centro.x = T.MathUtils.damp(centro.x, pos.x, 7.5, dt);
+  centro.z = T.MathUtils.damp(centro.z, pos.z, 7.5, dt);
+  centro.y = T.MathUtils.clamp(T.MathUtils.damp(centro.y, pos.y, 8, dt), pos.y - 0.41, pos.y + 0.41);
+  const picado = plano.cuesta?.picado ?? (plano.cumbre ? 0.42 : 0.54);
+  const mirada = plano.cuesta?.mirada;
+  const cuesta = mirada === undefined ? picado
+    : T.MathUtils.lerp(mirada, picado, T.MathUtils.clamp(centro.y / 2.2, 0, 1));
+  // Solo hay dos hileras de casas en el trazado de canales. En planos grandes,
+  // el norte puede quedar a decenas de metros y no debe volver cenital la vista.
+  const calle = plano.suelos ? 0.43 : 0.31 + 0.37 * T.MathUtils.smoothstep(-centro.z, 0, 5);
+  const frente = Math.cos(angulo), lado = Math.sin(angulo);
+  const base = Math.min(0.7, (plano.cuesta ? cuesta : calle) + 0.41 * Math.max(0, -frente));
+  let inclinacion = base;
+  if (plano.cota) {
+    // Solo levantar la vista cuando una cresta cercana tapa la bajada.
+    for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
+      const cota = plano.cota(centro.x + lado * d, centro.z + frente * d);
+      inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
+    }
+    inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
+  }
+  // Compensar el aumento de distancia al subir para conservar el tamaño del viajero.
+  const radio = alcance * Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
+  const margen = alto < 660 ? 0.026 : 0.051;
+  const mira = centro.y + Math.min(2.2, radio * margen);
+  camara.position.set(
+    centro.x + lado * radio,
+    mira + radio * inclinacion,
+    centro.z + frente * radio,
+  );
+  camara.lookAt(centro.x, mira, centro.z);
+  return inclinacion;
+}
