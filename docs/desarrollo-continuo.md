@@ -71,9 +71,12 @@
   El mar abierto toma su color del punto de unión con la pintura del
   horizonte. Se compararon 828 muestras del día a la noche en las 23 costas.
 - Simulaciones con Phaser y Three.js en memoria. Se recorrieron 38 lugares,
-  las 84 casas anteriores al taller, 1.206 rutas a cuatro ritmos, 804 rutas
+  las 84 casas anteriores al taller, 1.257 rutas a cuatro ritmos, 804 rutas
   de cámara en cuatro formatos y los encargos desde la portada hasta el til.
   En el taller se probaron cuatro formatos táctiles y 18 cierres y reaperturas.
+- Cada ruta usa una cuadrícula de medio metro y solo comprueba los cortes
+  cercanos. Se compararon los puntos exactos de las 1.257 rutas anteriores
+  y 73.170 cotas en 37 lugares. Se conserva el orden al elegir caminos.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
@@ -82,7 +85,7 @@
 
 ## Prioridades
 
-- Reducir el coste de las rutas y revisar la ermita de Las Puntas.
+- Revisar la ermita y el entorno de la plaza de Las Puntas.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

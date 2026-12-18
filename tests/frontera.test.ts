@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { MeshStandardMaterial } from 'three';
+import type { Taller } from '../src/puerto/maqueta';
+import { terreno } from '../src/puerto/sitios/terreno';
 import { GOLFO } from '../src/data/dialogos';
 import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta } from '../src/puerto/sitios/maceta-plano';
 import { ejeSendero, MIRADORES, SEMIANCHO, SUELOS_SENDERO } from '../src/puerto/sitios/sendero-plano';
@@ -179,4 +182,17 @@ describe('Continuar en el extremo visitado', () => {
         expect(escalaDelPaseo(x, escala)).toBe(escala);
     }
   });
+});
+
+it('al alejarse del paseo alto la ladera recupera su propia cota', () => {
+  const t = { azar: () => 0.5, superficie() {} } as unknown as Taller;
+  const roca = new MeshStandardMaterial();
+  const cota = terreno(t, 'frontera', [-79, 14, -77, 20], () => -2, roca);
+  const borde = 14.8;
+  expect(cota(-78, borde)).toBeCloseTo(PASEO - 0.1);
+  expect(cota(-78, borde + 0.9)).toBeCloseTo(PASEO - 0.1);
+  expect(cota(-78, borde + 2.65)).toBeCloseTo((PASEO - 0.1 - 2) / 2);
+  expect(cota(-78, borde + 4.4)).toBeCloseTo(-2);
+  expect(cota(-78, borde + 6)).toBeCloseTo(-2);
+  roca.dispose();
 });

@@ -22,20 +22,25 @@ export function terreno(
   excavar?: (x: number, z: number, y: number) => number,
 ): (x: number, z: number) => number {
   const suelos = PUEBLOS[pueblo].plano.suelos ?? [];
+  const llano = 0.9, transicion = 3.5, radio = llano + transicion;
   const altura = (x: number, z: number): number => {
-    let cerca = Infinity,
-      camino = 0;
+    // Pasados 4,4 m la ladera ya no depende de la altura del camino.
+    let cerca2 = radio ** 2, px = 0, pz = 0;
     for (const { r } of suelos) {
-      const cx = Math.min(Math.max(x, r[0]), r[2]),
-        cz = Math.min(Math.max(z, r[1]), r[3]),
-        d = Math.hypot(x - cx, z - cz);
-      if (d < cerca) {
-        cerca = d;
-        camino = alturaPaseo(cx, cz, pueblo);
-      }
+      if (x < r[0] - radio || x > r[2] + radio || z < r[1] - radio || z > r[3] + radio) continue;
+      const cx = Math.min(Math.max(x, r[0]), r[2]);
+      const cz = Math.min(Math.max(z, r[1]), r[3]);
+      const d2 = (x - cx) ** 2 + (z - cz) ** 2;
+      if (d2 >= cerca2) continue;
+      cerca2 = d2;
+      px = cx;
+      pz = cz;
+      if (d2 === 0) break;
     }
+    const camino = cerca2 < radio ** 2 ? alturaPaseo(px, pz, pueblo) : 0;
+    const cerca = Math.sqrt(cerca2);
     // Llano hasta casi un metro del borde, para que la lava no asome sobre la pista.
-    const k = Math.min(1, Math.max(0, cerca - 0.9) / 3.5),
+    const k = Math.min(1, Math.max(0, cerca - llano) / transicion),
       suave = k * k * (3 - 2 * k);
     const y = (camino - 0.1) * (1 - suave) + ladera(x, z) * suave;
     return excavar ? excavar(x, z, y) : y;

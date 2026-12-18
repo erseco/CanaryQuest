@@ -19,8 +19,12 @@ const PUEBLO_IDS = Object.keys(PUEBLOS) as Pueblo[];
 export const puebloDeTerminal = (terminal: string) => PUEBLO_IDS.find((p) => PUEBLOS[p].poi === terminal);
 /** Rectángulo que abarca todo lo pisable: las orillas, más la playa y el espigón donde los hay. */
 function zona(pueblo: Pueblo): Rect {
-  const { orillas, playa, espigon } = PUEBLOS[pueblo].plano;
-  if (!orillas.length) return [0, 0, 0, 0]; // trazado propio: manda `suelos`
+  const { orillas, playa, espigon, suelos } = PUEBLOS[pueblo].plano;
+  if (suelos?.length) return [
+    Math.min(...suelos.map(s => s.r[0])), Math.min(...suelos.map(s => s.r[1])),
+    Math.max(...suelos.map(s => s.r[2])), Math.max(...suelos.map(s => s.r[3])),
+  ];
+  if (!orillas.length) return [0, 0, 0, 0];
   return [
     playa ? -30.4 : Math.min(...orillas) - 6.2,
     -9.8,
@@ -64,43 +68,49 @@ export function transitable(x: number, z: number, pueblo: Pueblo = 'mogan') {
   return enSuelo && !limites[pueblo].some((r) => dentro(r, x, z));
 }
 /** Tramo del segmento a→b que cae dentro del rectángulo, como fracciones de 0 a 1. */
-function tramo(a: PuntoPuerto, b: PuntoPuerto, [x0, z0, x1, z1]: Rect, margen = 0): [number, number] | null {
-  let entrada = 0,
-    salida = 1;
-  for (const [valor, delta, min, max] of [
-    [a.x, b.x - a.x, x0 - margen, x1 + margen],
-    [a.z, b.z - a.z, z0 - margen, z1 + margen],
-  ]) {
-    if (delta === 0) {
-      if (valor < min || valor > max) return null;
-      continue;
-    }
-    const t0 = (min - valor) / delta,
-      t1 = (max - valor) / delta;
-    entrada = Math.max(entrada, Math.min(t0, t1));
-    salida = Math.min(salida, Math.max(t0, t1));
-    if (entrada > salida) return null;
+function tramo(a: PuntoPuerto, b: PuntoPuerto, r: Rect, margen = 0): [number, number] | null {
+  const x0 = r[0] - margen, x1 = r[2] + margen;
+  if (Math.max(a.x, b.x) < x0 || Math.min(a.x, b.x) > x1) return null;
+  const z0 = r[1] - margen, z1 = r[3] + margen;
+  if (Math.max(a.z, b.z) < z0 || Math.min(a.z, b.z) > z1) return null;
+  let entrada = 0, salida = 1;
+  const dx = b.x - a.x, dz = b.z - a.z;
+  if (dx !== 0) {
+    const u = (x0 - a.x) / dx, v = (x1 - a.x) / dx;
+    entrada = Math.max(entrada, Math.min(u, v));
+    salida = Math.min(salida, Math.max(u, v));
   }
-  return [entrada, salida];
+  if (dz !== 0) {
+    const u = (z0 - a.z) / dz, v = (z1 - a.z) / dz;
+    entrada = Math.max(entrada, Math.min(u, v));
+    salida = Math.min(salida, Math.max(u, v));
+  }
+  return entrada <= salida ? [entrada, salida] : null;
 }
 /** El segmento entero se puede caminar: no toca obstáculos ni se sale del suelo. */
 function despejado(a: PuntoPuerto, b: PuntoPuerto, pueblo: Pueblo) {
   // Un pelo de holgura: rozar justo la esquina de un obstáculo también cuenta como tocarlo.
-  const roza = (r: Rect) => tramo(a, b, r, 1e-6);
-  if (!transitable(b.x, b.z, pueblo) || limites[pueblo].some(roza)) return false;
+  for (const r of limites[pueblo]) if (tramo(a, b, r, 1e-6)) return false;
   const { suelos } = PUEBLOS[pueblo].plano;
-  if (!suelos) return true; // el rectángulo del pueblo es convexo: bastan los extremos
-  // Los tramos que pisan cada zona, puestos en fila, han de cubrir el segmento sin huecos.
+  if (!suelos) return dentro(zonas[pueblo], b.x, b.z);
+  // Un paso de la cuadrícula casi siempre cabe en una sola losa.
+  const intervalos: [number, number][] = [];
+  for (const s of suelos) {
+    const intervalo = tramo(a, b, s.r, MARGEN_SUELO);
+    if (!intervalo) continue;
+    if (intervalo[0] === 0 && intervalo[1] === 1) return true;
+    intervalos.push(intervalo);
+  }
+  // Al cruzar varias losas la unión debe cubrir el segmento sin huecos.
   let cubierto = 0;
-  for (const [t0, t1] of suelos
-    .map((s) => tramo(a, b, s.r, MARGEN_SUELO))
-    .filter((t) => t !== null)
-    .sort((p, q) => p[0] - q[0])) {
+  for (const [t0, t1] of intervalos.sort((p, q) => p[0] - q[0])) {
     if (t0 > cubierto + 1e-9) return false;
     cubierto = Math.max(cubierto, t1);
   }
-  return cubierto >= 1 - 1e-9;
+  return cubierto >= 1 - 1e-9 && transitable(b.x, b.z, pueblo);
 }
+const DIRECCIONES = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
+
 // El camino directo sirve en una plaza. En callejones y muelles la cuadrícula busca el rodeo
 // y después se quitan los recodos que el viajero puede atravesar en línea recta.
 export function rutaPuerto(
@@ -111,28 +121,31 @@ export function rutaPuerto(
   if (!transitable(hasta.x, hasta.z, pueblo)) return [];
   const libre = (a: PuntoPuerto, b: PuntoPuerto) => despejado(a, b, pueblo);
   if (libre(desde, hasta)) return [hasta];
-  const cola = [desde],
-    padres = [-1],
-    vistos = new Set<string>();
+  // Una celda por medio metro. Dejar una fila de margen para examinar
+  // a los vecinos de borde sin confundirlos con los de la fila siguiente.
+  const [x0, z0, x1, z1] = zonas[pueblo];
+  const izq = Math.floor(x0 * 2) - 1, norte = Math.floor(z0 * 2) - 1;
+  const ancho = Math.ceil(x1 * 2) - izq + 2, alto = Math.ceil(z1 * 2) - norte + 2;
+  const vistos = new Uint8Array(ancho * alto);
+  const cola = [desde], padres = [-1];
   let fin = -1;
-  for (let i = 0; i < cola.length && fin < 0; i++) {
+  for (let i = 0; i < cola.length; i++) {
     const p = cola[i];
-    if (Math.hypot(p.x - hasta.x, p.z - hasta.z) < 0.8 && libre(p, hasta)) fin = i;
-    else
-      for (const [dx, dz] of [
-        [0.5, 0],
-        [-0.5, 0],
-        [0, 0.5],
-        [0, -0.5],
-      ]) {
-        const q = { x: Math.round(p.x * 2) / 2 + dx, z: Math.round(p.z * 2) / 2 + dz },
-          clave = q.x + ',' + q.z;
-        if (!vistos.has(clave) && libre(p, q)) {
-          vistos.add(clave);
-          cola.push(q);
-          padres.push(i);
-        }
-      }
+    if (Math.hypot(p.x - hasta.x, p.z - hasta.z) < 0.8 && libre(p, hasta)) {
+      fin = i;
+      break;
+    }
+    const cx = Math.round(p.x * 2), cz = Math.round(p.z * 2);
+    for (const [dx, dz] of DIRECCIONES) {
+      const x = cx + dx, z = cz + dz;
+      const clave = (z - norte) * ancho + x - izq;
+      if (vistos[clave]) continue;
+      const q = { x: x / 2, z: z / 2 };
+      if (!libre(p, q)) continue;
+      vistos[clave] = 1;
+      cola.push(q);
+      padres.push(i);
+    }
   }
   if (fin < 0) return [];
   const pasos = [hasta];
