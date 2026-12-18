@@ -270,13 +270,26 @@ export function casasDelRio(t: Taller, hitos: Hitos) {
   for (let i = 0; i < 6; i++)
     pieza(caja, '#277566', -5.206 + 0.223 * i, C + 1.073, -12.084, 0.198, 2.146, 0.082);
   pieza(esfera, '#ffd378', -4.193, C + 1.098, -12.018, 0.073, 0.073, 0.094);
+  // Placa de madera sobre la puerta, a salvo del rótulo de la cesta.
+  pieza(caja, verde, -4.65, C + 2.834, -12.127, 1.852, 0.937, 0.181);
+  pieza(caja, marfil, -4.65, C + 2.833, -12.023, 1.733, 0.839, 0.041);
+  pieza(caja, '#cc3929', -5.065, C + 2.894, -11.987, 0.514, 0.473, 0.047);
+  pieza(caja, '#135668', -5.14, C + 2.998, -11.952, 0.314, 0.17, 0.041);
+  pieza(caja, '#188b8c', -4.354, C + 2.794, -11.98, 0.873, 0.272, 0.055);
+  for (const u of [-5.064, -4.237]) {
+    pieza(poste, oscuro, u, C + 2.646, -11.944, 0.304, 0.058, 0.304, PI / 2);
+    pieza(poste, '#ffbe3c', u, C + 2.646, -11.897, 0.144, 0.048, 0.144, PI / 2);
+  }
   pieza(caja, marfil, -4.85, C + 3.56, -15.258, 7.36, 0.253, 6.524);
   pieza(caja, '#eee9d9', -5.57, C + 4.64, -16.762, 4.292, 2.17, 3.971);
   postigo(-5.84, C + 4.678, -14.752, '#487d65', false);
-  hitos.push({ nombre: sitio.verano.nombre, superficies: [casa] });
+  // Solo la cesta activa el recuerdo. La puerta contigua da paso a la casa.
+  const viaje = superficie(poste, cal, -6.243, C + 0.314, -11.681, 0.844, 0.531, 0.538, 0.64);
+  hitos.push({ nombre: sitio.verano.nombre, superficies: [viaje] });
   // Cesta de viaje y manta atada delante de la puerta.
   for (let j = 0; j < 7; j++) pieza(poste, j % 2 ? '#ad6942' : '#e1a659', -6.243, C + 0.058 + j * 0.08,
     -11.681, 0.796 + j * 0.049, 0.087, 0.531 + j * 0.039);
   pieza(poste, '#d26442', -6.24, C + 0.692, -11.67, 0.441, 0.952, 0.411, 0, 0.034, PI / 2);
   for (const u of [-6.541, -5.981]) pieza(poste, '#ffebbd', u, C + 0.69, -11.67, 0.481, 0.063, 0.449, 0, 0, PI / 2);
+  return casa;
 }

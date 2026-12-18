@@ -3,6 +3,7 @@ import { tallerDePiezas } from './piezas';
 import type { CasaPuerto } from '../data/pueblos';
 import { plantaInterior } from './paseo';
 import { persona } from './persona';
+import { casaDeVerano, jugarEnLaMesa } from './mudada/casa';
 import { camaraSubmarina, revelar, vestuario } from './buceo';
 import type { Foto } from '../sistemas/Fotosub';
 
@@ -16,9 +17,11 @@ export function crearInterior() {
   grupo.add(sala, mesa, objeto, pendulo, vecino, fotos);
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
+  let cargar: ((n: number) => void) | undefined;
   let artesana: ReturnType<typeof persona> | undefined;
   return {
     grupo, mesa, objeto, vecino, fotos,
+    mudarse(n: number) { cargar?.(n); },
     exponer(tomas: Foto[]) { if (actual?.interior === 'buceo') revelar(fotos, tomas); },
     decorar(casa: CasaPuerto, disponible: boolean) {
       if (casa !== actual) {
@@ -34,8 +37,9 @@ export function crearInterior() {
         materiales.forEach(mat => mat.dispose());
         grupo.children.forEach(g => g.clear());
         actual = casa;
-        amueblar(casa, sala, mesa, objeto, pendulo);
-        const ocupacion = casa.interior === 'buceo' ? 'fotografa' : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
+        cargar = amueblar(casa, sala, mesa, objeto, pendulo);
+        const ocupacion = casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
+          : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
         artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;
         if (artesana) {
           artesana.rotation.y = 0.67;
@@ -103,7 +107,7 @@ function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Grou
   const baldosa = tipo && !['marinero', 'redes', 'reloj', 'archivo'].includes(tipo);
   pieza(madera, 0, -0.23, 0, 8, 0.42, 6.5);
   if (baldosa) {
-    const gama = tipo === 'buceo' ? ['#4c8fbb', '#87c9dd'] : tipo === 'lonja' || tipo === 'terminal' ? ['#92c6bd', '#c2d8ca'] : ['#d58a60', '#e3a778'];
+    const gama = tipo === 'mudada' ? ['#efdaaa', '#d2bd8c'] : tipo === 'buceo' ? ['#4c8fbb', '#87c9dd'] : tipo === 'lonja' || tipo === 'terminal' ? ['#92c6bd', '#c2d8ca'] : ['#d58a60', '#e3a778'];
     for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++)
       pieza(gama[(i + j) % 2], i - 3.5, -0.03, j - 2.5, 0.98, 0.06, 0.98);
   } else for (let j = 0; j < 12; j++)
@@ -135,7 +139,8 @@ function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Grou
       pieza('#b9742f', a + Math.sin(u) * 0.158, b + 0.255, c + Math.cos(u) * 0.158, 0.044, 0.02, 0.11, bola, 0, u);
     }
   }
-  if (tipo === 'buceo') vestuario(sala);
+  if (tipo === 'mudada') casaDeVerano(sala);
+  else if (tipo === 'buceo') vestuario(sala);
   else if (tipo === 'queseria') {
     // Deja el centro despejado entre la zona de curado y la mesa de prácticas.
     ventana(-2.55);
@@ -323,6 +328,10 @@ function amueblar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, objeto: T.Grou
   pieza(tipo === 'lonja' ? '#ebf8e6' : madera, x, 0.83, z, w, 0.12, d);
   for (const i of [-1, 1]) for (const j of [-1, 1])
     pieza(sombra, x + i * (w / 2 - 0.14), 0.4, z + j * (d / 2 - 0.14), 0.12, 0.8, 0.12);
+  if (tipo === 'mudada') {
+    reunir(mesa);
+    return jugarEnLaMesa(mesa, x, z);
+  }
   if (tipo === 'buceo') camaraSubmarina(mesa, x, z);
   else if (tipo === 'queseria') {
     pieza(marco, x - 0.18, 0.902, z, 1.2, 0.025, d);

@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { contarCestos } from './Camion';
 import { contarCallaos } from './Bajamar';
 import { ALBUM, ESPECIES, recuperarFotos, type Foto } from './Fotosub';
 import { contarFletes, FLETES, MANIFIESTO } from './Pescante';
@@ -33,6 +34,8 @@ export interface Partida {
   fotosub?: Foto[];
   /** Pasos abiertos en La Caleta. Volver a la salida completa el cuaderno. */
   callaos?: number;
+  /** Cada cesto es una parada. El último aún queda antes de la meta. */
+  mudada?: number;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -78,6 +81,11 @@ export const SaveManager = {
       if (dato.fletes !== undefined) {
         const fletes = contarFletes(dato.fletes);
         dato.fletes = fletes === FLETES.length && !dato.inventario.includes(MANIFIESTO) ? 0 : fletes;
+      }
+      if (dato.mudada !== undefined) {
+        const cestos = contarCestos(dato.mudada);
+        if (cestos) dato.mudada = cestos;
+        else delete dato.mudada;
       }
       if (dato.callaos !== undefined) {
         const abiertos = contarCallaos(dato.callaos);

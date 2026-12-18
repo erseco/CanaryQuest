@@ -1120,7 +1120,11 @@ de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.
   creación propia (GPL-3.0). Distancias y alturas aproximadas. No se
   incorporan imágenes, texturas ni modelos de Google.
 - [Juan Jesús Ayala, recuerdos de las mudadas](https://gacetadelmeridiano.com/en-el-camino-de-la-historia-las-mudadas-al-tamaduste/).
-  La casa de la cesta es una evocación. La
+  La familia, Celia, la pista y el viaje de los cestos son ficción.
+  El juego con latas de sardinas, la bocina hecha con los labios y la
+  espera de las familias en el camino del Jable proceden de esta memoria.
+  Interior, figuras, vehículos, cestos, paisaje y sonido sintetizado de
+  creación propia (GPL-3.0). La
   [Cueva de los Barcos](https://aytovalverde.org/cueva-de-los-barcos/)
   se observa desde la orilla opuesta. Rasgos del
   [verode](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Verol)

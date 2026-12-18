@@ -36,8 +36,11 @@
 - **El Tamaduste**. Calle Los Verodes, quiosco y tres escaleras hasta
   la tarima de El Río. Del trampolín a las gradas, la vista de la Cueva
   de los Barcos y la subida al enlace con La Caleta. Siete rincones.
-  Se recorrieron 800 trayectos entre los dos pueblos, 303.843 apoyos
-  de la ensenada y 156.672 encuadres con tres formatos de pantalla.
+  La puerta con el camión lleva a casa de Celia. Se gira, se frena y
+  se toca la bocina con teclas, gestos o botones. Cada cesto de la
+  mudada vuelve a la mesa y se guarda en `mudada`. El juguete se recibe
+  al cruzar la meta. Hay práctica y «Sin prisa». Se probaron 876 rutas
+  en los dos pueblos, 303.843 apoyos, 1.536 partidas y 20 reaperturas.
 - **La Restinga**. El marcador de la carta se sitúa en el puerto. Desde
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
@@ -122,7 +125,7 @@
 
 ## Prioridades
 
-- Entrar en la casa de las mudadas y conducir un camión de lata.
-  Abrir el interior marinero del Hotel Puntagrande.
+- Abrir el salón del Hotel Puntagrande y jugar con el telégrafo
+  de máquinas. Mantener el acceso a la escalera y la ida a La Maceta.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

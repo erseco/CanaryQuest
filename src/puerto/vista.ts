@@ -17,6 +17,8 @@ import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import './diorama.css';
 import { CUADERNO_ORILLA } from '../sistemas/Bajamar';
+import { abrirCamion } from './mudada/juego';
+import { CAMION } from '../sistemas/Camion';
 import { abrirBajamar } from './bajamar/juego';
 import { abrirFotosub } from './fotosub';
 import { ALBUM } from '../sistemas/Fotosub';
@@ -39,7 +41,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { BAJAMAR, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { BAJAMAR, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -516,6 +518,9 @@ export async function abrirPuerto(
     if (oficio) {
       quienHabla = OFICIOS[oficio].vecina;
       dialogo = [OFICIOS[oficio].consejo];
+    } else if (enMudada()) {
+      quienHabla = MUDADA.persona;
+      dialogo = conCamion() ? [MUDADA.gracias] : [...MUDADA.consejo];
     } else if (enBuceo()) {
       quienHabla = FOTOSUB.persona;
       dialogo = tieneAlbum() ? [FOTOSUB.gracias] : [...FOTOSUB.consejo];
@@ -533,11 +538,13 @@ export async function abrirPuerto(
   let trabajo: HTMLDialogElement | undefined;
   const enBuceo = () => !!datosPartida && casaActual?.interior === 'buceo';
   const tieneAlbum = () => !!datosPartida?.partida.inventario.includes(ALBUM);
-  const conVecina = () => !!casaActual?.oficio || queseria() || enBuceo();
+  const enMudada = () => !!datosPartida && casaActual?.interior === 'mudada';
+  const conCamion = () => !!datosPartida?.partida.inventario.includes(CAMION);
+  const conVecina = () => !!casaActual?.oficio || queseria() || enBuceo() || enMudada();
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => (!!datosPartida && conVecina()) || !!objetoDisponible();
-  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar> | undefined;
+  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion> | undefined;
   const tieneCuaderno = () => !!datosPartida?.partida.inventario.includes(CUADERNO_ORILLA);
   function jugarBajamar() {
     if (!datosPartida || trabajo?.open || !detalle?.laja || !dialogo.length) return;
@@ -575,6 +582,23 @@ export async function abrirPuerto(
       guardar();
       refrescar();
     }, sonido);
+    trabajo = maqueta.panel;
+  }
+  function jugarMudada() {
+    if (!datosPartida || trabajo?.open) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    recoger.focus({ preventScroll: true });
+    maqueta = abrirCamion(root, partida.mudada ?? 0, conCamion(), (n, fin) => {
+      partida.mudada = n;
+      habitacion.mudarse(n);
+      sol.shadow.needsUpdate = true;
+      if (fin && !conCamion()) partida.inventario.push(CAMION);
+      guardar();
+      refrescar();
+    }, sonido, salidaSilbo);
     trabajo = maqueta.panel;
   }
   function fotografia(indice = -1) {
@@ -639,6 +663,7 @@ export async function abrirPuerto(
   }
   function recogerObjeto() {
     if (dialogo.length || trabajo?.open) return;
+    if (enMudada()) return jugarMudada();
     if (enBuceo()) return fotografia();
     if (queseria()) return usarPinta();
     const casa = casaActual;
@@ -687,6 +712,7 @@ export async function abrirPuerto(
     root.classList.add('interior');
     encuadrar();
     habitacion.decorar(c, !!objetoDisponible());
+    if (enMudada()) habitacion.mudarse(datosPartida?.partida.mudada ?? 0);
     if (enBuceo()) habitacion.exponer(datosPartida?.partida.fotosub ?? []);
     sol.shadow.needsUpdate = true;
     habitacion.grupo.visible = true;
@@ -933,6 +959,10 @@ export async function abrirPuerto(
     }
     recoger.hidden = !conMesa() || !!dialogo.length;
     vecina.hidden = !conVecina() || !!dialogo.length;
+    if (enMudada()) {
+      vecina.textContent = MUDADA.hablar;
+      recoger.textContent = conCamion() ? MUDADA.repetir : datosPartida?.partida.mudada ? MUDADA.continuar : MUDADA.abrir;
+    }
     if (enBuceo()) {
       vecina.textContent = FOTOSUB.hablar;
       recoger.textContent = tieneAlbum() ? FOTOSUB.ver : FOTOSUB.abrir;
@@ -968,15 +998,16 @@ export async function abrirPuerto(
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
-        ? enBuceo() ? tieneAlbum() ? FOTOSUB.logro : FOTOSUB.mesa
+        ? enMudada() ? conCamion() ? MUDADA.hecho : MUDADA.mesa
+          : enBuceo() ? tieneAlbum() ? FOTOSUB.logro : FOTOSUB.mesa
           : queseria() ? conCalco() ? objetivo() : QUESERIA.mesa : oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
         : personaje
           ? objetivo() || personaje.buscar
           : enBosque ? objetivo() || SILBO.buscar : enValle ? objetivo() || QUESERIA.buscar : rastroActivo && objetivo()
             ? objetivo()
-            : barrio.casas.length
-              ? pueblo === 'la-restinga' && !tieneAlbum() ? FOTOSUB.buscar : guia.explorar
-              : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
+            : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
+              : barrio.casas.length
+                ? pueblo === 'la-restinga' && !tieneAlbum() ? FOTOSUB.buscar : guia.explorar
               : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
                 ? conManifiesto() ? GOLFO.cargado : GOLFO.salida : GOLFO.travesia
                 : guia.recorrer);

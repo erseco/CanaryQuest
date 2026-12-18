@@ -16,6 +16,17 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('recuerda la carga sin dar por terminada la mudada al recoger el tercer cesto', () => {
+    const partida = { ...SaveManager.nueva(), pueblo: 'el-tamaduste', islaActual: 'el-hierro', callaos: 2 };
+    for (const mudada of [1, 2, 3, 0, '1', -1, 4, 1.53, null, undefined]) {
+      localStorage.setItem('canaryquest-partida', JSON.stringify({ ...partida, mudada }));
+      const p = SaveManager.cargar()!;
+      expect(p.mudada).toBe([1, 2, 3].includes(Number(mudada)) && typeof mudada === 'number' ? mudada : undefined);
+      expect(p.callaos).toBe(2);
+      expect(p.inventario).toEqual([]);
+    }
+  });
+
   it('conserva los demás tramos al reparar la partida de Lidia', () => {
     const p = SaveManager.nueva();
     const agaete = { fase: 'comparar' };

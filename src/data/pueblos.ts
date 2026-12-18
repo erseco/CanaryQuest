@@ -3,7 +3,7 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { CALETA, GOLFO, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { CALETA, GOLFO, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -95,7 +95,7 @@ export interface CasaPuerto {
   fondo: number;
   color: string;
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -3626,14 +3626,14 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     inicio: { x: 0, z: 6.54 },
     salidas: { tierra: 'la-caleta' },
     carretera: { x: -38.45, z: RIO.SALIDA.z },
-    casas: [],
+    casas: [casa(MUDADA.casa, -4.65, -15.266, 7.117, 3.512, 6.082, '#277566', 'mudada')],
     rincones: [
       { ...TAMADUSTE.rio, x: 0, z: 6.54, vista: -1.575 },
       { ...TAMADUSTE.gradas, x: -4.59, z: 2.45, vista: 0.831 },
       { ...TAMADUSTE.escalera, x: 21, z: 1.05, vista: -0.721 },
       { ...TAMADUSTE.mirador, x: 25.87, z: -1.12, vista: -2.332, cartel: true },
       { ...TAMADUSTE.verodes, x: 10.07, z: -13.855, vista: Math.PI },
-      { ...TAMADUSTE.verano, x: -4.65, z: -9.93, vista: -0.272, cartel: true },
+      { ...TAMADUSTE.verano, x: -6.243, z: -10.08, vista: -0.272 },
       { ...TAMADUSTE.cueva, x: -24.24, z: 15.65, vista: -2.213 },
     ],
   },

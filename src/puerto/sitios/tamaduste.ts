@@ -175,7 +175,7 @@ export function trazarTamaduste(t: Taller): Sitio {
   const monte = barrancos(t, hitos);
   paseoDelRio(t, hitos);
   paseoAlto(t, hitos);
-  casasDelRio(t, hitos);
+  const fachada = casasDelRio(t, hitos);
   // Segunda línea escalonada y las viviendas que flanquean el callejón del este.
   for (const [x, z, w, h, fondo] of [[22.69, -16.81, 6.473, 5.869, 8.737], [31.992, -16.231, 2.811, 6.387, 7.917],
     [-23.439, -27.45, 6.952, 6.23, 5], [-15.131, -27.45, 7.118, 7.113, 5.682],
@@ -185,7 +185,7 @@ export function trazarTamaduste(t: Taller): Sitio {
   }
   const ola = pleamar(t.escena, [38.588, 20.86], [37.84, 16.69], -0.12);
   return {
-    hitos, recortables: [monte, t.materiales.basalto, t.materiales.cal, t.materiales.adoquin],
+    fachadas: [fachada], hitos, recortables: [monte, t.materiales.basalto, t.materiales.cal, t.materiales.adoquin],
     amarres: [[0, 48, 5.5, 0.78], [1, 57, -8.33, 0.665], [2, -19.17, 15.6, -0.44]],
     enSeco: [],
     actualizar(_dt, tiempo, pos, _dialogo, _hablar, reducir) {

@@ -51,6 +51,10 @@ canaria.
 En **Lugares** hay 40 accesos a 39 escenarios. El Hotel Puntagrande y las
 piscinas de La Maceta comparten un sendero que se puede recorrer en ambos
 sentidos. En la costa de Valverde hay un enlace entre La Caleta y El Tamaduste.
+En la **Casa del camión de lata** puedes hablar con Celia y conducir por su
+pista de juguete. Toca el cesto, el carril libre o el otro camión. Con teclado
+se gira con ← y →, se frena con ↓ y se empuja o pita con E. «Sin prisa»
+espera cada decisión. La partida se guarda al recoger cada cesto.
 
 Los puertos de Agaete, Santa Cruz,
 Los Cristianos, San Sebastián, Playa Blanca, Corralejo y Puerto del Rosario

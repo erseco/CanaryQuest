@@ -1,0 +1,43 @@
+dialog.camion {
+  overflow: hidden;
+  background: linear-gradient(#1b313fa8, transparent 20%, transparent 64%, #251425bd);
+}
+.camion header > div:last-child { display: flex; gap: .5rem; }
+.camion header small { color: #ffdf97; }
+.camion .pista { min-height: 0; touch-action: none; cursor: pointer; }
+.camion .principal { min-width: 8rem; }
+.camion .izq, .camion .der { font: bold 1.65rem/1 sans-serif; }
+.camion .freno { background: #873e2e; }
+.camion .freno:disabled { visibility: hidden; }
+.camion footer { width: 100%; }
+.camion footer p { display: grid; align-items: center; min-height: 2.52em; }
+@media (max-width: 540px) {
+  .camion header { gap: .2rem; }
+  .camion header > div:last-child { gap: 5px; }
+  .camion button { padding-inline: .44rem; }
+  .camion .principal { min-width: 6rem; }
+  .camion .freno { min-width: 4.45rem; }
+}
+@media (max-height: 500px) and (min-width: 520px) {
+  .diorama.camion[open] {
+    grid-template-columns: minmax(112px, 1fr) clamp(215px, 32vw, 314px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: .2rem;
+    background: linear-gradient(to left, #143544d6, transparent 43%);
+  }
+  .camion .pista { grid-area: 1 / 1 / 3 / 2; }
+  .camion header { flex-direction: column-reverse; text-align: center; gap: .22rem; }
+  .camion footer { align-self: center; }
+  .camion footer p { max-height: 26dvh; overflow-y: auto; }
+  .camion .mandos { display: grid; grid-template-columns: auto minmax(84px, 134px) auto; }
+  .camion .principal { min-width: 0; }
+  .camion .freno, .camion .repetir { grid-column: 2; }
+  .camion .izq[hidden] + .principal { grid-column: 2; }
+}
+@media (max-height: 360px) {
+  .camion h2 { font-size: 1rem; }
+  .camion p { margin-block: 0 .23rem; }
+}
+@media (max-height: 620px) {
+  .camion footer small { display: none; }
+}

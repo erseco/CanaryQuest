@@ -3,7 +3,7 @@ import { SITIOS } from '../src/atlas/carta';
 import { ISLAS } from '../src/data/islas';
 import { TAMADUSTE, VISITAS } from '../src/data/dialogos';
 import { PUEBLOS } from '../src/data/pueblos';
-import { alturaPaseo, camino, inicio, puebloDeTerminal, rutaPuerto, transitable } from '../src/puerto/paseo';
+import { alturaPaseo, camino, inicio, puebloDeTerminal, rutaPuerto, transitable, umbral, sueloInterior, juntoALaMesa } from '../src/puerto/paseo';
 import { CALLE, ESCALERAS, RIO, SALIDA, TARIMA, ribera } from '../src/puerto/sitios/tamaduste-plano';
 
 const id = 'el-tamaduste';
@@ -41,6 +41,21 @@ describe('El Tamaduste', () => {
         for (const lado of [-1, 1]) expect(piso(x + lado * 1.373, z)).toBe(false);
       }
     }
+  });
+
+  it('la casa de las mudadas tiene puerta propia, paso entre los muebles y salida hacia la cesta', () => {
+    const casa = PUEBLOS[id].casas.find(c => c.interior === 'mudada')!;
+    const puerta = umbral(casa);
+    const cesta = PUEBLOS[id].rincones.find(r => r.nombre === TAMADUSTE.verano.nombre)!;
+    expect(altura(puerta.x, puerta.z)).toBeCloseTo(CALLE);
+    expect(piso(puerta.x, puerta.z)).toBe(true);
+    for (const origen of [inicio(id), camino(id), cesta])
+      expect(rutaPuerto(origen, puerta, id).at(-1)).toEqual(puerta);
+    expect(sueloInterior(2.29, 0.38, casa)).toBe(false);
+    expect(sueloInterior(-2.39, -0.15, casa)).toBe(false);
+    for (let z = 2.7; z >= 0.1; z -= 0.1) expect(sueloInterior(0, z, casa)).toBe(true);
+    expect(sueloInterior(0.67, 0.38, casa)).toBe(true);
+    expect(juntoALaMesa(0.67, 0.38, casa)).toBe(true);
   });
 
   it('permite llegar a todos los rincones desde el trampolín y el camino de La Caleta', () => {

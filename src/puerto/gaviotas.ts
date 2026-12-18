@@ -5,7 +5,7 @@ import { tallerDePiezas } from './piezas';
 
 /** Gaviota patiamarilla. La cola y los extremos de las alas se afinan en planta.
  * Pico en +Z, patas a 22 cm bajo el centro del pecho. */
-function modeloGaviota() {
+export function modeloGaviota() {
   const cuerpo = new T.Group(), cabeza = new T.Group(), patas = new T.Group();
   const { pieza, reunir, bola } = tallerDePiezas();
   const blanco = '#fff9e2', dorso = '#9babb7', pico = '#ffa529';
