@@ -55,22 +55,21 @@ const zonas = Object.fromEntries(PUEBLO_IDS.map((p) => [p, zona(p)])) as Record<
 const limites = Object.fromEntries(PUEBLO_IDS.map((p) => [p, obstaculos(p)])) as Record<Pueblo, Rect[]>;
 const dentro = ([a, b, c, d]: Rect, x: number, z: number, holgura = 0) =>
   x >= a - holgura && x <= c + holgura && z >= b - holgura && z <= d + holgura;
+// Movimiento, altura y rutas comparten la misma tolerancia en las uniones de suelos.
+const MARGEN_SUELO = 0.01;
 export function transitable(x: number, z: number, pueblo: Pueblo = 'mogan') {
   const { suelos } = PUEBLOS[pueblo].plano;
   // Trazado propio: se pisa donde hay suelo; en los demás, dentro del rectángulo del pueblo.
-  // El centímetro de holgura deja doblar la esquina entre dos suelos a quien llega a ella por el
-  // borde: el paso se da por recorrido de ruta cumplido a menos de 8 mm, y sin holgura el viajero
-  // se quedaba rozando el borde de fuera, sin poder avanzar por ningún eje.
-  const enSuelo = suelos ? suelos.some((s) => dentro(s.r, x, z, 0.01)) : dentro(zonas[pueblo], x, z);
+  const enSuelo = suelos ? suelos.some((s) => dentro(s.r, x, z, MARGEN_SUELO)) : dentro(zonas[pueblo], x, z);
   return enSuelo && !limites[pueblo].some((r) => dentro(r, x, z));
 }
 /** Tramo del segmento a→b que cae dentro del rectángulo, como fracciones de 0 a 1. */
-function tramo(a: PuntoPuerto, b: PuntoPuerto, [x0, z0, x1, z1]: Rect): [number, number] | null {
+function tramo(a: PuntoPuerto, b: PuntoPuerto, [x0, z0, x1, z1]: Rect, margen = 0): [number, number] | null {
   let entrada = 0,
     salida = 1;
   for (const [valor, delta, min, max] of [
-    [a.x, b.x - a.x, x0, x1],
-    [a.z, b.z - a.z, z0, z1],
+    [a.x, b.x - a.x, x0 - margen, x1 + margen],
+    [a.z, b.z - a.z, z0 - margen, z1 + margen],
   ]) {
     if (delta === 0) {
       if (valor < min || valor > max) return null;
@@ -87,14 +86,14 @@ function tramo(a: PuntoPuerto, b: PuntoPuerto, [x0, z0, x1, z1]: Rect): [number,
 /** El segmento entero se puede caminar: no toca obstáculos ni se sale del suelo. */
 function despejado(a: PuntoPuerto, b: PuntoPuerto, pueblo: Pueblo) {
   // Un pelo de holgura: rozar justo la esquina de un obstáculo también cuenta como tocarlo.
-  const roza = ([x0, z0, x1, z1]: Rect) => tramo(a, b, [x0 - 1e-6, z0 - 1e-6, x1 + 1e-6, z1 + 1e-6]);
+  const roza = (r: Rect) => tramo(a, b, r, 1e-6);
   if (!transitable(b.x, b.z, pueblo) || limites[pueblo].some(roza)) return false;
   const { suelos } = PUEBLOS[pueblo].plano;
   if (!suelos) return true; // el rectángulo del pueblo es convexo: bastan los extremos
   // Los tramos que pisan cada zona, puestos en fila, han de cubrir el segmento sin huecos.
   let cubierto = 0;
   for (const [t0, t1] of suelos
-    .map((s) => tramo(a, b, s.r))
+    .map((s) => tramo(a, b, s.r, MARGEN_SUELO))
     .filter((t) => t !== null)
     .sort((p, q) => p[0] - q[0])) {
     if (t0 > cubierto + 1e-9) return false;
@@ -151,16 +150,20 @@ export function rutaPuerto(
 /** Altura del suelo: la joroba de cada puente, la arena que baja al agua, un pantalán flotante. */
 export function alturaPaseo(x: number, z: number, pueblo: Pueblo = 'mogan'): number {
   const { canales, playa, suelos, cota } = PUEBLOS[pueblo].plano;
-  if (cota) return cota(x, z);
   if (suelos) {
-    const s = suelos.find((s) => dentro(s.r, x, z));
-    if (!s) return 0;
-    if (s.y2 === undefined) return (s.y ?? 0) - (s.baja ?? 0) * Math.max(0, z - 3.7);
-    // Rampa: de `y` a `y2` a lo largo de su eje.
+    // En un cruce manda el suelo que se pisa. Solo al salir por milímetros se
+    // prolonga la cota del borde, sin tomar la altura de una rampa vecina.
+    const s = suelos.find((s) => dentro(s.r, x, z))
+      ?? suelos.find((s) => dentro(s.r, x, z, MARGEN_SUELO));
+    if (!s) return cota?.(x, z) ?? 0;
     const [x0, z0, x1, z1] = s.r;
-    const t = s.eje === 'x' ? (x - x0) / (x1 - x0) : (z - z0) / (z1 - z0);
+    const px = Math.max(x0, Math.min(x1, x)), pz = Math.max(z0, Math.min(z1, z));
+    if (cota) return cota(px, pz);
+    if (s.y2 === undefined) return (s.y ?? 0) - (s.baja ?? 0) * Math.max(0, pz - 3.7);
+    const t = s.eje === 'x' ? (px - x0) / (x1 - x0) : (pz - z0) / (z1 - z0);
     return (s.y ?? 0) + (s.y2 - (s.y ?? 0)) * t;
   }
+  if (cota) return cota(x, z);
   if (playa && x < -14.5) return z > 0 ? -0.16 * z : 0;
   if (Math.abs(z - 1) > 0.85) return 0;
   const canal = canales.find((c) => Math.abs(x - c) < 2.2);

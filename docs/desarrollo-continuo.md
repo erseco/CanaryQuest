@@ -33,8 +33,15 @@
   Three.js 0.187.0 sin WebGL. Quedan pendientes el navegador, el rendimiento
   en móvil, el sonido y los comandos de npm con las dependencias instaladas.
 
+## Caminos y desniveles
+
+- En Orchilla, una posición a 5 mm del borde era válida a pie, pero la ruta
+  de vuelta quedaba vacía y la altura caía de 3,2 a 0. La ruta y la altura
+  usan ahora el mismo margen de 1 cm que la marcha. Las rampas se limitan a
+  sus extremos. Se probaron 1.513 puntos de borde y 1.206 rutas.
+
 ## Próximos recorridos
 
-- Comprobar el borde del camino de Orchilla y la altura de las rampas.
+- Revisar los escalones laterales de Agaete, La Puntilla y el mirador de las dunas.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

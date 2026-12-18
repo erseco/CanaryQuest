@@ -55,6 +55,28 @@ for (const pueblo of Object.keys(PUEBLOS) as (keyof typeof PUEBLOS)[]) {
     expect(PUEBLOS[pueblo].casas.every((c) => !transitable(c.x, c.z, pueblo))).toBe(true);
   });
 }
+it('desde el margen transitable de Orchilla se vuelve sin caer al nivel del mar', () => {
+  const borde = { x: 9.005, z: -9 };
+  const salida = inicio('orchilla');
+  expect(transitable(borde.x, borde.z, 'orchilla')).toBe(true);
+  expect(alturaPaseo(borde.x, borde.z, 'orchilla')).toBeCloseTo(3.2);
+  expect(rutaPuerto(borde, salida, 'orchilla').at(-1)).toEqual(salida);
+  expect(rutaPuerto(salida, borde, 'orchilla').at(-1)).toEqual(borde);
+  expect(rutaPuerto(salida, { x: 9.02, z: -9 }, 'orchilla')).toEqual([]);
+  expect(alturaPaseo(9.005, 2.5, 'orchilla')).toBe(2);
+  expect(alturaPaseo(8.25, -3.495, 'agaete')).toBeCloseTo(-0.7, 8);
+  expect(alturaPaseo(-55.005, 24.8, 'dunas')).toBeCloseTo(0.3);
+});
+
+it('la holgura de los suelos no ensancha el acceso a través de obstáculos', () => {
+  const inicioFaro = { x: -6.31, z: -9 };
+  const fin = { x: -2.69, z: -9 };
+  const ruta = rutaPuerto(inicioFaro, fin, 'orchilla');
+  expect(ruta.length).toBeGreaterThan(1);
+  expect(ruta.at(-1)).toEqual(fin);
+  expect(rutaPuerto(inicioFaro, { x: -6.299, z: -9 }, 'orchilla')).toEqual([]);
+});
+
 it('Mogán llega hasta la playa y el espigón sin pisar el agua', () => {
   expect(transitable(-23, 1.6)).toBe(true); // arena
   expect(transitable(-23, 6)).toBe(false); // mar frente a la playa
