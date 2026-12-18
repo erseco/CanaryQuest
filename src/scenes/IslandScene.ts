@@ -1,5 +1,6 @@
 import { CURSOR } from '../cursores';
 import { SITIOS } from '../atlas/carta';
+import { rotular } from '../atlas/marcas';
 import Phaser from 'phaser';
 import { CARTA } from '../data/dialogos';
 import { ISLAS, buscarTerminal, type IslaId } from '../data/islas';
@@ -31,6 +32,7 @@ export class IslandScene extends Phaser.Scene {
   private pois: Poi[] = [];
   private poiCercano: Poi | null = null;
   private aviso!: Phaser.GameObjects.Text;
+  private fondoAviso!: Phaser.GameObjects.Graphics;
   private saliendo = false;
   private localizador!: Phaser.GameObjects.Arc;
   private miniatura!: Phaser.GameObjects.Image;
@@ -77,42 +79,12 @@ export class IslandScene extends Phaser.Scene {
       this.anterior = undefined;
       if (this.jugador.ruta.length) {
         this.poiCercano = null;
-        this.aviso.setText(CARTA.rumbo(buscarTerminal(poi.nombre)?.terminal.nombre ?? this.nombrePoi(poi))).setVisible(true)
-          .setInteractive({ cursor: CURSOR.usar });
+        this.avisar(CARTA.rumbo(buscarTerminal(poi.nombre)?.terminal.nombre ?? this.nombrePoi(poi)));
       }
     };
-    for (const poi of this.pois) {
-      if (poi.tipo === 'spawn') continue;
-      const terminal = buscarTerminal(poi.nombre)?.terminal;
-      const icono = terminal
-        ? terminal.tipo === 'puerto'
-          ? '⚓'
-          : '✈'
-        : poi.tipo === 'paisaje'
-          ? '▲'
-          : '★';
-      const y = poi.y - 14;
-      this.add.circle(poi.x, y, 12, 0x18494b).setStrokeStyle(2, 0xf3d490).setDepth(5)
-        .setInteractive({ cursor: CURSOR.usar }).on('pointerdown', () => ir(poi));
-      this.add
-        .text(poi.x, y, icono, { fontFamily: 'Arial', fontSize: '15px', color: '#fbebbd' })
-        .setOrigin(0.5)
-        .setDepth(6);
-      const nombre = this.nombrePoi(poi);
-      if (nombre)
-        this.add
-          .text(poi.x, y - 16, nombre, {
-            fontFamily: 'Georgia',
-            fontSize: '15px',
-            color: '#fff7d8',
-            stroke: '#254744',
-            strokeThickness: 4,
-          })
-          .setOrigin(0.5, 1)
-          .setDepth(5)
-          .setInteractive({ cursor: CURSOR.usar })
-          .on('pointerdown', () => ir(poi));
-    }
+    rotular(this, fondo.width, this.pois.filter(p => p.tipo !== 'spawn'),
+      p => CARTA.abreviados[p.nombre] ?? this.nombrePoi(p),
+      p => buscarTerminal(p.nombre)?.terminal.tipo ?? p.tipo, ir);
 
     this.cameras.main.setBounds(0, 0, fondo.width, fondo.height);
     this.cameras.main.startFollow(this.jugador, true, 0.08, 0.08);
@@ -137,13 +109,16 @@ export class IslandScene extends Phaser.Scene {
       },
     );
 
+    this.fondoAviso = this.add.graphics().setScrollFactor(0).setDepth(99);
     this.aviso = this.add
-      .text(this.scale.width / 2, this.scale.height - 90, '', {
-        fontFamily: 'monospace',
-        fontSize: '18px',
-        color: '#ffffff',
-        backgroundColor: '#0a1a3aCC',
-        padding: { x: 12, y: 6 },
+      .text(this.scale.width / 2, this.scale.height - 48, '', {
+        fontFamily: 'Georgia, serif',
+        fontStyle: 'bold',
+        fontSize: '17px',
+        color: '#fff3d4',
+        align: 'center',
+        wordWrap: { width: 524 },
+        padding: { x: 16, y: 11 },
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
@@ -153,31 +128,35 @@ export class IslandScene extends Phaser.Scene {
 
     this.input.keyboard?.on('keydown-E', () => this.activarPoi());
     this.input.keyboard?.on('keydown-ENTER', () => this.activarPoi());
+    const alTocar = () => { if (this.scene.isActive()) this.activarPoi(); };
+    this.game.events.on('accion-isla', alTocar);
+    this.events.once('shutdown', () => this.game.events.off('accion-isla', alTocar));
 
-    const papel = {
-      fontFamily: 'Georgia, serif',
-      fontSize: '17px',
-      color: '#fff1d3',
-      backgroundColor: '#173f46',
-      padding: { x: 13, y: 7 },
-    };
-    this.add
-      .text(this.scale.width / 2, 10, isla.nombre, { ...papel, fontSize: '25px' })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(100);
     const abrirCarta = () =>
       this.scene.start('Carta', {
         islaId: this.islaId,
         entrada: { x: this.jugador.x, y: this.jugador.y },
       });
-    this.add
-      .text(this.scale.width / 2, 50, CARTA.titulo + ' ↗', papel)
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(100)
-      .setInteractive({ cursor: CURSOR.usar })
-      .on('pointerdown', abrirCarta);
+    const islaActual = this.add.text(0, 30, isla.nombre, {
+      fontFamily: 'Georgia, serif', fontSize: '22px', color: '#fff2d6', fontStyle: 'bold',
+    }).setOrigin(0.5).setScrollFactor(0).setDepth(100);
+    const ancho = islaActual.width + 129;
+    const centro = this.scale.width / 2;
+    const izquierda = centro - ancho / 2;
+    islaActual.x = izquierda + 16 + islaActual.width / 2;
+    const eje = izquierda + ancho - 82;
+    const banda = this.add.graphics().setScrollFactor(0).setDepth(99);
+    banda.fillStyle(0x0b343e, 0.94).fillRoundedRect(izquierda, 8, ancho, 44, 13);
+    banda.lineStyle(1.5, 0xe7be72).strokeRoundedRect(izquierda, 8, ancho, 44, 13);
+    banda.lineStyle(1, 0xb9c395, 0.64).lineBetween(eje - 15, 17, eje - 15, 43);
+    banda.lineStyle(1.5, 0xffdf96).strokeCircle(eje + 4, 30, 10);
+    banda.fillStyle(0xffdf96).fillTriangle(eje + 9, 22, eje, 28, eje + 7, 32);
+    banda.fillStyle(0x74ccb7).fillTriangle(eje - 1, 38, eje, 28, eje + 7, 32);
+    this.add.text(eje + 21, 30, CARTA.carta, {
+      fontFamily: 'Georgia, serif', fontSize: '17px', color: '#ffe2a5',
+    }).setOrigin(0, 0.5).setDepth(100).setScrollFactor(0);
+    this.add.zone(centro, 30, ancho, 47).setName(CARTA.titulo)
+      .setDepth(101).setScrollFactor(0).setInteractive({ cursor: CURSOR.usar }).on('pointerdown', abrirCarta);
     this.input.keyboard?.on('keydown-C', abrirCarta);
 
     // La miniatura usa la misma textura y proyección que el terreno bajo los pies.
@@ -263,15 +242,22 @@ export class IslandScene extends Phaser.Scene {
     if (cercano !== this.poiCercano || (cercano === null && this.aviso.visible)) {
       this.poiCercano = cercano;
       if (cercano === null) {
+        this.fondoAviso.clear();
         this.aviso.setVisible(false).disableInteractive();
       } else {
-        this.aviso
-          .setText(this.etiquetaPoi(cercano) + (cercano.tipo === 'paisaje' ? '' : CARTA.activar))
-          .setVisible(true);
-        if (cercano.tipo === 'paisaje') this.aviso.disableInteractive();
-        else this.aviso.setInteractive({ cursor: CURSOR.usar });
+        const activo = cercano.tipo !== 'paisaje';
+        this.avisar(this.etiquetaPoi(cercano) + (activo ? CARTA.activar : ''), activo);
       }
     }
+  }
+
+  private avisar(texto: string, activo = true) {
+    const { x, y, width, height } = this.aviso.setText(texto).setVisible(true);
+    if (activo) this.aviso.setInteractive({ cursor: CURSOR.usar });
+    else this.aviso.disableInteractive();
+    this.fondoAviso.clear().fillStyle(0x0b343e, 0.94)
+      .fillRoundedRect(x - width / 2, y - height / 2, width, height, 13)
+      .lineStyle(1.5, 0xe7be72).strokeRoundedRect(x - width / 2, y - height / 2, width, height, 13);
   }
 
   /** Las migas desaparecen a los pies del viajero. Pulsar el aviso o E

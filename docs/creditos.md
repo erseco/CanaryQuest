@@ -1125,3 +1125,8 @@ de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.
   se observa desde la orilla opuesta. Rasgos del
   [verode](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Verol)
   según CanariWiki.
+
+### Mapa de las islas
+
+Las insignias, el trazo punteado, la brújula, el menú, el altavoz y la
+espada del mando son dibujos originales del juego (GPL-3.0).

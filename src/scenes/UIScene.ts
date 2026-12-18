@@ -1,7 +1,7 @@
 import { CURSOR } from '../cursores';
 import Phaser from 'phaser';
 import { DialogueBox, type EventoDialogo } from '../sistemas/DialogueBox';
-import { DIALOGOS, RASTRO } from '../data/dialogos';
+import { CARTA, DIALOGOS, RASTRO } from '../data/dialogos';
 import { ESPECIES } from '../data/enemigos';
 import type { QuestManager } from '../sistemas/QuestManager';
 import type { PausaScene } from './PausaScene';
@@ -20,6 +20,8 @@ export class UIScene extends Phaser.Scene {
   private mision!: Phaser.GameObjects.Text;
   private mapa?: string;
   private iconoAccion?: Phaser.GameObjects.Text;
+  private espada?: Phaser.GameObjects.Graphics;
+  private enIsla = false;
   private dialogo!: DialogueBox;
 
   constructor() {
@@ -50,12 +52,16 @@ export class UIScene extends Phaser.Scene {
         strokeThickness: 3,
       })
       .setDepth(100);
+    this.mision.setWordWrapWidth(327);
     this.pintarCorazones();
+    this.enIsla = this.scene.isActive('Island');
+    this.mapa = undefined;
 
     this.dialogo = new DialogueBox(this);
     this.crearBotonMute();
     this.crearBotonMenu();
     if (this.sys.game.device.input.touch) this.crearControlesTactiles();
+    this.pintarAccion();
 
     // Eventos globales del juego
     const eventos = this.game.events;
@@ -71,9 +77,10 @@ export class UIScene extends Phaser.Scene {
       this.pintarCorazones();
     };
     const alMision = () => this.pintarMision();
-    const alCambiar = ({ mapaId }: { mapaId?: string }) => {
+    const alCambiar = ({ escena, mapaId }: { escena: string; mapaId?: string }) => {
       this.mapa = mapaId;
-      this.iconoAccion?.setText(mapaId === 'dunas' ? RASTRO.mando : '⚔');
+      this.enIsla = escena === 'Island';
+      this.pintarAccion();
       this.pintarMision();
     };
     const alSimbolo = ({ isla }: { isla: string }) => this.mostrarSimbolo(isla);
@@ -210,45 +217,48 @@ export class UIScene extends Phaser.Scene {
     this.scene.bringToTop('Pausa');
   }
 
+  private botonSuperior(desdeDerecha: number, activar: () => void) {
+    const x = this.scale.width - desdeDerecha, y = 30;
+    this.add.circle(x, y, 19, 0x10363d, 0.94).setStrokeStyle(1.5, 0xf3cb81).setDepth(300);
+    this.add.zone(x, y, 46, 46).setDepth(302).setInteractive({ cursor: CURSOR.usar })
+      .on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, evento: Phaser.Types.Input.EventData) => {
+        evento.stopPropagation();
+        activar();
+      });
+    return this.add.graphics({ x, y }).setDepth(301);
+  }
+
   private crearBotonMenu(): void {
-    const boton = this.add
-      .text(this.scale.width - 56, 12, '☰', {
-        fontFamily: 'monospace',
-        fontSize: '28px',
-        color: '#ffffff',
-        stroke: '#0a1a3a',
-        strokeThickness: 4,
-      })
-      .setOrigin(1, 0)
-      .setDepth(300)
-      .setInteractive({ cursor: CURSOR.usar });
-    boton.on(
-      'pointerdown',
-      (_p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
-        event.stopPropagation();
-        this.alternarPausa();
-      },
-    );
+    const g = this.botonSuperior(80, () => this.alternarPausa());
+    for (const y of [-6, 0, 6]) g.fillStyle(0xffefc9).fillRoundedRect(-9, y - 1.25, 18, 2.5, 1);
   }
 
   private crearBotonMute(): void {
-    const muted = localStorage.getItem(CLAVE_MUTE) === '1';
-    this.game.sound.mute = muted;
-    const boton = this.add
-      .text(this.scale.width - 12, 12, muted ? '🔇' : '🔊', { fontSize: '26px' })
-      .setOrigin(1, 0)
-      .setDepth(300)
-      .setInteractive({ cursor: CURSOR.usar });
-    boton.on(
-      'pointerdown',
-      (_p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
-        event.stopPropagation();
-        const nuevo = !this.game.sound.mute;
-        this.game.sound.mute = nuevo;
-        localStorage.setItem(CLAVE_MUTE, nuevo ? '1' : '0');
-        boton.setText(nuevo ? '🔇' : '🔊');
-      },
-    );
+    let silencio = localStorage.getItem(CLAVE_MUTE) === '1';
+    this.game.sound.mute = silencio;
+    const g = this.botonSuperior(30, () => {
+      silencio = !silencio;
+      this.game.sound.mute = silencio;
+      localStorage.setItem(CLAVE_MUTE, silencio ? '1' : '0');
+      pintar();
+    });
+    function pintar() {
+      g.clear().fillStyle(0xffefc9).fillRect(-10, -4, 6, 8);
+      g.fillTriangle(-7, 0, 0, -9, 0, 9);
+      if (silencio) {
+        g.lineStyle(2.4, 0xffae79).lineBetween(3, -4, 11, 4).lineBetween(3, 4, 11, -4);
+      } else {
+        for (const r of [5, 10])
+          g.lineStyle(2, 0xffefc9).beginPath().arc(0, 0, r, -0.84, 0.84, false).strokePath();
+      }
+    }
+    pintar();
+  }
+
+  private pintarAccion() {
+    const usar = this.enIsla || this.mapa === 'dunas';
+    this.iconoAccion?.setVisible(usar).setText(this.enIsla ? CARTA.mando : RASTRO.mando);
+    this.espada?.setVisible(!usar);
   }
 
   /** Pad direccional + botón de ataque para pantallas táctiles. */
@@ -285,20 +295,24 @@ export class UIScene extends Phaser.Scene {
     zona.on('pointerup', soltar);
     zona.on('pointerout', soltar);
 
-    const botonB = this.add
-      .circle(this.scale.width - 80, height - 96, 40, 0xd7263d, 0.55)
-      .setDepth(251)
-      .setInteractive();
-    this.iconoAccion = this.add
-      .text(this.scale.width - 80, height - 96, '⚔', { fontSize: '30px' })
-      .setOrigin(0.5)
-      .setDepth(252);
+    const x = this.scale.width - 80, y = height - 96;
+    const botonB = this.add.circle(x, y, 40, 0x9d3542, 0.84).setStrokeStyle(2.6, 0xf3cb81)
+      .setDepth(251).setInteractive();
+    this.iconoAccion = this.add.text(x, y, '', {
+      fontFamily: 'Georgia, serif', fontSize: '32px', fontStyle: 'bold', color: '#fff3d4',
+    }).setOrigin(0.5).setDepth(252);
+    const hoja = this.espada = this.add.graphics({ x, y }).setDepth(252);
+    hoja.lineStyle(6, 0xe7bd7a).lineBetween(-13, 13, -4, 4);
+    hoja.lineStyle(7, 0xfdf6df).lineBetween(-4, 4, 12, -12);
+    hoja.fillStyle(0xfdf6df).fillTriangle(8, -14, 16, -16, 14, -8);
+    hoja.lineStyle(4, 0x683c31).lineBetween(-13, 0, 0, 13);
+    hoja.lineStyle(3, 0xf7cb63).lineBetween(-12, -1, 1, 12);
     botonB.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, event: Phaser.Types.Input.EventData) => {
       event.stopPropagation();
       if (this.dialogo.enCurso) {
         this.dialogo.avanzar();
       } else {
-        this.game.events.emit('atacar');
+        this.game.events.emit(this.enIsla ? 'accion-isla' : 'atacar');
       }
     });
   }

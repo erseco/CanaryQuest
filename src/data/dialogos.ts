@@ -141,10 +141,16 @@ export const PASEO = {
 };
 
 export const CARTA = {
-  titulo: 'Carta de Canarias', controles:'Controles', oceano: 'OCÉANO ATLÁNTICO', norte: 'N', visitar: 'Visitar',
+  carta: 'Carta', mando: 'E', titulo: 'Carta de Canarias', controles:'Controles', oceano: 'OCÉANO ATLÁNTICO', norte: 'N', visitar: 'Visitar',
   isla: 'Mapa de la isla', volver: 'Volver', pasear: 'Recorrer Vegueta y Triana',
   activar: ' · E o toca para entrar',
   rumbo: (nombre: string) => 'Hacia ' + nombre + ' · E o toca para parar',
+  abreviados: {
+    'las-palmas': 'Vegueta', 'gc-las-palmas': 'Puerto de Las Palmas', 'eh-aeropuerto': 'Aeropuerto',
+    'tf-norte': 'Tenerife Norte', 'tf-sur': 'Tenerife Sur', 'gc-aeropuerto': 'Aeropuerto',
+    'lp-aeropuerto': 'Aeropuerto', 'fv-aeropuerto': 'Aeropuerto', 'lg-aeropuerto': 'Aeropuerto',
+    'lz-aeropuerto': 'Aeropuerto', 'las-teresitas': 'Las Teresitas',
+  } as Record<string, string>,
   lugares: {teide:'Pico del Teide',caldera:'Caldera de Taburiente','montana-amarilla':'Montaña Amarilla',malpaso:'Pico de Malpaso',pueblo:'Puerto de Mogán','roque-nublo':'Roque Nublo',dunas:'Dunas de Maspalomas','las-palmas':'Las Palmas de Gran Canaria',isleta:'La Isleta'} as Record<string,string>,
   ortofoto:'Ortofoto PNOA © IGN',
   fuente: 'Relieve · MDT200 © Instituto Geográfico Nacional', sitios: 'Lugares visitables',

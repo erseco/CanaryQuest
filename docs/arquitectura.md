@@ -70,7 +70,8 @@ activa, caja de diálogo, botón de mute y controles táctiles.
 | `jugador-muerto` | — | UIScene → escena activa (respawn en la entrada) |
 | `mision-cambiada` | — | Orquestador → UIScene (repintar HUD) |
 | `simbolo-conseguido` | `{ isla }` | Orquestador → UIScene (toast) |
-| `atacar` | — | UIScene (botón táctil) → escena activa |
+| `atacar` | — | UIScene (botón táctil) → DetailScene |
+| `accion-isla` | — | UIScene (botón E) → IslandScene, parar la marcha o activar el punto cercano |
 | `escena-cambiada` | `{ escena, islaId? }` | escenas → Orquestador (autosave) |
 
 Regla: las escenas de juego se suscriben en `create()` y se dan de baja en su

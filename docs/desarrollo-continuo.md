@@ -86,6 +86,8 @@
   pares de marcas a cuatro ritmos y otras 7.408 salidas próximas a las marcas
   con Phaser. El cuerpo de Arcade sitúa los pies antes de sincronizar el sprite.
   Así se evita pasar de largo en el último fotograma junto al agua.
+  Los 61 rótulos tienen icono propio o de su categoría. Se verificaron sus
+  zonas táctiles, el mando E, el menú, el botón de silencio y el regreso desde la carta.
 - La carta de las islas y Lugares comparten relieve, selector y escalas.
   Se probaron las 39 entradas en siete tamaños, el acceso desde la portada,
   las flechas, la vuelta a la posición del mapa 2D y la partida guardada
@@ -120,8 +122,7 @@
 
 ## Prioridades
 
-- Hacer distinguibles las marcas cercanas y los controles en pantallas pequeñas.
-  Entrar en la casa de las mudadas y conducir un camión de lata.
+- Entrar en la casa de las mudadas y conducir un camión de lata.
   Abrir el interior marinero del Hotel Puntagrande.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.
