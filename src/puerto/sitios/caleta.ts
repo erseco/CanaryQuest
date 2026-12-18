@@ -2,8 +2,10 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
 import { terreno } from './terreno';
+import { aparcar } from './coches';
 import { lajasDeCosta } from './lajas';
 import { piscinas } from './piscinas';
+import { losaPlana } from './vasos';
 import { pleamar } from './pleamar';
 import {
   ACCESO,
@@ -83,36 +85,6 @@ function muestrear(camino: Paso[], paso = 1) {
     return { ...p, dx: dx / l, dz: dz / l };
   });
 }
-/** Contorno desplazado hacia fuera: el bordillo de un vaso. */
-function ensanchar(contorno: Punto[], d: number): Punto[] {
-  let area = 0;
-  contorno.forEach(([x0, z0], i) => {
-    const [x1, z1] = contorno[(i + 1) % contorno.length];
-    area += x0 * z1 - x1 * z0;
-  });
-  const s = area > 0 ? 1 : -1;
-  return contorno.map(([x, z], i) => {
-    const [ax, az] = contorno[(i + contorno.length - 1) % contorno.length],
-      [bx, bz] = contorno[(i + 1) % contorno.length];
-    const n1 = [z - az, ax - x].map((v) => (v * s) / Math.hypot(z - az, ax - x)),
-      n2 = [bz - z, x - bx].map((v) => (v * s) / Math.hypot(bz - z, x - bx));
-    const nx = n1[0] + n2[0],
-      nz = n1[1] + n2[1],
-      l = Math.hypot(nx, nz);
-    const largo = d / Math.max(0.5, (nx * n1[0] + nz * n1[1]) / l);
-    return [x + (nx / l) * largo, z + (nz / l) * largo];
-  });
-}
-/** Losa horizontal con la forma del contorno, de `arriba` a `abajo`, con huecos opcionales. */
-function losaPlana(contorno: Punto[], arriba: number, abajo: number, huecos: Punto[][] = []) {
-  const forma = new T.Shape(contorno.map(([x, z]) => new T.Vector2(x, -z)));
-  for (const h of huecos) forma.holes.push(new T.Path(h.map(([x, z]) => new T.Vector2(x, -z))));
-  const geo = new T.ExtrudeGeometry(forma, { depth: arriba - abajo, bevelEnabled: false });
-  geo.rotateX(-Math.PI / 2);
-  geo.translate(0, abajo, 0);
-  return geo;
-}
-
 /**
  * Piscinas naturales de La Caleta (Valverde, El Hierro), trazadas sobre la ortofoto PNOA.
  * La carretera baja del pueblo en serpentina hasta el aparcamiento; de allí una escalinata lleva
@@ -210,9 +182,9 @@ export function trazarCaleta(t: Taller): Sitio {
   for (let k = 0; k < 2; k++)
     pieza(caja, '#c9c3b7', -10.4, BAJA + ((ALTA - BAJA) * (2 - k)) / 3 - 0.1, 12.73 + k * 0.26, 4.4, 0.2, 0.27);
 
-  const desbordar = pleamar(t.escena, plataformaBaja[5], plataformaBaja[6]);
+  const desbordar = pleamar(t.escena, plataformaBaja[5], plataformaBaja[6], BAJA);
   const reloj = { value: 0 };
-  piscinas(t, reloj, losaPlana, ensanchar);
+  piscinas(t, reloj);
   // Escalera al mar al pie del paseo del oeste, con pasamanos hasta el agua.
   for (let k = 0; k < 7; k++) pieza(caja, '#a19d96', -6.9, BAJA - 0.16 * (k + 1) - 0.4, 23.45 + k * 0.34, 1.4, 0.8, 0.36);
   for (const dx of [-0.72, 0.72]) {
@@ -413,25 +385,7 @@ export function trazarCaleta(t: Taller): Sitio {
   const coloresCoche = ['#f2f1ec', '#f2f1ec', '#c23b30', '#2f4f8f', '#d9d8d2', '#3a3a3a', '#f2f1ec', '#7d8a8f'];
   let coches = 0;
   function coche(x: number, z: number, giro: number, y = altura(x, z), furgoneta = false) {
-    const color = coloresCoche[coches++ % coloresCoche.length];
-    const local = (lx: number, lz: number): [number, number] => [
-      x + lx * Math.cos(giro) + lz * Math.sin(giro),
-      z - lx * Math.sin(giro) + lz * Math.cos(giro),
-    ];
-    const largo = furgoneta ? 2.3 : 1.9;
-    pieza(caja, color, x, y + 0.34, z, 0.84, 0.36, largo, 0, giro);
-    const [cx, cz] = local(0, furgoneta ? -0.15 : -0.12);
-    pieza(caja, '#2d3940', cx, y + 0.66, cz, 0.76, 0.3, furgoneta ? 1.9 : 1.05, 0, giro);
-    pieza(caja, color, cx, y + 0.83, cz, 0.78, 0.05, furgoneta ? 1.95 : 1, 0, giro);
-    for (const [lx, lz] of [
-      [-0.4, 0.6],
-      [0.4, 0.6],
-      [-0.4, -0.6],
-      [0.4, -0.6],
-    ]) {
-      const [wx, wz] = local(lx, lz * (largo / 1.9));
-      pieza(poste, '#1f1f1f', wx, y + 0.16, wz, 0.32, 0.12, 0.32, 0, giro, Math.PI / 2);
-    }
+    aparcar(t, coloresCoche[coches++ % coloresCoche.length], x, y, z, giro, furgoneta);
   }
   // Coches aparcados en la diagonal, del lado de la montaña, y a los dos lados del ramal.
   muestrear(DIAGONAL, 2.6).forEach((p, i) => {

@@ -1,4 +1,6 @@
 import type { Suelo } from '../../data/pueblos';
+import { franjas, type Punto } from './vasos-plano';
+export type { Punto } from './vasos-plano';
 
 /**
  * Plano de las piscinas de La Caleta (El Hierro), sin Three.js: lo usan `PUEBLOS['la-caleta']`
@@ -6,7 +8,6 @@ import type { Suelo } from '../../data/pueblos';
  * a 2,5 m por unidad. Norte hacia −z, como en los demás lugares: el mar abierto queda al sur y
  * al este, la carretera baja del pueblo por el norte y el origen está junto al vaso alto.
  */
-export type Punto = [number, number];
 /** Vértice de un camino: x, z y altura del firme. */
 export type Paso = [number, number, number];
 type Rect = [number, number, number, number];
@@ -142,28 +143,6 @@ export const SUELOS: Suelo[] = [
   llano(43, 4, 53, 6.4, 3.25), // plaza al final del camino de la barandilla
 ];
 
-/** Cada horizontal corta un solo tramo de agua en estos tres vasos.
- * Incluye los extremos de cada arista dentro de la franja, también en
- * los vértices. Tomar solo la sección central dejaba pisar las esquinas. */
-function franjas(vaso: Punto[]): Rect[] {
-  const zs = vaso.map(([, z]) => z);
-  const rects: Rect[] = [];
-  const fin = Math.max(...zs), paso = 0.21, borde = 0.065;
-  for (let z = Math.min(...zs); z < fin; z += paso) {
-    const hasta = Math.min(z + paso, fin);
-    let oeste = Infinity, este = -Infinity;
-    vaso.forEach(([x0, z0], i) => {
-      const [x1, z1] = vaso[(i + 1) % vaso.length];
-      if (Math.max(z0, z1) < z || Math.min(z0, z1) > hasta) return;
-      const corte = (h: number) => x0 + Math.min(1, Math.max(0, (h - z0) / (z1 - z0))) * (x1 - x0);
-      const a = z0 === z1 ? x0 : corte(z), b = z0 === z1 ? x1 : corte(hasta);
-      oeste = Math.min(oeste, a, b);
-      este = Math.max(este, a, b);
-    });
-    rects.push([oeste - borde, z - borde, este + borde, hasta + borde]);
-  }
-  return rects;
-}
 export const VALLAS: Rect[] = [
   ...VASOS.flatMap((v) => franjas(v)),
   ...PARTERRES,
@@ -179,10 +158,4 @@ export function vaciarVasos(x: number, z: number, y: number) {
   return y;
 }
 
-/** Dos golpes de ola de distinta intensidad separados por una breve resaca.
- * El oleaje es ambiental, no simula la tabla local de mareas. */
-export function pulsoCaleta(t: number) {
-  const fase = ((t % 12) + 12) % 12;
-  const cresta = (p: number, d: number) => p <= 0 || p >= d ? 0 : Math.sin(Math.PI * p / d) ** 2;
-  return cresta(fase - 1, 2.82) + 0.6 * cresta(fase - 5.38, 2.4);
-}
+export { pulsoMar as pulsoCaleta } from './vasos-plano';

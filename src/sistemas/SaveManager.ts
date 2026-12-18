@@ -18,6 +18,7 @@ export interface Partida {
   version: 1;
   islaActual: IslaId;
   pueblo?: Pueblo;
+  escala?: string;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
   tramoCanario?: ProgresoTramo;
@@ -63,6 +64,7 @@ export const SaveManager = {
       if (crudo === null) return null;
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
+      if (!dato.pueblo || typeof dato.escala !== 'string') delete dato.escala;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
       if (dato.pleita !== undefined) dato.pleita = avanceQueso(dato.pleita);
       const silbo = recuperarSilbo(dato.silbo);

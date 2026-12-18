@@ -34,6 +34,10 @@
   señal para caminar hasta La Maceta. El paso lateral conduce al pescante.
   El horizonte, la bruma y las sombras siguen al viajero por El Golfo.
   Ida, vuelta y selección táctil simuladas en cuatro formatos.
+- **La Maceta**. Las tres piscinas se alcanzan por el sendero o desde
+  Lugares. La partida v1 conserva en `escala` la entrada alternativa al
+  llegar a los charcos. Se probaron la vuelta y «Continuar» en la portada.
+  Se verificaron 1.137 puntos de agua y 873 de suelo.
 
 ## Navegación, costa y comprobaciones
 
@@ -60,7 +64,7 @@
 ## Prioridades
 
 - Dar al sendero de Las Puntas sus miradores, pasarelas y coladas.
-  Completar los tres vasos de La Maceta y la maniobra del pescante.
+  Recrear la maniobra del pescante y revisar el mapa de destinos.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

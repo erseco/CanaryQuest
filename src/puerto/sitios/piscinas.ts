@@ -1,72 +1,12 @@
-import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Taller } from '../maqueta';
-import { ALTA, BAJA, VASOS, type Punto } from './caleta-plano';
+import { ALTA, BAJA, VASOS } from './caleta-plano';
+import { llenarVasos } from './vasos';
 
-/** Vasos independientes del océano. La luz dibuja cáusticas sobre el fondo
- * y la lámina permite ver tanto el revestimiento como la escalera. */
-export function piscinas(
-  t: Taller, reloj: { value: number },
-  losa: (p: Punto[], y: number, b: number, huecos?: Punto[][]) => T.BufferGeometry,
-  margen: (p: Punto[], d: number) => Punto[],
-) {
-  const { pieza, superficie } = t;
-  const { caja, poste } = t.formas;
-  const fondo = new T.MeshStandardMaterial({ color: '#47c1e3', emissive: '#105779', roughness: 0.63 });
-  const agua = new T.MeshStandardMaterial({
-    color: '#70ddfb', emissive: '#064454', roughness: 0.18,
-    transparent: true, opacity: 0.48, depthWrite: false,
+export function piscinas(t: Taller, reloj: { value: number }) {
+  const { pieza, formas: { caja, poste } } = t;
+  llenarVasos(t, reloj, VASOS, [ALTA, BAJA, BAJA], [0.76, 0.61, 0.33], {
+    fondo: '#47c1e3', fondoLuz: '#105779', agua: '#70ddfb', borde: '#514d4d',
   });
-  const bordillo = new T.MeshStandardMaterial({ color: '#514d4d', roughness: 0.74 });
-  agua.onBeforeCompile = (s) => {
-    s.uniforms.reloj = reloj;
-    s.vertexShader = 'varying vec3 vPiscina;\n' + s.vertexShader.replace(
-      '#include <begin_vertex>', '#include <begin_vertex>\nvPiscina = position;',
-    );
-    s.fragmentShader = 'varying vec3 vPiscina;\nuniform float reloj;\n' + s.fragmentShader.replace(
-      '#include <color_fragment>',
-      `#include <color_fragment>
-      vec2 p = vPiscina.xz * 6.1;
-      float flujo = reloj * 0.81;
-      vec2 ondula = p + vec2(sin(p.y * 0.7 + flujo), cos(p.x * 0.53 - flujo)) * 0.94;
-      float u = sin(ondula.x + flujo) + cos(ondula.y - flujo);
-      float v = sin(dot(ondula, vec2(0.61,0.87)) - flujo * 0.7);
-      float red = abs(u + 0.61 * v);
-      float ancho = max(0.07, fwidth(red));
-      float reflejo = (1.0 - smoothstep(0.0, ancho + 0.06, red)) / (1.0 + 1.9 * ancho);
-      float suave = sin((p.x + p.y) * 0.24 - flujo) * cos(p.y * 0.36 + flujo);
-      diffuseColor.rgb += vec3(0.056,0.18,0.16) * suave + reflejo * vec3(0.9,1.1,1.2);
-      diffuseColor.a = 0.35 + reflejo * 0.48 + 0.07 * suave;`,
-    );
-  };
-  const pisos: T.BufferGeometry[] = [], labios: T.BufferGeometry[] = [], laminas: T.BufferGeometry[] = [];
-  VASOS.forEach((v, i) => {
-    const y = i ? BAJA : ALTA;
-    const cota = y - [0.76, 0.61, 0.33][i];
-    const nivel = y - (i === 2 ? 0.055 : 0.13);
-    const hueco = margen(v, -0.035);
-    pisos.push(losa(v, cota, cota - 0.13), losa(v, y + 0.026, cota - 0.053, [hueco]));
-    labios.push(losa(margen(v, 0.196), y + 0.082, y - 0.085, [margen(v, -0.053)]));
-    const forma = new T.Shape(v.map(([x, z]) => new T.Vector2(x, -z)));
-    const geo = new T.ShapeGeometry(forma).toNonIndexed();
-    geo.rotateX(-Math.PI / 2);
-    geo.translate(0, nivel, 0);
-    laminas.push(geo);
-  });
-  function juntar(lista: T.BufferGeometry[], mate: T.MeshStandardMaterial) {
-    const geo = mergeGeometries(lista);
-    const m = superficie(geo, mate, 0, 0, 0, 1, 1, 1, 1);
-    geo.dispose();
-    for (const g of lista) g.dispose();
-    return m;
-  }
-  juntar(labios, bordillo);
-  juntar(pisos, fondo).castShadow = false;
-  const espejo = juntar(laminas, agua);
-  espejo.name = 'Agua de las piscinas';
-  espejo.castShadow = false;
-  espejo.renderOrder = 1;
-
   // Peldaños sumergidos paralelos al paño recto del vaso junto al mirador.
   const [a, b] = [VASOS[0][8], VASOS[0][9]];
   const giro = Math.atan2(a[1] - b[1], b[0] - a[0]) + Math.PI;

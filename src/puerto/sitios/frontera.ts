@@ -1,7 +1,7 @@
-import * as T from 'three';
 import type { Sitio, Taller } from '../maqueta';
 import { armarGolfo } from './escarpe';
-import { SUELOS } from './frontera-plano';
+import { laMaceta } from './maceta';
+import { PLAZAS } from './frontera-plano';
 import { baranda, puntagrande } from './puntagrande';
 import { losa } from './terreno';
 
@@ -11,41 +11,13 @@ export function trazarFrontera(t: Taller): Sitio {
   const { caja, poste } = t.formas;
   const { altura, lava } = armarGolfo(t);
   const { muro, hitos } = puntagrande(t);
+  const piscinas = laMaceta(t, muro);
 
-  for (const s of SUELOS) losa(t, s, s.r[0] >= 43.8 ? '#938887' : '#b4aa9c', 0.33);
-  for (let x = -84; x <= 54; x += 6) baranda(t, x, -1.26, x + 5.95, -1.26);
+  for (const s of PLAZAS) losa(t, s, s.r[0] >= 43.8 ? '#938887' : '#b4aa9c', 0.33);
+  for (let x = -54; x <= 54; x += 6) baranda(t, x, -1.26, x + 5.95, -1.26);
   baranda(t, 67, 17.14, 74.4, 17.14);
   baranda(t, 67.25, 6.46, 67.25, 17.13);
   baranda(t, 60.25, 6.46, 67.25, 6.46);
-
-  // --- La Maceta: los charcos de marea sobre la lava, con su pretil y el kiosko ---
-  const vasos: [number, number, number, number][] = [
-    [-85, 5.5, -77, 8.2],
-    [-74, 4.5, -66, 7.7],
-  ];
-  const agua = new T.MeshStandardMaterial({ color: '#2fbfd0', roughness: 0.2, emissive: '#0b5a63', emissiveIntensity: 0.2 });
-  for (const [x0, z0, x1, z1] of vasos) {
-    const x = (x0 + x1) / 2,
-      z = (z0 + z1) / 2;
-    for (const lado of [-1, 1]) {
-      pieza(caja, '#9a958e', x + lado * (x1 - x0) / 2, 0.38, z, 0.36, 0.33, z1 - z0 + 0.35);
-      pieza(caja, '#9a958e', x, 0.38, z + lado * (z1 - z0) / 2, x1 - x0, 0.33, 0.36);
-    }
-    const lamina = superficie(caja, agua, x, 0.42, z, x1 - x0 - 0.32, 0.05, z1 - z0 - 0.32, 1);
-    lamina.receiveShadow = true;
-    for (const lado of [-1, 1]) {
-      const px = x + lado * (x1 - x0) * 0.42; // escalas de baño
-      pieza(poste, '#cfd6d8', px, 0.8, z + (z1 - z0) * 0.32, 0.05, 1.1, 0.05);
-      pieza(poste, '#cfd6d8', px, 1.15, z + (z1 - z0) * 0.2, 0.05, 0.4, 0.05, 0, 0, 0.5);
-    }
-  }
-  for (let x = -85; x <= -66; x += 1.4) pieza(caja, '#8a857e', x, 0.5, 8.35, 1.1, 0.5, 0.3); // pretil contra el mar
-  pieza(caja, '#f0eadf', -80, 1.15, -0.4, 3.4, 2.3, 3); // kiosko de La Maceta
-  pieza(caja, '#a5583b', -80, 2.26, -0.4, 3.7, 0.14, 3.3);
-  for (const dx of [-1, 1]) pieza(caja, '#3f6f8f', -80 + dx * 1.3, 1.1, 1.16, 0.9, 1.4, 0.08);
-  ventanas.push([-80, 1.35, 1.18, 1.6, 0.9, 0.05]);
-  for (let i = 0; i < 7; i++)
-    pieza(caja, i % 2 ? '#f4e2b5' : '#2f8f8f', -80 - 1.6 + i * 0.53, 2.32, 0.2, 0.53, 0.07, 1.4, 0.16);
 
   // --- Mirador Punta del Pozo: el saliente de lava con su barandilla ---
   pieza(caja, '#7d7873', -58, 0.44, 5, 8, 0.1, 5);
@@ -92,8 +64,9 @@ export function trazarFrontera(t: Taller): Sitio {
   pieza(caja, '#4a3b30', ex, ey + 3.3, ez + 1.73, 0.06, 0.4, 0.06);
 
   return {
-    hitos,
-    recortables: [muro, cal, lava],
+    hitos: [...hitos, ...piscinas.hitos],
+    actualizar: piscinas.actualizar,
+    recortables: [muro, cal, lava, piscinas.solarium],
     amarres: [[1, 30, -26], [0, -40, -24]],
     enSeco: [],
   };

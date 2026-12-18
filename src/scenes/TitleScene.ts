@@ -135,7 +135,7 @@ export class TitleScene extends Phaser.Scene {
     this.cameras.main.fadeOut(300);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       if (partida.pueblo && PUEBLOS[partida.pueblo]?.isla === partida.islaActual) {
-        this.scene.start('Puerto', { pueblo: partida.pueblo });
+        this.scene.start('Puerto', { pueblo: partida.pueblo, escala: partida.escala });
         return;
       }
       this.scene.launch('UI');

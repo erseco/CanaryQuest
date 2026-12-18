@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GOLFO } from '../src/data/dialogos';
+import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta } from '../src/puerto/sitios/maceta-plano';
 import { cotaGolfo } from '../src/puerto/sitios/escarpe';
 import { PUEBLOS } from '../src/data/pueblos';
 import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
@@ -69,6 +70,47 @@ describe('Las Puntas y el embarcadero', () => {
           if (!pisa(x, z)) throw new Error(`Tramo fuera del sendero en (${x}, ${z})`);
         }
         origen = p;
+      }
+    }
+  });
+});
+
+describe('La Maceta', () => {
+  it('tiene entrada propia dentro de La Frontera y una ruta de vuelta a Las Puntas', () => {
+    const { rincones } = PUEBLOS.frontera;
+    const acceso = rincones.find(r => r.acceso === 'la-maceta')!;
+    expect(acceso.nombre).toBe(GOLFO.maceta);
+    expect(pisa(acceso.x, acceso.z)).toBe(true);
+    for (const r of rincones.filter(r => r.x < -70)) {
+      expect(rutaPuerto(acceso, r, 'frontera').at(-1)).toEqual(r);
+    }
+    const hotel = inicio('frontera');
+    expect(rutaPuerto(acceso, hotel, 'frontera').at(-1)).toEqual(hotel);
+  });
+
+  it('los tres vasos dejan paso por la Y y bloquean todos sus bordes', () => {
+    expect(CHARCOS).toHaveLength(3);
+    for (const vaso of CHARCOS) {
+      vaso.forEach(([x, z], i) => {
+        const [u, v] = vaso[(i + 1) % vaso.length];
+        for (let j = 0; j < 20; j++) {
+          const a = x + (u - x) * j / 20, b = z + (v - z) * j / 20;
+          if (pisa(a, b) || rebajarMaceta(a, b, 0) > -0.5) throw new Error(`Borde de vaso en ${a}, ${b}`);
+        }
+      });
+    }
+    for (const [x, z] of [[-80, 3], [-82, 3.2], [-79.6, 7.94]]) expect(pisa(x, z)).toBe(true);
+    for (const [x, z] of [[-80, 1], [-86, 5], [-80, 6], [-80, 11.5]]) expect(pisa(x, z)).toBe(false);
+  });
+
+  it('la bajada enlaza el aparcamiento con el rellano y los peldaños de la orilla', () => {
+    expect(alto(-72.7, 11)).toBeCloseTo(PASEO);
+    expect(alto(-72.7, 3.4)).toBeCloseTo(DESCANSO);
+    expect(alto(-75, 4.6)).toBeCloseTo(ORILLA);
+    for (const [x, z0, z1] of [[-72.7, 3.4, 11], [-75, 3.4, 4.6]]) {
+      for (let z = z0; z < z1; z += 0.1) {
+        expect(pisa(x, z)).toBe(true);
+        expect(Math.abs(alto(x, z) - alto(x, z + 0.1))).toBeLessThan(0.05);
       }
     }
   });

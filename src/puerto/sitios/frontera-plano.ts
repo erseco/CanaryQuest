@@ -1,4 +1,5 @@
 import type { Suelo } from '../../data/pueblos';
+import { SUELOS_MACETA, VALLAS_MACETA } from './maceta-plano';
 
 /** Costa de El Golfo abatida sobre el eje X. Hacia la derecha se llega al
  * nordeste (Las Puntas). El Atlántico está al noroeste, hacia −Z. */
@@ -13,17 +14,15 @@ export const MUELLE: Suelo[] = [
   { r: [83.5, 0.2, 85.4, 10.7], y: 0.4 }, // paso por estribor
   { r: [77.1, -0.8, 85.4, 1.3], y: 0.4 }, // antiguo embarcadero
 ];
-export const SUELOS: Suelo[] = [
-  { r: [-86, -1, 44, 5], y: 0.4 },
-  { r: [-86, -3, -62, 8.5], y: 0.4 },
+export const PLAZAS: Suelo[] = [
+  { r: [-56, -1, 44, 5], y: 0.4 },
   { r: [-62, 2.5, -54, 7.5], y: 0.4 },
   { r: [43.8, -2, 60, 5], y: 0.4 },
   ...MUELLE,
 ];
+export const SUELOS: Suelo[] = [...SUELOS_MACETA, ...PLAZAS];
 export const VALLAS: Suelo['r'][] = [
-  [-85.3, 5, -76.7, 8.4],
-  [-74.3, 4.2, -65.7, 8],
-  [-81.9, -2.1, -78.1, 1.3], // quiosco
+  ...VALLAS_MACETA,
   [24.7, 0, 27.9, 1.4], // marquesina
   [47, 1, 53, 4.5], // ermita de San Juan Bautista
   [77.1, 1.36, 83.44, 9.76], // hotel

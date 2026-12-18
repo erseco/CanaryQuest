@@ -22,7 +22,12 @@ export function abrirLugares(): HTMLDialogElement {
     ${grupos
       .map(
         ({ isla, pueblos }) => `<section><h3>${isla.nombre}</h3><div>${pueblos
-          .map((p) => `<button data-pueblo="${p}">${PUEBLOS[p].nombre}<small>${PUEBLOS[p].municipio}</small></button>`)
+          .flatMap(p => {
+            const lugar = PUEBLOS[p];
+            const boton = (nombre: string, escala = '') =>
+              `<button data-pueblo="${p}" data-escala="${escala}">${nombre}<small>${lugar.municipio}</small></button>`;
+            return [boton(lugar.nombre), ...lugar.rincones.filter(r => r.acceso).map(r => boton(r.nombre, r.acceso))];
+          })
           .join('')}</div></section>`,
       )
       .join('')}`;
@@ -32,7 +37,7 @@ export function abrirLugares(): HTMLDialogElement {
     const pueblo = boton?.dataset.pueblo;
     if (!pueblo) return;
     ventana.close();
-    irA('Puerto', { pueblo });
+    irA('Puerto', { pueblo, escala: boton?.dataset.escala || undefined });
   });
   // Las teclas no deben llegar al juego mientras se elige.
   ventana.addEventListener('keydown', (e) => e.stopPropagation());

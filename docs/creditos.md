@@ -918,3 +918,20 @@ adaptaron a la marcha. El pescante se representa en su época de uso.
 - Referencias visuales de las ensenadas en [Google Maps](https://www.google.com/maps/@27.79722,-17.99228,190m/data=!3m1!1e3)
   y de la [aproximación por el istmo en Street View, julio de 2012](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7969791,-17.991774&heading=299&pitch=2).
   No se incorporan imágenes ni modelos de Google al juego.
+
+### Piscinas de La Maceta
+
+Las tres plantas de los charcos, la Y que los separa, los escalones, los
+efectos de agua, el Roque del Dragón, el cañizo, la señal y los vehículos
+son diseños originales (GPL-3.0). La distribución se interpreta a escala
+del juego. Ni las profundidades ni el oleaje son indicaciones para bañarse.
+
+- [Turismo de La Frontera](https://lafronteraturismo.com/la-maceta) y
+  [Geoparque de El Hierro](https://geoparqueelhierro.com/rutas/).
+- Disposición general consultada en [Google Maps](https://www.google.com/maps/@27.78656,-18.00869,190m/data=!3m1!1e3)
+  y en cartografía de OpenStreetMap a través de Mapcarta
+  ([vaso grande](https://mapcarta.com/es/W149265408), [sureste](https://mapcarta.com/es/W1234106181)
+  y [suroeste](https://mapcarta.com/es/W1234106182)).
+- Referencias visuales del [paseo alto en Street View, junio de 2025](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7864538,-18.0080442&heading=319&pitch=0)
+  y del [panorama de Julio Martínez Cano a pie de piscina, marzo de 2014](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7866219,-18.0084439&heading=253&pitch=-8).
+  Solo se consultaron las imágenes para observar el entorno.

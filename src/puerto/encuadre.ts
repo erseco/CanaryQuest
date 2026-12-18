@@ -25,7 +25,11 @@ export function seguirPaseo(
   // Desde el dique se levanta la mirada hacia las laderas de La Restinga.
   const dique = plano.sitio === 'restinga' ? 0.114 * T.MathUtils.smoothstep(centro.z, 7, 26) * Math.max(0, frente) : 0;
   const base = Math.min(0.7, (plano.cuesta ? cuesta : calle) - dique + 0.41 * Math.max(0, -frente));
-  let inclinacion = base;
+  // En La Maceta se mira por encima del paseo alto. El encuadre se
+  // inclina durante la bajada hasta poder distinguir la Y de los vasos.
+  let inclinacion = plano.sitio === 'frontera'
+    ? T.MathUtils.lerp(base, 1.14, T.MathUtils.smoothstep(-centro.x, 61, 77)
+      * (1 - 0.62 * T.MathUtils.smoothstep(distancia, 29, 58))) : base;
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {

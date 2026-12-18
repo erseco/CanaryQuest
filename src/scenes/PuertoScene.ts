@@ -18,11 +18,15 @@ export class PuertoScene extends Phaser.Scene {
     super('Puerto');
   }
 
-  async create(datos: { entrada?: Punto; pueblo?: Pueblo; llegada?: PuntoPuerto }): Promise<void> {
+  async create(datos: { entrada?: Punto; pueblo?: Pueblo; escala?: string; llegada?: PuntoPuerto }): Promise<void> {
     const qm = this.registry.get('quest-manager') as QuestManager;
     const pueblo = datos.pueblo ?? 'mogan';
     const { isla: islaId, poi } = PUEBLOS[pueblo];
     const partida = this.registry.get('partida') as Partida;
+    const acceso = datos.escala ? PUEBLOS[pueblo].rincones.find(r => r.acceso === datos.escala) : undefined;
+    const llegada = datos.llegada ?? acceso;
+    if (acceso && !datos.llegada) partida.escala = acceso.acceso;
+    else delete partida.escala;
     partida.pueblo = pueblo;
     partida.islaActual = islaId;
     this.game.events.emit('guardar-partida');
@@ -86,7 +90,7 @@ export class PuertoScene extends Phaser.Scene {
           }
           this.scene.restart({ pueblo: destino, llegada: porMar ? muelle(destino) : camino(destino) });
         },
-        datos.llegada,
+        llegada,
         seguirRastro,
         (evento, carga) => this.game.events.emit(evento, carga),
         false,

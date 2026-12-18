@@ -117,6 +117,8 @@ function casa(
 /** Lugar del pueblo al que se puede pasear y que se describe al llegar. */
 export interface Rincon {
   nombre: string;
+  /** Entrada alternativa desde Lugares. Identificador estable en partidas v1. */
+  acceso?: string;
   /** Muestra un cartel interactivo en la maqueta. */
   cartel?: boolean;
   x: number;
@@ -580,7 +582,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     casas: [],
     inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
-      { nombre: GOLFO.maceta, x: -80, z: 3, vista: 2.9, texto: GOLFO.agua },
+      { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: -0.42, texto: GOLFO.sombra },
+      { nombre: GOLFO.maceta, acceso: 'la-maceta', x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
+      { nombre: GOLFO.terrazas, x: -78, z: 12.35, vista: 0.47, texto: GOLFO.vistaPiscinas },
+      { nombre: GOLFO.dragon, x: -74.85, z: -0.74, vista: -0.37, texto: GOLFO.cresta },
       { nombre: 'Mirador Punta del Pozo', x: -58, z: 5, texto: 'Un saliente de lava sobre el mar. Desde aquí se ve la costa hasta Las Puntas y, al fondo, los Roques de Salmor.' },
       { nombre: GOLFO.paseo, x: 0, z: 3, texto: GOLFO.basalto },
       { nombre: 'Plaza de Las Puntas', x: 30, z: 1, texto: 'El corazón del barrio costero, con casas encaladas y la parada de la guagua que recorre el Golfo.' },

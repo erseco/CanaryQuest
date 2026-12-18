@@ -1,10 +1,10 @@
 import * as T from 'three';
 import { NIVEL_MAR } from '../oleaje';
-import { BAJA, pulsoCaleta, type Punto } from './caleta-plano';
+import { pulsoMar, type Punto } from './vasos-plano';
 
 /** Desborde escénico en un tramo del pretil. Primero asciende por el lado
  * del mar. Cuando alcanza el borde se abre en abanico y cae a la plataforma. */
-export function pleamar(escena: T.Group, a: Punto, b: Punto) {
+export function pleamar(escena: T.Group, a: Punto, b: Punto, borde = 0.1) {
   const tramo = new T.Group();
   tramo.name = 'Pleamar';
   tramo.position.set((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2);
@@ -32,20 +32,20 @@ export function pleamar(escena: T.Group, a: Punto, b: Punto) {
   tramo.add(sabana, spray);
   tramo.visible = false;
   return (t: number, reducir: boolean, distancia: number) => {
-    const fuerza = pulsoCaleta(t);
+    const fuerza = pulsoMar(t);
     tramo.visible = !reducir && distancia < 38 && fuerza > 0.01;
     if (!tramo.visible) return;
     agua.opacity = 0.83 * Math.min(1, fuerza * 3);
-    const cima = NIVEL_MAR + 1.99 * fuerza;
+    const cima = NIVEL_MAR + (1.89 + borde) * fuerza;
     for (let i = 0; i <= celdas; i++) {
       const lado = i / celdas - 0.5;
       const filo = cima - fuerza * (3.53 * lado ** 2 + 0.115 * Math.sin(2.4 * i + t * 7.6));
-      const salto = Math.max(0, filo - BAJA - 0.23);
+      const salto = Math.max(0, filo - borde - 0.23);
       for (let j = 0; j <= filas; j++) {
         const f = j / filas;
         const x = lado * ancho * (0.77 + 0.22 * f) + 0.02 * Math.sin(i + f * 7 + t * 3);
         const y = f < 0.5 ? T.MathUtils.lerp(NIVEL_MAR - 0.09, filo, 4 * f * f)
-          : T.MathUtils.lerp(filo, Math.min(filo, BAJA - 0.015), (f * 2 - 1) ** 2);
+          : T.MathUtils.lerp(filo, Math.min(filo, borde - 0.015), (f * 2 - 1) ** 2);
         const z = f < 0.5 ? 0.19 + 1.083 * (1 - 2 * f) : 0.19 - (2 * f - 1) * 1.32 * salto;
         const n = j * (celdas + 1) + i;
         posicion.setXYZ(n, x, y, z);
@@ -55,7 +55,7 @@ export function pleamar(escena: T.Group, a: Punto, b: Punto) {
       }
     }
     posicion.needsUpdate = colores.needsUpdate = true;
-    const suficiente = T.MathUtils.clamp((cima - BAJA) * 1.3, 0, 1);
+    const suficiente = T.MathUtils.clamp((cima - borde) * 1.3, 0, 1);
     spray.visible = suficiente > 0;
     brisa.opacity = suficiente;
     if (!spray.visible) return;

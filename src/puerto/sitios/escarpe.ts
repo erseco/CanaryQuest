@@ -2,12 +2,13 @@ import * as T from 'three';
 import type { Taller } from '../maqueta';
 import { pintarOceano } from '../horizonte';
 import { terreno } from './terreno';
+import { rebajarMaceta } from './maceta-plano';
 
 /** Altura natural antes de encajar el sendero. Dos ensenadas flanquean el
  * antiguo embarcadero. Los salientes cortos son coladas, no playas de arena. */
 export function cotaGolfo(x: number, z: number) {
   const diente = 0.75 * Math.sin(2.4 * x) + 1.1 * Math.sin(x * 0.93);
-  const orilla = x > 89 ? 16 + 4 * Math.sin(0.65 * x)
+  const orilla = x < -62 ? 7 + 4 * Math.sin(x * 0.31) : x > 89 ? 16 + 4 * Math.sin(0.65 * x)
     : x > 54 ? Math.min(20, 0.93 * (x - 55)) : 0.25 + 2.4 * Math.sin(0.3 * x);
   const borde = z - orilla - diente;
   const colada = 0.31 * Math.sin(0.84 * x + 0.37 * z) + 0.19 * Math.cos(1.63 * z - 0.8 * x);
@@ -27,7 +28,7 @@ export function armarGolfo(t: Taller) {
         ? new T.Color(colada < -0.5 ? '#806360' : colada > 0.5 ? '#69715a' : '#66545a')
         : new T.Color(colada < -0.5 ? '#664d48' : colada > 0.5 ? '#4d4448' : '#474048');
       return color.multiplyScalar((0.79 + 0.43 * azar()) * (y < -0.2 ? 0.67 : 1));
-    });
+    }, rebajarMaceta);
 
   // Bolos y crestas de lava oscura a los lados del muelle. Bajo la casa,
   // un espolón estrecho que asoma por ambos extremos.
@@ -44,7 +45,7 @@ export function armarGolfo(t: Taller) {
   }
   for (let i = 0; i < 470; i++) {
     const x = -102 + 212 * azar(), z = -9 + 24 * azar(), y = altura(x, z);
-    if (y < -2.35 || y > -0.12) continue;
+    if (y < -2.35 || y > -0.12 || (x > -91 && x < -68 && z > -5 && z < 12)) continue;
     const r = 0.43 + 1.05 * azar();
     roca(x, y - 0.07, z, r, 0.39 + 0.36 * azar(), 0.85 * r);
   }

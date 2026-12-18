@@ -31,7 +31,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { GOLFO, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -454,6 +454,27 @@ export async function abrirPuerto(
   const nombre = root.querySelector('h1')!,
     selector = root.querySelector('select')!;
   const pos = jugador.position;
+  const accesos = barrio.rincones.filter(r => r.acceso);
+  let zona = barrio.nombre;
+  function situarViajero() {
+    if (!litoral || escaparate) return;
+    const sitio = pos.x <= -62 ? GOLFO.maceta : pos.x >= 63 ? GOLFO.hotel
+      : pos.x >= 18 ? GOLFO.aPuntas : GOLFO.paseo;
+    if (sitio !== zona) {
+      nombre.textContent = zona = sitio;
+      canvas.setAttribute('aria-label', zona);
+      refrescar();
+    }
+    // Guardar un extremo al alcanzarlo, sin guardar coordenadas intermedias
+    // de la rampa ni cambiar de punto al girar la cámara sobre el sendero.
+    if (!datosPartida || !barrio.inicio) return;
+    const junto = (p: PuntoPuerto) => Math.hypot(pos.x - p.x, pos.z - p.z) < 1.75;
+    const escala = accesos.find(junto)?.acceso;
+    if ((!escala && !junto(barrio.inicio)) || datosPartida.partida.escala === escala) return;
+    if (escala) datosPartida.partida.escala = escala;
+    else delete datosPartida.partida.escala;
+    datosPartida.guardar();
+  }
   const lugares: { nombre: string; punto: PuntoPuerto; activar: () => void; gesto: Gesto }[] = [];
   let anguloCalle = angulo,
     distanciaCalle = distancia;
@@ -821,7 +842,7 @@ export async function abrirPuerto(
         : personaje
           ? personaje.encargo
           : enBosque ? SILBO.titulo : enValle ? QUESERIA.titulo : plano.sitio
-            ? barrio.nombre
+            ? zona
             : guia.muelle;
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
@@ -833,7 +854,8 @@ export async function abrirPuerto(
             ? objetivo()
             : barrio.casas.length
               ? guia.explorar
-              : guia.recorrer);
+              : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel ? GOLFO.salida : GOLFO.travesia
+                : guia.recorrer);
     accion.textContent = dialogo.length
       ? dialogo.length === 1
         ? t.cerrar
@@ -1300,6 +1322,7 @@ export async function abrirPuerto(
         activar();
       }
     }
+    if (!casaActual) situarViajero();
     if (antes !== cercano()) refrescar();
     // Desplazamiento efectivo tras la colisión: solo cuenta lo que realmente se avanzó.
     const desplazado = antesCasa === casaActual ? Math.hypot(pos.x - x0, pos.z - z0) : 0;
