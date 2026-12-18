@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { PUEBLOS, type Pueblo } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
-import { PORTADA as t } from '../data/dialogos';
+import { GUARDADO, PORTADA as t } from '../data/dialogos';
 import { Musica } from '../sistemas/Musica';
 import { iniciarOrquestador } from '../sistemas/Orquestador';
 import { LUGARES } from '../data/dialogos';
@@ -77,7 +77,7 @@ export class TitleScene extends Phaser.Scene {
     this.botones = [...portada.querySelectorAll<HTMLButtonElement>('nav button')];
     if (guardada) {
       const visita = document.createElement('small');
-      visita.textContent = ' ' + ultimaVisita(guardada);
+      visita.textContent = ' ' + ultimaVisita(guardada) + (SaveManager.temporal() ? ' · ' + GUARDADO.etiqueta : '');
       this.botones[0].append(visita);
     }
     this.botones.forEach((b, i) => {

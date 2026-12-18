@@ -142,7 +142,7 @@ export async function abrirPuerto(
     <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
-  const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
+  const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar);
   root.prepend(renderer.domElement);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', barrio.nombre);

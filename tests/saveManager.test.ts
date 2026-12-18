@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { RELOJ } from '../src/sistemas/Reloj';
@@ -22,6 +22,55 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('mantiene una copia independiente al agotarse el espacio y reintenta la última escritura', () => {
+    const p = SaveManager.nueva();
+    SaveManager.guardar(p);
+    const lleno = () => { throw new Error('Sin espacio'); };
+    const persistente = localStorage;
+    vi.stubGlobal('localStorage', { getItem: persistente.getItem, setItem: lleno, removeItem: lleno });
+    try {
+      p.inventario.push('postal-de-puntagrande');
+      SaveManager.guardar(p);
+      p.inventario.push('reloj-de-los-vencejos');
+      expect(SaveManager.temporal()).toBe(true);
+      expect(SaveManager.borrar()).toBe(false);
+      expect(SaveManager.cargar()?.inventario).toEqual(['postal-de-puntagrande']);
+      SaveManager.guardar(p);
+      expect(SaveManager.cargar()?.inventario).toEqual(p.inventario);
+    } finally {
+      vi.unstubAllGlobals();
+      SaveManager.guardar(p);
+    }
+    expect(SaveManager.temporal()).toBe(false);
+    expect(JSON.parse(localStorage.getItem('canaryquest-partida')!)).toEqual(p);
+    expect(SaveManager.cargar()).toEqual({ ...p, sellos: [...PIEZAS] });
+  });
+
+  it('no sobrescribe una partida anterior que no se pudo leer al arrancar', () => {
+    const guardada = SaveManager.nueva();
+    guardada.inventario.push('reloj-de-los-vencejos');
+    SaveManager.guardar(guardada);
+    const inicio = SaveManager.nueva();
+    vi.stubGlobal('localStorage', undefined);
+    try {
+      expect(SaveManager.cargar()).toBeNull();
+      SaveManager.guardar(inicio);
+      expect(SaveManager.cargar()).toEqual(inicio);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    try {
+      SaveManager.guardar(inicio);
+      expect(SaveManager.temporal()).toBe(true);
+      expect(SaveManager.borrar()).toBe(false);
+      expect(JSON.parse(localStorage.getItem('canaryquest-partida')!)).toEqual(guardada);
+      expect(SaveManager.cargar()).toEqual(inicio);
+    } finally {
+      localStorage.clear();
+      SaveManager.borrar();
+    }
+  });
+
   it('recuerda la carga sin dar por terminada la mudada al recoger el tercer cesto', () => {
     const partida = { ...SaveManager.nueva(), pueblo: 'el-tamaduste', islaActual: 'el-hierro', callaos: 2 };
     for (const mudada of [1, 2, 3, 0, '1', -1, 4, 1.53, null, undefined]) {

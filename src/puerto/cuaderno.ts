@@ -1,6 +1,6 @@
-import { CUADERNO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
-import type { Partida } from '../sistemas/SaveManager';
+import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { estampa } from './tubo/lamina';
 import { RELOJ } from '../sistemas/Reloj';
@@ -13,7 +13,7 @@ export function nombreObjeto(id: string) {
     ?? id.replaceAll('-', ' ');
 }
 
-export function crearCuaderno(partida: Partida) {
+export function crearCuaderno(partida: Partida, reintentar: () => void) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -42,6 +42,21 @@ export function crearCuaderno(partida: Partida) {
     abrir(tipo: 'inventario' | 'misiones') {
       titulo.textContent = CUADERNO[tipo];
       contenido.replaceChildren();
+      if (SaveManager.temporal()) {
+        const aviso = document.createElement('p');
+        aviso.className = 'guardado-pendiente';
+        const texto = document.createElement('span'), boton = document.createElement('button');
+        texto.setAttribute('role', 'status');
+        texto.textContent = GUARDADO.temporal;
+        boton.textContent = GUARDADO.reintentar;
+        boton.onclick = () => {
+          reintentar();
+          boton.hidden = !SaveManager.temporal();
+          texto.textContent = boton.hidden ? GUARDADO.recuperado : GUARDADO.breve;
+        };
+        aviso.append(texto, boton);
+        contenido.append(aviso);
+      }
       if (tipo === 'inventario') {
         if (partida.inventario.includes(RELOJ)) {
           const figura = document.createElement('figure');

@@ -202,6 +202,11 @@
   sobre el botón con foco. Se probaron 20 cancelaciones en La Maceta con
   la postal y una misión iniciada, la vuelta a la partida y un reinicio
   sin heredar las misiones. Con movimiento reducido no gira la cámara.
+- Con el almacenamiento bloqueado o lleno se puede jugar en esta pestaña.
+  El inventario permite volver a guardar. Se probó el regreso al título
+  sin recargar, con una postal y una misión iniciada, y la recuperación
+  del guardado al volver a disponer de espacio. También se conserva una
+  partida en disco si no se pudo leer al iniciar el juego.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos

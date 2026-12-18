@@ -83,7 +83,13 @@ evento `shutdown` (si no, los listeners se duplican al reentrar).
   misiones, inventario, corazones).
 - `registry.get('vida')` / `'vida-max'`: en medios corazones, gestionado por UIScene.
 - `registry.get('quest-manager')`: instancia única del QuestManager.
-- Autosave: en cada cambio de escena y cada avance de misión (Orquestador).
+- Orquestador guarda en cada cambio de escena y cada avance de misión.
+  Si el almacenamiento está bloqueado o lleno, `casilla` mantiene en memoria
+  una copia de la última escritura y vuelve a intentar persistirla al guardar.
+  El evento `estado-guardado` con `{ temporal: boolean }` anuncia los cambios
+  entre ambos estados. Cuando el acceso inicial falló y al recuperarlo hay
+  otra partida en disco, esa partida queda intacta. Volver a la portada
+  desde la pausa mantiene la pestaña y los oyentes del juego.
 
 ## Colisiones de islas (el "híbrido")
 

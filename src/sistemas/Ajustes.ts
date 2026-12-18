@@ -1,4 +1,6 @@
-const CLAVE = 'canaryquest-ajustes';
+import { casilla } from './almacen';
+
+const datos = casilla('canaryquest-ajustes');
 
 /** Preferencias del jugador (independientes de la partida). Volúmenes en 0..1. */
 export interface Ajustes {
@@ -16,7 +18,7 @@ const nivel = (v: unknown, defecto: number): number =>
 export const AjustesStore = {
   cargar(): Ajustes {
     try {
-      const dato = JSON.parse(localStorage.getItem(CLAVE) ?? '{}') as Partial<Ajustes>;
+      const dato = JSON.parse(datos.leer() ?? '{}') as Partial<Ajustes>;
       return { volumen: nivel(dato.volumen, DEFECTO.volumen), musica: nivel(dato.musica, DEFECTO.musica) };
     } catch {
       return { ...DEFECTO };
@@ -24,6 +26,6 @@ export const AjustesStore = {
   },
 
   guardar(ajustes: Ajustes): void {
-    localStorage.setItem(CLAVE, JSON.stringify(ajustes));
+    datos.guardar(JSON.stringify(ajustes));
   },
 };

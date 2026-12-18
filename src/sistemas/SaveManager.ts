@@ -1,3 +1,4 @@
+import { casilla } from './almacen';
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
 import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
@@ -59,7 +60,7 @@ export interface Partida {
   corazones: number;
 }
 
-const CLAVE = 'canaryquest-partida';
+const datos = casilla('canaryquest-partida');
 
 function esPartidaValida(dato: unknown): dato is Partida {
   if (typeof dato !== 'object' || dato === null) return false;
@@ -90,7 +91,7 @@ export const SaveManager = {
 
   cargar(): Partida | null {
     try {
-      const crudo = localStorage.getItem(CLAVE);
+      const crudo = datos.leer();
       if (crudo === null) return null;
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
@@ -181,10 +182,9 @@ export const SaveManager = {
   },
 
   guardar(partida: Partida): void {
-    localStorage.setItem(CLAVE, JSON.stringify(partida));
+    datos.guardar(JSON.stringify(partida));
   },
 
-  borrar(): void {
-    localStorage.removeItem(CLAVE);
-  },
+  borrar: datos.borrar,
+  temporal: datos.temporal,
 };

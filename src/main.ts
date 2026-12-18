@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { CartaScene } from './scenes/CartaScene';
 import { VisitaScene } from './scenes/VisitaScene';
+import { avisarGuardado } from './avisoGuardado';
 import { PuertoScene } from './scenes/PuertoScene';
 import { BootScene } from './scenes/BootScene';
 import { PreloadScene } from './scenes/PreloadScene';
@@ -30,6 +31,7 @@ declare global {
   }
 }
 window.game = game;
+game.events.on('estado-guardado', avisarGuardado);
 
 // Menú para saltar entre localizaciones: en desarrollo, o con ?debug=1 en el juego publicado.
 if (import.meta.env.DEV || new URLSearchParams(location.search).get('debug') === '1')

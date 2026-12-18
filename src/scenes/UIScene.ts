@@ -7,8 +7,7 @@ import type { QuestManager } from '../sistemas/QuestManager';
 import type { PausaScene } from './PausaScene';
 import { MISIONES } from '../data/misiones';
 import type { Partida } from '../sistemas/SaveManager';
-
-const CLAVE_MUTE = 'canaryquest-mute';
+import { Musica } from '../sistemas/Musica';
 
 /**
  * Overlay permanente tras el título: corazones, misión activa,
@@ -234,12 +233,10 @@ export class UIScene extends Phaser.Scene {
   }
 
   private crearBotonMute(): void {
-    let silencio = localStorage.getItem(CLAVE_MUTE) === '1';
+    let silencio = Musica.silenciada();
     this.game.sound.mute = silencio;
     const g = this.botonSuperior(30, () => {
-      silencio = !silencio;
-      this.game.sound.mute = silencio;
-      localStorage.setItem(CLAVE_MUTE, silencio ? '1' : '0');
+      silencio = Musica.alternarMute(this.game);
       pintar();
     });
     function pintar() {

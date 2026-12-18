@@ -27,10 +27,15 @@ export function iniciarOrquestador(game: Phaser.Game): void {
   }
   const qm = new QuestManager(actual.misiones);
 
+  let temporal = false;
   const guardar = (): void => {
     const p = partida();
     p.misiones = qm.exportar();
     SaveManager.guardar(p);
+    if (temporal !== SaveManager.temporal()) {
+      temporal = SaveManager.temporal();
+      game.events.emit('estado-guardado', { temporal });
+    }
   };
 
   const avanzar = (evento: EventoJuego, permanente = false): void => {

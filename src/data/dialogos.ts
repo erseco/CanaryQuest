@@ -1354,6 +1354,18 @@ export const TUBO = {
   ir: 'Al lagartario',
 };
 
+export const GUARDADO = {
+  temporal: 'No se pudo guardar en el dispositivo. Si cierras o recargas esta pestaña, perderás los últimos avances.',
+  breve: 'Solo en esta pestaña. No cierres ni recargues el juego.',
+  etiqueta: 'Solo en esta pestaña',
+  guardado: 'Partida guardada. Al continuar volverás a esta isla.',
+  recuperado: 'Ya se han guardado tus avances en este dispositivo.',
+  sinBorrar: 'No se pudo borrar el guardado. La partida sigue abierta.',
+  salir: '¿Volver al título?',
+  confirmar: 'Volver al título',
+  reintentar: 'Volver a guardar',
+};
+
 export const LLEGADA = {
   viaje: 'Viajando a',
   mapa: 'Ir al mapa',

@@ -1,6 +1,6 @@
 import { CURSOR } from '../cursores';
 import Phaser from 'phaser';
-import { AYUDA } from '../data/dialogos';
+import { AYUDA, GUARDADO } from '../data/dialogos';
 import { AjustesStore } from '../sistemas/Ajustes';
 import { Musica } from '../sistemas/Musica';
 import { SaveManager } from '../sistemas/SaveManager';
@@ -73,12 +73,13 @@ export class PausaScene extends Phaser.Scene {
     for (const e of this.elementos) e.destroy();
     this.elementos = [];
     this.botones = [];
-    this.mensaje.setText('');
+    this.mensaje.setText('').setColor('#7ee787');
     const volver: Opcion = { texto: () => 'Volver', elegir: () => this.mostrar('principal') };
 
     switch (pantalla) {
       case 'principal':
         this.titulo('PAUSA');
+        if (SaveManager.temporal()) this.mensaje.setColor('#ffdb85').setText(GUARDADO.breve);
         this.lista([
           { texto: () => 'Continuar', elegir: () => this.cerrar() },
           { texto: () => 'Guardar partida', elegir: () => this.guardar() },
@@ -146,21 +147,25 @@ export class PausaScene extends Phaser.Scene {
           {
             texto: () => 'Sí, borrar y reiniciar',
             elegir: () => {
-              SaveManager.borrar();
-              window.location.reload();
+              if (SaveManager.borrar()) window.location.reload();
+              else this.mensaje.setColor('#ffdb85').setText(GUARDADO.sinBorrar);
             },
           },
         ]);
         break;
       case 'salir':
-        this.titulo('¿Volver al título? (se guarda la partida)');
+        this.titulo(GUARDADO.salir);
+        if (SaveManager.temporal()) this.mensaje.setColor('#ffdb85').setText(GUARDADO.breve);
         this.lista([
           { texto: () => 'No', elegir: () => this.mostrar('principal') },
           {
-            texto: () => 'Sí, guardar y salir',
+            texto: () => GUARDADO.confirmar,
             elegir: () => {
               this.game.events.emit('guardar-partida');
-              window.location.reload();
+              // Recargar perdería la única copia si el navegador no puede escribir.
+              for (const clave of this.pausadas) this.scene.stop(clave);
+              this.scene.stop('UI');
+              this.scene.start('Title');
             },
           },
         ]);
@@ -217,8 +222,12 @@ export class PausaScene extends Phaser.Scene {
 
   private guardar(): void {
     this.game.events.emit('guardar-partida');
+    if (SaveManager.temporal()) {
+      this.mensaje.setColor('#ffdb85').setText(GUARDADO.breve);
+      return;
+    }
     this.sound.play('sfx-achievement', { volume: 0.5 });
-    this.mensaje.setText('✔ Partida guardada. Al continuar volverás a esta isla.');
+    this.mensaje.setColor('#7ee787').setText(GUARDADO.guardado);
   }
 
   private cerrar(): void {

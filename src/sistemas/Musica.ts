@@ -1,20 +1,22 @@
 import Phaser from 'phaser';
 import { AjustesStore } from './Ajustes';
+import { casilla } from './almacen';
 
-const CLAVE_MUTE = 'canaryquest-mute';
+const silencio = casilla('canaryquest-mute');
 
 /**
  * Música de fondo compartida entre escenas: una sola pista sonando,
  * cambio con parada de la anterior, y botón de mute persistente.
  */
 export const Musica = {
+  silenciada: () => silencio.leer() === '1',
   reproducir(escena: Phaser.Scene, clave: string): void {
     const sonando = escena.registry.get('musica-actual') as
       | Phaser.Sound.BaseSound
       | undefined;
     if (sonando?.key === clave && sonando.isPlaying) return;
     sonando?.stop();
-    escena.game.sound.mute = localStorage.getItem(CLAVE_MUTE) === '1';
+    escena.game.sound.mute = silencio.leer() === '1';
     const ajustes = AjustesStore.cargar();
     escena.game.sound.volume = ajustes.volumen;
     const pista = escena.game.sound.add(clave, { loop: true, volume: ajustes.musica });
@@ -39,12 +41,12 @@ export const Musica = {
   alternarMute(game: Phaser.Game): boolean {
     const nuevo = !game.sound.mute;
     game.sound.mute = nuevo;
-    localStorage.setItem(CLAVE_MUTE, nuevo ? '1' : '0');
+    silencio.guardar(nuevo ? '1' : '0');
     return nuevo;
   },
 
   crearBotonMute(escena: Phaser.Scene): void {
-    const muted = localStorage.getItem(CLAVE_MUTE) === '1';
+    const muted = silencio.leer() === '1';
     const boton = escena.add
       .text(escena.scale.width - 12, 12, muted ? '🔇' : '🔊', { fontSize: '26px' })
       .setOrigin(1, 0)
