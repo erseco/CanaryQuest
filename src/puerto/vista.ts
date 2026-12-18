@@ -3,6 +3,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
+import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import { reunirCabras } from './rebano';
 import {
@@ -99,7 +100,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="accion"></button></article>
-    <div class="camara"><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
+    <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida);
   if (cuaderno) document.body.append(cuaderno.dialogo);
@@ -403,7 +404,9 @@ export async function abrirPuerto(
   // caminar y fase que solo avanza cuando el viajero se desplaza de verdad.
   let velocidad = 0,
     pesoCaminar = 0,
-    faseCaminar = 0;
+    faseCaminar = 0,
+    inclinacionGiro = 0,
+    correr = false;
   // Resolución dinámica con histéresis (desactivada por defecto): baja o sube el
   // pixel ratio un escalón tras N fotogramas seguidos fuera del presupuesto.
   let ratioActual = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio),
@@ -513,6 +516,8 @@ export async function abrirPuerto(
     selector.hidden = true;
     root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!.hidden = true;
     pos.set(0, 0, 2.25);
+    jugador.rotation.y = Math.PI;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
     nombre.textContent = c.nombre;
     teclas.clear();
     ruta = [];
@@ -535,6 +540,8 @@ export async function abrirPuerto(
     selector.hidden = false;
     root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!.hidden = false;
     teclas.clear();
+    jugador.rotation.y = 0;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
     pos.set(puntoRetorno.x, alturaPaseo(puntoRetorno.x, puntoRetorno.z, pueblo), puntoRetorno.z);
     nombre.textContent = barrio.nombre;
     accion.focus({ preventScroll: true });
@@ -861,6 +868,10 @@ export async function abrirPuerto(
           else void document.documentElement.requestFullscreen?.();
           break;
         }
+        case 'ritmo':
+          correr = !correr;
+          root.querySelector('[data-accion="ritmo"]')!.setAttribute('aria-pressed', String(correr));
+          break;
         case 'izq':
           giroRincon = undefined;
           angulo -= Math.PI / 8;
@@ -1098,7 +1109,7 @@ export async function abrirPuerto(
   const posicionBarco = barcosVisibles.map((b) => new T.Vector3(cuantizar(b.position.x), cuantizar(b.position.y), cuantizar(b.position.z)));
   const rotacionBarco = barcosVisibles.map((b) => new T.Euler(cuantizar(b.rotation.x), cuantizar(b.rotation.y), cuantizar(b.rotation.z)));
   function frame(ahora: number) {
-    const dt = Math.min(0.06, (ahora - previo) / 1000);
+    const dt = T.MathUtils.clamp((ahora - previo) / 1000, 0, 0.06);
     previo = ahora;
     tiempo += dt;
     medidor.frame(dt);
@@ -1134,7 +1145,9 @@ export async function abrirPuerto(
     // y que empujar contra una pared no reproduzca la animación de andar.
     const x0 = pos.x,
       z0 = pos.z;
-    if (!dialogo.length && !trabajo?.open) {
+    const antesCasa = casaActual;
+    let giroPaso = 0;
+    if (!dialogo.length && !trabajo?.open && !tramo?.abierta && !cuaderno?.dialogo.open) {
       const h = pulsada('KeyD', 'ArrowRight') - pulsada('KeyA', 'ArrowLeft'),
         v = pulsada('KeyS', 'ArrowDown') - pulsada('KeyW', 'ArrowUp');
       const rotar = pulsada('KeyR') - pulsada('KeyQ');
@@ -1149,9 +1162,10 @@ export async function abrirPuerto(
       }
       const libre = (x: number, z: number) =>
         casaActual ? sueloInterior(x, z, casaActual) : transitable(x, z, pueblo);
-      // Velocidad escalar con inercia: acelera y frena sin saltar de 0 a 3.8.
       const intencion = h || v || ruta.length;
-      velocidad = T.MathUtils.damp(velocidad, intencion ? 3.8 : 0, 10, dt);
+      const carrera = correr || pulsada('ShiftLeft', 'ShiftRight');
+      const limite = casaActual ? 2.85 : carrera ? CORRER : ANDAR;
+      velocidad = T.MathUtils.damp(velocidad, intencion ? limite : 0, 15, dt);
       let resto = velocidad * dt;
       // Reparte el paso entre waypoints: al alcanzar uno, la fracción sobrante del
       // paso se aplica hacia el siguiente, sin un fotograma parado.
@@ -1168,19 +1182,26 @@ export async function abrirPuerto(
           }
           break;
         }
-        const paso = Math.min(largo, resto);
+        // La carrera se divide en pasos cortos para no saltarse los bordes de los muros.
+        const paso = Math.min(largo, resto, 0.095);
         const nx = pos.x + (dx / largo) * paso,
           nz = pos.z + (dz / largo) * paso;
-        if (libre(nx, pos.z)) pos.x = nx;
-        if (libre(pos.x, nz)) pos.z = nz;
+        if (libre(nx, nz)) {
+          pos.x = nx;
+          pos.z = nz;
+        } else {
+          if (libre(nx, pos.z)) pos.x = nx;
+          if (libre(pos.x, nz)) pos.z = nz;
+        }
         resto -= paso;
         if (ruta.length && paso >= largo) ruta.shift();
       }
       // Rotación progresiva hacia la dirección de avance por el arco más corto.
-      if (Math.hypot(dx, dz) > 0) {
-        const objetivo = Math.atan2(dx, dz);
-        const diff = Math.atan2(Math.sin(objetivo - jugador.rotation.y), Math.cos(objetivo - jugador.rotation.y));
-        jugador.rotation.y += diff * (1 - Math.exp(-12 * dt));
+      if (pos.x !== x0 || pos.z !== z0) {
+        const destino = Math.atan2(pos.x - x0, pos.z - z0);
+        const nuevo = girar(jugador.rotation.y, destino, dt);
+        giroPaso = T.MathUtils.clamp((nuevo - jugador.rotation.y) / Math.max(dt * 9, 0.001), -1, 1);
+        jugador.rotation.y = nuevo;
       }
       if (alLlegar && !ruta.length) {
         const activar = alLlegar;
@@ -1190,13 +1211,14 @@ export async function abrirPuerto(
     }
     if (antes !== cercano()) refrescar();
     // Desplazamiento efectivo tras la colisión: solo cuenta lo que realmente se avanzó.
-    const desplazado = Math.hypot(pos.x - x0, pos.z - z0);
-    pesoCaminar = T.MathUtils.damp(pesoCaminar, desplazado > 0 ? 1 : 0, 12, dt);
-    faseCaminar += dt * 11 * pesoCaminar;
-    jugador.caminar(faseCaminar, 0.48 * pesoCaminar);
-    pos.y =
-      (casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo)) +
-      Math.abs(Math.sin(faseCaminar)) * 0.055 * pesoCaminar;
+    const desplazado = antesCasa === casaActual ? Math.hypot(pos.x - x0, pos.z - z0) : 0;
+    const paso = pasoViajero(faseCaminar, pesoCaminar, desplazado, dt);
+    faseCaminar = paso.fase;
+    pesoCaminar = paso.peso;
+    inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
+    const reducir = movimientoReducido.matches;
+    jugador.caminar(faseCaminar, 0.48 * pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
+    pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
     marca.position.y = 1.83 + Math.sin(tiempo * 2.4) * 0.07;
     marca.rotation.y = tiempo;
     barcosVisibles.forEach((b, i) => {

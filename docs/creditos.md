@@ -807,3 +807,8 @@ Modelo articulado, plumaje, trayectorias y cabos de amarre creados para el juego
 fichas de [SEO/BirdLife](https://seo.org/ave/gaviota-patiamarilla/) y
 [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Gaviota_patiamarilla).
 Los vuelos y los descansos en los norayes son una interpretación para la maqueta.
+
+## Habitantes y viajero
+
+Los modelos de los personajes con botas articuladas, el pañuelo, la mochila
+y su animación se han creado para CanaryQuest con Three.js (GPL-3.0).

@@ -49,9 +49,14 @@
   de Maspalomas. En la simulación de 1.206 rutas a cuatro ritmos no hubo
   atascos ni saltos de más de 60 cm entre muestras separadas hasta 6 cm.
 
+- El viajero anda o corre con Mayús o el botón «Correr». La zancada depende
+  del desplazamiento tras las colisiones. Las suelas se han comprobado en 480
+  poses y las rutas se repitieron a cuatro ritmos corriendo. El viajero usa 14
+  mallas, incluida la mochila, los ojos y los dos brazos articulados.
+
 ## Próximos recorridos
 
-- Afinar la marcha, el encuadre y los cambios de dirección. Llevar la pesca
-  al agua del espigón con lanzamiento y tensión del sedal.
+- Revisar el encuadre exterior y llevar la pesca al agua del espigón con
+  lanzamiento y tensión del sedal.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.
