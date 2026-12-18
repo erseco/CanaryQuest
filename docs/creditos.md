@@ -787,3 +787,10 @@ puerto. La estela, la animación y el vestuario se han creado para el juego.
 - [FAO, figura 27](https://www.fao.org/4/t0713s/t0713s09.htm). Enfriamiento del pescado entre capas de hielo.
 - [Ministerio de Agricultura, Pesca y Alimentación, estudio de las rederas](https://www.mapa.gob.es/dam/mapa/contenido/pesca/temas--nuevo/red-de-mujeres/documentos-y-videos/estudiorederas2012.pdf#page=28). La lanzadera. El recorrido de los tres rombos es un rompecabezas.
 - [Anexo etnográfico de Playa de Mogán, páginas 12 a 14](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/Vice_Politica_Territorial/C_planeam/2016_11101_SEGUNDO_PMM_PLAYA_DE_MOGAN/01_MEMORIA/1_4_ANEXOS/145_ANEXO_VALORES_CULTUR__ETNOGR.pdf#page=13). Piedra Picúa, la charca, la fábrica de salazón y el paseo.
+
+## Rastro de las cabras
+
+Las tres cabras de 24 px, las huellas dobles y las señales son dibujos del juego
+(GPL-3.0). Se reutiliza el cangrejo de BrowserQuest. El rebaño y su desvío son
+una ficción. Para los senderos reales se consultó el [mapa de usos de
+MASDUNAS](https://masdunas.es/wp-content/uploads/2024/10/MASDUNAS-Renaturalizacion-Frente-al-Cambio.pdf#page=23).

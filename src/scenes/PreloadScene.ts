@@ -139,14 +139,48 @@ export class PreloadScene extends Phaser.Scene {
   private crearTexturasGeneradas(): void {
     const g = this.make.graphics({ x: 0, y: 0 }, false);
 
-    // Cabra: cuerpo blanco, cabeza con cuernos (24×24)
-    g.clear();
-    g.fillStyle(0xf5f0e6).fillRoundedRect(2, 8, 16, 11, 4); // cuerpo
-    g.fillStyle(0xf5f0e6).fillRect(14, 3, 8, 8); // cabeza
-    g.fillStyle(0x8a6d3b).fillRect(14, 1, 2, 3).fillRect(20, 1, 2, 3); // cuernos
-    g.fillStyle(0x333333).fillRect(19, 5, 2, 2); // ojo
-    g.fillStyle(0xd9cfc0).fillRect(4, 18, 3, 5).fillRect(12, 18, 3, 5); // patas
-    g.generateTexture('cabra', 24, 24);
+    // Tres pelajes sobre la misma silueta, con los cascos a la misma altura.
+    const cabra = [
+      '            ##    ##',
+      '             #b#   #b#',
+      '              #b#  #b#',
+      '              #bb##bb#',
+      '          ######mmmm##',
+      '          #ssmmwwwwww#',
+      '           ##mmwwww#w#',
+      ' ##         #mmwwww#w##',
+      ' #ww# #######mmwwwwwsss#',
+      ' #sw##wwwwmmmwmwwwwssss#',
+      '  ##wwwwwwwmwwwmww#####',
+      '  #wwmmwwwwwwwwwwm##s#',
+      '  #wmmmmwwwwwwwwwm# #s#',
+      '  #wmmsmwwwwwwwwmm# ##',
+      '  #wmmwwwwwwwwmmm#',
+      '  #mwwwwwwwwwmmmm#',
+      '  #mmsssmmmmmmssm#',
+      '  #sw##ss####ms#w#',
+      '  #mw##s#   #ms#m#',
+      '  #mw####   #ms#m#',
+      '  #ms#      ###ms#',
+      '  #bb#        #bb#',
+      '  ####        ####',
+    ];
+    for (const [clave, lana, mancha, sombra] of [
+      ['cabra', 0xfff9e4, 0xead8b9, 0xbd9b76],
+      ['cabra-pinta', 0xfff9e4, 0x66505b, 0xb08264],
+      ['cabra-castana', 0xd89556, 0x93492b, 0xffe6af],
+    ] as const) {
+      const paleta: Record<string, number> = {
+        '#': 0x412d35, b: 0x8e6e52, w: lana, m: mancha, s: sombra,
+      };
+      g.clear();
+      cabra.forEach((fila, y) => {
+        for (let x = 0; x < fila.length; x++) {
+          if (fila[x] !== ' ') g.fillStyle(paleta[fila[x]]).fillRect(x, y, 1, 1);
+        }
+      });
+      g.generateTexture(clave, 24, 24);
+    }
 
     // Ferris de cada naviera y el ATR de Binter del mapa de viajes
     crearTexturasVehiculos(this);

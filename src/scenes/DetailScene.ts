@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import type { IslaId } from '../data/islas';
+import { PUEBLOS, type Pueblo } from '../data/pueblos';
 import { Jugador } from '../sistemas/Jugador';
 import { Npc } from '../sistemas/Npc';
 import { Enemigo } from '../sistemas/Enemigo';
@@ -7,10 +8,13 @@ import { Musica } from '../sistemas/Musica';
 import type { QuestManager } from '../sistemas/QuestManager';
 import type { Partida } from '../sistemas/SaveManager';
 import { ESPECIES } from '../data/enemigos';
+import { RASTRO } from '../data/dialogos';
+import { PASTOR, cabrasPendientes, distanciaAlCangrejo, huellas, MIN_PASO, MAX_PASO } from '../sistemas/RastroDunas';
 
 /** Salida al overworld de isla y, opcionalmente, al mapa Detail padre (interiores). */
 export interface RetornoDetalle {
   islaId: IslaId;
+  pueblo?: Pueblo;
   x: number;
   y: number;
   /**
@@ -50,6 +54,11 @@ export class DetailScene extends Phaser.Scene {
   private npcs: Npc[] = [];
   private enemigos: Enemigo[] = [];
   private cabras: Phaser.GameObjects.Sprite[] = [];
+  private rastros = new Map<string, Phaser.GameObjects.Graphics>();
+  private cangrejo?: Phaser.GameObjects.Sprite;
+  private circulos?: Phaser.GameObjects.Graphics;
+  private llamada?: Phaser.GameObjects.Text;
+  private hastaLlamada = 0;
   private corazones: Phaser.GameObjects.Image[] = [];
   private cofres: Array<{ punto: PuntoMapa; sprite: Phaser.GameObjects.Image }> = [];
   private hitos: PuntoMapa[] = [];
@@ -73,6 +82,12 @@ export class DetailScene extends Phaser.Scene {
     this.npcs = [];
     this.enemigos = [];
     this.cabras = [];
+    this.rastros.clear();
+    this.cangrejo = undefined;
+    this.circulos = undefined;
+    this.cofreCercano = null;
+    this.llamada = undefined;
+    this.hastaLlamada = 0;
     this.corazones = [];
     this.cofres = [];
     this.hitos = [];
@@ -110,7 +125,20 @@ export class DetailScene extends Phaser.Scene {
     this.cameras.main.fadeIn(250);
 
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      if (this.saliendo || this.registry.get('dialogo-abierto')) return;
       const mundo2 = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+      if (this.cangrejo?.visible && Phaser.Math.Distance.Between(
+        mundo2.x, mundo2.y, this.cangrejo.x, this.cangrejo.y,
+      ) < 38) {
+        this.guiarRebano();
+        return;
+      }
+      const cofre = this.cofres.find(c => this.cercaDe(c.punto) &&
+        Phaser.Math.Distance.Between(mundo2.x, mundo2.y, c.punto.x, c.punto.y) < RADIO_PUERTA);
+      if (cofre) {
+        this.abrirCofre(cofre);
+        return;
+      }
       const npc = this.npcs.find((n) => n.estaCerca(mundo2.x, mundo2.y, 30));
       if (npc && npc.estaCerca(this.jugador.x, this.jugador.y)) {
         this.hablarCon(npc);
@@ -123,13 +151,15 @@ export class DetailScene extends Phaser.Scene {
         this.entrarPuerta(puerta);
         return;
       }
-      this.jugador.irA(mundo2.x, mundo2.y);
+      // En la vista móvil, acertar en los últimos 12 px del mapa es difícil.
+      const alSur = this.datos.mapaId === 'dunas' && mundo2.y >= this.altoMapa - 44;
+      this.jugador.irA(mundo2.x, alSur ? this.altoMapa : mundo2.y);
     });
 
     this.aviso = this.add
-      .text(this.scale.width / 2, this.scale.height - 90, '', {
+      .text(this.scale.width / 2, this.datos.mapaId === 'dunas' ? 34 : this.scale.height - 90, '', {
         fontFamily: 'monospace',
-        fontSize: '18px',
+        fontSize: this.datos.mapaId === 'dunas' ? '22px' : '18px',
         color: '#ffffff',
         backgroundColor: '#0a1a3aCC',
         padding: { x: 12, y: 6 },
@@ -288,7 +318,21 @@ export class DetailScene extends Phaser.Scene {
 
     // Enemigos (name = especie de data/enemigos.ts); reaparecen al volver a entrar, como en Zelda
     for (const o of objetos) {
-      if (o.type === 'enemigo' && ESPECIES[o.name]) this.crearEnemigo(o.name, o.x ?? 0, o.y ?? 0);
+      if (o.type !== 'enemigo' || !ESPECIES[o.name]) continue;
+      if (this.datos.mapaId === 'dunas' && o.name === 'alimana') {
+        // Conserva el paso «derrotar» de las partidas v1. Aquí basta con dejar paso.
+        const x = o.x ?? 480, y = o.y ?? 400;
+        this.cangrejo = this.add.sprite(x, y, 'bq-crab').setDepth(profundidad(y)).setVisible(false);
+        this.cangrejo.play('crab-idle_down');
+        this.circulos = this.add.graphics().setDepth(4).setVisible(false);
+        for (const radio of [MIN_PASO, MAX_PASO]) {
+          this.circulos.fillStyle(0x71442b, 0.8);
+          for (let i = 0; i < 42; i++) {
+            const a = i * Math.PI / 21;
+            this.circulos.fillCircle(x + radio * Math.cos(a), y + radio * Math.sin(a), 2.5);
+          }
+        }
+      } else this.crearEnemigo(o.name, o.x ?? 0, o.y ?? 0);
     }
 
     // Cofres (propiedad `item`); abiertos si el objeto ya está en el inventario
@@ -307,17 +351,22 @@ export class DetailScene extends Phaser.Scene {
     }
 
     if (this.datos.mapaId === 'dunas') {
-      const cabrasTiled = objetos.filter((o) => o.name === 'cabra' || o.type === 'fauna');
-      const posCabras: Array<[number, number]> =
-        cabrasTiled.length > 0
-          ? cabrasTiled.map((o) => [o.x ?? 200, o.y ?? 300])
-          : [
-              [200, 280],
-              [420, 320],
-              [560, 240],
-            ];
-      for (const [x, y] of posCabras) {
-        const cabra = this.add.sprite(x, y, 'cabra').setDepth(5);
+      this.llamada = this.add.text(0, 0, RASTRO.balido, {
+        fontFamily: 'monospace', fontSize: '21px', color: '#fff3bb',
+        stroke: '#4b2c30', strokeThickness: 5,
+      }).setDepth(16).setOrigin(0.5, 1).setVisible(false);
+      const puntos = objetos.filter(o => o.name === 'cabra');
+      const estado = (this.registry.get('partida') as Partida).misiones[PASTOR];
+      for (const { x, y, origen, textura } of cabrasPendientes(puntos, estado)) {
+        const pisadas = this.add.graphics().setDepth(4);
+        for (const h of huellas({ x: 496, y: 608 }, { x, y })) {
+          for (const s of [-1, 1]) {
+            pisadas.fillStyle(0xffedb5, 0.77).fillEllipse(h.x + s * 2.8, h.y + 1.5, 4.5, 8);
+            pisadas.fillStyle(0x80522d, 0.78).fillEllipse(h.x + s * 2.8, h.y, 4, 7);
+          }
+        }
+        this.rastros.set(origen, pisadas);
+        const cabra = this.add.sprite(x, y, textura).setName(origen).setDepth(5);
         this.tweens.add({
           targets: cabra,
           y: y - 4,
@@ -372,8 +421,43 @@ export class DetailScene extends Phaser.Scene {
     return (this.registry.get('partida') as Partida).inventario.includes('espada');
   }
 
+  private accionDunas(): void {
+    if (this.cangrejo?.visible) {
+      this.guiarRebano();
+    } else if (this.cabras.length && this.llamada) {
+      const distancia = (a: Phaser.GameObjects.Sprite) =>
+        Math.hypot(a.x - this.jugador.x, a.y - this.jugador.y);
+      const cercana = this.cabras.reduce((a, b) => distancia(a) < distancia(b) ? a : b);
+      const debajo = cercana.y - this.cameras.main.scrollY < 120;
+      this.llamada.setPosition(cercana.x, cercana.y + (debajo ? 45 : -17)).setVisible(true);
+      this.hastaLlamada = this.time.now + 1800;
+    } else {
+      this.jugador.irA(this.entrada.x, this.altoMapa);
+    }
+  }
+
+  private guiarRebano(): void {
+    const bicho = this.cangrejo;
+    if (!bicho?.visible || distanciaAlCangrejo(this.jugador, bicho) !== 'libre') return;
+    this.cangrejo = undefined;
+    this.circulos?.destroy();
+    this.circulos = undefined;
+    this.jugador.pararObjetivo();
+    const lado = this.jugador.x < bicho.x ? 1 : -1;
+    bicho.setFlipX(lado < 0).play('crab-walk_right');
+    this.tweens.add({
+      targets: bicho, x: bicho.x + lado * 190, alpha: 0, duration: 1100,
+      onComplete: () => bicho.destroy(),
+    });
+    this.game.events.emit('derrotado', { enemigo: 'alimana' });
+  }
+
   private atacar(): void {
-    if (this.registry.get('dialogo-abierto') === true) return;
+    if (this.saliendo || this.registry.get('dialogo-abierto') === true) return;
+    if (this.datos.mapaId === 'dunas') {
+      this.accionDunas();
+      return;
+    }
     if (!this.tieneEspada()) {
       this.avisoTemporal('Aún no tienes espada. Dicen que en Artenara guardan una…');
       return;
@@ -457,16 +541,20 @@ export class DetailScene extends Phaser.Scene {
     }
 
     const qm = this.registry.get('quest-manager') as QuestManager | undefined;
-    const paso = qm?.pasoActual('pastor-roque-nublo');
+    const paso = qm?.pasoActual(PASTOR);
     const puedeRecoger = paso?.tipo === 'recoger' && paso.item === 'cabra';
     for (const cabra of [...this.cabras]) {
       if (
-        puedeRecoger &&
+        !pausa && puedeRecoger &&
         cabra.active &&
         Phaser.Math.Distance.Between(this.jugador.x, this.jugador.y, cabra.x, cabra.y) < 28
       ) {
         this.sound.play('sfx-loot', { volume: 0.7 });
         this.cabras.splice(this.cabras.indexOf(cabra), 1);
+        this.llamada?.setVisible(false);
+        this.tweens.killTweensOf(cabra);
+        this.rastros.get(cabra.name)?.destroy();
+        this.rastros.delete(cabra.name);
         this.tweens.add({
           targets: cabra,
           y: cabra.y - 24,
@@ -474,7 +562,7 @@ export class DetailScene extends Phaser.Scene {
           duration: 350,
           onComplete: () => cabra.destroy(),
         });
-        this.game.events.emit('recoger', { item: 'cabra' });
+        this.game.events.emit('recoger', { item: 'cabra', origen: cabra.name });
       }
     }
 
@@ -496,6 +584,24 @@ export class DetailScene extends Phaser.Scene {
 
     if (this.jugador.y > this.altoMapa - 12) {
       this.salirMapa();
+      return;
+    }
+
+    if (this.datos.mapaId === 'dunas') {
+      if (this.hastaLlamada && this.time.now >= this.hastaLlamada) {
+        this.llamada?.setVisible(false);
+        this.hastaLlamada = 0;
+      }
+      this.aviso.y = this.jugador.y < 115 ? this.scale.height - 65 : 34;
+      const actual = qm?.pasoActual(PASTOR);
+      const guiar = actual?.tipo === 'derrotar';
+      this.cangrejo?.setVisible(guiar);
+      this.circulos?.setVisible(guiar);
+      const indicacion = guiar && this.cangrejo
+        ? RASTRO[distanciaAlCangrejo(this.jugador, this.cangrejo)]
+        : actual?.tipo === 'hablar' ? RASTRO.vuelta : actual?.tipo === 'recoger' ? RASTRO.pista : '';
+      if (this.aviso.text !== indicacion) this.aviso.setText(indicacion);
+      this.aviso.setVisible(!pausa && !!indicacion);
       return;
     }
 
@@ -536,6 +642,11 @@ export class DetailScene extends Phaser.Scene {
   }
 
   private interactuar(): void {
+    if (this.saliendo || this.registry.get('dialogo-abierto')) return;
+    if (this.datos.mapaId === 'dunas') {
+      this.accionDunas();
+      return;
+    }
     if (this.npcCercano !== null) {
       this.hablarCon(this.npcCercano);
       return;
@@ -570,6 +681,7 @@ export class DetailScene extends Phaser.Scene {
           islaId: this.datos.retorno.islaId,
           x: this.datos.retorno.x,
           y: this.datos.retorno.y,
+          pueblo: this.datos.retorno.pueblo,
           parent: {
             mapaId: this.datos.mapaId,
             x: puerta.x,
@@ -594,6 +706,11 @@ export class DetailScene extends Phaser.Scene {
           entrada: { x: parent.x, y: parent.y },
           retorno: parent.retorno,
         });
+        return;
+      }
+      const { pueblo } = this.datos.retorno;
+      if (pueblo) {
+        this.scene.start('Puerto', { pueblo, llegada: PUEBLOS[pueblo].rastro });
         return;
       }
       this.scene.start('Island', {

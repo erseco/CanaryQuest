@@ -4,6 +4,7 @@ import type { EstadoMision } from './SaveManager';
 export interface EventoJuego {
   tipo: 'hablar' | 'recoger' | 'derrotar' | 'llegar';
   objetivo: string;
+  origen?: string;
 }
 
 /** Objetivo textual de un paso, para casar eventos con pasos. */
@@ -41,8 +42,8 @@ export class QuestManager {
 
   pasoActual(id: string): PasoMision | null {
     const e = this.estado[id];
-    if (e === undefined || e.estado !== 'activa') return null;
-    return MISIONES[id].pasos[e.paso] ?? null;
+    if (e?.estado !== 'activa') return null;
+    return MISIONES[id]?.pasos?.[e.paso] ?? null;
   }
 
   progreso(id: string): number {
@@ -59,15 +60,27 @@ export class QuestManager {
 
   /** Devuelve los ids de misiones que avanzaron de paso con este evento. */
   notificar(evento: EventoJuego): string[] {
+    return this.registrar(evento).avanzadas;
+  }
+
+  /** Un paso incompleto también cambia el guardado y el contador de la interfaz. */
+  registrar(evento: EventoJuego) {
     const avanzadas: string[] = [];
+    let cambio = false;
     for (const [id, e] of Object.entries(this.estado)) {
-      if (e.estado !== 'activa') continue;
-      const paso = MISIONES[id].pasos[e.paso];
-      if (paso === undefined) continue;
+      const paso = this.pasoActual(id);
+      if (!paso) continue;
       if (paso.tipo !== evento.tipo) continue;
       if (objetivoDelPaso(paso) !== evento.objetivo) continue;
+      if (evento.tipo === 'recoger' && evento.origen !== undefined) {
+        const origenes = Array.isArray(e.origenes) ? e.origenes : [];
+        if (origenes.includes(evento.origen)) continue;
+        e.origenes = [...origenes, evento.origen];
+      }
+      cambio = true;
       e.progreso += 1;
       if (e.progreso < cantidadDelPaso(paso)) continue;
+      delete e.origenes;
       e.paso += 1;
       e.progreso = 0;
       if (e.paso >= MISIONES[id].pasos.length) {
@@ -75,7 +88,7 @@ export class QuestManager {
       }
       avanzadas.push(id);
     }
-    return avanzadas;
+    return { cambio, avanzadas };
   }
 
   /**

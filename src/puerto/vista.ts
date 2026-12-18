@@ -66,7 +66,12 @@ export async function abrirPuerto(
   avisar?: (evento: 'npc-hablar' | 'llegar', datos: { npc: string } | { poi: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate = false,
-  datosPartida?: { partida: Partida; guardar: () => void; sonido: (fin: boolean) => void },
+  datosPartida?: {
+    partida: Partida;
+    guardar: () => void;
+    sonido: (fin: boolean) => void;
+    enRastro?: () => boolean;
+  },
 ) {
   const barrio = PUEBLOS[pueblo];
   const { plano, salidas } = barrio;
@@ -627,6 +632,8 @@ export async function abrirPuerto(
   }
   // El rastro de la misión, con su cartel: al leerlo se sigue a las cabras.
   const { rastro } = barrio;
+  const indiceRastro = rastro && seguirRastro ? lugares.length : -1;
+  let rastroActivo = false;
   if (rastro && seguirRastro) {
     carteles.push({ indice: lugares.length, texto: rastro.nombre });
     lugares.push({ nombre: rastro.nombre, punto: rastro, activar: () => contar(rastro, seguirRastro), gesto: 'mirar' });
@@ -671,7 +678,7 @@ export async function abrirPuerto(
     },
     opts,
   );
-  const disponible = (i: number) => i !== indicePersona || !enFaena;
+  const disponible = (i: number) => (i !== indicePersona || !enFaena) && (i !== indiceRastro || rastroActivo);
   const cercano = () =>
     lugares.reduce((mejor, l, i) => {
       if (!disponible(i)) return mejor;
@@ -688,9 +695,14 @@ export async function abrirPuerto(
       faena?.zarpar(movimientoReducido.matches);
       sol.shadow.needsUpdate = true;
     }
-    if (indicePersona >= 0) {
-      const o = selector.options[indicePersona + 1];
-      o.hidden = o.disabled = enFaena;
+    if (indiceRastro >= 0) {
+      rastroActivo = datosPartida?.enRastro?.() ?? true;
+      senales[carteles.findIndex(c => c.indice === indiceRastro)].visible = rastroActivo;
+    }
+    for (const indice of [indicePersona, indiceRastro]) {
+      if (indice < 0) continue;
+      const o = selector.options[indice + 1];
+      o.hidden = o.disabled = !disponible(indice);
     }
     const i = cercano();
     const id = objetoDisponible();
@@ -726,7 +738,7 @@ export async function abrirPuerto(
         ? oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
         : personaje
           ? objetivo() || personaje.buscar
-          : seguirRastro
+          : rastroActivo && objetivo()
             ? objetivo()
             : barrio.casas.length
               ? guia.explorar
@@ -759,7 +771,7 @@ export async function abrirPuerto(
     if (dialogo.length || casaActual || !lugares[i] || !disponible(i)) return;
     const l = lugares[i];
     if (cercano() === i) l.activar();
-    else ir(l.punto, l.activar);
+    else ir(l.punto, () => { if (disponible(i)) l.activar(); });
   }
   function limpiarInterlocutor() {
     hablante = undefined;
@@ -943,7 +955,7 @@ export async function abrirPuerto(
       };
     }
     const elegido = ray.intersectObjects(
-      [...fachadas, barcos[0], ...senales, ...(pastor.visible && !enFaena ? [pastor] : [])],
+      [...fachadas, barcos[0], ...senales.filter(s => s.visible), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     )[0];
     for (let obj: T.Object3D | null = elegido?.object ?? null; obj; obj = obj.parent) {
@@ -964,7 +976,7 @@ export async function abrirPuerto(
     if (!punto) return { gesto: 'andar' };
     // Un rincón no tiene objeto propio: se señala el suelo de alrededor.
     const rincon = lugares.findIndex(
-      (l) => l.gesto === 'mirar' && Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z) < 1.3,
+      (l, i) => disponible(i) && l.gesto === 'mirar' && Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z) < 1.3,
     );
     if (rincon >= 0) return { gesto: 'mirar', hacer: () => visitar(rincon) };
     return transitable(punto.x, punto.z, pueblo) ? { gesto: 'andar', hacer: () => ir(punto) } : { gesto: 'andar' };

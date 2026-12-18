@@ -1,6 +1,6 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
-import { TRAMO } from './dialogos';
+import { RASTRO, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -1090,7 +1090,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Palmeral del Oasis', x: -41, z: 14, texto: 'Palmeras canarias junto a la Charca: lo que queda de un palmeral mucho mayor. Por ellas a este rincón lo llaman el Oasis.', vista: 0.4 },
       { nombre: 'Faro de Maspalomas', x: -36.8, z: 24.6, texto: 'Torre de cantería gris de 56 metros, obra de Juan de León y Castillo. Se encendió el 1 de febrero de 1890.', vista: 1.1 },
     ],
-    rastro: { nombre: 'Rastro de las cabras', x: -14, z: -4, texto: 'Huellas de pezuña entre los matorrales y ramas mordisqueadas. Las cabras del pastor se han metido dunas adentro: hay que seguirlas.' },
+    rastro: { nombre: 'Rastro de las cabras', x: -14, z: -4, texto: RASTRO.rastro },
   },
   // Tenerife, Punta Brava (Puerto de la Cruz). Trazado sobre la ortofoto PNOA y OpenStreetMap y
   // girado media vuelta para que el Teide, que queda al suroeste, asome al fondo: el norte real

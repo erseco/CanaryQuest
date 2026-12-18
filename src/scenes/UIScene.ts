@@ -1,7 +1,7 @@
 import { CURSOR } from '../cursores';
 import Phaser from 'phaser';
 import { DialogueBox, type EventoDialogo } from '../sistemas/DialogueBox';
-import { DIALOGOS } from '../data/dialogos';
+import { DIALOGOS, RASTRO } from '../data/dialogos';
 import { ESPECIES } from '../data/enemigos';
 import type { QuestManager } from '../sistemas/QuestManager';
 import type { PausaScene } from './PausaScene';
@@ -18,6 +18,8 @@ const CLAVE_MUTE = 'canaryquest-mute';
 export class UIScene extends Phaser.Scene {
   private corazones!: Phaser.GameObjects.Text;
   private mision!: Phaser.GameObjects.Text;
+  private mapa?: string;
+  private iconoAccion?: Phaser.GameObjects.Text;
   private dialogo!: DialogueBox;
 
   constructor() {
@@ -69,17 +71,24 @@ export class UIScene extends Phaser.Scene {
       this.pintarCorazones();
     };
     const alMision = () => this.pintarMision();
+    const alCambiar = ({ mapaId }: { mapaId?: string }) => {
+      this.mapa = mapaId;
+      this.iconoAccion?.setText(mapaId === 'dunas' ? RASTRO.mando : '⚔');
+      this.pintarMision();
+    };
     const alSimbolo = ({ isla }: { isla: string }) => this.mostrarSimbolo(isla);
     eventos.on('dialogo', alDialogo);
     eventos.on('dano', alDano);
     eventos.on('curar', alCurar);
     eventos.on('mision-cambiada', alMision);
+    eventos.on('escena-cambiada', alCambiar);
     eventos.on('simbolo-conseguido', alSimbolo);
     this.events.once('shutdown', () => {
       eventos.off('dialogo', alDialogo);
       eventos.off('dano', alDano);
       eventos.off('curar', alCurar);
       eventos.off('mision-cambiada', alMision);
+      eventos.off('escena-cambiada', alCambiar);
       eventos.off('simbolo-conseguido', alSimbolo);
     });
 
@@ -161,15 +170,23 @@ export class UIScene extends Phaser.Scene {
 
   private pintarMision(): void {
     const partida = this.registry.get('partida') as Partida;
-    const activa = Object.entries(partida.misiones).find(([, e]) => e.estado === 'activa');
+    const activas = Object.entries(partida.misiones).filter(([id, e]) =>
+      e?.estado === 'activa' && MISIONES[id]?.pasos?.[e.paso]);
+    const activa = activas.find(([id]) => this.mapa === 'dunas' && id === 'pastor-roque-nublo')
+      ?? activas.find(([id]) => MISIONES[id].isla === partida.islaActual)
+      ?? activas[0];
     if (activa === undefined) {
       const simbolos = partida.simbolos.length;
       this.mision.setText(simbolos > 0 ? `Símbolos guanches: ${simbolos}/8` : '');
       return;
     }
-    // El QuestManager va por delante de la partida guardada: leer de él el paso y el progreso
     const qm = this.registry.get('quest-manager') as QuestManager | undefined;
     const paso = qm?.pasoActual(activa[0]);
+    if (this.mapa === 'dunas' && activa[0] === 'pastor-roque-nublo') {
+      this.mision.setText(paso?.tipo === 'recoger' ? RASTRO.reunidas(activa[1].progreso)
+        : paso?.tipo === 'derrotar' ? RASTRO.bicho : RASTRO.listo);
+      return;
+    }
     let objetivo = '';
     if (paso?.tipo === 'derrotar') {
       objetivo = ` — ${ESPECIES[paso.enemigo]?.nombre ?? paso.enemigo} ${qm!.progreso(activa[0])}/${paso.cantidad}`;
@@ -272,7 +289,7 @@ export class UIScene extends Phaser.Scene {
       .circle(this.scale.width - 80, height - 96, 40, 0xd7263d, 0.55)
       .setDepth(251)
       .setInteractive();
-    this.add
+    this.iconoAccion = this.add
       .text(this.scale.width - 80, height - 96, '⚔', { fontSize: '30px' })
       .setOrigin(0.5)
       .setDepth(252);

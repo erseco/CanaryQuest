@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { QuestManager } from './QuestManager';
+import { QuestManager, type EventoJuego } from './QuestManager';
 import { SaveManager, type Partida } from './SaveManager';
 import type { IslaId } from '../data/islas';
 import { MISIONES } from '../data/misiones';
@@ -24,8 +24,9 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     SaveManager.guardar(p);
   };
 
-  const avanzar = (avanzadas: string[]): void => {
-    if (avanzadas.length === 0) return;
+  const avanzar = (evento: EventoJuego, permanente = false): void => {
+    const { avanzadas, cambio } = qm.registrar(evento);
+    if (!cambio && !permanente) return;
     avanzadas.push(...qm.sincronizarInventario(partida().inventario));
     // Misiones que terminan con «llegar» o «recoger» (sin NPC final): recompensa aquí
     for (const id of new Set(avanzadas)) {
@@ -38,26 +39,23 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     game.events.emit('mision-cambiada');
   };
 
-  game.events.on('recoger', ({ item }: { item: string }) => {
-    avanzar(qm.notificar({ tipo: 'recoger', objetivo: item }));
+  game.events.on('recoger', ({ item, origen }: { item: string; origen?: string }) => {
+    avanzar({ tipo: 'recoger', objetivo: item, origen });
   });
 
   // Objetos permanentes (cofres): van al inventario y se guardan aunque no haya misión
   game.events.on('objeto-conseguido', ({ item }: { item: string }) => {
     const p = partida();
     if (!p.inventario.includes(item)) p.inventario.push(item);
-    avanzar(qm.notificar({ tipo: 'recoger', objetivo: item }));
-    game.events.emit('mision-cambiada');
-    guardar();
+    avanzar({ tipo: 'recoger', objetivo: item }, true);
   });
 
   game.events.on('derrotado', ({ enemigo }: { enemigo: string }) => {
-    avanzar(qm.notificar({ tipo: 'derrotar', objetivo: enemigo }));
-    game.events.emit('mision-cambiada'); // refresca el contador del HUD
+    avanzar({ tipo: 'derrotar', objetivo: enemigo });
   });
 
   game.events.on('llegar', ({ poi }: { poi: string }) => {
-    avanzar(qm.notificar({ tipo: 'llegar', objetivo: poi }));
+    avanzar({ tipo: 'llegar', objetivo: poi });
   });
 
   game.events.on('npc-hablar', ({ npc, retrato }: Interlocutor) => {

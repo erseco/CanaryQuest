@@ -43,6 +43,19 @@ describe('SaveManager', () => {
     expect(SaveManager.cargar()).toEqual(SaveManager.nueva());
   });
 
+  it('una misión mal formada no borra el resto ni inventa más rescates que el contador', () => {
+    const valida = { estado: 'activa', paso: 1, progreso: 1 };
+    const misiones = {
+      legible: { ...valida, origenes: [5, null, '', 'dunas-4', 'dunas-4', 'dunas-3'] },
+      futura: { ...valida, origenes: 22 },
+      incompleta: null, error: { ...valida, paso: -5 },
+    };
+    almacen.set('canaryquest-partida', JSON.stringify({ ...SaveManager.nueva(), misiones }));
+    expect(SaveManager.cargar()?.misiones).toEqual({
+      legible: { ...valida, origenes: ['dunas-4'] }, futura: valida,
+    });
+  });
+
   it('JSON corrupto devuelve null', () => {
     almacen.set('canaryquest-partida', '{esto no es json');
     expect(SaveManager.cargar()).toBeNull();

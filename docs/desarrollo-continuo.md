@@ -17,9 +17,21 @@
   formatos, incluida la lonja en vertical. Falta validar en navegador los controles
   superpuestos, el regreso al segundo canal y el sonido silenciado.
 
+## Maspalomas
+
+- Hablar con el pastor descubre el rastro en la misma visita. Se guarda cada
+  rescate con el identificador de Tiled. Las partidas v1 con contador siguen
+  funcionando. Se probaron los seis órdenes de rescate y la repetición de eventos.
+- E llama a la cabra más cercana. Tras reunir las tres hay que dejar sitio al
+  cangrejo. El paso interno «derrotar» se mantiene por compatibilidad. Se vuelve
+  al cartel al salir y al mapa de la isla si falló la apertura del 3D.
+- Con Phaser 4.3.0, Canvas y Arcade en un DOM simulado se probó el recorrido
+  desde la portada por Mogán y las dunas hasta el símbolo. La vista 3D usó
+  Three.js 0.187.0 sin WebGL. Quedan pendientes el navegador, el rendimiento
+  en móvil, el sonido y los comandos de npm con las dependencias instaladas.
+
 ## Próximos recorridos
 
-- En Maspalomas, comprobar que el rastro aparezca al aceptar el encargo y que
-  cada cabra encontrada sobreviva a una recarga. Comprobar el borde de Orchilla.
+- Comprobar el borde del camino de Orchilla y la altura de las rampas.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

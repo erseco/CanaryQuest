@@ -5,11 +5,11 @@
  */
 export const DIALOGOS: Record<string, string[]> = {
   'pastor-encargo': [
-    'Se me escaparon tres cabras dunas adentro, y anda un bicho asustándolas.',
-    '¿Me las traes y espantas al bicho?',
+    'Al volver del mirador me faltan tres cabras. ¿Me ayudas a reunirlas?',
+    'Busca «Rastro de las cabras». Verás las pezuñas marcadas en la arena. Si un cangrejo corta el paso, deja sitio para que se aparte.',
   ],
   'pastor-en-curso-cabras': ['Sigue el rastro de las cabras por las dunas.'],
-  'pastor-en-curso-alimana': ['Ya solo falta espantar al bicho de las dunas.'],
+  'pastor-en-curso-alimana': ['Dale espacio al cangrejo y guía a las cabras por el otro lado.'],
   // Puerto de Mogán — La pesca del día
   'pesca-encargo': [
     'Soy Tomás. El último tirón abrió tres rombos en la red. ¿Me echas una mano antes de zarpar?',
@@ -117,7 +117,7 @@ export const PUERTO = {
   buscar: 'El pastor espera junto al puente.', acercar: 'Acercarse al pastor',
   hablar: 'Hablar con', pastor: 'El pastor', seguir: 'Continuar', cerrar: 'Cerrar',
   objetivo: 'Encuentra las cabras en las dunas de Maspalomas.',
-  alimana: 'Espanta a la alimaña de las dunas.', entrega: 'Vuelve a hablar con el pastor.', completada: 'Has reunido al rebaño.',
+  alimana: 'Deja paso al cangrejo sin acercarte demasiado.', entrega: 'Vuelve a hablar con el pastor.', completada: 'Has reunido al rebaño.',
   mapa: 'Mapa de la isla', dia: 'Día', noche: 'Noche', luz: 'Luz del puerto', pantalla: 'Pantalla completa',
   controles: 'Controles', ayuda: 'Toca el paseo para caminar. Arrastra para girar la vista. Con teclado, muévete con WASD o las flechas, gira con Q y R y habla con E.',
   izquierda: 'Girar a la izquierda', derecha: 'Girar a la derecha', cerca: 'Acercar la vista', lejos: 'Alejar la vista',
@@ -143,6 +143,20 @@ export const CARTA = {
   fuente: 'Relieve · MDT200 © Instituto Geográfico Nacional', sitios: 'Lugares visitables',
   ayuda: 'Toca el suelo para caminar. Arrastra para girar. Flechas o WASD para moverte.',
 };
+export const RASTRO = {
+  pista: 'Sigue las huellas · E para llamar',
+  balido: '¡Beee!',
+  reunidas: (n: number) => `Cabras reunidas · ${n}/3`,
+  lejos: 'Entra en el círculo grande del cangrejo.',
+  cerca: 'Retrocede hasta quedar entre los dos círculos.',
+  libre: 'Guía al rebaño · Pulsa E o toca el cangrejo.',
+  vuelta: 'Sal por el sur o pulsa E para volver.',
+  listo: 'Rebaño a salvo',
+  rastro: 'Hay huellas de pezuñas en la arena. En la reserva real, recuerda seguir siempre los senderos señalizados.',
+  bicho: 'Deja paso al cangrejo',
+  mando: 'E',
+};
+
 export const MASPALOMAS = {francia:'Av. de Francia · CITA',tirajana:'Av. de Tirajana · Dunas',pepe:'PEPE CHIRINGO',cita:'CITA',riu:'RIU PALACE'};
 export const VISITAS = {
   dunas:{nombre:'Dunas de Maspalomas'},
@@ -275,7 +289,7 @@ export const PORTADA = {
 /** Lo que pide el diario de viaje en cada paso de las misiones de los personajes de los pueblos. */
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
   'pastor-roque-nublo': {
-    pasos: ['', 'Sigue el rastro de las cabras por las dunas.', 'Espanta al bicho de las dunas.', 'Vuelve con el pastor.'],
+    pasos: ['', 'Elige «Rastro de las cabras» y sigue las huellas.', 'Vuelve al rastro y deja paso al cangrejo.', 'Vuelve con el pastor.'],
     completada: 'Has reunido al rebaño.',
   },
   'pesca-de-mogan': {

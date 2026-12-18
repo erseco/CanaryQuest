@@ -8,6 +8,8 @@ export interface EstadoMision {
   paso: number;
   /** Progreso dentro del paso actual (p. ej. 2 de 3 cabras). */
   progreso: number;
+  /** Identificadores de los objetos de mapa ya recogidos durante este paso. */
+  origenes?: string[];
 }
 
 export interface Partida {
@@ -32,7 +34,7 @@ function esPartidaValida(dato: unknown): dato is Partida {
     typeof p.islaActual === 'string' &&
     Array.isArray(p.simbolos) &&
     typeof p.misiones === 'object' &&
-    p.misiones !== null &&
+    p.misiones !== null && !Array.isArray(p.misiones) &&
     Array.isArray(p.inventario) &&
     typeof p.corazones === 'number'
   );
@@ -58,6 +60,18 @@ export const SaveManager = {
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
+      for (const [id, e] of Object.entries(dato.misiones)) {
+        if (!e || !['pendiente', 'activa', 'completada'].includes(e.estado) ||
+          !Number.isInteger(e.paso) || e.paso < 0 || !Number.isInteger(e.progreso) || e.progreso < 0) {
+          delete dato.misiones[id];
+          continue;
+        }
+        if (Array.isArray(e.origenes)) {
+          e.origenes = [...new Set(e.origenes.filter(o => typeof o === 'string' && o.length > 0))]
+            .slice(0, e.progreso);
+        }
+        if (!Array.isArray(e.origenes) || !e.origenes.length) delete e.origenes;
+      }
       return dato;
     } catch {
       return null;

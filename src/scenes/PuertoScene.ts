@@ -41,20 +41,26 @@ export class PuertoScene extends Phaser.Scene {
       const paso = qm.pasoActual(mision);
       return paso ? (textos.pasos[MISIONES[mision].pasos.indexOf(paso)] ?? '') : '';
     };
-    // Mientras el pastor espera sus cabras, el rastro lleva al mapa de tiles de las dunas, y se vuelve
-    // de él a la isla por el mismo punto por el que se entró al lugar. Otros lugares llevan a su propio mapa.
+    // Al salir del rastro volvemos al cartel. Si falló el 3D, regresamos a la isla
+    // para no repetir indefinidamente el mismo intento de apertura.
     const { rastro, rastroDe = { mision: cabras, mapa: 'dunas', pasos: ['recoger', 'derrotar'] } } = PUEBLOS[pueblo];
-    const tras = qm.pasoActual(rastroDe.mision)?.tipo;
-    const enRastro = rastroDe.pasos ? tras !== undefined && rastroDe.pasos.includes(tras) : !qm.estaCompletada(rastroDe.mision);
+    const enRastro = () => {
+      const paso = qm.pasoActual(rastroDe.mision)?.tipo;
+      return rastroDe.pasos ? paso !== undefined && rastroDe.pasos.includes(paso) : !qm.estaCompletada(rastroDe.mision);
+    };
     const seguirRastro =
-      rastro && enRastro
-        ? () => {
+      rastro
+        ? (volver = true) => {
+            if (!enRastro()) return;
             const punto = this.make
               .tilemap({ key: 'map-' + islaId })
               .getObjectLayer('pois')!
               .objects.find((o) => o.name === poi)!;
             iniciarUI();
-            this.scene.start('Detail', { mapaId: rastroDe.mapa, retorno: { islaId, x: punto.x!, y: punto.y! } });
+            this.scene.start('Detail', {
+              mapaId: rastroDe.mapa,
+              retorno: { islaId, x: punto.x!, y: punto.y!, pueblo: volver ? pueblo : undefined },
+            });
           }
         : undefined;
     let vista: Awaited<ReturnType<typeof abrirPuerto>>;
@@ -84,6 +90,7 @@ export class PuertoScene extends Phaser.Scene {
         false,
         {
           partida,
+          enRastro,
           guardar: () => this.game.events.emit('guardar-partida'),
           sonido: fin => {
             if (!this.sound.locked && !this.sound.mute)
@@ -92,10 +99,11 @@ export class PuertoScene extends Phaser.Scene {
         },
       );
     } catch (error) {
-      console.warn('Puerto de Mogán utilizará su mapa de detalle.', error);
+      if (turno !== this.turno) return;
+      console.warn('No se pudo abrir la vista 3D de', pueblo, error);
       // Sin 3D, la misión de las cabras sigue en su mapa de tiles.
-      if (seguirRastro) {
-        seguirRastro();
+      if (seguirRastro && enRastro()) {
+        seguirRastro(false);
         return;
       }
       if (PUEBLOS[pueblo].salidas.mar === 'ferry') {
