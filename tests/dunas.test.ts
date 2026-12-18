@@ -61,6 +61,27 @@ describe('Dunas de Maspalomas', () => {
     }
   });
 
+  it('se entra en la escalera por el pie, sin saltar desde la arena por un lateral', () => {
+    expect(pisa(7.3, -2.087)).toBe(false);
+    expect(pisa(8.7, -2.087)).toBe(false);
+    const salida = { x: -32.366566666666664, z: 10.4999 };
+    const meta = inicio('dunas');
+    const ruta = rutaPuerto(salida, meta, 'dunas');
+    expect(ruta.at(-1)).toEqual(meta);
+    let anterior = salida, y = alto(anterior.x, anterior.z);
+    for (const b of ruta) {
+      const partes = Math.ceil(Math.hypot(b.x - anterior.x, b.z - anterior.z) / 0.08);
+      for (let i = 1; i <= partes; i++) {
+        const x = anterior.x + (b.x - anterior.x) * i / partes;
+        const z = anterior.z + (b.z - anterior.z) * i / partes;
+        const h = alto(x, z);
+        expect(Math.abs(h - y)).toBeLessThan(0.35);
+        y = h;
+      }
+      anterior = b;
+    }
+  });
+
   it('vuelven solo las cabras rescatadas y sus cascos tocan el suelo', () => {
     expect(cabrasEnElMirador()).toEqual([]);
     const antes = { estado: 'activa', paso: 1, progreso: 1 } as const;

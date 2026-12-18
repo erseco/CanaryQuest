@@ -1137,8 +1137,13 @@ export async function abrirPuerto(
   function visitar(i: number) {
     if (dialogo.length || casaActual || !lugares[i] || !disponible(i)) return;
     const l = lugares[i];
-    if (cercano() === i) l.activar();
-    else ir(l.punto, () => { if (disponible(i)) l.activar(); });
+    if (cercano() === i) {
+      // Si se interactúa durante el último paso, descartar también la
+      // acción de llegada. De otro modo se repetía al cerrar el diálogo.
+      ruta = [];
+      alLlegar = undefined;
+      l.activar();
+    } else ir(l.punto, () => { if (disponible(i)) l.activar(); });
   }
   function limpiarInterlocutor() {
     hablante = undefined;
@@ -1185,7 +1190,7 @@ export async function abrirPuerto(
       return;
     }
     const i = cercano();
-    if (i >= 0) lugares[i].activar();
+    if (i >= 0) visitar(i);
     else if (pastor.visible && !enFaena && !objetivo()) visitar(indicePersona);
     else {
       selector.focus();

@@ -55,6 +55,44 @@ for (const pueblo of Object.keys(PUEBLOS) as (keyof typeof PUEBLOS)[]) {
     expect(PUEBLOS[pueblo].casas.every((c) => !transitable(c.x, c.z, pueblo))).toBe(true);
   });
 }
+it('sale de una esquina aunque falten las cuatro celdas vecinas y vuelve a pie al mismo lugar', () => {
+  const puntos = {
+    guinea: { x: 7.268329321306113, z: 5.693613904877339 },
+    mogan: { x: -6.1799, z: -3.7701 },
+    'la-restinga': { x: -5.7, z: -2.8229 },
+    'la-caleta': { x: -21.5001, z: 7.1901 },
+    'puerto-del-rosario': { x: 24.3999, z: -13.5099 },
+    agaete: { x: -45.5099, z: -3.7001 },
+    triana: { x: -4.2001, z: -14.0099 },
+  };
+  for (const id of Object.keys(puntos) as (keyof typeof puntos)[]) {
+    const esquina = puntos[id];
+    expect(transitable(esquina.x, esquina.z, id), id).toBe(true);
+    for (const [a, b] of [[esquina, inicio(id)], [inicio(id), esquina]]) {
+      const ruta = rutaPuerto(a, b, id);
+      expect(ruta.at(-1), id).toEqual(b);
+      let previo = a;
+      for (const punto of ruta) {
+        const partes = Math.ceil(Math.hypot(punto.x - previo.x, punto.z - previo.z) / 0.02);
+        for (let i = 1; i <= partes; i++) {
+          const x = previo.x + (punto.x - previo.x) * i / partes;
+          const z = previo.z + (punto.z - previo.z) * i / partes;
+          if (!transitable(x, z, id)) throw new Error(id + ' atraviesa una pared');
+        }
+        previo = punto;
+      }
+    }
+  }
+  for (const objetivo of [camino('guinea'), umbral(PUEBLOS.guinea.casas[0]), ...PUEBLOS.guinea.rincones])
+    expect(rutaPuerto(puntos.guinea, objetivo, 'guinea').at(-1)).toEqual(objetivo);
+});
+
+it('la esquina detrás del parapeto de La Maceta no admite un destino aislado', () => {
+  const borde = { x: -87.705, z: 8.31 };
+  expect(transitable(borde.x, borde.z, 'frontera')).toBe(false);
+  expect(rutaPuerto(inicio('frontera'), borde, 'frontera')).toEqual([]);
+});
+
 it('desde el margen transitable de Orchilla se vuelve sin caer al nivel del mar', () => {
   const borde = { x: 9.005, z: -9 };
   const salida = inicio('orchilla');

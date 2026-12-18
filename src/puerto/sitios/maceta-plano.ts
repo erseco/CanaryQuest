@@ -44,7 +44,7 @@ export const VALLAS_MACETA: Suelo['r'][] = [
   [-78.22, 10.96, -77.06, 11.94],
   [-66.68, 8.4, -62.98, 10.68], // mesas y pies de las dos pérgolas
   [-66.68, 12.48, -62.98, 14.74],
-  [-87.7, 7.8, -85.37, 8.5],
+  [-87.74, 7.8, -85.37, 8.5], // el parapeto alcanza también el margen de la losa
   [-76.64, -1.75, -76.16, 1.63], // escalas
 ];
 

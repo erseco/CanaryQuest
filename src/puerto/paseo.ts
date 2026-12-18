@@ -90,7 +90,12 @@ function tramo(a: PuntoPuerto, b: PuntoPuerto, r: Rect, margen = 0): [number, nu
 /** El segmento entero se puede caminar: no toca obstáculos ni se sale del suelo. */
 function despejado(a: PuntoPuerto, b: PuntoPuerto, pueblo: Pueblo) {
   // Un pelo de holgura: rozar justo la esquina de un obstáculo también cuenta como tocarlo.
-  for (const r of limites[pueblo]) if (tramo(a, b, r, 1e-6)) return false;
+  for (const r of limites[pueblo]) {
+    if (!tramo(a, b, r, 1e-6)) continue;
+    // Un jugador puede haberse detenido a menos de una millonésima
+    // del muro. Dejarle salir, siempre que no toque la propia pared.
+    if (!(dentro(r, a.x, a.z, 1e-6) || dentro(r, b.x, b.z, 1e-6)) || tramo(a, b, r)) return false;
+  }
   const { suelos } = PUEBLOS[pueblo].plano;
   if (!suelos) return dentro(zonas[pueblo], b.x, b.z);
   // Un paso de la cuadrícula casi siempre cabe en una sola losa.
@@ -109,6 +114,73 @@ function despejado(a: PuntoPuerto, b: PuntoPuerto, pueblo: Pueblo) {
   }
   return cubierto >= 1 - 1e-9 && transitable(b.x, b.z, pueblo);
 }
+
+const MARGEN_MURO = 0.00001;
+// Las puntas de una rampa y los callejones junto a una puerta pueden
+// contener al viajero sin contener un solo centro de la cuadrícula.
+// Solo si falla la búsqueda normal, partir cada suelo en rectángulos
+// sin obstáculos y cruzar entre ellos por el centro de su intersección.
+function despejarSuelo(suelo: Rect, muros: Rect[]): Rect[] {
+  let piezas = [suelo];
+  for (const [x0, z0, x1, z1] of muros) {
+    const izq = x0 - MARGEN_MURO, der = x1 + MARGEN_MURO;
+    const fondo = z0 - MARGEN_MURO, frente = z1 + MARGEN_MURO;
+    const siguiente: Rect[] = [];
+    for (const r of piezas) {
+      const [a, b, c, d] = r;
+      if (c <= izq || a >= der || d <= fondo || b >= frente) {
+        siguiente.push(r);
+        continue;
+      }
+      if (a < izq) siguiente.push([a, b, izq, d]);
+      if (c > der) siguiente.push([der, b, c, d]);
+      const l = Math.max(a, izq), u = Math.min(c, der);
+      if (b < fondo) siguiente.push([l, b, u, fondo]);
+      if (d > frente) siguiente.push([l, frente, u, d]);
+    }
+    piezas = siguiente;
+  }
+  return piezas;
+}
+
+function salirDelBorde(desde: PuntoPuerto, hasta: PuntoPuerto, pueblo: Pueblo): PuntoPuerto[] {
+  const { suelos } = PUEBLOS[pueblo].plano;
+  const m = MARGEN_SUELO;
+  const pisos: Rect[] = suelos?.map(({ r: [a, b, c, d] }) => [a - m, b - m, c + m, d + m]) ?? [zonas[pueblo]];
+  const libres = pisos.flatMap(r => despejarSuelo(r, limites[pueblo]));
+  const cola: number[] = [];
+  const anterior = new Map<number, { padre: number; paso: PuntoPuerto }>();
+  for (let i = 0; i < libres.length; i++) {
+    if (!dentro(libres[i], desde.x, desde.z, MARGEN_MURO)) continue;
+    cola.push(i);
+    anterior.set(i, { padre: -1, paso: desde });
+  }
+  for (let n = 0; n < cola.length; n++) {
+    const i = cola[n], r = libres[i];
+    if (dentro(r, hasta.x, hasta.z, MARGEN_MURO) && despejado(anterior.get(i)!.paso, hasta, pueblo)) {
+      const pasos = [hasta];
+      for (let j = i; ; ) {
+        const { padre, paso } = anterior.get(j)!;
+        if (padre === -1) return pasos;
+        pasos.unshift(paso);
+        j = padre;
+      }
+    }
+    for (let j = 0; j < libres.length; j++) {
+      if (anterior.has(j)) continue;
+      const s = libres[j];
+      const a = Math.max(r[0], s[0]), b = Math.max(r[1], s[1]);
+      const c = Math.min(r[2], s[2]), d = Math.min(r[3], s[3]);
+      if (a > c || b > d) continue;
+      const paso = { x: (a + c) / 2, z: (b + d) / 2 };
+      if (!despejado(anterior.get(i)!.paso, paso, pueblo)) continue;
+      anterior.set(j, { padre: i, paso });
+      cola.push(j);
+    }
+  }
+  return [];
+}
+
 const DIRECCIONES = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 
 // El camino directo sirve en una plaza. En callejones y muelles la cuadrícula busca el rodeo
@@ -147,8 +219,7 @@ export function rutaPuerto(
       padres.push(i);
     }
   }
-  if (fin < 0) return [];
-  const pasos = [hasta];
+  const pasos = fin < 0 ? salirDelBorde(desde, hasta, pueblo) : [hasta];
   for (let j = fin; j > 0; j = padres[j]) pasos.unshift(cola[j]);
   const ruta: PuntoPuerto[] = [];
   let ancla = desde;

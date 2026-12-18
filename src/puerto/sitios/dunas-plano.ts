@@ -289,6 +289,8 @@ export const VALLAS: Rect[] = [
   // Pretil del mirador, con el paso central libre hacia la escalera.
   [5.87, -6.68, 6.13, -3.72], [9.91, -5.04, 10.1, -3.72],
   [6, -3.96, 7.34, -3.66], [8.66, -3.96, 10.08, -3.66],
+  // Los muretes laterales impiden saltar de la arena a media escalera.
+  [7.033, -3.8, 7.37, -0.317], [8.63, -3.8, 8.967, -0.317],
   [6.16, -5.67, 7.43, -4.01], // bebedero y espacio del rebaño
   [9, -4.55, 9.4, -4.05], // prismáticos
   [6.15, -6.37, 7.55, -5.82], [8.46, -6.37, 9.88, -5.82], // bancos

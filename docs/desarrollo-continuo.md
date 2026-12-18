@@ -155,9 +155,11 @@
   las 84 casas anteriores al taller, 1.257 rutas a cuatro ritmos, 804 rutas
   de cámara en cuatro formatos y los encargos desde la portada hasta el til.
   En el taller se probaron cuatro formatos táctiles y 18 cierres y reaperturas.
-- Cada ruta usa una cuadrícula de medio metro y solo comprueba los cortes
-  cercanos. Se compararon los puntos exactos de las 1.257 rutas anteriores
-  y 73.170 cotas en 37 lugares. Se conserva el orden al elegir caminos.
+- Las rutas parten de una cuadrícula de medio metro. Cuando se queda
+  corta en una esquina, se cruzan los rectángulos libres del suelo.
+  Se revisaron 354.643 puntos en 40 lugares y se repitieron 5.636 rutas
+  de borde a cuatro ritmos. Interactuar mientras se llega a un rincón
+  interrumpe el paseo sin abrir una segunda vez el diálogo.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
