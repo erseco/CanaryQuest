@@ -205,3 +205,56 @@ export function barrancoMogan({ pieza, formas: { caja, esfera }, ventanas }: Pic
   geo.computeVertexNormals();
   return geo;
 }
+
+/** La marea deja una franja de arena húmeda entre los dos extremos rocosos.
+ * Hasta el último punto pisable (z = 4,85) se respeta la pendiente de alturaPaseo. */
+export function playaMogan({ pieza, formas: { esfera } }: Pick<Taller, 'pieza' | 'formas'>) {
+  const pos: number[] = [], color: number[] = [];
+  const azar = semilla(904);
+  const fila = (x: number) => {
+    const curva = (x + 23) / 8;
+    const playa = 5.32 + curva * curva * 1.16 + 0.14 * Math.sin(x * 1.7);
+    const humeda = 4.22 + 0.32 * Math.sin(x * 1.2) + 0.21 * curva * curva;
+    return [
+      [0, 0, 1], [humeda - 0.24, -(humeda - 0.24) * 0.16, 1],
+      [humeda, -humeda * 0.16, 0.78], [4.85, -0.776, 0.72],
+      [playa, -0.84, 0.68], [playa + 1.25, -1.32, 0.53],
+    ];
+  };
+  // Extender la arena bajo las rocas para que no quede un canal entre ambas.
+  let antes = fila(-32);
+  for (let i = 1; i <= 54; i++) {
+    const x = -32 + i / 3;
+    const ahora = fila(x);
+    for (let j = 1; j < antes.length; j++) {
+      for (const [k, l] of [[0, j - 1], [0, j], [1, j - 1], [1, j - 1], [0, j], [1, j]]) {
+        const [z, y, luz] = (k ? ahora : antes)[l];
+        const u = k ? x : x - 1 / 3;
+        const ala = Math.max(0, -31 - u, u + 15);
+        const t = u < -31 ? 0.3 + 0.7 * T.MathUtils.smoothstep(z, 0, 1.4)
+          : 0.03 + 0.97 * T.MathUtils.smoothstep(z, 3.5, 4.65);
+        const borde = u < -31 ? -31 : -15;
+        pos.push(ala > 0 ? T.MathUtils.lerp(borde, u, t) : u, y - ala * t * 0.12, z);
+        color.push(luz, luz * 0.98 + 0.02, luz * 0.84 + 0.16);
+      }
+    }
+    antes = ahora;
+  }
+  for (const lado of [-1, 1]) {
+    const borde = lado < 0 ? -31 : -15;
+    for (let i = 0; i < 19; i++) {
+      const t = i / 18;
+      const z = lado < 0 ? 0.12 + 6.85 * t : 4.16 + 2.92 * t;
+      const margen = lado < 0 ? 0.58 : 1.14;
+      const x = borde + lado * (margen + 0.57 * azar() - T.MathUtils.smoothstep(t, 0.73, 1) * (margen + 1.2));
+      const r = 0.4 + azar() * 0.48;
+      pieza(esfera, ['#896654', '#69585a', '#987d68'][i % 3], x,
+        (lado < 0 ? -0.16 * z : -0.77) - 0.14, z, r, r * 0.83, r * 1.03, azar(), azar());
+    }
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new T.Float32BufferAttribute(color, 3));
+  geo.computeVertexNormals();
+  return geo;
+}

@@ -833,3 +833,10 @@ Mogán, figuras 7, 20, 27 y 28](https://www.gobiernodecanarias.org/planificacion
 
 Tablas, marco y pictogramas de ancla, pez, casa, flecha y huellas dibujados para
 CanaryQuest mediante Canvas en `src/puerto/carteles.ts` (GPL-3.0).
+
+## Oleaje y arena
+
+La malla de arena húmeda de Mogán, las escolleras, el cálculo de la línea de
+agua, el balanceo y los sombreadores de oleaje y espuma se crearon para
+CanaryQuest (GPL-3.0). La costa y sus movimientos están simplificados para la
+maqueta. El reflejo se basa en el de Three.js acreditado arriba.

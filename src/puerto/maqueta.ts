@@ -1,5 +1,5 @@
 import { persona } from './persona';
-import { barrancoMogan } from './sitios/mogan';
+import { barrancoMogan, playaMogan } from './sitios/mogan';
 import { despejarPaseo } from './visibilidad';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -796,7 +796,13 @@ export function crearMaqueta(
     const arena = cal.clone();
     arena.color.set('#f1cd92');
     superficie(caja, arena, -23, -0.76, -5, 16, 1.52, 10, 4);
-    superficie(caja, arena, -23, -0.896, 3.7, 16, 0.6, 7.6, 4, 0.159);
+    if (pueblo === 'mogan') {
+      const orilla = playaMogan(taller);
+      const mojada = arena.clone();
+      mojada.vertexColors = true;
+      superficie(orilla, mojada, 0, 0, 0, 1, 1, 1, 4);
+      orilla.dispose();
+    } else superficie(caja, arena, -23, -0.896, 3.7, 16, 0.6, 7.6, 4, 0.159);
     const cono = new T.ConeGeometry(1, 1, 10);
     for (const [i, [x, z]] of [
       [-18.4, 1.3],

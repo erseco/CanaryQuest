@@ -75,11 +75,21 @@
   incluida la entrada al patio por detrás de la lonja y la salida a Agaete.
 - Al simular la escena con el renderizador por software de macOS se vieron
   huecos en triángulos grandes, también en un plano de prueba aislado. Para
-  revisar el reflejo se subdividió el plano solo en la simulación. Pendiente
-  contrastar en WebGL el recorte, el agua y su coste en móvil.
+  revisar el reflejo se subdividió el horizonte solo en la simulación.
+  Queda pendiente contrastar en WebGL el recorte, el agua y su coste en móvil.
+
+## Costa
+
+- En 23 lugares el agua sigue los contornos de la costa y los cascos. El mar
+  se ondula sobre una malla de 40 × 40. Al salir se libera el mapa de 512 KiB.
+  En Agaete, con el viajero quieto, las sombras se actualizaron 47 veces en
+  600 fotogramas simulados, frente a las 415 anteriores.
+- La playa de Mogán tiene arena mojada y escolleras fuera del último paso.
+  Se revisaron las dos orillas en la simulación y se repitieron la pesca, la
+  lancha y el rescate desde la portada.
 
 ## Próximos recorridos
 
-- Revisar los reflejos, la espuma, la sombra de las embarcaciones y las palmeras.
+- Revisar el viento y la silueta de las palmeras.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

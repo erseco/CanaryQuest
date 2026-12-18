@@ -8,6 +8,7 @@ import { crearFauna } from './fauna';
 import { DISTANCIA_INICIAL, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
+import { colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import { reunirCabras } from './rebano';
@@ -126,6 +127,7 @@ export async function abrirPuerto(
   const dia = new T.Color(cumbre ? '#bdd5ec' : '#efd6b9'),
     noche = new T.Color(cumbre ? '#070d1f' : '#344e70');
   const cielo = new T.Color(), fondoInterior = new T.Color('#568787');
+  const cenit = new T.Color(pintar ? '#4993bc' : '#3f98ca');
   escena.background = cielo;
   escena.fog = new T.Fog(cielo, plano.bruma?.[0] ?? (grande ? 44 : 26), plano.bruma?.[1] ?? (grande ? 150 : 68));
   const ambiente = new T.HemisphereLight(cumbre ? 0xe2edff : 0xffedd4, 0x8199ae, 1.5);
@@ -239,12 +241,15 @@ export async function abrirPuerto(
   // Reflector tal cual: renderiza el reflejo en cada fotograma. Con N > 0, el
   // reflejo se redibuja a un WebGLRenderTarget propio solo cada N fotogramas y el
   // shader de agua (olas, costa, tiempo, oscuridad…) sigue animándose cada frame.
-  const geometriaAgua = new T.PlaneGeometry(240, 240);
+  mecerBarcos(barcosVisibles, 0, true);
+  const huella = plano.sinMar ? undefined : huellaCosta(exterior, barcosVisibles);
+  const geometriaAgua = new T.PlaneGeometry(240, 240, 40, 40);
   const shaderAgua = {
     name: 'Agua del puerto',
     uniforms: {
       color: { value: null },
       tDiffuse: { value: null },
+      huella: { value: null },
       textureMatrix: { value: null },
       tiempo: { value: 0 },
       oscuridad: { value: 0 },
@@ -257,25 +262,8 @@ export async function abrirPuerto(
             : new T.Vector2(-8, 8),
       },
     },
-    vertexShader: `uniform mat4 textureMatrix; varying vec4 reflejado; varying vec3 pos; void main(){reflejado=textureMatrix*vec4(position,1.);vec4 p=modelMatrix*vec4(position,1.);pos=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
-    fragmentShader: `uniform sampler2D tDiffuse; varying vec4 reflejado; varying vec3 pos; uniform float tiempo; uniform float oscuridad; uniform vec2 orilla; uniform float costaZ;
-    void main(){vec2 p=pos.xz; float a=sin(p.y*5.+sin(p.x*1.8+tiempo*.5)*.6-tiempo*.85);
-      float b=sin(p.y*8.+p.x*.4+sin(p.x*3.-tiempo*.33)-tiempo);
-      float costa=exp(-max(0.,p.y-costaZ)*.28)*smoothstep(orilla.x-4.,orilla.x,p.x)*(1.-smoothstep(orilla.y,orilla.y+4.,p.x));
-      vec3 c=mix(vec3(.025,.34,.39),vec3(.12,.60,.55),costa*.72+.16*sin(p.x*.18+p.y*.21));
-      c+=vec3(.19,.22,.18)*smoothstep(.88,1.,a)*smoothstep(.45,.95,b);
-      c=mix(c,c*vec3(.23,.34,.49),oscuridad);
-      float reflejo=exp(-abs(abs(p.x)-3.)*2.)*exp(-abs(p.y-4.)*.48);
-      c+=vec3(.8,.38,.08)*reflejo*smoothstep(.45,1.,a)*oscuridad;
-      float bruma=smoothstep(25.,90.,length(p));
-      c=mix(c,mix(vec3(.49,.75,.74),vec3(.04,.08,.16),oscuridad),bruma);
-      vec2 uv=reflejado.xy/reflejado.w;
-      vec2 onda=vec2(sin(p.y*3.+tiempo*.8)+a,b+a)*.0027;
-      vec3 espejo=texture2D(tDiffuse,uv+onda).rgb;
-      c=mix(c,espejo,.37+.25*oscuridad);
-      gl_FragColor=vec4(c,1.);
-      #include <colorspace_fragment>
-    }`,
+    vertexShader: verticeAgua,
+    fragmentShader: colorAgua,
   };
   let mar: Reflector | T.Mesh;
   let aguaMaterial: T.ShaderMaterial;
@@ -379,7 +367,8 @@ export async function abrirPuerto(
     aguaMaterial = mar.material as T.ShaderMaterial;
   }
   mar.rotation.x = -Math.PI / 2;
-  mar.position.y = -0.84;
+  aguaMaterial.uniforms.huella.value = huella ?? null;
+  mar.position.y = NIVEL_MAR;
   mar.visible = !plano.sinMar;
   exterior.add(mar);
   // Una señal suspendida distingue al personaje con el que se puede hablar.
@@ -1120,15 +1109,7 @@ export async function abrirPuerto(
   const pulsada = (...codigos: string[]) => Number(codigos.some((c) => teclas.has(c)));
   const posicionSombra = new T.Vector3();
   let giroSombra = 0;
-  // Estado previo de cada barco visible, CUANTIZADO a un paso de 0.01, para saber
-  // si un barco se movió de verdad (no solo el vaivén del seno) y solo entonces
-  // recalcular el mapa de sombras. Ver el bloque de sombras en `frame`.
-  const PASO_BARCO = 0.01,
-    EPSILON_POSICION = 0.001,
-    EPSILON_ROTACION = 0.002;
-  const cuantizar = (valor: number) => Math.round(valor / PASO_BARCO) * PASO_BARCO;
-  const posicionBarco = barcosVisibles.map((b) => new T.Vector3(cuantizar(b.position.x), cuantizar(b.position.y), cuantizar(b.position.z)));
-  const rotacionBarco = barcosVisibles.map((b) => new T.Euler(cuantizar(b.rotation.x), cuantizar(b.rotation.y), cuantizar(b.rotation.z)));
+  let ultimaSombra = 0, oleajeQuieto = movimientoReducido.matches;
   function frame(ahora: number) {
     const dt = T.MathUtils.clamp((ahora - previo) / 1000, 0, 0.06);
     previo = ahora;
@@ -1242,11 +1223,7 @@ export async function abrirPuerto(
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
-    barcosVisibles.forEach((b, i) => {
-      b.position.y = -1.03 + 0.045 * Math.sin(tiempo * 1.6 + i);
-      b.rotation.z = 0.035 * Math.sin(tiempo + i);
-      b.rotation.y = b.userData.rumbo ?? 1.15 + i * 0.55;
-    });
+    if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
     if (faena && pastor.visible && (!movimientoReducido.matches || enFaena)) {
       faena.actualizar(dt, tiempo);
       if (enFaena && !casaActual) sol.shadow.needsUpdate = true;
@@ -1275,7 +1252,10 @@ export async function abrirPuerto(
     if (casaActual) cielo.copy(fondoInterior);
     else cielo.copy(dia).lerp(noche, luz);
     (escena.fog as T.Fog).color.copy(cielo);
-    aguaMaterial.uniforms.tiempo.value = tiempo;
+    // El reflejo bajo la cámara ve por encima del cilindro. Prolongar el azul
+    // del cielo a esa altura sin cambiar el tono cálido de la bruma lejana.
+    if (!casaActual && !plano.sinMar && !cumbre) cielo.copy(cenit).multiply(paisaje.color);
+    aguaMaterial.uniforms.tiempo.value = reducir ? 0 : tiempo;
     aguaMaterial.uniforms.oscuridad.value = luz;
     if (giroRincon !== undefined) {
       angulo = T.MathUtils.damp(angulo, giroRincon, 2.6, dt);
@@ -1296,42 +1276,15 @@ export async function abrirPuerto(
       camara.updateMatrixWorld();
       for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, escaparate || !!lance);
     }
-    // Los barcos y el viajero son los únicos objetos animados que proyectan sombra.
-    // Solo se recalcula el mapa de sombras cuando un objeto dinámico se movió de
-    // verdad: el viajero se compara con su última posición/giro y cada barco con su
-    // transformación previa cuantizada, de modo que el vaivén sutil del oleaje NO
-    // redibuja las sombras cada fotograma (un puerto con barcos ya no anula el
-    // `sol.shadow.autoUpdate = false`).
-    const viajeroCambio = jugador.visible && (dx || dz || !posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y);
-    let barcoCambio = false;
-    if (!casaActual) {
-      barcosVisibles.forEach((b, i) => {
-        // Se redondea a un paso grueso (0.01) antes de comparar: el balanceo de los
-        // senos (±0.045 en Y y ±0.035 en Z) apenas cruza de paso de vez en cuando,
-        // así que la sombra solo se refresca con un desplazamiento real del barco.
-        const cx = cuantizar(b.position.x),
-          cy = cuantizar(b.position.y),
-          cz = cuantizar(b.position.z);
-        const rx = cuantizar(b.rotation.x),
-          ry = cuantizar(b.rotation.y),
-          rz = cuantizar(b.rotation.z);
-        const p = posicionBarco[i],
-          r = rotacionBarco[i];
-        if (
-          Math.abs(p.x - cx) > EPSILON_POSICION ||
-          Math.abs(p.y - cy) > EPSILON_POSICION ||
-          Math.abs(p.z - cz) > EPSILON_POSICION ||
-          Math.abs(r.x - rx) > EPSILON_ROTACION ||
-          Math.abs(r.y - ry) > EPSILON_ROTACION ||
-          Math.abs(r.z - rz) > EPSILON_ROTACION
-        ) {
-          barcoCambio = true;
-          p.set(cx, cy, cz);
-          r.set(rx, ry, rz);
-        }
-      });
-    }
+    // Un casco amarrado se mueve menos de dos centímetros en 0,2 s. En reposo,
+    // basta una actualización conjunta para todos, incluso en los puertos grandes.
+    const barcoCambio = !casaActual && barcosVisibles.length > 0
+      && (oleajeQuieto !== reducir || (!reducir && tiempo - ultimaSombra >= 0.2));
+    const viajeroCambio = jugador.visible
+      && (!posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y || pesoCaminar > 0.05);
     if (viajeroCambio || barcoCambio || lance) {
+      ultimaSombra = tiempo;
+      oleajeQuieto = reducir;
       sol.shadow.needsUpdate = true;
       posicionSombra.copy(pos);
       giroSombra = jugador.rotation.y;
@@ -1398,6 +1351,7 @@ export async function abrirPuerto(
       texturas.forEach(mapa => mapa.dispose());
       // En modo throttle el target es propio; en el comportamiento por defecto
       // pertenece al Reflector.
+      huella?.dispose();
       if (renderTargetAgua) renderTargetAgua.dispose();
       else (mar as Reflector).getRenderTarget().dispose();
       sol.shadow.dispose();

@@ -1,0 +1,155 @@
+import * as T from 'three';
+
+export const NIVEL_MAR = -0.84;
+const LADO = 512, ANCHO = 108, PIXEL = ANCHO / LADO;
+const ALCANCE = 4;
+
+/** Intersección de las caras con el nivel del agua. Las piezas ya están
+ * combinadas en lotes, así que también se leen los salientes y las escolleras. */
+export function huellaCosta(exterior: T.Group, barcos: T.Group[]) {
+  exterior.updateMatrixWorld(true);
+  const datos = new Uint8Array(LADO * LADO * 2);
+  const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+  const p = new T.Vector3(), q = new T.Vector3();
+  const matriz = new T.Matrix4();
+  function segmento(canal: number) {
+    const n = Math.max(1, Math.ceil(Math.hypot(p.x - q.x, p.z - q.z) * 2 / PIXEL));
+    for (let i = 0; i <= n; i++) {
+      const x = Math.floor(T.MathUtils.lerp(p.x, q.x, i / n) / PIXEL + LADO / 2);
+      const z = Math.floor(T.MathUtils.lerp(p.z, q.z, i / n) / PIXEL + LADO / 2);
+      if (x >= 0 && x < LADO && z >= 0 && z < LADO) datos[2 * (z * LADO + x) + canal] = 255;
+    }
+  }
+  function cortar(solo: T.Vector3, u: T.Vector3, v: T.Vector3, canal: number) {
+    p.lerpVectors(solo, u, (NIVEL_MAR - solo.y) / (u.y - solo.y));
+    q.lerpVectors(solo, v, (NIVEL_MAR - solo.y) / (v.y - solo.y));
+    segmento(canal);
+  }
+  function malla(o: T.Object3D, canal: number) {
+    if (!(o instanceof T.Mesh) || o.material instanceof T.MeshBasicMaterial) return;
+    const g = o.geometry as T.BufferGeometry;
+    const xyz = g.getAttribute('position'), indices = g.index;
+    const n = indices?.count ?? xyz.count;
+    for (let j = 0; j < (o instanceof T.InstancedMesh ? o.count : 1); j++) {
+      if (o instanceof T.InstancedMesh) {
+        o.getMatrixAt(j, matriz);
+        matriz.premultiply(o.matrixWorld);
+      } else matriz.copy(o.matrixWorld);
+      for (let i = 0; i < n; i += 3) {
+        a.fromBufferAttribute(xyz, indices ? indices.getX(i) : i).applyMatrix4(matriz);
+        b.fromBufferAttribute(xyz, indices ? indices.getX(i + 1) : i + 1).applyMatrix4(matriz);
+        c.fromBufferAttribute(xyz, indices ? indices.getX(i + 2) : i + 2).applyMatrix4(matriz);
+        const va = a.y >= NIVEL_MAR, vb = b.y >= NIVEL_MAR, vc = c.y >= NIVEL_MAR;
+        if (va === vb && vb === vc) continue;
+        if (va === vb) cortar(c, a, b, canal);
+        else if (vb === vc) cortar(a, b, c, canal);
+        else cortar(b, a, c, canal);
+      }
+    }
+  }
+  for (const o of exterior.children) if (o.visible) malla(o, 0);
+  for (const barco of barcos) barco.traverseVisible(o => malla(o, 1));
+  extender(datos);
+  const mapa = new T.DataTexture(datos, LADO, LADO, T.RGFormat);
+  mapa.minFilter = mapa.magFilter = T.LinearFilter;
+  mapa.needsUpdate = true;
+  return mapa;
+}
+
+/** Dos barridos de distancia. Rojo para la costa, verde para los cascos.
+ * Un único muestreo del mapa por fragmento con independencia del número de barcos. */
+function extender(datos: Uint8Array) {
+  const coste = Math.round(255 * PIXEL / ALCANCE);
+  const diagonal = Math.round(coste * Math.SQRT2);
+  for (const sentido of [1, -1]) {
+    const dx = 2 * sentido, dz = dx * LADO;
+    for (let j = 1; j < LADO - 1; j++) {
+      const z = sentido === 1 ? j : LADO - 1 - j;
+      let i = (z * LADO + (sentido === 1 ? 1 : LADO - 2)) * 2;
+      for (let x = 1; x < LADO - 1; x++, i += dx) {
+        for (let c = i; c < i + 2; c++) {
+          datos[c] = Math.max(datos[c], datos[c - dx] - coste, datos[c - dz] - coste,
+            datos[c - dz - dx] - diagonal, datos[c - dz + dx] - diagonal);
+        }
+      }
+    }
+  }
+}
+
+/** Cabeceo en proa y balanceo transversal. La fase depende del amarre,
+ * y el rumbo de los ferris lo sigue marcando cada puerto. */
+export function mecerBarcos(barcos: T.Group[], tiempo: number, quieto: boolean) {
+  barcos.forEach((b, i) => {
+    const fase = b.position.x * 0.43 + b.position.z * 0.32;
+    const ola = quieto ? 0 : Math.sin(tiempo * 1.53 + fase);
+    const fondo = quieto ? 0 : Math.sin(tiempo * 0.92 + i);
+    b.position.y = -1.03 + 0.033 * ola + 0.015 * fondo;
+    b.rotation.order = 'YXZ';
+    b.rotation.y = b.userData.rumbo ?? 1.15 + i * 0.55;
+    b.rotation.x = quieto ? 0 : 0.012 * Math.cos(tiempo * 1.53 + fase);
+    b.rotation.z = 0.024 * fondo - 0.009 * ola;
+  });
+}
+
+export const verticeAgua = `
+  uniform mat4 textureMatrix;
+  uniform float tiempo;
+  varying vec4 reflejado;
+  varying vec3 pos;
+  void main() {
+    reflejado = textureMatrix * vec4(position, 1.);
+    vec4 p = modelMatrix * vec4(position, 1.);
+    p.y += .028 * sin(.30 * p.x + .26 * p.z - tiempo * 1.53) + .015 * sin(.48 * p.z - tiempo * .92);
+    pos = p.xyz;
+    gl_Position = projectionMatrix * viewMatrix * p;
+  }
+`;
+
+export const colorAgua = `
+  uniform sampler2D tDiffuse, huella;
+  uniform float tiempo, oscuridad, costaZ;
+  uniform vec2 orilla;
+  varying vec4 reflejado;
+  varying vec3 pos;
+  void main() {
+    vec2 p = pos.xz;
+    vec2 uvCosta = p / ${ANCHO.toFixed(1)};
+    float dentro = 1. - smoothstep(.44, .498, max(abs(uvCosta.x), abs(uvCosta.y)));
+    vec2 cercania = texture2D(huella, uvCosta + .5).rg * dentro;
+    float arena = cercania.r, casco = cercania.g;
+    float d = (1. - arena) * ${ALCANCE.toFixed(1)};
+    float agua = sin(p.y * 1.72 + p.x * .65 - tiempo * 1.35);
+    float a = sin(p.y * 5. + sin(p.x * 1.8 + tiempo * .5) * .6 - tiempo * .85);
+    float b = sin(p.y * 8. + p.x * .4 + sin(p.x * 3. - tiempo * .33) - tiempo);
+    float costa = exp(-max(0., p.y - costaZ) * .28) * smoothstep(orilla.x - 4., orilla.x, p.x)
+      * (1. - smoothstep(orilla.y, orilla.y + 4., p.x));
+    float bajo = .44 * costa + .3 * arena + .11 * sin(p.x * .4 + p.y * .32) + .045 * agua;
+    vec3 c = mix(vec3(.012, .218, .324), vec3(.103, .658, .535), clamp(bajo + .09, 0., 1.));
+    // Las bandas de sol quedan atrapadas en las zonas de poco fondo.
+    float sol = smoothstep(.865, .99, a) * smoothstep(.2, .92, b);
+    c += vec3(.145, .19, .145) * sol;
+    c = mix(c, c * vec3(.12, .21, .38), oscuridad);
+    // El reflejo se debilita al mirar de arriba y se quiebra con el oleaje.
+    vec2 onda = vec2(agua + a, .79 * b + a) * .0039;
+    vec3 espejo = texture2D(tDiffuse, clamp(reflejado.xy / reflejado.w + onda, .002, .998)).rgb;
+    float picado = clamp(normalize(cameraPosition - pos).y, 0., 1.);
+    float brillo = .4 - .285 * picado + .22 * oscuridad;
+    c = mix(c, min(espejo, vec3(1.35)), brillo);
+    c *= 1. - .32 * smoothstep(.77, 1., casco) - .18 * smoothstep(.8, 1., arena);
+    // Resaca fragmentada junto a la piedra y ondas que salen de los cascos.
+    float ola = d + .085 * a + .055 * b;
+    float labio = 1. - smoothstep(.01, .145, abs(ola - .155 - .12 * agua));
+    float rotura = smoothstep(-.4, .45, .55 * agua + .35 * b + .2 * a);
+    float resaca = smoothstep(.88, 1., cos(7.5 * ola + tiempo * 1.4)) * smoothstep(.48, .9, arena);
+    float cascoOla = smoothstep(.88, 1., cos((1. - casco) * 41. - tiempo * 2.4 + .44 * a));
+    float espuma = labio * (.33 + rotura * .56) + resaca * .43 * rotura
+      + cascoOla * smoothstep(.62, .92, casco) * (.13 + .45 * rotura);
+    c = mix(c, mix(vec3(.87, .97, .87), vec3(.18, .35, .39), oscuridad), min(.88, espuma));
+    float luz = exp(-abs(abs(p.x) - 3.) * 2.) * exp(-abs(p.y - 4.) * .48);
+    c += vec3(.8, .38, .08) * luz * smoothstep(.45, 1., a) * oscuridad;
+    float bruma = smoothstep(25., 90., length(p)) * (1. - max(arena, casco));
+    c = mix(c, mix(vec3(.49, .75, .74), vec3(.04, .08, .16), oscuridad), bruma);
+    gl_FragColor = vec4(c, 1.);
+    #include <colorspace_fragment>
+  }
+`;
