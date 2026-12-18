@@ -100,6 +100,21 @@ describe('SaveManager', () => {
   });
 });
 
+describe('Cuaderno de Ada', () => {
+  it('guarda el último aro y descarta sólo el tramo inválido', () => {
+    const p = SaveManager.nueva();
+    p.silbo = { ronda: 1, trazo: [3, 2, 1, 0] };
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.silbo).toEqual(p.silbo);
+    p.silbo.trazo.push(3);
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.silbo?.trazo).toEqual([3, 2, 1, 0]);
+    p.silbo.ronda = -5;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()).toEqual(SaveManager.nueva());
+  });
+});
+
 describe('AjustesStore', () => {
   it('sin ajustes guardados usa los valores por defecto', () => {
     expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.5 });

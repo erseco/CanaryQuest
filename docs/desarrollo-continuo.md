@@ -96,8 +96,16 @@
 - Se revisaron las dos explanadas y el sendero en simulación. Se probaron
   los cambios de dirección del ave y se repitieron 1.206 rutas a cuatro ritmos.
 
+- Ada abre un cuaderno en 3D con dos vuelos. El tercero se juega junto al
+  til. Cada aro se guarda. En «Sin prisa» se vuela por turnos. Se conserva
+  la llegada directa de las partidas v1 que ya pasaron las dos lecciones.
+- En la simulación se probaron arrastre en cuatro formatos, teclado, pausa,
+  16 cierres, las dos lecciones y el regreso al til, la entrega del símbolo
+  y el repaso. La salida de audio se simuló con el reloj de Web Audio.
+  Quedan pendientes en navegador la escucha y los controles superpuestos.
+
 ## Próximos recorridos
 
 - Revisar el viento y la silueta de las palmeras.
-- En Garajonay, revisar las dos conversaciones con la maestra y el camino al
-  corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.
+- Betancuria y el queso majorero. Seguir con el Roque de los Muchachos,
+  La Restinga y La Graciosa.

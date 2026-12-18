@@ -3,6 +3,7 @@ import { QuestManager, type EventoJuego } from './QuestManager';
 import { SaveManager, type Partida } from './SaveManager';
 import type { IslaId } from '../data/islas';
 import { MISIONES } from '../data/misiones';
+import { CLARO, ECO, ID_SILBO, MAESTRA, turnoSilbo } from './Silbo';
 import type { EventoDialogo } from './DialogueBox';
 
 type Interlocutor = Pick<EventoDialogo, 'retrato'> & { npc: string };
@@ -55,6 +56,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
   });
 
   game.events.on('llegar', ({ poi }: { poi: string }) => {
+    if (poi === CLARO && turnoSilbo(partida().misiones[ID_SILBO], partida().silbo) === 'eco') return;
     avanzar({ tipo: 'llegar', objetivo: poi });
   });
 
@@ -136,6 +138,10 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     const paso = qm.pasoActual(id);
     if (paso?.tipo !== 'hablar' || paso.npc !== npc) {
       game.events.emit('dialogo', { clave: `${id}-en-curso`, ...interlocutor });
+      return;
+    }
+    if (npc === MAESTRA && paso.dialogo === 'silbo-leccion-2' && partida().silbo?.ronda !== ECO) {
+      game.events.emit('dialogo', { clave: 'silbo-repetir', ...interlocutor });
       return;
     }
     qm.notificar({ tipo: 'hablar', objetivo: npc });

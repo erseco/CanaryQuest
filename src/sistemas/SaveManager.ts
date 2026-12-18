@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { recuperarSilbo, type Leccion } from './Silbo';
 import type { Oficio } from './OficiosMogan';
 import { PREMIOS_TRAMO, type ProgresoTramo } from './TramoCanario';
 
@@ -19,6 +20,7 @@ export interface Partida {
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
   tramoCanario?: ProgresoTramo;
+  silbo?: Leccion;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -60,6 +62,9 @@ export const SaveManager = {
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
+      const silbo = recuperarSilbo(dato.silbo);
+      if (silbo) dato.silbo = silbo;
+      else delete dato.silbo;
       const tramo = dato.tramoCanario;
       if (!tramo || typeof tramo !== 'object' || Array.isArray(tramo)) delete dato.tramoCanario;
       else if (tramo.mogan !== undefined) {

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { DIALOGOS, OBJETIVOS } from '../data/dialogos';
+import { ID_SILBO } from '../sistemas/Silbo';
 import { MISIONES } from '../data/misiones';
 import type { QuestManager } from '../sistemas/QuestManager';
 import type { EventoDialogo } from '../sistemas/DialogueBox';
@@ -26,7 +27,7 @@ export class PuertoScene extends Phaser.Scene {
     this.game.events.emit('guardar-partida');
     // El personaje del lugar lleva su misión; el rastro de las cabras sigue siendo del pastor.
     const personaje = PUEBLOS[pueblo].personaje;
-    const mision = personaje?.mision ?? 'pastor-roque-nublo';
+    const mision = personaje?.mision ?? (pueblo === 'garajonay' ? ID_SILBO : 'pastor-roque-nublo');
     const cabras = 'pastor-roque-nublo';
     if (this.scene.isActive('UI')) this.scene.sleep('UI');
 
@@ -92,6 +93,11 @@ export class PuertoScene extends Phaser.Scene {
           partida,
           enRastro,
           guardar: () => this.game.events.emit('guardar-partida'),
+          salidaSilbo: () => {
+            const s = this.sound;
+            if ('context' in s && 'destination' in s && !s.locked && !s.mute && s.volume > 0
+              && s.context.state === 'running') return { context: s.context, destination: s.destination };
+          },
           sonido: fin => {
             if (!this.sound.locked && !this.sound.mute)
               this.sound.play(fin ? 'sfx-achievement' : 'sfx-loot', { volume: fin ? 0.45 : 0.18 });

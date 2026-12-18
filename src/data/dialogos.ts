@@ -49,19 +49,21 @@ export const DIALOGOS: Record<string, string[]> = {
 
   // La Gomera — El silbo del bosque
   'silbo-leccion-1': [
-    'Esto es el silbo gomero: un idioma silbado para hablar de barranco a barranco.',
-    'Vuelve a hablarme y te enseño la segunda lección.',
+    'Me llamo Ada. Mi madre me llamaba desde el otro lado del barranco. ¡Hasta me decía qué había de almuerzo!',
+    'Con el silbo gomero podemos decir en español lo que queramos. Oye cómo cambia el tono y dónde se corta.',
+    'Mira la turqué de mi cuaderno. Guíala como si su vuelo fuera la línea de un silbido. He inventado los sonidos para practicar, sin palabras.',
   ],
+  'silbo-repetir': ['¿Seguimos? Te guardé la página del último vuelo.'],
   'silbo-leccion-2': [
-    'El tono sube y baja para imitar las vocales.',
-    'Ve al corazón del bosque, al norte, y silba.',
+    '¡Ahí está el corte! ¿Ves la franja clara de la cola, justo antes de la punta oscura? Así puedes reconocer a la turqué.',
+    'Sigue el sendero al norte hasta el Corazón del bosque. Para el último dibujo, abre el cuaderno junto al til. Escucha qué bien se oye el monte en silencio.',
   ],
-  'silbo-del-bosque-en-curso': ['Sigue el sendero al norte, hasta el corazón del bosque.'],
+  'silbo-del-bosque-en-curso': ['Desde Laguna Grande sigue el sendero al norte hasta el Corazón del bosque.'],
   'silbo-del-bosque-fin': [
-    'Silbas, y la niebla te devuelve el silbido.',
-    '¡El símbolo guanche de La Gomera!',
+    'Cierras el cuaderno. Entre el goteo de las hojas y el canto de un mirlo, recuerdas la voz de Ada.',
+    '¡Has conseguido el símbolo de La Gomera!',
   ],
-  'silbo-del-bosque-completada': ['Ya silbas casi como un gomero.'],
+  'silbo-del-bosque-completada': ['¿Volamos otra vez? Cada vez que abro este cuaderno me acuerdo de mi madre.'],
 
   // Fuerteventura — El queso majorero robado
   'quesera-encargo': [
@@ -144,6 +146,29 @@ export const CARTA = {
   fuente: 'Relieve · MDT200 © Instituto Geográfico Nacional', sitios: 'Lugares visitables',
   ayuda: 'Toca el suelo para caminar. Arrastra para girar. Flechas o WASD para moverte.',
 };
+export const SILBO = {
+  titulo: 'El silbo del bosque',
+  buscar: 'Encuentra a Ada, la maestra silbadora, al pie del sendero de Laguna Grande.',
+  vuelos: ['La subida', 'El corte', 'El eco del til'],
+  nombres: ['Corte', 'Grave', 'Medio', 'Agudo'],
+  guia: 'Lleva la turqué por los aros. Arrastra para subir o bajar, o pulsa un tono.',
+  corte: 'El arco cuadrado marca un silencio. Baja hasta «Corte» para cruzarlo.',
+  eco: 'Sigue la curva de Ada. Después del corte, vuelve al tono agudo.',
+  guardar: 'Puedes cerrar el cuaderno. Guardamos cada aro que cruces.',
+  practica: 'Vuelve a volar sin cambiar tu partida.',
+  teclado: 'Usa ↑ ↓ o los números 0 a 3. Espacio para pausar.',
+  zona: 'Mueve la paloma turqué',
+  tocar: 'Oír el dibujo', parar: 'Parar', vuelo: 'Volar', pausa: 'Pausa', seguir: 'Seguir',
+  lento: 'Sin prisa', normal: 'Vuelo continuo', fin: 'Volver', nuevo: 'Otro dibujo',
+  sinAudio: 'El sonido está desactivado o no está disponible. Sigue los aros.',
+  escuchar: 'Fíjate en qué momento cambia el tono.',
+  ayuda: 'Elige el tono de cada aro. La turqué te espera.',
+  acierto: ['¡Arriba y abajo! El siguiente dibujo tiene un corte.', '¡Has enlazado dos soplos!', '¡El último dibujo está completo!'],
+  error: (tono: string) => `Esta vez toca «${tono}». Prueba otra vez desde aquí.`,
+  proximo: (tono: string, n: number, total: number) => `Aro ${n} de ${total} · ${tono}`,
+  pagina: (n: number) => `Dibujo ${n} de 3`,
+};
+
 export const RASTRO = {
   pista: 'Sigue las huellas · E para llamar',
   balido: '¡Beee!',
@@ -289,6 +314,10 @@ export const PORTADA = {
 
 /** Lo que pide el diario de viaje en cada paso de las misiones de los personajes de los pueblos. */
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'silbo-del-bosque': {
+    pasos: ['', 'Practica los dos primeros vuelos con Ada, en Laguna Grande.', 'Busca el Corazón del bosque al norte del claro.'],
+    completada: 'Has recuperado el símbolo de La Gomera. Con Ada puedes repasar los dibujos.',
+  },
   'pastor-roque-nublo': {
     pasos: ['', 'Elige «Rastro de las cabras» y sigue las huellas.', 'Vuelve al rastro y deja paso al cangrejo.', 'Vuelve con el pastor.'],
     completada: 'Has reunido al rebaño.',

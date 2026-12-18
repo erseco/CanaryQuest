@@ -850,3 +850,13 @@ las fichas de [SEO/BirdLife](https://seo.org/ave/paloma-turque/) y del
 [Parque Nacional de Garajonay](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/visita-virtual/fauna/paloma-turque.html)
 y los itinerarios de [Laguna Grande II](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/guia-visitante/ruta6.html)
 y [Raso de la Bruma](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/guia-visitante/ruta12.html).
+
+## El cuaderno de Ada
+
+La ilustración tridimensional del barranco, los aros y el sonido sintetizado de
+los tres vuelos son originales de CanaryQuest (GPL-3.0). Son ejercicios de
+altura y continuidad con sonidos inventados. Las curvas no tienen traducción ni
+pretenden transcribir los fonemas del español silbado. Referencias de contexto
+en la [ficha de la UNESCO](https://ich.unesco.org/es/RL/el-silbo-gomero-lenguaje-silbado-de-la-isla-de-la-gomera-islas-canarias-00172),
+los [materiales didácticos del Gobierno de Canarias, pp. 24–28](https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/programas-redes-educativas/_galerias/galeria_documentos/contenidos-canarios/libro-silbo-gomero.pdf#page=24)
+y las [recomendaciones del Parque Nacional de Garajonay](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/garajonay/guia-visitante/recomendaciones.html).

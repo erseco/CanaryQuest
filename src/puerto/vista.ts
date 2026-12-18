@@ -11,6 +11,9 @@ import { crearCartel } from './carteles';
 import { colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
+import { abrirSilbo } from './silbo';
+import type { SalidaSilbo } from './vozSilbo';
+import { CLARO, ECO, ID_SILBO, MAESTRA, leccion, turnoSilbo } from '../sistemas/Silbo';
 import { reunirCabras } from './rebano';
 import {
   alturaPaseo,
@@ -23,7 +26,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { OFICIOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { SILBO, OFICIOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -81,6 +84,7 @@ export async function abrirPuerto(
     guardar: () => void;
     sonido: (fin: boolean) => void;
     enRastro?: () => boolean;
+    salidaSilbo?: () => SalidaSilbo | undefined;
   },
 ) {
   const barrio = PUEBLOS[pueblo];
@@ -458,6 +462,31 @@ export async function abrirPuerto(
     return id && datosPartida && !datosPartida.partida.inventario.includes(id) ? id : undefined;
   }
   let trabajo: HTMLDialogElement | undefined;
+  let silbo: ReturnType<typeof abrirSilbo> | undefined;
+  function cuadernoDeAda(rincon: Rincon) {
+    if (pueblo !== 'garajonay' || !datosPartida || trabajo?.open) return false;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    const tipo = turnoSilbo(partida.misiones[ID_SILBO], partida.silbo);
+    if (!tipo || (tipo === 'eco' ? rincon.poi !== CLARO : rincon.npc !== MAESTRA)) return false;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    const practica = tipo === 'practica';
+    const inicio = practica || !partida.silbo || (tipo === 'clase' && partida.silbo.ronda >= ECO)
+      ? leccion() : partida.silbo;
+    accion.focus({ preventScroll: true });
+    silbo = abrirSilbo(root, inicio, practica, (leccion, fin) => {
+      partida.silbo = leccion;
+      if (!fin) return guardar();
+      // Confirmar el dibujo y el paso de misión en el mismo guardado.
+      if (tipo === 'clase') {
+        npcRincon = rincon;
+        avisar?.('npc-hablar', { npc: MAESTRA });
+      } else avisar?.('llegar', { poi: CLARO });
+    }, sonido, salidaSilbo);
+    trabajo = silbo.panel;
+    return true;
+  }
   function entregar() {
     if (pueblo !== 'mogan' || !datosPartida) return;
     for (const poi of entregas(datosPartida.partida, barrio.casas)) avisar?.('llegar', { poi });
@@ -630,7 +659,7 @@ export async function abrirPuerto(
     else if (poi)
       finDialogo = () => {
         luego?.();
-        avisar?.('llegar', { poi });
+        if (poi !== CLARO || !cuadernoDeAda(r)) avisar?.('llegar', { poi });
       };
     refrescar();
   }
@@ -735,13 +764,14 @@ export async function abrirPuerto(
       textoBocadillo.textContent = dialogo[0];
       siguienteBocadillo.hidden = dialogo.length < 2;
     }
+    const enBosque = pueblo === 'garajonay';
     titulo.textContent = dialogo.length && !enBocadillo
       ? quienHabla
       : casaActual
         ? casaActual.nombre
         : personaje
           ? personaje.encargo
-          : plano.sitio
+          : enBosque ? SILBO.titulo : plano.sitio
             ? barrio.nombre
             : guia.muelle;
     parrafo.textContent =
@@ -750,7 +780,7 @@ export async function abrirPuerto(
         ? oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
         : personaje
           ? objetivo() || personaje.buscar
-          : rastroActivo && objetivo()
+          : enBosque ? objetivo() || SILBO.buscar : rastroActivo && objetivo()
             ? objetivo()
             : barrio.casas.length
               ? guia.explorar
@@ -1116,6 +1146,13 @@ export async function abrirPuerto(
     previo = ahora;
     tiempo += dt;
     medidor.frame(dt);
+    if (silbo?.panel.open) {
+      silbo.actualizar(dt, renderer, ancho, alto);
+      animacion = requestAnimationFrame(frame);
+      return;
+    }
+    if (silbo && trabajo === silbo.panel) trabajo = undefined;
+    silbo = undefined;
     if (PERFIL.adaptativo) {
       // Presupuesto de 16.7 ms (≈60 fps): se baja el ratio tras N fotogramas
       // lentos seguidos y solo se sube tras N holgados, para no oscilar.
@@ -1321,10 +1358,15 @@ export async function abrirPuerto(
         (hablante ? textoBocadillo : parrafo).before(retratos);
       } else quienHabla = casaActual?.nombre ?? barrio.nombre;
       dialogo = [...lineas];
-      finDialogo = alTerminar;
+      const maestra = npc === MAESTRA ? npcRincon : undefined;
+      finDialogo = maestra ? () => {
+        alTerminar?.();
+        cuadernoDeAda(maestra);
+      } : alTerminar;
       refrescar();
     },
     destruir() {
+      silbo?.cerrar();
       trabajo?.close();
       trabajo?.remove();
       tramo?.cerrar();
