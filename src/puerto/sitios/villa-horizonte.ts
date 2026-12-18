@@ -44,6 +44,18 @@ export function horizonteVilla() {
   for (const origen of [-w, 0]) {
     c.save();
     c.translate(origen, 0);
+    // Al seguir a un vencejo se ve el pie del lomo desde arriba.
+    // El cabo se pierde en el mar en lugar de acabar en un corte vertical.
+    c.beginPath();
+    c.moveTo(751, 0);
+    for (let x = 751; x <= w + 404; x += 8) {
+      const costa = T.MathUtils.smoothstep(x, 756, 1146)
+        * (1 - T.MathUtils.smoothstep(x, w + 92, w + 372));
+      c.lineTo(x, 417.4 + costa * (162 + 9 * sin(x / 23) + 3 * cos(x / 7.6)));
+    }
+    c.lineTo(w + 409, 0);
+    c.closePath();
+    c.clip();
     for (let x = 758; x < w + 392; x += 16) {
       const a = perfil(x), b = perfil(x + 16), d = 17 + 27 * sin(x / 41);
       mancha('#99919f', [x - 2,a + 1], [x + 16,b], [x + 20,543], [x - 3,543]);

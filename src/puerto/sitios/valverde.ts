@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CALLES, PRINCIPAL, ALTA } from './valverde-plano';
+import { vencejo, vueloDeLaVilla } from '../vencejo';
 import { campanario } from './campanario';
 import { plazaVirrey } from './virrey';
 import { VALVERDE } from '../../data/dialogos';
@@ -353,6 +354,13 @@ export function trazarValverde(t: Taller): Sitio {
     oeste.luz(u, 3.5, 0.05, 0.36, 0.36, 0.04);
   }
   const torre = campanario(t, hitos);
+  const vuelo = vueloDeLaVilla(), aves = Array.from({ length: 3 }, () => vencejo());
+  for (const ave of aves) t.escena.add(ave.cuerpo);
+  hitos.push({ nombre: VALVERDE.vencejo.nombre, superficies: aves.flatMap(a => a.superficies) });
+  // En movimiento reducido el primer ejemplar queda visible desde
+  // el rellano de llegada, separado de las agujas del reloj.
+  let instante = 7.41;
+  aves.forEach((ave, i) => vuelo.colocar(ave, instante, i));
 
   // --- Casa consistorial. La fachada mira al paseo sobre los arcos. ---
   const ayto = fachada(-4.75, 15.18, 2.3, ALTA, 'n');
@@ -513,14 +521,25 @@ export function trazarValverde(t: Taller): Sitio {
 
   // --- Mar de nubes al nordeste, por debajo del pueblo: la bruma de las medianías ---
   const nubes: T.BufferGeometry[] = [];
-  for (let i = 0; i < 26; i++) {
-    const g = new T.IcosahedronGeometry(1, 2);
-    g.setAttribute('normal', g.attributes.position.clone()); // esfera suave: la normal es la posición
-    g.scale(5 + azar() * 6, 0.72 + azar() * 0.58, 4 + azar() * 4);
-    g.translate(10 + azar() * 60, -16 + azar() * 4, -60 + azar() * 52);
+  // Bancos de bruma con el borde transparente, visibles al sobrevolar
+  // el barranco. La cara superior recibe la luz del atardecer.
+  for (let i = 0; i < 31; i++) {
+    const g = new T.PlaneGeometry(2, 2, 8, 6).rotateX(-Math.PI / 2);
+    const p = g.getAttribute('position'), colores = new T.BufferAttribute(new Float32Array(p.count * 4), 4);
+    for (let j = 0; j < p.count; j++) {
+      const x = p.getX(j), z = p.getZ(j);
+      const volumen = Math.max(0, 1 - x*x - z*z) * (0.798 + 0.202 * Math.cos(i + x * 8 + z * 3));
+      p.setY(j, volumen);
+      colores.setXYZW(j, 1, 1, 1, volumen);
+    }
+    g.scale(9 + azar() * 10, 0.82 + azar() * 1.24, 4 + azar() * 6);
+    g.rotateY(-0.49 + 0.21 * azar());
+    g.translate(13 + azar() * 61, -14 + azar() * 3.14, -73 + azar() * 45);
+    g.setAttribute('color', colores);
+    g.computeVertexNormals();
     nubes.push(g);
   }
-  const nube = new T.MeshStandardMaterial({ color: '#fff6ea', transparent: true, opacity: 0.193, depthWrite: false, roughness: 1 });
+  const nube = new T.MeshStandardMaterial({ color: '#fff6ea', vertexColors: true, transparent: true, opacity: 0.263, depthWrite: false, roughness: 1 });
   const merged = mergeGeometries(nubes);
   const bruma = superficie(merged, nube, 0, 0, 0, 1, 1, 1, 8);
   bruma.castShadow = false;
@@ -533,7 +552,16 @@ export function trazarValverde(t: Taller): Sitio {
   return {
     amarres: [], enSeco: [], hitos,
     recortables: [encalado, mamposteria, teja, tierra, gris, ...torre.materiales],
-    actualizar(_dt, tiempo, _pos, _hablando, _npc, reducir) {
+    actualizar(dt, tiempo, _pos, _hablando, _npc, reducir, _fase, _viajero, detalle) {
+      const seguir = detalle?.tema === 'vencejo';
+      if (!reducir) {
+        instante += dt * (seguir ? 0.163 : 1);
+        aves.forEach((ave, i) => vuelo.colocar(ave, instante, i));
+      }
+      if (seguir) {
+        const { x, y, z } = aves[0].cuerpo.position;
+        Object.assign(detalle, { x, y, z });
+      }
       if (reducir) return;
       torre.marcar(tiempo);
       bruma.position.x = Math.sin(tiempo * 0.029) * 7.6;

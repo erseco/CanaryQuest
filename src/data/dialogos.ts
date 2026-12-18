@@ -1357,6 +1357,11 @@ export const CARGA_JUEGO = {
 
 
 export const VALVERDE = {
+  vencejo: {
+    nombre: 'Vencejos sobre la villa',
+    texto: '¡Ahí va uno! Mira cómo bate las alas y luego planea. Son largas y estrechas, con las puntas hacia atrás.',
+    reverso: 'Fíjate en la horquilla de la cola. El vencejo unicolor puede anidar en un risco o en los huecos de un edificio.',
+  },
   iglesia: {
     nombre: 'Iglesia de la Concepción',
     texto: 'Mira el gran arco de cantería. Sobre él se alza una torre cuadrada. ¿Ves dónde cambia de forma?',

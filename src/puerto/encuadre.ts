@@ -145,10 +145,18 @@ export function mirarDetalle(
   const escala = punto.tema === 'lagarto' ? Math.min(1.059, camara.aspect * 0.884)
     : punto.tema === 'rodadero' ? Math.min(0.858, Math.max(0.54, camara.aspect * 0.94))
     : punto.tema === 'aves' ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
-  const zoom = escala * DISTANCIA_INICIAL / distancia;
+  const maximo = punto.tema === 'vencejo' ? Math.min(0.85, camara.aspect * 0.991) : Infinity;
+  const zoom = Math.min(maximo, escala * DISTANCIA_INICIAL / distancia);
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
+  }
+  if (punto.tema === 'vencejo') {
+    const giro = T.MathUtils.smoothstep(angulo, -0.741, 1.113);
+    const radio = 2.431 - 0.886 * giro;
+    camara.position.set(x + radio * Math.sin(angulo), y + 0.693 + 1.657 * giro, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y - 0.295, z);
+    return;
   }
   if (punto.tema === 'cuesta') {
     const giro = 1 - T.MathUtils.smoothstep(angulo, 0.06, 0.117);

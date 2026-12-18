@@ -967,7 +967,8 @@ export async function abrirPuerto(
     if (r.detalle) {
       teclas.clear();
       vistaAnterior = { angulo, distancia };
-      detalle = r.detalle;
+      // El ave mueve el encuadre durante el vuelo. Conservar el punto del mapa.
+      detalle = { ...r.detalle };
       jugador.visible = false;
       sol.shadow.needsUpdate = true;
       giroRincon = undefined;
@@ -1348,6 +1349,11 @@ export async function abrirPuerto(
   );
   const ray = new T.Raycaster(),
     suelo = new T.Plane(new T.Vector3(0, 1, 0), 0);
+  // En un toque de un cuarto de segundo el vencejo ya ha pasado.
+  // Se elige al posar el dedo y solo se visita al soltarlo sin arrastrar.
+  const vuelo = villa ? barrio.rincones.find(r => r.detalle?.tema === 'vencejo') : undefined;
+  const indiceVuelo = vuelo ? lugares.findIndex(l => l.punto === vuelo) : -1;
+  let dedoVuelo: number | undefined;
   let inicioX = 0,
     inicioY = 0,
     ultimoX = 0,
@@ -1385,11 +1391,14 @@ export async function abrirPuerto(
       dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
       // Dos dedos: se pellizca para acercar o alejar, como en un mapa; ni se anda ni se gira.
       if (dedos.size === 2) {
+        dedoVuelo = undefined;
         pellizco = { separacion: separacionDedos(), distancia };
         arrastre = true;
         return;
       }
       if (e.button !== 0 || !e.isPrimary) return;
+      dedoVuelo = indiceVuelo >= 0 && !dialogo.length && apuntar(e).indice === indiceVuelo
+        ? e.pointerId : undefined;
       inicioX = ultimoX = e.clientX;
       inicioY = e.clientY;
       arrastre = false;
@@ -1398,7 +1407,7 @@ export async function abrirPuerto(
     opts,
   );
   /** Lo que hay bajo el puntero: el gesto del cursor y lo que hará el clic, como en una aventura gráfica. */
-  function apuntar(e: PointerEvent): { gesto: Gesto; hacer?: () => void } {
+  function apuntar(e: PointerEvent): { gesto: Gesto; hacer?: () => void; indice?: number } {
     const rect = canvas.getBoundingClientRect();
     ray.setFromCamera(
       new T.Vector2(
@@ -1471,7 +1480,7 @@ export async function abrirPuerto(
               : obj === pastor
                 ? indicePersona
                 : -1;
-      if (indice >= 0) return { gesto: lugares[indice].gesto, hacer: () => visitar(indice) };
+      if (indice >= 0) return { indice, gesto: lugares[indice].gesto, hacer: () => visitar(indice) };
     }
     if (!punto) return { gesto: 'andar' };
     if (litoral && escaleraHotel(punto.x, punto.z) && transitable(punto.x, punto.z, pueblo))
@@ -1523,7 +1532,8 @@ export async function abrirPuerto(
   );
   canvas.addEventListener(
     'lostpointercapture',
-    () => {
+    e => {
+      if (e.pointerId === dedoVuelo) dedoVuelo = undefined;
       if (arrastre) canvas.style.cursor = CURSOR.andar;
       arrastre = false;
     },
@@ -1533,6 +1543,11 @@ export async function abrirPuerto(
     'pointerup',
     (e) => {
       if (!canvas.hasPointerCapture(e.pointerId) || arrastre) return;
+      if (e.pointerId === dedoVuelo) {
+        dedoVuelo = undefined;
+        if (!dialogo.length && !trabajo?.open && !cuaderno?.dialogo.open) visitar(indiceVuelo);
+        return;
+      }
       apuntar(e).hacer?.();
     },
     opts,
@@ -1761,7 +1776,7 @@ export async function abrirPuerto(
       alLlegar = undefined;
       teclas.clear();
       avisar?.('npc-hablar', { npc });
-    }, reducir, faseCaminar, jugador);
+    }, reducir, faseCaminar, jugador, detalle);
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);

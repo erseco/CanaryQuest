@@ -137,7 +137,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco'; segunda: number };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -500,6 +500,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     rincones: [
       { ...VALVERDE.iglesia, x: -1.2, z: -3, vista: -1.195,
         detalle: { tema: 'torre', x: 2.95, z: -3, y: 8.81, segunda: -0.768 } },
+      { ...VALVERDE.vencejo, x: -1.26, z: 1.87, vista: -0.741,
+        detalle: { tema: 'vencejo', x: -2.96, z: -0.82, y: 7.24, segunda: 1.113 } },
       { ...VALVERDE.casa, x: -4.5, z: 11.02, vista: 2.935 },
       { ...VALVERDE.plaza, x: -8.67, z: 5.37, vista: 1.276,
         detalle: { tema: 'terrazas', x: -5.06, z: 5.68, y: 1.23, segunda: 2.718 } },

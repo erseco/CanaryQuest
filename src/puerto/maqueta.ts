@@ -4,7 +4,7 @@ import { despejarPaseo } from './visibilidad';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { cargarRecursos } from './recursos';
-import { PUEBLOS, type Plano, type Pueblo } from '../data/pueblos';
+import { PUEBLOS, type Plano, type Pueblo, type Rincon } from '../data/pueblos';
 import { INICIO, PASTOR, alturaPaseo } from './paseo';
 
 /** Piezas del taller con las que se monta cualquier lugar: las usan los trazados de `sitios/`. */
@@ -76,6 +76,7 @@ export interface Sitio {
     reducir: boolean,
     fasePaso: number,
     viajero: T.Group,
+    detalle?: Rincon['detalle'],
   ) => void;
   /** Posición actual de un interlocutor dinámico para colocar el bocadillo. */
   puntoHablante?: (npc: string) => T.Vector3 | undefined;
