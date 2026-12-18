@@ -1010,3 +1010,13 @@ Servicios y arena negra según la [ficha de Turismo de El Hierro](https://elhier
 La [panorámica de la playa de Jesus Ferrero Soler, marzo de 2020](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6407364,-17.9801002&heading=324&pitch=5)
 se consultó para el contraste de la orilla y el paseo. El largo de la
 rampa y la activación del chorro son adaptaciones de juego.
+
+### Avenida Marítima de La Restinga
+
+Fachadas, terrazas, pavimento, alumbrado, araucarias y borde de lava
+modelados y pintados por procedimientos propios (GPL-3.0). Se consultaron
+las vistas de la [avenida hacia poniente](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6409086,-17.980852&heading=234&pitch=0)
+y [hacia la playa](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6409086,-17.980852&heading=42&pitch=0)
+en Google Street View, junio de 2025, para distinguir alturas y detalles
+constructivos. Locales, distancias y cruce se adaptan al paseo del juego.
+No se incluyen fotos, teselas ni modelos de Google.

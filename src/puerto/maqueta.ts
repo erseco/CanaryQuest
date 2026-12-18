@@ -512,7 +512,7 @@ export function crearMaqueta(
       );
     }
   }
-  if (pueblo !== 'betancuria')
+  if (pueblo !== 'betancuria' && pueblo !== 'la-restinga')
     for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
   let sitio: Sitio | undefined;
   const taller: Taller = {

@@ -1,10 +1,12 @@
-import * as T from 'three';
 import { RESTINGA } from '../../data/dialogos';
+import { avenidaMaritima } from './avenida-restinga';
+import { casasDeLaRestinga } from './casas-restinga';
+import { NORAYES } from './restinga-plano';
 import { cabosDeLaRestinga } from './cabos';
 import { playaRestinga } from './playa-restinga';
 import { pantalanes } from './pantalanes';
 import { espaldon } from './espaldon';
-import { lajiales } from './malpaisRestinga';
+import { lajiales, coladasDelMuelle } from './malpaisRestinga';
 import type { Sitio, Taller } from '../maqueta';
 
 /**
@@ -15,25 +17,23 @@ import type { Sitio, Taller } from '../maqueta';
  * por la que se camina, hay que mover allí su rectángulo.
  */
 export function trazarRestinga(t: Taller): Sitio {
-  const { pieza, superficie, casa, farol, maceta, azar, ventanas, blanco, madera } = t;
-  const { caja, esfera, poste } = t.formas;
-  const { cal, adoquin, basalto } = t.materiales;
-  const tenido = (base: T.MeshStandardMaterial, color: string) => {
-    const m = base.clone();
+  const { pieza, superficie, casa, azar, ventanas, madera } = t;
+  const { caja, poste } = t.formas;
+  const { cal } = t.materiales;
+  const tenido = (color: string) => {
+    const m = cal.clone();
     m.color.set(color);
     return m;
   };
-  const hormigon = tenido(cal, '#b7b6b2'),
-    asfalto = tenido(cal, '#6a6663'),
-    lava = tenido(basalto, '#51555d');
+  const hormigon = tenido('#b7b6b2'),
+    asfalto = tenido('#6a6663');
   const azul = '#2f6fb3',
     muelle = '#8f8377';
-  const roca = (x: number, y: number, z: number, r: number) =>
-    pieza(esfera, azar() > 0.4 ? '#3f3733' : '#544842', x, y, z, r, 0.45 + azar() * 0.5, r * 0.85);
 
   // --- El pueblo: la avenida y, por detrás, dos bancales de calles que suben hacia la lava ---
   pieza(caja, muelle, -8.5, -0.76, -2.15, 43, 1.35, 11.7);
-  superficie(caja, adoquin, -8.5, -0.09, -2.15, 43, 0.18, 11.7, 3.4);
+  const avenida = casasDeLaRestinga(t);
+  avenidaMaritima(t, asfalto);
   superficie(caja, hormigon, -8.5, 0.1, -11, 43, 1.2, 6, 4);
   superficie(caja, hormigon, -8.5, 0.9, -17, 43, 1.2, 6, 4);
   const tonos = ['#2f6f9f', '#3c8d7a', '#b8863b', '#1f6f8b', '#8a6a52'];
@@ -45,41 +45,8 @@ export function trazarRestinga(t: Taller): Sitio {
   );
   lajiales(t);
 
-  // --- Avenida marítima: pretil blanco con pasamanos azul, farolas, bancos y terrazas ---
-  for (const [x0, x1] of [
-    [-30, -19.4],
-    [-16.6, -0.15],
-  ]) {
-    pieza(caja, blanco, (x0 + x1) / 2, 0.26, 3.58, x1 - x0, 0.52, 0.22);
-    pieza(caja, azul, (x0 + x1) / 2, 0.57, 3.58, x1 - x0, 0.06, 0.28);
-  }
-  for (const x of [-26, -20.5, -14, -8.5, -3, 3, 8.5]) farol(x, 3.2);
-  for (const x of [-23, -10.6, -5.6, 5.6]) {
-    pieza(caja, blanco, x, 0.34, 2.7, 1.5, 0.09, 0.45);
-    pieza(caja, blanco, x, 0.62, 2.48, 1.5, 0.4, 0.07);
-    for (const dx of [-0.6, 0.6]) pieza(caja, blanco, x + dx, 0.16, 2.7, 0.1, 0.32, 0.4);
-  }
-  for (const x of [-24.7, -14.3, -9.6, 0.5, 6.3]) maceta(x, -2.85);
-  // Veladores de la tasca y del bar, bajo sombrillas blancas y azules.
-  const sombrilla = new T.ConeGeometry(1, 1, 8);
-  for (const [i, x] of [-28.2, -25.8, -8.1, -5.7].entries()) {
-    pieza(poste, '#e9e6de', x, 0.95, -0.9, 0.06, 1.9, 0.06);
-    pieza(sombrilla, i % 2 ? azul : blanco, x, 1.98, -0.9, 0.95, 0.32, 0.95);
-    pieza(poste, '#e9e6de', x, 0.62, -0.9, 0.75, 0.05, 0.75);
-    for (const dx of [-0.5, 0.5]) pieza(poste, madera, x + dx, 0.2, -0.9, 0.26, 0.4, 0.26);
-  }
-  sombrilla.dispose();
-
   // --- Orilla de lava bajo la avenida, al oeste de la rampa ---
-  superficie(caja, lava, -24.59, -0.75, 7.13, 10.85, 0.6, 7, 5, 0.13);
-  superficie(caja, lava, -8.48, -0.68, 5.41, 16.75, 0.61, 3.55, 5, 0.23);
-  for (let i = 0; i < 80; i++) {
-    const x = -30.5 + azar() * 29;
-    const fondo = x < -19.2 ? 5.6 : x < -12 ? 3.03 : 2.19;
-    const z = 4.26 + azar() * fondo;
-    if (Math.abs(x + 18) < 1.99) continue;
-    roca(x, -0.12 - (z - 4) * 0.12, z, 0.35 + azar() * 0.7);
-  }
+  coladasDelMuelle(t);
 
   // --- Playa de arena negra y pasarelas de embarque ---
   const playa = playaRestinga(t);
@@ -130,7 +97,7 @@ export function trazarRestinga(t: Taller): Sitio {
   superficie(caja, asfalto, 6.5, -0.09, 28, 61, 0.18, 4, 5);
   pieza(caja, '#c9c2b5', 6.5, 0.02, 26.12, 61, 0.1, 0.3);
   const frenteDique = espaldon(t);
-  for (let x = -21; x <= 34; x += 6) {
+  for (const x of NORAYES) {
     pieza(poste, '#5a4a3f', x, 0.2, 26.45, 0.22, 0.42, 0.22);
     pieza(poste, '#2b2b2b', x, 0.4, 26.45, 0.28, 0.05, 0.28);
   }
@@ -183,7 +150,8 @@ export function trazarRestinga(t: Taller): Sitio {
       playa.actualizar(dt, tiempo, pos, dialogo, hablar, reducir, fase, viajero);
     },
     enSeco,
-    recortables: [frenteDique, atraques.madera, hormigon, playa.arena, playa.muro],
+    fachadas: avenida.fachadas,
+    recortables: [...avenida.paredes, frenteDique, atraques.madera, hormigon, playa.arena, playa.muro],
     hitos: [...atraques.hitos, playa.hito, { nombre: RESTINGA.viejo.nombre, superficies: [viejo] }],
   };
 }

@@ -4,10 +4,10 @@ import { SITIOS } from '../src/atlas/carta';
 import { puntoCarta } from '../src/data/islas';
 import { PUEBLOS } from '../src/data/pueblos';
 import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
-import { alturaPaseo, inicio, rutaPuerto, tocarPaseo, transitable } from '../src/puerto/paseo';
+import { alturaPaseo, inicio, rutaPuerto, tocarPaseo, transitable, umbral } from '../src/puerto/paseo';
 import {
   BAJADA, BAJADAS, BRAZOS, CANTIL, CODOS, CORONA, COTA_ARENA, EJE, FLOTANTE, LAVAPIES,
-  MADERA, MUELLE, ORIENTE, ORILLA, PIE, PUENTE, cotaArena,
+  MADERA, MUELLE, ORIENTE, ORILLA, PIE, PUENTE, VALLAS, cotaArena,
 } from '../src/puerto/sitios/restinga-plano';
 import { cotaRestinga } from '../src/puerto/sitios/malpaisRestinga';
 
@@ -149,5 +149,36 @@ describe('Orilla de arena negra de La Restinga', () => {
       expect(transitable(x, ORILLA + 0.1, id)).toBe(false);
     }
     expect(cotaArena(ORILLA)).toBeGreaterThan(-0.79);
+  });
+});
+
+describe('La avenida de La Restinga', () => {
+  const id = 'la-restinga';
+  it('rodea el mobiliario y deja libres el paseo, el paso de peatones y las nueve puertas', () => {
+    for (const [x0, z0, x1, z1] of VALLAS) {
+      expect(transitable((x0 + x1) / 2, (z0 + z1) / 2, id)).toBe(false);
+    }
+    const este = { x: 12.8, z: 1.99 };
+    expect(rutaPuerto({ x: -29.36, z: este.z }, este, id)).toEqual([este]);
+    const muelle = { x: -18, z: 16.6 };
+    expect(rutaPuerto({ x: muelle.x, z: -2.72 }, muelle, id)).toEqual([muelle]);
+    for (const casa of puerto.casas) {
+      const puerta = umbral(casa);
+      expect(transitable(puerta.x, puerta.z, id)).toBe(true);
+      expect(rutaPuerto(inicio(id), puerta, id).at(-1)).toEqual(puerta);
+      expect(rutaPuerto(puerta, inicio(id), id).at(-1)).toEqual(inicio(id));
+    }
+  });
+
+  it('una pulsación en la cofradía desde el vial queda por encima de la baranda', () => {
+    const casa = puerto.casas.find(c => c.z > 0)!;
+    const puerta = new Vector3(casa.x, 0.969, casa.z + casa.fondo / 2);
+    for (const [w, h] of [[320, 568], [390, 844], [844, 390], [1440, 900]]) {
+      const camara = new PerspectiveCamera(37, w / h, 0.5, 175);
+      const pos = new Vector3(casa.x, 0, 27.99);
+      seguirPaseo(camara, pos.clone(), pos, puerto.plano, -0.18, DISTANCIA_INICIAL, h, 0.05);
+      const d = camara.position.clone().sub(puerta);
+      expect(puerta.y + d.y * (EJE - 1.12 - puerta.z) / d.z).toBeGreaterThan(CORONA + 0.72);
+    }
   });
 });

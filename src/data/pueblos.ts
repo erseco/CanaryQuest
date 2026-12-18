@@ -1,6 +1,6 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
-import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PLAYA as PLAYA_RESTINGA, PONIENTE, TABLONES } from '../puerto/sitios/restinga-plano';
+import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PLAYA as PLAYA_RESTINGA, PONIENTE, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import { GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
@@ -379,35 +379,33 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       bruma: [51, 166],
       cuesta: { desnivel: 3.8, picado: 0.32 },
       estilo: 'blanca',
-      palmeras: [
-        [-24, 1.9, 3.8],
-        [-12.6, 2, 4.2],
-        [-1.4, 2.1, 3.6],
-        [10.8, 1.4, 4],
-      ],
+      palmeras: PALMAS,
       suelos: [
-        { r: [-29.5, -3.1, 13, 3.4] }, // avenida marítima
+        { r: [-29.5, -2.813, 13, 3.4] }, // avenida marítima
         ...PLAYA_RESTINGA,
         ...TABLONES,
-        { r: [13, -3.1, 36.5, 26.3] }, // explanada del puerto
+        { r: [13, -3.1, 36.5, 3.4] }, // explanada del puerto
+        { r: [13.32, 3.4, 36.5, 26.3] }, // resguardo del cantil y el toldo de la playa
         ...DIQUE,
       ],
       vallas: [
         [BALIZA.x - 0.9, BALIZA.z - 0.95, BALIZA.x + 0.9, BALIZA.z + 0.95],
         ...FAROLAS.map((x): [number, number, number, number] => [x - 0.27, 28.41, x + 0.27, 29.15]),
-        [19.5, 3, 34.5, 14.5], // varadero
+        ...VALLAS_RESTINGA,
+        [19.34, 2.83, 34.83, 14.68], // varadero
         [23.8, 16.3, 34.2, 21.7], // nave de la cofradía
+        [17.24, 24.12, 21.76, 24.58], // puertas y cristaleras
       ],
     },
     salidas: {},
     casas: [
       casa('Bar de la avenida', -27, -4.8, 4.2, 3.6, 3.2, '#2f6f9f', 'taberna'),
       casa('Apartamentos del faro', -22, -4.9, 4.6, 5.3, 3.4, '#3c8d7a'),
-      casa('Centro de buceo', -16.6, -4.8, 4.2, 3.7, 3.2, '#1f6f8b', 'nautica'),
+      casa('Centro de buceo', 3.4, -4.9, 4.8, 3.86, 3.4, '#1263a5', 'nautica'),
       casa('Casa del patrón', -11.8, -4.7, 3.6, 2.6, 3, '#b8863b', 'marinero'),
       casa('Tasca del mar de las Calmas', -6.9, -4.9, 4.6, 5.2, 3.4, '#2f6f9f', 'taberna'),
       casa('Pescadería', -1.9, -4.8, 3.8, 3.6, 3.2, '#3c8d7a', 'lonja'),
-      casa('Apartamentos de la playa', 3.4, -4.9, 4.8, 5.3, 3.4, '#1f6f8b'),
+      casa('Apartamentos de la playa', -16.6, -4.8, 4.2, 5.25, 3.2, '#d88265'),
       casa('Casa de las lapas', 8.6, -4.7, 3.8, 2.7, 3, '#b8863b'),
       casa('Cofradía de pescadores', 19.5, 22.6, 4.2, 2.8, 3.2, '#2f6f9f', 'marinero'),
     ],

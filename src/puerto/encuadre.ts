@@ -41,7 +41,12 @@ export function seguirPaseo(
     const brazos = T.MathUtils.smoothstep(centro.x, -22.5, -17.8) * (1 - T.MathUtils.smoothstep(centro.x, 8, 13));
     const playa = T.MathUtils.smoothstep(centro.x, 1, 4) * (1 - T.MathUtils.smoothstep(centro.x, 12.7, 16))
       * T.MathUtils.smoothstep(centro.z, 1.8, 5.85) * (1 - T.MathUtils.smoothstep(centro.z, 9.5, 14));
+    // A pie de la cofradía, que la baranda alta quede por debajo de
+    // la puerta también en vertical y con el zoom cerca del viajero.
+    const explanada = T.MathUtils.smoothstep(centro.x, 11, 17) * (1 - T.MathUtils.smoothstep(centro.x, 22, 30))
+      * T.MathUtils.smoothstep(centro.z, 17, 24.5) * (1 - T.MathUtils.smoothstep(centro.z, 28.7, 30.52));
     inclinacion = T.MathUtils.lerp(T.MathUtils.lerp(base, 0.745, canal * brazos), 0.829, playa);
+    inclinacion = T.MathUtils.lerp(inclinacion, 0.629, explanada);
   }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.

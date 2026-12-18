@@ -110,3 +110,56 @@ export function horizonteRestinga() {
   textura.colorSpace = T.SRGBColorSpace;
   return textura;
 }
+
+/** Dos lenguas de lava flanquean el arranque del muelle viejo. La malla
+ * se sumerge por los costados y el frente para que la espuma dibuje la orilla. */
+export function coladasDelMuelle(t: Taller) {
+  const vertices: number[] = [], colores: number[] = [];
+  const { azar, pieza, formas: { esfera } } = t;
+  const pardo = new T.Color('#694f49'), humedo = new T.Color('#34313b');
+  function cara(a: T.Vector3, b: T.Vector3, c: T.Vector3) {
+    const color = pardo.clone().lerp(humedo, T.MathUtils.smoothstep(-(a.y + b.y + c.y) / 3, 0.06, 0.863))
+      .multiplyScalar(0.71 + azar() * 0.56);
+    for (const p of [a, b, c]) {
+      vertices.push(p.x, p.y, p.z);
+      colores.push(color.r, color.g, color.b);
+    }
+  }
+  for (const [oeste, este, fondo] of [[-32.21, -19.13, 6.69], [-16.86, 0.13, 3.42]]) {
+    const n = Math.round((este - oeste) / 0.345);
+    let anterior: T.Vector3[] = [];
+    for (let i = 0; i <= n; i++) {
+      const x = oeste + i / n * (este - oeste);
+      const borde = Math.min(1, i / 3, (n - i) / 3);
+      const dorso = (0.79 + 0.14 * Math.sin(x * 1.08) + 0.11 * Math.sin(x * 2.48) + azar() * 0.148);
+      const largo = fondo * (dorso * 0.78 + 0.22) * (0.53 + borde * 0.47);
+      const tira: T.Vector3[] = [];
+      for (let j = 0; j <= 10; j++) {
+        const s = j / 10;
+        const z = 3.622 + largo * s;
+        const grieta = Math.sin(x * 4.77 - z * 2.163);
+        const y = -0.084 - 0.519 * s - 0.62 * s ** 4 - 1.12 * (1 - borde)
+          + 0.141 * grieta + 0.21 * (azar() - 0.5);
+        const p = new T.Vector3(x, y, z);
+        tira.push(p);
+        if (j && i) {
+          cara(anterior[j - 1], anterior[j], p);
+          cara(anterior[j - 1], p, tira[j - 1]);
+        }
+        if (i > 1 && i < n - 1 && j >= 2 && j < 10 && azar() > 0.68) {
+          const r = 0.155 + azar() * 0.322;
+          pieza(esfera, j > 6 ? '#3d3740' : azar() > 0.41 ? '#55484a' : '#705951',
+            x, y - 0.04, z, r * 0.721, 0.117 + r * 0.65, r * 1.24, 0.16, -0.45, azar() * 0.813);
+        }
+      }
+      anterior = tira;
+    }
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+  geo.setAttribute('color', new T.Float32BufferAttribute(colores, 3));
+  geo.computeVertexNormals();
+  const playa = new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.86 }));
+  playa.castShadow = playa.receiveShadow = true;
+  t.escena.add(playa);
+}

@@ -77,3 +77,34 @@ export const PLAYA: Suelo[] = [
   })),
   { r: [3, PIE, 12.7, ORILLA], y: COTA_ARENA, y2: cotaArena(ORILLA) },
 ];
+
+/** Mantener el cruce al muelle viejo, el carril junto a las terrazas y
+ * todos los portales libres. Las medidas incluyen el espacio de las botas. */
+export const BANCOS = [-26.77, -14.75, -6.73, 5.79];
+export const ALUMBRADO = [-29, -23.07, -16.22, -9.1, -3.27, 2.75, 9.18];
+export const ARAUCARIAS = [-11.74, -1.32];
+export const PALMAS: [number, number, number][] = [[-24.6, 2.67, 3.95], [10.8, 1.4, 4]];
+export const MESAS = [-28.27, -25.74, -8.28, -5.57];
+export const PLAZAS = [-28.17, -25.6, -23.03, -13.49, -10.92, -8.35, -5.78];
+export const COCHES = [
+  { x: PLAZAS[0], color: '#f0efea', furgo: true },
+  { x: PLAZAS[2], color: '#c34a3d', furgo: false },
+  { x: PLAZAS[3], color: '#d9dce1', furgo: false },
+  { x: PLAZAS[5], color: '#8fa3b6', furgo: false },
+];
+export const NORAYES = Array.from({ length: 10 }, (_, i) => -21 + i * 6);
+type Limite = [number, number, number, number];
+export const VALLAS: Limite[] = [
+  ...BANCOS.map((x): Limite => [x - 0.99, 2.45, x + 0.99, 3.49]),
+  ...ALUMBRADO.map((x): Limite => [x - 0.25, 2.94, x + 0.25, 3.47]),
+  ...ARAUCARIAS.map((x): Limite => [x - 0.45, 2.41, x + 0.45, 3.5]),
+  ...PALMAS.map(([x, z]): Limite => [x - 0.32, z - 0.31, x + 0.37, z + 0.31]),
+  ...MESAS.map((x): Limite => [x - 0.89, -2.55, x + 0.89, -1.47]),
+  ...COCHES.map(({ x, furgo }): Limite => {
+    const radio = furgo ? 1.32 : 1.13;
+    return [x - radio, 0.34, x + radio, 1.58];
+  }),
+  [4.5, -3.2, 5.58, -2.36], // botellas de buceo
+  ...NORAYES.map((x): Limite => [x - 0.27, 26.19, x + 0.27, 26.72]),
+  ...ESCALERAS.map((x): Limite => [x - 0.18, 29.33, x + 0.18, 29.79]),
+];
