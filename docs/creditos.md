@@ -961,6 +961,11 @@ del juego. Ni las profundidades ni el oleaje son indicaciones para bañarse.
 
 - [Turismo de La Frontera](https://lafronteraturismo.com/la-maceta) y
   [Geoparque de El Hierro](https://geoparqueelhierro.com/rutas/).
+  El Geoparque describe la curvatura de las columnas junto a la zona de baño.
+  Sobre la contracción de la lava durante el enfriamiento, véase la
+  [guía del IGN, p. 22](https://www.ign.es/web/resources/docs/IGNCnig/VLC-Guia-Riesgo-Volcanico.pdf#page=22).
+  La pared de prismas y los reflejos de los vasos de La Maceta y La Caleta
+  se generan en el juego con geometría y materiales propios (GPL-3.0).
 - Disposición general consultada en [Google Maps](https://www.google.com/maps/@27.78656,-18.00869,190m/data=!3m1!1e3)
   y en cartografía de OpenStreetMap a través de Mapcarta
   ([vaso grande](https://mapcarta.com/es/W149265408), [sureste](https://mapcarta.com/es/W1234106181)

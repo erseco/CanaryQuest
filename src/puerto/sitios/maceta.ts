@@ -15,6 +15,7 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
   const { pieza, superficie, azar, formas: { caja, poste, esfera } } = t;
   const reloj = { value: 0 };
   const espejo = llenarVasos(t, reloj, CHARCOS, [ORILLA, ORILLA, ORILLA], [0.83, 0.62, 0.44], {
+    entrada: [(SOLARIUM[4][0] + SOLARIUM[5][0]) / 2, SOLARIUM[4][1] + 0.94],
     fondo: '#227d81', fondoLuz: '#082a30', agua: '#4cc8c3', borde: '#b5a589', brillo: 0.41,
   });
   const piso = losaPlana(SOLARIUM, ORILLA, -1.49, CHARCOS);

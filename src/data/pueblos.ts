@@ -133,7 +133,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; laja?: boolean };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -415,7 +415,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       casa('Cofradía de pescadores', 19.5, 22.6, 4.2, 2.8, 3.2, '#2f6f9f', 'marinero'),
     ],
     rincones: [
-      { ...RESTINGA.pancho, x: PANCHO.x - 0.924, z: PANCHO.z - 1.539, vista: 2.733, detalle: { ...PANCHO, y: 1.788 } },
+      { ...RESTINGA.pancho, x: PANCHO.x - 0.924, z: PANCHO.z - 1.539, vista: 2.733, detalle: { ...PANCHO, y: 1.788, tema: 'pancho', segunda: 0.656 } },
       { ...RESTINGA.vereda, ...SENDA, vista: -0.225 },
       { ...RESTINGA.orilla, x: 8, z: 6, vista: 0.18 },
       { ...RESTINGA.lavapies, ...LAVAPIES, vista: 0.03 },
@@ -566,7 +566,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...CALETA.horno, x: -7.985, z: -0.98, vista: -2.4675 },
       { ...CALETA.solarium, x: -11.7, z: 9.4, vista: -0.555 },
       { ...CALETA.mar, x: -6.6, z: 22.2, vista: -0.911 },
-      { ...CALETA.aves, x: LAJA.x, z: 9.847, vista: Math.PI - 0.281, detalle: { ...LAJA, laja: true }, cartel: true },
+      { ...CALETA.aves, x: LAJA.x, z: 9.847, vista: Math.PI - 0.281, detalle: { ...LAJA, tema: 'aves', segunda: Math.PI + 0.374 }, cartel: true },
       { ...CALETA.curva, x: 30.32, z: 11.11, vista: 1.305 },
       { ...CALETA.grabados, x: 38, z: 5.2 },
       { nombre: 'Cancha de La Caleta', x: 12.2, z: -6.5, texto: 'La cancha del barrio, junto al cruce donde aparcan los que bajan a bañarse.' },
@@ -596,7 +596,9 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     casas: [casa(COLECCION.sala, GOLFO_FISICO.PORTAL.x, 5.79, 5.74, 4.26, 7.96, '#195676', 'coleccion')],
     inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
-      { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: -0.42, texto: GOLFO.sombra },
+      { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: 0.79, texto: GOLFO.sombra },
+      { ...GOLFO.abanico, x: -83.68, z: 6.14, vista: 1.76,
+        detalle: { tema: 'columnas', x: -90.97, z: 3.64, y: 1.76, segunda: 0.69 } },
       { nombre: GOLFO.maceta, acceso: GOLFO_FISICO.ACCESO_MACETA, coordenadas: [-18.00869, 27.78656], x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
       { nombre: GOLFO.terrazas, x: -78, z: 12.35, vista: 0.47, texto: GOLFO.vistaPiscinas },
       { nombre: GOLFO.dragon, x: -74.85, z: -0.74, vista: -0.37, texto: GOLFO.cresta },

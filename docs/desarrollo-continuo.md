@@ -92,6 +92,10 @@
   toques, 464.897 puntos de paso y 2.112 trayectos en La Frontera.
   En el camino del pozo la cámara supera la terraza y el toque excluye
   el suelo recortado. Se simularon 71.400 posiciones de cámara.
+  Desde el merendero se tocan las columnas curvas para verlas de perfil
+  y desde arriba. El color de los seis vasos de la isla varía con el
+  calado y la distancia al borde. Se probaron los dos encuadres en cinco
+  tamaños y 2.018 muestras de agua entre La Maceta y La Caleta.
 - **Sendero litoral**. Ocho tarimas táctiles, lavaderos, finca, arco,
   prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
   gobierna tanto el terreno como las colisiones. Se probaron los 32
@@ -144,7 +148,7 @@
 
 ## Prioridades
 
-- Interpretar las columnas curvas de La Maceta con un juego que conecte
+- Usar las columnas curvas de La Maceta en un juego que conecte
   el paseo, las tres piscinas y Los Lavaderos.
 - Ampliar El Golfo hacia el poblado de Guinea y el lagartario.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

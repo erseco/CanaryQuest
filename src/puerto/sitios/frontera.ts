@@ -1,6 +1,7 @@
 import type { Sitio, Taller } from '../maqueta';
 import { armarGolfo } from './escarpe';
 import { laMaceta } from './maceta';
+import { rocaCurva } from './abanico';
 import { PLAZAS } from './frontera-plano';
 import { baranda, puntagrande } from './puntagrande';
 import { sanJuan } from './san-juan';
@@ -72,7 +73,11 @@ export function trazarFrontera(t: Taller): Sitio {
 
   return {
     falua, fachadas: [entrada.puerta],
-    hitos: [...hitos, ...piscinas.hitos, ...paradas, ermita.hito, { nombre: GOLFO.plaza.nombre, superficies: [techo] }],
+    hitos: [
+      ...hitos, ...piscinas.hitos, ...paradas, ermita.hito,
+      { nombre: GOLFO.abanico.nombre, superficies: [rocaCurva(t, lava)] },
+      { nombre: GOLFO.plaza.nombre, superficies: [techo] },
+    ],
     actualizar(...args) {
       piscinas.actualizar(...args);
       ermita.actualizar(...args);

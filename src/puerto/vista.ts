@@ -555,7 +555,7 @@ export async function abrirPuerto(
   let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion | typeof abrirColeccion | typeof abrirCorreo> | undefined;
   const tieneCuaderno = () => !!datosPartida?.partida.inventario.includes(CUADERNO_ORILLA);
   function jugarBajamar() {
-    if (!datosPartida || trabajo?.open || !detalle?.laja || !dialogo.length) return;
+    if (!datosPartida || trabajo?.open || detalle?.tema !== 'aves' || !dialogo.length) return;
     teclas.clear();
     ruta = [];
     alLlegar = undefined;
@@ -1002,7 +1002,7 @@ export async function abrirPuerto(
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
-    hacerPalanca.hidden = !detalle?.laja || !datosPartida || !dialogo.length;
+    hacerPalanca.hidden = detalle?.tema !== 'aves' || !datosPartida || !dialogo.length;
     if (!hacerPalanca.hidden) {
       hacerPalanca.textContent = tieneCuaderno() ? BAJAMAR.practicar : datosPartida?.partida.callaos ? BAJAMAR.seguir : BAJAMAR.jugar;
     }
@@ -1131,7 +1131,7 @@ export async function abrirPuerto(
     if (dialogo.length) {
       dialogo.shift();
       if (detalle) {
-        const cola = detalle.laja ? Math.PI + 0.374 : 0.656;
+        const cola = detalle.segunda;
         if (movimientoReducido.matches) angulo = cola;
         else giroRincon = angulo + Math.atan2(Math.sin(cola - angulo), Math.cos(cola - angulo));
       }

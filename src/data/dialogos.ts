@@ -717,6 +717,11 @@ export const GOLFO = {
   terrazas: 'Mirador de La Maceta',
   vistaPiscinas: 'Desde el paseo se distinguen los tres charcos. Baja entre las paredes de piedra y busca el paso en forma de Y que los separa.',
   merendero: 'El merendero',
+  abanico: {
+    nombre: 'Columnas curvas',
+    texto: 'Sigue una de esas líneas desde el agua hasta arriba. ¿Ves cómo se dobla? La colada se estaba enfriando y aún seguía en movimiento.',
+    reverso: 'Míralas ahora desde arriba. Al enfriarse, la lava se contrajo y se agrietó. Las grietas separan esos prismas de basalto que parecen apilados a mano.',
+  },
   quiosco: {
     nombre: 'Terraza de La Maceta',
     texto: '¡Mira entre los palos del cañizo! Por ahí baja el sendero de Las Puntas. El primer alto está junto al pozo y las dos pilas de lavar.',

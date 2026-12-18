@@ -1,5 +1,5 @@
 import * as T from 'three';
-import type { Plano } from '../data/pueblos';
+import type { Plano, Rincon } from '../data/pueblos';
 
 export const DISTANCIA_INICIAL = 25.5;
 
@@ -103,19 +103,28 @@ export function seguirPaseo(
   return inclinacion;
 }
 
-/** Encuadres cercanos de la laja de La Caleta y del hueco del monolito
- * de Pancho. El giro conserva ambas vistas también en vertical. */
+/** Encuadres cercanos de la laja de La Caleta, del monolito de Pancho
+ * y de la pared de lava. El giro conserva el motivo también en vertical. */
 export function mirarDetalle(
-  camara: T.PerspectiveCamera, punto: { x: number; y: number; z: number; laja?: boolean }, angulo: number, distancia: number,
+  camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
-  const escala = punto.laja ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
+  const escala = punto.tema === 'aves' ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
   const zoom = escala * DISTANCIA_INICIAL / distancia;
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
   }
-  if (punto.laja) {
+  if (punto.tema === 'columnas') {
+    // De perfil se aprecia la curvatura. Al girar se sube por encima
+    // de las fracturas, sin que la cámara atraviese el cañizo.
+    const alto = T.MathUtils.smoothstep(Math.cos(angulo), -0.07, 0.73);
+    const radio = 7.61;
+    camara.position.set(x + radio * Math.sin(angulo), y + 1.65 + 4.65 * alto, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y + 0.09 - 0.29 / zoom, z);
+    return;
+  }
+  if (punto.tema === 'aves') {
     // Por encima de la baranda, desde la altura de los prismáticos.
     // Una y otra cara acercan al centro la especie de la que se habla.
     const lado = Math.sin(angulo);
