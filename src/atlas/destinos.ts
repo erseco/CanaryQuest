@@ -11,7 +11,7 @@ export interface DestinoCarta {
 }
 
 /** Una terminal puede abrir un pueblo y una misma visita puede tener varias
- * entradas. El lugar al que se vuelve en el mapa de la isla sigue siendo el POI. */
+ * entradas. El POI principal y cada escala tienen su punto en la isla. */
 function destinos(isla: IslaId): DestinoCarta[] {
   const puntos: Record<string, number[]> = geografia[isla];
   const visitas: DestinoCarta[] = [];
@@ -21,9 +21,9 @@ function destinos(isla: IslaId): DestinoCarta[] {
     const punto = proyectarLugar(puntos[lugar.poi]);
     const principal = { pueblo, nombre: lugar.nombre, municipio: lugar.municipio, punto };
     visitas.push(principal);
-    for (const { nombre, acceso, coordenadas } of lugar.rincones) {
+    for (const { nombre, acceso } of lugar.rincones) {
       if (acceso) visitas.push({
-        ...principal, nombre, escala: acceso, punto: coordenadas ? proyectarLugar(coordenadas) : punto,
+        ...principal, nombre, escala: acceso, punto: proyectarLugar(puntos[acceso]),
       });
     }
   }
@@ -33,6 +33,11 @@ function destinos(isla: IslaId): DestinoCarta[] {
 export const ESCALAS = Object.values(ISLAS)
   .map(isla => ({ isla, lugares: destinos(isla.id) }))
   .filter(grupo => grupo.lugares.length);
+
+/** Las escalas entran por el mismo pueblo, cada una por su propio rincón. */
+export function escalaDeIsla(isla: IslaId, poi: string) {
+  return ESCALAS.find(g => g.isla.id === isla)?.lugares.find(d => d.escala === poi);
+}
 
 /** Posición de los nombres sobre el relieve y zona táctil de cada isla.
  * El centro geográfico del mapa se conserva aunque se aparte un rótulo. */

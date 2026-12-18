@@ -7,7 +7,7 @@ type Caja = { x: number; y: number; ancho: number; alto: number };
 const tinta = 0x10333d, miel = 0xffcd6c, papel = 0xfff0cc, agua = 0x64ded6;
 const lados: Record<string, number> = {
   'tf-norte': -1, 'loro-parque': -1, isleta: -1, 'las-canteras': -1,
-  'risco-san-nicolas': -1, valverde: -1, 'el-tamaduste': -1, 'las-teresitas': -1,
+  'la-maceta': -1, 'risco-san-nicolas': -1, valverde: -1, 'el-tamaduste': -1, 'las-teresitas': -1,
 };
 const choca = (a: Caja, b: Caja) =>
   Math.abs(a.x - b.x) * 2 < a.ancho + b.ancho && Math.abs(a.y - b.y) * 2 < a.alto + b.alto;
@@ -79,6 +79,13 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     g.fillStyle(miel).fillCircle(0, -4, 5);
     trazo(-7, 0, 7, 0, tinta, 3);
     trazo(-6, 2, 6, 2);
+    ola();
+  } else if (id === 'la-maceta') {
+    // Tres vasos de distinta anchura abiertos entre los riscos.
+    for (const [x, y, d] of [[-5, -5, 6], [3, -4, 8], [-1, 2, 11]]) {
+      g.fillStyle(miel).fillEllipse(x, y, d + 2.4, 6.2);
+      g.fillStyle(agua).fillEllipse(x, y, d, 4.2);
+    }
     ola();
   } else if (id === 'la-caleta') {
     for (const x of [-5, 3]) {

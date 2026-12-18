@@ -1179,7 +1179,8 @@ de creación propia (GPL-3.0). No se incluyen imágenes ni modelos de Google.
 
 ### Mapa de las islas
 
-Las insignias, el trazo punteado, la brújula, el menú, el altavoz y la
+Las insignias, incluidos los tres vasos de La Maceta, el trazo punteado,
+la brújula, el menú, el altavoz y la
 espada del mando son dibujos originales del juego (GPL-3.0).
 
 ### El Hierro · Ecomuseo de Guinea

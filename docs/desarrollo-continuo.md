@@ -113,9 +113,11 @@
   calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
   Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,
   el regreso desde la portada y la entrega única del manifiesto.
-- **La Maceta**. Las tres piscinas se alcanzan por el sendero o desde
-  Lugares. La partida v1 conserva en `escala` la entrada alternativa al
-  llegar a los charcos. Se probaron la vuelta y «Continuar» en la portada.
+- **La Maceta**. Las tres piscinas se alcanzan por el sendero, desde
+  Lugares o desde su propia marca en El Hierro. La partida v1 conserva
+  en `escala` la entrada a los charcos. Al cruzar a pie hacia el hotel o
+  las piscinas cambia el punto de regreso a la isla. Se probaron ambos
+  sentidos, las entradas por el mapa y «Continuar» desde la portada.
   Se verificaron 1.137 puntos de agua y 873 de suelo. Se puede iniciar
   y detener la caminata en ambas direcciones. La partida cambia de extremo
   al entrar en la explanada, incluso por el desvío del mirador al pescante.
@@ -153,7 +155,7 @@
   pares de marcas a cuatro ritmos y otras 7.408 salidas próximas a las marcas
   con Phaser. El cuerpo de Arcade sitúa los pies antes de sincronizar el sprite.
   Así se evita pasar de largo en el último fotograma junto al agua.
-  Los 61 rótulos tienen icono propio o de su categoría. Se verificaron sus
+  Los 63 rótulos tienen icono propio o de su categoría. Se verificaron sus
   zonas táctiles, el mando E, el menú, el botón de silencio y el regreso desde la carta.
 - La carta de las islas y Lugares comparten relieve, selector y escalas.
   Se probaron las 39 entradas en siete tamaños, el acceso desde la portada,

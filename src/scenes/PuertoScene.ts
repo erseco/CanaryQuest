@@ -78,7 +78,7 @@ export class PuertoScene extends Phaser.Scene {
         (npc = personaje?.npc ?? 'pastor') => this.game.events.emit('npc-hablar', { npc }),
         () => {
           iniciarUI();
-          this.scene.start('Island', { islaId, lugar: poi });
+          this.scene.start('Island', { islaId, lugar: partida.escala ?? poi });
         },
         objetivo,
         pueblo,
@@ -124,7 +124,7 @@ export class PuertoScene extends Phaser.Scene {
       }
       iniciarUI();
       if (pueblo !== 'mogan') {
-        this.scene.start('Island', { islaId, lugar: poi });
+        this.scene.start('Island', { islaId, lugar: partida.escala ?? poi });
         return;
       }
       const puntoPueblo = this.make

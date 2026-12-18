@@ -122,10 +122,8 @@ export interface Rincon {
   nombre: string;
   /** Lola juega junto a las pilas. Desde las piscinas y la terraza se llega a pie. */
   colada?: 'visitar' | 'jugar';
-  /** Entrada alternativa desde Lugares. Identificador estable en partidas v1. */
+  /** Entrada alternativa en el mapa y la carta. Identificador estable en partidas v1. */
   acceso?: string;
-  /** Posición de una entrada alternativa en la carta, dentro del mismo pueblo. */
-  coordenadas?: [longitud: number, latitud: number];
   /** Muestra un cartel interactivo en la maqueta. */
   cartel?: boolean;
   /** Maniobra en miniatura al llegar al embarcadero histórico de Las Puntas. */
@@ -586,7 +584,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: 0.79, texto: GOLFO.sombra },
       { ...GOLFO.abanico, colada: 'visitar', x: -83.68, z: 6.14, vista: 1.76,
         detalle: { tema: 'columnas', x: -90.97, z: 3.64, y: 1.76, segunda: 0.69 } },
-      { nombre: GOLFO.maceta, colada: 'visitar', acceso: GOLFO_FISICO.ACCESO_MACETA, coordenadas: [-18.00869, 27.78656], x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
+      { nombre: GOLFO.maceta, colada: 'visitar', acceso: GOLFO_FISICO.ACCESO_MACETA, x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
       { nombre: GOLFO.terrazas, x: -78, z: 12.35, vista: 0.47, texto: GOLFO.vistaPiscinas },
       { nombre: GOLFO.dragon, x: -74.85, z: -0.74, vista: -0.37, texto: GOLFO.cresta },
       { ...GOLFO.quiosco, colada: 'visitar', x: -64.64, z: 11.61, vista: -1.42 },

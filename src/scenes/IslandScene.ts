@@ -1,5 +1,6 @@
 import { CURSOR } from '../cursores';
 import { SITIOS } from '../atlas/carta';
+import { escalaDeIsla } from '../atlas/destinos';
 import { rotular } from '../atlas/marcas';
 import Phaser from 'phaser';
 import { CARTA } from '../data/dialogos';
@@ -306,6 +307,11 @@ export class IslandScene extends Phaser.Scene {
       this.saliendo = true;
       this.cameras.main.fadeOut(250);
       this.cameras.main.once('camerafadeoutcomplete', () => {
+        const escala = escalaDeIsla(this.islaId, poi.nombre);
+        if (escala) {
+          this.scene.start('Visita', { sitio: escala.pueblo, escala: escala.escala });
+          return;
+        }
         if (Object.hasOwn(SITIOS, poi.nombre)) {
           this.scene.start('Visita', { sitio: poi.nombre });
           return;
