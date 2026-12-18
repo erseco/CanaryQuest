@@ -821,3 +821,10 @@ el pez para distinguirlo en la pantalla. Las pistas y los colores se basan en
 [la guía del litoral de Anaga, páginas 127 y 130](https://www.gobiernodecanarias.org/medioambiente/descargas/Cofinanciacion-europea/PLANIFICACION_BLOQUE_B/Guia-visual-sp-litoral-RBA.pdf#page=130),
 [el manual de identificación del Cabildo de Gran Canaria](https://descargas.grancanaria.com/sectorprimario/pesca/gcmegusta2021/manuales/aplica-peces.pdf)
 y [el catálogo de especies marinas de Canarias](https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/divulgacion/Especies-Marinas/SP-MARINAS_PECES-2.pdf).
+
+## Barranco de Mogán
+
+El horizonte, la ladera, las fincas y el caserío del fondo son una interpretación
+original para la maqueta (GPL-3.0). La orientación y las distancias se han adaptado
+al recorrido. Se consultó el [estudio de integración paisajística de Playa de
+Mogán, figuras 7, 20, 27 y 28](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/Vice_Politica_Territorial/SJAP_Urb_ORI/PMM/2016_11101_PMM_MOGAN_2_informacion_publica_D/01_MEMORIA/ANEXOS/6_ANEXO_ESTUDIO_DE_INTEGRACION_PAISAJISTICA.pdf#page=23).

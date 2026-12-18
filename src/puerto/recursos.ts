@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-export async function cargarRecursos() {
+export async function cargarRecursos(pintar?: () => T.CanvasTexture) {
   const base = import.meta.env.BASE_URL + 'assets/puerto/';
   const texturas = new T.TextureLoader().setPath(base);
   const modelos = new GLTFLoader().setPath(base);
@@ -23,10 +23,9 @@ export async function cargarRecursos() {
         async (nombre) => (await modelos.loadAsync(nombre + '.glb')).scene,
       ),
     ),
-    texturas.loadAsync('horizonte.webp'),
+    pintar ? pintar() : texturas.loadAsync('horizonte.webp'),
   ]);
   horizonte.colorSpace = T.SRGBColorSpace;
-  horizonte.wrapS = T.MirroredRepeatWrapping;
-  horizonte.repeat.x = 4;
+  if (!pintar) horizonte.wrapS = T.MirroredRepeatWrapping;
   return { materiales, barcos, horizonte };
 }

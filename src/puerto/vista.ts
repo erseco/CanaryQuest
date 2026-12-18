@@ -1,6 +1,8 @@
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
+import { horizonteMogan } from './sitios/mogan';
+import { horizonteOceano } from './horizonte';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
@@ -82,7 +84,8 @@ export async function abrirPuerto(
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
-  const recursos = await cargarRecursos();
+  const pintar = pueblo === 'mogan' ? horizonteMogan : undefined;
+  const recursos = await cargarRecursos(pintar);
   const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
   // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
   // a ojo en el navegador; por eso esas intensidades no se tocan aquí.
@@ -164,7 +167,7 @@ export async function abrirPuerto(
     new T.CylinderGeometry(50, 50, 44, 96, 1, true, haciaMar + medioMar - giroPintura, arcoTierra),
     paisaje,
   );
-  recursos.horizonte.repeat.x = (4 * arcoTierra) / (Math.PI * 2);
+  if (!pintar) recursos.horizonte.repeat.x = (4 * arcoTierra) / (Math.PI * 2);
   horizonte.scale.setScalar(grande ? 1.6 : 1);
   horizonte.position.y = (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
   horizonte.rotation.y = giroPintura;
@@ -1402,15 +1405,16 @@ export async function abrirPuerto(
         }
       });
       geometrias.forEach(g => g.dispose());
+      const texturas = new Set<T.Texture>();
       materiales.forEach((m) => {
-        if (m instanceof T.MeshStandardMaterial) m.map?.dispose();
+        if ((m instanceof T.MeshStandardMaterial || m instanceof T.MeshBasicMaterial) && m.map) texturas.add(m.map);
         m.dispose();
       });
       for (const cartel of senales) {
-        cartel.material.map?.dispose();
+        if (cartel.material.map) texturas.add(cartel.material.map);
         cartel.material.dispose();
       }
-      recursos.horizonte.dispose();
+      texturas.forEach(mapa => mapa.dispose());
       // En modo throttle el target es propio; en el comportamiento por defecto
       // pertenece al Reflector.
       if (renderTargetAgua) renderTargetAgua.dispose();
@@ -1422,37 +1426,4 @@ export async function abrirPuerto(
       root.remove();
     },
   };
-}
-
-/**
- * Horizonte de mar abierto con los colores de la pintura: cielo, bruma de atardecer y océano.
- * Los extremos se desvanecen para fundirse con la costa pintada.
- */
-function horizonteOceano(): T.CanvasTexture {
-  const lienzo = document.createElement('canvas');
-  lienzo.width = 256;
-  lienzo.height = 256;
-  const ctx = lienzo.getContext('2d')!;
-  // La línea del horizonte cae donde la pinta el cuadro (un 23 % desde abajo).
-  const vertical = ctx.createLinearGradient(0, 0, 0, 256);
-  vertical.addColorStop(0, '#4f9fd8');
-  vertical.addColorStop(0.45, '#8fb6e0');
-  vertical.addColorStop(0.68, '#e8b9a6');
-  vertical.addColorStop(0.765, '#f3cfa4');
-  vertical.addColorStop(0.77, '#5a79a8');
-  vertical.addColorStop(1, '#2f5b90');
-  ctx.fillStyle = vertical;
-  ctx.fillRect(0, 0, 256, 256);
-  // Extremos transparentes.
-  ctx.globalCompositeOperation = 'destination-in';
-  const lados = ctx.createLinearGradient(0, 0, 256, 0);
-  lados.addColorStop(0, 'rgba(0,0,0,0)');
-  lados.addColorStop(0.14, 'rgba(0,0,0,1)');
-  lados.addColorStop(0.86, 'rgba(0,0,0,1)');
-  lados.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = lados;
-  ctx.fillRect(0, 0, 256, 256);
-  const textura = new T.CanvasTexture(lienzo);
-  textura.colorSpace = T.SRGBColorSpace;
-  return textura;
 }

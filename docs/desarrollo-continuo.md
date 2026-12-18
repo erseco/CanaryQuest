@@ -2,6 +2,9 @@
 
 ## Puerto de Mogán
 
+- El barranco y los bancales sustituyen la repetición del horizonte de costa en
+  Mogán. El caserío, los frutales y las matas se apoyan en una ladera continua.
+  Se revisaron seis encuadres con una simulación de la cámara y la geometría.
 - En «La pesca del día», Tomás pide hielo y una red. La lonja, los tres rombos
   y el cuenco del alfar guardan los pasos válidos en `oficios`. Se puede practicar
   sin repetir premios. Se conservan los cuatro pasos v1 y la pesca de Lidia.
@@ -62,6 +65,7 @@
 
 ## Próximos recorridos
 
-- Revisar el encuadre exterior, el horizonte de Mogán, los reflejos y la espuma.
+- Con la cámara inicial, en 390 × 844 el viajero se sale del encuadre en 53
+  de 440 puntos. Revisar también el toque en laderas, los reflejos y la espuma.
 - En Garajonay, revisar las dos conversaciones con la maestra y el camino al
   corazón del bosque. Seguir con Betancuria y el Roque de los Muchachos.

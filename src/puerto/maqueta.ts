@@ -1,4 +1,5 @@
 import { persona } from './persona';
+import { barrancoMogan } from './sitios/mogan';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { cargarRecursos } from './recursos';
@@ -334,7 +335,7 @@ export function crearMaqueta(
     geo.dispose();
    }
   }
-  if (!plano.sitio) relieve(oeste - 12, este + 16.6, -9);
+  if (pueblo !== 'mogan' && !plano.sitio) relieve(oeste - 12, este + 16.6, -9);
   // Dos orillas de mampostería y un paseo de losas.
   for (const x of plano.orillas) {
     pieza(caja, '#977860', x, -0.76, -4.2, 13.4, 1.35, 15.8);
@@ -557,6 +558,7 @@ export function crearMaqueta(
   // Lo que acompaña a un pueblo de orillas y canales: torres, toldos, puentes engalanados, costa.
   function decorarCanales() {
   if (pueblo === 'mogan') {
+    piezas.push(barrancoMogan(taller));
     // Campanario, huecos de campana y remate de teja.
     pieza(caja, '#f1d59c', -1.6, 3.2, -7, 1.58, 6.4, 1.5);
     for (const y of [3.8, 5.1, 6.4]) pieza(caja, blanco, -1.6, y, -7, 1.78, 0.16, 1.72);
