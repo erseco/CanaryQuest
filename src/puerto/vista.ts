@@ -467,7 +467,7 @@ export async function abrirPuerto(
     }
     // Guardar un extremo al alcanzarlo, sin guardar coordenadas intermedias
     // de la rampa ni cambiar de punto al girar la cámara sobre el sendero.
-    if (!datosPartida || !barrio.inicio) return;
+    if (!datosPartida || !barrio.inicio || datosPartida.partida.pueblo !== pueblo) return;
     const junto = (p: PuntoPuerto) => Math.hypot(pos.x - p.x, pos.z - p.z) < 1.75;
     const escala = accesos.find(junto)?.acceso;
     if ((!escala && !junto(barrio.inicio)) || datosPartida.partida.escala === escala) return;
@@ -646,8 +646,12 @@ export async function abrirPuerto(
   let indiceBarco = -1;
   let indiceTramo = -1;
   let indiceEspigon = -1;
+  let carta: HTMLDialogElement | undefined;
   function sugerirLugar(destino: Pueblo) {
-    abrirLugares().querySelector<HTMLButtonElement>(`[data-pueblo="${destino}"]`)?.focus();
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    carta = abrirLugares({ pueblo: destino });
   }
   let lance: ReturnType<typeof abrirLance> | undefined;
   const tramo = datosPartida && esLugarTramo(pueblo) ? crearVistaTramo(
@@ -939,7 +943,7 @@ export async function abrirPuerto(
           salir();
           break;
         case 'lugares':
-          abrirLugares();
+          sugerirLugar(pueblo);
           break;
         case 'vecina':
           pedirConsejo();
@@ -1215,6 +1219,9 @@ export async function abrirPuerto(
   let giroSombra = 0;
   let ultimaSombra = 0, oleajeQuieto = movimientoReducido.matches;
   function frame(ahora: number) {
+    // Un fotograma ya despachado no debe volver a guardar la escala de
+    // un lugar que acaba de cerrarse ni reanudar su animación.
+    if (abort.signal.aborted) return;
     const dt = T.MathUtils.clamp((ahora - previo) / 1000, 0, 0.06);
     previo = ahora;
     tiempo += dt;
@@ -1449,6 +1456,7 @@ export async function abrirPuerto(
       refrescar();
     },
     destruir() {
+      carta?.close();
       maqueta?.cerrar();
       trabajo?.close();
       trabajo?.remove();

@@ -377,7 +377,15 @@ export const LUGARES = {
   boton: 'Lugares',
   ver: 'Ver los lugares',
   titulo: 'Elige un lugar',
-  intro: 'Salta a cualquier rincón de las islas.',
+  intro: 'Elige una isla y luego un lugar.',
+  anterior: 'Isla anterior',
+  siguiente: 'Isla siguiente',
+  islas: 'Islas con visitas',
+  escoger: 'Elegir isla',
+  aqui: 'Estás aquí',
+  visitas: 'Destinos de',
+  tecla: 'Cambia de isla con ← y →. Elige con ↑ y ↓.',
+  ultima: 'Última visita',
   cerrar: 'Cerrar',
 };
 

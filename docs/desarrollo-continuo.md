@@ -45,6 +45,11 @@
 
 ## Navegación, costa y comprobaciones
 
+- La carta de las islas y Lugares comparten relieve, selector y escalas.
+  Se probaron las 39 entradas en siete tamaños, el acceso desde la portada,
+  las flechas, la vuelta a la posición del mapa 2D y la partida guardada
+  en La Maceta. El cierre detiene también el último fotograma de la vista.
+
 - La marcha usa pasos cortos, apoyo de pies y carrera con Mayús o «Correr».
   Rutas y alturas respetan el mismo margen de 1 cm. Se protegieron las
   escaleras de Agaete, La Puntilla y el mirador de Maspalomas. La cámara
@@ -67,9 +72,8 @@
 
 ## Prioridades
 
-- Corregir la carta de lugares para que quepan los destinos y se pueda
-  elegir La Maceta. Recrear la maniobra del pescante. Revisar la línea
-  de unión entre el mar y el horizonte en las vistas más abiertas.
+- Recrear la maniobra del pescante. Revisar la unión entre el mar y el
+  horizonte en las vistas abiertas y la ermita de Las Puntas.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

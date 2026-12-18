@@ -73,7 +73,8 @@ export class TitleScene extends Phaser.Scene {
       b.addEventListener('click', () => this.elegir(i));
     });
     this.seleccionar(0);
-    portada.querySelector('.portada-lugares')!.addEventListener('click', abrirLugares);
+    let carta: HTMLDialogElement | undefined;
+    portada.querySelector('.portada-lugares')!.addEventListener('click', () => { carta = abrirLugares(); });
 
     const sonido = portada.querySelector<HTMLButtonElement>('.portada-sonido')!;
     const pintarSonido = () => {
@@ -113,6 +114,7 @@ export class TitleScene extends Phaser.Scene {
 
     this.events.once('shutdown', () => {
       this.turno++;
+      carta?.close();
       vista?.destruir();
       portada.remove();
     });

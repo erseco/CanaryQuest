@@ -1,73 +1,254 @@
 dialog.lugares {
-  width: min(760px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  padding: 22px clamp(16px, 4vw, 30px) 26px;
-  border: 1px solid #f8efd25e;
+  --papel: #fff3d4;
+  --sol: #ffdb87;
+  --borde: #f3deb138;
+  box-sizing: border-box;
+  width: min(1160px, calc(100vw - 32px));
+  height: min(656px, calc(100dvh - 36px));
+  max-width: 100vw;
+  max-height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e8c78887;
   border-radius: 22px;
-  background: #143e44f2;
-  color: #fff9eb;
-  font:
-    500 15px/1.4 'Avenir Next',
-    'Trebuchet MS',
-    sans-serif;
-  box-shadow: 0 24px 60px #0b2a3099;
+  background: #10383d;
+  color: var(--papel);
+  font: 500 16px/1.3 'Avenir Next', 'Trebuchet MS', sans-serif;
+  box-shadow: 0 24px 60px #03181fcc;
+}
+dialog.lugares[open] {
+  display: flex;
+  flex-direction: column;
 }
 dialog.lugares::backdrop {
-  background: #0b2a30a8;
-  backdrop-filter: blur(3px);
+  background: #051b21bb;
+  backdrop-filter: blur(4px);
 }
 dialog.lugares header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 10px;
+  flex: none;
+  padding: 16px 21px 16px 26px;
+  background: #153f43;
+  border-bottom: 1px solid var(--borde);
 }
 dialog.lugares h2 {
   margin: 0;
-  font: 600 30px/1.1 Georgia, serif;
+  font: 500 clamp(23px, 3.2vw, 36px)/1.08 Georgia, serif;
 }
-dialog.lugares header p {
-  margin: 4px 0 0;
-  opacity: 0.8;
+dialog.lugares p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #c4d9d2;
 }
-dialog.lugares h3 {
-  margin: 18px 0 8px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #f2c45a;
-}
-dialog.lugares section div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-dialog.lugares button {
+dialog.lugares button,
+dialog.lugares select {
+  min-height: 44px;
   font: inherit;
-  cursor: pointer;
   color: inherit;
-  min-height: 42px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid #f8efd25e;
-  background: #0b2a3080;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
-dialog.lugares section button:hover,
-dialog.lugares section button:focus-visible {
-  background: #fff0ce;
-  color: #143e44;
-  outline: none;
+dialog.lugares button:focus-visible,
+dialog.lugares select:focus-visible {
+  outline: 2px solid var(--sol);
+  outline-offset: -3px;
 }
-dialog.lugares .lugares-cerrar {
-  width: 42px;
+dialog.lugares .lugares-cerrar,
+dialog.lugares nav button {
+  width: 44px;
   padding: 0;
+  border-radius: 50%;
+  border: 1px solid #fff4d457;
   flex: none;
+  color: var(--sol);
+  line-height: 1;
+}
+dialog.lugares .lugares-cerrar:hover,
+dialog.lugares nav button:hover {
+  background: #ffffff19;
+}
+.lugares-cuerpo {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(278px, 32%, 376px);
+  grid-template-rows: minmax(0, 1fr);
+}
+dialog.lugares figure {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background: linear-gradient(175deg, #19565d, #256371 60%, #1b4e56);
+  overflow: hidden;
+}
+dialog.lugares canvas {
+  width: min(100%, calc((100dvh - 148px) * 1.7916));
+  height: auto;
+  min-width: 0;
+  aspect-ratio: 2752/1536;
+  display: block;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+dialog.lugares figcaption {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 11px;
+  color: #dfebe3;
+  pointer-events: none;
+}
+.lugares-panel {
+  background: #0c3036;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-left: 1px solid var(--borde);
+}
+.lugares-panel nav {
+  flex: none;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  border-bottom: 1px solid var(--borde);
+  background: #133a3f;
+}
+dialog.lugares nav button {
+  font: 400 30px/1 Georgia, serif;
+}
+dialog.lugares nav select {
+  min-width: 0;
+  flex: 1;
+  padding: 0 4px;
+  text-align: center;
+  color: var(--sol);
+  font: bold clamp(16px, 1.6vw, 21px)/1.15 Georgia, serif;
+  background: #133a3f;
+}
+.lugares-panel section {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-color: #c0995c #0c3036;
+  scroll-padding: 7px;
+}
+dialog.lugares section button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 18px;
+  line-height: 1.16;
+  text-align: left;
+  border-bottom: 1px solid #f3deb11f;
+  touch-action: pan-y;
 }
 dialog.lugares section button small {
   display: block;
-  font-size: 11px;
-  opacity: 0.7;
-  line-height: 1.2;
+  font-size: 12px;
+  margin-top: 3px;
+  color: #afd3ce;
+}
+dialog.lugares section button i {
+  font: 23px/1 Georgia, serif;
+  color: var(--sol);
+}
+dialog.lugares section .elegido {
+  color: var(--sol);
+  background: #21575a;
+  box-shadow: inset 4px 0 var(--sol);
+}
+.lugares-panel > p {
+  margin: 0;
+  padding: 9px 16px;
+  border-top: 1px solid var(--borde);
+  font-size: 12px;
+}
+@media (pointer: coarse), (max-height: 490px), (max-width: 720px) {
+  .lugares-panel > p {
+    display: none;
+  }
+}
+@media (max-width: 720px), (max-height: 485px) {
+  dialog.lugares {
+    width: 100vw;
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    border-radius: 0;
+  }
+  dialog.lugares header {
+    padding: 6px 12px 6px 16px;
+  }
+  dialog.lugares header p {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .lugares-panel nav {
+    padding: 6px 9px;
+  }
+  .lugares-panel {
+    border-left: none;
+  }
+  dialog.lugares section button {
+    min-height: 49px;
+    padding: 7px 13px;
+    font-size: 15px;
+  }
+  dialog.lugares figcaption {
+    bottom: 4px;
+    right: 7px;
+    font-size: 10px;
+  }
+  dialog.lugares canvas {
+    width: min(100%, max(280px, calc((100dvh - 112px) * 1.7916)));
+  }
+}
+@media (max-width: 650px) and (orientation: portrait), (max-width: 532px) {
+  .lugares-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  dialog.lugares figure {
+    padding-bottom: 17px;
+  }
+  dialog.lugares canvas {
+    width: min(100%, calc(52dvh * 1.7916));
+  }
+}
+@media (max-height: 410px) {
+  dialog.lugares header p {
+    display: none;
+  }
+  dialog.lugares header {
+    padding-block: 1px;
+  }
+}
+@media (max-height: 425px) and (max-width: 532px) {
+  dialog.lugares figure {
+    display: none;
+  }
+  .lugares-cuerpo {
+    display: flex;
+  }
+  .lugares-panel {
+    flex: 1;
+  }
 }

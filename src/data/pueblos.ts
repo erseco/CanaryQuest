@@ -119,6 +119,8 @@ export interface Rincon {
   nombre: string;
   /** Entrada alternativa desde Lugares. Identificador estable en partidas v1. */
   acceso?: string;
+  /** Posición de una entrada alternativa en la carta, dentro del mismo pueblo. */
+  coordenadas?: [longitud: number, latitud: number];
   /** Muestra un cartel interactivo en la maqueta. */
   cartel?: boolean;
   x: number;
@@ -583,7 +585,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
       { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: -0.42, texto: GOLFO.sombra },
-      { nombre: GOLFO.maceta, acceso: 'la-maceta', x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
+      { nombre: GOLFO.maceta, acceso: 'la-maceta', coordenadas: [-18.00869, 27.78656], x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
       { nombre: GOLFO.terrazas, x: -78, z: 12.35, vista: 0.47, texto: GOLFO.vistaPiscinas },
       { nombre: GOLFO.dragon, x: -74.85, z: -0.74, vista: -0.37, texto: GOLFO.cresta },
       ...GOLFO_FISICO.PARADAS,
