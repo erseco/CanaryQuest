@@ -37,6 +37,10 @@
   La plaza de Pancho y el muelle se unen por una senda sobre la colada.
   El primer plano permite rodear el mero. Las dos gaviotas despegan
   del pretil y del noray. Se probaron 483 rutas tras abrir el bucle.
+  Naira presta la cámara para buscar tres peces en la bocana. En `fotosub`
+  se guarda cada encuadre y el instante. La pared deja abrir cada toma.
+  Se comprobó el zoom en cuatro formatos, la carga desde la portada, la
+  repetición con el álbum previo y la liberación tras 20 reaperturas.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar a la escalera o la
   señal para caminar hasta La Maceta. El paso lateral conduce al pescante.
@@ -98,7 +102,7 @@
 
 ## Prioridades
 
-- Preparar una inmersión de observación en La Restinga. Afinar el paseo
-  alto de La Caleta. Contrastar El Tamaduste.
+- Afinar el paseo alto de La Caleta y observar las aves entre las piedras.
+  Contrastar la costa, la piscina natural y el caserío de El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

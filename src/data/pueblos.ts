@@ -94,7 +94,7 @@ export interface CasaPuerto {
   fondo: number;
   color: string;
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -405,7 +405,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     casas: [
       casa('Bar de la avenida', -27, -4.8, 4.2, 3.6, 3.2, '#2f6f9f', 'taberna'),
       casa('Apartamentos del faro', -22, -4.9, 4.6, 5.3, 3.4, '#3c8d7a'),
-      casa('Centro de buceo', 3.4, -4.9, 4.8, 3.86, 3.4, '#1263a5', 'nautica'),
+      casa('Centro de buceo', 3.4, -4.9, 4.8, 3.86, 3.4, '#1263a5', 'buceo'),
       casa('Casa del patrón', -11.8, -4.7, 3.6, 2.6, 3, '#b8863b', 'marinero'),
       casa('Tasca del mar de las Calmas', -6.9, -4.9, 4.6, 5.2, 3.4, '#2f6f9f', 'taberna'),
       casa('Pescadería', -1.9, -4.8, 3.8, 3.6, 3.2, '#3c8d7a', 'lonja'),

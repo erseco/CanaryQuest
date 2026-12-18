@@ -1033,3 +1033,19 @@ No se incluyen fotos, teselas ni modelos de Google.
   sirvió de referencia para colocar la vereda sobre la colada. El recorrido
   está simplificado y adaptado a la escala del juego. Volúmenes, acabados,
   pez de bronce, pérgolas y vuelos son interpretaciones propias (GPL-3.0).
+
+### Fotosub en la bocana de La Restinga
+
+- El [Open Fotosub de El Hierro](https://elhierro.travel/experiencias/open-fotosub-el-hierro-el-encuentro-de-fotografia-submarina/)
+  inspira una actividad ficticia. El [muelle](https://elhierro.travel/puntos-de-inmersion/el-hierro/muelle-la-restinga/)
+  orientó la selección de los tres peces. La arena y el arco de lava evocan
+  los fondos de [Punta Restinga](https://elhierro.travel/puntos-de-inmersion/el-hierro/punta-restinga/).
+  La disposición reúne ambientes distintos en una sola escena de juego.
+- Anatomía y color según la guía visual del Gobierno de Canarias, fichas
+  del [mero](https://www.gobiernodecanarias.org/medioambiente/descargas/Cofinanciacion-europea/PLANIFICACION_BLOQUE_B/Guia-visual-sp-litoral-RBA.pdf#page=132)
+  y del [pejeverde](https://www.gobiernodecanarias.org/medioambiente/descargas/Cofinanciacion-europea/PLANIFICACION_BLOQUE_B/Guia-visual-sp-litoral-RBA.pdf#page=120),
+  y la [ficha del angelote](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Angelote).
+  El pez que se fotografía es otro mero. Pancho se recuerda en la plaza.
+- Naira, vestuario, cámara, animales, entorno, luz submarina, animación y
+  copias en relieve son creaciones originales del proyecto (GPL-3.0).
+  Las fotos se reconstruyen dentro del juego a partir de la partida.

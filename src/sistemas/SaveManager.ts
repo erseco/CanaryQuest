@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { ALBUM, ESPECIES, recuperarFotos, type Foto } from './Fotosub';
 import { contarFletes, FLETES, MANIFIESTO } from './Pescante';
 import { avanceQueso } from './Queso';
 import { recuperarSilbo, type Leccion } from './Silbo';
@@ -27,6 +28,8 @@ export interface Partida {
   pleita?: number;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
+  /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
+  fotosub?: Foto[];
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -72,6 +75,12 @@ export const SaveManager = {
       if (dato.fletes !== undefined) {
         const fletes = contarFletes(dato.fletes);
         dato.fletes = fletes === FLETES.length && !dato.inventario.includes(MANIFIESTO) ? 0 : fletes;
+      }
+      if (dato.fotosub !== undefined) {
+        const fotos = recuperarFotos(dato.fotosub);
+        if (fotos.length === ESPECIES.length && !dato.inventario.includes(ALBUM)) fotos.pop();
+        if (fotos.length) dato.fotosub = fotos;
+        else delete dato.fotosub;
       }
       if (dato.pleita !== undefined) dato.pleita = avanceQueso(dato.pleita);
       const silbo = recuperarSilbo(dato.silbo);

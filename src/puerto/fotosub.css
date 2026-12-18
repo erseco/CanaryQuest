@@ -1,0 +1,67 @@
+dialog.fotosub {
+  background: linear-gradient(#042444aa, transparent 22%, transparent 68%, #031c36de);
+  overflow: hidden;
+}
+.fotosub .visor {
+  position: relative;
+  min-height: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.fotosub .visor:active { cursor: grabbing; }
+.fotosub .marco {
+  position: absolute;
+  top: 50%;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: 1.5px solid #fff9dbde;
+  border-radius: 6px;
+  box-shadow: 0 0 0 100vmax #03152c47, 0 0 5px #031730a3, inset 0 0 5px #03173070;
+}
+.fotosub .marco i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15%;
+  aspect-ratio: 1;
+  border: 1.5px dashed #fff8e6e8;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 2px #092645);
+}
+.fotosub .marco b {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  color: #fff9e6;
+  background: #0c303cd9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: .79em;
+  font-variant-numeric: tabular-nums;
+}
+.fotosub.enfocado .marco, .fotosub.revision .marco { border: 3px solid #ffdc72; }
+.fotosub.enfocado .marco i, .fotosub.revision .marco i, .fotosub.revision .marco b { display: none; }
+.fotosub.revision .marco { border: 5px solid #fff6d8; box-shadow: 0 0 0 100vmax #03152cb5; }
+.fotosub.revision .visor { cursor: auto; }
+.fotosub header, .fotosub footer { position: relative; z-index: 1; }
+.fotosub header > div:last-child { display: flex; gap: .38rem; }
+.fotosub .menos, .fotosub .mas { font-size: 1.27em; font-weight: bold; }
+.fotosub [aria-disabled="true"] { color: #a7bdc8; border-color: #b6c6d1; }
+.fotosub footer { box-sizing: border-box; max-width: min(100%, 37rem); }
+.fotosub p { background: #092e45f5; }
+.fotosub.enfocado p { background: #095343; }
+.fotosub.revision footer small { display: none; }
+@media (max-width: 500px) {
+  .fotosub header small { font-size: 11px; }
+  .fotosub:not(.revision) p { min-height: 2.45em; display: grid; align-content: center; }
+  .fotosub .mandos button { padding-inline: .5rem; }
+}
+@media (max-height: 380px) {
+  .fotosub header small { font-size: 10px; }
+  .fotosub p { max-width: 92vw; font-size: 13px; }
+}
+@media (forced-colors: active) {
+  .fotosub .marco, .fotosub .marco i { border-color: CanvasText; }
+}

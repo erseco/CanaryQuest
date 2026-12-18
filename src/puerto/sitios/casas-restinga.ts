@@ -69,7 +69,7 @@ export function casasDeLaRestinga(t: Taller) {
 
   const fachadas = PUEBLOS['la-restinga'].casas.map((c, i) => {
     const { x, z, ancho: w, fondo: d, alto: h } = c;
-    const buceo = c.interior === 'nautica', tasca = c.interior === 'taberna';
+    const buceo = c.interior === 'buceo', tasca = c.interior === 'taberna';
     const cofradia = z > 0;
     const frente = z + d / 2;
     const marco = ['#2b7088', '#536372', blanco, '#166a78', '#815036',

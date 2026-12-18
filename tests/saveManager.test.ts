@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { FLETES, MANIFIESTO } from '../src/sistemas/Pescante';
 import { AjustesStore } from '../src/sistemas/Ajustes';
@@ -92,6 +93,19 @@ describe('SaveManager', () => {
     p.inventario.push(MANIFIESTO);
     SaveManager.guardar({ ...p, fletes: ultima });
     expect(SaveManager.cargar()).toEqual({ ...p, fletes: ultima });
+  });
+
+  it('recuerda las fotos y permite recuperar el álbum si falta su entrega', () => {
+    const p = SaveManager.nueva();
+    const fotosub = ESPECIES.map((especie, t) => ({ especie, t, ...silueta(especie, t) }));
+    SaveManager.guardar({ ...p, fotosub });
+    expect(SaveManager.cargar()?.fotosub).toEqual(fotosub.slice(0, 2));
+    SaveManager.guardar({ ...p, fotosub, inventario: [ALBUM] });
+    expect(SaveManager.cargar()?.fotosub).toEqual(fotosub);
+    localStorage.setItem('canaryquest-partida', JSON.stringify({ ...p, fotosub: [false, fotosub[1], fotosub[1]] }));
+    expect(SaveManager.cargar()?.fotosub).toEqual([fotosub[1]]);
+    localStorage.setItem('canaryquest-partida', JSON.stringify({ ...p, fotosub: { t: 1 } }));
+    expect(SaveManager.cargar()).toEqual(p);
   });
 
   it('JSON corrupto devuelve null', () => {
