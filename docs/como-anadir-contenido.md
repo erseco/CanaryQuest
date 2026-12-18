@@ -66,21 +66,26 @@ usan las mismas coordenadas. Los muelles se ajustan al punto de tierra cercano.
 
 ## Añadir un pueblo 3D (como el Puerto de Mogán)
 
-Los pueblos 3D se montan por datos con la maqueta del puerto; no hace falta
-tocar Three.js para un pueblo nuevo.
+Mogán usa la maqueta de canales. Los demás lugares comparten sus materiales,
+su cámara y sus controles, y cargan su propio trazado al entrar.
 
 1. Añade su entrada en `src/data/pueblos.ts`: `isla`, `poi` (el punto del
    mapa de la isla por el que se entra y se sale), `plano` (orillas, canales,
    playa, espigón, arcos, palmeras), `salidas`, `casas` y `rincones` (lugares
    a los que se pasea y que se describen al llegar).
-2. Amplía el tipo `Pueblo` con su identificador.
-3. Si el lugar ya existía como visita de la carta (`SITIOS`), `VisitaScene`
-   lo abre como pueblo en cuanto aparece en `PUEBLOS`.
-4. `npm test`: `tests/puerto.test.ts` comprueba que todas las puertas, los
-   rincones y el embarcadero quedan comunicados sin pisar el agua.
-
-Un edificio singular (campanario, ermita) se modela en
-`src/puerto/maqueta.ts`, en el bloque de su pueblo.
+2. Amplía el tipo `Pueblo` con su identificador y `Plano['sitio']` con el
+   nombre del trazado. Pon el municipio y el nombre a mostrar en la carta.
+3. Modela las calles y los edificios en `src/puerto/sitios/<lugar>.ts`.
+   Añade una entrada en `trazados` en `src/puerto/maqueta.ts` con un
+   `import()` como el de Valverde. Evita importar ese módulo desde los
+   datos del mapa o desde la vista común, pues llegaría con la portada.
+   Usa `sinMar` para el interior. En ese caso se omiten los modelos de barcos.
+4. Si el lugar ya existía en `SITIOS`, `VisitaScene` lo abre como pueblo en
+   cuanto aparece en `PUEBLOS`. Para uno nuevo añade también el punto al
+   mapa de la isla, las coordenadas en `geografia.json`, `SITIOS` y `VISITAS`.
+5. Comprueba con `npm test` la carga del trazado y las rutas desde la entrada
+   a las puertas, los rincones y las salidas. Prueba los caminos en ambos
+   sentidos y revisa las pendientes con `alturaPaseo`.
 
 ## Checklist antes de commitear contenido
 

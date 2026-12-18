@@ -4,47 +4,8 @@ import { despejarPaseo } from './visibilidad';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { cargarRecursos } from './recursos';
-import { PUEBLOS, type Pueblo } from '../data/pueblos';
+import { PUEBLOS, type Plano, type Pueblo } from '../data/pueblos';
 import { INICIO, PASTOR, alturaPaseo } from './paseo';
-import { trazarRestinga } from './sitios/restinga';
-import { trazarOrchilla } from './sitios/orchilla';
-import { trazarElPinar } from './sitios/el-pinar';
-import { trazarValverde } from './sitios/valverde';
-import { trazarGuinea } from './sitios/guinea';
-import { trazarTamaduste } from './sitios/tamaduste';
-import { trazarCaleta } from './sitios/caleta';
-import { trazarFrontera } from './sitios/frontera';
-import { trazarAgaete } from './sitios/agaete';
-import { trazarVegueta } from './sitios/vegueta';
-import { trazarPlayaBlanca } from './sitios/playa-blanca';
-import { trazarCanteras } from './sitios/canteras';
-import { trazarIsleta } from './sitios/isleta';
-import { trazarTeresitas } from './sitios/teresitas';
-import { trazarChipude } from './sitios/chipude';
-import { trazarDunas } from './sitios/dunas';
-import { trazarLoroParque } from './sitios/loro-parque';
-import { trazarYaiza } from './sitios/yaiza';
-import { trazarPajara } from './sitios/pajara';
-import { trazarCofete } from './sitios/cofete';
-import { trazarSanSebastian } from './sitios/san-sebastian';
-import { trazarLaguna } from './sitios/laguna';
-import { trazarRoque } from './sitios/roque';
-import { trazarAridane } from './sitios/aridane';
-import { trazarGarajonay } from './sitios/garajonay';
-import { trazarTeror } from './sitios/teror';
-import { trazarLosCristianos } from './sitios/los-cristianos';
-import { trazarAjuy } from './sitios/ajuy';
-import { trazarCanadas } from './sitios/canadas';
-import { trazarPuertoDelRosario } from './sitios/puerto-del-rosario';
-import { trazarGarachico } from './sitios/garachico';
-import { trazarGigantes } from './sitios/gigantes';
-import { trazarSantaCruz } from './sitios/santa-cruz';
-import { trazarCorralejo } from './sitios/corralejo';
-import { trazarGranTarajal } from './sitios/gran-tarajal';
-import { trazarBetancuria } from './sitios/betancuria';
-import { trazarPuertoDeLaCruz } from './sitios/puerto-de-la-cruz';
-import { trazarRisco } from './sitios/risco';
-import { trazarTriana } from './sitios/triana';
 
 /** Piezas del taller con las que se monta cualquier lugar: las usan los trazados de `sitios/`. */
 export interface Taller {
@@ -120,11 +81,57 @@ export interface Sitio {
   puntoHablante?: (npc: string) => T.Vector3 | undefined;
 }
 
+type Trazado = (taller: Taller) => Sitio;
+
+/** Se solicita a la vez que las texturas. Mogán usa la maqueta de canales. */
+export const trazados: Record<NonNullable<Plano['sitio']>, () => Promise<Trazado>> = {
+  restinga: async () => (await import('./sitios/restinga')).trazarRestinga,
+  orchilla: async () => (await import('./sitios/orchilla')).trazarOrchilla,
+  'el-pinar': async () => (await import('./sitios/el-pinar')).trazarElPinar,
+  valverde: async () => (await import('./sitios/valverde')).trazarValverde,
+  guinea: async () => (await import('./sitios/guinea')).trazarGuinea,
+  tamaduste: async () => (await import('./sitios/tamaduste')).trazarTamaduste,
+  caleta: async () => (await import('./sitios/caleta')).trazarCaleta,
+  frontera: async () => (await import('./sitios/frontera')).trazarFrontera,
+  agaete: async () => (await import('./sitios/agaete')).trazarAgaete,
+  vegueta: async () => (await import('./sitios/vegueta')).trazarVegueta,
+  'playa-blanca': async () => (await import('./sitios/playa-blanca')).trazarPlayaBlanca,
+  canteras: async () => (await import('./sitios/canteras')).trazarCanteras,
+  isleta: async () => (await import('./sitios/isleta')).trazarIsleta,
+  teresitas: async () => (await import('./sitios/teresitas')).trazarTeresitas,
+  chipude: async () => (await import('./sitios/chipude')).trazarChipude,
+  dunas: async () => (await import('./sitios/dunas')).trazarDunas,
+  loro: async () => (await import('./sitios/loro-parque')).trazarLoroParque,
+  yaiza: async () => (await import('./sitios/yaiza')).trazarYaiza,
+  cofete: async () => (await import('./sitios/cofete')).trazarCofete,
+  'san-sebastian': async () => (await import('./sitios/san-sebastian')).trazarSanSebastian,
+  laguna: async () => (await import('./sitios/laguna')).trazarLaguna,
+  roque: async () => (await import('./sitios/roque')).trazarRoque,
+  aridane: async () => (await import('./sitios/aridane')).trazarAridane,
+  garajonay: async () => (await import('./sitios/garajonay')).trazarGarajonay,
+  teror: async () => (await import('./sitios/teror')).trazarTeror,
+  'los-cristianos': async () => (await import('./sitios/los-cristianos')).trazarLosCristianos,
+  ajuy: async () => (await import('./sitios/ajuy')).trazarAjuy,
+  canadas: async () => (await import('./sitios/canadas')).trazarCanadas,
+  'puerto-del-rosario': async () => (await import('./sitios/puerto-del-rosario')).trazarPuertoDelRosario,
+  pajara: async () => (await import('./sitios/pajara')).trazarPajara,
+  garachico: async () => (await import('./sitios/garachico')).trazarGarachico,
+  gigantes: async () => (await import('./sitios/gigantes')).trazarGigantes,
+  'santa-cruz': async () => (await import('./sitios/santa-cruz')).trazarSantaCruz,
+  corralejo: async () => (await import('./sitios/corralejo')).trazarCorralejo,
+  'gran-tarajal': async () => (await import('./sitios/gran-tarajal')).trazarGranTarajal,
+  betancuria: async () => (await import('./sitios/betancuria')).trazarBetancuria,
+  'puerto-de-la-cruz': async () => (await import('./sitios/puerto-de-la-cruz')).trazarPuertoDeLaCruz,
+  risco: async () => (await import('./sitios/risco')).trazarRisco,
+  triana: async () => (await import('./sitios/triana')).trazarTriana,
+};
+
 // La maqueta se hornea en mallas con color por vértice para dibujar el pueblo en pocas llamadas.
 export function crearMaqueta(
   escena: T.Group,
   recursos: Awaited<ReturnType<typeof cargarRecursos>>,
   pueblo: Pueblo,
+  trazar: Trazado | undefined,
 ) {
   const mate = new T.MeshStandardMaterial({
     vertexColors: true,
@@ -516,45 +523,7 @@ export function crearMaqueta(
     madera,
     escena,
   };
-  if (plano.sitio === 'restinga') sitio = trazarRestinga(taller);
-  else if (plano.sitio === 'orchilla') sitio = trazarOrchilla(taller);
-  else if (plano.sitio === 'el-pinar') sitio = trazarElPinar(taller);
-  else if (plano.sitio === 'valverde') sitio = trazarValverde(taller);
-  else if (plano.sitio === 'guinea') sitio = trazarGuinea(taller);
-  else if (plano.sitio === 'tamaduste') sitio = trazarTamaduste(taller);
-  else if (plano.sitio === 'caleta') sitio = trazarCaleta(taller);
-  else if (plano.sitio === 'frontera') sitio = trazarFrontera(taller);
-  else if (plano.sitio === 'agaete') sitio = trazarAgaete(taller);
-  else if (plano.sitio === 'vegueta') sitio = trazarVegueta(taller);
-  else if (plano.sitio === 'playa-blanca') sitio = trazarPlayaBlanca(taller);
-  else if (plano.sitio === 'canteras') sitio = trazarCanteras(taller);
-  else if (plano.sitio === 'isleta') sitio = trazarIsleta(taller);
-  else if (plano.sitio === 'teresitas') sitio = trazarTeresitas(taller);
-  else if (plano.sitio === 'chipude') sitio = trazarChipude(taller);
-  else if (plano.sitio === 'dunas') sitio = trazarDunas(taller);
-  else if (plano.sitio === 'loro') sitio = trazarLoroParque(taller);
-  else if (plano.sitio === 'yaiza') sitio = trazarYaiza(taller);
-  else if (plano.sitio === 'cofete') sitio = trazarCofete(taller);
-  else if (plano.sitio === 'san-sebastian') sitio = trazarSanSebastian(taller);
-  else if (plano.sitio === 'laguna') sitio = trazarLaguna(taller);
-  else if (plano.sitio === 'roque') sitio = trazarRoque(taller);
-  else if (plano.sitio === 'aridane') sitio = trazarAridane(taller);
-  else if (plano.sitio === 'garajonay') sitio = trazarGarajonay(taller);
-  else if (plano.sitio === 'teror') sitio = trazarTeror(taller);
-  else if (plano.sitio === 'los-cristianos') sitio = trazarLosCristianos(taller);
-  else if (plano.sitio === 'ajuy') sitio = trazarAjuy(taller);
-  else if (plano.sitio === 'canadas') sitio = trazarCanadas(taller);
-  else if (plano.sitio === 'puerto-del-rosario') sitio = trazarPuertoDelRosario(taller);
-  else if (plano.sitio === 'pajara') sitio = trazarPajara(taller);
-  else if (plano.sitio === 'garachico') sitio = trazarGarachico(taller);
-  else if (plano.sitio === 'gigantes') sitio = trazarGigantes(taller);
-  else if (plano.sitio === 'santa-cruz') sitio = trazarSantaCruz(taller);
-  else if (plano.sitio === 'corralejo') sitio = trazarCorralejo(taller);
-  else if (plano.sitio === 'gran-tarajal') sitio = trazarGranTarajal(taller);
-  else if (plano.sitio === 'betancuria') sitio = trazarBetancuria(taller);
-  else if (plano.sitio === 'puerto-de-la-cruz') sitio = trazarPuertoDeLaCruz(taller);
-  else if (plano.sitio === 'risco') sitio = trazarRisco(taller);
-  else if (plano.sitio === 'triana') sitio = trazarTriana(taller);
+  if (trazar) sitio = trazar(taller);
   else decorarCanales();
   // Lo que acompaña a un pueblo de orillas y canales: torres, toldos, puentes engalanados, costa.
   function decorarCanales() {
@@ -961,7 +930,7 @@ export function crearMaqueta(
     return barco;
   });
   // Barcos amarrados a los lados del espigón: veleros, o pesqueros donde se vive de la pesca.
-  if (plano.espigon !== undefined)
+  if (!plano.sinMar && plano.espigon !== undefined)
     for (const [origen, x, z] of [
       [plano.lava ? 0 : 1, plano.espigon - 3.6, 10.8],
       [2, plano.espigon + 3.1, 6.1],
@@ -973,7 +942,8 @@ export function crearMaqueta(
       escena.add(amarrado);
       barcos.push(amarrado);
     }
-  if (sitio) {
+  // Algunos trazados de interior guardan amarres ficticios fuera de cámara.
+  if (sitio && !plano.sinMar) {
     const usados = new Set<number>();
     for (const [origen, x, z, rumbo, atar] of sitio.amarres) {
       const repetido = usados.has(origen);
@@ -999,10 +969,8 @@ export function crearMaqueta(
       escena.add(sitio.ferry);
       barcos.unshift(sitio.ferry);
     }
+    if (sitio.falua) barcos.push(sitio.falua.amarre);
   }
-  if (sitio?.falua) barcos.push(sitio.falua.amarre);
-  // Tierra adentro no hay barcos: los del puerto quedarían asomando entre las losas.
-  if (plano.sinMar) for (const barco of barcos) barco.visible = false;
   const jugador = persona(inicio.x, inicio.z, false),
     pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'mogan' ? 'pescador' : undefined);
   escena.add(jugador, pastor);

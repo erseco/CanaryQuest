@@ -2,12 +2,9 @@ import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
 import { ACCESO_MACETA, escalaDelPaseo, escaleraHotel } from './sitios/frontera-plano';
-import { horizonteGolfo } from './sitios/escarpe';
-import { horizonteTamaduste } from './sitios/tamaduste';
-import { horizonteRestinga } from './sitios/malpaisRestinga';
 import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
-import { crearMaqueta } from './maqueta';
+import { crearMaqueta, trazados } from './maqueta';
 import { crearFauna } from './fauna';
 import { DISTANCIA_INICIAL, mirarDetalle, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
@@ -111,9 +108,13 @@ export async function abrirPuerto(
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
   const pintar = pueblo === 'mogan' ? horizonteMogan
-    : pueblo === 'la-restinga' ? horizonteRestinga
-    : pueblo === 'el-tamaduste' ? horizonteTamaduste : litoral || guinea ? horizonteGolfo : undefined;
-  const recursos = await cargarRecursos(pintar);
+    : pueblo === 'la-restinga' ? async () => (await import('./sitios/malpaisRestinga')).horizonteRestinga()
+    : pueblo === 'el-tamaduste' ? async () => (await import('./sitios/tamaduste')).horizonteTamaduste()
+    : litoral || guinea ? async () => (await import('./sitios/escarpe')).horizonteGolfo() : undefined;
+  const [recursos, trazar] = await Promise.all([
+    cargarRecursos(pintar, !plano.sinMar),
+    plano.sitio ? trazados[plano.sitio]() : undefined,
+  ]);
   const renderer = new T.WebGLRenderer({ antialias: PERFIL.antialias, powerPreference: 'high-performance' });
   // El tone mapping ACES exige reequilibrar `sol.intensity`/`ambiente.intensity`
   // a ojo en el navegador; por eso esas intensidades no se tocan aquí.
@@ -249,6 +250,7 @@ export async function abrirPuerto(
     exterior,
     recursos,
     pueblo,
+    trazar,
   );
   const conPanuelo = () => !!datosPartida?.partida.inventario.includes(PANUELO);
   tender?.(datosPartida?.partida.puntadas ?? [], conPanuelo());
@@ -1436,7 +1438,7 @@ export async function abrirPuerto(
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
       litoral || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z)) : undefined);
     const elegido = ray.intersectObjects(
-      [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0].visible ? [barcos[0]] : []),
+      [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     ).find(hit => (!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object))

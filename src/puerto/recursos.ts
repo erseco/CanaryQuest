@@ -1,10 +1,10 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-export async function cargarRecursos(pintar?: () => T.CanvasTexture) {
+export async function cargarRecursos(pintar: (() => T.CanvasTexture | Promise<T.CanvasTexture>) | undefined, conBarcos: boolean) {
   const base = import.meta.env.BASE_URL + 'assets/puerto/';
   const texturas = new T.TextureLoader().setPath(base);
-  const modelos = new GLTFLoader().setPath(base);
+  const modelos = conBarcos ? new GLTFLoader().setPath(base) : undefined;
   const [materiales, barcos, horizonte] = await Promise.all([
     Promise.all(
       ['cal', 'adoquin', 'basalto', 'teja'].map(async (nombre) => {
@@ -18,11 +18,11 @@ export async function cargarRecursos(pintar?: () => T.CanvasTexture) {
         return new T.MeshStandardMaterial({ map: mapa, roughness: rugosidad[nombre] ?? 0.94, side: T.DoubleSide });
       }),
     ),
-    Promise.all(
+    modelos ? Promise.all(
       ['boat-fishing-small', 'boat-sail-a', 'boat-row-small'].map(
         async (nombre) => (await modelos.loadAsync(nombre + '.glb')).scene,
       ),
-    ),
+    ) : [],
     pintar ? pintar() : texturas.loadAsync('horizonte.webp'),
   ]);
   horizonte.colorSpace = T.SRGBColorSpace;

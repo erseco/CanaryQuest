@@ -171,10 +171,12 @@
   Se revisaron 354.643 puntos en 40 lugares y se repitieron 5.636 rutas
   de borde a cuatro ritmos. Interactuar mientras se llega a un rincón
   interrumpe el paseo sin abrir una segunda vez el diálogo.
-- Los once minijuegos en 3D y sus estilos se cargan al elegirlos.
-  La vista común pasó de 567.277 a 506.462 bytes de JavaScript con gzip
-  en la compilación en memoria. Se ensayaron cierres, viajes a mitad de
-  la carga, reintentos y regreso desde la portada.
+- Cada trazado y cada minijuego se descargan al elegirlos. En los 16
+  lugares de interior se omiten los tres barcos. La parte 3D de la portada
+  pasó de 567.277 a 246.139–263.232 bytes de JavaScript con gzip según
+  el fondo en la compilación en memoria. Se recorrieron 40 lugares y 88
+  casas con el mismo número de mallas y triángulos visibles. Se probaron
+  los once juegos, reintentos, cancelaciones y regreso desde la portada.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
@@ -183,7 +185,7 @@
 
 ## Prioridades
 
-- Revisar Valverde y Orchilla con referencias del lugar. Separar las
-  maquetas de cada isla para aligerar la llegada al puerto.
+- Revisar Valverde y Orchilla con referencias del lugar. Hacer visible
+  la llegada a los pueblos en conexiones lentas.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.
