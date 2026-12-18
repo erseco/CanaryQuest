@@ -984,3 +984,20 @@ Se consultaron visualmente [Google Maps](https://www.google.com/maps/@27.79272,-
 y Street View de junio de 2025 para la [entrada desde la acera](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7926938,-17.9910297&heading=292&pitch=7)
 y el [lateral de la cruz](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7928518,-17.9909306&heading=234&pitch=-2).
 No se han incorporado imágenes de esos servicios.
+
+### Pantalanes de La Restinga
+
+Geometría, cabos, herrajes, flotadores y rampas originales (GPL-3.0).
+El trazado de juego conserva la orientación de la ortofoto PNOA y
+simplifica la distancia entre atraques. La posición de los barcos y
+el acceso entre pantalanes son parte del recorrido ficticio.
+
+- [Puertos Canarios](https://puertoscanarios.es/project/la-restinga/) y
+  [Google Maps](https://www.google.com/maps/@27.63998,-17.98191,380m/data=!3m1!1e3)
+  para la disposición de los muelles y el abrigo.
+- Contraste visual del [muelle, Ayoze Sánchez Silva, diciembre de 2015](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6394882,-17.9815144&heading=83&pitch=-5)
+  y de la [pasarela, Jesus Ferrero Soler, marzo de 2020](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.6407364,-17.9801002&heading=203&pitch=0).
+  No se han utilizado las imágenes como material gráfico.
+- Funcionamiento de los pilotes y anillas de guiado según el
+  [catálogo de instalaciones portuarias de Almarin, pág. 33](https://www.almarin.es/docs/content/Catalogo_Marinas_Puertos_ESP.pdf#page=33)
+  y la [descripción de los fondeos de Portuaria](https://portuariasl.com/sistemas-de-fondeo-para-pantalanes-la-clave-para-una-infraes/).

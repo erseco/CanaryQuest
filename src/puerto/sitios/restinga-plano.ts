@@ -17,3 +17,41 @@ export const DIQUE: Suelo[] = [
 ];
 export const BALIZA = { x: -25.42, z: 27.5 };
 export const FAROLAS = [-19.45, -5.7, 9.5, 24.7];
+
+/** La cadena de pantalanes une los dos muelles, más altos que la tarima.
+ * La pasarela frente a la playa baja hacia el sur. La del muelle viejo
+ * baja hacia el este. El tramo oblicuo va entre dos descansillos. */
+export const FLOTANTE = -0.6;
+export const ORIENTE = 1.2;
+export const CENTRO = -6.86;
+export const PONIENTE = -14.1;
+export const CODOS = { x: -13.2, z: 12.35, u: -10.5, v: 9.65 };
+export const BRAZOS = [
+  { x: ORIENTE, z: CODOS.v, fin: 19.43, tope: 2.69 },
+  { x: CENTRO, z: CODOS.v, fin: 20.25, tope: 4.42 },
+  { x: PONIENTE, z: CODOS.z, fin: 18.42, tope: 1.52 },
+];
+export const CANTIL = 5.65;
+export const BAJADA = 9.18;
+export const PUENTE = -14.87;
+export const MUELLE = -17;
+export const TABLONES: Suelo[] = [
+  { r: [-19, 3.4, MUELLE, 17.16] }, // muelle viejo
+  { r: [0.1, 3.4, 2.3, CANTIL] }, // pequeño muelle junto a la playa
+  { r: [0.62, CANTIL, 1.78, BAJADA], y: 0, y2: FLOTANTE },
+  { r: [MUELLE, CODOS.z - 0.53, PUENTE, CODOS.z + 0.53], y: 0, y2: FLOTANTE, eje: 'x' },
+  { r: [PUENTE, CODOS.z - 0.56, CODOS.x + 0.24, CODOS.z + 0.56], y: FLOTANTE },
+  { r: [CODOS.u - 0.24, BAJADA, 1.79, 10.21], y: FLOTANTE },
+];
+for (const { x, z, fin, tope } of BRAZOS) {
+  tablon(x - 0.53, z, x + 0.53, fin);
+  tablon(x - tope / 2 + 0.17, fin - 0.49, x + tope / 2 - 0.17, fin + 0.49);
+}
+// Escalonar solo el límite de colisión, sin salir de la diagonal de 1,62 m.
+for (let i = 0; i < 9; i++) {
+  const x = CODOS.x + i * 0.3, z = CODOS.z - i * 0.3;
+  tablon(x - 0.24, z - 0.7, x + 0.54, z + 0.4);
+}
+function tablon(x0: number, z0: number, x1: number, z1: number) {
+  TABLONES.push({ r: [x0, z0, x1, z1], y: FLOTANTE });
+}

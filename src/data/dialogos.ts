@@ -793,6 +793,22 @@ export const PESCANTE = {
 };
 
 export const RESTINGA = {
+  pantalan: {
+    nombre: 'Pantalán',
+    texto: 'Mira las anillas de los pilotes. Guían la plataforma para que suba y baje con la marea. El muelle de hormigón se queda a la misma altura.',
+  },
+  centro: {
+    nombre: 'Amarres del centro',
+    texto: 'Desde el extremo de la T se ven los otros dos pantalanes. ¿Ves esas piezas con dos cuernos? Son cornamusas. En ellas se hacen firmes los cabos de amarre.',
+  },
+  rampa: {
+    nombre: 'Pasarela de poniente',
+    texto: 'Aquí la pasarela se apoya en el muelle viejo. Si baja la marea, el otro extremo baja con el pantalán y la cuesta se hace más empinada.',
+  },
+  viejo: {
+    nombre: 'Muelle viejo',
+    texto: 'El primer abrigo del pueblo. Sigue la pasarela junto a los barcos hasta la playa y podrás volver por la avenida.',
+  },
   paseo: {
     nombre: 'Paseo alto del dique',
     texto: 'Desde aquí se ve cómo el dique resguarda a las barcas. Al otro lado de la bocana, el mar se abre hacia el sur.',

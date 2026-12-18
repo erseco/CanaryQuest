@@ -1,6 +1,6 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
-import { BALIZA, DIQUE, EJE, FAROLAS } from '../puerto/sitios/restinga-plano';
+import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, ORIENTE, PONIENTE, TABLONES } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import { GOLFO, RASTRO, RESTINGA, TRAMO } from './dialogos';
 import { SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
@@ -388,10 +388,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       suelos: [
         { r: [-29.5, -3.1, 13, 3.4] }, // avenida marítima
         { r: [3, 3.4, 12.7, 8.6], baja: 0.141 }, // playa de arena negra
-        { r: [0.1, 3.4, 2.3, 9.2], baja: 0.141 }, // rampa
-        { r: [0.6, 9.2, 1.8, 19.8], y: -0.6 }, // pantalán flotante
-        { r: [-3.5, 12.5, 0.6, 13.5], y: -0.6 }, // su brazo
-        { r: [-19, 3.4, -17, 17.6] }, // muelle viejo
+        ...TABLONES,
         { r: [13, -3.1, 36.5, 26.3] }, // explanada del puerto
         ...DIQUE,
       ],
@@ -416,8 +413,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     ],
     rincones: [
       { nombre: 'Playa de La Restinga', x: 8, z: 6, texto: 'Arena negra de volcán, al abrigo del dique. El agua aquí casi no se mueve.' },
-      { nombre: 'Pantalán', x: 1.2, z: 18.6, texto: 'Las barcas de pesca y las zodiacs de los buceadores se mecen amarradas a los dos lados.' },
-      { nombre: 'Muelle viejo', x: -18, z: 16.6, texto: 'El primer abrigo que tuvo el pueblo, antes de que levantaran el dique.' },
+      { ...RESTINGA.pantalan, x: ORIENTE, z: 18.6, vista: 0.51 },
+      { ...RESTINGA.centro, x: CENTRO, z: 20.23, vista: -0.24 },
+      { ...RESTINGA.rampa, x: PONIENTE, z: 18.35, vista: -0.72 },
+      { ...RESTINGA.viejo, x: -18, z: 16.6, vista: -0.68 },
       { nombre: 'Varadero', x: 17.6, z: 9, texto: 'Aquí sacan los barcos a tierra para carenarlos. El pórtico azul los levanta del agua.' },
       { ...RESTINGA.papel, x: 2.33, z: 28.33, vista: Math.PI },
       { ...RESTINGA.paseo, x: -15.1, z: EJE, vista: -0.12 },

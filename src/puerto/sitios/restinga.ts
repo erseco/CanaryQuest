@@ -1,4 +1,7 @@
 import * as T from 'three';
+import { RESTINGA } from '../../data/dialogos';
+import { cabosDeLaRestinga } from './cabos';
+import { pantalanes } from './pantalanes';
 import { espaldon } from './espaldon';
 import { lajiales } from './malpaisRestinga';
 import type { Sitio, Taller } from '../maqueta';
@@ -68,31 +71,31 @@ export function trazarRestinga(t: Taller): Sitio {
   sombrilla.dispose();
 
   // --- Orilla de lava bajo la avenida, al oeste de la rampa ---
-  superficie(caja, lava, -15.1, -0.75, 7.13, 29.8, 0.6, 7, 5, 0.13);
+  superficie(caja, lava, -24.59, -0.75, 7.13, 10.85, 0.6, 7, 5, 0.13);
+  superficie(caja, lava, -8.48, -0.68, 5.41, 16.75, 0.61, 3.55, 5, 0.23);
   for (let i = 0; i < 80; i++) {
-    const x = -30.5 + azar() * 29,
-      z = 4.2 + azar() * 5.6;
-    if (Math.abs(x + 18) < 1.7) continue; // el muelle viejo pasa por aquí
-    roca(x, -0.1 - (z - 4) * 0.12, z, 0.35 + azar() * 0.7);
+    const x = -30.5 + azar() * 29;
+    const fondo = x < -19.2 ? 5.6 : x < -12 ? 3.03 : 2.19;
+    const z = 4.26 + azar() * fondo;
+    if (Math.abs(x + 18) < 1.99) continue;
+    roca(x, -0.12 - (z - 4) * 0.12, z, 0.35 + azar() * 0.7);
   }
 
-  // --- Playa de arena negra, rampa de hormigón y pantalán flotante ---
-  superficie(caja, arena, 8, -0.82, 7.37, 10, 0.6, 7.5, 4, 0.14);
-  superficie(caja, hormigon, 1.2, -0.82, 7.37, 2.4, 0.6, 7.5, 4, 0.14);
-  pieza(caja, '#5d6b72', 1.2, -0.82, 14.5, 1.2, 0.2, 10.7);
-  pieza(caja, '#a39a8e', 1.2, -0.67, 14.5, 1.4, 0.14, 11);
-  pieza(caja, '#5d6b72', -1.5, -0.82, 13, 4, 0.2, 0.9);
-  pieza(caja, '#a39a8e', -1.5, -0.67, 13, 4.2, 0.14, 1.1);
-  for (const z of [10, 13.4, 16.8, 19.7])
-    for (const lado of [-1, 1]) pieza(poste, '#5a4a3f', 1.2 + lado * 0.78, -0.25, z, 0.14, 1.5, 0.14);
+  // --- Playa de arena negra y pasarelas de embarque ---
+  superficie(caja, arena, 7.96, -0.82, 7.37, 10.12, 0.6, 7.5, 4, 0.14);
+  const atraques = pantalanes(t, hormigon);
 
   // --- Muelle viejo, al oeste: el primer abrigo del pueblo ---
   pieza(caja, muelle, -18, -0.76, 10.4, 2.4, 1.35, 13.4);
   superficie(caja, hormigon, -18, -0.09, 10.4, 2.4, 0.18, 13.4, 4);
   pieza(poste, muelle, -18, -0.72, 17.1, 2.6, 1.5, 2.6);
-  pieza(poste, '#c2bbae', -18, 0.03, 17.1, 2.5, 0.1, 2.5);
-  for (const z of [7, 11, 15])
-    for (const lado of [-1, 1]) pieza(poste, '#5a4a3f', -18 + lado * 0.95, 0.2, z, 0.2, 0.42, 0.2);
+  const viejo = superficie(poste, hormigon, -18, 0.03, 17.1, 2.5, 0.1, 2.5, 2.1);
+  for (const z of [7, 10.68, 15])
+    for (const lado of [-1, 1]) {
+      const x = -18 + lado * 1.119;
+      pieza(poste, '#33343a', x, 0.12, z, 0.14, 0.24, 0.14);
+      pieza(poste, '#25292d', x, 0.24, z, 0.19, 0.049, 0.19);
+    }
   pieza(poste, '#b5533c', -18, 0.7, 17.5, 0.2, 1.3, 0.2);
   ventanas.push([-18, 1.48, 17.5, 0.2, 0.24, 0.2]);
 
@@ -175,19 +178,14 @@ export function trazarRestinga(t: Taller): Sitio {
       enSeco.push([[0, 2, 0, 1, 2][(i + j * 2) % 5], x, 0.4, z, (i + j) % 2 ? 0.08 : -0.06]);
     }),
   );
+  const cabos = cabosDeLaRestinga(t);
   return {
-    // Pesqueros y botes a los lados del pantalán, un velero fondeado y la lancha de salvamento en el dique.
-    amarres: [
-      [0, 3.76, 13.41, 0],
-      [2, -1.6, 11.02, Math.PI / 2],
-      [1, -14.65, 17.82, 0.1],
-      [0, 3.84, 18.1, 0],
-      [2, -1.4, 15.4, Math.PI / 2],
-      [0, -13.8, 12.97, -0.02],
-      [2, 6.05, 12.75, 0],
-      [0, 8.5, 24.3, Math.PI / 2],
-    ],
+    amarres: cabos.amarres,
+    actualizar(_dt, _tiempo, _pos, _dialogo, _hablar, reducir) {
+      cabos.actualizar(reducir);
+    },
     enSeco,
-    recortables: [frenteDique],
+    recortables: [frenteDique, atraques.madera, hormigon],
+    hitos: [...atraques.hitos, { nombre: RESTINGA.viejo.nombre, superficies: [viejo] }],
   };
 }

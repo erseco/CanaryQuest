@@ -29,6 +29,9 @@
   el dique se ven las casas escalonadas bajo el cono y los lajiales.
   El velero deja libre la llegada. El paseo alto se recorre en ambos
   sentidos. Desde el vial inferior se ven los barquitos de papel.
+  La playa y el muelle viejo quedan unidos por tres pantalanes. Los cabos
+  siguen a nueve cascos. Se probaron 20 rutas sobre las tablas, las cuatro
+  llegadas por toque, 66.055 apoyos y el regreso al selector.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar a la escalera o la
   señal para caminar hasta La Maceta. El paso lateral conduce al pescante.
@@ -90,7 +93,7 @@
 
 ## Prioridades
 
-- Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
-  Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
+- Afinar el paseo alto de La Caleta, la playa y la avenida de La Restinga.
+  Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

@@ -1538,6 +1538,7 @@ export async function abrirPuerto(
       const geometrias = new Set<T.BufferGeometry>();
       const materiales = new Set<T.Material>();
       escena.traverse((obj) => {
+        if (obj instanceof T.InstancedMesh) obj.dispose();
         if (obj instanceof T.Mesh || obj instanceof T.Points) {
           geometrias.add(obj.geometry);
           for (const m of [obj.material].flat()) materiales.add(m);

@@ -5,7 +5,7 @@ import { puntoCarta } from '../src/data/islas';
 import { PUEBLOS } from '../src/data/pueblos';
 import { DISTANCIA_INICIAL, seguirPaseo } from '../src/puerto/encuadre';
 import { alturaPaseo, inicio, rutaPuerto, tocarPaseo, transitable } from '../src/puerto/paseo';
-import { CORONA, EJE } from '../src/puerto/sitios/restinga-plano';
+import { BAJADA, BRAZOS, CANTIL, CODOS, CORONA, EJE, FLOTANTE, MUELLE, ORIENTE, PUENTE } from '../src/puerto/sitios/restinga-plano';
 import { cotaRestinga } from '../src/puerto/sitios/malpaisRestinga';
 
 const puerto = PUEBLOS['la-restinga'];
@@ -65,5 +65,55 @@ describe('Paseo del espaldón', () => {
     expect(escalon?.z).toBeCloseTo(30.44);
     const calzada = tocarPaseo(origen, dir, id, 100, (_x, y) => y > 1);
     expect(calzada?.z).toBeCloseTo(28);
+  });
+});
+
+describe('Las dos entradas y los tres brazos del pantalán', () => {
+  const id = 'la-restinga';
+  const altura = (x: number, z: number) => alturaPaseo(x, z, id);
+
+  it('une ambos muelles sin obligar a volver a la avenida ni atravesar la dársena', () => {
+    const puntos = [{ x: -18, z: 16.6 }, { x: ORIENTE, z: 5.5 }, ...BRAZOS.map(b => ({ x: b.x, z: b.fin }))];
+    expect(BRAZOS).toHaveLength(3);
+    for (const agua of [-16, -10.5, -2.72]) expect(transitable(agua, 15, id)).toBe(false);
+    for (const a of puntos) for (const b of puntos) {
+      if (a === b) continue;
+      const ruta = rutaPuerto(a, b, id);
+      expect(ruta.at(-1)).toEqual(b);
+      expect(ruta.every(p => p.z > 5)).toBe(true);
+      let previo = a, y = altura(a.x, a.z);
+      for (const p of ruta) {
+        const n = Math.ceil(25 * Math.hypot(p.x - previo.x, p.z - previo.z));
+        for (let i = 1; i <= n; i++) {
+          const x = previo.x + (p.x - previo.x) * i / n, z = previo.z + (p.z - previo.z) * i / n;
+          const h = altura(x, z);
+          if (!transitable(x, z, id) || Math.abs(h - y) > 0.013) throw new Error('Discontinuidad en ' + x + ', ' + z);
+          y = h;
+        }
+        previo = p;
+      }
+    }
+  });
+
+  it('la altura de las pasarelas coincide con la que recibe el puntero', () => {
+    const dir = new Vector3(0, -1, 0);
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      for (const [x, z] of [[ORIENTE, CANTIL + (BAJADA - CANTIL) * t], [MUELLE + (PUENTE - MUELLE) * t, CODOS.z]]) {
+        expect(altura(x, z)).toBeCloseTo(FLOTANTE * t, 5);
+        const toque = tocarPaseo(new Vector3(x, 6, z), dir, id, 10);
+        expect(toque?.distancia).toBeCloseTo(6 - FLOTANTE * t, 5);
+      }
+    }
+  });
+
+  it('al mirar hacia el pueblo se ven las tablas por encima del espaldón', () => {
+    for (const { x, fin } of BRAZOS) for (const [w, h] of [[320, 568], [844, 390], [1440, 900]]) {
+      const pos = new Vector3(x, FLOTANTE, fin);
+      const camara = new PerspectiveCamera(37, w / h, 0.5, 175);
+      seguirPaseo(camara, pos.clone(), pos, puerto.plano, 0, DISTANCIA_INICIAL, h, 0.05);
+      const y = FLOTANTE + (camara.position.y - FLOTANTE) * (EJE - fin) / (camara.position.z - fin);
+      expect(y).toBeGreaterThan(CORONA + 1);
+    }
   });
 });

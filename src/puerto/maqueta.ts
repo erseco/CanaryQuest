@@ -93,8 +93,8 @@ export interface Sitio {
   hitos?: { nombre: string; superficies: T.Mesh[] }[];
   /** Fachadas visitables de trazado propio, en el orden de las casas del pueblo. */
   fachadas?: T.Mesh[];
-  /** Barcos a flote, que cabecean: modelo, x, z y, si va alineado con un muelle, su rumbo. */
-  amarres: [number, number, number, number?][];
+  /** Barcos a flote. El cabo opcional se fija al casco ya colocado, también si es una copia. */
+  amarres: [modelo: number, x: number, z: number, rumbo?: number, atar?: (barco: T.Group) => void][];
   /** Barcos en tierra: modelo, x, y, z y giro. */
   enSeco: [number, number, number, number, number][];
   /** Barco de línea hecho con piezas propias: pasa a ser el barco 0, el que se toca para embarcar. */
@@ -966,12 +966,13 @@ export function crearMaqueta(
     }
   if (sitio) {
     const usados = new Set<number>();
-    for (const [origen, x, z, rumbo] of sitio.amarres) {
+    for (const [origen, x, z, rumbo, atar] of sitio.amarres) {
       const repetido = usados.has(origen);
       const barco = repetido ? barcos[origen].clone() : barcos[origen];
       usados.add(origen);
       barco.position.set(x, -0.85, z);
       barco.userData.rumbo = rumbo;
+      atar?.(barco);
       if (repetido) {
         escena.add(barco);
         barcos.push(barco);

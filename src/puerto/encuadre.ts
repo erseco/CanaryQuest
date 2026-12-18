@@ -34,6 +34,13 @@ export function seguirPaseo(
   let inclinacion = plano.sitio === 'frontera'
     ? T.MathUtils.lerp(base, 1.14, T.MathUtils.smoothstep(-centro.x, 61, 77)
       * (1 - 0.62 * T.MathUtils.smoothstep(distancia, 29, 58))) : base;
+  if (plano.sitio === 'restinga') {
+    // Con la cámara a ras del mar, la coronación del dique se interponía
+    // entre el objetivo y las tablas. Desde el centro se ve el peine entero.
+    const canal = T.MathUtils.smoothstep(centro.z, 3, 11) * (1 - T.MathUtils.smoothstep(centro.z, 20.86, 26.1));
+    const brazos = T.MathUtils.smoothstep(centro.x, -22.5, -17.8) * (1 - T.MathUtils.smoothstep(centro.x, 8, 13));
+    inclinacion = T.MathUtils.lerp(base, 0.745, canal * brazos);
+  }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
