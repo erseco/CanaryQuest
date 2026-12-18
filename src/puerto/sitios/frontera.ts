@@ -11,7 +11,7 @@ export function trazarFrontera(t: Taller): Sitio {
   const { pieza, superficie, casa, ventanas, maceta } = t;
   const { caja, poste } = t.formas;
   const { altura, lava } = armarGolfo(t);
-  const { muro, hitos } = puntagrande(t);
+  const { muro, hitos, falua } = puntagrande(t);
   const piscinas = laMaceta(t, muro);
 
   for (const s of PLAZAS) losa(t, s, s.r[0] >= 43.8 ? '#938887' : '#b4aa9c', 0.33);
@@ -65,6 +65,7 @@ export function trazarFrontera(t: Taller): Sitio {
   pieza(caja, '#4a3b30', ex, ey + 3.3, ez + 1.73, 0.06, 0.4, 0.06);
 
   return {
+    falua,
     hitos: [...hitos, ...piscinas.hitos, ...paradas],
     actualizar: piscinas.actualizar,
     recortables: [muro, cal, lava, piscinas.solarium],

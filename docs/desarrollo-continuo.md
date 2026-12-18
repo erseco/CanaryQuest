@@ -34,6 +34,10 @@
   señal para caminar hasta La Maceta. El paso lateral conduce al pescante.
   El horizonte, la bruma y las sombras siguen al viajero por El Golfo.
   Ida, vuelta y selección táctil simuladas en cuatro formatos.
+- **El pescante**. La falúa se descarga en tres viajes. Con oleaje se
+  calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
+  Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,
+  el regreso desde la portada y la entrega única del manifiesto.
 - **La Maceta**. Las tres piscinas se alcanzan por el sendero o desde
   Lugares. La partida v1 conserva en `escala` la entrada alternativa al
   llegar a los charcos. Se probaron la vuelta y «Continuar» en la portada.
@@ -72,8 +76,8 @@
 
 ## Prioridades
 
-- Recrear la maniobra del pescante. Revisar la unión entre el mar y el
-  horizonte en las vistas abiertas y la ermita de Las Puntas.
+- Revisar la unión entre el mar y el horizonte en las vistas abiertas,
+  el coste de las rutas y la ermita de Las Puntas.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

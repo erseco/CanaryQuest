@@ -1,7 +1,8 @@
-import { CUADERNO, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { CUADERNO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import type { Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
+import { MANIFIESTO } from '../sistemas/Pescante';
 import { PREMIOS_TRAMO, siguienteTramo } from '../sistemas/TramoCanario';
 
 export function nombreObjeto(id: string) {
@@ -54,6 +55,8 @@ export function crearCuaderno(partida: Partida) {
           if (pasos.length > inicioOficio(id).length)
             oficios.push(`${OFICIOS[id].titulo} · ${terminado(id, pasos) ? OFICIOS.hecho : OFICIOS.aMedias}`);
         }
+        if (partida.fletes && !partida.inventario.includes(MANIFIESTO))
+          oficios.push(`${PESCANTE.nombre} · ${PESCANTE.cuenta(partida.fletes)}`);
         lista(oficios, OFICIOS.enCurso);
       } else {
         const grupos = { activa: [] as string[], completada: [] as string[], pendiente: [] as string[] };

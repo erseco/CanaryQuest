@@ -1,5 +1,6 @@
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { contarFletes, FLETES, MANIFIESTO } from './Pescante';
 import { avanceQueso } from './Queso';
 import { recuperarSilbo, type Leccion } from './Silbo';
 import type { Oficio } from './OficiosMogan';
@@ -24,6 +25,8 @@ export interface Partida {
   tramoCanario?: ProgresoTramo;
   silbo?: Leccion;
   pleita?: number;
+  /** Bultos ya depositados en el embarcadero de Las Puntas. */
+  fletes?: number;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -66,6 +69,10 @@ export const SaveManager = {
       if (!esPartidaValida(dato)) return null;
       if (!dato.pueblo || typeof dato.escala !== 'string') delete dato.escala;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
+      if (dato.fletes !== undefined) {
+        const fletes = contarFletes(dato.fletes);
+        dato.fletes = fletes === FLETES.length && !dato.inventario.includes(MANIFIESTO) ? 0 : fletes;
+      }
       if (dato.pleita !== undefined) dato.pleita = avanceQueso(dato.pleita);
       const silbo = recuperarSilbo(dato.silbo);
       if (silbo) dato.silbo = silbo;

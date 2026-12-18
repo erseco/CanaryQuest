@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
+import { FLETES, MANIFIESTO } from '../src/sistemas/Pescante';
 import { AjustesStore } from '../src/sistemas/Ajustes';
 
 // Stub mínimo de localStorage para entorno Node.
@@ -78,6 +79,19 @@ describe('SaveManager', () => {
     expect(SaveManager.cargar()?.misiones).toEqual({
       legible: { ...valida, origenes: ['dunas-4'] }, futura: valida,
     });
+  });
+
+  it('conserva la descarga de la falúa y permite recuperar un manifiesto perdido', () => {
+    const p = SaveManager.nueva();
+    p.inventario.push('red');
+    const ultima = FLETES.length;
+    for (const fletes of [1, 2, ultima, 48, -1, 0.5]) {
+      SaveManager.guardar({ ...p, fletes });
+      expect(SaveManager.cargar()).toEqual({ ...p, fletes: [1, 2].includes(fletes) ? fletes : 0 });
+    }
+    p.inventario.push(MANIFIESTO);
+    SaveManager.guardar({ ...p, fletes: ultima });
+    expect(SaveManager.cargar()).toEqual({ ...p, fletes: ultima });
   });
 
   it('JSON corrupto devuelve null', () => {

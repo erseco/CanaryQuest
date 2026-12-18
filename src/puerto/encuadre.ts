@@ -11,8 +11,12 @@ export function seguirPaseo(
 ) {
   const alcance = distancia * (camara.aspect < 1 ? 1.06 : 1);
   // Amortiguar las pisadas sin perder de vista al viajero en una rampa corta.
-  centro.x = T.MathUtils.damp(centro.x, pos.x, 7.5, dt);
-  centro.z = T.MathUtils.damp(centro.z, pos.z, 7.5, dt);
+  // En vertical, compartir el plano entre quien maneja el pescante y la falúa.
+  const amarre = plano.sitio === 'frontera' && camara.aspect < 0.85
+    ? (1 - T.MathUtils.smoothstep(camara.aspect, 0.43, 0.85))
+      * (1 - T.MathUtils.smoothstep(Math.hypot(pos.x - 78, pos.z - 0.5), 1.05, 4.7)) : 0;
+  centro.x = T.MathUtils.damp(centro.x, pos.x + 0.94 * amarre, 7.5, dt);
+  centro.z = T.MathUtils.damp(centro.z, pos.z - 2.21 * amarre, 7.5, dt);
   centro.y = T.MathUtils.clamp(T.MathUtils.damp(centro.y, pos.y, 8, dt), pos.y - 0.41, pos.y + 0.41);
   const picado = plano.cuesta?.picado ?? (plano.cumbre ? 0.42 : 0.54);
   const mirada = plano.cuesta?.mirada;

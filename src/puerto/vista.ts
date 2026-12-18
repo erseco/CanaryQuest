@@ -14,6 +14,8 @@ import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgu
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import './diorama.css';
+import { abrirPescante } from './pescante';
+import { FLETES, MANIFIESTO } from '../sistemas/Pescante';
 import { abrirQueseria } from './queseria';
 import { CALCO, PASOS_QUESO } from '../sistemas/Queso';
 import { abrirSilbo } from './silbo';
@@ -31,7 +33,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { GOLFO, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -231,11 +233,13 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, actualizarSitio, puntoSitio } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, actualizarSitio, puntoSitio } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
   );
+  const conManifiesto = () => !!datosPartida?.partida.inventario.includes(MANIFIESTO);
+  descargar?.(conManifiesto() ? FLETES.length : datosPartida?.partida.fletes ?? 0);
   const fauna = crearFauna(exterior, pueblo);
   const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
@@ -505,7 +509,28 @@ export async function abrirPuerto(
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => (!!datosPartida && !!casaActual?.oficio) || queseria() || !!objetoDisponible();
-  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria> | undefined;
+  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante> | undefined;
+  function descargarFalua(r: Rincon) {
+    if (!datosPartida || trabajo?.open) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    // El cambio de escena permite volver con el muelle de frente sin un barrido.
+    giroRincon = undefined;
+    angulo = r.vista ?? angulo;
+    const { partida, guardar, sonido } = datosPartida;
+    accion.focus({ preventScroll: true });
+    maqueta = abrirPescante(root, partida.fletes ?? 0, conManifiesto(), (n, fin) => {
+      partida.fletes = n;
+      if (fin && !conManifiesto()) partida.inventario.push(MANIFIESTO);
+      descargar?.(n);
+      sol.shadow.needsUpdate = true;
+      guardar();
+      refrescar();
+    }, sonido);
+    trabajo = maqueta.panel;
+  }
   function usarPinta() {
     if (!datosPartida || trabajo?.open) return;
     teclas.clear();
@@ -708,14 +733,18 @@ export async function abrirPuerto(
     });
   }
   // Rincones a los que se pasea: al llegar se describen, como en una aventura gráfica.
+  function mirarRincon(r: Rincon) {
+    // Gira por el camino más corto hacia el encuadre del rincón.
+    if (r.vista !== undefined && !movimientoReducido.matches)
+      giroRincon = angulo + Math.atan2(Math.sin(r.vista - angulo), Math.cos(r.vista - angulo));
+  }
   function contar(r: Rincon, luego?: () => void) {
     limpiarInterlocutor();
     quienHabla = r.nombre;
     dialogo = [r.texto];
     finDialogo = luego;
     if (r.llegar) window.game.events.emit('llegar', { poi: r.llegar });
-    // Gira por el camino más corto hacia el encuadre del rincón.
-    if (r.vista !== undefined && !movimientoReducido.matches) giroRincon = angulo + Math.atan2(Math.sin(r.vista - angulo), Math.cos(r.vista - angulo));
+    mirarRincon(r);
     // Su personaje responde con sus propias líneas; un punto de misión cuenta al cerrar el texto.
     const { npc, poi } = r;
     npcRincon = npc ? r : undefined;
@@ -732,13 +761,14 @@ export async function abrirPuerto(
     if (r.tramo === 'encargo') {
       indiceTramo = lugares.length;
     }
-    if (r.cartel || r.tramo === 'encargo') carteles.push({ indice: lugares.length, texto: r.nombre });
+    if (r.cartel || r.tramo === 'encargo') carteles.push({ indice: lugares.length, texto: r.pescante ? PESCANTE.nombre : r.nombre });
     if (r.tramo === 'espigon') indiceEspigon = lugares.length;
     lugares.push({
       nombre: r.nombre,
       punto: r,
       activar: () => {
-        if (r.tramo && tramo) {
+        if (r.pescante && datosPartida) descargarFalua(r);
+        else if (r.tramo && tramo) {
           teclas.clear();
           ruta = [];
           alLlegar = undefined;
@@ -746,7 +776,7 @@ export async function abrirPuerto(
           tramo.abrir(r.tramo === 'espigon');
         } else contar(r);
       },
-      gesto: r.npc || r.tramo === 'encargo' ? 'hablar' : 'mirar',
+      gesto: r.npc || r.tramo === 'encargo' ? 'hablar' : r.pescante ? 'usar' : 'mirar',
     });
   }
   // El rastro de la misión, con su cartel: al leerlo se sigue a las cabras.
@@ -767,7 +797,8 @@ export async function abrirPuerto(
     });
   const rotulos = carteles.map(({ indice, texto }) => {
     const { punto, gesto } = lugares[indice];
-    const dibujo = indice === indiceBarco ? 'ancla' : indice === indiceTramo ? 'pez'
+    const dibujo = lugares[indice].nombre === GOLFO.pescante ? 'gancho'
+      : indice === indiceBarco ? 'ancla' : indice === indiceTramo ? 'pez'
       : indice === indiceRastro ? 'huellas' : gesto === 'salir' ? 'camino' : 'lugar';
     const rotulo = crearCartel(texto, dibujo, punto, alturaPaseo(punto.x, punto.z, pueblo));
     exterior.add(rotulo.cartel);
@@ -858,7 +889,8 @@ export async function abrirPuerto(
             ? objetivo()
             : barrio.casas.length
               ? guia.explorar
-              : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel ? GOLFO.salida : GOLFO.travesia
+              : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
+                ? conManifiesto() ? GOLFO.cargado : GOLFO.salida : GOLFO.travesia
                 : guia.recorrer);
     accion.textContent = dialogo.length
       ? dialogo.length === 1
@@ -1107,11 +1139,11 @@ export async function abrirPuerto(
     // Un rincón no tiene objeto propio: se señala el suelo de alrededor.
     let rincon = -1, minimo = 1.3;
     lugares.forEach((l, i) => {
-      if (l.gesto !== 'mirar' || !disponible(i)) return;
+      if ((l.gesto !== 'mirar' && l.nombre !== GOLFO.pescante) || !disponible(i)) return;
       const distancia = Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z);
       if (distancia < minimo) { rincon = i; minimo = distancia; }
     });
-    if (rincon >= 0) return { gesto: 'mirar', hacer: () => visitar(rincon) };
+    if (rincon >= 0) return { gesto: lugares[rincon].gesto, hacer: () => visitar(rincon) };
     return transitable(punto.x, punto.z, pueblo) ? { gesto: 'andar', hacer: () => ir(punto) } : { gesto: 'andar' };
   }
   canvas.style.cursor = CURSOR.andar;

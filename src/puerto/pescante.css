@@ -1,0 +1,21 @@
+dialog.pescante {
+  background: linear-gradient(#562822b8, transparent 20%, transparent 68%, #062c32de);
+}
+.pescante .cuerda { touch-action: none; cursor: grab; }
+.pescante .cuerda:active { cursor: grabbing; }
+.pescante header > div:last-child { display: flex; gap: .45rem; }
+.pescante .mandos button[hidden] { display: none; }
+.pescante .sentido { font: bold 23px/1 'Trebuchet MS', sans-serif; min-width: 52px; }
+.pescante .principal { min-width: 7em; }
+.pescante .principal[aria-disabled="true"] { background: #fae3b2; cursor: wait; }
+.pescante.maniobra p { min-height: 2.54em; display: grid; align-content: center; }
+@media (max-width: 420px) {
+  .pescante header { gap: .28rem; }
+  .pescante header > div:last-child { gap: .25rem; }
+  .pescante header button { padding-inline: .43rem; }
+  .pescante.maniobra p { min-height: 3.8em; }
+}
+@media (max-height: 405px) and (min-width: 500px) {
+  .pescante header small { display: block; }
+  .pescante.maniobra p { min-height: 1.27em; }
+}

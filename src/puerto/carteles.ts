@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type { PuntoPuerto } from './paseo';
 
-type Dibujo = 'ancla' | 'camino' | 'pez' | 'huellas' | 'lugar';
+type Dibujo = 'ancla' | 'gancho' | 'camino' | 'pez' | 'huellas' | 'lugar';
 
 function pintar(c: CanvasRenderingContext2D, texto: string, dibujo: Dibujo) {
   const marco = (x: number, y: number, w: number, h: number, radio: number, color: string) => {
@@ -44,6 +44,10 @@ function pintar(c: CanvasRenderingContext2D, texto: string, dibujo: Dibujo) {
     circulo(64, 34, 15, cal);
     circulo(64, 34, 6, tinta);
     c.stroke(new Path2D('M64 46V94 M47 56H81 M30 70Q64 115 98 70 M30 70L30 83 M98 70V83'));
+  } else if (dibujo === 'gancho') {
+    c.stroke(new Path2D('M64 40V55 C64 65 88 64 88 81 C88 106 40 104 40 75 L50 84'));
+    circulo(64, 36, 16, oro);
+    circulo(64, 36, 6, tinta);
   } else if (dibujo === 'pez') {
     c.fillStyle = cal;
     c.fill(new Path2D('M22 61Q48 23 85 57L104 41V84L85 66Q48 99 22 61Z'));
@@ -103,7 +107,8 @@ export function crearCartel(texto: string, dibujo: Dibujo, punto: PuntoPuerto, b
     const altura = paso * Math.max(0, subida) / camara.matrixWorldInverse.elements[5];
     cartel.position.y += Math.min(1.65, altura);
     cartel.material.opacity = (1 - T.MathUtils.smoothstep(altura, 1.25, 1.7))
-      * (1 - T.MathUtils.smoothstep(distancia, 18, 30));
+      * (1 - T.MathUtils.smoothstep(distancia, 18, 30))
+      * (dibujo === 'gancho' ? T.MathUtils.smoothstep(distancia, 1.65, 3.2) : 1);
   }
   return { cartel, colocar };
 }

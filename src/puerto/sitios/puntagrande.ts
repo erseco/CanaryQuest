@@ -1,5 +1,7 @@
 import * as T from 'three';
 import type { Taller } from '../maqueta';
+import { AMARRE, FLETES } from '../../sistemas/Pescante';
+import { falua, mercancia } from '../falua';
 import { GOLFO } from '../../data/dialogos';
 import { lajasDeCosta } from './lajas';
 
@@ -133,14 +135,40 @@ export function puntagrande(t: Taller) {
 
   // Recreación del pescante del embarcadero. El aparejo queda sobre el agua.
   const metal = '#484147', ocre = '#a66b42';
-  pieza(poste, metal, 79.91, 1.09, -1.06, 0.28, 3.26, 0.28);
+  const hierro = new T.MeshStandardMaterial({ color: metal });
+  const mastil = superficie(poste, hierro, 79.91, 1.09, -1.06, 0.28, 3.26, 0.28, 1);
   pieza(poste, ocre, 79.91, 2.83, -1.06, 0.35, 0.23, 0.35);
-  pieza(caja, metal, 79.91, 2.56, -2.31, 0.13, 0.15, 2.93, 0.18);
+  const pluma = superficie(caja, hierro, 79.91, 2.56, -2.31, 0.13, 0.15, 2.93, 1, 0.18);
   pieza(caja, ocre, 79.91, 1.93, -2.28, 0.11, 0.11, 2.69, 0.52);
   pieza(poste, ocre, 79.91, 2.77, -3.64, 0.42, 0.18, 0.42, 0, 0, Math.PI / 2);
-  pieza(poste, metal, 79.91, 1.56, -3.78, 0.034, 2.38, 0.034);
-  pieza(esfera, ocre, 79.91, 0.46, -3.78, 0.124, 0.18, 0.124);
-  return { muro, hitos: [
+  pieza(poste, metal, 79.91, 1.89, -3.78, 0.034, 1.94, 0.034);
+  pieza(esfera, ocre, 79.91, 0.91, -3.78, 0.124, 0.18, 0.124);
+  // Los bultos salen del bote y se quedan en la plataforma al oeste del camino.
+  superficie(caja, muro, 76.48, -0.5, 0.24, 1.32, 1.69, 2.78, 2);
+  for (let i = 0; i < 9; i++) pieza(caja, i % 2 ? '#a0694a' : '#bf8760', 76.48, 0.38, -1 + i * 0.31, 1.31, 0.093, 0.3);
+  const amarre = new T.Group(), bote = falua(), bultos = FLETES.map(f => mercancia(f.id));
+  const pescante: T.Mesh[] = [mastil, pluma];
+  amarre.position.set(79.91, -1.03, -3.95);
+  amarre.userData.rumbo = 0;
+  bote.position.y = 0.59;
+  bote.scale.setScalar(0.8);
+  amarre.add(bote);
+  t.escena.add(amarre);
+  const descargar = (n: number) => bultos.forEach((b, i) => {
+    if (i < n) {
+      t.escena.add(b);
+      b.scale.setScalar(0.8);
+      b.position.set(76.46, 0.43 + 0.8 * AMARRE, -0.63 + i * 0.87);
+    } else {
+      bote.add(b);
+      b.scale.setScalar(1);
+      b.position.set(FLETES[i].banco, AMARRE, 0);
+    }
+  });
+  descargar(0);
+  bote.traverse(m => { if (m instanceof T.Mesh) pescante.push(m); });
+  return { muro, falua: { amarre, descargar }, hitos: [
+    { nombre: GOLFO.pescante, superficies: pescante },
     { nombre: GOLFO.hotel, superficies: [alta, baja] },
     { nombre: GOLFO.maceta, superficies: [indicador] },
     { nombre: GOLFO.mirador, superficies: [letrasFrontera] },

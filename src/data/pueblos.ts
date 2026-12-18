@@ -123,6 +123,8 @@ export interface Rincon {
   coordenadas?: [longitud: number, latitud: number];
   /** Muestra un cartel interactivo en la maqueta. */
   cartel?: boolean;
+  /** Maniobra en miniatura al llegar al embarcadero histórico de Las Puntas. */
+  pescante?: boolean;
   x: number;
   z: number;
   texto: string;
@@ -591,7 +593,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       ...GOLFO_FISICO.PARADAS,
       { ...GOLFO.ermita, x: 50, z: 5.79, vista: 0.28 },
       { nombre: GOLFO.mirador, x: 77.3, z: 17.2, texto: GOLFO.camino, vista: -0.16 },
-      { nombre: GOLFO.pescante, x: 78, z: 0.5, texto: GOLFO.muelle, vista: 2.62, cartel: true },
+      { nombre: GOLFO.pescante, x: 78, z: 0.5, texto: GOLFO.muelle, vista: -2.46, cartel: true, pescante: true },
       { nombre: GOLFO.hotel, x: 80.4, z: 12.65, texto: GOLFO.escalera, vista: 0.47 },
     ],
   },

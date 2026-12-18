@@ -99,6 +99,8 @@ export interface Sitio {
   enSeco: [number, number, number, number, number][];
   /** Barco de línea hecho con piezas propias: pasa a ser el barco 0, el que se toca para embarcar. */
   ferry?: T.Group;
+  /** Barca de carga y su plataforma en el antiguo embarcadero. */
+  falua?: { amarre: T.Group; descargar: (n: number) => void };
   /** Actualización por fotograma para actores propios del lugar (p. ej. Bizcocho en el Risco). */
   actualizar?: (
     dt: number,
@@ -988,6 +990,7 @@ export function crearMaqueta(
       barcos.unshift(sitio.ferry);
     }
   }
+  if (sitio?.falua) barcos.push(sitio.falua.amarre);
   // Tierra adentro no hay barcos: los del puerto quedarían asomando entre las losas.
   if (plano.sinMar) for (const barco of barcos) barco.visible = false;
   const jugador = persona(inicio.x, inicio.z, false),
@@ -1002,6 +1005,7 @@ export function crearMaqueta(
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
+    descargar: sitio?.falua?.descargar,
     actualizarSitio: sitio?.actualizar,
     puntoSitio: sitio?.puntoHablante,
   };

@@ -957,3 +957,15 @@ las distancias y ampliado detalles como los minerales del muro.
   ([El Río](https://mapcarta.com/es/N4616083789), [Las Puntas](https://mapcarta.com/es/N8480130017),
   [Zamora](https://mapcarta.com/es/N4638454889), [Los Gusmines](https://mapcarta.com/es/N7334496867)
   y [Punta del Pozo](https://mapcarta.com/es/N7334496849)).
+
+### El pescante de La Punta
+
+El brazo, el torno, las eslingas, el trabajador, la falúa, el correíllo,
+las mercancías, el embarcadero y su iluminación son obra original (GPL-3.0).
+El minijuego sitúa una descarga ficticia en 1925 dentro del periodo comercial
+de la Casa de La Punta. El mecanismo, la disposición del muelle y el
+manifiesto del inventario son recreaciones.
+
+La instalación del pescante en 1908, las falúas, las mercancías y la
+carretera de 1934 proceden del [Decreto 170/2018, anexo](https://www.gobiernodecanarias.org/boc/2018/238/016.html)
+y de la [reseña del Gobierno de Canarias](https://www3.gobiernodecanarias.org/noticias/hemeroteca/gobierno-declara-bien-interes-cultural-categoria-sitio-etnologico-hotel-puntagrande-hierro/).

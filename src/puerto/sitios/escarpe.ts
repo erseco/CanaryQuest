@@ -42,7 +42,10 @@ export function armarGolfo(t: Taller) {
   // un espolón estrecho que asoma por ambos extremos.
   const roca = (x: number, y: number, z: number, a: number, h: number, d: number) => {
     const color = ['#393741', '#413b40', '#4b4243', '#5a4a49'][Math.floor(4 * azar())];
-    pieza(esfera, color, x, y, z, a, h, d, 0.14 * azar(), 0.35 * azar(), -0.2 * azar());
+    const rx = 0.14 * azar(), ry = 0.35 * azar(), rz = -0.2 * azar();
+    // Abrigo de la falúa. También hay que librar los extremos de los bolos.
+    if (x + a > 77.5 && x - a < 82.4 && z - d < -2.87) return;
+    pieza(esfera, color, x, y, z, a, h, d, rx, ry, rz);
   };
   for (let i = 0; i < 180; i++) {
     const x = 70 + 23 * azar(), z = -4.7 + 22 * azar();

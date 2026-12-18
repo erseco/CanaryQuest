@@ -86,3 +86,21 @@ describe('Cámara del paseo', () => {
     expect(tocarPaseo(new Vector3(0, 10, 1), abajo, 'mogan', 5)).toBeUndefined();
   });
 });
+
+it('al dejar el pescante se puede tocar la falúa en vertical', () => {
+  const barrio = PUEBLOS.frontera;
+  const r = barrio.rincones.find(p => p.pescante)!;
+  const pos = new Vector3(r.x, alturaPaseo(r.x, r.z, 'frontera'), r.z);
+  for (const [w, h] of [[320, 568], [390, 844], [360, 800], [430, 932]]) {
+    const camara = new PerspectiveCamera(37, w / h, 0.5, 175);
+    const centro = pos.clone();
+    for (let i = 0; i < 80; i++)
+      seguirPaseo(camara, centro, pos, barrio.plano, r.vista!, 21, h, 1 / 60);
+    camara.updateMatrixWorld();
+    for (const pieza of [pos.clone(), new Vector3(79.91, -0.44, -3.95), new Vector3(79.91, 2.8, -1.06)]) {
+      pieza.project(camara);
+      expect(Math.abs(pieza.x)).toBeLessThan(0.87);
+      expect(Math.abs(pieza.y)).toBeLessThan(0.72);
+    }
+  }
+});
