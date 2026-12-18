@@ -72,9 +72,30 @@ function modeloGaviota() {
 type Punto = [number, number, number];
 const suave = (v: number) => T.MathUtils.smoothstep(v, 0, 1);
 
+/** Se comparten las geometrías, pero cada ave puede cruzar por delante de
+ * la cámara sin desvanecer a sus compañeras. Dos materiales por ejemplar. */
+function plumaje(ave: T.Group, copiar: boolean) {
+  const materiales = new Map<T.Material, T.Material>();
+  ave.traverse(o => {
+    if (!(o instanceof T.Mesh)) return;
+    const base: T.Material = o.material;
+    let propio = materiales.get(base);
+    if (!propio) {
+      propio = copiar ? base.clone() : base;
+      propio.transparent = true;
+      propio.forceSinglePass = true;
+      materiales.set(base, propio);
+    }
+    o.material = propio;
+  });
+  return [...materiales.values()];
+}
+
 /** Un recorrido abierto parte de un noray y vuelve al mismo punto. Las aves
  * que planean en altura siguen curvas cerradas, sin saltos al cerrar la vuelta. */
-function vuelo(cuerpo: T.Group, puntos: Punto[], posadero: boolean, velocidad: number, fase: number) {
+function vuelo(
+  cuerpo: T.Group, materiales: T.Material[], puntos: Punto[], posadero: boolean, velocidad: number, fase: number,
+) {
   const curva = new T.CatmullRomCurve3(puntos.map(p => new T.Vector3(...p)), !posadero);
   const duracion = curva.getLength() / velocidad;
   const origen = curva.points[0];
@@ -84,7 +105,7 @@ function vuelo(cuerpo: T.Group, puntos: Punto[], posadero: boolean, velocidad: n
   let reloj = posadero ? -fase : fase;
   let rumbo = 0, primerFrame = true, reposo = 0;
   cuerpo.rotation.order = 'YXZ';
-  return (dt: number, t: number, x: number, z: number, reducir: boolean) => {
+  return (dt: number, t: number, x: number, z: number, reducir: boolean, camara?: T.PerspectiveCamera) => {
     cuerpo.visible = posadero || !reducir;
     if (!cuerpo.visible) return;
     if (reducir) reloj = -fase;
@@ -101,6 +122,16 @@ function vuelo(cuerpo: T.Group, puntos: Punto[], posadero: boolean, velocidad: n
     // recto y un remate de las alas antes de bajar las patas.
     const s = posadero ? u * u * (3 - 2 * u) : u;
     curva.getPointAt(s, cuerpo.position);
+    // La envergadura ocupa una fracción mayor de la pantalla en vertical.
+    // Fundir antes de que roce el objetivo. La trayectoria sigue corriendo.
+    const cerca = camara ? Math.min(1.7, 1 / Math.min(1, camara.aspect)) : 1;
+    const opacidad = !camara || quieta ? 1
+      : T.MathUtils.smoothstep(cuerpo.position.distanceTo(camara.position) / cerca, 5.3, 10.2);
+    cuerpo.visible = opacidad > 0;
+    for (const m of materiales) {
+      m.opacity = opacidad;
+      m.depthWrite = opacidad === 1;
+    }
     curva.getPointAt(Math.max(0, s - 0.006), detras);
     curva.getPointAt(Math.min(1, s + 0.006), delante);
     delante.sub(detras).normalize();
@@ -135,7 +166,7 @@ export function avesDelPuerto(exterior: T.Object3D, mogan: boolean, costa: numbe
   function anadir(puntos: Punto[], poste: boolean, velocidad: number, fase: number) {
     const ave = aves.length ? modelo.clone() : modelo;
     exterior.add(ave);
-    aves.push(vuelo(ave, puntos, poste, velocidad, fase));
+    aves.push(vuelo(ave, plumaje(ave, aves.length > 0), puntos, poste, velocidad, fase));
   }
   if (mogan) {
     const muelle: Punto = [-4.4, 0.84, 3.96], espigon: Punto = [24.12, 0.63, 5.4];
@@ -152,7 +183,7 @@ export function avesDelPuerto(exterior: T.Object3D, mogan: boolean, costa: numbe
         [11, y + 0.6, z + 6], [-8, y - 1.4, z + 5]], false, 4.3 + i * 0.55, i * 5 + 0.7);
     }
   }
-  return (dt: number, t: number, x: number, z: number, reducir: boolean) => {
-    for (const mover of aves) mover(dt, t, x, z, reducir);
+  return (dt: number, t: number, x: number, z: number, reducir: boolean, camara?: T.PerspectiveCamera) => {
+    for (const mover of aves) mover(dt, t, x, z, reducir, camara);
   };
 }

@@ -32,6 +32,9 @@
   Rutas y alturas respetan el mismo margen de 1 cm. Se protegieron las
   escaleras de Agaete, La Puntilla y el mirador de Maspalomas. La cámara
   sigue la altura y recorta fachadas. El puntero distingue puentes y rampas.
+- Las gaviotas se desvanecen por separado si rozan la cámara. Se repitió
+  el cruce ante la rompiente de La Caleta y se probaron cuatro formatos
+  y tres distancias en cinco costas, con y sin movimiento reducido.
 - El agua de 23 lugares sigue los contornos de la costa y los cascos.
   El mapa de 512 KiB se libera al salir. En Agaete en reposo la actualización
   de sombras pasó de 415 a 47 veces en 600 fotogramas simulados.

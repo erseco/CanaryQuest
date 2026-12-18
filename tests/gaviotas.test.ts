@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Group, Mesh, Vector3 } from 'three';
+import { Group, type Material, Mesh, PerspectiveCamera, Vector3 } from 'three';
 import { crearFauna } from '../src/puerto/fauna';
 
 function simular(hz: number) {
@@ -44,6 +44,36 @@ describe('Gaviotas del puerto', () => {
     avanzar(21, true);
     expect(aves.filter(o => o.visible)).toHaveLength(2);
     expect(aves.map(o => o.position)).toEqual(posiciones);
+  });
+
+  it('funde solo el ave que roza la cámara y mantiene su trayectoria', () => {
+    const puerto = new Group();
+    const fauna = crearFauna(puerto, 'la-caleta');
+    const vista = new PerspectiveCamera(37, 1.6);
+    const pos = new Vector3(5.6, 0.1, 15.6);
+    const [primera, segunda] = puerto.children;
+    const material = (i: number) => (puerto.children[i].children[0] as Mesh).material as Material;
+    fauna.actualizar(0, 0, pos, false);
+    vista.position.copy(primera.position);
+    fauna.actualizar(0, 0, pos, false, vista);
+    expect(primera.visible).toBe(false);
+    expect(segunda.visible).toBe(true);
+    expect(material(1).opacity).toBe(1);
+    expect(material(0)).not.toBe(material(1));
+    vista.position.z += 8;
+    fauna.actualizar(0, 0, pos, false, vista);
+    expect(material(0).opacity).toBeGreaterThan(0);
+    expect(material(0).opacity).toBeLessThan(1);
+    expect(material(0).depthWrite).toBe(false);
+    vista.aspect = 0.5;
+    fauna.actualizar(0, 0, pos, false, vista);
+    expect(primera.visible).toBe(false);
+    const inicio = primera.position.clone();
+    for (let i = 1; i <= 160; i++) fauna.actualizar(0.05, i * 0.05, pos, false, vista);
+    expect(primera.position.distanceTo(inicio)).toBeGreaterThan(15);
+    expect(primera.visible).toBe(true);
+    expect(material(0).opacity).toBe(1);
+    expect(material(0).depthWrite).toBe(true);
   });
 
   it('reutiliza las mallas del modelo y evita crear gaviotas en Garajonay', () => {

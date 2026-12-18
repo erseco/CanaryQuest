@@ -47,8 +47,8 @@ export function crearFauna(exterior: T.Object3D, pueblo: Pueblo) {
     reloj = 8 + Math.random() * 12;
 
   return {
-    actualizar(dt: number, tiempo: number, pos: T.Vector3, reducir: boolean) {
-      aves?.(dt, tiempo, pos.x, pos.z, reducir);
+    actualizar(dt: number, tiempo: number, pos: T.Vector3, reducir: boolean, camara?: T.PerspectiveCamera) {
+      aves?.(dt, tiempo, pos.x, pos.z, reducir, camara);
       if (!reptil || reducir) return;
       const { grupo: lagarto, cabeza, cola } = reptil;
       // Lagarto: la mayor parte del tiempo quieto, con un tic sutil de cabeza y

@@ -1300,10 +1300,7 @@ export async function abrirPuerto(
     }
     if (casaActual) {
       if (!movimientoReducido.matches) habitacion.actualizar(tiempo);
-    } else {
-      fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches);
-      if (!movimientoReducido.matches) rebano?.(tiempo);
-    }
+    } else if (!movimientoReducido.matches) rebano?.(tiempo);
     if (!casaActual) actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
       if (dialogo.length > 0) return;
       ruta = [];
@@ -1342,6 +1339,7 @@ export async function abrirPuerto(
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
     }
     lance?.actualizar(dt);
+    if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);
     despejar(escaparate || casaActual || lance ? undefined : pos);
     if (!casaActual && rotulos.length) {
       camara.updateMatrixWorld();
