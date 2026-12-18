@@ -15,28 +15,18 @@ import { crearCartel } from './carteles';
 import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
+import { cargarJuego, type Diorama } from './cargarJuego';
 import './diorama.css';
 import { CUADERNO_ORILLA } from '../sistemas/Bajamar';
 import { PIEZAS, POSTAL, type PiezaNaval } from '../sistemas/Postal';
 import { LAMINA } from '../sistemas/TuboGuinea';
-import { abrirTubo } from './tubo/juego';
 import { LAGARTO } from '../sistemas/Solana';
-import { abrirSolana } from './solana/juego';
 import { PANUELO } from '../sistemas/Colada';
-import { abrirColada } from './colada/juego';
 import { CAMPANA } from '../sistemas/Correo';
-import { abrirCorreo } from './correo/juego';
-import { abrirColeccion } from './coleccion/juego';
-import { abrirCamion } from './mudada/juego';
 import { CAMION } from '../sistemas/Camion';
-import { abrirBajamar } from './bajamar/juego';
-import { abrirFotosub } from './fotosub';
 import { ALBUM } from '../sistemas/Fotosub';
-import { abrirPescante } from './pescante';
 import { FLETES, MANIFIESTO } from '../sistemas/Pescante';
-import { abrirQueseria } from './queseria';
 import { CALCO, PASOS_QUESO } from '../sistemas/Queso';
-import { abrirSilbo } from './silbo';
 import type { SalidaSilbo } from './vozSilbo';
 import { CLARO, ECO, ID_SILBO, MAESTRA, leccion, turnoSilbo } from '../sistemas/Silbo';
 import { reunirCabras } from './rebano';
@@ -565,7 +555,13 @@ export async function abrirPuerto(
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => enColeccion() || (!!datosPartida && conVecina()) || !!objetoDisponible();
-  let maqueta: ReturnType<typeof abrirSilbo | typeof abrirQueseria | typeof abrirPescante | typeof abrirFotosub | typeof abrirBajamar | typeof abrirCamion | typeof abrirColeccion | typeof abrirCorreo | typeof abrirColada | typeof abrirSolana | typeof abrirTubo> | undefined;
+  let maqueta: Diorama | undefined;
+  function iniciar<M>(cargar: () => Promise<M>, abrir: (modulo: M) => Diorama) {
+    trabajo = cargarJuego(abort.signal, cargar, modulo => {
+      maqueta = abrir(modulo);
+      trabajo = maqueta.panel;
+    });
+  }
   const tieneCuaderno = () => !!datosPartida?.partida.inventario.includes(CUADERNO_ORILLA);
   const conLagarto = () => !!datosPartida?.partida.inventario.includes(LAGARTO);
   const conLamina = () => !!datosPartida?.partida.inventario.includes(LAMINA);
@@ -578,7 +574,7 @@ export async function abrirPuerto(
     velocidad = pesoCaminar = inclinacionGiro = 0;
     const { partida, guardar, sonido } = datosPartida;
     tubo.focus({ preventScroll: true });
-    maqueta = abrirTubo(root, partida.tubo ?? 0, conLamina(), (n, fin) => {
+    iniciar(() => import('./tubo/juego'), ({ abrirTubo }) => abrirTubo(root, partida.tubo ?? 0, conLamina(), (n, fin) => {
       partida.tubo = n;
       if (fin && !conLamina()) partida.inventario.push(LAMINA);
       guardar();
@@ -586,8 +582,7 @@ export async function abrirPuerto(
     }, sonido, () => {
       cerrarDialogo();
       visitar(lugares.findIndex(l => l.nombre === GUINEA.lagarto.nombre));
-    });
-    trabajo = maqueta.panel;
+    }));
   }
   function jugarSolana() {
     if (!datosPartida || trabajo?.open || detalle?.tema !== 'lagarto' || !dialogo.length) return;
@@ -598,7 +593,7 @@ export async function abrirPuerto(
     velocidad = pesoCaminar = inclinacionGiro = 0;
     const { partida, guardar, sonido } = datosPartida;
     solana.focus({ preventScroll: true });
-    maqueta = abrirSolana(root, partida.solana ?? 0, conLagarto(), (n, fin) => {
+    iniciar(() => import('./solana/juego'), ({ abrirSolana }) => abrirSolana(root, partida.solana ?? 0, conLagarto(), (n, fin) => {
       partida.solana = n;
       if (fin && !conLagarto()) partida.inventario.push(LAGARTO);
       guardar();
@@ -606,8 +601,7 @@ export async function abrirPuerto(
     }, sonido, () => {
       cerrarDialogo();
       visitar(lugares.findIndex(l => l.nombre === GUINEA.tubo.nombre));
-    });
-    trabajo = maqueta.panel;
+    }));
   }
   function jugarColada() {
     if (!datosPartida || trabajo?.open || !juntoAPilas || !dialogo.length) return;
@@ -623,7 +617,7 @@ export async function abrirPuerto(
     velocidad = pesoCaminar = inclinacionGiro = 0;
     const { partida, guardar, sonido } = datosPartida;
     lola.focus({ preventScroll: true });
-    maqueta = abrirColada(root, partida.puntadas ?? [], conPanuelo(), (lista, fin) => {
+    iniciar(() => import('./colada/juego'), ({ abrirColada }) => abrirColada(root, partida.puntadas ?? [], conPanuelo(), (lista, fin) => {
       partida.puntadas = lista;
       if (fin && !conPanuelo()) partida.inventario.push(PANUELO);
       tender?.(lista, fin);
@@ -633,8 +627,7 @@ export async function abrirPuerto(
     }, sonido, () => {
       cerrarDialogo();
       visitar(lugares.findIndex(l => l.nombre === GOLFO.abanico.nombre));
-    });
-    trabajo = maqueta.panel;
+    }));
   }
   function jugarBajamar() {
     if (!datosPartida || trabajo?.open || detalle?.tema !== 'aves' || !dialogo.length) return;
@@ -645,13 +638,12 @@ export async function abrirPuerto(
     giroRincon = undefined;
     const { partida, guardar, sonido } = datosPartida;
     hacerPalanca.focus({ preventScroll: true });
-    maqueta = abrirBajamar(root, partida.callaos ?? 0, tieneCuaderno(), (n, fin) => {
+    iniciar(() => import('./bajamar/juego'), ({ abrirBajamar }) => abrirBajamar(root, partida.callaos ?? 0, tieneCuaderno(), (n, fin) => {
       partida.callaos = n;
       if (fin && !tieneCuaderno()) partida.inventario.push(CUADERNO_ORILLA);
       guardar();
       refrescar();
-    }, sonido);
-    trabajo = maqueta.panel;
+    }, sonido));
   }
   function descargarFalua(r: Rincon) {
     if (!datosPartida || trabajo?.open) return;
@@ -664,15 +656,14 @@ export async function abrirPuerto(
     angulo = r.vista ?? angulo;
     const { partida, guardar, sonido } = datosPartida;
     accion.focus({ preventScroll: true });
-    maqueta = abrirPescante(root, partida.fletes ?? 0, conManifiesto(), (n, fin) => {
+    iniciar(() => import('./pescante'), ({ abrirPescante }) => abrirPescante(root, partida.fletes ?? 0, conManifiesto(), (n, fin) => {
       partida.fletes = n;
       if (fin && !conManifiesto()) partida.inventario.push(MANIFIESTO);
       descargar?.(n);
       sol.shadow.needsUpdate = true;
       guardar();
       refrescar();
-    }, sonido);
-    trabajo = maqueta.panel;
+    }, sonido));
   }
   function jugarCorreo() {
     if (!datosPartida || !enColeccion() || trabajo?.open || dialogo.length) return;
@@ -681,7 +672,7 @@ export async function abrirPuerto(
     alLlegar = undefined;
     const { partida, guardar, sonido, salidaSilbo } = datosPartida;
     irAMaquinas.focus({ preventScroll: true });
-    maqueta = abrirCorreo(root, partida.correo ?? 0, conCampana(), (n, fin) => {
+    iniciar(() => import('./correo/juego'), ({ abrirCorreo }) => abrirCorreo(root, partida.correo ?? 0, conCampana(), (n, fin) => {
       partida.correo = n;
       if (fin && !conCampana()) {
         partida.inventario.push(CAMPANA);
@@ -693,8 +684,7 @@ export async function abrirPuerto(
     }, sonido, () => {
       volverCalle();
       visitar(lugares.findIndex(l => l.nombre === GOLFO.pescante));
-    }, salidaSilbo);
-    trabajo = maqueta.panel;
+    }, salidaSilbo));
   }
   function examinar(pieza?: PiezaNaval) {
     if (!datosPartida || trabajo?.open) return;
@@ -703,15 +693,14 @@ export async function abrirPuerto(
     alLlegar = undefined;
     const { partida, guardar, sonido } = datosPartida;
     recoger.focus({ preventScroll: true });
-    maqueta = abrirColeccion(root, partida.sellos ?? [], (hechos, fin) => {
+    iniciar(() => import('./coleccion/juego'), ({ abrirColeccion }) => abrirColeccion(root, partida.sellos ?? [], (hechos, fin) => {
       partida.sellos = hechos;
       habitacion.matasellos(hechos, conCampana());
       sol.shadow.needsUpdate = true;
       if (fin && !conPostal()) partida.inventario.push(POSTAL);
       guardar();
       refrescar();
-    }, sonido, jugarCorreo, pieza);
-    trabajo = maqueta.panel;
+    }, sonido, jugarCorreo, pieza));
   }
   function jugarMudada() {
     if (!datosPartida || trabajo?.open) return;
@@ -720,15 +709,14 @@ export async function abrirPuerto(
     alLlegar = undefined;
     const { partida, guardar, sonido, salidaSilbo } = datosPartida;
     recoger.focus({ preventScroll: true });
-    maqueta = abrirCamion(root, partida.mudada ?? 0, conCamion(), (n, fin) => {
+    iniciar(() => import('./mudada/juego'), ({ abrirCamion }) => abrirCamion(root, partida.mudada ?? 0, conCamion(), (n, fin) => {
       partida.mudada = n;
       habitacion.mudarse(n);
       sol.shadow.needsUpdate = true;
       if (fin && !conCamion()) partida.inventario.push(CAMION);
       guardar();
       refrescar();
-    }, sonido, salidaSilbo);
-    trabajo = maqueta.panel;
+    }, sonido, salidaSilbo));
   }
   function fotografia(indice = -1) {
     if (!datosPartida || trabajo?.open) return;
@@ -737,14 +725,13 @@ export async function abrirPuerto(
     alLlegar = undefined;
     const { partida, guardar, sonido } = datosPartida;
     recoger.focus({ preventScroll: true });
-    maqueta = abrirFotosub(root, partida.fotosub ?? [], (fotos, fin) => {
+    iniciar(() => import('./fotosub'), ({ abrirFotosub }) => abrirFotosub(root, partida.fotosub ?? [], (fotos, fin) => {
       partida.fotosub = fotos;
       habitacion.exponer(fotos);
       if (fin && !tieneAlbum()) partida.inventario.push(ALBUM);
       guardar();
       refrescar();
-    }, sonido, indice);
-    trabajo = maqueta.panel;
+    }, sonido, indice));
   }
   function usarPinta() {
     if (!datosPartida || trabajo?.open) return;
@@ -754,13 +741,12 @@ export async function abrirPuerto(
     const { partida, guardar, sonido } = datosPartida;
     recoger.focus({ preventScroll: true });
     const pasos = partida.pleita === PASOS_QUESO && !conCalco() ? 0 : partida.pleita ?? 0;
-    maqueta = abrirQueseria(root, pasos, conCalco(), (n, fin) => {
+    iniciar(() => import('./queseria'), ({ abrirQueseria }) => abrirQueseria(root, pasos, conCalco(), (n, fin) => {
       partida.pleita = n;
       if (fin && !conCalco()) partida.inventario.push(CALCO);
       guardar();
       refrescar();
-    }, sonido);
-    trabajo = maqueta.panel;
+    }, sonido));
   }
   function cuadernoDeAda(rincon: Rincon) {
     if (pueblo !== 'garajonay' || !datosPartida || trabajo?.open) return false;
@@ -774,7 +760,7 @@ export async function abrirPuerto(
     const inicio = practica || !partida.silbo || (tipo === 'clase' && partida.silbo.ronda >= ECO)
       ? leccion() : partida.silbo;
     accion.focus({ preventScroll: true });
-    maqueta = abrirSilbo(root, inicio, practica, (leccion, fin) => {
+    iniciar(() => import('./silbo'), ({ abrirSilbo }) => abrirSilbo(root, inicio, practica, (leccion, fin) => {
       partida.silbo = leccion;
       if (!fin) return guardar();
       // Confirmar el dibujo y el paso de misión en el mismo guardado.
@@ -782,8 +768,7 @@ export async function abrirPuerto(
         npcRincon = rincon;
         avisar?.('npc-hablar', { npc: MAESTRA });
       } else avisar?.('llegar', { poi: CLARO });
-    }, sonido, salidaSilbo);
-    trabajo = maqueta.panel;
+    }, sonido, salidaSilbo));
     return true;
   }
   function entregar() {

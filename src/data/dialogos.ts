@@ -1347,3 +1347,10 @@ export const TUBO = {
   terminar: 'Volver',
   ir: 'Al lagartario',
 };
+
+export const CARGA_JUEGO = {
+  abriendo: 'Preparando el juego…',
+  volver: 'Volver',
+  error: 'No se pudo abrir el juego. Comprueba tu conexión. Si acabamos de publicar una versión, recarga la página para actualizarla.',
+  reintentar: 'Reintentar',
+};

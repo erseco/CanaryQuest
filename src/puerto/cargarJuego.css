@@ -1,0 +1,33 @@
+dialog.carga-juego {
+  box-sizing: border-box;
+  width: min(335px, 91vw);
+  border: 2px solid #f3cb7c;
+  border-radius: 21px;
+  padding: 18px;
+  background: #123942;
+  color: #fff7db;
+  font: 600 16px/1.35 'Avenir Next', 'Trebuchet MS', sans-serif;
+  text-align: center;
+}
+.carga-juego p { margin: 0 0 13px; }
+.carga-juego button {
+  background: #ffcd72;
+  color: #2a2520;
+  border: 1px solid #ffecad;
+  min-height: 44px;
+  border-radius: 2rem;
+  padding: 7px 17px;
+  margin: 4px;
+  cursor: pointer;
+  font: inherit;
+  touch-action: manipulation;
+}
+.carga-juego button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.carga-juego::backdrop { background: #05192594; }
+/* La caché del navegador suele resolver antes de que aparezca el aviso. */
+@media (prefers-reduced-motion: no-preference) {
+  .carga-juego[aria-busy="true"], .carga-juego[aria-busy="true"]::backdrop {
+    animation: aviso-carga .12s .15s backwards;
+  }
+  @keyframes aviso-carga { from { opacity: 0; } }
+}
