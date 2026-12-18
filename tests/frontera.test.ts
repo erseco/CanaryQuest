@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GOLFO } from '../src/data/dialogos';
 import { CHARCOS, DESCANSO, ORILLA, PASEO, rebajarMaceta } from '../src/puerto/sitios/maceta-plano';
 import { ejeSendero, MIRADORES, SEMIANCHO, SUELOS_SENDERO } from '../src/puerto/sitios/sendero-plano';
+import { ACCESO_MACETA, escalaDelPaseo } from '../src/puerto/sitios/frontera-plano';
 import { cotaGolfo } from '../src/puerto/sitios/escarpe';
 import { PUEBLOS } from '../src/data/pueblos';
 import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
@@ -153,5 +154,29 @@ describe('Sendero de Las Puntas a La Maceta', () => {
     }
     expect(pisa(35, -11.31)).toBe(false);
     expect(pisa(50, 4.56)).toBe(false);
+  });
+});
+
+describe('Continuar en el extremo visitado', () => {
+  const rincon = (nombre: string) => PUEBLOS.frontera.rincones.find(r => r.nombre === nombre)!;
+  it('guarda el inicio del sendero aunque se vaya directo del mirador al pescante', () => {
+    const acceso = rincon(GOLFO.maceta).acceso;
+    expect(acceso).toBe(ACCESO_MACETA);
+    let ultima = acceso;
+    for (const nombre of [GOLFO.mirador, GOLFO.hotel, GOLFO.pescante]) {
+      const x = rincon(nombre).x;
+      expect(escalaDelPaseo(x, acceso)).toBeUndefined();
+      ultima = escalaDelPaseo(x, ultima);
+      expect(ultima).toBeUndefined();
+    }
+    for (const nombre of [GOLFO.terrazas, GOLFO.dragon, GOLFO.merendero, GOLFO.maceta])
+      expect(escalaDelPaseo(rincon(nombre).x)).toBe(acceso);
+  });
+
+  it('mantiene el último extremo en la rampa y en todos los miradores intermedios', () => {
+    for (const x of [-66, -63, 23, 50, 67, 74, ...MIRADORES.map(m => m.x)]) {
+      for (const escala of [undefined, ACCESO_MACETA])
+        expect(escalaDelPaseo(x, escala)).toBe(escala);
+    }
   });
 });

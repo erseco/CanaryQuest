@@ -38,6 +38,7 @@
 }
 .puerto header {
   top: max(22px, env(safe-area-inset-top));
+  z-index: 2;
   align-items: center;
 }
 .puerto footer {
@@ -93,8 +94,9 @@
   padding: 5px;
   width: 41px;
 }
-.puerto aside {
-  top: 22%;
+.puerto header aside {
+  left: 0;
+  top: max(calc(100% + 10px), 19dvh);
   display: block;
   right: auto;
   max-width: 40%;
@@ -153,6 +155,7 @@
 }
 .puerto details {
   position: relative;
+  z-index: 3;
 }
 .puerto summary {
   list-style: none;
@@ -186,8 +189,8 @@
     font-size: 12px;
     min-height: 34px;
   }
-  .puerto aside {
-    top: 12%;
+  .puerto header aside {
+    top: calc(100% + 9px);
     max-width: 46%;
   }
   .puerto h1 {
@@ -217,8 +220,8 @@
   }
 }
 @media (max-height: 500px) {
-  .puerto aside {
-    top: 22%;
+  .puerto header aside {
+    top: calc(100% + 6px);
   }
   .puerto h1 {
     font-size: 34px;
@@ -233,8 +236,50 @@
     margin-bottom: 5px;
   }
 }
-.puerto .destinos {position:absolute;z-index:2;right:clamp(16px,3.7vw,62px);top:76px;background:#173e42ea;color:#fff5da;border:1px solid #f8efd25e;border-radius:18px;padding:8px 12px;font:inherit;max-width:min(55vw,220px)}
-@media(max-width:640px){.puerto .destinos{top:63px;right:16px;max-width:49vw;font-size:13px}}
+.puerto .orientacion {
+  position: absolute;
+  width: max-content;
+  z-index: 2;
+  right: 0;
+  top: calc(100% + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: flex-end;
+  max-width: min(49%, 242px);
+}
+.puerto .destinos {
+  box-sizing: border-box;
+  background: #173e42ea;
+  color: #fff5da;
+  border: 1px solid #f8efd25e;
+  border-radius: 22px;
+  padding: 8px 12px;
+  font: inherit;
+  min-height: 42px;
+  max-width: 100%;
+  pointer-events: auto;
+}
+.puerto .orientacion button {
+  background: #175353f7;
+  border-color: #efc981;
+  color: #ffe4ab;
+  min-height: 44px;
+  line-height: 1.2;
+  padding: 7px 12px;
+  font-weight: bold;
+  max-width: 100%;
+}
+@media (max-width: 640px), (max-height: 500px) {
+  .puerto .orientacion { top: calc(100% + 6px); gap: 5px; font-size: 13px; }
+  .puerto .orientacion button { font-size: 13px; }
+}
+@media (max-height: 500px) and (min-width: 510px) {
+  .puerto .orientacion { flex-direction: row-reverse; max-width: 62%; }
+  .puerto .orientacion button { flex-shrink: 0; }
+  .puerto .destinos { max-width: min(33vw, 218px); }
+  .puerto header aside { max-width: 35%; }
+}
 
 .visita aside {top:16%;max-width:34%}
 .visita h1 {font-size:clamp(27px,3.8vw,60px);max-width:6em}
@@ -310,32 +355,31 @@
   }
 }
 
-/* Móvil estrecho: la marca queda en la rosa y los botones pasan a otra fila en vez de solaparse. */
+/* En formato estrecho la segunda fila determina la posición del selector. */
+@media (max-width: 910px) {
+  .puerto header { gap: 6px; top: max(8px, env(safe-area-inset-top)); }
+  .puerto .acciones { flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+  .puerto .acciones button { padding: 6px 9px; font-size: 13px; min-height: 40px; }
+  .puerto .marca { font-size: 18px; }
+}
+@media (max-width: 735px) {
+  .puerto .marca { font-size: 0; gap: 0; }
+}
 @media (max-width: 480px) {
-  .puerto .marca {
-    font-size: 0;
-  }
   .puerto .marca .rosa {
     font-size: 24px;
   }
-  .puerto .acciones {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    max-width: 80vw;
-    gap: 4px;
-  }
-  .puerto header button {
-    padding: 5px 9px;
-    font-size: 11px;
-    min-height: 32px;
+  .puerto .acciones { max-width: 85vw; }
+  .puerto .acciones button {
+    padding: 5px 7px;
+    font-size: 12px;
+    min-height: 38px;
   }
   .puerto h1 {
     font-size: 27px;
   }
-  .puerto .destinos {
-    top: 72px;
-    right: 12px;
-  }
+  .puerto header aside { max-width: 48%; }
+  .puerto header h1 { font-size: clamp(22px, 6.6vw, 27px); }
 }
 
 .cuaderno:modal {

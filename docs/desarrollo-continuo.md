@@ -41,7 +41,9 @@
 - **La Maceta**. Las tres piscinas se alcanzan por el sendero o desde
   Lugares. La partida v1 conserva en `escala` la entrada alternativa al
   llegar a los charcos. Se probaron la vuelta y «Continuar» en la portada.
-  Se verificaron 1.137 puntos de agua y 873 de suelo.
+  Se verificaron 1.137 puntos de agua y 873 de suelo. Se puede iniciar
+  y detener la caminata en ambas direcciones. La partida cambia de extremo
+  al entrar en la explanada, incluso por el desvío del mirador al pescante.
 - **Sendero litoral**. Ocho tarimas táctiles, lavaderos, finca, arco,
   prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
   gobierna tanto el terreno como las colisiones. Se probaron los 32
@@ -53,6 +55,8 @@
   Se probaron las 39 entradas en siete tamaños, el acceso desde la portada,
   las flechas, la vuelta a la posición del mapa 2D y la partida guardada
   en La Maceta. El cierre detiene también el último fotograma de la vista.
+  El selector se sitúa debajo de las acciones y cede el foco al paseo al
+  elegir destino. Los tres juegos sobre el lienzo restauran el botón de origen.
 
 - La marcha usa pasos cortos, apoyo de pies y carrera con Mayús o «Correr».
   Rutas y alturas respetan el mismo margen de 1 cm. Se protegieron las

@@ -170,6 +170,9 @@ dialog.lugares section button i {
   font: 23px/1 Georgia, serif;
   color: var(--sol);
 }
+@media (hover: hover) {
+  dialog.lugares section button:hover:not(.elegido) { background: #18434b; }
+}
 dialog.lugares section .elegido {
   color: var(--sol);
   background: #21575a;

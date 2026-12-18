@@ -32,3 +32,12 @@ export const VALLAS: Suelo['r'][] = [
   [78.8, 9.6, 81.9, 11.99], // escalera
 ];
 export const LLEGADA = { x: 80.82, z: 18.35 };
+export const ACCESO_MACETA = 'la-maceta';
+
+/** El paseo alto de los charcos termina en la rampa y el mirador del
+ * hotel empieza en la explanada. Entre ambos se conserva el último extremo. */
+export function escalaDelPaseo(x: number, anterior?: string) {
+  if (x <= -67.85) return ACCESO_MACETA;
+  if (x >= 74.6) return undefined;
+  return anterior;
+}

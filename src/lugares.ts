@@ -115,7 +115,11 @@ export function abrirLugares(opciones: Opciones = {}): HTMLDialogElement {
     boton.addEventListener('click', () => cerrar(destino));
     const mostrar = () => { if (g === grupo && i !== indice) senalar(i); };
     boton.addEventListener('focus', mostrar);
-    boton.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') mostrar(); });
+    // Mientras haya un destino con foco, el marcador debe coincidir con
+    // el viaje que va a confirmar Intro, aunque se mueva el puntero.
+    boton.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse' && !paneles[g].contains(document.activeElement)) mostrar();
+    });
   }));
   ventana.addEventListener('keydown', e => {
     e.stopPropagation();

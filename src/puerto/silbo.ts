@@ -3,6 +3,7 @@ import { PUERTO, SILBO as t } from '../data/dialogos';
 import { ECO, EJERCICIOS, VueloSilbo, leccion, type Leccion, type Tono } from '../sistemas/Silbo';
 import { paisajeDelSilbo } from './arteVuelo';
 import { sonarSilbo, type SalidaSilbo } from './vozSilbo';
+import { mostrarDiorama } from './diorama';
 import './silbo.css';
 
 /** El cuaderno usa la misma superficie de dibujo del paseo. El diálogo deja
@@ -51,9 +52,7 @@ export function abrirSilbo(
     if (abort.signal.aborted) return;
     abort.abort();
     callar();
-    panel.close();
-    panel.remove();
-    puerto.classList.remove('en-diorama');
+    volver();
     arte.destruir();
   }
   function texto() {
@@ -208,11 +207,8 @@ export function abrirSilbo(
   }, opts);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); }, opts);
   window.addEventListener('blur', pausar, opts);
-  document.body.append(panel);
-  puerto.classList.add('en-diorama');
   dibujar();
-  panel.showModal();
-  principal.focus({ preventScroll: true });
+  const volver = mostrarDiorama(puerto, panel, principal);
 
   return {
     panel, cerrar,

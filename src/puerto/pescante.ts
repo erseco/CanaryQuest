@@ -2,6 +2,7 @@ import type * as T from 'three';
 import { GOLFO, PESCANTE as t } from '../data/dialogos';
 import { FLETES, PASO_GRUA, Pescante } from '../sistemas/Pescante';
 import { escenaPescante } from './artePescante';
+import { mostrarDiorama } from './diorama';
 import './pescante.css';
 
 export function abrirPescante(
@@ -40,9 +41,7 @@ export function abrirPescante(
   function cerrar() {
     if (abort.signal.aborted) return;
     abort.abort();
-    panel.close();
-    panel.remove();
-    puerto.classList.remove('en-diorama');
+    volver();
     mesa.destruir();
   }
   function indicacion() {
@@ -159,11 +158,8 @@ export function abrirPescante(
     if (gesto?.id === e.pointerId) gesto = undefined;
   };
   window.addEventListener('blur', () => { gesto = undefined; }, opts);
-  document.body.append(panel);
-  puerto.classList.add('en-diorama');
   sincronizar();
-  panel.showModal();
-  accion.focus({ preventScroll: true });
+  const volver = mostrarDiorama(puerto, panel, accion);
   return {
     panel, cerrar,
     actualizar(dt: number, renderer: T.WebGLRenderer, w: number, h: number) {

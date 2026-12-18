@@ -587,7 +587,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     inicio: GOLFO_FISICO.LLEGADA,
     rincones: [
       { nombre: GOLFO.merendero, x: -84.7, z: 8.04, vista: -0.42, texto: GOLFO.sombra },
-      { nombre: GOLFO.maceta, acceso: 'la-maceta', coordenadas: [-18.00869, 27.78656], x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
+      { nombre: GOLFO.maceta, acceso: GOLFO_FISICO.ACCESO_MACETA, coordenadas: [-18.00869, 27.78656], x: -80, z: 3, vista: 0.24, texto: GOLFO.agua },
       { nombre: GOLFO.terrazas, x: -78, z: 12.35, vista: 0.47, texto: GOLFO.vistaPiscinas },
       { nombre: GOLFO.dragon, x: -74.85, z: -0.74, vista: -0.37, texto: GOLFO.cresta },
       ...GOLFO_FISICO.PARADAS,

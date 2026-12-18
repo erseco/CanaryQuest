@@ -2,6 +2,7 @@ import type * as T from 'three';
 import { PUERTO, QUESERIA as t } from '../data/dialogos';
 import { Molde } from '../sistemas/Queso';
 import { tablaDePinta } from './mesaQuesera';
+import { mostrarDiorama } from './diorama';
 import './queseria.css';
 
 export function abrirQueseria(
@@ -38,9 +39,7 @@ export function abrirQueseria(
   function cerrar() {
     if (abort.signal.aborted) return;
     abort.abort();
-    panel.close();
-    panel.remove();
-    puerto.classList.remove('en-diorama');
+    volver();
     mesa.destruir();
   }
   function dibujar() {
@@ -144,11 +143,8 @@ export function abrirQueseria(
     if (gesto?.id === e.pointerId) gesto = undefined;
   };
   window.addEventListener('blur', () => { gesto = undefined; }, opts);
-  document.body.append(panel);
-  puerto.classList.add('en-diorama');
   dibujar();
-  panel.showModal();
-  accion.focus({ preventScroll: true });
+  const volver = mostrarDiorama(puerto, panel, accion);
   return {
     panel, cerrar,
     actualizar(dt: number, renderer: T.WebGLRenderer, w: number, h: number) {

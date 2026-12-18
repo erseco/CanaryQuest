@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
+import { ACCESO_MACETA, escalaDelPaseo } from './sitios/frontera-plano';
 import { horizonteGolfo } from './sitios/escarpe';
 import { horizonteRestinga } from './sitios/malpaisRestinga';
 import { horizonteMogan } from './sitios/mogan';
@@ -118,9 +119,10 @@ export async function abrirPuerto(
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
     <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="lugares">${LUGARES.boton}</button><button data-accion="mapa">${t.mapa} ↗</button><button data-accion="pantalla" aria-label="${t.pantalla}">⛶</button>
     ${datosPartida ? `<button data-accion="inventario">${CUADERNO.inventario}</button><button data-accion="misiones">${CUADERNO.misiones}</button>` : ''}
-    <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div></header>
+    <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div>
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
-    <select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
+    <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
+    ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
     <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
@@ -461,7 +463,17 @@ export async function abrirPuerto(
   const nombre = root.querySelector('h1')!,
     selector = root.querySelector('select')!;
   const pos = jugador.position;
-  const accesos = barrio.rincones.filter(r => r.acceso);
+  const sendero = root.querySelector<HTMLButtonElement>('[data-accion="sendero"]');
+  const haciaPuntas = () => zona === GOLFO.maceta
+    || (zona !== GOLFO.hotel && datosPartida?.partida.escala === ACCESO_MACETA);
+  function actualizarSendero() {
+    if (!sendero) return;
+    const haciaHotel = haciaPuntas();
+    const rotulo = ruta.length ? GOLFO.parar : haciaHotel ? GOLFO.irPuntas : GOLFO.irMaceta;
+    if (sendero.textContent === rotulo) return;
+    sendero.textContent = rotulo;
+    sendero.setAttribute('aria-label', ruta.length ? GOLFO.parar : haciaHotel ? GOLFO.salirPuntas : GOLFO.salirMaceta);
+  }
   let zona = barrio.nombre;
   function situarViajero() {
     if (!litoral || escaparate) return;
@@ -472,12 +484,10 @@ export async function abrirPuerto(
       canvas.setAttribute('aria-label', zona);
       refrescar();
     }
-    // Guardar un extremo al alcanzarlo, sin guardar coordenadas intermedias
-    // de la rampa ni cambiar de punto al girar la cámara sobre el sendero.
-    if (!datosPartida || !barrio.inicio || datosPartida.partida.pueblo !== pueblo) return;
-    const junto = (p: PuntoPuerto) => Math.hypot(pos.x - p.x, pos.z - p.z) < 1.75;
-    const escala = accesos.find(junto)?.acceso;
-    if ((!escala && !junto(barrio.inicio)) || datosPartida.partida.escala === escala) return;
+    actualizarSendero();
+    if (!datosPartida || datosPartida.partida.pueblo !== pueblo) return;
+    const escala = escalaDelPaseo(pos.x, datosPartida.partida.escala);
+    if (datosPartida.partida.escala === escala) return;
     if (escala) datosPartida.partida.escala = escala;
     else delete datosPartida.partida.escala;
     datosPartida.guardar();
@@ -818,8 +828,11 @@ export async function abrirPuerto(
   selector.addEventListener(
     'change',
     () => {
-      if (selector.value !== '') visitar(Number(selector.value));
+      const valor = selector.value;
       selector.value = '';
+      if (valor === '') return;
+      accion.focus({ preventScroll: true });
+      visitar(Number(valor));
     },
     opts,
   );
@@ -908,6 +921,10 @@ export async function abrirPuerto(
             : textoLugares;
     if (dialogo.length && document.activeElement === selector) accion.focus();
     selector.disabled = !!dialogo.length;
+    if (sendero) {
+      sendero.hidden = !!dialogo.length;
+      actualizarSendero();
+    }
     if (enBocadillo) medirBocadillo();
     if (tramo) {
       pistaTramo.textContent = tramo.objetivo();
@@ -974,6 +991,19 @@ export async function abrirPuerto(
         case 'accion':
           interactuar();
           break;
+        case 'sendero': {
+          if (!sendero || dialogo.length) break;
+          accion.focus({ preventScroll: true });
+          if (ruta.length) {
+            ruta = [];
+            alLlegar = undefined;
+          } else {
+            const destino = haciaPuntas() ? GOLFO.hotel : GOLFO.maceta;
+            visitar(lugares.findIndex(l => l.nombre === destino));
+          }
+          actualizarSendero();
+          break;
+        }
         case 'mapa':
           salir();
           break;
@@ -1205,9 +1235,13 @@ export async function abrirPuerto(
   window.addEventListener(
     'keydown',
     (e) => {
-      if (e.target === selector || escaparate || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
+      if (e.target === selector || escaparate || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();
+      if (ruta.length && ['KeyA', 'KeyD', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) {
+        ruta = [];
+        alLlegar = undefined;
+      }
       teclas.add(e.code);
       if (!e.repeat && e.code === 'KeyE') {
         if (!dialogo.length && casaActual && conMesa() &&
