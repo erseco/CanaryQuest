@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ISLAS, RUTAS_BARCO, buscarTerminal, type Punto } from '../src/data/islas';
 import { destinosDesde } from '../src/sistemas/viajes';
+import { caminosDeIsla } from '../src/sistemas/RutaIsla';
 import geografia from '../src/data/geografia.json';
 
 const islasDe = (terminalId: string) => destinosDesde(terminalId).map((d) => d.isla);
@@ -95,18 +96,40 @@ function dentro(p: Punto, poligono: Punto[]): boolean {
 
 describe('terminales y zonas alcanzables a pie', () => {
   const mapas = import.meta.glob<string>('../public/assets/maps/islas/*.tmj', {
-    eager:true,query:'?raw',import:'default',
+    eager: true, query: '?raw', import: 'default',
   });
-  for(const isla of Object.values(ISLAS)){
-    it(isla.nombre,()=>{
-      const mapa=JSON.parse(mapas[`../public/assets/maps/islas/${isla.id}.tmj`]) as {
-        layers: Array<{name:string;objects:Array<{name:string;x:number;y:number;polygon:Punto[]}>}>
-      };
-      const poligono=mapa.layers.find(l=>l.name==='colisiones')!.objects[0].polygon;
-      const pois=mapa.layers.find(l=>l.name==='pois')!.objects;
-      expect(pois.map(p=>p.name).sort()).toEqual(['spawn',...Object.keys(geografia[isla.id])].sort());
-      for(const t of isla.terminales)expect(pois.some(p=>p.name===t.id)).toBe(true);
-      for(const p of pois)expect(dentro(p,poligono),p.name).toBe(true);
+  for (const isla of Object.values(ISLAS)) {
+    const mapa = JSON.parse(mapas[`../public/assets/maps/islas/${isla.id}.tmj`]) as {
+      layers: Array<{ name: string; objects: Array<{ name: string; x: number; y: number; polygon: Punto[] }> }>;
+    };
+    const poligono = mapa.layers.find(l => l.name === 'colisiones')!.objects[0].polygon;
+    const pois = mapa.layers.find(l => l.name === 'pois')!.objects;
+    it(isla.nombre, () => {
+      expect(pois.map(p => p.name).sort()).toEqual(['spawn', ...Object.keys(geografia[isla.id])].sort());
+      for (const t of isla.terminales) expect(pois.some(p => p.name === t.id)).toBe(true);
+      for (const p of pois) expect(dentro(p, poligono), p.name).toBe(true);
+    });
+
+    it(isla.nombre + ' permite caminar entre las marcas sin pisar el agua', () => {
+      const ruta = caminosDeIsla(poligono);
+      const lugares = pois.filter(p => p.name !== 'spawn');
+      for (const desde of lugares) for (const hasta of lugares) {
+        if (desde === hasta) continue;
+        const camino = ruta(desde, hasta);
+        const tramo = desde.name + ' → ' + hasta.name;
+        expect(camino.at(-1), tramo).toEqual(hasta);
+        if (desde.name === 'eh-aeropuerto' && hasta.name === 'el-tamaduste')
+          expect(camino.length).toBeGreaterThan(1);
+        let a: Punto = desde;
+        for (const b of camino) {
+          const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 3);
+          for (let i = 1; i <= n; i++) {
+            const x = a.x + (b.x - a.x) * i / n, y = a.y + (b.y - a.y) * i / n;
+            if (!dentro({ x, y }, poligono)) throw Error(tramo + ' sale de tierra en ' + x + ', ' + y);
+          }
+          a = b;
+        }
+      }
     });
   }
 });

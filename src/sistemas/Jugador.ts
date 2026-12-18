@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { Punto } from '../data/islas';
 
 export const VELOCIDAD = 120;
 
@@ -11,7 +12,8 @@ export const VELOCIDAD = 120;
 export class Jugador extends Phaser.Physics.Arcade.Sprite {
   private cursors: Phaser.Types.Input.Keyboard.CursorKeys;
   private teclas: Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
-  private objetivo: Phaser.Math.Vector2 | null = null;
+  private objetivo: Punto | null = null;
+  private pasos: Punto[] = [];
   private puedeEstar: (x: number, y: number) => boolean;
   /** Dirección virtual del pad táctil (-1..1 en cada eje). */
   public padTactil = new Phaser.Math.Vector2(0, 0);
@@ -39,10 +41,23 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
 
   irA(x: number, y: number): void {
     if (this.bloqueado) return;
-    this.objetivo = new Phaser.Math.Vector2(x, y);
+    this.pasos.length = 0;
+    this.objetivo = { x, y };
+  }
+
+  /** Solo al tocar un marcador de la isla. Un toque libre sigue apuntando al suelo. */
+  seguirRuta(ruta: Punto[]): void {
+    if (this.bloqueado) return;
+    this.objetivo = null;
+    this.pasos = ruta.slice();
+  }
+
+  get ruta(): readonly Punto[] {
+    return this.pasos;
   }
 
   pararObjetivo(): void {
+    this.pasos.length = 0;
     this.objetivo = null;
   }
 
@@ -64,20 +79,25 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     dx = Phaser.Math.Clamp(dx, -1, 1);
     dy = Phaser.Math.Clamp(dy, -1, 1);
 
+    // Arcade ya ha avanzado el cuerpo cuando se ejecuta Scene.update.
+    // El sprite recibe esa posición en postUpdate. Usar los pies actuales
+    // evita pasar de largo en el último fotograma junto a un acantilado.
+    const x = this.pasos.length ? this.body!.center.x : this.x;
+    const y = this.pasos.length ? this.body!.bottom : this.y;
+    let restante = 0;
     if (dx !== 0 || dy !== 0) {
-      this.objetivo = null; // el teclado/pad manda
-    } else if (this.objetivo !== null) {
-      const distancia = Phaser.Math.Distance.Between(
-        this.x,
-        this.y,
-        this.objetivo.x,
-        this.objetivo.y,
-      );
-      if (distancia < 6) {
-        this.objetivo = null;
-      } else {
-        dx = (this.objetivo.x - this.x) / distancia;
-        dy = (this.objetivo.y - this.y) / distancia;
+      this.pararObjetivo(); // el teclado/pad manda
+    } else {
+      while (this.pasos.length || this.objetivo) {
+        const meta = this.pasos[0] ?? this.objetivo!;
+        restante = Math.hypot(meta.x - x, meta.y - y);
+        if (restante >= (this.pasos.length ? 3 : 6)) {
+          dx = (meta.x - x) / restante;
+          dy = (meta.y - y) / restante;
+          break;
+        }
+        if (this.pasos.length) this.pasos.shift();
+        else this.objetivo = null;
       }
     }
 
@@ -88,16 +108,28 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     const paso = (VELOCIDAD * delta) / 1000;
     let vx = vector.x;
     let vy = vector.y;
-    if (vx !== 0 && !this.puedeEstar(this.x + vx * paso * 3, this.y)) {
-      vx = 0;
-      if (this.objetivo) this.objetivo = null;
-    }
-    if (vy !== 0 && !this.puedeEstar(this.x, this.y + vy * paso * 3)) {
-      vy = 0;
-      if (this.objetivo) this.objetivo = null;
+    let velocidad = VELOCIDAD;
+    if (this.pasos.length) {
+      // Cerca de un muelle, anticipar por ejes hasta más allá de la meta
+      // puede parar al viajero a mitad de camino aunque el segmento sea válido.
+      const avance = Math.min(restante, paso * 3);
+      if (!this.puedeEstar(x + vx * avance, y + vy * avance)) {
+        this.pararObjetivo();
+        vx = vy = 0;
+      }
+      velocidad = Math.min(velocidad, restante * 14);
+    } else {
+      if (vx !== 0 && !this.puedeEstar(this.x + vx * paso * 3, this.y)) {
+        vx = 0;
+        this.objetivo = null;
+      }
+      if (vy !== 0 && !this.puedeEstar(this.x, this.y + vy * paso * 3)) {
+        vy = 0;
+        this.objetivo = null;
+      }
     }
 
-    this.setVelocity(vx * VELOCIDAD, vy * VELOCIDAD);
+    this.setVelocity(vx * velocidad, vy * velocidad);
 
     if (vx !== 0 || vy !== 0) {
       if (Math.abs(vx) >= Math.abs(vy)) {

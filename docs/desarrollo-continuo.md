@@ -81,6 +81,11 @@
 
 ## Navegación, costa y comprobaciones
 
+- En el mapa, tocar un nombre o su marca traza una ruta de puntos por tierra.
+  El aviso y E permiten parar y, al llegar, entrar. Se comprobaron los 502
+  pares de marcas a cuatro ritmos y otras 7.408 salidas próximas a las marcas
+  con Phaser. El cuerpo de Arcade sitúa los pies antes de sincronizar el sprite.
+  Así se evita pasar de largo en el último fotograma junto al agua.
 - La carta de las islas y Lugares comparten relieve, selector y escalas.
   Se probaron las 39 entradas en siete tamaños, el acceso desde la portada,
   las flechas, la vuelta a la posición del mapa 2D y la partida guardada
@@ -115,7 +120,7 @@
 
 ## Prioridades
 
-- Bordear la costa entre el aeropuerto y El Tamaduste al tocar el mapa.
+- Hacer distinguibles las marcas cercanas y los controles en pantallas pequeñas.
   Entrar en la casa de las mudadas y conducir un camión de lata.
   Abrir el interior marinero del Hotel Puntagrande.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

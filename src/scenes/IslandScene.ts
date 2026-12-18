@@ -4,6 +4,7 @@ import Phaser from 'phaser';
 import { CARTA } from '../data/dialogos';
 import { ISLAS, buscarTerminal, type IslaId } from '../data/islas';
 import { Jugador } from '../sistemas/Jugador';
+import { caminosDeIsla } from '../sistemas/RutaIsla';
 import { Musica } from '../sistemas/Musica';
 import { puebloDeTerminal } from '../puerto/paseo';
 
@@ -33,6 +34,8 @@ export class IslandScene extends Phaser.Scene {
   private saliendo = false;
   private localizador!: Phaser.GameObjects.Arc;
   private miniatura!: Phaser.GameObjects.Image;
+  private camino!: Phaser.GameObjects.Graphics;
+  private anterior?: { x: number; y: number; pasos: number };
 
   constructor() {
     super('Island');
@@ -65,6 +68,19 @@ export class IslandScene extends Phaser.Scene {
     );
 
     this.jugador.setDepth(12);
+    const ruta = caminosDeIsla(this.andable.points);
+    this.camino = this.add.graphics().setDepth(4);
+    this.anterior = undefined;
+    const ir = (poi: Poi) => {
+      if (this.saliendo || this.jugador.bloqueado) return;
+      this.jugador.seguirRuta(ruta(this.jugador, poi));
+      this.anterior = undefined;
+      if (this.jugador.ruta.length) {
+        this.poiCercano = null;
+        this.aviso.setText(CARTA.rumbo(buscarTerminal(poi.nombre)?.terminal.nombre ?? this.nombrePoi(poi))).setVisible(true)
+          .setInteractive({ cursor: CURSOR.usar });
+      }
+    };
     for (const poi of this.pois) {
       if (poi.tipo === 'spawn') continue;
       const terminal = buscarTerminal(poi.nombre)?.terminal;
@@ -76,15 +92,13 @@ export class IslandScene extends Phaser.Scene {
           ? '▲'
           : '★';
       const y = poi.y - 14;
-      this.add.circle(poi.x, y, 12, 0x18494b).setStrokeStyle(2, 0xf3d490).setDepth(5);
+      this.add.circle(poi.x, y, 12, 0x18494b).setStrokeStyle(2, 0xf3d490).setDepth(5)
+        .setInteractive({ cursor: CURSOR.usar }).on('pointerdown', () => ir(poi));
       this.add
         .text(poi.x, y, icono, { fontFamily: 'Arial', fontSize: '15px', color: '#fbebbd' })
         .setOrigin(0.5)
         .setDepth(6);
-      const nombre =
-        terminal?.nombre.replace(/^Puerto de |^Aeropuerto de /, '') ??
-        isla.zonas?.find((z) => z.mapa === poi.nombre)?.etiqueta ??
-        CARTA.lugares[poi.nombre];
+      const nombre = this.nombrePoi(poi);
       if (nombre)
         this.add
           .text(poi.x, y - 16, nombre, {
@@ -95,7 +109,9 @@ export class IslandScene extends Phaser.Scene {
             strokeThickness: 4,
           })
           .setOrigin(0.5, 1)
-          .setDepth(5);
+          .setDepth(5)
+          .setInteractive({ cursor: CURSOR.usar })
+          .on('pointerdown', () => ir(poi));
     }
 
     this.cameras.main.setBounds(0, 0, fondo.width, fondo.height);
@@ -108,7 +124,16 @@ export class IslandScene extends Phaser.Scene {
       (pointer: Phaser.Input.Pointer, objetos: Phaser.GameObjects.GameObject[]) => {
         if (objetos.length) return;
         const mundo = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
-        this.jugador.irA(mundo.x, mundo.y);
+        // Incluir el pie de la marca y el margen que cubre un dedo.
+        let cerca: Poi | undefined;
+        let radio = 17;
+        for (const p of this.pois) {
+          if (p.tipo === 'spawn') continue;
+          const d = Math.hypot(p.x - mundo.x, Math.max(0, Math.abs(p.y - 7 - mundo.y) - 7));
+          if (d < radio) { cerca = p; radio = d; }
+        }
+        if (cerca) ir(cerca);
+        else this.jugador.irA(mundo.x, mundo.y);
       },
     );
 
@@ -123,7 +148,8 @@ export class IslandScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(100)
-      .setVisible(false);
+      .setVisible(false)
+      .on('pointerdown', () => this.activarPoi());
 
     this.input.keyboard?.on('keydown-E', () => this.activarPoi());
     this.input.keyboard?.on('keydown-ENTER', () => this.activarPoi());
@@ -215,11 +241,14 @@ export class IslandScene extends Phaser.Scene {
     const pad = (this.registry.get('pad') as { x: number; y: number }) ?? { x: 0, y: 0 };
     this.jugador.padTactil.set(pad.x, pad.y);
     this.jugador.actualizar(delta);
+    this.pintarCamino();
 
     this.localizador.setPosition(
       this.miniatura.x + (this.jugador.x / this.miniatura.width - 0.5) * this.miniatura.displayWidth,
       this.miniatura.y + (this.jugador.y / this.miniatura.height - 0.5) * this.miniatura.displayHeight,
     );
+    // Durante el trayecto, E detiene la marcha aunque pasemos junto a otra marca.
+    if (this.jugador.ruta.length) return;
     // Detectar POI cercano
     let cercano: Poi | null = null;
     let radio = RADIO_POI;
@@ -231,30 +260,59 @@ export class IslandScene extends Phaser.Scene {
         radio = distancia;
       }
     }
-    if (cercano !== this.poiCercano) {
+    if (cercano !== this.poiCercano || (cercano === null && this.aviso.visible)) {
       this.poiCercano = cercano;
       if (cercano === null) {
-        this.aviso.setVisible(false);
+        this.aviso.setVisible(false).disableInteractive();
       } else {
         this.aviso
           .setText(this.etiquetaPoi(cercano) + (cercano.tipo === 'paisaje' ? '' : CARTA.activar))
           .setVisible(true);
-        this.aviso.removeAllListeners('pointerdown');
-        this.aviso.disableInteractive();
-        if (cercano.tipo !== 'paisaje')
-          this.aviso.setInteractive({ cursor: CURSOR.usar }).on('pointerdown', () => this.activarPoi());
+        if (cercano.tipo === 'paisaje') this.aviso.disableInteractive();
+        else this.aviso.setInteractive({ cursor: CURSOR.usar });
       }
     }
   }
 
+  /** Las migas desaparecen a los pies del viajero. Pulsar el aviso o E
+   * sigue siendo necesario para entrar aunque se llegue caminando. */
+  private pintarCamino() {
+    const { x, y, ruta } = this.jugador;
+    const ultimo = this.anterior;
+    if (ultimo && ultimo.pasos === ruta.length && (!ruta.length || Math.hypot(x - ultimo.x, y - ultimo.y) < 7)) return;
+    this.anterior = { x, y, pasos: ruta.length };
+    this.camino.clear();
+    let a = x, b = y;
+    for (const punto of ruta) {
+      const dx = punto.x - a, dy = punto.y - b;
+      const d = Math.hypot(dx, dy);
+      for (let t = d - 2; t > 6; t -= 13) {
+        const u = a + t * dx / d, v = b + t * dy / d;
+        this.camino.fillStyle(0x13353c, 0.8).fillCircle(u, v, 3.65);
+        this.camino.fillStyle(0xffeaaa).fillCircle(u, v - 0.28, 2.26);
+      }
+      a = punto.x;
+      b = punto.y;
+    }
+  }
+
+  private nombrePoi(poi: Poi): string {
+    return buscarTerminal(poi.nombre)?.terminal.nombre.replace(/^Puerto de |^Aeropuerto de /, '')
+      ?? ISLAS[this.islaId].zonas?.find(z => z.mapa === poi.nombre)?.etiqueta
+      ?? CARTA.lugares[poi.nombre] ?? poi.nombre;
+  }
+
   private etiquetaPoi(poi: Poi): string {
-    const zona = ISLAS[this.islaId].zonas?.find((z) => z.mapa === poi.nombre);
     const terminal = buscarTerminal(poi.nombre)?.terminal;
     if (terminal) return `${terminal.nombre} (${terminal.tipo === 'puerto' ? 'ferry' : 'Binter'})`;
-    return CARTA.lugares[poi.nombre] ?? zona?.etiqueta ?? poi.nombre;
+    return this.nombrePoi(poi);
   }
 
   private activarPoi(): void {
+    if (this.jugador.ruta.length) {
+      this.jugador.pararObjetivo();
+      return;
+    }
     if (this.poiCercano === null || this.saliendo) return;
     const poi = this.poiCercano;
     const pueblo = puebloDeTerminal(poi.nombre);
