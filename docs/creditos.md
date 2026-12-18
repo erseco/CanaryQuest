@@ -1259,3 +1259,7 @@ espada del mando son dibujos originales del juego (GPL-3.0).
 
 El medallón, el alfiler de la carta y su animación son propios (GPL-3.0).
 El fondo reutiliza el relieve de cada isla y el punto de su mapa Tiled.
+
+La rosa de los vientos, las flechas y el altavoz de la portada se
+dibujaron para el juego en SVG (GPL-3.0). Cada panorama muestra el
+escenario de la visita, con su propia cámara y la luz de la maqueta.

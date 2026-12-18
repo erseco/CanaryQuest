@@ -207,6 +207,10 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
+- La portada deja recorrer 19 paisajes y visitar el que está a la vista.
+  Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
+  en las 19, el encuadre en siete tamaños y el descarte de respuestas
+  tardías. Si falla una textura sigue activa la visita que se está viendo.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
@@ -215,6 +219,6 @@
 
 ## Prioridades
 
-- Revisar la presentación de las visitas en la portada y el faro de Orchilla.
+- Revisar la costa de Orchilla y la llegada al faro.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

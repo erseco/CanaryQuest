@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { Panorama } from '../data/panoramas';
 import type { Plano, Rincon } from '../data/pueblos';
 
 export const DISTANCIA_INICIAL = 25.5;
@@ -244,4 +245,32 @@ export function mirarDetalle(
   const frente = Math.cos(angulo);
   const foco = frente * (frente < 0 ? 0.467 : 0.761);
   camara.lookAt(x - 0.128 * foco, y - 0.09 / zoom, z + foco);
+}
+
+/** El menú queda a la izquierda en horizontal. En vertical la portada
+ * reserva el hueco entre el título y los mandos. Descentrar el frustum
+ * conserva la fuga de las fachadas mientras cambia la ventana. */
+export function marcoPanorama(camara: T.PerspectiveCamera, ancho: number, alto: number) {
+  const horizontal = ancho / alto >= 1.16;
+  // Con menos de 760 px de alto el menú ocupa una proporción mayor.
+  const margen = horizontal ? 0.055 : 0.123 - 0.04 * T.MathUtils.smoothstep(alto, 568, 760);
+  camara.zoom = 1;
+  camara.setViewOffset(ancho, alto, horizontal ? -0.194 * ancho : 0,
+    alto * margen, ancho, alto);
+}
+
+export function mirarPanorama(
+  camara: T.PerspectiveCamera, centro: T.Vector3, plano: Panorama, t: number,
+) {
+  const { foco, giro, distancia, picado, arco = 0.242 } = plano;
+  centro.set(...foco);
+  const angulo = giro + arco * Math.sin(t * 0.129);
+  const d = distancia * (1 + 0.38 * (1 - T.MathUtils.smoothstep(camara.aspect, 0.45, 0.91)));
+  const radio = d * Math.cos(picado);
+  camara.position.set(
+    centro.x + radio * Math.sin(angulo),
+    centro.y + d * Math.sin(picado),
+    centro.z + radio * Math.cos(angulo),
+  );
+  camara.lookAt(centro);
 }

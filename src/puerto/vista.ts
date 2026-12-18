@@ -6,7 +6,8 @@ import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta, trazados } from './maqueta';
 import { crearFauna } from './fauna';
-import { DISTANCIA_INICIAL, mirarDetalle, seguirPaseo } from './encuadre';
+import type { Panorama } from '../data/panoramas';
+import { DISTANCIA_INICIAL, marcoPanorama, mirarDetalle, mirarPanorama, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
 import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
@@ -91,7 +92,7 @@ export async function abrirPuerto(
   /** Eventos de misión de los rincones: hablar con el personaje que espera en uno, o llegar a él. */
   avisar?: (evento: 'npc-hablar' | 'llegar', datos: { npc: string } | { poi: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
-  escaparate = false,
+  escaparate: Panorama | false = false,
   datosPartida?: {
     partida: Partida;
     guardar: () => void;
@@ -434,9 +435,9 @@ export async function abrirPuerto(
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let angulo = litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : -0.36,
-    distancia = escaparate ? 40 : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : DISTANCIA_INICIAL,
-    luz = 0,
-    destinoLuz = 0,
+    distancia = pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : DISTANCIA_INICIAL,
+    luz = escaparate && escaparate.noche ? 1 : 0,
+    destinoLuz = luz,
     animacion = 0,
     previo = performance.now(),
     tiempo = 0;
@@ -1651,6 +1652,7 @@ export async function abrirPuerto(
     margenInferiorBocadillo = pie.offsetTop - 12;
   }
   function encuadrar() {
+    if (escaparate) return marcoPanorama(camara, Math.max(1, ancho), Math.max(1, alto));
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
@@ -1718,7 +1720,6 @@ export async function abrirPuerto(
       }
     }
     const reducir = movimientoReducido.matches;
-    if (escaparate && !reducir) angulo += dt * 0.05;
     const antes = cercano(),
       pos = jugador.position;
     let dx = 0,
@@ -1852,7 +1853,8 @@ export async function abrirPuerto(
       } else angulo = T.MathUtils.damp(angulo, giroRincon, 2.6, dt);
       if (Math.abs(giroRincon - angulo) < 0.005) giroRincon = undefined;
     }
-    if (detalle) mirarDetalle(camara, detalle, angulo, distancia);
+    if (escaparate) mirarPanorama(camara, centro, escaparate, reducir ? 0 : tiempo);
+    else if (detalle) mirarDetalle(camara, detalle, angulo, distancia);
     else if (casaActual) {
       angulo = T.MathUtils.clamp(angulo, -0.72, 0.72);
       const radio = distancia * 0.39;
@@ -1882,7 +1884,7 @@ export async function abrirPuerto(
     despejar(escaparate || casaActual || lance || detalle ? undefined : pos);
     if (!casaActual && rotulos.length) {
       camara.updateMatrixWorld();
-      for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, escaparate || !!lance || !!detalle);
+      for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, !!escaparate || !!lance || !!detalle);
     }
     // Un casco amarrado se mueve menos de dos centímetros en 0,2 s. En reposo,
     // basta una actualización conjunta para todos, incluso en los puertos grandes.

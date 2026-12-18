@@ -1,29 +1,15 @@
 import Phaser from 'phaser';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
-import { PUEBLOS, type Pueblo } from '../data/pueblos';
+import { PUEBLOS } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
-import { GUARDADO, PORTADA as t } from '../data/dialogos';
+import { GUARDADO, LUGARES, PORTADA as t } from '../data/dialogos';
 import { Musica } from '../sistemas/Musica';
 import { iniciarOrquestador } from '../sistemas/Orquestador';
-import { LUGARES } from '../data/dialogos';
 import { abrirLugares } from '../lugares';
+import { irA } from '../sistemas/saltar';
+import { escaparate } from './escaparate';
+import { rosa, altavoz } from './rosa';
 import './portada.css';
-
-/** Lugares que lucen de fondo en la portada: cada visita, uno al azar. */
-const ESCAPARATE: Pueblo[] = [
-  'mogan',
-  'agaete',
-  'las-canteras',
-  'playa-blanca',
-  'dunas',
-  'la-laguna',
-  'garajonay',
-  'roque-de-los-muchachos',
-  'las-teresitas',
-  'san-sebastian',
-  'la-restinga',
-  'loro-parque',
-];
 
 /** El nombre de la escala coincide con el lugar de reanudación. */
 function ultimaVisita(p: Partida) {
@@ -53,26 +39,28 @@ export class TitleScene extends Phaser.Scene {
 
     const guardada = SaveManager.cargar();
     const opciones = guardada ? [t.continuar, t.nueva] : [t.nueva];
-    const pueblo = ESCAPARATE[Math.floor(Math.random() * ESCAPARATE.length)];
-    const lugar = PUEBLOS[pueblo];
 
     const portada = document.createElement('section');
     portada.className = 'portada';
     portada.innerHTML = `<div class="portada-centro">
-        <p class="portada-islas">${t.islas(Object.keys(PUEBLOS).length)}</p>
-        <h1><span class="rosa" aria-hidden="true">✥</span>${t.marca}</h1>
-        <p class="portada-lema">${t.lema}</p>
-        <nav>${opciones.map((o, i) => `<button data-i="${i}" data-nueva="${o === t.nueva}">${o}</button>`).join('')}</nav>
-        <button class="portada-lugares">${LUGARES.ver} →</button>
+        <div class="portada-marca">
+          <p class="portada-islas">${rosa}<span>${t.islas(Object.keys(PUEBLOS).length)}</span></p>
+          <h1>${t.marca}</h1>
+          <p class="portada-lema">${t.lema}</p>
+        </div>
+        <div class="portada-juego">
+          <nav>${opciones.map((o, i) => `<button data-i="${i}" data-nueva="${o === t.nueva}">${o}</button>`).join('')}</nav>
+          <button class="portada-lugares">${LUGARES.ver} →</button>
+        </div>
       </div>
       <footer>
-        <p class="portada-lugar" hidden>${t.desde}: <b>${lugar.nombre}</b> · ${lugar.municipio} · ${ISLAS[lugar.isla].nombre}</p>
         <p class="portada-controles">${t.controles}</p>
-        <button class="portada-sonido" aria-pressed="false"></button>
-      </footer>`;
+        <div class="portada-lugar" role="group" hidden></div>
+      </footer>
+      <button class="portada-sonido" aria-pressed="false">${altavoz}</button>`;
     document.body.append(portada);
     document.getElementById('carga')?.classList.add('fuera');
-    setTimeout(() => document.getElementById('carga')?.remove(), 600);
+    window.setTimeout(() => document.getElementById('carga')?.remove(), 600);
 
     this.botones = [...portada.querySelectorAll<HTMLButtonElement>('nav button')];
     if (guardada) {
@@ -92,7 +80,6 @@ export class TitleScene extends Phaser.Scene {
     const sonido = portada.querySelector<HTMLButtonElement>('.portada-sonido')!;
     const pintarSonido = () => {
       const mudo = this.game.sound.mute;
-      sonido.textContent = mudo ? '🔇' : '🔊';
       sonido.setAttribute('aria-label', mudo ? t.sonido : t.silencio);
       sonido.setAttribute('aria-pressed', String(mudo));
     };
@@ -125,30 +112,23 @@ export class TitleScene extends Phaser.Scene {
       if (e.repeat || ocupado()) e.preventDefault();
     });
 
-    // El lugar 3D de fondo, sin interfaz, con la cámara girando despacio.
-    const fondo3d = new AbortController();
-    let vista: { destruir(): void } | undefined;
-    const nada = () => {};
-    void import('../puerto/vista')
-      .then(m => fondo3d.signal.aborted ? undefined :
-        m.abrirPuerto(nada, nada, () => '', pueblo, nada, undefined, undefined, undefined, true, undefined, fondo3d.signal))
-      .then((v) => {
-        if (!v) return;
-        if (fondo3d.signal.aborted) return v.destruir();
-        vista = v;
-        portada.querySelector<HTMLElement>('.portada-lugar')!.hidden = false;
-      })
-      .catch(error => {
-        if (!fondo3d.signal.aborted) console.warn('Portada sin fondo 3D', error);
-      });
-
+    const paisajes = escaparate(portada.querySelector<HTMLElement>('.portada-lugar')!, ({ pueblo, escala }) => {
+      if (ocupado()) return;
+      this.eligiendo = true;
+      irA('Puerto', { pueblo, escala });
+    });
+    this.input.keyboard?.on('keydown-LEFT', (e: KeyboardEvent) => {
+      if (!ocupado() && !e?.altKey && !e?.metaKey) paisajes.pasar(-1);
+    });
+    this.input.keyboard?.on('keydown-RIGHT', (e: KeyboardEvent) => {
+      if (!ocupado() && !e?.altKey && !e?.metaKey) paisajes.pasar(1);
+    });
     this.events.once('shutdown', () => {
-      fondo3d.abort();
+      paisajes.cerrar();
       this.confirmacion?.close();
       this.confirmacion?.remove();
       this.confirmacion = undefined;
       carta?.close();
-      vista?.destruir();
       portada.remove();
     });
   }
