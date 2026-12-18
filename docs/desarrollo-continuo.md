@@ -64,6 +64,8 @@
 - El agua de 23 lugares sigue los contornos de la costa y los cascos.
   El mapa de 512 KiB se libera al salir. En Agaete en reposo la actualización
   de sombras pasó de 415 a 47 veces en 600 fotogramas simulados.
+  El mar abierto toma su color del punto de unión con la pintura del
+  horizonte. Se compararon 828 muestras del día a la noche en las 23 costas.
 - Simulaciones con Phaser y Three.js en memoria. Se recorrieron 38 lugares,
   las 84 casas anteriores al taller, 1.206 rutas a cuatro ritmos, 804 rutas
   de cámara en cuatro formatos y los encargos desde la portada hasta el til.
@@ -76,8 +78,7 @@
 
 ## Prioridades
 
-- Revisar la unión entre el mar y el horizonte en las vistas abiertas,
-  el coste de las rutas y la ermita de Las Puntas.
+- Reducir el coste de las rutas y revisar la ermita de Las Puntas.
 - Afinar el paseo alto de La Caleta, la avenida y los pantalanes de La
   Restinga. Preparar una inmersión de observación. Contrastar El Tamaduste.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar

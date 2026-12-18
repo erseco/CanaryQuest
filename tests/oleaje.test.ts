@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as T from 'three';
 import { playaMogan } from '../src/puerto/sitios/mogan';
 import { alturaPaseo, transitable } from '../src/puerto/paseo';
+import { ALTO_MAR, perfilMarino, pintarOceano } from '../src/puerto/horizonte';
 import { huellaCosta, mecerBarcos, NIVEL_MAR } from '../src/puerto/oleaje';
 
 describe('Oleaje de los puertos', () => {
@@ -112,4 +113,24 @@ it('mantiene la espuma en los dos extremos de El Golfo sin ampliar la textura', 
   mapa.dispose();
   piedra.dispose();
   m.dispose();
+});
+
+it('funde el oleaje con el tono del lienzo a la altura del agua en cada costa', () => {
+  const paradas: [number, string][] = [];
+  pintarOceano({
+    canvas: { height: 256, width: 256 },
+    createLinearGradient: () => ({ addColorStop: (y: number, color: string) => paradas.push([y, color]) }),
+    fillRect() {},
+  } as unknown as CanvasRenderingContext2D);
+  for (const [altura, escala] of [[15, 1], [24, 1.6], [20.2, 1.6], [22, 1.6], [4, 1.6]]) {
+    const { centro, azul, radio } = perfilMarino(altura, escala, NIVEL_MAR);
+    const y = 0.5 + (centro - NIVEL_MAR) / (escala * ALTO_MAR);
+    const i = paradas.findIndex(([fila]) => fila > y);
+    const [y0, a] = paradas[i - 1], [y1, b] = paradas[i];
+    const c = new T.Color(a).convertLinearToSRGB();
+    c.lerp(new T.Color(b).convertLinearToSRGB(), (y - y0) / (y1 - y0));
+    expect(c.b).toBeGreaterThan(c.r);
+    expect(azul.getHex()).toBe(c.convertSRGBToLinear().getHex());
+    expect(radio).toBeLessThan(50 * escala);
+  }
 });

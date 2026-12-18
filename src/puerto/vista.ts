@@ -4,7 +4,7 @@ import { cargarRecursos } from './recursos';
 import { horizonteGolfo } from './sitios/escarpe';
 import { horizonteRestinga } from './sitios/malpaisRestinga';
 import { horizonteMogan } from './sitios/mogan';
-import { horizonteOceano } from './horizonte';
+import { ALTO_MAR, RADIO_MAR, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
 import { DISTANCIA_INICIAL, seguirPaseo } from './encuadre';
@@ -196,15 +196,16 @@ export async function abrirPuerto(
   if (litoral) exterior.add(fondo);
   fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
+  const lineaMar = perfilMarino(horizonte.position.y, horizonte.scale.y, NIVEL_MAR);
   if (medioMar) {
     // Se solapa un poco con la pintura y se funde en los extremos, como una punta que se pierde en la bruma.
     const solape = 0.35;
     const mar = new T.Mesh(
-      new T.CylinderGeometry(49.6, 49.6, 44, 64, 1, true, haciaMar - medioMar - solape, (medioMar + solape) * 2),
+      new T.CylinderGeometry(RADIO_MAR, RADIO_MAR, ALTO_MAR, 64, 1, true, haciaMar - medioMar - solape, (medioMar + solape) * 2),
       oceano,
     );
     mar.scale.copy(horizonte.scale);
-    mar.position.copy(horizonte.position);
+    mar.position.y = lineaMar.centro;
     fondo.add(mar);
   }
   // Estrellas y Vía Láctea sobre el mar de nubes, delante del fondo pintado: salen con la noche.
@@ -272,6 +273,8 @@ export async function abrirPuerto(
       huella: { value: null },
       anchoCosta: { value: anchoCosta },
       centroCosta: { value: 0 },
+      radioMar: { value: lineaMar.radio },
+      azulDistante: { value: lineaMar.azul.clone() },
       textureMatrix: { value: null },
       tiempo: { value: 0 },
       oscuridad: { value: 0 },
@@ -1392,6 +1395,7 @@ export async function abrirPuerto(
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
+    aguaMaterial.uniforms.azulDistante.value.copy(lineaMar.azul).multiply(oceano.color);
     if (estrellas) estrellas.opacity = luz;
     for (const farol of luces) farol.intensity = luz * 11;
     cristal.emissiveIntensity = 0.2 + luz * 2.2;

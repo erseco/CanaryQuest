@@ -111,7 +111,8 @@ export const colorAgua = `
   uniform sampler2D tDiffuse, huella;
   uniform float tiempo, oscuridad, costaZ, anchoCosta;
   uniform vec2 orilla;
-  uniform float centroCosta;
+  uniform float centroCosta, radioMar;
+  uniform vec3 azulDistante;
   varying vec4 reflejado;
   varying vec3 pos;
   void main() {
@@ -121,22 +122,33 @@ export const colorAgua = `
     vec2 cercania = texture2D(huella, uvCosta + .5).rg * dentro;
     float arena = cercania.r, casco = cercania.g;
     float d = (1. - arena) * ${ALCANCE.toFixed(1)};
+    float radio = length(p - vec2(centroCosta, 0.)) / radioMar;
+    float lejos = smoothstep(.34, .985, radio);
     float agua = sin(p.y * 1.72 + p.x * .65 - tiempo * 1.35);
-    float a = sin(p.y * 5. + sin(p.x * 1.8 + tiempo * .5) * .6 - tiempo * .85);
+    float rafaga = sin(.227 * p.x + .26 * p.y + .28 * tiempo + .65 * agua);
+    float rizo = sin(.68 * p.x - .43 * p.y + tiempo * .31 + .43 * agua + 1.71 * rafaga);
+    float a = sin(p.y * 5. + sin(p.x * 1.8 + tiempo * .5) * .6 - tiempo * .85 + .59 * rizo);
     float b = sin(p.y * 8. + p.x * .4 + sin(p.x * 3. - tiempo * .33) - tiempo);
     float costa = exp(-max(0., p.y - costaZ) * .28) * smoothstep(orilla.x - 4., orilla.x, p.x)
       * (1. - smoothstep(orilla.y, orilla.y + 4., p.x));
     float bajo = .44 * costa + .3 * arena + .11 * sin(p.x * .4 + p.y * .32) + .045 * agua;
     vec3 c = mix(vec3(.012, .218, .324), vec3(.103, .658, .535), clamp(bajo + .09, 0., 1.));
     // Las bandas de sol quedan atrapadas en las zonas de poco fondo.
-    float sol = smoothstep(.865, .99, a) * smoothstep(.2, .92, b);
-    c += vec3(.145, .19, .145) * sol;
+    // Filtra las facetas de sol que ya ocupan menos de un píxel.
+    float filtro = 1. - smoothstep(.45, 1.8, fwidth(5. * p.y) + fwidth(3. * p.x));
+    float sol = smoothstep(.862, .997, a) * smoothstep(.08, .93, b) * filtro;
+    float viento = smoothstep(.53, .97, rizo) * smoothstep(.69, .99, agua) * (.66 + .34 * rafaga);
+    c += vec3(.21, .24, .198) * (sol * (.83 + .43 * rizo) + .37 * viento);
     c = mix(c, c * vec3(.12, .21, .38), oscuridad);
     // El reflejo se debilita al mirar de arriba y se quiebra con el oleaje.
-    vec2 onda = vec2(agua + a, .79 * b + a) * .0039;
+    vec2 onda = vec2(agua + a + .43 * rizo, .79 * b + a + .87 * rizo) * .005;
     vec3 espejo = texture2D(tDiffuse, clamp(reflejado.xy / reflejado.w + onda, .002, .998)).rgb;
     float picado = clamp(normalize(cameraPosition - pos).y, 0., 1.);
-    float brillo = .4 - .285 * picado + .22 * oscuridad;
+    // El mar abierto absorbe los tonos cálidos antes que las calas y los puertos.
+    float hondo = 1. - max(arena, casco);
+    float fondo = smoothstep(.16, .63, radio) * hondo;
+    espejo *= mix(vec3(1.), vec3(.39, .87, 1.), hondo * (1. - .82 * oscuridad));
+    float brillo = (.36 - .24 * picado + .22 * oscuridad) * (1. - .62 * fondo);
     c = mix(c, min(espejo, vec3(1.35)), brillo);
     c *= 1. - .32 * smoothstep(.77, 1., casco) - .18 * smoothstep(.8, 1., arena);
     // Resaca fragmentada junto a la piedra y ondas que salen de los cascos.
@@ -150,9 +162,12 @@ export const colorAgua = `
     c = mix(c, mix(vec3(.87, .97, .87), vec3(.18, .35, .39), oscuridad), min(.88, espuma));
     float luz = exp(-abs(abs(p.x) - 3.) * 2.) * exp(-abs(p.y - 4.) * .48);
     c += vec3(.8, .38, .08) * luz * smoothstep(.45, 1., a) * oscuridad;
-    float bruma = smoothstep(25., 90., length(p - vec2(centroCosta, 0.))) * (1. - max(arena, casco));
-    c = mix(c, mix(vec3(.49, .75, .74), vec3(.04, .08, .16), oscuridad), bruma);
+    // Antes del corte con el arco de cielo ya se ha alcanzado su color
+    // exacto. Los cascos lejanos conservan un poco de estela hasta allí.
+    float bruma = lejos * (1. - (1. - smoothstep(.81, .98, radio)) * max(arena, casco));
+    c = mix(c, azulDistante, bruma);
     gl_FragColor = vec4(c, 1.);
+    #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
 `;
