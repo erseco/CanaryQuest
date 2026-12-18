@@ -1,6 +1,10 @@
 import * as T from 'three';
 
 export const RADIO_MAR = 49.6, ALTO_MAR = 44;
+export const SEMIARCO_MAR = 1.45, SOLAPE_COSTA = 0.35;
+// El degradado debe acabar antes de que termine el lienzo de tierra.
+// Se reserva algo de margen por el distinto radio de los dos cilindros.
+export const FUNDIDO = 0.77 * SOLAPE_COSTA / (2 * (SEMIARCO_MAR + SOLAPE_COSTA));
 const LINEA = 0.771, CALADO = 0.88;
 // Mismos colores en el degradado del lienzo y en la unión con el plano de agua.
 const lejos = '#759fbc', cerca = '#386794';
@@ -38,8 +42,8 @@ export function horizonteOceano(): T.CanvasTexture {
   ctx.globalCompositeOperation = 'destination-in';
   const lados = ctx.createLinearGradient(0, 0, 256, 0);
   lados.addColorStop(0, 'rgba(0,0,0,0)');
-  lados.addColorStop(0.14, 'rgba(0,0,0,1)');
-  lados.addColorStop(0.86, 'rgba(0,0,0,1)');
+  lados.addColorStop(FUNDIDO, 'rgba(0,0,0,1)');
+  lados.addColorStop(1 - FUNDIDO, 'rgba(0,0,0,1)');
   lados.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = lados;
   ctx.fillRect(0, 0, 256, 256);

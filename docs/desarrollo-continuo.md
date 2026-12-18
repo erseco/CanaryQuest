@@ -132,7 +132,9 @@
   El mapa de 512 KiB se libera al salir. En Agaete en reposo la actualización
   de sombras pasó de 415 a 47 veces en 600 fotogramas simulados.
   El mar abierto toma su color del punto de unión con la pintura del
-  horizonte. Se compararon 828 muestras del día a la noche en las 23 costas.
+  horizonte. Se compararon 864 muestras del día a la noche en las 24 costas.
+  Se acortó el fundido para que siempre tenga tierra detrás y se probaron
+  89.280 direcciones. El fondo de El Golfo incluye estratos y bancales.
 - Simulaciones con Phaser y Three.js en memoria. Se recorrieron 38 lugares,
   las 84 casas anteriores al taller, 1.257 rutas a cuatro ritmos, 804 rutas
   de cámara en cuatro formatos y los encargos desde la portada hasta el til.

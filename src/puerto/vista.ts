@@ -6,7 +6,7 @@ import { horizonteGolfo } from './sitios/escarpe';
 import { horizonteTamaduste } from './sitios/tamaduste';
 import { horizonteRestinga } from './sitios/malpaisRestinga';
 import { horizonteMogan } from './sitios/mogan';
-import { ALTO_MAR, RADIO_MAR, perfilMarino, horizonteOceano } from './horizonte';
+import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta } from './maqueta';
 import { crearFauna } from './fauna';
 import { DISTANCIA_INICIAL, mirarDetalle, seguirPaseo } from './encuadre';
@@ -195,7 +195,7 @@ export async function abrirPuerto(
   const giroPintura = -0.82,
     haciaMar = plano.marAbierto ?? 0,
     // Medio arco de mar abierto, en radianes.
-    medioMar = plano.sinMar ? 0 : 1.45,
+    medioMar = plano.sinMar ? 0 : SEMIARCO_MAR,
     arcoTierra = Math.PI * 2 - medioMar * 2;
   const horizonte = new T.Mesh(
     new T.CylinderGeometry(50, 50, 44, 96, 1, true, haciaMar + medioMar - giroPintura, arcoTierra),
@@ -213,9 +213,9 @@ export async function abrirPuerto(
   const lineaMar = perfilMarino(horizonte.position.y, horizonte.scale.y, NIVEL_MAR);
   if (medioMar) {
     // Se solapa un poco con la pintura y se funde en los extremos, como una punta que se pierde en la bruma.
-    const solape = 0.35;
+    const arco = medioMar + SOLAPE_COSTA;
     const mar = new T.Mesh(
-      new T.CylinderGeometry(RADIO_MAR, RADIO_MAR, ALTO_MAR, 64, 1, true, haciaMar - medioMar - solape, (medioMar + solape) * 2),
+      new T.CylinderGeometry(RADIO_MAR, RADIO_MAR, ALTO_MAR, 64, 1, true, haciaMar - arco, arco * 2),
       oceano,
     );
     mar.scale.copy(horizonte.scale);

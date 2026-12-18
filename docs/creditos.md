@@ -912,6 +912,9 @@ El exterior de piedra del Hotel Puntagrande, las escotillas, el rótulo, el
 muelle, las letras, los roques y la panorámica del escarpe son modelos y
 texturas originales de CanaryQuest (GPL-3.0). La escala y el trazado se
 adaptaron a la marcha. El pescante se representa en su época de uso.
+El cielo y la pared del valle se pintan con código al entrar. La niebla
+de cumbre, los barrancos y las fincas interpretan las vistas desde las
+dos puntas del sendero. La distribución del caserío es imaginaria.
 
 - [Decreto 170/2018, historia del embarcadero y del edificio](https://www.gobiernodecanarias.org/boc/2018/238/016.html)
   y [Punta Grande, Turismo de El Hierro](https://elhierro.travel/lugares-con-encanto/el-hierro/punta-grande/).

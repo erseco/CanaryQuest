@@ -88,41 +88,120 @@ export function armarGolfo(t: Taller) {
   return { altura, lava };
 }
 
-/** El escarpe de El Golfo se cierra en arco y una hilera de nubes
- * desborda la crestería. Los extremos enlazan con el océano. */
+/** El escarpe de El Golfo se cierra en arco sobre el valle. Fotografía
+ * y mapas sirven de referencia visual. El lienzo se pinta una vez, con
+ * la misma semilla desde Las Puntas y desde La Maceta. */
 export function horizonteGolfo() {
   const cielo = document.createElement('canvas');
   cielo.width = 1536;
   cielo.height = 448;
   const c = cielo.getContext('2d')!;
   pintarOceano(c);
-  const cima = (x: number) => 350 - 202 * Math.max(0, Math.sin(Math.PI * (x - 110) / 1320)) ** 0.48
-    + 7 * Math.sin(x / 47) + 3 * Math.sin(x / 12);
-  for (let x = 110; x < 1420; x += 16) {
-    const y = cima(x);
-    c.fillStyle = x % 48 === 14 ? '#847789' : '#817685';
+  let semilla = 1457;
+  const azar = () => (semilla = Math.imul(1664525, semilla) + 1013904223 >>> 0) / 4294967296;
+  const { sin, cos, max } = Math;
+  const cima = (x: number) => 347 - 206 * max(0, sin(Math.PI * (x - 81) / 1380)) ** 0.53
+    + 9 * sin(x / 54) + 5.8 * cos(x / 22) + 3 * sin(x * 0.18) + 1.53 * cos(x * 0.74);
+  const base = (x: number) => 342 - 52 * max(0, sin(Math.PI * (x - 110) / 1330)) ** 0.63
+    + 5.21 * cos(x / 32) + 2.45 * sin(x / 17);
+  function plano(tono: string, ...p: number[]) {
+    c.fillStyle = tono;
     c.beginPath();
-    c.moveTo(x, y);
-    c.lineTo(x + 16, cima(x + 16));
-    c.lineTo(x + 34, 366);
-    c.lineTo(x - 24, 366);
+    for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+    c.closePath();
     c.fill();
-    c.fillStyle = '#6e696c84';
-    c.beginPath();
-    c.moveTo(x, y);
-    c.lineTo(x - 6, (y + 388) / 2);
-    c.lineTo(x - 25, 352);
-    c.lineTo(x - 42, 352);
-    c.fill();
-    c.fillStyle = '#647b72';
-    c.fillRect(x, 311 + 7 * Math.sin(x * 0.06) + 0.1 * Math.abs(x - 725), 17, 51);
   }
-  c.fillStyle = '#fff6e2a8';
-  for (let i = 0; i < 29; i++) {
-    const x = 315 + 34 * i;
-    c.beginPath();
-    c.ellipse(x, cima(x) + 5 * Math.sin(i * 0.74), 39 + 9 * Math.sin(i), 14 + 7 * Math.sin(1.87 * i), 0, 0, 2 * Math.PI);
-    c.fill();
+  c.save();
+  c.beginPath();
+  c.moveTo(81, 347);
+  for (let i = 83; i < 1459; i += 3) c.lineTo(i, cima(i));
+  c.lineTo(1461, 347);
+  c.lineTo(1449, 349);
+  c.lineTo(1244, 385);
+  c.lineTo(305, 385);
+  c.lineTo(96, 349);
+  c.closePath();
+  c.clip();
+  const bruma = c.createLinearGradient(0, 123, 0, 363);
+  bruma.addColorStop(0, '#797c74');
+  bruma.addColorStop(0.42, '#857276');
+  bruma.addColorStop(0.78, '#977c76');
+  bruma.addColorStop(1, '#7f838b');
+  c.fillStyle = bruma;
+  c.fillRect(0, 87, cielo.width, 316);
+  // Estratos rojizos y gradas de roca. Los barrancos abren un abanico
+  // en la base de las paredes, con una cara a la sombra en cada arista.
+  for (let j = 0; j < 17; j++) {
+    const color = j % 3 === 1 ? '#c28a685e' : '#6a58603c';
+    const h = 132 + j * 11.84;
+    for (let x = 70; x < 1461; x += 68) {
+      const nivel = (u: number) => h + 14 * sin(u / 135 + 0.28 * j) + 2 * cos(u / 33);
+      plano(color, x, nivel(x), x + 68, nivel(x + 68), x + 68, nivel(x + 68) + azar() * 8, x, nivel(x) + 3);
+    }
+  }
+  for (let x = 99; x < 1455; x += 15 + azar() * 32) {
+    const y = cima(x) - 6, z = base(x) + 5 + 13 * sin(x / 37.5);
+    const u = x + sin(x * 0.32) * 11 + 31 * cos(x * 0.036) + 22 * cos(x * 0.0062);
+    const v = (u + x) * 0.5 + 13 * (azar() - 0.5), w = (y + z) / 2;
+    const luz = 15 + azar() * 24;
+    plano('#55476364', x, y, v, w, u, z, u - 53, z + 4, v - 21, w - 3, x - 13, y);
+    plano('#614d5d54', x - 6, y, v - 11, w + 9, u - 27, z, u - 8, z, v - 4, w);
+    plano('#e7c59245', x, y, x + luz, y, v + luz * 0.43, w + 5, u + luz, z, u, z, v, w);
+    const bosque = w + azar() * 7 - 17 * sin(x * 0.116);
+    plano('#778a5e78', x - luz, y - 9, x + luz, y - 15, v + 16, bosque - 11, v, bosque + 7, v - 4, bosque - 6, x - 13, y + 22);
+    for (let j = 0; j < 16; j++) {
+      const f = azar(), a = x + f * (u - x) + (azar() - 0.5) * 28, b = y + f * (z - y);
+      plano(j % 4 ? '#dccfa647' : '#543c4766', a, b, a + 1.5, b + azar() * 7, a + 5 + azar() * 8, b - 1.5);
+      if (f < 0.51) plano('#788056c5', a - 5, b - 12, a + 6, b - 6, a + 3, b, a - 6, b - 2);
+    }
+  }
+  // Piedemonte. Conos de derrubios, terrazas de cultivo y caseríos.
+  for (let x = 40; x < 1480; x += 12 + Math.round(azar() * 36)) {
+    const y = base(x) + 8 - azar() * 33;
+    plano('#756c69', x - 65, 400, x, y, x + 69, 400);
+    plano(x % 3 ? '#898563' : '#9d9067', x, y, x + 69, 400, x - 30 + azar() * 45, 400);
+  }
+  for (let j = 0; j < 9; j++) {
+    for (let x = 73 + azar() * 16; x < 1463; x += 14 + azar() * 12) {
+      const y = base(x) + 7 + j * 9 + azar() * 5;
+      const gris = ['#867469', '#807d58', '#7b815d', '#a28e67', '#a29d71'][Math.floor(azar() * 5)];
+      plano(gris, x, y, x + 23, y + 1, x + 26, y + 8, x - 3, y + 10);
+      c.fillStyle = '#65576789';
+      c.fillRect(x - 1, y + 8, 24, 1.3);
+      if (azar() < 0.61) {
+        c.fillStyle = '#565d48ae';
+        for (let i = 0; i < 7; i++) c.fillRect(x + i * 2.85, y + 6 - azar() * 1.67, 2.17, 1.3);
+      }
+      if (j === 1 && azar() > 0.68) {
+        for (let i = 0; i < 5; i++) {
+          const a = x + azar() * 28, b = y - azar() * 8;
+          c.fillStyle = i % 2 ? '#f5daa8' : '#fff1db';
+          c.fillRect(a, b, 4.3, 3.2);
+          c.fillStyle = '#b5694f';
+          c.fillRect(a, b - 1, 4.3, 1.4);
+        }
+      }
+    }
+  }
+  c.fillStyle = '#b7b6cc2f';
+  c.fillRect(0, 60, 1536, 355);
+  c.restore();
+  // Los alisios vierten jirones de nube sobre el borde de la cumbre.
+  for (let i = 0; i < 84; i++) {
+    const x = 235 + 12.57 * i;
+    const y = cima(x) - 5 + 13 * sin(x * 0.031) + azar() * 10;
+    if (sin(x / 73) < -0.78) continue;
+    const r = 15 + azar() * 37;
+    const tono = c.createRadialGradient(0, 0, 0.11, 0, 0, 1);
+    tono.addColorStop(0, i % 3 ? '#fffaeeaf' : '#dee9faaf');
+    tono.addColorStop(0.69, '#fff5e396');
+    tono.addColorStop(1, '#fff6e200');
+    c.save();
+    c.translate(x, y);
+    c.scale(r, r * (0.25 + 0.28 * azar()));
+    c.fillStyle = tono;
+    c.fillRect(-1, -1, 2, 2);
+    c.restore();
   }
   const mapa = new T.CanvasTexture(cielo);
   mapa.colorSpace = T.SRGBColorSpace;

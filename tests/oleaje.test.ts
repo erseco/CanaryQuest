@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as T from 'three';
 import { playaMogan } from '../src/puerto/sitios/mogan';
 import { alturaPaseo, transitable } from '../src/puerto/paseo';
-import { ALTO_MAR, perfilMarino, pintarOceano } from '../src/puerto/horizonte';
+import { ALTO_MAR, FUNDIDO, perfilMarino, pintarOceano, SEMIARCO_MAR, SOLAPE_COSTA } from '../src/puerto/horizonte';
 import { huellaCosta, mecerBarcos, NIVEL_MAR } from '../src/puerto/oleaje';
 
 describe('Oleaje de los puertos', () => {
@@ -113,6 +113,13 @@ it('mantiene la espuma en los dos extremos de El Golfo sin ampliar la textura', 
   mapa.dispose();
   piedra.dispose();
   m.dispose();
+});
+
+it('el cielo ya es opaco cuando se acaba la panorámica de tierra', () => {
+  const arco = 2 * (SEMIARCO_MAR + SOLAPE_COSTA);
+  // Margen para la interpolación de dos texeles en el ángulo de unión.
+  expect(FUNDIDO).toBeGreaterThan(0);
+  expect(arco * (FUNDIDO + 2 / 256)).toBeLessThan(SOLAPE_COSTA);
 });
 
 it('funde el oleaje con el tono del lienzo a la altura del agua en cada costa', () => {
