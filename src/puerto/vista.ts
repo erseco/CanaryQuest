@@ -1128,6 +1128,7 @@ export async function abrirPuerto(
     return id && datosPartida && !datosPartida.partida.inventario.includes(id) ? id : undefined;
   }
   let trabajo: HTMLDialogElement | undefined;
+  let aula: ReturnType<typeof import('./aula/sala').prepararAula> | undefined;
   const enBuceo = () => !!datosPartida && casaActual?.interior === 'buceo';
   const tieneAlbum = () => !!datosPartida?.partida.inventario.includes(ALBUM);
   const enColeccion = () => !!datosPartida && casaActual?.interior === 'coleccion';
@@ -2542,6 +2543,20 @@ export async function abrirPuerto(
         case 'menu':
           abrirMenu();
           break;
+        case 'aula':
+          if (datosPartida) {
+            const { partida, guardar, sonido } = datosPartida;
+            const libre = !casaActual && !dialogo.length && !lance;
+            if (aula) trabajo = aula.abrir(libre);
+            else trabajo = cargarJuego(abort.signal, () => import('./aula/sala'), ({ prepararAula }) => {
+              aula = prepararAula(root, exterior, pueblo, jugador, partida, () => {
+                guardar();
+                sonido(true);
+              }, r => ir(r), abort.signal);
+              trabajo = aula.abrir(libre);
+            });
+          }
+          break;
         case 'postales':
           if (datosPartida) trabajo = abrirPostales(root, datosPartida.partida, datosPartida.guardar);
           break;
@@ -3456,6 +3471,7 @@ export async function abrirPuerto(
       fondo.position.set(camara.position.x, 0, camara.position.z);
     }
     if (litoral || orchilla) situarCosta(centro.x);
+    aula?.actualizar(dt, tiempo, camara, jugador.visible && !casaActual && !lance, reducir, ancho, alto);
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);
     if (rambleta) apertura = 1.434 + 1.35 * T.MathUtils.smoothstep(-pos.z, 1, 3.2);

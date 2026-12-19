@@ -1,0 +1,119 @@
+import { expect, it, vi } from 'vitest';
+import { crearSalas } from '../scripts/salas';
+import { PUEBLOS, type Pueblo } from '../src/data/pueblos';
+import { inicio, rutaPuerto } from '../src/puerto/paseo';
+import { CODIGO, encuentro, leerPaso, MINUTOS, reunidos, sellarPostal } from '../src/sistemas/Aula';
+import { SaveManager } from '../src/sistemas/SaveManager';
+
+const faro = encuentro('mogan')!;
+const paso = { x: faro.x, z: faro.z, giro: 0, ropa: { camisa: 'pino', gafas: true } };
+
+it('los puntos de encuentro se alcanzan a pie y exigen al menos dos figuras presentes', () => {
+  for (const id of Object.keys(PUEBLOS) as Pueblo[]) {
+    const meta = encuentro(id);
+    expect(meta, id).toBeDefined();
+    expect(rutaPuerto(inicio(id), meta!, id).at(-1), id).toMatchObject({ x: meta!.x, z: meta!.z });
+  }
+  expect(faro.nombre).toBe('Faro del espigón');
+  const yo = { numero: 1, paso: leerPaso(paso, 'mogan') };
+  expect(reunidos('mogan', [yo])).toBe(false);
+  expect(reunidos('mogan', [yo, { numero: 2, paso: null }])).toBe(false);
+  expect(reunidos('mogan', [yo, { ...yo, numero: 2 }])).toBe(true);
+});
+
+it('solo sella una vez cada postal ganada y no afecta a las misiones', () => {
+  const p = SaveManager.nueva();
+  p.visitas = ['mogan'];
+  const antes = structuredClone(p);
+  expect(sellarPostal(p, 'agaete')).toBe(false);
+  expect(sellarPostal(p, 'mogan')).toBe(true);
+  expect(sellarPostal(p, 'mogan')).toBe(false);
+  expect(p).toEqual({ ...antes, selladas: ['mogan'] });
+});
+
+function aula() {
+  const salas = crearSalas();
+  function conectar(entrada: object, ahora = 0) {
+    const mensajes: string[] = [];
+    const canal = { send: (texto: string) => mensajes.push(texto), close: vi.fn() };
+    const enviar = (dato: object, t = ahora) => salas.recibir(canal, JSON.stringify(dato), t);
+    salas.conectar(canal, ahora);
+    enviar({ pueblo: 'mogan', ...entrada });
+    const ultimo = () => JSON.parse(mensajes.at(-1)!);
+    return { canal, entrada: ultimo(), ultimo, enviar };
+  }
+  const guia = conectar({ tipo: 'crear' });
+  const entrada = { tipo: 'entrar', codigo: guia.entrada.codigo };
+  return { salas, guia, entrada, conectar };
+}
+
+it('separa salas, identifica el destino y rechaza el quinto participante hasta que se libera su plaza', () => {
+  const { guia, salas, entrada, conectar } = aula();
+  expect(entrada.codigo).toMatch(CODIGO);
+  expect(conectar({ ...entrada, pueblo: 'teror' }).entrada).toEqual({ tipo: 'otro', pueblo: 'mogan' });
+  expect(conectar({ ...entrada, codigo: 'mal' }).entrada.tipo).toBe('invalida');
+  const otra = conectar({ tipo: 'crear' });
+  const segundo = conectar(entrada);
+  const tercero = conectar(entrada);
+  const cuarto = conectar(entrada);
+  expect(conectar(entrada).entrada.tipo).toBe('llena');
+  segundo.enviar({ tipo: 'mira' });
+  expect(cuarto.ultimo()).toEqual({ tipo: 'mira', numero: 2 });
+  expect(otra.ultimo().tipo).toBe('entrada');
+  tercero.enviar({ tipo: 'salir' });
+  expect(conectar(entrada).entrada.numero).toBe(3);
+  salas.actualizar(100);
+  expect(guia.ultimo().grupo).toHaveLength(4);
+  expect(otra.ultimo().grupo).toHaveLength(1);
+  guia.enviar({ tipo: 'salir' });
+  expect(cuarto.ultimo().tipo).toBe('cerrada');
+  expect(conectar(entrada).entrada.tipo).toBe('invalida');
+});
+
+it('comparte solo posición válida, aspecto y gestos previstos', () => {
+  const { guia, salas, entrada, conectar } = aula();
+  const otro = conectar(entrada);
+  guia.enviar({ tipo: 'paso', paso: { ...paso, nombre: 'nombre', ropa: { ...paso.ropa, chat: 'texto' } } });
+  otro.enviar({ tipo: 'paso', paso: { ...paso, x: -350 } });
+  salas.actualizar(100);
+  expect(otro.ultimo()).toEqual({ tipo: 'grupo', grupo: [
+    { numero: 1, paso: leerPaso(paso, 'mogan') }, { numero: 2, paso: null },
+  ] });
+  expect(JSON.stringify(otro.ultimo())).not.toMatch(/chat|nombre|billete|codigo/);
+  expect(leerPaso({ ...paso, x: '5' }, 'mogan')).toBeNull();
+  expect(leerPaso({ ...paso, ropa: { camisa: '__proto__' } }, 'mogan')).toBeNull();
+});
+
+it('reserva el sitio al perder la red y caduca tanto la reserva como la invitación', () => {
+  const { guia, salas, entrada, conectar } = aula();
+  const otro = conectar(entrada);
+  const vuelta = { ...entrada, billete: otro.entrada.billete };
+  salas.desconectar(otro.canal, 20);
+  expect(conectar({ ...vuelta, billete: 'otro' }, 100).entrada.tipo).toBe('invalida');
+  const deNuevo = conectar(vuelta, 200);
+  expect(deNuevo.entrada.numero).toBe(otro.entrada.numero);
+  salas.desconectar(deNuevo.canal, 300);
+  salas.actualizar(21000);
+  expect(guia.ultimo().grupo).toHaveLength(1);
+  expect(conectar(vuelta, 22000).entrada.tipo).toBe('invalida');
+  const fin = MINUTOS * 60000;
+  salas.actualizar(fin);
+  expect(guia.ultimo().tipo).toBe('cerrada');
+  expect(conectar(entrada, fin).entrada.tipo).toBe('invalida');
+});
+
+it('conserva el último paso de cada intervalo y cierra la sala si la guía pierde la conexión', () => {
+  const { guia, salas, entrada, conectar } = aula();
+  const otro = conectar(entrada);
+  guia.enviar({ tipo: 'paso', paso: { ...paso, ...inicio('mogan') } }, 20);
+  guia.enviar({ tipo: 'paso', paso }, 40);
+  otro.enviar({ tipo: 'paso', paso }, 60);
+  salas.actualizar(100);
+  expect(reunidos('mogan', otro.ultimo().grupo)).toBe(true);
+  salas.desconectar(guia.canal, 150);
+  salas.actualizar(200);
+  expect(reunidos('mogan', otro.ultimo().grupo)).toBe(false);
+  salas.actualizar(20150);
+  expect(otro.ultimo().tipo).toBe('cerrada');
+  expect(otro.canal.close).toHaveBeenCalledOnce();
+});

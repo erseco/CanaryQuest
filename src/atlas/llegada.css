@@ -81,6 +81,7 @@
   .llegada section { max-width: 45vw; }
 }
 .postal-viaje {
+  position: relative;
   box-sizing: border-box;
   margin: 0;
   padding: clamp(7px, 1.25vw, 12px);
@@ -93,6 +94,22 @@
   text-wrap: balance;
 }
 .postal-viaje img { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+.postal-viaje > span {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  width: 4.1em;
+  aspect-ratio: 1;
+  transform: rotate(12deg);
+  display: grid;
+  place-content: center;
+  background: #ffeecbd9;
+  border: 4px double currentColor;
+  border-radius: 50%;
+  color: #983b22;
+  text-transform: uppercase;
+  font: 900 clamp(10px, 2.7vw, 13px)/1.1 system-ui, sans-serif;
+}
 .postal-viaje small {
   display: block;
   color: #8d4526;

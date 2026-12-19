@@ -1,0 +1,128 @@
+import type { Pueblo } from '../src/data/pueblos';
+import { CODIGO, esPueblo, leerPaso, MINUTOS, PLAZAS, type Compa } from '../src/sistemas/Aula';
+
+interface Canal {
+  send(texto: string): void;
+  close(): void;
+}
+interface Miembro extends Compa {
+  billete: string;
+  canal?: Canal;
+  reserva: number;
+  aviso: number;
+}
+interface Sala {
+  codigo: string;
+  pueblo: Pueblo;
+  fin: number;
+  grupo: Miembro[];
+  cambio: boolean;
+}
+
+/** Una sala vive en memoria. Solo se comparte la lista pública de figuras. */
+export function crearSalas() {
+  const salas = new Map<string, Sala>();
+  const activos = new Map<Canal, { sala: Sala; yo: Miembro }>();
+  const pendientes = new Map<Canal, number>();
+
+  function terminar(canal: Canal, tipo: string, pueblo?: Pueblo) {
+    activos.delete(canal);
+    pendientes.delete(canal);
+    canal.send(JSON.stringify({ tipo, pueblo }));
+    canal.close();
+  }
+  function cerrar(sala: Sala) {
+    salas.delete(sala.codigo);
+    for (const { canal } of sala.grupo) if (canal) terminar(canal, 'cerrada');
+  }
+  function salir(sala: Sala, yo: Miembro) {
+    if (yo.numero === 1) return cerrar(sala);
+    sala.grupo.splice(sala.grupo.indexOf(yo), 1);
+    sala.cambio = true;
+    if (yo.canal) terminar(yo.canal, 'salir');
+  }
+  function recibir(canal: Canal, texto: string, ahora = Date.now()) {
+    if (!activos.has(canal) && !pendientes.has(canal)) return;
+    let dato;
+    try { dato = JSON.parse(texto); } catch { return canal.close(); }
+    const sesion = activos.get(canal);
+    if (sesion) {
+      const { sala, yo } = sesion;
+      if (dato?.tipo === 'salir') return salir(sala, yo);
+      if (dato?.tipo === 'paso') {
+        yo.paso = leerPaso(dato.paso, sala.pueblo);
+        sala.cambio = true;
+      }
+      if (dato?.tipo === 'mira' && ahora >= yo.aviso) {
+        yo.aviso = ahora + 4000;
+        const aviso = JSON.stringify({ tipo: 'mira', numero: yo.numero });
+        for (const m of sala.grupo) m.canal?.send(aviso);
+      }
+      return;
+    }
+    const { pueblo, codigo, billete, tipo } = dato ?? {};
+    if (!esPueblo(pueblo)) return terminar(canal, 'invalida');
+    let sala: Sala | undefined;
+    if (tipo === 'crear') {
+      if (salas.size >= 32) return terminar(canal, 'ocupado');
+      let id: string;
+      do { id = crypto.randomUUID().slice(0, 8).toUpperCase(); } while (salas.has(id));
+      sala = { codigo: id, grupo: [], pueblo, fin: ahora + MINUTOS * 60000, cambio: true };
+      salas.set(id, sala);
+    } else if (tipo === 'entrar' && typeof codigo === 'string' && CODIGO.test(codigo)) {
+      sala = salas.get(codigo);
+    }
+    if (!sala || ahora >= sala.fin) return terminar(canal, 'invalida');
+    if (sala.pueblo !== pueblo) return terminar(canal, 'otro', sala.pueblo);
+    let yo: Miembro;
+    if (billete !== undefined && tipo === 'entrar') {
+      const anterior = sala.grupo.find(m => m.billete === billete);
+      if (!anterior || ahora >= anterior.reserva) return terminar(canal, 'invalida');
+      if (anterior.canal) terminar(anterior.canal, 'salir');
+      yo = anterior;
+    } else {
+      if (sala.grupo.length >= PLAZAS) return terminar(canal, 'llena');
+      let numero = 1;
+      while (sala.grupo.some(m => m.numero === numero)) numero++;
+      yo = { numero, paso: null, billete: crypto.randomUUID(), reserva: Infinity, aviso: 0 };
+      sala.grupo.push(yo);
+    }
+    pendientes.delete(canal);
+    yo.canal = canal;
+    yo.reserva = Infinity;
+    activos.set(canal, { sala, yo });
+    canal.send(JSON.stringify({ tipo: 'entrada', codigo: sala.codigo, numero: yo.numero, billete: yo.billete }));
+    sala.cambio = true;
+  }
+  function desconectar(canal: Canal, ahora = Date.now()) {
+    pendientes.delete(canal);
+    const sesion = activos.get(canal);
+    if (!sesion) return;
+    activos.delete(canal);
+    sesion.yo.canal = undefined;
+    sesion.yo.reserva = ahora + 20000;
+    sesion.yo.paso = null;
+    sesion.sala.cambio = true;
+  }
+  function actualizar(ahora = Date.now()) {
+    for (const [canal, fin] of pendientes) if (ahora >= fin) terminar(canal, 'invalida');
+    for (const sala of salas.values()) {
+      if (ahora >= sala.fin || ahora >= sala.grupo[0].reserva) {
+        cerrar(sala);
+        continue;
+      }
+      for (let i = sala.grupo.length - 1; i > 0; i--) {
+        if (ahora >= sala.grupo[i].reserva) salir(sala, sala.grupo[i]);
+      }
+      if (!sala.cambio) continue;
+      sala.cambio = false;
+      const grupo = sala.grupo.map(({ numero, paso }) => ({ numero, paso }));
+      const estado = JSON.stringify({ tipo: 'grupo', grupo });
+      for (const m of sala.grupo) m.canal?.send(estado);
+    }
+  }
+  function conectar(canal: Canal, ahora = Date.now()) {
+    pendientes.set(canal, ahora + 7000);
+  }
+  return { conectar, recibir, desconectar, actualizar };
+}

@@ -93,6 +93,7 @@ export class PuertoScene extends Phaser.Scene {
       this.scene.start('Island', { islaId, lugar: partida.escala ?? poi });
     };
     const nombre = acceso?.nombre ?? PUEBLOS[pueblo].nombre;
+    const postal = postalActiva(partida);
     const quitarLlegada = esperarLlegada(nombre, PUEBLOS[pueblo].municipio, ISLAS[islaId].nombre, () => {
       const imagen = this.textures.get('isla-' + islaId).getSourceImage() as HTMLImageElement;
       const { layers } = this.cache.tilemap.get('map-' + islaId).data as {
@@ -103,7 +104,7 @@ export class PuertoScene extends Phaser.Scene {
     }, () => {
       viaje.abort();
       alMapa();
-    }, postalActiva(partida));
+    }, postal, postal && partida.selladas?.includes(postal));
     this.events.once('shutdown', () => {
       viaje.abort();
       quitarLlegada();

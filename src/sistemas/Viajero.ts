@@ -46,6 +46,8 @@ export function recuperarViajero(p: Partida) {
   if (Array.isArray(p.visitas)) {
     p.visitas = [...new Set(p.visitas.filter(v => typeof v === 'string' && Object.hasOwn(PUEBLOS, v)))];
   } else delete p.visitas;
+  if (Array.isArray(p.selladas)) p.selladas = [...new Set(p.selladas.filter(v => p.visitas?.includes(v)))];
+  else delete p.selladas;
   if (p.postal !== undefined && p.postal !== 'mapa' && !p.visitas?.includes(p.postal)) delete p.postal;
   if (typeof p.chispa !== 'boolean' || !p.visitas?.includes('mogan')) delete p.chispa;
   // Las partidas anteriores ya podían estar dentro del Teide o haber avanzado en sus galerías.

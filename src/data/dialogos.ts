@@ -212,11 +212,35 @@ export const VIAJERO = {
 };
 
 export const POSTALES = {
+  sello: 'En equipo',
   titulo: 'Postales', anterior: 'Postal anterior', siguiente: 'Postal siguiente',
   paisaje: 'Elige una postal', recuerdo: 'Recuerdo de viaje', error: 'No se pudo cargar la postal.',
   elegir: 'Usar esta postal al viajar', mapa: 'Ver el mapa al viajar', ultima: 'Usar la más reciente',
   seleccion: (nombre: string) => `Al viajar verás ${nombre}.`,
   automatico: 'Al viajar verás tu última postal.', conMapa: 'Al viajar verás el mapa de destino.',
+};
+
+export const AULA = {
+  titulo: 'Jugar en grupo', volver: 'Volver al paseo', crear: 'Crear sala privada',
+  entrar: 'Entrar', codigo: 'Código de sala', ejemplo: '8 letras y cifras', conectar: 'Conectando…',
+  privacidad: 'Elijan el mismo lugar. El grupo verá el aspecto y los movimientos de tu personaje y las señales que envíes.',
+  invitar: (minutos: number) => `Comparte el código solo con tu grupo. La sala dura ${minutos} minutos y se cierra si quien la creó sale del paseo.`,
+  jugadores: ['Sol', 'Luna', 'Pino', 'Mar'],
+  sala: (n: number) => `Sala · ${n}/4`,
+  tu: (nombre: string) => `Tú eres ${nombre}`,
+  punto: (sitio: string) => `Reúnanse en «${sitio}» para ganar un sello en la postal.`,
+  mira: (nombre: string, sitio: string) => `${nombre} señala «${sitio}».`,
+  senalar: 'Señalar el lugar', ir: 'Ir al encuentro', salir: 'Salir de la sala', cerrar: 'Cerrar la sala',
+  logrado: '¡Lo lograron! Tu postal lleva el sello «En equipo».',
+  pausa: 'Sal al exterior y cierra los diálogos para caminar con el grupo.',
+  otro: (sitio: string) => `La sala está en ${sitio}. Ve allí y usa el mismo código.`,
+  llena: 'Ya hay cuatro personas en la sala. Espera a que se libre una plaza.',
+  invalida: 'No encuentro esa sala. Revisa el código o pide uno nuevo.',
+  cerrada: 'La sala se ha cerrado. Puedes seguir explorando a tu ritmo.',
+  ocupado: 'Hay muchas salas abiertas. Inténtalo más tarde.',
+  volverRed: 'Se ha perdido la conexión. Intentando volver al grupo…',
+  sinRed: 'No hay conexión con la sala. Puedes seguir jugando a tu ritmo.',
+  recuperada: '¡Ya estás de vuelta en el grupo!',
 };
 
 export const SUBIDA = {

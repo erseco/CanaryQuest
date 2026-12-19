@@ -31,7 +31,8 @@ export function abrirPostales(root: HTMLElement, partida: Partida, guardar: () =
   lista.value = postalActiva(partida) ?? lugares[lugares.length - 1];
   const seleccion = () => lugares[lista.selectedIndex];
   function mostrar() {
-    const { foto, postal } = crearPostal(seleccion());
+    const id = seleccion();
+    const { foto, postal } = crearPostal(id, partida.selladas?.includes(id));
     foto.onerror = () => foto.replaceWith(t.error);
     fotos.replaceChildren(postal);
   }

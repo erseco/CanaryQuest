@@ -1,0 +1,72 @@
+# Un paseo en grupo
+
+La sala reúne de dos a cuatro personas en un mismo paseo 3D. Cada una juega
+desde su dispositivo y conserva sus misiones y su aspecto. La edición de
+GitHub Pages sigue siendo individual.
+
+## En clase
+
+1. Abran la dirección del centro y entren al mismo lugar. En **Menú → Mi
+   viajero** cada participante puede elegir el color de su camisa.
+2. Una persona abre **Menú → Jugar en grupo → Crear sala privada** y lee el
+   código de ocho caracteres a las otras tres. El código solo se comparte con
+   el grupo. El resto lo introduce en **Jugar en grupo → Entrar**.
+3. Sol, Luna, Pino y Mar son los nombres de las cuatro plazas. Se puede
+   caminar libremente, señalar el destino a los compañeros desde la sala o
+   tocar **Ir al encuentro**. En Puerto de Mogán hay que llegar al faro del
+   espigón. En cada paseo el punto es distinto.
+4. Si todo el grupo se reúne, cada persona gana el sello **En equipo** en
+   la postal del lugar. Se puede ver en **Menú → Postales**.
+5. Cada participante puede salir de la sala y seguir jugando. Quien la creó
+   también puede cerrarla para todos. Para cambiar de lugar el grupo abre
+   una sala nueva en el siguiente paseo.
+
+## Probar en un equipo
+
+Con las dependencias habituales de CanaryQuest y [Bun](https://bun.com/)
+instalado, ejecuta `npm run aula`. Este comando compila el juego e inicia
+el servidor en `http://127.0.0.1:4174/`. Para simular participantes con
+partidas independientes usa perfiles de navegador distintos. Las pestañas
+de un mismo perfil comparten el guardado. Para parar el servidor usa Ctrl+C.
+
+## Instalación del centro
+
+El centro o su proveedor gestiona el acceso y el alojamiento. La aplicación
+utiliza un proceso y el mismo origen para el juego y las salas. No requiere
+cuentas de alumnado, un servicio externo de señalización ni una base de
+datos. Los costes dependen del servidor y el tráfico que contrate el centro.
+
+1. Prepara la versión elegida con `npm ci` y `npm run build` en la raíz.
+   Conserva juntos `dist/`, `scripts/` y `src/` de esa versión.
+2. Usa un dominio del centro con HTTPS y acceso limitado al grupo. Arranca
+   el proceso en la raíz del proyecto. Sustituye el dominio de ejemplo por
+   el origen público exacto, sin barra final.
+
+   ```sh
+   ORIGEN_AULA=https://canaryquest.centro.example bun scripts/aula.ts
+   ```
+
+3. El servidor escucha en la interfaz local. Configura el proxy del centro
+   para dirigir la raíz completa a `127.0.0.1:4174` y admitir la actualización
+   a WebSocket en `/sala`, conservando la cabecera `Origin`. Se puede elegir
+   otro puerto con `PUERTO_AULA`. Una sola instancia debe atender al grupo.
+4. Prueba la entrada, los movimientos, el límite de cuatro, la reconexión y
+   el cierre con dispositivos del centro antes de la sesión. Si el alumnado
+   entra desde casa, comprueba también la conectividad desde otra red.
+   Los navegadores guardan la partida por origen. Una partida de GitHub Pages
+   permanece allí al cambiar a la dirección del centro.
+
+## Datos y tiempos
+
+- El grupo comparte el lugar de juego, la posición y orientación del personaje,
+  el atuendo y una señal predefinida. Ninguna de estas coordenadas pertenece
+  a la ubicación física del dispositivo. No hay texto libre, cámara ni micrófono.
+- El código da acceso a la sala. No hay lista de salas. Tras perder la
+  conexión se reserva la plaza durante 20 segundos con un identificador
+  temporal que permanece en memoria. Al recargar se necesita el código.
+- Las salas duran como máximo 45 minutos. Se borran al cerrarlas, al salir
+  quien las creó o al parar el servidor. El servidor del juego no escribe
+  los movimientos en disco. El centro debe revisar los registros de acceso
+  y la conservación de direcciones IP de su infraestructura.
+- La pérdida de red no impide continuar individualmente. El sello de la
+  postal se guarda con la partida local, sin códigos ni datos del grupo.

@@ -2,8 +2,16 @@
 
 ## Visión general
 
-Juego 100 % cliente (build estático de Vite). Sin backend: el estado vive en
-memoria (registry de Phaser) y se persiste en `localStorage`.
+La partida se ejecuta en el cliente, vive en memoria (registry de Phaser) y
+se guarda en `localStorage`. El build estático de Vite funciona por sí solo.
+
+En la [edición de aula](aula.md), `scripts/aula.ts` sirve ese mismo build
+con una marca en la portada. El paseo carga `src/puerto/aula/sala.ts` al
+abrir **Jugar en grupo**. `scripts/salas.ts` agrupa hasta cuatro conexiones
+por código y comparte los movimientos de cada figura con sus compañeros.
+`src/sistemas/Aula.ts` valida las posiciones, selecciona el encuentro y
+decide si se gana el sello local. Las misiones y el inventario siguen en
+cada dispositivo.
 
 ```
 BootScene ─► PreloadScene ─► TitleScene

@@ -1,0 +1,122 @@
+.menu-paseo.sala-aula {
+  width: min(94vw, 430px);
+  text-align: center;
+  font-size: 15px;
+}
+.sitio-aula {
+  font: bold 21px/1.2 Georgia, serif;
+  color: #ffda92;
+  margin: 8px 0 15px;
+}
+.puerto .sala-aula p {
+  position: static;
+  margin: 10px 0 14px;
+  padding: 0;
+  background: none;
+  text-wrap: balance;
+  line-height: 1.36;
+}
+.puerto .sala-aula label {
+  display: block;
+  margin: 18px 0 6px;
+  text-align: left;
+  font-weight: bold;
+}
+.sala-aula button { min-height: 44px; }
+.unirse-aula, .codigo-aula, .acciones-aula {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.unirse-aula input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  box-sizing: border-box;
+  background: #fff3da;
+  border: none;
+  border-radius: 12px;
+  color: #112d39;
+  text-transform: uppercase;
+  text-align: center;
+  font: bold 20px system-ui, sans-serif;
+  letter-spacing: .075em;
+}
+.unirse-aula input::placeholder { font-size: 14px; text-transform: none; letter-spacing: normal; }
+.codigo-aula {
+  flex-wrap: wrap;
+  justify-content: space-around;
+  background: #0c303b;
+  padding: 10px;
+  border-radius: 12px;
+}
+.codigo-aula b { font: bold 24px monospace; color: #ffda92; }
+.equipo-aula { color: #8ce3d6; font-weight: bold; }
+.acciones-aula { margin-top: 9px; }
+.acciones-aula button { flex: 1; }
+.puerto .sala-aula button:disabled { opacity: .6; }
+.puerto .sala-aula .seguir-aula { width: 100%; margin-top: 12px; }
+.sala-aula [role=status]:not(:empty) { color: #ffdf97; margin-top: 12px; }
+.compa-aula, .aviso-aula {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border-radius: 1em;
+  padding: 2px 8px;
+  background: #113d42e6;
+  color: #fff2ca;
+  font-size: 12px;
+  font-weight: bold;
+  pointer-events: none;
+}
+.compa-aula { border: 1px solid #fff4d4a3; }
+.aviso-aula {
+  z-index: 3;
+  left: 50%;
+  top: 28%;
+  width: max-content;
+  max-width: 77vw;
+  text-align: center;
+  font-size: 15px;
+  padding: 10px 16px;
+  background: #133e46;
+  border: 1px solid #ffcd7d;
+}
+.aviso-aula:empty { display: none; }
+.en-diorama :is(.aviso-aula, .compa-aula) { display: none; }
+@media (max-height: 540px) and (min-width: 510px) {
+  .puerto.en-equipo:not(.interior, .leyendo, .observando, .andando) footer article {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: min(390px, 48vw);
+    background: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .puerto.en-equipo:not(.interior, .leyendo, .observando) footer article > :is(small, h2, p) { display: none; }
+  .puerto.en-equipo:not(.interior, .leyendo, .observando) footer article button {
+    margin: 0;
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 13px;
+    box-shadow: 0 2px 6px #0f373848;
+  }
+}
+@media (min-width: 590px) and (max-height: 540px) {
+  .menu-paseo.sala-aula { width: min(94vw, 680px); font-size: 14px; }
+  .sala-aula .grupo-aula:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    align-items: center;
+  }
+  .grupo-aula .codigo-aula { grid-area: 1/1; }
+  .grupo-aula .equipo-aula { grid-area: 2/1; }
+  .grupo-aula p:first-of-type { grid-area: 3/1; }
+  .sala-aula .sitio-aula { margin: 0 0 6px; }
+  .puerto .sala-aula p { margin: 6px 0; }
+  .puerto .sala-aula label { margin: 6px 0 4px; }
+  .puerto .sala-aula .seguir-aula { margin-top: 6px; }
+}

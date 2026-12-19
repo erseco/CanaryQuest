@@ -145,3 +145,20 @@ con las piezas del `Taller`, y declara en `plano.suelos` por dónde se camina.
 Las dunas de Maspalomas, la última visita de `src/atlas`, son ya un lugar de
 este tipo; su `plano.cota` da la altura de la arena y su `rastro` lleva a la
 misión de las cabras.
+
+## ADR-11. Salas de aula opcionales
+
+**Contexto.** Para reunirse en un faro desde cuatro dispositivos hay que
+intercambiar movimientos en tiempo real. El almacenamiento local del ADR-5
+es independiente en cada navegador y GitHub Pages sirve archivos estáticos.
+
+**Decisión.** Un centro puede servir el build con un proceso de Bun que
+gestiona las salas en memoria mediante WebSocket. El navegador solo se
+conecta al mismo origen, tras crear una sala o pedir entrar. En el build
+estático la opción permanece oculta. La sala termina con el paseo de quien
+la creó y cada participante conserva su propia partida.
+
+**Consecuencias.** El centro que activa las salas gestiona el acceso y el
+alojamiento. Un reinicio termina las salas. Las pruebas ordinarias de
+Vitest cubren tanto las reglas del encuentro como la gestión de las plazas.
+La edición individual mantiene las herramientas y el despliegue habituales.

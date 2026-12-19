@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "aula": "npm run build && bun scripts/aula.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",

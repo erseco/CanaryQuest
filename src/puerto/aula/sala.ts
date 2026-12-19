@@ -1,0 +1,135 @@
+import type * as T from 'three';
+import { AULA as t, PUERTO } from '../../data/dialogos';
+import { PUEBLOS, type Pueblo, type Rincon } from '../../data/pueblos';
+import type { Partida } from '../../sistemas/SaveManager';
+import { CODIGO, encuentro, MINUTOS, reunidos, sellarPostal } from '../../sistemas/Aula';
+import { paraPasear } from '../../sistemas/Viajero';
+import { figurasAula } from './figuras';
+import { redAula } from './red';
+import './sala.css';
+
+export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Pueblo, jugador: T.Group,
+  partida: Partida, premiar: () => void, caminar: (r: Rincon) => void, signal: AbortSignal) {
+  const meta = encuentro(pueblo);
+  const mando = root.querySelector<HTMLButtonElement>('[data-accion="aula"]')!;
+  const figuras = figurasAula(root, exterior, pueblo);
+  const panel = document.createElement('dialog');
+  panel.className = 'menu-paseo sala-aula';
+  panel.setAttribute('aria-label', t.titulo);
+  panel.innerHTML = `<div class="cabecera-menu">
+      <strong>${t.titulo}</strong><button aria-label="${PUERTO.cerrar}">×</button>
+    </div>
+    <div class="sitio-aula">${PUEBLOS[pueblo].nombre}</div>
+    <form>
+      <p>${t.privacidad}</p>
+      <button class="seguir" type="button">${t.crear}</button>
+      <label for="clave-aula">${t.codigo}</label>
+      <div class="unirse-aula">
+        <input id="clave-aula" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="9" placeholder="${t.ejemplo}" required>
+        <button>${t.entrar}</button>
+      </div>
+    </form>
+    <div class="grupo-aula" hidden>
+      <div class="codigo-aula"><span></span><b></b></div>
+      <p>${t.invitar(MINUTOS)}</p>
+      <div class="equipo-aula" aria-live="polite"></div>
+      <p class="meta-aula"></p>
+      <button class="seguir">${t.ir}</button>
+      <div class="acciones-aula"><button>${t.senalar}</button><button></button></div>
+    </div>
+    <div role="status"></div>
+    <button class="seguir-aula">${t.volver}</button>`;
+  const [cerrar, crear, entrar, ir, avisar, salir, volver] = panel.querySelectorAll('button');
+  const acceso = panel.querySelector('form')!;
+  const input = panel.querySelector('input')!;
+  const grupo = panel.querySelector<HTMLElement>('.grupo-aula')!;
+  const estado = panel.querySelector<HTMLElement>('[role=status]')!;
+  const equipo = panel.querySelector<HTMLElement>('.equipo-aula')!;
+  const aviso = document.createElement('div');
+  aviso.className = 'aviso-aula';
+  aviso.setAttribute('role', 'status');
+  root.append(panel, aviso);
+  let timer = 0, exteriorLibre = true, siguiente = 0;
+  function decir(texto: string) {
+    estado.textContent = texto;
+    aviso.textContent = panel.open ? '' : texto;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { aviso.textContent = ''; }, 4300);
+  }
+  function pintar() {
+    const { sala } = red;
+    const dentro = !!sala.numero;
+    root.classList.toggle('en-equipo', dentro);
+    acceso.hidden = dentro;
+    grupo.hidden = !dentro;
+    crear.disabled = entrar.disabled = input.disabled = sala.conectando;
+    mando.textContent = dentro ? t.sala(sala.grupo.length) : t.titulo;
+    if (!dentro) return;
+    equipo.textContent = nombres();
+    panel.querySelector('.codigo-aula span')!.textContent = t.tu(t.jugadores[sala.numero - 1]);
+    panel.querySelector('.codigo-aula b')!.textContent = sala.codigo.slice(0, 4) + ' ' + sala.codigo.slice(4);
+    panel.querySelector('.meta-aula')!.textContent = !exteriorLibre ? t.pausa : meta ? t.punto(meta.nombre) : '';
+    ir.hidden = avisar.hidden = !meta;
+    ir.disabled = !exteriorLibre;
+    avisar.disabled = sala.conectando;
+    salir.textContent = sala.numero === 1 ? t.cerrar : t.salir;
+  }
+  const nombres = () => red.sala.grupo.map(m => t.jugadores[m.numero - 1]).join(' · ');
+  const red = redAula(pueblo, texto => {
+    const { sala } = red;
+    if (texto !== undefined) decir(texto);
+    figuras.reunir(sala.grupo, sala.numero);
+    if (texto !== undefined || equipo.textContent !== nombres()) pintar();
+    if (reunidos(pueblo, sala.grupo) && sellarPostal(partida, pueblo)) {
+      premiar();
+      decir(t.logrado);
+    }
+  }, n => {
+    if (meta) decir(t.mira(t.jugadores[n - 1], meta.nombre));
+  });
+  crear.onclick = () => red.conectar();
+  acceso.onsubmit = e => {
+    e.preventDefault();
+    const codigo = input.value.replace(/[ -]/g, '').toUpperCase();
+    if (!CODIGO.test(codigo)) { decir(t.invalida); input.focus(); return; }
+    red.conectar(codigo);
+  };
+  ir.onclick = () => {
+    if (!exteriorLibre || !meta) return;
+    panel.close();
+    caminar(meta);
+  };
+  avisar.onclick = red.indicar;
+  salir.onclick = () => { red.dejar(''); panel.close(); };
+  volver.onclick = cerrar.onclick = () => panel.close();
+  panel.onclose = () => {
+    if (!red.sala.numero && red.sala.conectando) red.dejar('');
+    input.value = '';
+  };
+  signal.addEventListener('abort', () => {
+    red.dejar();
+    window.clearTimeout(timer);
+    panel.remove();
+    aviso.remove();
+  }, { once: true });
+  return {
+    abrir(libre: boolean) {
+      exteriorLibre = libre;
+      aviso.textContent = '';
+      if (!red.sala.conectando) estado.textContent = '';
+      pintar();
+      panel.showModal();
+      return panel;
+    },
+    actualizar(dt: number, tiempo: number, camara: T.Camera, ver: boolean, reducir: boolean, ancho: number, alto: number) {
+      if (!red.sala.numero) return;
+      if (tiempo >= siguiente) {
+        siguiente = tiempo + .1;
+        const { x, z } = jugador.position;
+        const a = jugador.rotation.y;
+        red.enviar(ver ? { x, z, giro: Math.atan2(Math.sin(a), Math.cos(a)), ropa: paraPasear(partida) } : null);
+      }
+      figuras.animar(dt, tiempo, camara, ver, reducir, ancho, alto);
+    },
+  };
+}

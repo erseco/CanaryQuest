@@ -127,6 +127,16 @@ Elige **Playa de Mogán** en el selector del pueblo para encontrar a
 **Chispa**. El perrito sigue tus pasos por los paseos y los mapas. Puedes
 dejarlo descansar y volver a llamarlo desde **Menú → Mi viajero**.
 
+## Paseos en grupo para el aula
+
+En una [instalación de aula](docs/aula.md), hasta cuatro personas pueden
+conocerse por sus avatares, caminar por el mismo lugar y ganar un sello en
+su postal. Entra en **Menú → Jugar en grupo** y crea una sala o utiliza el
+código del grupo. En Mogán el reto es reunirse en el faro del espigón.
+
+La edición pública de GitHub Pages es individual. El centro puede ofrecer
+las salas en su propio servidor con `npm run aula` y Bun.
+
 ## Desarrollo
 
 ```bash
