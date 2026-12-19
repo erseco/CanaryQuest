@@ -161,6 +161,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     qm.notificar({ tipo: 'hablar', objetivo: npc });
     qm.sincronizarInventario(partida().inventario);
     const completada = qm.estaCompletada(id);
+    if (completada && id === 'bizcocho') delete partida().refugio;
     if (completada) darRecompensa(mision.recompensa);
     game.events.emit('dialogo', {
       clave: paso.dialogo,

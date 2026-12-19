@@ -1,112 +1,14 @@
-import * as T from 'three';
+import type * as T from 'three';
 import { PUEBLOS } from '../../data/pueblos';
 import { alturaPaseo } from '../paseo';
 import type { Sitio, Taller } from '../maqueta';
 import { losa, terreno } from './terreno';
+import { seguirABizcocho } from './bizcocho';
 
 /** Hacia dónde mira una fachada; el norte es −z. */
 type Frente = 'n' | 's' | 'e' | 'o';
 type Rect = [number, number, number, number];
 const NORMAL: Record<Frente, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], o: [-1, 0] };
-
-interface Punto2D {
-  x: number;
-  z: number;
-}
-
-/** Modelo articulado a escala real (~0,42 m) de Bizcocho, el gatito naranja del Risco. */
-function crearGatito() {
-  const grupo = new T.Group();
-  const naranja = new T.MeshStandardMaterial({ color: '#e8873a', flatShading: true, roughness: 0.9 });
-  const atigrado = new T.MeshStandardMaterial({ color: '#b85b24', flatShading: true, roughness: 0.9 });
-  const crema = new T.MeshStandardMaterial({ color: '#f4c890', flatShading: true, roughness: 0.9 });
-  const ojoMat = new T.MeshStandardMaterial({ color: '#4d9a5a', flatShading: true, roughness: 0.6 });
-  const oscuro = new T.MeshStandardMaterial({ color: '#261c16', flatShading: true, roughness: 0.8 });
-  const rosa = new T.MeshStandardMaterial({ color: '#df8383', flatShading: true, roughness: 0.8 });
-
-  const caja = new T.BoxGeometry();
-  const piramide = new T.ConeGeometry(1, 1, 4);
-
-  const parte = (
-    padre: T.Object3D,
-    geo: T.BufferGeometry,
-    mat: T.MeshStandardMaterial,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    rx = 0,
-    ry = 0,
-    rz = 0,
-  ) => {
-    const m = new T.Mesh(geo, mat);
-    m.position.set(x, y, z);
-    m.scale.set(w, h, d);
-    m.rotation.set(rx, ry, rz);
-    m.castShadow = true;
-    padre.add(m);
-    return m;
-  };
-
-  const cuerpo = new T.Group();
-  grupo.add(cuerpo);
-
-  // Tronco estilizado y pecho crema
-  parte(cuerpo, caja, naranja, 0, 0.17, 0, 0.16, 0.14, 0.32);
-  parte(cuerpo, caja, crema, 0, 0.15, 0.13, 0.12, 0.11, 0.08);
-  parte(cuerpo, caja, atigrado, 0, 0.242, -0.04, 0.14, 0.015, 0.05);
-  parte(cuerpo, caja, atigrado, 0, 0.242, 0.05, 0.14, 0.015, 0.05);
-
-  // Cabeza, orejas, ojos y hocico
-  const cabeza = new T.Group();
-  cabeza.position.set(0, 0.25, 0.18);
-  cuerpo.add(cabeza);
-  parte(cabeza, caja, naranja, 0, 0, 0, 0.15, 0.13, 0.14);
-  parte(cabeza, caja, crema, 0, -0.025, 0.068, 0.085, 0.055, 0.025);
-  parte(cabeza, caja, rosa, 0, -0.012, 0.082, 0.024, 0.018, 0.01);
-  for (const s of [-1, 1]) {
-    parte(cabeza, piramide, naranja, s * 0.048, 0.095, -0.01, 0.045, 0.075, 0.045, 0, Math.PI / 4, -s * 0.15);
-    parte(cabeza, piramide, rosa, s * 0.048, 0.088, 0.012, 0.022, 0.042, 0.015, 0, Math.PI / 4, -s * 0.15);
-    parte(cabeza, caja, ojoMat, s * 0.038, 0.018, 0.071, 0.028, 0.026, 0.01);
-    parte(cabeza, caja, oscuro, s * 0.038, 0.018, 0.077, 0.011, 0.022, 0.008);
-  }
-
-  // Cuatro patas articuladas desde hombro/cadera
-  const patas: T.Group[] = [];
-  for (const [px, pz] of [
-    [-0.052, 0.1],
-    [0.052, 0.1],
-    [-0.052, -0.11],
-    [0.052, -0.11],
-  ] as const) {
-    const pivote = new T.Group();
-    pivote.position.set(px, 0.12, pz);
-    parte(pivote, caja, naranja, 0, -0.055, 0, 0.045, 0.11, 0.045);
-    parte(pivote, caja, crema, 0, -0.105, 0.008, 0.048, 0.025, 0.055);
-    cuerpo.add(pivote);
-    patas.push(pivote);
-  }
-
-  // Cola erguida articulada
-  const cola = new T.Group();
-  cola.position.set(0, 0.21, -0.15);
-  parte(cola, caja, naranja, 0, 0.08, -0.03, 0.036, 0.17, 0.036, -0.35, 0, 0);
-  parte(cola, caja, crema, 0, 0.16, -0.06, 0.034, 0.05, 0.034, -0.55, 0, 0);
-  cuerpo.add(cola);
-
-  caja.dispose();
-  piramide.dispose();
-
-  return {
-    grupo,
-    cuerpo,
-    cabeza,
-    cola,
-    patas,
-  };
-}
 
 /**
  * Las Palmas de Gran Canaria — Trazado real del entorno de Mata y Risco de San Nicolás:
@@ -118,7 +20,7 @@ function crearGatito() {
  * - Ramificaciones reales (Turia, Tajo, Venus y Saturno) entre casitas de colores.
  */
 export function trazarRisco(t: Taller): Sitio {
-  const { pieza, superficie, azar, ventanas, escena } = t;
+  const { pieza, superficie, azar, ventanas } = t;
   const { caja, esfera, poste, piramide } = t.formas;
   const { adoquin, basalto, teja } = t.materiales;
   const tenido = (base: T.MeshStandardMaterial, color: string) => {
@@ -535,127 +437,5 @@ export function trazarRisco(t: Taller): Sitio {
     else pieza(esfera, i % 2 ? '#7d8152' : '#6b7448', x, y + 0.15, z, 0.4 + azar() * 0.4, 0.3, 0.4 + azar() * 0.3);
   }
 
-  // --- Bizcocho: gatito naranja real que huye por Domingo Guerra del Río y sus ramificaciones hasta Saturno ---
-  const gatito = crearGatito();
-  escena.add(gatito.grupo);
-
-  const misionCompletada = () => {
-    const qm = (window as unknown as { game?: { registry?: { get(k: string): { estaCompletada?(id: string): boolean } } } })
-      .game?.registry?.get('quest-manager');
-    return qm?.estaCompletada?.('bizcocho') ?? false;
-  };
-
-  // Tramos de huida siguiendo las calles reales: Domingo Guerra del Río -> Turia -> Tajo -> Venus -> Saturno
-  const paradas: Punto2D[][] = [
-    [{ x: 14.5, z: -2.0 }], // Parada 0: en Domingo Guerra del Río junto al Castillo de Mata
-    [
-      { x: 14.5, z: 9.8 },
-      { x: 6.5, z: 9.8 },
-    ], // Parada 1: se mete en Calle Turia
-    [
-      { x: 14.5, z: 9.8 },
-      { x: 14.5, z: 19.0 },
-      { x: 5.5, z: 19.0 },
-    ], // Parada 2: sube a Calle Tajo
-    [
-      { x: 14.5, z: 19.0 },
-      { x: 14.5, z: 27.5 },
-      { x: 5.0, z: 27.5 },
-    ], // Parada 3: sube a Calle Venus
-    [
-      { x: 14.5, z: 27.5 },
-      { x: 14.5, z: 36.2 },
-      { x: 5.0, z: 36.2 },
-      { x: 5.0, z: 41.8 },
-    ], // Parada 4: fondo del callejón sin salida de Calle Saturno (acorralado)
-  ];
-
-  const yaCompletada = misionCompletada();
-  let etapa = yaCompletada ? paradas.length - 1 : 0;
-  const colaRuta: Punto2D[] = [];
-  const posGato: Punto2D = yaCompletada ? { x: 29.7, z: 4.0 } : { ...paradas[0][0] };
-  let faseGato = 0;
-  let pesoCorrer = 0;
-  let esperandoAlejarse = false;
-
-  gatito.grupo.position.set(posGato.x, calle(posGato.x, posGato.z), posGato.z);
-
-  return {
-    amarres: [
-      [0, 0, -400],
-      [1, 0, -400],
-      [2, 0, -400],
-    ],
-    enSeco: [],
-    puntoHablante: (npc) =>
-      npc === 'bizcocho' ? new T.Vector3(gatito.grupo.position.x, gatito.grupo.position.y, gatito.grupo.position.z) : undefined,
-    actualizar(dt, tiempo, posJugador, enDialogo, hablarNpc) {
-      if (misionCompletada()) {
-        pesoCorrer = T.MathUtils.damp(pesoCorrer, 0, 8, dt);
-        gatito.cola.rotation.z = Math.sin(tiempo * 2.2) * 0.14;
-        gatito.cabeza.rotation.y = Math.sin(tiempo * 1.1) * 0.08;
-        for (const p of gatito.patas) p.rotation.x = 0;
-        gatito.grupo.position.y = calle(posGato.x, posGato.z);
-        return;
-      }
-
-      const distJugador = Math.hypot(posJugador.x - posGato.x, posJugador.z - posGato.z);
-      if (esperandoAlejarse && distJugador > 2.3) esperandoAlejarse = false;
-
-      if (!enDialogo && colaRuta.length === 0) {
-        if (etapa < paradas.length - 1 && distJugador < 2.8) {
-          etapa++;
-          colaRuta.push(...paradas[etapa]);
-        } else if (etapa === paradas.length - 1 && distJugador < 1.7 && !esperandoAlejarse) {
-          esperandoAlejarse = true;
-          hablarNpc('bizcocho');
-        }
-      }
-
-      let corriendo = false;
-      let dirX = posJugador.x - posGato.x;
-      let dirZ = posJugador.z - posGato.z;
-
-      if (colaRuta.length > 0) {
-        corriendo = true;
-        let resto = 5.4 * dt;
-        while (resto > 0 && colaRuta.length > 0) {
-          const destino = colaRuta[0];
-          const dx = destino.x - posGato.x;
-          const dz = destino.z - posGato.z;
-          const largo = Math.hypot(dx, dz);
-          if (largo < 0.05) {
-            posGato.x = destino.x;
-            posGato.z = destino.z;
-            colaRuta.shift();
-            continue;
-          }
-          dirX = dx;
-          dirZ = dz;
-          const paso = Math.min(largo, resto);
-          posGato.x += (dx / largo) * paso;
-          posGato.z += (dz / largo) * paso;
-          resto -= paso;
-          if (paso >= largo) colaRuta.shift();
-        }
-      }
-
-      if (Math.hypot(dirX, dirZ) > 0.01) {
-        const objetivo = Math.atan2(dirX, dirZ);
-        const diff = Math.atan2(Math.sin(objetivo - gatito.grupo.rotation.y), Math.cos(objetivo - gatito.grupo.rotation.y));
-        gatito.grupo.rotation.y += diff * (1 - Math.exp(-12 * dt));
-      }
-
-      pesoCorrer = T.MathUtils.damp(pesoCorrer, corriendo ? 1 : 0, 12, dt);
-      faseGato += dt * 16 * pesoCorrer;
-      const zancada = Math.sin(faseGato) * 0.75 * pesoCorrer;
-      gatito.patas[0].rotation.x = gatito.patas[3].rotation.x = zancada;
-      gatito.patas[1].rotation.x = gatito.patas[2].rotation.x = -zancada;
-      gatito.cuerpo.position.y = Math.abs(Math.sin(faseGato)) * 0.045 * pesoCorrer;
-      gatito.cola.rotation.z = Math.sin(tiempo * (corriendo ? 9 : 3)) * 0.2;
-      gatito.cola.rotation.x = corriendo ? 0.35 : 0;
-      gatito.cabeza.rotation.y = corriendo ? 0 : Math.sin(tiempo * 2.1) * 0.12;
-      gatito.grupo.position.set(posGato.x, calle(posGato.x, posGato.z), posGato.z);
-    },
-  };
+  return { ...seguirABizcocho(t), recortables: [canteria] };
 }

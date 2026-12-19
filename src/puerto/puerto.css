@@ -531,6 +531,7 @@
 }
 
 
+.puerto article button[data-accion="misi"],
 .puerto article button[data-accion="hilera"],
 .puerto.observando article button[aria-keyshortcuts] {
   margin-right: 6px;
@@ -555,4 +556,32 @@
     grid-template-columns: max-content max-content;
   }
   .puerto.observando article:has(button[aria-keyshortcuts]:not([hidden])) p { grid-column: 1 / -1; }
+}
+
+
+/* La pista y el botón para seguir a Bizcocho dejan libre el centro de la calle. */
+.puerto article:has([data-accion="misi"]:not([hidden])) [data-accion="accion"] { margin-top: 4px; }
+@media (max-width: 700px), (max-height: 500px) {
+  .puerto article:has([data-accion="misi"]:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    box-sizing: border-box;
+    width: min(390px, calc(100vw - 38px));
+    max-width: 100%;
+    padding: 8px 10px;
+  }
+  .puerto article:has([data-accion="misi"]:not([hidden])) :is(h2, small) { display: none; }
+  .puerto article:has([data-accion="misi"]:not([hidden])) p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.24;
+  }
+  .puerto article:has([data-accion="misi"]:not([hidden])) button[data-accion] {
+    padding: 5px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.13;
+  }
 }

@@ -3,6 +3,7 @@ import { barrancoMogan, playaMogan } from './sitios/mogan';
 import { despejarPaseo } from './visibilidad';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { GuiaGato } from './sitios/bizcocho';
 import type { SalidaSilbo } from './vozSilbo';
 import type { cargarRecursos } from './recursos';
 import { PUEBLOS, type Plano, type Pueblo, type Rincon } from '../data/pueblos';
@@ -85,6 +86,7 @@ export interface Sitio {
     noche?: number,
     reverso?: boolean,
   ) => void;
+  bizcocho?: GuiaGato;
   /** Posición actual de un interlocutor dinámico para colocar el bocadillo. */
   puntoHablante?: (npc: string) => T.Vector3 | undefined;
 }
@@ -983,7 +985,7 @@ export function crearMaqueta(
     if (sitio.falua) barcos.push(sitio.falua.amarre);
   }
   const jugador = persona(inicio.x, inicio.z, false),
-    pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'mogan' ? 'pescador' : undefined);
+    pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'mogan' ? 'pescador' : pueblo === 'risco-san-nicolas' ? 'vecina' : undefined);
   escena.add(jugador, pastor);
   for (const geo of [caja, esfera, poste, piramide]) geo.dispose();
   return {
@@ -1000,5 +1002,6 @@ export function crearMaqueta(
     actualizarSitio: sitio?.actualizar,
     callar: sitio?.callar,
     puntoSitio: sitio?.puntoHablante,
+    gato: sitio?.bizcocho,
   };
 }

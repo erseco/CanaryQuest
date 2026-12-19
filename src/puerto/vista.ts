@@ -47,7 +47,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -151,7 +151,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla);
@@ -270,13 +270,14 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, mecer, actualizarSitio, puntoSitio, callar } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, mecer, actualizarSitio, puntoSitio, callar, gato } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
     trazar,
     datosPartida?.salidaSilbo,
   );
+  if (gato && datosPartida) gato.preparar(datosPartida.partida, datosPartida.guardar);
   const conPanuelo = () => !!datosPartida?.partida.inventario.includes(PANUELO);
   tender?.(datosPartida?.partida.puntadas ?? [], conPanuelo());
   const conManifiesto = () => !!datosPartida?.partida.inventario.includes(MANIFIESTO);
@@ -288,11 +289,12 @@ export async function abrirPuerto(
   jugador.visible = !escaparate;
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
-  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
+  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato ? personaje.nombre : personaje.nombre.toLowerCase()}`;
   const pescaLista = () => pueblo === 'mogan' && datosPartida?.partida.misiones['pesca-de-mogan']?.estado === 'completada';
   let enFaena = pescaLista();
   pastor.visible = !!personaje && !enFaena;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
+  if (gato) pastor.rotation.y = -1.8;
   const faena = pueblo === 'mogan' && !enFaena && !escaparate ? prepararFaena(exterior, barcos[0], pastor) : undefined;
   const rebano = pueblo === 'dunas'
     ? reunirCabras(exterior, datosPartida?.partida.misiones['pastor-roque-nublo'])
@@ -548,6 +550,7 @@ export async function abrirPuerto(
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
   const irAMaquinas = root.querySelector<HTMLButtonElement>('[data-accion="correo"]')!;
   let juntoAPilas: Rincon['colada'];
+  const misi = root.querySelector<HTMLButtonElement>('[data-accion="misi"]')!;
   const leer = root.querySelector<HTMLButtonElement>('[data-accion="libro"]')!;
   const hilera = root.querySelector<HTMLButtonElement>('[data-accion="hilera"]')!;
   const linterna = root.querySelector<HTMLButtonElement>('[data-accion="linterna"]')!;
@@ -1183,6 +1186,22 @@ export async function abrirPuerto(
       activar: () => hablar(),
       gesto: 'hablar',
     });
+  const indiceGato = gato ? lugares.length : -1;
+  if (gato) lugares.push({
+    nombre: BIZCOCHO.nombre,
+    get punto() { return gato.destino(); },
+    activar: () => {
+      if (!gato.enCasa) return;
+      gato.ronronear();
+      const { x, z } = gato.cama;
+      contar({
+        ...gato.cama.espera, nombre: BIZCOCHO.casa, vista: -1.757,
+        texto: BIZCOCHO.cesta, reverso: BIZCOCHO.ronroneo,
+        detalle: { tema: 'bizcocho', x, y: 0, z, segunda: -1.02 },
+      });
+    },
+    gesto: 'usar',
+  });
   const rotulos = carteles.map(({ indice, texto }) => {
     const { punto, gesto } = lugares[indice];
     const dibujo = lugares[indice].nombre === GOLFO.pescante ? 'gancho'
@@ -1220,7 +1239,7 @@ export async function abrirPuerto(
   const disponible = (i: number) => (i !== indicePersona || !enFaena) && (i !== indiceRastro || rastroActivo);
   const cercano = () =>
     lugares.reduce((mejor, l, i) => {
-      if (!disponible(i)) return mejor;
+      if (!disponible(i) || (i === indiceGato && !gato?.enCasa)) return mejor;
       const dist = Math.hypot(pos.x - l.punto.x, pos.z - l.punto.z);
       return dist < 1.12 &&
         (mejor < 0 || dist < Math.hypot(pos.x - lugares[mejor].punto.x, pos.z - lugares[mejor].punto.z))
@@ -1247,6 +1266,12 @@ export async function abrirPuerto(
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
+    misi.hidden = !gato?.pista || !!dialogo.length || gato.cerca || (!!gato.enCasa && i === indiceGato);
+    if (gato) {
+      misi.textContent = gato.enCasa ? BIZCOCHO.casa : gato.vuelve ? BIZCOCHO.volver
+        : datosPartida?.partida.refugio ? BIZCOCHO.paso : BIZCOCHO.buscar;
+      marca.visible = !detalle && !gato.enCasa && !gato.vuelve && !gato.pista;
+    }
     const alLibro = detalle?.tema === 'serin' && dialogo.length === 1;
     leer.hidden = (!alLibro && detalle?.tema !== 'publiteca') || !datosPartida || !dialogo.length;
     if (!leer.hidden) {
@@ -1315,7 +1340,7 @@ export async function abrirPuerto(
       : casaActual
         ? casaActual.nombre
         : personaje
-          ? personaje.encargo
+          ? gato?.enCasa || gato?.vuelve ? BIZCOCHO.aCasa : personaje.encargo
           : enBosque ? SILBO.titulo : enValle ? QUESERIA.titulo : plano.sitio
             ? zona
             : guia.muelle;
@@ -1328,7 +1353,7 @@ export async function abrirPuerto(
           : enBuceo() ? tieneAlbum() ? FOTOSUB.logro : FOTOSUB.mesa
           : queseria() ? conCalco() ? objetivo() : QUESERIA.mesa : oficio ? listo ? (objetivo() || OFICIOS.listo) : OFICIOS[oficio].inicio : guia.enCasa
         : personaje
-          ? objetivo() || personaje.buscar
+          ? gato?.pista || objetivo() || personaje.buscar
           : enBosque ? objetivo() || SILBO.buscar : enValle ? objetivo() || QUESERIA.buscar : rastroActivo && objetivo()
             ? objetivo()
             : guinea ? GUINEA.bienvenida
@@ -1344,7 +1369,7 @@ export async function abrirPuerto(
       : casaActual
         ? guia.puerta
         : i >= 0
-          ? lugares[i].nombre
+          ? i === indiceGato ? BIZCOCHO.casa : lugares[i].nombre
           : hablarCon && !enFaena && !objetivo()
             ? hablarCon
             : textoLugares;
@@ -1367,6 +1392,10 @@ export async function abrirPuerto(
   }
   function visitar(i: number) {
     if (dialogo.length || casaActual || !lugares[i] || !disponible(i)) return;
+    if (gato && i === indiceGato && !gato.pista) {
+      visitar(indicePersona);
+      return;
+    }
     const l = lugares[i];
     if (cercano() === i) {
       // Si se interactúa durante el último paso, descartar también la
@@ -1445,6 +1474,9 @@ export async function abrirPuerto(
     (e) => {
       const boton = (e.target as HTMLElement).closest('button')?.dataset.accion;
       switch (boton) {
+        case 'misi':
+          visitar(indiceGato);
+          break;
         case 'correo':
           jugarCorreo();
           break;
@@ -1733,6 +1765,11 @@ export async function abrirPuerto(
         jugarCorreo();
         return;
       }
+      if (!e.repeat && e.code === 'KeyB' && !misi.hidden) {
+        e.preventDefault();
+        visitar(indiceGato);
+        return;
+      }
       if (!e.repeat && e.code === 'KeyB' && !leer.hidden) {
         e.preventDefault();
         leerLibro();
@@ -1880,7 +1917,8 @@ export async function abrirPuerto(
       z0 = pos.z;
     const antesCasa = casaActual;
     let giroPaso = 0;
-    if (!dialogo.length && !trabajo?.open && !tramo?.abierta && !cuaderno?.dialogo.open) {
+    const enMenu = carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open;
+    if (!dialogo.length && !enMenu) {
       const h = pulsada('KeyD', 'ArrowRight') - pulsada('KeyA', 'ArrowLeft'),
         v = pulsada('KeyS', 'ArrowDown') - pulsada('KeyW', 'ArrowUp');
       const rotar = pulsada('KeyR') - pulsada('KeyQ');
@@ -1964,13 +2002,15 @@ export async function abrirPuerto(
       if (!movimientoReducido.matches) habitacion.actualizar(tiempo);
     } else if (!movimientoReducido.matches) rebano?.(tiempo);
     if (!casaActual && !reducir) mecer(dt);
-    if (!casaActual) actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
+    const pistaGato = gato?.pista;
+    if (!casaActual && !(gato && enMenu)) actualizarSitio?.(dt, tiempo, pos, dialogo.length > 0, (npc) => {
       if (dialogo.length > 0) return;
       ruta = [];
       alLlegar = undefined;
       teclas.clear();
       avisar?.('npc-hablar', { npc });
     }, reducir, faseCaminar, jugador, detalle, luz, !!detalle && dialogo.length === 1);
+    if (gato && pistaGato !== gato.pista) refrescar();
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
@@ -2033,7 +2073,9 @@ export async function abrirPuerto(
       && (oleajeQuieto !== reducir || (!reducir && tiempo - ultimaSombra >= 0.2));
     const viajeroCambio = jugador.visible
       && (!posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y || pesoCaminar > 0.05);
-    if (viajeroCambio || barcoCambio || lance) {
+    const gatoCambio = gato && !enMenu && tiempo - ultimaSombra > 0.1 &&
+      (gato.enMarcha || gato.cerca || (!reducir && detalle?.tema === 'bizcocho'));
+    if (viajeroCambio || barcoCambio || lance || gatoCambio) {
       ultimaSombra = tiempo;
       oleajeQuieto = reducir;
       sol.shadow.needsUpdate = true;
@@ -2060,7 +2102,7 @@ export async function abrirPuerto(
         const anfitrion = casaActual?.anfitrion;
         const rincon = npcRincon?.npc === npc ? npcRincon : undefined;
         const vecino = personaje?.npc === npc ? personaje : undefined;
-        quienHabla = (anfitrion?.npc === npc ? anfitrion.nombre : undefined) ?? rincon?.nombre ?? vecino?.nombre ?? npc;
+        quienHabla = (anfitrion?.npc === npc ? anfitrion.nombre : undefined) ?? rincon?.nombre ?? vecino?.nombre ?? (npc === 'bizcocho' ? BIZCOCHO.nombre : npc);
         if (!casaActual) {
           if (rincon) hablante = new T.Vector3(rincon.x, alturaPaseo(rincon.x, rincon.z, pueblo), rincon.z);
           else if (vecino && pastor.visible && pos.distanceTo(pastor.position) < 3) hablante = pastor.position.clone();

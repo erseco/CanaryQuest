@@ -1,4 +1,4 @@
-import { LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
@@ -122,7 +122,9 @@ export function crearCuaderno(partida: Partida, reintentar: () => void,
         );
         for (const mision of Object.values(MISIONES)) {
           const estado = partida.misiones[mision.id];
-          const pista = estado?.estado === 'activa' ? OBJETIVOS[mision.id]?.pasos[estado.paso] : undefined;
+          const pista = estado?.estado !== 'activa' ? undefined
+            : mision.id === 'bizcocho' && estado.paso === 1 ? BIZCOCHO.rastro[partida.refugio ?? 0]
+            : OBJETIVOS[mision.id]?.pasos[estado.paso];
           grupos[estado?.estado ?? 'pendiente'].push(estado?.estado === 'activa'
             ? `${mision.titulo} · ${Math.min(estado.paso + 1, mision.pasos.length)}/${mision.pasos.length}${pista ? ' · ' + pista : ''}`
             : mision.titulo);

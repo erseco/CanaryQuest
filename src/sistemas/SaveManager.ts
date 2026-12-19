@@ -1,3 +1,4 @@
+import { refugioValido } from './Bizcocho';
 import { casilla } from './almacen';
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
@@ -63,6 +64,8 @@ export interface Partida {
   hilera?: number;
   /** Lugar de la pieza y puentes abiertos en el libro de la Publiteca. */
   lectura?: Lectura;
+  /** Última esquina de Bizcocho, solo durante la búsqueda en el Risco. */
+  refugio?: number;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -195,6 +198,8 @@ export const SaveManager = {
         }
         if (!Array.isArray(e.origenes) || !e.origenes.length) delete e.origenes;
       }
+      const gato = dato.misiones.bizcocho;
+      if (!refugioValido(dato.refugio) || gato?.estado !== 'activa' || gato.paso !== 1) delete dato.refugio;
       return dato;
     } catch {
       return null;

@@ -177,6 +177,20 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'bizcocho') {
+    const k = T.MathUtils.smoothstep(angulo, -1.757, punto.segunda);
+    const zoom = T.MathUtils.lerp(
+      Math.min(0.627, camara.aspect * 0.728), Math.min(0.819, camara.aspect * 0.934), k,
+    ) * DISTANCIA_INICIAL / distancia;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const radio = T.MathUtils.lerp(2.526, 1.56, k);
+    camara.position.set(x + radio * Math.sin(angulo), y + 1.17 + k * 0.22, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y + T.MathUtils.lerp(0.534, 0.223, k), z + T.MathUtils.lerp(0.504, -0.068, k));
+    return;
+  }
   if (punto.tema === 'linterna' || punto.tema === 'meridiano') {
     const torre = punto.tema === 'linterna';
     const aumento = DISTANCIA_INICIAL / distancia;

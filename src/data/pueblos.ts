@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada'; segunda: number };
+    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3444,8 +3444,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     personaje: {
       npc: 'vecina-risco',
       nombre: 'Doña Carmen',
-      x: 29.0,
-      z: 4.0,
+      x: 31.95,
+      z: 4.22,
       encargo: 'Rescata a Bizcocho',
       buscar: 'Doña Carmen busca a su gatito en la Avenida Primero de Mayo.',
       mision: 'bizcocho',
@@ -3485,6 +3485,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [37.0, -14.5, 42.5, 12.0], y: 0 },                            // Calle Bravo Murillo (al este de la gasolinera)
       ],
       vallas: [
+        [31.43, 2.55, 32.48, 3.63],                                    // Cesta de Bizcocho
         [33.0, -10.8, 35.2, -9.8],                                     // Isla de surtidores Moeve
         [36.0, -13.8, 39.2, -10.8],                                    // Tienda y cafetería Moeve
       ],

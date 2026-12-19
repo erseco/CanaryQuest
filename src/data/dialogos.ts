@@ -85,17 +85,17 @@ export const DIALOGOS: Record<string, string[]> = {
   ],
   // Las Palmas de Gran Canaria — Rescata a Bizcocho
   'bizcocho-encargo': [
-    '¡Ay, viajero! Mi gatito Bizcocho se asustó con el tráfico de Primero de Mayo y echó a correr por Domingo Guerra del Río arriba.',
-    'Es muy desconfiado: cada vez que alguien se acerca se aparta. Si lo vas empujando hacia algún callejón sin salida de lo alto del Risco, seguro que logras cogerlo.',
+    '¡Ay, mi Bizcocho! Un bocinazo lo asustó. Lo vi doblar por Domingo Guerra del Río, junto al castillo.',
+    'Es el gatito naranja del pañuelo azul. Párate a un par de pasos de él. Si cierra los ojos y levanta la cola, quiere que lo sigas.',
   ],
   'bizcocho-en-curso': [
-    '¿Viste a Bizcocho? Subió por Domingo Guerra del Río y se mete por las callejuelas de colores.',
+    'Mira las huellas en los escalones. Cuando lo veas, espera quieto y deja que te mire. ¡Ya verás qué despacio parpadea!',
   ],
   'bizcocho-gracias': [
-    '¡Miau! (Bizcocho ya no tiene adónde escapar en el callejón y se deja coger entre ronroneos.)',
-    'Al volver a los brazos de Doña Carmen, te regala un corazón: así aguantarás más golpes.',
+    '¡Miauu! Bizcocho te roza la pierna con la frente. Luego se vuelve y mira escaleras abajo.',
+    'Ya se fía de ti. Tienes un corazón más. Ahora, ¡a casa con doña Carmen!',
   ],
-  'bizcocho-completada': ['Bizcocho ronronea tranquilo junto a Doña Carmen, ya sin miedo.'],
+  'bizcocho-completada': ['¡Gracias, mi cielo! Si vieras lo bien que duerme en esa cesta… Hasta me ha dejado terminar la bufanda.'],
 };
 
 /** Pantalla de ayuda del menú de pausa (ESC). */
@@ -372,7 +372,34 @@ export const PORTADA = {
 };
 
 /** Lo que pide el diario de viaje en cada paso de las misiones de los personajes de los pueblos. */
+export const BIZCOCHO = {
+  nombre: 'Bizcocho',
+  paso: 'Seguir a Bizcocho',
+  buscar: 'Buscar a Bizcocho',
+  volver: 'Volver con Bizcocho',
+  aCasa: 'De vuelta en la avenida',
+  espera: 'Quédate quieto a su lado. Cuando levante la cola, te enseñará por dónde seguir.',
+  cerca: 'Está en el callejón. Párate cerca de él y espera a que se acerque.',
+  casa: 'La cesta de Bizcocho',
+  encuentro: 'Ya confía en ti. Al cerrar el diálogo empezará a bajar hacia la avenida.',
+  llegada: 'Bizcocho baja por las escaleras. Acompáñalo hasta la cesta de doña Carmen.',
+  juntos: 'Bizcocho descansa con doña Carmen. Acércate a la cesta para verlo.',
+  cesta: 'Doña Carmen forró la cesta con un trocito de su bufanda. Bizcocho amasa la lana, primero con una pata y luego con la otra.',
+  ronroneo: 'Fíjate en la punta blanca de la cola. Aún se mueve un poquito… ¡Se quedó dormido!',
+  rastro: [
+    'Busca al gato del pañuelo azul en Domingo Guerra del Río, junto al castillo.',
+    'Sigue sus huellas hasta las escaleras de Turia. Ha parado frente al número 3.',
+    'En el siguiente rellano, sigue las pisadas por la calle Tajo.',
+    'Busca el siguiente callejón de la cuesta. Bizcocho te espera en Venus.',
+    'Gira en el mirador y sigue las huellas hasta el fondo de la calle Saturno.',
+  ],
+};
+
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'bizcocho': {
+    pasos: ['', BIZCOCHO.rastro[0]],
+    completada: BIZCOCHO.juntos,
+  },
   'queso-majorero': {
     pasos: [
       'Entra en el taller de la quesera, al otro lado del puente.',
