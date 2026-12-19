@@ -1299,3 +1299,13 @@ escuchar un tono de juego cada cinco segundos. El banco de pruebas, las
 tres bocanas, las boyas de juguete y el farol son invenciones. La falúa
 comparte casco y animación de remo con el viaje del correíllo. Modelos,
 oleaje, farol en SVG y sonidos sintetizados son propios (GPL-3.0).
+
+**La hilera de Orchilla** recrea con juguetes el traslado de la piedra
+de Arucas desde el embarcadero que documenta Puertos de Tenerife. El
+número de camellos, las tres paradas y la pesa de latón son licencias de
+juego. Las tallas articuladas, el camino y el sonido son propios (GPL-3.0).
+Referencias para el [camello canario](https://www.gobiernodecanarias.org/ganaderia/temas/razas_autoctonas/camello_canario.html),
+su [morfología](https://www.mapa.gob.es/es/ganaderia/temas/zootecnia/razas-ganaderas/razas/catalogo-razas/otras-especies/camello-canario/datos_morfologicos),
+el [paso](https://zslpublications.onlinelibrary.wiley.com/doi/10.1111/j.1469-7998.1974.tb03144.x),
+los [apoyos](https://pmc.ncbi.nlm.nih.gov/articles/PMC7051995/) y los
+travesaños de la [silla](https://hdiecan.org/wp-content/uploads/tainacan-items/5/8551/MAFFIOTE-1993-Glosario-de-canarismos.pdf#page=142).

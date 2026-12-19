@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { RELOJ } from '../src/sistemas/Reloj';
+import { CAMELLO } from '../src/sistemas/Hilera';
 import { FAROL } from '../src/sistemas/Linterna';
 import { LAMINA, PARADAS } from '../src/sistemas/TuboGuinea';
 import { LAGARTO, SOLANAS } from '../src/sistemas/Solana';
@@ -363,5 +364,19 @@ it('conserva un ajuste de la óptica o una cala de Orchilla sin duplicar la reco
   p.inventario.push(FAROL);
   SaveManager.guardar(p);
   delete p.linterna;
+  expect(SaveManager.cargar()).toEqual(p);
+});
+
+it('conserva solo paradas intermedias de la hilera y retira el progreso al obtener la talla', () => {
+  const p = SaveManager.nueva();
+  for (const n of [-1, 0, 0.5, 1, 2, 3, 10]) {
+    p.hilera = n;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.hilera).toBe(n === 1 || n === 2 ? n : undefined);
+  }
+  p.hilera = 1;
+  p.inventario.push(CAMELLO);
+  SaveManager.guardar(p);
+  delete p.hilera;
   expect(SaveManager.cargar()).toEqual(p);
 });

@@ -165,6 +165,15 @@
   cambia a «Sin prisa» durante una pausa, al volver se reconoce la boya.
   El toque distingue los cristales de los pomos y de los haces de luz.
 
+- **La hilera de Orchilla**. Toca los sillares en «Piedra de Arucas» o
+  pulsa J. Guía dos camellos de madera por la pista hasta el faro. La
+  pesa se mueve con el dedo o las flechas. «Sin prisa» permite avanzar
+  por pasos. Se probó el regreso al título durante la subida, la
+  recuperación de ambas paradas y el enlace con «La primera luz» en
+  los dos sentidos. En simulación se verificaron los apoyos de las patas,
+  el encuadre en cinco tamaños, el sonido al equilibrar la carga y la
+  liberación de los recursos de las figuras tras veinte recorridos.
+
 ## Navegación, costa y comprobaciones
 
 - En el mapa, tocar un nombre o su marca traza una ruta de puntos por tierra.
@@ -244,6 +253,6 @@
 
 ## Prioridades
 
-- Recrear el viaje de la piedra en Orchilla. Recorrer y documentar El Pinar.
+- Hacer que la talla camine en la mochila. Recorrer y documentar El Pinar.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.
