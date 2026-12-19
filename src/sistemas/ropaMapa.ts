@@ -8,8 +8,8 @@ export function vestirMapa(texturas: Phaser.Textures.TextureManager, estilo: Atu
   const base = texturas.get('viajero-base').getSourceImage() as HTMLImageElement;
   g.clearRect(0, 0, base.width, base.height);
   g.drawImage(base, 0, 0);
-  if (estilo.camisa !== 'mar') {
-    const c = parseInt(CAMISAS[estilo.camisa].slice(1), 16);
+  if (estilo.abrigo || estilo.camisa !== 'mar') {
+    const c = estilo.abrigo ? 0x2c5077 : parseInt(CAMISAS[estilo.camisa].slice(1), 16);
     const imagen = g.getImageData(0, 0, base.width, base.height);
     const p = imagen.data;
     for (let i = 0; i < p.length; i += 4) {
@@ -26,6 +26,21 @@ export function vestirMapa(texturas: Phaser.Textures.TextureManager, estilo: Atu
     for (let i = 0; i < 5; i++) {
       const x = i * 32 + 16;
       const y = fila * 64 + 19 - (fila === 1 ? 0 : i % 2);
+      if (estilo.abrigo) {
+        g.fillStyle = '#bb2e40';
+        g.fillRect(x - 7, y + 12, 14, 4);
+        g.fillStyle = '#ffdb8d';
+        g.fillRect(x - 7, y + 14, 14, 1);
+      }
+      if (estilo.gorro) {
+        g.fillStyle = '#a22c43';
+        g.fillRect(x - 6, y - 2, 12, 6);
+        g.fillStyle = '#db483b';
+        g.fillRect(x - 7, y + 1, 14, 4);
+        g.fillStyle = '#ffdb8d';
+        g.fillRect(x - 7, y + 3, 14, 1);
+        g.fillRect(x - 2, y - 5, 4, 4);
+      }
       if (estilo.sombrero) {
         g.fillStyle = '#885222';
         g.fillRect(x - 11, y + 2, 22, 3);

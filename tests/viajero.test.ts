@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { SaveManager } from '../src/sistemas/SaveManager';
-import { atuendo, descubrir, recuperarViajero } from '../src/sistemas/Viajero';
+import { atuendo, descubrir, paraPasear, recuperarViajero, resolverSubida } from '../src/sistemas/Viajero';
 
 it('abre el vestuario a partidas anteriores sin contar dos veces el mismo paseo', () => {
   const p = SaveManager.nueva();
@@ -23,4 +23,22 @@ it('valida colores, lugares y premios guardados sin tocar las misiones', () => {
   expect(p.visitas).toEqual(['teror']);
   expect(p.atuendo).toEqual({ camisa: 'mar', gafas: false, sombrero: false });
   expect(p.inventario).toEqual(['recuerdo']);
+});
+
+it('el mapa del teleférico exige acertar ambos retos en orden y respeta el atuendo de costa', () => {
+  const p = SaveManager.nueva();
+  p.visitas = ['mogan', 'agaete', 'teror'];
+  p.atuendo = { camisa: 'pino', sombrero: true, gafas: true };
+  expect(resolverSubida(p, '8')).toBe(false);
+  expect(p.mapaTeide).toBeUndefined();
+  expect(resolverSubida(p, 'tenerife')).toBe(true);
+  expect(resolverSubida(p, 'tenerife')).toBe(false);
+  expect(resolverSubida(p, '16')).toBe(false);
+  expect(p.mapaTeide).toBe(1);
+  expect(resolverSubida(p, '8')).toBe(true);
+  expect(resolverSubida(p, '8')).toBe(false);
+  p.pueblo = 'teide';
+  expect(paraPasear(p)).toEqual({ camisa: 'pino', sombrero: false, gafas: true, gorro: true, abrigo: true });
+  p.pueblo = 'mogan';
+  expect(paraPasear(p)).toEqual({ camisa: 'pino', sombrero: true, gafas: true });
 });

@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { VIAJERO as t } from '../data/dialogos';
 import { PUEBLOS } from '../data/pueblos';
-import { atuendo, CAMISAS, PREMIOS, type Camisa } from '../sistemas/Viajero';
+import { atuendo, CAMISAS, paraPasear, PREMIOS, type Camisa } from '../sistemas/Viajero';
 import type { Partida } from '../sistemas/SaveManager';
 import type { Diorama } from './cargarJuego';
 import { mostrarDiorama, ventanaDiorama } from './diorama';
@@ -13,6 +13,7 @@ import './vestidor.css';
 export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () => void): Diorama {
   const estilo = atuendo(partida);
   const n = partida.visitas?.length ?? 0;
+  const cumbre = partida.pueblo === 'teide';
   const panel = document.createElement('dialog');
   panel.className = 'diorama vestidor';
   panel.setAttribute('aria-labelledby', 'titulo-vestidor');
@@ -26,6 +27,7 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
       <div class="camisas"></div>
       <strong>${t.complementos}</strong>
       <div class="prendas"></div>
+      ${cumbre ? `<p>${t.enCumbre}</p>` : ''}
       <button class="principal">${t.guardar}</button>
     </section>`;
   const escena = new T.Scene();
@@ -67,30 +69,42 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
   const camisas = panel.querySelector('.camisas')!;
   const prendas = panel.querySelector('.prendas')!;
   function actualizar() {
-    vestir(estilo);
+    const puesto = paraPasear(partida, estilo);
+    vestir(puesto);
     panel.querySelector('strong span')!.textContent = t.colores[estilo.camisa];
     for (const b of camisas.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.value === estilo.camisa));
-    for (const b of prendas.querySelectorAll('button')) b.setAttribute('aria-pressed', String(estilo[b.value as keyof typeof PREMIOS]));
+    for (const b of prendas.querySelectorAll('button')) b.setAttribute('aria-pressed', String(!!puesto[b.value as keyof typeof puesto]));
   }
   for (const color of Object.keys(CAMISAS) as Camisa[]) {
     const b = document.createElement('button');
     b.value = color;
     b.setAttribute('aria-label', t.colores[color]);
     b.style.setProperty('--color', CAMISAS[color]);
-    b.onclick = () => { estilo.camisa = color; actualizar(); };
+    b.onclick = () => {
+      estilo.camisa = color;
+      if (!cumbre) delete estilo.abrigo;
+      actualizar();
+    };
     camisas.append(b);
   }
-  for (const id of Object.keys(PREMIOS) as (keyof typeof PREMIOS)[]) {
+  for (const id of ['gafas', 'sombrero', 'abrigo', 'gorro'] as const) {
     const b = document.createElement('button');
     b.value = id;
     b.textContent = t[id];
-    b.disabled = n < PREMIOS[id];
-    if (b.disabled) {
+    const falta = id === 'gafas' || id === 'sombrero' ? n < PREMIOS[id]
+      : (partida.mapaTeide ?? 0) < (id === 'abrigo' ? 1 : 2);
+    b.disabled = falta || (cumbre && id !== 'gafas');
+    if (falta) {
       const pista = document.createElement('small');
-      pista.textContent = t.descubre(PREMIOS[id]);
+      pista.textContent = id === 'gafas' || id === 'sombrero' ? t.descubre(PREMIOS[id]) : t.subida;
       b.append(pista);
     }
-    b.onclick = () => { estilo[id] = !estilo[id]; actualizar(); };
+    b.onclick = () => {
+      estilo[id] = !estilo[id];
+      if (id === 'sombrero') delete estilo.gorro;
+      if (id === 'gorro') estilo.sombrero = false;
+      actualizar();
+    };
     prendas.append(b);
   }
   actualizar();

@@ -200,10 +200,25 @@ export const VIAJERO = {
   titulo: 'Mi viajero', guardar: 'Guardar', volver: 'Volver', girar: 'Girar', camisa: 'Camisa',
   colores: { mar: 'Azul mar', coral: 'Coral', pino: 'Verde pino', retama: 'Amarillo', violeta: 'Violeta' },
   complementos: 'Complementos', gafas: 'Gafas de sol', sombrero: 'Sombrero de palma',
+  abrigo: 'Abrigo y bufanda', gorro: 'Gorro de lana', subida: 'Reto del Teide',
+  enCumbre: 'En el Teide llevas el equipo de abrigo. Al bajar, recuperas tu ropa.',
   descubre: (n: number) => `Descubre ${n} lugares`,
   viajes: (n: number, total: number) => `${n} de ${total} lugares descubiertos`,
   estreno: (premio: string) => `¡${premio}! Ya puedes elegir este premio en Menú → Mi viajero.`,
   aviso: 'Elige el color de tu camisa en Menú → Mi viajero.',
+};
+
+export const SUBIDA = {
+  ruta: 'El mapa del teleférico', volver: 'Volver al mapa', subir: 'Subir al Teide',
+  piezas: (n: number) => `${n} de 2 trozos de mapa`,
+  inicio: 'Consigue las dos piezas y la ropa de abrigo para subir a La Rambleta.',
+  isla: '¿En qué isla está el Teide?',
+  pistaIsla: 'Su nombre empieza por T. También están allí La Laguna y el valle de La Orotava.',
+  primera: '¡Tenerife! Ya tienes medio mapa, el abrigo y la bufanda.',
+  frio: 'En la base hay 12 °C y arriba hay 4 °C. ¿Cuántos grados baja la temperatura?',
+  grados: (n: string) => n + ' °C',
+  pistaFrio: 'Cuenta desde 4 hasta 12. ¿Cuántos pasos has dado?',
+  fin: '¡Mapa completo!', premio: 'Has ganado el gorro de lana. Ponte el abrigo y la bufanda y sube a La Rambleta.',
 };
 
 export const PASEO = {

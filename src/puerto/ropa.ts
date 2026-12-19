@@ -40,13 +40,33 @@ export function prepararRopa(modelo: ReturnType<typeof persona>) {
   }
   pieza('#ffdc66', 0.3, 0.267, 0.254, 0.072, 0.072, 0.068, bola);
   reunir(sombrero);
+  const gorro = new T.Group(), abrigo = new T.Group();
+  modelo.cabeza.add(gorro);
+  modelo.cabeza.parent!.add(abrigo);
+  const lana = '#aa283a', borde = '#ffdb8d';
+  pieza(lana, 0, 0.286, -0.02, 0.76, 0.48, 0.722, new T.IcosahedronGeometry(0.5, 1));
+  pieza('#d9473c', 0, 0.193, 0, 0.735, 0.164, 0.714, palma);
+  pieza(borde, 0, 0.182, 0, 0.733, 0.041, 0.736, palma);
+  pieza('#fff5cc', 0, 0.54, -0.04, 0.206, 0.19, 0.198, bola);
+  reunir(gorro);
+  for (let i = 0; i < 4; i++) {
+    pieza(i % 2 ? '#273e65' : '#2c5077', 0, 0.057 + 0.103 * i, 0, 0.601, 0.124, 0.597, palma);
+  }
+  pieza(borde, 0, 0.203, 0.298, 0.019, 0.39, 0.028);
+  pieza(lana, 0, 0.436, 0, 0.694, 0.174, 0.67, palma);
+  pieza(borde, 0, 0.417, 0, 0.739, 0.032, 0.715, palma);
+  pieza('#ca3843', 0.105, 0.288, 0.342, 0.14, 0.315, 0.067, undefined, -0.057, 0, 0.255);
+  pieza(borde, 0.134, 0.184, 0.349, 0.145, 0.035, 0.073, undefined, -0.057, 0, 0.255);
+  reunir(abrigo);
   return (a: Atuendo) => {
-    const color = tela.set(CAMISAS[a.camisa]);
+    const color = tela.set(a.abrigo ? '#2c5077' : CAMISAS[a.camisa]);
     for (const { colores, indices } of mangas) {
       for (const i of indices) colores.setXYZ(i, color.r, color.g, color.b);
       colores.needsUpdate = true;
     }
     gafas.visible = a.gafas;
     sombrero.visible = a.sombrero;
+    abrigo.visible = !!a.abrigo;
+    gorro.visible = !!a.gorro;
   };
 }

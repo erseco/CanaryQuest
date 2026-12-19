@@ -90,7 +90,7 @@ import { crearRetratosDialogo } from './retratosDialogo';
 import { crearCuaderno, nombreObjeto } from './cuaderno';
 import { menuPaseo, type AjustesPaseo } from './menuPaseo';
 import { prepararRopa } from './ropa';
-import { atuendo, PREMIOS } from '../sistemas/Viajero';
+import { paraPasear, PREMIOS } from '../sistemas/Viajero';
 import { VIAJERO } from '../data/dialogos';
 import { entregas, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { abrirOficio } from './oficios';
@@ -368,7 +368,7 @@ export async function abrirPuerto(
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
   jugador.visible = !escaparate;
   const vestir = datosPartida && prepararRopa(jugador);
-  if (datosPartida) vestir?.(atuendo(datosPartida.partida));
+  if (datosPartida) vestir?.(paraPasear(datosPartida.partida));
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
   const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || jameos || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
@@ -2533,7 +2533,7 @@ export async function abrirPuerto(
           if (datosPartida && vestir) {
             const { partida, guardar } = datosPartida;
             iniciar(() => import('./vestidor'), ({ abrirVestidor }) => abrirVestidor(root, partida, () => {
-              vestir(atuendo(partida));
+              vestir(paraPasear(partida));
               sol.shadow.needsUpdate = true;
               guardar();
             }));
@@ -3507,7 +3507,7 @@ export async function abrirPuerto(
           else if (vecino && pastor.visible && pos.distanceTo(pastor.position) < 3) hablante = pastor.position.clone();
           else hablante = puntoSitio?.(npc);
         }
-        retratos = crearRetratosDialogo(npc, quienHabla, datosPartida?.partida.atuendo);
+        retratos = crearRetratosDialogo(npc, quienHabla, datosPartida && paraPasear(datosPartida.partida));
         (hablante ? textoBocadillo : parrafo).before(retratos);
       } else quienHabla = casaActual?.nombre ?? barrio.nombre;
       dialogo = [...lineas];

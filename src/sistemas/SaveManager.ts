@@ -49,6 +49,7 @@ export interface Partida {
   pueblo?: Pueblo;
   visitas?: Pueblo[];
   atuendo?: Atuendo;
+  mapaTeide?: 1 | 2;
   escala?: string;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
@@ -144,7 +145,6 @@ export const SaveManager = {
       if (crudo === null) return null;
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
-      recuperarViajero(dato);
       if (!dato.pueblo || typeof dato.escala !== 'string') delete dato.escala;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
       if (dato.fletes !== undefined) {
@@ -306,6 +306,7 @@ export const SaveManager = {
       else delete dato.trazado;
       const gato = dato.misiones.bizcocho;
       if (!refugioValido(dato.refugio) || gato?.estado !== 'activa' || gato.paso !== 1) delete dato.refugio;
+      recuperarViajero(dato);
       return dato;
     } catch {
       return null;

@@ -322,6 +322,12 @@ export function crearRetratosDialogo(id: string, nombre: string, estilo?: Atuend
     viajero.ropa = [CAMISAS[estilo.camisa], CAMISAS[estilo.camisa]];
     if (estilo.gafas) viajero.detalle = 'gafas';
     if (estilo.sombrero) viajero.tocado = 'sombrero';
+    if (estilo.gorro) viajero.gorra = ['#ffdb8d', '#a22c43'];
+    if (estilo.abrigo) {
+      viajero.ropa = ['#2c5077', '#273e65'];
+      viajero.acento = '#db483b';
+      if (!estilo.gafas) viajero.detalle = 'bufanda';
+    }
   }
   retratos.append(
     crearRetrato(viajero, 'Viajero', 'Retrato del viajero'),
