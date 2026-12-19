@@ -67,6 +67,11 @@ pista de juguete. Toca el cesto, el carril libre o el otro camión. Con teclado
 se gira con ← y →, se frena con ↓ y se empuja o pita con E. «Sin prisa»
 espera cada decisión. La partida se guarda al recoger cada cesto.
 
+En **El Pinar de El Hierro**, busca la Publiteca detrás de las paradas
+de guagua de la plaza del Mentidero. Baja por La Paz o por El Chamorro,
+cruza el arco del campanario y sube por San Antón hasta el mirador de
+Taibique. Hay carretera de ida y vuelta a La Restinga.
+
 Los puertos de Agaete, Santa Cruz,
 Los Cristianos, San Sebastián, Playa Blanca, Corralejo y Puerto del Rosario
 enlazan con el ferry (Fred. Olsen o Baleària, según la línea real).

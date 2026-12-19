@@ -4,9 +4,10 @@ import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO,
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as PUNTA from '../puerto/sitios/orchilla-plano';
+import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { VALVERDE, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -136,7 +137,8 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'; segunda: number };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -405,7 +407,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         [17.24, 24.12, 21.76, 24.58], // puertas y cristaleras
       ],
     },
-    salidas: {},
+    salidas: { tierra: 'el-pinar' },
+    carretera: { x: -28.35, z: -0.56 },
     casas: [
       casa('Bar de la avenida', -27, -4.8, 4.2, 3.6, 3.2, '#2f6f9f', 'taberna'),
       casa('Apartamentos del faro', -22, -4.9, 4.6, 5.3, 3.4, '#3c8d7a'),
@@ -3394,26 +3397,34 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     poi: 'el-pinar',
     plano: {
       sitio: 'el-pinar',
-      orillas: [],
-      canales: [],
-      palmeras: [],
-      sinMar: true,
-      sinFaroles: true,
-      bruma: [32, 120],
-      suelos: [
-        { r: [-2.6, -18, 2.6, 0], y: 2.25, y2: 0 },
-        { r: [-2.6, 0, 2.6, 17], y: 0, y2: -2.1 },
-        { r: [2.6, -5, 13, 4], y: 0 },
-      ],
-      vallas: [[9.9, -3.6, 12.1, -1.4]],
+      orillas: [], canales: [], palmeras: [],
+      sinMar: true, sinFaroles: true,
+      cuesta: { desnivel: 7, picado: 0.566 },
+      bruma: [33, 118],
+      foco: [2, 20],
+      suelos: PINAR_FISICO.SUELOS,
+      vallas: PINAR_FISICO.VALLAS,
     },
-    salidas: {},
+    salidas: { tierra: 'la-restinga' },
+    carretera: { x: -27.82, z: 42.07 },
     casas: [],
-    inicio: { x: 5.8, z: 1.9 },
+    inicio: PINAR_FISICO.LLEGADA,
     rincones: [
-      { nombre: 'Plaza del Mentidero', cartel: true, x: 7, z: 0, texto: 'En esta plaza de Taibique se juntan los vecinos y los caminos que cruzan El Pinar.' },
-      { nombre: 'Bar Chachi', cartel: true, x: -1.8, z: -6, texto: 'En el número 48 de la Travesía del Pino sirven arepas y carne en vueltas.' },
-      { nombre: 'Bar El Mentidero', cartel: true, x: -1.8, z: -1.4, texto: 'Uno de los bares más antiguos de la isla. Aquí se para a tomar un café o un bocadillo antes de seguir camino.' },
+      { ...PINAR.plaza, x: 1.736, z: 7.59, vista: 2.931, cartel: true,
+        detalle: { tema: 'mentidero', x: 0.6, z: 5.85, y: PINAR_FISICO.PLAZA, segunda: 0.216 } },
+      { ...PINAR.libros, x: -3.73, z: 10.105, vista: 2.773,
+        detalle: { tema: 'publiteca', ...PINAR_FISICO.LIBROS, y: PINAR_FISICO.PLAZA, segunda: 3.282 } },
+      { ...PINAR.casino, x: -3.98, z: -3.239, vista: -0.164, cartel: true },
+      { ...PINAR.chachi, x: 12.35, z: -3.146, vista: -0.035 },
+      { ...PINAR.bar, x: 1.413, z: -3.153, vista: -0.22 },
+      { ...PINAR.calle, x: 12.46, z: 13.362, vista: 3.052,
+        detalle: { tema: 'la-paz', x: 12.35, z: 20.411, y: PINAR_FISICO.ESCALA, segunda: 3.381 } },
+      { ...PINAR.templo, x: 15.47, z: 43.12, vista: -1.939, cartel: true,
+        detalle: { tema: 'san-antonio', ...PINAR_FISICO.PUERTA, y: PINAR_FISICO.ATRIO, segunda: -0.717 } },
+      { ...PINAR.torre, x: 8.84, z: 40.12, vista: -2.936,
+        detalle: { tema: 'campanas', ...PINAR_FISICO.TORRE, segunda: -Math.PI } },
+      { ...PINAR.mirador, ...PINAR_FISICO.MIRADOR, vista: -1.657, cartel: true,
+        detalle: { tema: 'taibique', ...PINAR_FISICO.MIRADOR, y: PINAR_FISICO.CURVA, segunda: -2.772 } },
     ],
   },
   // Gran Canaria, Las Palmas: trazado real rotado +30° para alinear Avenida Primero de Mayo y

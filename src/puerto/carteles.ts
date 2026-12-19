@@ -104,21 +104,33 @@ export function crearCartel(texto: string, dibujo: Dibujo, punto: PuntoPuerto, b
     }
     const escala = -rotulo.z / camara.projectionMatrix.elements[5];
     const h = T.MathUtils.clamp((2 * escala * 34) / alto, 0.75, 1.24);
-    mapa.repeat.x = cerca ? 1 : 0.2;
-    const w = cerca ? Math.min(h * 5, escala * camara.aspect * 1.32) : h;
-    cartel.scale.set(w, h, 1);
+    // Al borde de una pantalla estrecha mostrar el símbolo entero,
+    // sin partir el nombre del lugar ni extender su zona de toque.
+    const semiancho = escala * camara.aspect;
+    const ancho = Math.min(h * 5, semiancho * 1.32);
     cartel.position.copy(sitio);
     // El ancla del muelle quedaba sobre la cara del viajero al empezar.
     // Subir la tabla lo justo para dejar libre la silueta vista por la cámara.
     cabeza.copy(pos).y += 1.78;
     cabeza.applyMatrix4(camara.matrixWorldInverse);
     const d = rotulo.z / cabeza.z;
-    const lateral = Math.abs(rotulo.x - cabeza.x * d) - w / 2;
+    const lateral = Math.abs(rotulo.x - cabeza.x * d);
     const subida = cabeza.y * d + h / 2 - rotulo.y;
-    const paso = 1 - T.MathUtils.smoothstep(lateral, 0.47, 1.12);
-    const altura = paso * Math.max(0, subida) / camara.matrixWorldInverse.elements[5];
+    const alzar = (w: number) => (1 - T.MathUtils.smoothstep(lateral - w / 2, 0.47, 1.12))
+      * Math.max(0, subida) / camara.matrixWorldInverse.elements[5];
+    // Al subir el letrero también se acerca al objetivo, en especial
+    // con la cámara en picado. Comprobar el hueco a esa profundidad.
+    const altoNombre = alzar(ancho);
+    const fondo = -rotulo.z - Math.min(1.65, altoNombre) * camara.matrixWorldInverse.elements[6];
+    const espacio = fondo / camara.projectionMatrix.elements[0];
+    const margen = espacio - Math.abs(rotulo.x);
+    const cabe = cerca && margen > ancho / 2 + 0.016 * espacio;
+    const altura = cabe ? altoNombre : alzar(h);
+    mapa.repeat.x = cabe ? 1 : 0.2;
+    cartel.scale.set(cabe ? ancho : h, h, 1);
     cartel.position.y += Math.min(1.65, altura);
-    cartel.material.opacity = (1 - T.MathUtils.smoothstep(altura, 1.25, 1.7))
+    cartel.material.opacity = (cabe ? 1 : T.MathUtils.smoothstep(margen, h * 0.5, h * 0.868))
+      * (1 - T.MathUtils.smoothstep(altura, 1.25, 1.7))
       * (1 - T.MathUtils.smoothstep(distancia, 18, 30))
       * (dibujo === 'gancho' ? T.MathUtils.smoothstep(distancia, 1.65, 3.2) : 1);
   }

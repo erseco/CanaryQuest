@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
+import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
 import type { Panorama } from '../data/panoramas';
 import type { Plano, Rincon } from '../data/pueblos';
 
@@ -121,6 +122,18 @@ export function seguirPaseo(
       + Math.max(0.33 * monte, 0.37 * torre * (1 - T.MathUtils.smoothstep(alcance, 19.8, 24.7)));
     inclinacion = T.MathUtils.lerp(Math.max(alto, cuestaVilla), 0.302, plaza);
   }
+  if (plano.sitio === 'el-pinar') {
+    // Solo a la llegada se ve la fachada del Casino casi de frente.
+    const portada = (1 - T.MathUtils.smoothstep(Math.hypot(centro.x - MENTIDERO.x, centro.z - MENTIDERO.z), 1.6, 6.671))
+      * T.MathUtils.smoothstep(frente * 0.946 - lado * 0.324, 0.764, 0.942);
+    const callejon = T.MathUtils.smoothstep(centro.z, 7, 17) * (1 - T.MathUtils.smoothstep(centro.z, 33.6, 43));
+    const encima = (1 - T.MathUtils.smoothstep(alcance, 16.06, 21.408))
+      * (1 - T.MathUtils.smoothstep(Math.hypot(
+        centro.x + lado * alcance - CAMPANARIO.x,
+        centro.z + frente * alcance - CAMPANARIO.z,
+      ), 2.715, 7.618));
+    inclinacion = T.MathUtils.lerp(Math.max(base, 0.554 + 0.284 * callejon, 0.554 + 0.471 * encima), 0.318, portada);
+  }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
@@ -128,7 +141,7 @@ export function seguirPaseo(
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
   }
-  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste' || plano.sitio === 'valverde')
+  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste' || plano.sitio === 'valverde' || plano.sitio === 'el-pinar')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   if (plano.sitio === 'guinea') {
     // De espaldas al risco, levantar el objetivo al alejar la cámara.
@@ -147,7 +160,8 @@ export function seguirPaseo(
     ? 1.137 * T.MathUtils.smoothstep(frente, 0.18, 0.69) * T.MathUtils.smoothstep(centro.z, -3.2, 4.1)
       * (1 - T.MathUtils.smoothstep(centro.z, 9.6, 14.9)) : 0;
   const linterna = faro * Math.min(3.495, Math.max(0, radio * (0.105 - margen) - 0.534));
-  const mira = centro.y + linterna + Math.min(2.2, radio * margen) + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
+  const entrada = plano.sitio === 'el-pinar' ? Math.min(1.33, Math.max(0, 0.558 - inclinacion) * 5.38) : 0;
+  const mira = centro.y + entrada + linterna + Math.min(2.2, radio * margen) + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
   camara.position.set(
     centro.x + lado * radio,
     mira + radio * inclinacion,
@@ -178,7 +192,12 @@ export function mirarDetalle(
     camara.lookAt(x, y + (torre ? 5.897 + 4.993 * giro : 1.415 + 0.853 * giro), z);
     return;
   }
-  const escala = punto.tema === 'lagarto' ? Math.min(1.059, camara.aspect * 0.884)
+  const frenteIglesia = T.MathUtils.smoothstep(angulo, -1.939, -0.717);
+  const campanario = 1 - T.MathUtils.smoothstep(angulo, -Math.PI, -2.936);
+  const escala = punto.tema === 'san-antonio' ? Math.min(0.437 + 0.305 * frenteIglesia, camara.aspect * (0.408 + 0.266 * frenteIglesia))
+    : punto.tema === 'mentidero' ? Math.min(0.742, camara.aspect * (0.765 - 0.188 * T.MathUtils.smoothstep(angulo, 0.216, 2.931)))
+    : punto.tema === 'campanas' ? Math.min(0.583 + 0.215 * campanario, camara.aspect * 1.089)
+    : punto.tema === 'lagarto' ? Math.min(1.059, camara.aspect * 0.884)
     : punto.tema === 'rodadero' ? Math.min(0.858, Math.max(0.54, camara.aspect * 0.94))
     : punto.tema === 'aves' ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
   const maximo = punto.tema === 'vencejo' ? Math.min(0.85, camara.aspect * 0.991) : Infinity;
@@ -186,6 +205,47 @@ export function mirarDetalle(
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
+  }
+  if (punto.tema === 'mentidero') {
+    const giro = 1 - T.MathUtils.smoothstep(angulo, 0.216, 2.931);
+    const r = 9.462 + 6.14 * giro;
+    camara.position.set(x + r * Math.sin(angulo), y + 6.177 + 1.52 * giro, z + r * Math.cos(angulo));
+    camara.lookAt(x, y + 1.114 + 1.22 * giro, z - 7.521 * giro);
+    return;
+  }
+  if (punto.tema === 'publiteca') {
+    const giro = T.MathUtils.smoothstep(angulo, 2.773, 3.282);
+    const r = 4.603 - 1.548 * giro;
+    camara.position.set(x + r * Math.sin(angulo), y + 1.837, z + r * Math.cos(angulo));
+    camara.lookAt(x - 0.472 * (1 - giro), y + 1.138, z - 0.414);
+    return;
+  }
+  if (punto.tema === 'la-paz') {
+    const g = T.MathUtils.smoothstep(angulo, 3.052, 3.381);
+    camara.position.set(x + 0.372 - 0.913 * g, y + 4.73 - 1.694 * g, z - 8.86 + g * 9.133);
+    camara.lookAt(x - 1.94 * g, y + 1.546 - g * 1.829, z + 4.32 + g * 15.722);
+    return;
+  }
+  if (punto.tema === 'san-antonio') {
+    const g = frenteIglesia;
+    // Subir primero junto al portón. En la diagonal directa se
+    // atravesaría la escalera exterior del campanario.
+    camara.position.set(x - 4.214 - 5.719 * g * g, y + 2.89 + g * 5.11, z - 0.791 + 12.361 * g);
+    camara.lookAt(x + g * 0.314, y + 2.572 + 0.837 * g, z);
+    return;
+  }
+  if (punto.tema === 'campanas') {
+    const g = campanario;
+    const r = 11.714 - 8.321 * g;
+    camara.position.set(x + r * Math.sin(angulo), y + 5.293 + 3.626 * g, z + r * Math.cos(angulo));
+    camara.lookAt(x, y + 6.171 + 2.592 * g, z);
+    return;
+  }
+  if (punto.tema === 'taibique') {
+    const g = 1 - T.MathUtils.smoothstep(angulo, -2.772, -1.657);
+    camara.position.set(x - 4.452 + 4.223 * g, y + 7.475 - 5.431 * g * g, z - 4.619 + g * 9.983);
+    camara.lookAt(x + 16.119 - g * 10.317, y + 2.679 - 4.372 * g, z + 2.892 + 17.87 * g);
+    return;
   }
   if (punto.tema === 'vencejo') {
     const giro = T.MathUtils.smoothstep(angulo, -0.741, 1.113);

@@ -1312,3 +1312,39 @@ travesaños de la [silla](https://hdiecan.org/wp-content/uploads/tainacan-items/
 
 La peana de madera, los volantes de latón y la cinta de 48 listones
 del camello de la mochila son un juguete mecánico original (GPL-3.0).
+
+
+### El Pinar de El Hierro
+
+El paseo de Taibique, el cielo, la vegetación y las piezas de la plaza,
+las fachadas, el templo y las campanas son modelos y dibujos propios (GPL-3.0).
+Se reutilizan los materiales de cal, adoquín y teja del juego. Se acortaron
+las cuestas y se añadió un paso entre las fincas para volver sin rodeo.
+Los desniveles, los patios y las casas secundarias son interpretaciones.
+
+- [Google Maps](https://www.google.com/maps/@27.70302,-17.98018,17z)
+  y vistas de Street View de junio de 2025 de
+  [la travesía](https://www.google.com/maps/@27.703715,-17.9809911,3a,75y,337.89h,98.13t/data=!3m4!1e1!3m2!1s-nx5Sq16IRzis6xyLWWBIQ!2e0),
+  [La Paz](https://www.google.com/maps/@27.7036752,-17.9807476,3a,75y,169.1h,91.07t/data=!3m4!1e1!3m2!1sf708xYIlvYWYnngyjQrBkA!2e0),
+  [la portada de la iglesia](https://www.google.com/maps/@27.702138,-17.979279,3a,75y,66.35h,92.87t/data=!3m4!1e1!3m2!1sQkR5LH4dMa0abhRtsMoqZA!2e0),
+  [el lateral de la nave](https://www.google.com/maps/@27.7022944,-17.9791439,3a,75y,200.44h,83.92t/data=!3m4!1e1!3m2!1suPvTunGnMqzdzVDmx_cUGQ!2e0),
+  [el arco](https://www.google.com/maps/@27.7022224,-17.9792039,3a,75y,200.44h,83.92t/data=!3m4!1e1!3m2!1siaZkiFsPbPAThdug3lMrMQ!2e0) y
+  [el mirador](https://www.google.com/maps/@27.7015588,-17.9804234,3a,75y,92.73h,83.61t/data=!3m4!1e1!3m2!1s4ZEzvVfv6_PdObvKC90Vnw!2e0).
+  Se consultaron las imágenes para situar las calles y entender el
+  aspecto de los edificios. No se incluyen imágenes de Google en el juego.
+- Situación relativa de [la plaza](https://mapcarta.com/es/W304506962),
+  [la iglesia](https://mapcarta.com/es/W74677814) y
+  [el mirador](https://mapcarta.com/es/N11527697298) en Mapcarta,
+  © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright)
+  (ODbL). No se dispuso de las huellas catastrales ni del modelo de elevación
+  del IGN para este paseo.
+- [Publiteca](https://www.aytoelpinar.org/index.php/noticias/317-el-pinar-amplia-la-publiteca-del-mentidero),
+  [antiguo Casino](https://www.elhierro.es/es/centro-de-interpretacion-geologica),
+  [El Mentidero](https://www.elpinardeelhierro.es/index.php/es/bares-restaurantes/el-pinar/item/199-el-mentidero)
+  y [Bar Chachi](https://www.elpinardeelhierro.es/index.php/en/bar-rest/el-pinar/item/390-bar-chachi).
+- [San Antonio Abad](https://caminosnaturales.es/es/red-de-caminos-naturales/poi-detalle/ID.07.03.07.03/84b3fbc3-a653-4b71-b6e3-e3b4ff9e5f87),
+  [su campanario](https://bienmesabe.org/noticia/2008/septiembre/concluye-la-restauracion-del-campanario-de-san-antonio-abad)
+  y [la plaza de la iglesia](https://www.meridianosau.es/ruta-de-la-serie-temporadas/plaza-de-la-iglesia-de-san-antonio-abad-el-pinar-de-el-hierro-t1/).
+- [Plan General de Ordenación de El Pinar, pp. 44 y 183](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/EH/Pina/PGO/TIP/pgo-epi-die-mi/pgo-epi-die-mi-01.pdf#page=183)
+  y [Cabildo, ficha H-12](https://www.elhierro.es/sites/portalc18site/files/Territorio/Plan%20de%20ordenaci%C3%B3n%20del%20territorio/Tomo%201.pdf#page=226)
+  para la ladera, las higueras, los muros y los cultivos de las medianías.

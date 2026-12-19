@@ -246,7 +246,7 @@ export const VISITAS = {
   },
   'el-pinar': {
     nombre: 'El Pinar de El Hierro', zona: 'Taibique · El Hierro',
-    descripcion: 'Recorre la Travesía del Pino, desde los bares de Taibique hasta la plaza del Mentidero.',
+    descripcion: 'De la Publiteca de El Mentidero, baja por La Paz y cruza el arco del campanario de Taibique.',
   },
   valverde: {
     nombre: 'Valverde', zona: 'Capital · El Hierro',
@@ -1597,4 +1597,52 @@ export const CANTERIA = {
     return ambas ? `Se alzan las dos patas ${lado}s.`
       : `En el aire, la pata ${delantera ? 'delantera' : 'trasera'} ${lado}.`;
   },
+};
+
+export const PINAR = {
+  plaza: {
+    nombre: 'Plaza del Mentidero',
+    texto: '¡Qué oficio el de este banco! Guarda el sitio a quien espera la guagua y a quien se queda un rato más de tertulia.',
+    reverso: 'Frente a los dos tejadillos, busca la casa de los balcones blancos. Ahí estaba el Casino de El Pinar.',
+  },
+  casino: {
+    nombre: 'Antiguo Casino',
+    texto: 'El antiguo Casino guarda la historia de la isla en piedras. Hoy alberga el Centro de Interpretación Geológica.',
+    reverso: 'En sus salas se aprende cómo nació El Hierro y qué usos encontraron los artesanos para los materiales volcánicos.',
+  },
+  chachi: {
+    nombre: 'Bar Chachi',
+    texto: 'En las mesas verdes de la esquina ya huele a arepas y a carne en vueltas. Desde aquí se ve quién sube por La Paz.',
+  },
+  bar: {
+    nombre: 'Bar El Mentidero',
+    texto: 'Un café, un bocadillo y un rato de charla. Este es uno de los bares más antiguos de El Hierro.',
+  },
+  libros: {
+    nombre: 'Publiteca',
+    texto: '¡Una biblioteca al aire libre! Los vecinos llenan estas casetas con libros que pasan de mano en mano.',
+    reverso: 'Algunos conservan el nombre de quien los leyó. En la primera página de este hay dibujado un campanario.',
+  },
+  calle: {
+    nombre: 'Calle La Paz',
+    texto: 'Deja atrás los adoquines de la Travesía del Pino. Por esta calle se baja hacia la iglesia de Taibique.',
+    reverso: 'Busca una casa de puertas azules. Justo enfrente hay un arco tan alto que bajo él pasan las procesiones.',
+  },
+  templo: {
+    nombre: 'San Antonio Abad',
+    texto: 'Esta iglesia de una sola nave se cubre con un techo de madera. En el retablo están San Antonio Abad y la Virgen de la Paz.',
+    reverso: 'Desde la puerta se ve el campanario al otro lado del atrio. En medio queda sitio para los bailarines.',
+  },
+  torre: {
+    nombre: 'Arco del campanario',
+    texto: 'La torre está separada de la iglesia. Cruza por debajo del arco de piedra roja para asomarte al mar.',
+    reverso: 'Fíjate en las esquinas. Sobre el cuerpo cuadrado se alza otro de ocho lados donde cuelgan las campanas.',
+  },
+  mirador: {
+    nombre: 'Mirador de Taibique',
+    texto: 'Desde esta curva se ven los tejados escalonados de Taibique. ¿Encuentras la cruz del campanario?',
+    reverso: 'Al otro lado de las tierras de cultivo asoma el Atlántico. La carretera sigue hasta La Restinga.',
+  },
+  mentidero: 'El Mentidero', rotulo: 'CHACHI', cartel: 'PUBLITECA',
+  informacion: 'i', guagua: 'GUAGUA', laPaz: 'Calle La Paz', geologia: 'Geología',
 };

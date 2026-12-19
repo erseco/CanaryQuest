@@ -183,6 +183,12 @@
   de las patas. Se simularon los dos sentidos de giro en seis formatos,
   el regreso al mismo objeto en la mochila y veinte aperturas y cierres.
 
+- **El Pinar de El Hierro**. El Mentidero, la Publiteca y el antiguo
+  Casino quedan por encima de dos cuestas que llevan a San Antonio Abad.
+  El arco se atraviesa por debajo de las dos campanas. El mirador enlaza
+  con La Restinga. Se simularon las nueve paradas, el viaje de ida y vuelta,
+  «Continuar», el regreso desde el mapa y 72 toques de objetos y edificios.
+
 ## Navegación, costa y comprobaciones
 
 - En el mapa, tocar un nombre o su marca traza una ruta de puntos por tierra.
@@ -262,6 +268,6 @@
 
 ## Prioridades
 
-- Recorrer y documentar El Pinar. Revisar la pisada en el paseo libre.
+- Dar vida a la Publiteca y al Casino. Revisar la pisada en el paseo libre.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.
