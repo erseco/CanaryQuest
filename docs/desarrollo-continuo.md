@@ -61,7 +61,13 @@
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
-  Las cabras vuelven al bebedero con su pelaje. Escalera del mirador despejada.
+  Las cabras vuelven al bebedero con su pelaje. La arena y las pisadas
+  comparten triángulos. La cámara sube al girar hacia el hotel o el faro.
+  Chispa acompasa el lomo a la pendiente en los pueblos. Con él se probó
+  la misión completa y el paseo por los once rincones hasta volver al
+  mirador. Se comprobaron los apoyos sobre el terreno en 1.053.732
+  puntos y la posición de la cámara sobre el barrio y junto al faro.
+  La vista muy cercana a la torre se inclina casi hasta la vertical.
 - **Garajonay**. Entre niebla, hojas y helechos, la turqué se adelanta por
   la baranda y se posa en el til. Ada enseña dos vuelos y el tercero se juega
   en el bosque. Cada aro se guarda. «Sin prisa» permite volar por turnos.
@@ -635,6 +641,6 @@
 
 ## Prioridades
 
-- Suavizar las pendientes en Maspalomas y llevar el paseo a los balcones de Teror.
+- Dar vida a las garcetas y al agua de la Charca. Seguir por los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

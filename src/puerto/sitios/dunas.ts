@@ -3,6 +3,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MASPALOMAS } from '../../data/dialogos';
 import type { Sitio, Taller } from '../maqueta';
 import {
+  MALLA,
+  cota,
   aLaCharca,
   arena,
   BARRANCO,
@@ -83,17 +85,11 @@ export function trazarDunas(t: Taller): Sitio {
   }
   {
     // Hasta el horizonte pintado por el norte y el oeste, donde sigue la isla.
-    const paso = 0.9,
-      [x0, z0, x1, z1] = [-84, -84, 62, 38];
-    const nx = Math.ceil((x1 - x0) / paso),
-      nz = Math.ceil((z1 - z0) / paso);
+    const { nx, nz, abscisa, ordenada, muestra } = MALLA;
     const p: T.Vector3[] = [];
     for (let j = 0; j <= nz; j++)
-      for (let i = 0; i <= nx; i++) {
-        const x = x0 + (i + (azar() - 0.5) * 0.35) * paso,
-          z = z0 + (j + (azar() - 0.5) * 0.35) * paso;
-        p.push(new T.Vector3(x, arena(x, z), z));
-      }
+      for (let i = 0; i <= nx; i++)
+        p.push(new T.Vector3(abscisa(i, j), muestra(i, j), ordenada(j)));
     const normal = new T.Vector3(),
       otro = new T.Vector3();
     for (let j = 0; j < nz; j++)
@@ -102,10 +98,11 @@ export function trazarDunas(t: Taller): Sitio {
           b = a + 1,
           c = a + nx + 1,
           d = c + 1;
-        for (const tri of (i + j) % 2 ? [[a, c, b], [b, c, d]] : [[a, c, d], [a, d, b]]) {
+        for (const tri of j % 2 ? [[a, c, d], [a, d, b]] : [[a, c, b], [b, c, d]]) {
           const [u, v, w] = tri.map((q) => p[q]);
           // Ni el fondo del mar ni lo que asomaría tras el horizonte pintado.
-          if (Math.max(u.y, v.y, w.y) < -1.05 || Math.hypot(u.x, u.z) > 84) continue;
+          const charca = u.x >= -37 && u.x <= -24 && u.z >= 7 && u.z <= 27;
+          if ((!charca && Math.max(u.y, v.y, w.y) < -1.05) || Math.hypot(u.x, u.z) > 84) continue;
           normal.subVectors(v, u).cross(otro.subVectors(w, u)).normalize();
           if (normal.y < 0) normal.negate();
           const [hex, rizado] = tono((u.x + v.x + w.x) / 3, (u.y + v.y + w.y) / 3, (u.z + v.z + w.z) / 3, normal, azar());
@@ -323,6 +320,7 @@ export function trazarDunas(t: Taller): Sitio {
   // --- Playa del Inglés: calles, rotonda y manzanas en la terraza ---
   const y0 = TERRAZA;
   const muros: T.BufferGeometry[] = [];
+  const encalado = tenido(cal, '#ffffff');
   /** Lo ya construido o trazado en la terraza, para rellenar el barrio sin pisarlo. */
   const ocupado: Rect[] = [TIRAJANA, FRANCIA, ALEMANIA, PASAJE, [1, -17, 14.5, -7], [9.8, -45, 22, -39.6]];
   /** Bloque de apartamentos encalado: franjas de ventanas por planta, balcones o tejado de teja. */
@@ -621,10 +619,11 @@ export function trazarDunas(t: Taller): Sitio {
     // Escalera: peldaños de piedra entre muretes, de la terraza a la arena.
     const [ex0, ez0, ex1, ez1] = ESCALERA,
       abajo = arena((ex0 + ex1) / 2, ez1);
-    for (let k = 0; k < 9; k++) {
-      const z = ez0 + (k + 0.5) * ((ez1 - ez0) / 9),
-        y = y0 + (abajo - y0) * ((k + 0.5) / 9);
-      pieza(caja, k % 2 ? '#c9bba3' : '#d3c6ae', (ex0 + ex1) / 2, (y - 1.2) / 2, z, ex1 - ex0, y + 1.2, (ez1 - ez0) / 9 + 0.02);
+    const peldaños = 12;
+    for (let k = 0; k < peldaños; k++) {
+      const z = ez0 + (k + 0.5) * ((ez1 - ez0) / peldaños),
+        y = y0 + (abajo - y0) * ((k + 0.5) / peldaños);
+      pieza(caja, k % 2 ? '#c9bba3' : '#d3c6ae', (ex0 + ex1) / 2, (y - 1.2) / 2, z, ex1 - ex0, y + 1.2, (ez1 - ez0) / peldaños + 0.02);
     }
     const largo = Math.hypot(ez1 - ez0, y0 - abajo);
     for (const x of [ex0 - 0.1, ex1 + 0.1])
@@ -656,7 +655,7 @@ export function trazarDunas(t: Taller): Sitio {
     // Los muros encalados de todo el barrio, en una sola malla.
     const planos = muros.map((g) => g.toNonIndexed());
     const todos = mergeGeometries(planos);
-    superficie(todos, tenido(cal, '#ffffff'), 0, 0, 0, 1, 1, 1, 2.6);
+    superficie(todos, encalado, 0, 0, 0, 1, 1, 1, 2.6);
     for (const g of [...muros, ...planos, todos]) g.dispose();
   }
 
@@ -672,12 +671,18 @@ export function trazarDunas(t: Taller): Sitio {
     pieza(caja, blanco, (plx0 - 6.5 - 46) / 2, LOSAS + 0.9, plz1 - 0.1, -46 - plx0 + 6.5, 0.06, 0.08);
     for (const x of [-53.5, -50, -36.8]) farola(x, LOSAS, 22);
     for (const x of [-52, -48.5]) banco(x, LOSAS, 22.6);
-    // Bajada en rampa a la playa, al este.
-    for (let k = 0; k < 6; k++) {
-      const x = -40.75 + k * 0.5,
-        y = LOSAS + (arena(x, 26) - LOSAS) * ((k + 0.5) / 6);
-      pieza(caja, '#d2c7b4', x, (y - 1) / 2, (plz0 + plz1) / 2, 0.52, y + 1, plz1 - plz0);
+    // La rampa de la plaza baja más al acercarse a la orilla.
+    const rampa = new T.PlaneGeometry(3.04, plz1 - plz0 + 0.05, 9, 20)
+      .rotateX(-Math.PI / 2)
+      .translate(-39.5, 0, (plz0 + plz1) / 2);
+    const pos = rampa.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const z = Math.min(plz1, Math.max(plz0, pos.getZ(i)));
+      pos.setY(i, cota(Math.max(-41, Math.min(-38, pos.getX(i))), z) + 0.016);
     }
+    rampa.computeVertexNormals();
+    superficie(rampa, tenido(adoquin, '#e1cfb1'), 0, 0, 0, 1, 1, 1, 1.9);
+    rampa.dispose();
     // Rocas de la punta, al pie de la torre.
     for (let i = 0; i < 26; i++) {
       const a = azar() * Math.PI - Math.PI * 0.05,
@@ -796,6 +801,7 @@ export function trazarDunas(t: Taller): Sitio {
       [0, 0, -400],
       [2, 0, -400],
     ],
+    recortables: [encalado],
     enSeco: [],
   };
 }

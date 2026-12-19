@@ -4,6 +4,7 @@ import { mirarTriana, seguirTriana } from './triana/camara';
 import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
 import { CHICO, GRANDE } from './sitios/salmor-plano';
+import { FARO as MASPALOMAS } from './sitios/dunas-plano';
 import { MURETE } from './sitios/julan-plano';
 import { PERCHA } from './sitios/espigon-plano';
 import type { Panorama } from '../data/panoramas';
@@ -254,11 +255,35 @@ export function seguirPaseo(
     const cerca = -frente * alcance - centro.z - 20.25 - 0.463 * (alcance - 16);
     inclinacion = Math.max(inclinacion, base + 1.075 * T.MathUtils.smoothstep(cerca, -4.7, 18.37));
   }
+  if (plano.sitio === 'dunas') {
+    // Con el hotel a la espalda, asomarse por encima de las dos
+    // alas para ver el arranque de la escalera y la primera baliza.
+    const { x, z } = centro;
+    const cerca = 1 - T.MathUtils.smoothstep(alcance, 16, 24);
+    const terraza =
+      (1 - T.MathUtils.smoothstep(Math.hypot(x - 8, z + 5.4), 2.3, 9.3)) * T.MathUtils.smoothstep(-frente, 0.06, 0.65);
+    const barrio = T.MathUtils.smoothstep(-z - frente * alcance, 2, 9);
+    // La linterna sobresale del palmeral. Medir su distancia a la
+    // visual evita picar la cámara cuando queda a un lado.
+    const faro = (MASPALOMAS[0] - x) * lado + (MASPALOMAS[1] - z) * frente;
+    const cruzado = Math.abs((MASPALOMAS[0] - x) * frente - (MASPALOMAS[1] - z) * lado);
+    const torre =
+      (1 - T.MathUtils.smoothstep(cruzado, 1.97, 6.7)) *
+      T.MathUtils.smoothstep(faro, 0, 4.7) *
+      (1 - T.MathUtils.smoothstep(faro - alcance, 1.35, 7));
+    inclinacion = Math.max(
+      inclinacion,
+      0.54 + 0.298 * cerca * barrio,
+      1.32 * terraza,
+      torre * Math.min(1.413 + 0.97 * (1 - T.MathUtils.smoothstep(alcance, 16, 23)), 18.55 / Math.max(1, faro - 2.95)),
+    );
+  }
   // Compensar el aumento de distancia al subir para conservar el tamaño del viajero.
   const escala = Math.sqrt((1 + base * base) / (1 + inclinacion * inclinacion));
   // En Guinea también se compensa el acortamiento aparente del cuerpo
   // al mirar desde la parte alta del risco.
   const radio = alcance * escala * (plano.sitio === 'guinea' ? Math.min(1, escala)
+    : plano.sitio === 'dunas' ? 1 - .244 * T.MathUtils.smoothstep(alcance, 19.8, 29.3) * T.MathUtils.smoothstep(inclinacion, .78, 1.33)
     : plano.sitio === 'teide' ? 1 - .146 * T.MathUtils.smoothstep(inclinacion, .861, 1.53)
     : plano.sitio === 'valverde' ? Math.min(1, Math.sqrt(escala)) : 1 + .199 * accesoGtc);
   const margen = alto < 660 ? 0.026 : 0.051;
@@ -279,7 +304,8 @@ export function seguirPaseo(
   const mira = centro.y + hueco + entrada + linterna + cumbre * Math.min(1.63, radio * .085) + techo + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
   camara.position.set(
     centro.x + lado * radio,
-    mira + radio * inclinacion,
+    mira + radio * inclinacion + (plano.sitio === 'dunas' ? 1.36 * (1 - T.MathUtils.smoothstep(
+      Math.hypot(centro.x + lado * radio - MASPALOMAS[0], centro.z + frente * radio - MASPALOMAS[1]), 1.93, 5.32)) : 0),
     centro.z + frente * radio,
   );
   camara.lookAt(centro.x, mira, centro.z);

@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { PUEBLOS } from '../src/data/pueblos';
 import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
-import { TERRAZA } from '../src/puerto/sitios/dunas-plano';
+import { crearChispa } from '../src/puerto/chispa';
+import { desmontarPiezas } from '../src/puerto/piezas';
+import { seguirPaseo } from '../src/puerto/encuadre';
+import { SaveManager } from '../src/sistemas/SaveManager';
+import { arena, FARO, MALLA, SENDERO, TERRAZA } from '../src/puerto/sitios/dunas-plano';
 import * as T from 'three';
 import { reunirCabras } from '../src/puerto/rebano';
 import { cabrasEnElMirador } from '../src/sistemas/RastroDunas';
@@ -115,4 +119,102 @@ describe('Dunas de Maspalomas', () => {
       }
     }
   }, 60_000);
+});
+
+describe('Relieve de arena y paseo al faro', () => {
+  it('las botas pisan el triángulo exacto incluso al cambiar de fila', () => {
+    const vertice = (i: number, j: number) => new T.Vector3(MALLA.abscisa(i, j), MALLA.muestra(i, j), MALLA.ordenada(j));
+    let casos = 0,
+      peor = 0;
+    for (let j = 25; j < 122; j += 3)
+      for (let i = 32; i < 147; i += 5) {
+        const a = vertice(i, j),
+          b = vertice(i + 1, j),
+          c = vertice(i, j + 1),
+          d = vertice(i + 1, j + 1);
+        for (const [u, v, w] of j % 2
+          ? [
+              [a, c, d],
+              [a, d, b],
+            ]
+          : [
+              [a, c, b],
+              [b, c, d],
+            ]) {
+          const q = u.clone().multiplyScalar(0.22).addScaledVector(v, 0.31).addScaledVector(w, 0.47);
+          peor = Math.max(peor, Math.abs(arena(q.x, q.z) - q.y));
+          casos++;
+        }
+      }
+    expect(casos).toBeGreaterThan(1400);
+    expect(peor).toBeLessThan(1e-5);
+  });
+  it('se recorre la cresta del sendero sin precipicios ni arena sobre los escalones', () => {
+    let peor = 0;
+    for (let i = 1; i < SENDERO.length; i++) {
+      const [x, z] = SENDERO[i - 1],
+        [u, v] = SENDERO[i];
+      let antes = alto(x, z);
+      for (let k = 1; k <= 128; k++) {
+        const y = alto(x + ((u - x) * k) / 128, z + ((v - z) * k) / 128);
+        peor = Math.max(peor, (128 * Math.abs(y - antes)) / Math.hypot(u - x, v - z));
+        antes = y;
+      }
+    }
+    expect(peor).toBeLessThan(0.74);
+    for (let z = -3.72; z < -0.76; z += 0.04)
+      for (const x of [7.4, 8, 8.6]) expect(arena(x, z)).toBeLessThan(alto(x, z) + 0.02);
+    expect(alto(8, -0.6)).toBeCloseTo(arena(8.65, -0.6));
+  });
+  it('deja seca la orilla por la que se camina entre las cañas', () => {
+    let minimo = 1;
+    for (let x = -35; x < -26; x += 0.094)
+      for (let z = 8; z <= 26; z += 0.085) {
+        if (pisa(x, z)) minimo = Math.min(minimo, alto(x, z));
+      }
+    expect(minimo).toBeGreaterThan(-0.82);
+    expect(arena(-30.8, 18)).toBeLessThan(-0.82);
+  });
+  it('la cámara pasa por encima de la linterna y las alas del Riu al girar', () => {
+    const c = new T.PerspectiveCamera(37, 844 / 390, 0.5, 175);
+    for (const [x, z] of [
+      [-27.19, 27.22],
+      [-34.4, 26.19],
+      [-40.1, 14.4],
+      [-50.56, 22.07],
+    ]) {
+      const v = new T.Vector3(x, alto(x, z), z);
+      for (const d of [16, 17.4, 21.5, 25.5, 41, 58]) {
+        for (let i = -16; i <= 16; i++) {
+          const giro = Math.atan2(FARO[0] - x, FARO[1] - z) + i * 0.02;
+          seguirPaseo(c, v.clone(), v, PUEBLOS.dunas.plano, giro, d, 390, 1 / 60);
+          const radio = Math.hypot(c.position.x - FARO[0], c.position.z - FARO[1]);
+          if (radio < 1.7) expect(c.position.y).toBeGreaterThan(14.86);
+          if (radio < 0.8) expect(c.position.y).toBeGreaterThan(16.34);
+        }
+      }
+    }
+    const v = new T.Vector3(8, TERRAZA, -5);
+    seguirPaseo(c, v.clone(), v, PUEBLOS.dunas.plano, Math.PI, 25.5, 390, 1 / 60);
+    // La visual entre el mirador y el objetivo salva el puente del hotel.
+    const y = v.y + ((c.position.y - v.y) * (-15 - v.z)) / (c.position.z - v.z);
+    expect(y).toBeGreaterThan(TERRAZA + 6.6);
+  });
+  it('Chispa inclina el lomo según los cuatro apoyos de la escalera', () => {
+    const partida = SaveManager.nueva();
+    partida.chispa = true;
+    const perro = crearChispa('dunas', partida);
+    const viajero = new T.Group();
+    for (let i = 0; i < 30; i++) {
+      viajero.position.set(8, 0, -4 + i * 0.083);
+      perro.actualizar(viajero, undefined, i / 60, 1 / 60, true);
+    }
+    expect(perro.grupo.rotation.x).toBeGreaterThan(0.5);
+    for (const x of [-0.123, 0.123])
+      for (const z of [-0.195, 0.195]) {
+        const pie = perro.grupo.localToWorld(new T.Vector3(x, 0, z));
+        expect(Math.abs(pie.y - alto(pie.x, pie.z))).toBeLessThan(0.02);
+      }
+    desmontarPiezas(perro.grupo);
+  });
 });

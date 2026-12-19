@@ -2,7 +2,7 @@ import * as T from 'three';
 import type { CasaPuerto, Pueblo } from '../data/pueblos';
 import type { Partida } from '../sistemas/SaveManager';
 import { aspectoCan, paseoConChispa, type AspectoCan } from '../sistemas/Chispa';
-import { alturaPaseo, rutaPuerto, sueloInterior, transitable } from './paseo';
+import { alturaPaseo, rutaPuerto, sueloInterior, sueloParaBotas, transitable } from './paseo';
 import { canDeRonda } from './vegueta/lumbre';
 import { desmontarPiezas, tallerDePiezas } from './piezas';
 
@@ -95,6 +95,8 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
   const { grupo, poner, animar } = probarChapa();
   let cara = aspectoCan(p);
   poner(cara);
+  const suelo = sueloParaBotas(pueblo);
+  grupo.rotation.order = 'YXZ';
   const paseo = paseoConChispa((de, a) => (anterior ? [] : rutaPuerto(de, a, pueblo)));
   let anterior: CasaPuerto | undefined;
   let siguiendo = false,
@@ -144,6 +146,20 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
       pos.set(meta.x, 0, meta.z);
     }
     pos.y = casa ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
+    // Orientar el eje de los hombros y el lomo sobre la pendiente.
+    // Una muestra tras un pretil o en otro piso no cuenta como apoyo.
+    if (!casa && !espera) {
+      const s = Math.sin(grupo.rotation.y),
+        c = Math.cos(grupo.rotation.y);
+      const desnivel = (dx: number, dz: number) => {
+        const h = suelo(pos.x + dx, pos.z + dz) - pos.y;
+        return Math.abs(h) > 0.255 ? 0 : h;
+      };
+      const largo = (desnivel(0.195 * s, 0.195 * c) - desnivel(-0.195 * s, -0.195 * c)) / 0.39;
+      const ancho = (desnivel(0.123 * c, -0.123 * s) - desnivel(-0.123 * c, 0.123 * s)) / 0.246;
+      grupo.rotation.x = -Math.atan(T.MathUtils.clamp(largo, -1, 1));
+      grupo.rotation.z = Math.atan(T.MathUtils.clamp(ancho, -0.831, 0.831) * Math.cos(grupo.rotation.x));
+    } else grupo.rotation.x = grupo.rotation.z = 0;
     fase += Math.min(paso * 5.4, dt * 30);
     peso = T.MathUtils.damp(peso, paso > 0.001 ? 1 : 0, 26, dt);
     animar(reducir ? 0 : t, fase, reducir ? 0 : peso);

@@ -161,19 +161,22 @@ export function viva(x: number, z: number): number {
 }
 /**
  * Crestas de las dunas vivas. El alisio sopla del nordeste: cada duna sube suave por barlovento
- * y cae a pico por la cara de avalancha, al suroeste. Las crestas serpentean y cambian de altura
+ * y desciende por la cara de avalancha, al suroeste. Las crestas serpentean y cambian de altura
  * a lo largo, como las barjanas que se unen en cordones.
  */
 function crestas(x: number, z: number): number {
   const s = (z - x) * Math.SQRT1_2, // a favor del viento
     c = (x + z) * Math.SQRT1_2; // a lo largo de la cresta
-  const f = (s + 2.2 * Math.sin(c * 0.38) + 1.3 * Math.sin(c * 0.16 + 1.3)) / 10.5;
+  const f = (s + 1.365 * Math.sin(c * 0.311) + 1.12 * Math.sin(c * 0.15 + 1.3)) / 14.1 - 0.08;
   const n = Math.floor(f),
     p = f - n;
-  const alto = 4 * (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(c * 0.27 + n * 2.3)));
-  // La cresta es un filo: el barlovento llega a ella con pendiente y la cara de avalancha cae de golpe.
-  const perfil = p < 0.72 ? 1 - Math.cos((Math.PI / 2) * (p / 0.72)) : (1 - (p - 0.72) / 0.28) ** 1.5;
-  return Math.max(0, alto * perfil - 0.2);
+  const alto = 3.235 * (0.65 + 0.35 * Math.sin(c * 0.202 + n * 2.3));
+  // La pendiente de sotavento es más corta. Redondear el pie y
+  // la cresta, con pendiente constante entre los dos extremos.
+  const k = 0.169,
+    u = p < 0.603 ? p / 0.603 : (1 - p) / 0.397;
+  const perfil = u < k ? (u * u) / (2 * k) : u > 1 - k ? 1 - k - ((1 - u) * (1 - u)) / (2 * k) : u - k / 2;
+  return Math.max(0, (alto * perfil) / (1 - k) - 0.12);
 }
 /** Montículos bajos de la arena quieta, cada uno sujeto por su mata. */
 function monticulos(x: number, z: number): number {
@@ -183,27 +186,81 @@ function monticulos(x: number, z: number): number {
 /** Altura de la terraza: el golf, más bajo, al oeste, y Playa del Inglés, que baja hacia su playa al este. */
 export const meseta = (x: number) => 1 + (TERRAZA - 1) * suave((x + 6) / 4) - 1.8 * suave((x - 22) / 20);
 /** Altura del terreno natural, sin las losas: arena, orillas, el talud de la terraza y la Charca. */
-export function arena(x: number, z: number): number {
+function relieve(x: number, z: number): number {
   const d = lado(COSTA, x, z);
   // La playa sube desde el agua; tras ella, la arena llana del pie de las dunas.
   let y = d < 6 ? -0.95 + 0.158 * d : Math.min(LOSAS, 0.008 + (d - 6) * 0.073);
   const e = lado(ESCARPE, x, z);
   // Las dunas nacen tras la playa, se apagan junto al palmeral y se amontonan contra la terraza.
-  const campo = suave((d - 7) / 6) * suave((-e - 0.5) / 4) * suave((x + 36) / 4);
+  // La lámina de agua acaba antes de las franjas de paso entre las cañas.
+  const c = aLaCharca(x, z) + 0.85;
+  const campo = suave((d - 6.3) / 8) * suave((-e + 0.5) / 6) * suave((x + 36) / 4) * suave((c - 0.35) / 5.5);
   const v = viva(x, z);
   y += campo * (v * crestas(x, z) + (1 - v) * monticulos(x, z));
   // El barranco llega a la Charca en un cauce poco hondo, entre cañas.
   y -= 0.6 * (1 - suave(Math.abs(lado(BARRANCO, x, z)) / 2.2)) * suave((9 - z) / 2);
   // Talud de la terraza: la arena sube hasta su borde.
-  y += (meseta(x) - y) * suave((e + 2.6) / 2.6);
+  y += (meseta(x) - y) * suave((e + 4.95) / 4.95);
   // La Charca: el agua al nivel del mar, con la orilla que sube rápido hacia la arena.
-  const c = aLaCharca(x, z);
   if (c < 0) return -0.9 - 0.5 * Math.min(1, -c / 1.5);
   if (c < 2.5) {
     const k = c / 2.5;
     return -0.9 + (y + 0.9) * k * (2 - k);
   }
-  return y;
+  // Bajo los peldaños la arena no debe asomar hasta el descansillo.
+  const canal = suave((2.44 - Math.abs(x - 8)) / 1.18) * suave((z + 4.9) / 1.13) * (1 - suave((z - 0.14) / 1.85));
+  const k = Math.max(0, Math.min(1, (z - ESCALERA[1]) / (ESCALERA[3] - ESCALERA[1])));
+  const nivel = TERRAZA + (1.15 - TERRAZA) * k - 0.21 * (1 - suave((z + 1.84) / 1.03));
+  return y + (nivel - y) * canal;
+}
+/** En la zona de paso, triángulos alternos de tres cuartos de metro.
+ * Se ensanchan al triple más allá del barrio y de la playa. Las filas
+ * al tresbolillo evitan las diagonales rectas sobre las crestas. */
+const PASO = 0.75,
+  OESTE = -57,
+  NORTE = -51;
+const IX = 12,
+  IZ = 15,
+  COLUMNAS = 148,
+  FILAS = 112;
+const ampliar = (i: number, n: number) => i + 2 * (Math.min(0, i) + Math.max(0, i - n));
+const nx = IX + COLUMNAS + 5,
+  nz = IZ + FILAS + 3;
+let alturas: Float32Array | undefined;
+const abscisa = (i: number, j: number) => OESTE + PASO * (ampliar(i - IX, COLUMNAS) + (j % 2) * 0.5);
+const ordenada = (j: number) => NORTE + PASO * ampliar(j - IZ, FILAS);
+function muestra(i: number, j: number) {
+  // Solo se calculan los vértices al pisar o dibujar Maspalomas.
+  alturas ??= new Float32Array((nx + 1) * (nz + 1)).fill(NaN);
+  const k = j * (nx + 1) + i;
+  if (Number.isNaN(alturas[k])) alturas[k] = relieve(abscisa(i, j), ordenada(j));
+  return alturas[k];
+}
+export const MALLA = { nx, nz, abscisa, ordenada, muestra };
+
+/** Altura de la misma cara triangular que dibuja el juego. Usar
+ * la curva natural para las pisadas dejaba al viajero en el aire
+ * justo donde se redondean las crestas. */
+export function arena(x: number, z: number) {
+  const fila = (z - NORTE) / PASO + IZ,
+    j = Math.floor(fila);
+  const v = fila - j;
+  const columna = (x - OESTE) / PASO + IX - (j % 2 ? 1 - v : v) * 0.5,
+    i = Math.floor(columna);
+  if (i < IX || i >= IX + COLUMNAS || j < IZ || j >= IZ + FILAS) return relieve(x, z);
+  const u = columna - i;
+  if (j % 2) {
+    const a = muestra(i, j),
+      d = muestra(i + 1, j + 1);
+    return u >= v
+      ? a * (1 - u) + muestra(i + 1, j) * (u - v) + d * v
+      : a * (1 - v) + muestra(i, j + 1) * (v - u) + d * u;
+  }
+  const b = muestra(i + 1, j),
+    c = muestra(i, j + 1);
+  return u + v <= 1
+    ? muestra(i, j) * (1 - u - v) + b * u + c * v
+    : muestra(i + 1, j + 1) * (u + v - 1) + b * (1 - v) + c * (1 - u);
 }
 /** Altura del suelo que se pisa: la arena y la terraza, más los llanos enlosados y sus bajadas. */
 export function cota(x: number, z: number): number {
