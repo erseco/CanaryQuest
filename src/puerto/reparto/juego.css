@@ -1,0 +1,116 @@
+dialog.reparto {
+  background: linear-gradient(#082a32b3, transparent 20%, transparent 72%, #07262bba);
+}
+.reparto .plaza {
+  touch-action: none;
+  cursor: pointer;
+  min-height: 0;
+}
+.reparto header > div:last-child {
+  display: flex;
+  gap: 0.38rem;
+}
+.reparto header small {
+  color: #ffda84;
+}
+.reparto .deshacer {
+  font: bold 1.4rem/1.1 sans-serif;
+  padding: 0;
+}
+.reparto .deshacer:disabled {
+  opacity: 0.53;
+}
+.reparto footer {
+  width: 100%;
+}
+.reparto footer p {
+  box-sizing: border-box;
+  width: min(100%, 36em);
+  min-height: calc(2.52em + 1.1rem);
+  display: grid;
+  align-content: center;
+  border: 1px solid #deb779;
+}
+.reparto.entregada footer p {
+  background: #66391df5;
+}
+.reparto .mandos {
+  flex-wrap: wrap;
+}
+.reparto [hidden] {
+  display: none;
+}
+@media (max-width: 650px), (max-height: 500px) {
+  .reparto header small {
+    font-size: 0.79rem;
+  }
+  .reparto footer p {
+    min-height: calc(3.78em + 0.72rem);
+  }
+  .reparto .mandos button {
+    padding-inline: 0.5rem;
+  }
+}
+@media (max-width: 475px) {
+  .reparto .mandos {
+    max-width: 19rem;
+    margin-inline: auto;
+  }
+  .reparto .mandos button {
+    flex: 1 1 42%;
+  }
+}
+@media (min-width: 500px) and (max-height: 500px) {
+  .diorama.reparto[open] {
+    grid-template-columns: minmax(0, 1fr) clamp(186px, 30vw, 274px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.35rem;
+    background: linear-gradient(to left, #092132bc, transparent 55%);
+  }
+  .reparto .plaza {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .reparto header {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 0.24rem;
+  }
+  .reparto header h2 {
+    font-size: 1rem;
+  }
+  .reparto footer {
+    align-self: center;
+  }
+  .reparto footer p {
+    max-height: max(4.65em, calc(100dvh - 230px));
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 0.86rem;
+    margin-block: 0 0.36rem;
+  }
+  .reparto .mandos button {
+    flex: 1 1 42%;
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-height: 332px) {
+  .reparto header small {
+    display: none;
+  }
+  .reparto .mandos button {
+    min-height: 40px;
+  }
+}
+@media (max-aspect-ratio: 3/4) and (min-height: 736px) {
+  .diorama.reparto[open] {
+    padding-top: max(6dvh, env(safe-area-inset-top));
+    padding-bottom: max(6dvh, env(safe-area-inset-bottom));
+  }
+  .reparto footer p {
+    font-size: 1rem;
+    min-height: calc(3.78em + 1rem);
+  }
+  .reparto .mandos {
+    margin-top: 0.65rem;
+  }
+}

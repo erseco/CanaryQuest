@@ -6,7 +6,7 @@ export const PASO = 2 * Math.PI / VUELTA;
 
 /** Perfil redondeado y relieve lateral. Se descubre un rombo en cada paso
  * del giro sin reconstruir el molde ni añadir una malla por rombo. */
-export function ruedaQueso(puntas = 8) {
+export function ruedaQueso(puntas = 8, puntasDebajo = puntas) {
   const rueda = new T.Group();
   const { pieza, reunir, bola } = tallerDePiezas();
   const perfil = new T.LatheGeometry([
@@ -39,21 +39,25 @@ export function ruedaQueso(puntas = 8) {
   rueda.add(lados);
   const relieve = (lados.children[0] as T.Mesh).geometry;
   const vertices = relieve.attributes.position.count / VUELTA;
-  const cara = new T.Group();
   const disco = new T.CylinderGeometry(0.5, 0.5, 1, 32);
-  pieza('#aa5828', 0, 0, 0, 0.51, 0.018, 0.51, disco);
-  pieza('#ffca62', 0, 0.012, 0, 0.399, 0.019, 0.399, disco);
-  for (const r of [0.71, 0.79]) pieza('#b26529', 0, 0, 0, r, r, 0.34, anillo, Math.PI / 2);
-  for (let i = 0; i < puntas; i++) {
-    const a = i * 2 * Math.PI / puntas;
-    for (const [r, w, h] of [[0.479, 0.193, 0.394], [0.483, 0.094, 0.25]]) {
-      const tallado = w > 0.1;
-      pieza(tallado ? '#a65726' : '#ffcc66', r * Math.sin(a), tallado ? 0.008 : 0.025, r * Math.cos(a),
-        w, 0.03, h, bola, 0, a);
+  function hacerCara(puntas: number) {
+    const cara = new T.Group();
+    pieza('#aa5828', 0, 0, 0, 0.51, 0.018, 0.51, disco);
+    pieza('#ffca62', 0, 0.012, 0, 0.399, 0.019, 0.399, disco);
+    for (const r of [0.71, 0.79]) pieza('#b26529', 0, 0, 0, r, r, 0.34, anillo, Math.PI / 2);
+    for (let i = 0; i < puntas; i++) {
+      const a = i * 2 * Math.PI / puntas;
+      for (const [r, w, h] of [[0.479, 0.193, 0.394], [0.483, 0.094, 0.25]]) {
+        const tallado = w > 0.1;
+        pieza(tallado ? '#a65726' : '#ffcc66', r * Math.sin(a), tallado ? 0.008 : 0.025, r * Math.cos(a),
+          w, 0.03, h, bola, 0, a);
+      }
     }
+    reunir(cara, false);
+    return cara;
   }
-  reunir(cara, false);
-  const reverso = cara.clone();
+  const cara = hacerCara(puntas);
+  const reverso = puntas === puntasDebajo ? cara.clone() : hacerCara(puntasDebajo);
   cara.position.y = 0.31;
   reverso.position.y = -0.31;
   reverso.rotation.x = Math.PI;

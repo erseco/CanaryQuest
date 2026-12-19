@@ -9,6 +9,7 @@ import { pimienta } from './pimienta';
 import { santaMaria } from './santa-maria';
 import { alegria } from './alegria';
 import { BETANCURIA } from '../../data/dialogos';
+import { carroQuesos, retal } from '../carroQuesos';
 import { palmeraDelValle } from './palmeral';
 
 /** Hacia dónde mira una fachada; el norte es −z. */
@@ -653,6 +654,29 @@ export function trazarBetancuria(t: Taller): Sitio {
   cocer(tejados, teja, 1.85);
   arco.dispose();
 
+  // El mercado se reconoce por el mismo paño de cuadros de la maqueta.
+  for (let i = 0; i < 6; i++) pieza(caja, i % 2 ? '#bc9c80' : '#cbb392',
+    8.233, -0.142, 11.957 + (i - 2.5) * 0.322, 1.526, 0.316, 0.312);
+  const carro = carroQuesos().raiz;
+  carro.name = BETANCURIA.carro.nombre;
+  carro.scale.setScalar(1.429);
+  carro.position.set(8.243, 0.017, 11.957);
+  carro.rotation.y = -0.298;
+  const asa = retal();
+  asa.position.set(0.174, 0.536, -0.526);
+  asa.scale.setScalar(0.559);
+  asa.rotation.set(0, 0.289, 0.191);
+  carro.add(asa);
+  const paño = retal();
+  paño.position.set(0.497, 0.841, 0.831);
+  paño.name = 'retal-rosa';
+  t.escena.add(carro, paño);
+  const superficies: T.Mesh[] = [];
+  carro.traverse(o => { if (o instanceof T.Mesh) superficies.push(o); });
+  pasos.hitos.push({ nombre: carro.name, superficies });
+  const tela = paño.children[0] as T.Mesh;
+  tela.userData.retal = true;
+  pasos.hitos.push({ nombre: BETANCURIA.puerta.nombre, superficies: [tela] });
   const baifa = pimienta(t);
   const pajaro = alegria(t.audio);
   t.escena.add(pajaro.ave.raiz);
@@ -668,6 +692,8 @@ export function trazarBetancuria(t: Taller): Sitio {
       pajaro.callar();
     },
     actualizar(dt, _tiempo, pos, _hablar, _npc, reducir, _fase, _viajero, detalle, _noche, reverso) {
+      paño.rotation.z = 0.223 + (reducir ? 0 : 0.121 * Math.sin(_tiempo * 2.393));
+      paño.rotation.x = -0.343 - (reducir ? 0 : 0.184 * Math.cos(_tiempo * 3.275));
       pajaro.actualizar(dt, pos, reducir, detalle, reverso);
       baifa.actualizar(dt, pos, reducir, detalle, reverso);
       templo.actualizar(dt, detalle?.tema === 'campanario' && !!reverso, reducir);

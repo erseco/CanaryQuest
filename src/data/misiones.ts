@@ -3,7 +3,7 @@ import type { IslaId } from './islas';
 export type PasoMision =
   | { tipo: 'hablar'; npc: string; dialogo: string }
   | { tipo: 'recoger'; item: string; cantidad: number }
-  | { tipo: 'derrotar'; enemigo: string; cantidad: number }
+  | { tipo: 'derrotar'; enemigo: string; cantidad: number; recuperar?: string }
   | { tipo: 'llegar'; poi: string };
 
 export interface Mision {
@@ -83,7 +83,7 @@ export const MISIONES: Record<string, Mision> = {
       { tipo: 'hablar', npc: 'quesera', dialogo: 'quesera-encargo' },
       { tipo: 'hablar', npc: 'testigo-dunas', dialogo: 'testigo-pista' },
       { tipo: 'llegar', poi: 'betancuria' },
-      { tipo: 'derrotar', enemigo: 'ladron', cantidad: 1 },
+      { tipo: 'derrotar', enemigo: 'ladron', cantidad: 1, recuperar: 'cajas-de-rosa' },
       { tipo: 'hablar', npc: 'quesera', dialogo: 'quesera-gracias' },
     ],
     recompensa: 'simbolo-fuerteventura',

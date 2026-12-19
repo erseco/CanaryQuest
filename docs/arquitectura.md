@@ -66,6 +66,7 @@ activa, caja de diálogo, botón de mute y controles táctiles.
 | `npc-hablar` | `{ npc }` | escenas → Orquestador |
 | `dialogo` | `{ clave, alTerminar? }` | Orquestador/escenas → UIScene |
 | `recoger` / `derrotado` / `llegar` | `{ item, origen? }` / `{ enemigo }` / `{ poi }` | escenas → Orquestador |
+| `reparto-quesos` | — | Puerto → Orquestador. Comprueba las tres cajas y el paso activo antes de registrar `recuperar` para `cajas-de-rosa`. |
 | `dano` / `curar` | — | escenas → UIScene |
 | `jugador-muerto` | — | UIScene → escena activa (respawn en la entrada) |
 | `mision-cambiada` | — | Orquestador → UIScene (repintar HUD) |

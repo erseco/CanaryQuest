@@ -34,6 +34,14 @@
   verlo en el Camino del malpaís. Si llegas antes del encargo, te
   dirige al taller. Al volver con los quesos, recuerda dónde está Rosa.
   Toca a Pimienta o la paja y avanza el relato para verla saltar.
+  Tras hablar con el cabrero, vuelve a la portada de la iglesia.
+  Toca el retal rojo o pulsa J para seguir la pista del carro. Con J
+  o un toque en el queso se abre «Las cajas de Rosa». Busca un sol de
+  ocho rayos en cada cara, mueve al viajero contra el carro o toca una
+  flecha para empujar. H sugiere un paso y Z deshace el último empuje.
+  Comprueba que se puede continuar desde la portada a mitad de una caja.
+  Las tres entregas y el combate del Camino del malpaís permiten volver
+  con Rosa. Solo ella entrega el símbolo, una sola vez.
   Se conserva el acceso al Camino del malpaís.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
@@ -359,5 +367,4 @@
 ## Prioridades
 
 - Abrir los bares de la plaza de El Mentidero en El Pinar.
-- Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Incluir
-  el interior de Santa María. Continuar con el observatorio y La Graciosa.
+- Incluir el interior de Santa María. Continuar con el observatorio y La Graciosa.

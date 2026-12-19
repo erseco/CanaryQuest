@@ -2,7 +2,7 @@ import { MISIONES, type PasoMision } from '../data/misiones';
 import type { EstadoMision } from './SaveManager';
 
 export interface EventoJuego {
-  tipo: 'hablar' | 'recoger' | 'derrotar' | 'llegar';
+  tipo: 'hablar' | 'recoger' | 'derrotar' | 'llegar' | 'recuperar';
   objetivo: string;
   origen?: string;
 }
@@ -74,8 +74,10 @@ export class QuestManager {
     for (const [id, e] of Object.entries(this.estado)) {
       const paso = this.pasoActual(id);
       if (!paso) continue;
-      if (paso.tipo !== evento.tipo) continue;
-      if (objetivoDelPaso(paso) !== evento.objetivo) continue;
+      if (evento.tipo === 'recuperar') {
+        // En Betancuria se puede reconocer la mercancía y traerla al taller.
+        if (paso.tipo !== 'derrotar' || paso.recuperar !== evento.objetivo) continue;
+      } else if (paso.tipo !== evento.tipo || objetivoDelPaso(paso) !== evento.objetivo) continue;
       if (evento.tipo === 'recoger' && evento.origen !== undefined) {
         const origenes = Array.isArray(e.origenes) ? e.origenes : [];
         if (origenes.includes(evento.origen)) continue;

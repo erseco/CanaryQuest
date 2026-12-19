@@ -300,6 +300,17 @@ export function mirarDetalle(
     camara.lookAt(centro, y - 0.349 + 0.33 * k, z);
     return;
   }
+  if (punto.tema === 'carro') {
+    const zoom = Math.min(1.038, camara.aspect * 1.047) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.841, 1.192);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const giro = T.MathUtils.clamp(angulo, 0.253, 2.031);
+    camara.position.set(x + 2.579 * Math.sin(giro), y + 1.863, z + 2.579 * Math.cos(giro));
+    camara.lookAt(x, y - 0.056, z);
+    return;
+  }
   if (punto.tema === 'pimienta') {
     const zoom = Math.min(0.997, camara.aspect * 0.977) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.702, 1.191);
     if (camara.zoom !== zoom) {

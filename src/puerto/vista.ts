@@ -34,7 +34,8 @@ import { CAMPANA } from '../sistemas/Correo';
 import { CAMION } from '../sistemas/Camion';
 import { ALBUM } from '../sistemas/Fotosub';
 import { FLETES, MANIFIESTO } from '../sistemas/Pescante';
-import { CALCO, PASOS_QUESO } from '../sistemas/Queso';
+import { CALCO, ID_QUESO, PASOS_QUESO } from '../sistemas/Queso';
+import { CARGAS, turnoCarro } from '../sistemas/Reparto';
 import type { SalidaSilbo } from './vozSilbo';
 import { CLARO, ECO, ID_SILBO, MAESTRA, leccion, turnoSilbo } from '../sistemas/Silbo';
 import { reunirCabras } from './rebano';
@@ -51,7 +52,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
-import { BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -101,7 +102,7 @@ export async function abrirPuerto(
   /** Mientras la misión del pastor pasa por aquí: lleva al mapa de tiles tras el rastro de las cabras. */
   seguirRastro?: () => void,
   /** Eventos de misión de los rincones: hablar con el personaje que espera en uno, o llegar a él. */
-  avisar?: (evento: 'npc-hablar' | 'llegar', datos: { npc: string } | { poi: string }) => void,
+  avisar?: (evento: 'npc-hablar' | 'llegar' | 'reparto-quesos', datos?: { npc: string } | { poi: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate: Panorama | false = false,
   datosPartida?: {
@@ -157,7 +158,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
@@ -560,6 +561,7 @@ export async function abrirPuerto(
   let juntoAPilas: Rincon['colada'];
   const misi = root.querySelector<HTMLButtonElement>('[data-accion="misi"]')!;
   const leer = root.querySelector<HTMLButtonElement>('[data-accion="libro"]')!;
+  const repartir = root.querySelector<HTMLButtonElement>('[data-accion="reparto"]')!;
   const hilera = root.querySelector<HTMLButtonElement>('[data-accion="hilera"]')!;
   const linterna = root.querySelector<HTMLButtonElement>('[data-accion="linterna"]')!;
   const grave = root.querySelector<HTMLButtonElement>('[data-accion="grave"]')!;
@@ -664,6 +666,37 @@ export async function abrirPuerto(
       guardar();
       refrescar();
     }, sonido, salidaSilbo));
+  }
+  const turnoCajas = () => turnoCarro(datosPartida?.partida.misiones[ID_QUESO]);
+  const conCajas = () => datosPartida?.partida.reparto?.entregas === CARGAS.length;
+  function verCarro() {
+    const turno = turnoCajas();
+    return turno === 'final' && !conCajas() ? BETANCURIA.carro.otra : BETANCURIA.carro[turno];
+  }
+  function jugarReparto() {
+    if (!datosPartida || trabajo?.open || repartir.hidden || !dialogo.length) return;
+    if (detalle?.tema === 'santa-maria') {
+      cerrarDialogo();
+      visitar(lugares.findIndex(l => l.nombre === BETANCURIA.carro.nombre));
+      return;
+    }
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    giroRincon = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, guardar, sonido } = datosPartida;
+    repartir.focus({ preventScroll: true });
+    iniciar(() => import('./reparto/juego'), ({ abrirReparto }) => abrirReparto(root, partida.reparto, (s, fin) => {
+      partida.reparto = s;
+      if (fin) avisar?.('reparto-quesos');
+      guardar();
+      dialogo = [verCarro()];
+      refrescar();
+    }, sonido, () => {
+      cerrarDialogo();
+      visitar(barrio.casas.findIndex(c => c.interior === 'queseria'));
+    }));
   }
   const conCamello = () => !!datosPartida?.partida.inventario.includes(CAMELLO);
   function jugarHilera() {
@@ -1294,9 +1327,10 @@ export async function abrirPuerto(
     limpiarInterlocutor();
     juntoAPilas = r.colada;
     quienHabla = r.nombre;
-    dialogo = r.reverso ? [r.texto, r.reverso] : [r.texto];
+    dialogo = r.detalle?.tema === 'carro' ? [verCarro()] : r.reverso ? [r.texto, r.reverso] : [r.texto];
     finDialogo = luego;
     if (r.llegar) window.game.events.emit('llegar', { poi: r.llegar });
+    if (r.detalle?.tema === 'santa-maria' && turnoCajas() === 'recuperar') dialogo.splice(1, 0, REPARTO.jiron);
     if (r.detalle) {
       teclas.clear();
       vistaAnterior = { angulo, distancia };
@@ -1393,6 +1427,8 @@ export async function abrirPuerto(
   }
   const relieves = [...aRincon.keys()];
   const casetas = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === PINAR.libros.nombre);
+  const retalRosa = relieves.find(o => o.userData.retal);
+  const piezasCarro = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === BETANCURIA.carro.nombre);
   const sillares = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === TORREROS.arucas.nombre);
   const lenteFaro = relieves.find(o => o.userData.linterna);
   const campanas = relieves.filter(o => o.userData.campana !== undefined);
@@ -1453,6 +1489,12 @@ export async function abrirPuerto(
         : datosPartida?.partida.lectura ? LIBRO.continuar : LIBRO.jugar;
       leer.title = alLibro ? PINAR.libros.nombre : LIBRO.titulo;
     }
+    const pistaCarro = detalle?.tema === 'santa-maria' && turnoCajas() === 'recuperar';
+    if (retalRosa) retalRosa.visible = ['templo', 'recuperar'].includes(turnoCajas());
+    repartir.hidden = !pistaCarro && (detalle?.tema !== 'carro' || !datosPartida || !dialogo.length
+      || !['recuperar', 'final', 'otra'].includes(turnoCajas()));
+    if (!repartir.hidden) repartir.textContent = pistaCarro ? REPARTO.seguir : conCajas() ? REPARTO.practicar
+      : datosPartida?.partida.reparto ? REPARTO.retomar : REPARTO.jugar;
     hilera.hidden = !orchilla || quienHabla !== TORREROS.arucas.nombre || !datosPartida || !dialogo.length;
     if (!hilera.hidden) hilera.textContent = conCamello() ? CANTERIA.otra
       : datosPartida?.partida.hilera ? CANTERIA.continuar : CANTERIA.jugar;
@@ -1629,7 +1671,7 @@ export async function abrirPuerto(
     }
     if (dialogo.length) {
       dialogo.shift();
-      if (detalle) {
+      if (detalle && dialogo[0] !== REPARTO.jiron) {
         if (detalle.tema === 'linterna') {
           luzAntesDelFaro = destinoLuz;
           iluminar(1);
@@ -1676,6 +1718,9 @@ export async function abrirPuerto(
           break;
         case 'libro':
           leerLibro();
+          break;
+        case 'reparto':
+          jugarReparto();
           break;
         case 'hilera':
           jugarHilera();
@@ -1834,6 +1879,9 @@ export async function abrirPuerto(
     );
     if (dialogo.length) {
       if (!leer.hidden && ray.intersectObjects(casetas, false).length) return { gesto: 'usar', hacer: leerLibro };
+      if (!repartir.hidden && (detalle?.tema === 'santa-maria'
+        ? retalRosa && ray.intersectObject(retalRosa, false).length
+        : ray.intersectObjects(piezasCarro, false).length)) return { gesto: 'usar', hacer: jugarReparto };
       if (!hilera.hidden && ray.intersectObjects(sillares, false).length) return { gesto: 'usar', hacer: jugarHilera };
       if (!linterna.hidden && lenteFaro && ray.intersectObject(lenteFaro, false).length)
         return { gesto: 'usar', hacer: jugarLinterna };
@@ -1890,8 +1938,8 @@ export async function abrirPuerto(
       [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
-    ).find(hit => (!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object))
-      || !paredRecortada(camara, pos, hit.point, apertura));
+    ).find(hit => (hit.object !== retalRosa || hit.object.visible)
+      && ((!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object)) || !paredRecortada(camara, pos, hit.point, apertura)));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
@@ -1987,6 +2035,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyB' && !leer.hidden) {
         e.preventDefault();
         leerLibro();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyJ' && !repartir.hidden) {
+        e.preventDefault();
+        jugarReparto();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !hilera.hidden) {

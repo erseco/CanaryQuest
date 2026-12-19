@@ -4,6 +4,7 @@ import { SaveManager, type Partida } from './SaveManager';
 import type { IslaId } from '../data/islas';
 import { MISIONES } from '../data/misiones';
 import { ID_QUESO, pistaQueso } from './Queso';
+import { CARGAS } from './Reparto';
 import { CLARO, ECO, ID_SILBO, MAESTRA, turnoSilbo } from './Silbo';
 import type { EventoDialogo } from './DialogueBox';
 
@@ -63,6 +64,12 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     const p = partida();
     if (!p.inventario.includes(item)) p.inventario.push(item);
     avanzar({ tipo: 'recoger', objetivo: item }, true);
+  });
+
+  game.events.on('reparto-quesos', () => {
+    if (partida().reparto?.entregas !== CARGAS.length) return;
+    if (qm.pasoActual(ID_QUESO)?.tipo !== 'derrotar') return;
+    avanzar({ tipo: 'recuperar', objetivo: 'cajas-de-rosa' });
   });
 
   game.events.on('derrotado', ({ enemigo }: { enemigo: string }) => {

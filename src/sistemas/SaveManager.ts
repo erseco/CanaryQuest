@@ -17,7 +17,8 @@ import { contarCestos } from './Camion';
 import { contarCallaos } from './Bajamar';
 import { ALBUM, ESPECIES, recuperarFotos, type Foto } from './Fotosub';
 import { contarFletes, FLETES, MANIFIESTO } from './Pescante';
-import { avanceQueso } from './Queso';
+import { avanceQueso, ID_QUESO } from './Queso';
+import { avanceReparto, type RepartoGuardado } from './Reparto';
 import { recuperarSilbo, type Leccion } from './Silbo';
 import type { Oficio } from './OficiosMogan';
 import { PREMIOS_TRAMO, type ProgresoTramo } from './TramoCanario';
@@ -41,6 +42,7 @@ export interface Partida {
   tramoCanario?: ProgresoTramo;
   silbo?: Leccion;
   pleita?: number;
+  reparto?: RepartoGuardado;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -190,6 +192,9 @@ export const SaveManager = {
         else delete dato.fotosub;
       }
       if (dato.pleita !== undefined) dato.pleita = avanceQueso(dato.pleita);
+      const reparto = avanceReparto(dato.reparto, dato.misiones[ID_QUESO]);
+      if (reparto) dato.reparto = reparto;
+      else delete dato.reparto;
       const silbo = recuperarSilbo(dato.silbo);
       if (silbo) dato.silbo = silbo;
       else delete dato.silbo;

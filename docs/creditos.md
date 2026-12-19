@@ -1463,3 +1463,11 @@ Los personajes y el episodio de las cajas son ficticios. El perfil,
 las orejas y las manchas de Pimienta se inspiran en la [ficha de la
 cabra majorera del Gobierno de Canarias](https://www.gobiernodecanarias.org/ganaderia/temas/razas_autoctonas/cabra_majorera.html).
 Para el uso de «baifa» se consultó el [Diccionario básico de canarismos](https://www.academiacanarialengua.org/diccionario/entrada/baifa/).
+
+
+«Las cajas de Rosa», el carretón, el paño de cuadros y el tablero de
+Betancuria son creaciones propias (GPL-3.0). Los dos puentes se inspiran
+en los del paseo. La diferencia entre la huella de la empleita en el
+costado y la de la pinta en las caras sigue la [guía del queso de
+Fuerteventura](https://quesomajorero.es/wp-content/uploads/2022/12/GUIA_QUESOS_FUERTEV_digital-1.pdf#page=7).
+Los ocho rayos son la firma ficticia de Rosa en la historia.
