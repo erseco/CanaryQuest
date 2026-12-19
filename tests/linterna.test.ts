@@ -71,6 +71,22 @@ describe('La primera luz', () => {
     expect(j).toMatchObject({ x: new Linterna(j.guardar()).x, z: 4.04, tramo: 1 });
   });
 
+  it('al volver de la pausa aplica el nuevo ritmo sin esperar una remada', () => {
+    for (const b of BOCANAS[0].boyas) {
+      const j = mar();
+      j.x = b.x;
+      j.z = b.z + BORDA + FLOTADOR;
+      j.avanzar(1 / 60);
+      expect(j.aviso).toBe('espera');
+      j.pausa();
+      j.ritmo(true);
+      expect(j.guardar()?.tramo).toBe(0);
+      j.pausa();
+      expect(j.aviso).toBe(b.periodo === DESTELLO ? '' : 'otra');
+      expect(j.guardar()?.tramo).toBe(b.periodo === DESTELLO ? 1 : 0);
+    }
+  });
+
   it('una boya equivocada permite seguir y repetir en calma sin esperar otro destello', () => {
     const j = mar(0, true);
     const otra = j.cala.boyas.find(b => b.periodo !== DESTELLO)!;

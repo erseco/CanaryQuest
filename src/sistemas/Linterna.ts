@@ -183,6 +183,8 @@ export class Linterna {
     if (this.fin) return;
     this.frenar();
     this.pausado = !this.pausado;
+    // Si cambió el ritmo durante la pausa puede no haber otro pulso.
+    if (this.remando) this.observar();
   }
 
   private observar() {
