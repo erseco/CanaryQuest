@@ -10,7 +10,7 @@ export interface Ajustes {
   musica: number;
 }
 
-const DEFECTO: Ajustes = { volumen: 1, musica: 0.5 };
+const DEFECTO: Ajustes = { volumen: 1, musica: 0.25 };
 
 const nivel = (v: unknown, defecto: number): number =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : defecto;

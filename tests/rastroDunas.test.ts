@@ -59,7 +59,7 @@ describe('Rastro de Maspalomas', () => {
       for (let i = 0; i < 2; i++) emit('recoger', { item: 'cabra', origen: 'dunas-3' });
       expect(guardar).toHaveBeenCalledTimes(1);
       expect(partida.misiones[PASTOR]).toEqual({ ...paso, progreso: 1, origenes: ['dunas-3'] });
-      expect(emit.mock.calls.filter(([nombre]) => nombre === 'mision-cambiada')).toHaveLength(1);
+      expect(emit.mock.calls.filter(([nombre]) => nombre === 'mision-cambiada')).toEqual([['mision-cambiada', false]]);
     } finally {
       guardar.mockRestore();
     }

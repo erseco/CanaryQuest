@@ -54,7 +54,8 @@ export function iniciarOrquestador(game: Phaser.Game): void {
       }
     }
     guardar();
-    game.events.emit('mision-cambiada');
+    if (cambio || avanzadas.length) game.events.emit('mision-cambiada', avanzadas.some(id => qm.estaCompletada(id)));
+    else game.events.emit('mision-cambiada');
   };
 
   game.events.on('recoger', ({ item, origen }: { item: string; origen?: string }) => {
@@ -125,7 +126,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
       game.events.emit('dialogo', {
         clave: 'pastor-encargo',
         ...interlocutor,
-        alTerminar: () => game.events.emit('mision-cambiada'),
+        alTerminar: () => game.events.emit('mision-cambiada', false),
       });
       guardar();
       return;
@@ -144,8 +145,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
         clave: 'pastor-gracias',
         ...interlocutor,
         alTerminar: () => {
-          game.sound.play('sfx-achievement', { volume: 0.7 });
-          game.events.emit('mision-cambiada');
+          game.events.emit('mision-cambiada', true);
           game.events.emit('simbolo-conseguido', { isla: 'gran-canaria' });
         },
       });
@@ -203,10 +203,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     game.events.emit('dialogo', {
       clave: npc === 'astronoma' && qm.pasoActual(id)?.tipo === 'llegar' ? 'astronoma-con-lente' : paso.dialogo,
       ...interlocutor,
-      alTerminar: () => {
-        game.events.emit('mision-cambiada');
-        if (completada) game.sound.play('sfx-achievement', { volume: 0.7 });
-      },
+      alTerminar: () => game.events.emit('mision-cambiada', completada),
     });
     guardar();
   }

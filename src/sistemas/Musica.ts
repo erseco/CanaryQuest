@@ -4,6 +4,11 @@ import { casilla } from './almacen';
 
 const silencio = casilla('canaryquest-mute');
 
+export function salidaAudio(s: Phaser.Scene['sound']) {
+  if ('context' in s && 'destination' in s && !s.locked && !s.mute && s.volume > 0
+    && s.context.state === 'running') return { context: s.context, destination: s.destination };
+}
+
 /**
  * Música de fondo compartida entre escenas: una sola pista sonando,
  * cambio con parada de la anterior, y botón de mute persistente.
@@ -14,19 +19,32 @@ export const Musica = {
     const sonando = escena.registry.get('musica-actual') as
       | Phaser.Sound.BaseSound
       | undefined;
-    if (sonando?.key === clave && sonando.isPlaying) return;
-    sonando?.stop();
+    if (sonando?.key === clave && (sonando.isPlaying || escena.sound.locked)) return;
+    if (sonando) escena.sound.remove(sonando);
     escena.game.sound.mute = silencio.leer() === '1';
     const ajustes = AjustesStore.cargar();
     escena.game.sound.volume = ajustes.volumen;
     const pista = escena.game.sound.add(clave, { loop: true, volume: ajustes.musica });
-    // Los navegadores bloquean el audio hasta el primer gesto del usuario.
+    escena.registry.set('musica-actual', pista);
+    // El primer gesto puede llegar cuando ya hemos cambiado de escena.
     if (escena.game.sound.locked) {
-      escena.game.sound.once(Phaser.Sound.Events.UNLOCKED, () => pista.play());
+      const registro = escena.registry;
+      escena.game.sound.once(Phaser.Sound.Events.UNLOCKED, () => {
+        if (registro.get('musica-actual') === pista) pista.play();
+      });
     } else {
       pista.play();
     }
-    escena.registry.set('musica-actual', pista);
+  },
+
+  /** Una misma acción puede resolver un minijuego y su misión. */
+  progreso(s: Phaser.Scene['sound'], fin: boolean) {
+    if (s.locked || s.mute || !s.volume || s.isPlaying('sfx-logro')) return;
+    if (s.isPlaying('sfx-avance')) {
+      if (!fin) return;
+      s.removeByKey('sfx-avance');
+    }
+    s.play(fin ? 'sfx-logro' : 'sfx-avance', { volume: 0.43 });
   },
 
   /** Aplica los ajustes guardados al audio que ya está sonando. */

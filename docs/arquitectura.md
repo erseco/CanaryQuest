@@ -69,7 +69,7 @@ activa, caja de diálogo, botón de mute y controles táctiles.
 | `reparto-quesos` | — | Puerto → Orquestador. Comprueba las tres cajas y el paso activo antes de registrar `recuperar` para `cajas-de-rosa`. |
 | `dano` / `curar` | — | escenas → UIScene |
 | `jugador-muerto` | — | UIScene → escena activa (respawn en la entrada) |
-| `mision-cambiada` | — | Orquestador → UIScene (repintar HUD) |
+| `mision-cambiada` | `fin?: boolean` | Orquestador → UIScene y música. Sin argumento solo se repinta el HUD. `false` señala progreso y `true` una misión completada. |
 | `simbolo-conseguido` | `{ isla }` | Orquestador → UIScene (toast) |
 | `atacar` | — | UIScene (botón táctil) → DetailScene |
 | `accion-isla` | — | UIScene (botón E) → IslandScene, parar la marcha o activar el punto cercano |

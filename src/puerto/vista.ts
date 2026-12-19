@@ -13,7 +13,8 @@ import { DISTANCIA_INICIAL, marcoPanorama, mirarDetalle, mirarPanorama, seguirPa
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
 import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
-import { pasosLibres } from './zancada';
+import { pasosLibres, type Pisada } from './zancada';
+import { oirPuerto } from './sebo/cabos';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import { cargarJuego, type Diorama } from './cargarJuego';
@@ -580,6 +581,14 @@ export async function abrirPuerto(
   const pos = jugador.position;
   const relieve = sueloParaBotas(pueblo);
   const apoyarBotas = pasosLibres(jugador, (x, z) => casaActual ? 0 : relieve(x, z));
+  const botas = oirPuerto(datosPartida?.salidaSilbo);
+  const pisada: Pisada = (x, z, rumbo, derecha, carrera, reducir) => {
+    if (pisar && !casaActual) return pisar(x, z, rumbo, derecha, carrera, reducir);
+    const arena = (plano.playa && x < -14.5) || pueblo === 'dunas' || pueblo === 'cofete'
+      || (pueblo === 'las-canteras' && relieve(x, z) <= 0)
+      || (pueblo === 'las-teresitas' && relieve(x, z) < 0);
+    botas.sonar(casaActual ? 'tabla' : arena ? 'jable' : 'muelle', (derecha ? 1.04 : 0.96) + carrera * 0.13);
+  };
   const sendero = root.querySelector<HTMLButtonElement>('[data-accion="sendero"]');
   const haciaPuntas = () => zona === GOLFO.maceta
     || (zona !== GOLFO.hotel && datosPartida?.partida.escala === ACCESO_MACETA);
@@ -3228,7 +3237,7 @@ export async function abrirPuerto(
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
     jugador.bracear(faseCaminar, pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
-    apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, casaActual || escaparate ? undefined : pisar);
+    apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, escaparate ? undefined : pisada);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
@@ -3416,6 +3425,7 @@ export async function abrirPuerto(
     },
     destruir() {
       callar?.();
+      botas.callar();
       carta?.close();
       maqueta?.cerrar();
       trabajo?.close();
