@@ -62,7 +62,7 @@ export class DetailScene extends Phaser.Scene {
   private hastaLlamada = 0;
   private corazones: Phaser.GameObjects.Image[] = [];
   private cofres: Array<{ punto: PuntoMapa; sprite: Phaser.GameObjects.Image }> = [];
-  private hitos: PuntoMapa[] = [];
+  private hitos: (PuntoMapa & { dentro?: boolean })[] = [];
   private puertas: PuntoMapa[] = [];
   private puertaCercana: PuntoMapa | null = null;
   private cofreCercano: (typeof this.cofres)[number] | null = null;
@@ -586,11 +586,13 @@ export class DetailScene extends Phaser.Scene {
       }
     }
 
-    for (const h of [...this.hitos]) {
-      if (this.cercaDe(h)) {
-        this.hitos.splice(this.hitos.indexOf(h), 1);
-        this.game.events.emit('llegar', { poi: h.nombre });
-      }
+    // Cruzar el lago antes de aceptar el encargo de Nira no consume el hito.
+    // Una sola llegada por entrada. Se rearma al alejarse, sin recargar la escena.
+    for (const h of this.hitos) {
+      const dentro = this.cercaDe(h);
+      const entrar = dentro && !h.dentro;
+      h.dentro = dentro;
+      if (entrar) this.game.events.emit('llegar', { poi: h.nombre });
     }
 
     if (this.jugador.y > this.altoMapa - 12) {

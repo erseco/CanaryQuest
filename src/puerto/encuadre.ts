@@ -186,6 +186,13 @@ export function seguirPaseo(
     salvar(5, 2.3, 3.7, 6.4);
     inclinacion = T.MathUtils.lerp(inclinacion, .145, accesoGtc);
   }
+  if (plano.sitio === 'jameos') {
+    // Al girar desde el jardín, pasar por encima del hastial del auditorio.
+    const cerca = 1 - T.MathUtils.smoothstep(alcance, 16, 25);
+    const oeste = T.MathUtils.smoothstep(-centro.x - lado * alcance, 31, 39);
+    const norte = T.MathUtils.smoothstep(-centro.z - frente * alcance, 5, 10.74);
+    inclinacion = base + Math.max(.379 * oeste, .208 * norte) * cerca;
+  }
   if (plano.sitio === 'betancuria') {
     // Salvar la torre a corta distancia y los tejados al cruzar el
     // barranco. A gran distancia, el valle se cierra a ambos lados.
@@ -227,7 +234,14 @@ export function seguirPaseo(
   const entrada = plano.sitio === 'el-julan' ? Math.min(1.37, Math.max(0, .66 - inclinacion) * 3.53)
     : plano.sitio === 'el-pinar' ? Math.min(1.33, Math.max(0, 0.558 - inclinacion) * 5.38) : 0;
   const techo = T.MathUtils.lerp(Math.min(2.2, radio * margen), Math.min(5.372, radio * .196), accesoGtc);
-  const mira = centro.y + entrada + linterna + cumbre * Math.min(1.63, radio * .085) + techo + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
+  // En las rampas el centro todavía sigue el paso anterior. Reservar
+  // espacio para las botas cuando el viajero corre hacia la cámara.
+  const hueco = plano.sitio === 'jameos' ? T.MathUtils.clamp(
+    radio * .116 - techo - Math.max(0, centro.y - pos.y)
+      - Math.max(0, lado * (pos.x - centro.x) + frente * (pos.z - centro.z)) * (inclinacion + .16),
+    0, 2.396,
+  ) : 0;
+  const mira = centro.y + hueco + entrada + linterna + cumbre * Math.min(1.63, radio * .085) + techo + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
   camara.position.set(
     centro.x + lado * radio,
     mira + radio * inclinacion,
@@ -243,6 +257,43 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'jameos') {
+    // Mover el ojo en un arco dentro de la oquedad, también al usar Q/R.
+    // Aproximar con el objetivo para no atravesar el borde del sendero.
+    const ver = (radio: number, alto: number, giro: number, escala: number, vertical: number) => {
+      const zoom = Math.min(escala, vertical * camara.aspect) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .79, 1.174);
+      if (camara.zoom !== zoom) {
+        camara.zoom = zoom;
+        camara.updateProjectionMatrix();
+      }
+      camara.position.set(x + radio * Math.sin(giro), y + alto, z + radio * Math.cos(giro));
+      camara.lookAt(x, y, z);
+    };
+    const a = Math.sin(angulo);
+    switch (punto.motivo) {
+      case 'chico':
+        ver(8.874, 2.235, a * 1.095 - .057, .501, .524);
+        break;
+      case 'lago': {
+        const cambio = T.MathUtils.smoothstep(a, .46, .998);
+        ver(7.741, 3.214 - 2.887 * cambio, 1.296 + .41 * Math.sin(angulo - 1.073),
+          .334 + .269 * cambio, .594 + .034 * cambio);
+        break;
+      }
+      case 'jameito':
+        ver(.571, .94, angulo, .393, .384);
+        break;
+      case 'cofre':
+        ver(3.128, 1.716, a * 1.793, .876, .827);
+        break;
+      case 'piscina':
+        ver(9.074, 6.692, a * 1.866, .568, .54);
+        break;
+      default:
+        ver(7.481, 2.73, Math.PI / 2 + .682 * Math.sin(angulo - Math.PI / 2), .648, .628);
+    }
+    return;
+  }
   if (punto.tema === 'sebo') {
     // Cada pez está en la calle. Desde él se mira el motivo sin pasar
     // con la cámara por los paños de cal del otro lado del callejón.

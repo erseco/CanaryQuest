@@ -78,16 +78,19 @@ export const DIALOGOS: Record<string, string[]> = {
   'cofre-espada': ['¡La espada del cabrero! ESPACIO para dar tajos.'],
   // Lanzarote — El agua de los Jameos
   'guardiana-encargo': [
-    'En este lago vive el jameíto, un cangrejo ciego que solo existe aquí.',
-    'Lleva un poco de su agua al cráter de Timanfaya. Está en el cofre del fondo.',
+    'Soy Nira. ¿Ves esas motitas blancas? Son jameítos. Cuando yo era chica, creía que eran estrellas que se habían caído por el techo.',
+    'Ve al lago y fíjate en el reflejo. He escondido otro en un cofre, al otro lado. ¡Es de los que caben en un bolsillo!',
+    'Llévalo a las Montañas del Fuego. Quiero saber de qué color se vuelve allí la luz del lago.',
   ],
-  'agua-de-los-jameos-en-curso': ['Lleva el agua al cráter de Timanfaya, en las Montañas del Fuego.'],
-  'cofre-agua-jameos': ['¡Agua de los Jameos! Huele a mar y a volcán.'],
+  'guardiana-lago': ['Busca el reflejo bajo la abertura del techo. Sigue el borde del lago por el paseo de piedra.'],
+  'guardiana-cofre': ['Sube al Jameo Grande por el otro lado del lago. Dejé el cofre junto a la piscina blanca.'],
+  'agua-de-los-jameos-en-curso': ['¡Ya brilla! Lleva el reflejo de los Jameos a las Montañas del Fuego, en Timanfaya.'],
+  'cofre-agua-jameos': ['¡El reflejo del lago! Dentro del frasquito se mece un punto de luz.'],
   'agua-de-los-jameos-fin': [
-    'El agua cae en el cráter y sale un chorro de vapor: ahí abajo hay más de 400 grados.',
-    '¡El símbolo guanche de Lanzarote!',
+    'El brillo azul del frasco se vuelve rojo. Por un instante, las rocas guardan el reflejo de los Jameos.',
+    '¡Has conseguido el símbolo de Lanzarote!',
   ],
-  'agua-de-los-jameos-completada': ['El volcán y el lago quedan en paz.'],
+  'agua-de-los-jameos-completada': ['¿Rojo como el fuego? ¡Si lo hubiera visto mi abuela! Me enseñó a mirar el lago desde aquí.'],
 
   // La Gomera — El silbo del bosque
   'silbo-leccion-1': [
@@ -277,6 +280,10 @@ export const RASTRO = {
 
 export const MASPALOMAS = {francia:'Av. de Francia · CITA',tirajana:'Av. de Tirajana · Dunas',pepe:'PEPE CHIRINGO',cita:'CITA',riu:'RIU PALACE'};
 export const VISITAS = {
+  jameos: {
+    nombre: 'Jameos del Agua', zona: 'Haría · Lanzarote',
+    descripcion: 'Conoce a Nira en el Jameo Chico, busca los jameítos y sigue el reflejo del lago hasta el jardín.',
+  },
   dunas:{nombre:'Dunas de Maspalomas'},
   'la-restinga': {nombre:'La Restinga',zona:'El Pinar · El Hierro',descripcion:'Busca al mero Pancho en la plaza y prueba la cámara del centro de buceo.'},
   'orchilla': {nombre:'Faro de Orchilla',zona:'El Pinar · El Hierro',descripcion:'Sigue el destello de la torre octogonal entre las coladas de lava.'},
@@ -460,6 +467,15 @@ export const BIZCOCHO = {
 };
 
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'agua-de-los-jameos': {
+    pasos: [
+      'Busca a Nira junto al lago en los Jameos del Agua.',
+      'Asómate al lago bajo la abertura del techo.',
+      'Abre el cofre de Nira en el Jameo Grande.',
+      'Lleva el reflejo a las Montañas del Fuego, en Timanfaya.',
+    ],
+    completada: 'El reflejo del lago se volvió rojo y recibiste el símbolo de Lanzarote.',
+  },
   'aparejos-pescador': {
     pasos: [
       'Busca a Felo entre el muelle y La Laja, en Caleta de Sebo.',
@@ -799,6 +815,7 @@ export const CUADERNO = {
     'camello-de-madera': 'En Canarias llamamos camello al dromedario. Esta talla recuerda a los que llevaron la piedra de Arucas hasta la torre. Tienen una sola joroba.',
     'farol-de-orchilla': 'Una miniatura de la luz de Orchilla. Los cuatro paneles de la óptica reparten la vuelta en cuatro partes iguales. Cuenta cinco segundos entre dos destellos.',
     'reloj-de-los-vencejos': 'Un reloj de bolsillo de la villa. El pequeño vencejo de latón da las horas en el juguete. La esfera de la torre de La Concepción se conservó a petición de los vecinos.',
+    'agua-jameos': 'Un frasco de cuento que conserva el reflejo del lago de los Jameos. El agua y los jameítos siguen en su sitio.',
     'lamina-del-jameo': 'Mara dibujó la higuera del Hoyo de Isidro. Un jameo es una abertura que se forma al hundirse parte del techo de una cavidad volcánica. Por él pueden entrar el agua de lluvia y el sol.',
     'lagarto-de-madera': 'Una figura de cuerda de Guinea. La cabeza ancha, la cola larga y las filas de motas del costado imitan al lagarto gigante de El Hierro. Vuelve al cristal del lagartario para ver al animal de cerca.',
     'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
@@ -844,7 +861,7 @@ export const CUADERNO = {
     'calco-de-pinta': 'Calco de la pinta de Rosa',
     espada: 'Espada',
     lente: 'Lente del buscador',
-    'agua-jameos': 'Agua de los Jameos',
+    'agua-jameos': 'Reflejo de los Jameos',
     'fragmento-petroglifo': 'Dibujo de Tizón',
   } as Record<string, string>,
 };
@@ -2389,6 +2406,66 @@ export const CARMEN = {
         'La pila de agua bendita tiene la forma de una almeja. Fíjate en las estrías que se abren en abanico sobre la piedra volcánica.',
       reverso:
         'Desde la pila se distinguen los bancos de la única nave. Vuelve a la plaza para seguir los peces de cerámica por el jable.',
+    },
+  ],
+};
+
+export const JAMEOS = {
+  nombre: 'Jameos del Agua',
+  nira: 'Nira, la guardiana',
+  encargo: 'El agua de los Jameos',
+  buscar: 'Habla con Nira, junto a las mesas del Jameo Chico.',
+  rastro: {
+    nombre: 'Jameos en píxeles',
+    texto: 'Esta escalera lleva al mapa en píxeles. Allí te esperan los mismos Jameos. Al salir vuelves al Jameo Chico.',
+  },
+  cartel: 'JAMEO CHICO',
+  volcanes: 'CASA DE LOS VOLCANES',
+  empezar: 'T · Al lago',
+  seguir: 'T · Siguiente',
+  volver: 'T · Al Jameo Chico',
+  guia: 'T · Con Nira',
+  abrir: 'T · Al cofre',
+  paseo: 'T · Pasear',
+  ver: 'T · Ver el lago',
+  cofreVacio: 'Aquí estaba el frasquito de Nira. Lo llevas en la mochila.',
+  sinNira: '¿Para quién será? Nira está junto a las mesas del Jameo Chico.',
+  paradas: [
+    {
+      nombre: 'Jameo Chico',
+      texto:
+        'La escalera se enrosca alrededor de la roca. Aquí, donde están las mesas, se vino abajo parte del techo de un tubo volcánico.',
+      reverso:
+        'A cada una de esas aberturas se le llama jameo. Entre el Chico y el Grande queda un tramo a oscuras. Mira cómo cambia el agua.',
+    },
+    {
+      nombre: 'El reflejo del lago',
+      texto: 'Una rendija de cielo en la roca y otra idéntica en el agua. ¿Cuál de las dos se mueve?',
+      reverso:
+        'El lago se comunica con el Atlántico. Aquí abajo también se sienten las mareas. Mira los puntos blancos junto a las piedras.',
+    },
+    {
+      nombre: 'Los jameítos',
+      texto:
+        'Una pinza, otra, dos antenas finísimas… ¡El puntito camina! El jameíto es un pequeño crustáceo ciego que solo vive en Lanzarote.',
+      reverso: 'Desde el paseo se ve sin molestarlo. En el lago no se echan monedas ni otros objetos.',
+    },
+    {
+      nombre: 'El cofre de Nira',
+      texto: '¡El reflejo del lago! Dentro del frasquito se mece un punto de luz.',
+      reverso: 'Nira quiere que lo lleves a las Montañas del Fuego. Puedes ir desde el mapa de Lanzarote.',
+    },
+    {
+      nombre: 'La piscina blanca',
+      texto:
+        'El ojo tarda en acostumbrarse al sol. La curva blanca de la piscina se recorta contra las paredes oscuras del Jameo Grande.',
+      reverso: 'César Manrique imaginó aquí un jardín dentro de la lava. La piscina es parte de la obra. Se contempla desde fuera.',
+    },
+    {
+      nombre: 'El auditorio',
+      texto:
+        'Al otro extremo del jardín vuelves a estar bajo tierra. ¿Ves las filas de butacas? La roca hace de techo de la sala de conciertos.',
+      reverso: 'Tras el escenario queda otra abertura del mismo tubo volcánico. Se llama Jameo de la Cazuela.',
     },
   ],
 };

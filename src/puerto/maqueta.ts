@@ -72,6 +72,8 @@ export interface Sitio {
   falua?: { amarre: T.Group; descargar: (n: number) => void };
   /** Embarcaciones de juguete de La Maceta. */
   corchos?: ReturnType<typeof import('./brazadas/flota').flotaDeCorcho>;
+  /** El mismo cofre que en el mapa clásico. Al cargar se restituye la tapa sin animación. */
+  abrirCofre?: (inmediato: boolean) => void;
   /** Bordado que conserva la vecina al volver a los lavaderos. */
   tender?: (puntadas: number[], colgado: boolean) => void;
   /** Un único contacto por bota al tomar el peso del viajero en la calle. */
@@ -105,6 +107,7 @@ type Trazado = (taller: Taller) => Sitio;
 export const trazados: Record<NonNullable<Plano['sitio']>, () => Promise<Trazado>> = {
   restinga: async () => (await import('./sitios/restinga')).trazarRestinga,
   orchilla: async () => (await import('./sitios/orchilla')).trazarOrchilla,
+  jameos: async () => (await import('./sitios/jameos')).trazarJameos,
   sebo: async () => (await import('./sitios/caleta-de-sebo')).trazarSebo,
   'el-julan': async () => (await import('./sitios/el-julan')).trazarElJulan,
   'el-pinar': async () => (await import('./sitios/el-pinar')).trazarElPinar,
@@ -997,7 +1000,7 @@ export function crearMaqueta(
     if (sitio.falua) barcos.push(sitio.falua.amarre);
   }
   const jugador = persona(inicio.x, inicio.z, false),
-    pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'caleta-de-sebo' ? 'graciosero' : pueblo === 'mogan' ? 'pescador' : pueblo === 'risco-san-nicolas' ? 'vecina' : pueblo === 'betancuria' ? 'cabrero' : pueblo === 'roque-de-los-muchachos' ? 'astronoma' : undefined);
+    pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'jameos' ? 'guardiana' : pueblo === 'caleta-de-sebo' ? 'graciosero' : pueblo === 'mogan' ? 'pescador' : pueblo === 'risco-san-nicolas' ? 'vecina' : pueblo === 'betancuria' ? 'cabrero' : pueblo === 'roque-de-los-muchachos' ? 'astronoma' : undefined);
   escena.add(jugador, pastor);
   for (const geo of [caja, esfera, poste, piramide]) geo.dispose();
   return {
@@ -1009,6 +1012,7 @@ export function crearMaqueta(
     hitos: sitio?.hitos ?? [],
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
     descargar: sitio?.falua?.descargar,
+    abrirCofre: sitio?.abrirCofre,
     tender: sitio?.tender,
     corchos: sitio?.corchos,
     mecer(dt: number) { brisa.value += dt; },

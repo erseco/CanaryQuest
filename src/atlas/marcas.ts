@@ -59,6 +59,15 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-3, -5, 6, 2, tinta);
     g.fillStyle(miel).fillTriangle(-9, -1, 0, 5, 9, -1);
     ola();
+  } else if (id === 'jameos') {
+    // Boca del tubo y reflejo del lucernario.
+    trazo(-10, 2, -7, -5, papel, 3);
+    trazo(-7, -5, -2, -7, papel, 3);
+    trazo(2, -7, 7, -5, papel, 3);
+    trazo(7, -5, 10, 2, papel, 3);
+    trazo(0, -5, 0, 1, miel);
+    caja(-3, 2, 6, 2, miel);
+    ola();
   } else if (id === 'el-julan') {
     // Ladera sobre el mar, mirador de piedra y cubierta rojiza.
     g.fillStyle(miel).fillTriangle(-10, -5, 6, -8, 10, -5);

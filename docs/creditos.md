@@ -1656,3 +1656,28 @@ incluido fotos, texturas ni planos de terceros.
   orientaron la interpretación del mobiliario y la iconografía.
 - [Visit La Graciosa](https://www.visitlagraciosa.com/fiestas-nuestra-senora-del-carmen-la-graciosa-2025/)
   explica el recorrido de la procesión marítima.
+
+### Jameos del Agua, Haría
+
+Modelado, materiales, iluminación del lucernario, animales articulados,
+retrato de Nira, animaciones, icono y fondo originales de CanaryQuest
+(GPL-3.0). El lago y el tubo se muestran en sección. La escala de los
+animales está ampliada, el trazado se acorta y las alturas se adaptan
+al paseo. Nira, el cofre y su reflejo son elementos de ficción.
+
+- El [plano del CACT](https://www.centrosturisticos.com/wp-content/uploads/2021/06/Espann%CC%83ol_Jameos-del-Agua_optimizado.pdf#page=1)
+  y la [información para visitantes](https://ventaonline.cactlanzarote.com/es/entradas/entrada-jameos-del-agua)
+  guían el itinerario y el respeto por la laguna y la piscina.
+- La [Fundación César Manrique](https://fcmanrique.org/fcm-obra/jameos-del-agua/?cpg=1)
+  explica la intervención, el auditorio y la Casa de los Volcanes.
+  La [Casa de la Arquitectura](https://lacasadelaarquitectura.es/recurso/jameos-del-agua/8a647363-a908-451c-9f37-9bfe3bb40aa3)
+  sirvió de referencia para las escaleras curvas y los espacios de cal y lava.
+- La [ficha de la especie del Gobierno de Canarias](https://www.biodiversidadcanarias.es/centinela/especie/E03581)
+  y la [guía del Geoparque](https://www.geoparquelanzarote.org/wp-content/uploads/2016/01/Guia-interpretativa-ecosistemas-anquialinos-ES.pdf#page=232)
+  describen la distribución, el caparazón, las pinzas, las patas y los ojos
+  sin pigmento del jameíto, *Munidopsis polymorpha*.
+- La posición del [tubo](https://mapcarta.com/36093806) y del
+  [edificio](https://mapcarta.com/es/W153406280) se contrastó con el punto
+  del juego. La consulta del entorno de 150 m no devolvió datos de
+  Catastro, Overpass ni IGN. La maqueta es una interpretación propia.
+  No se distribuyen imágenes ni ficheros cartográficos externos.

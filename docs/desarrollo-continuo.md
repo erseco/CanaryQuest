@@ -405,6 +405,14 @@
   el centro y los dos lados. Para salir, toca el umbral o «Volver a la
   plaza». El cambio de luz solo afecta al interior.
 
+- **Jameos del Agua**. Desde Lanzarote o Lugares, pulsa T para ir con
+  Nira. Tras el diálogo, T guía la bajada al lago. E cambia la perspectiva
+  y T lleva al siguiente rincón a pie. También puedes tocar la escalera,
+  el agua, la roca de los jameítos, el cofre, la piscina o el auditorio.
+  El cartel «Jameos en píxeles» da acceso al mapa clásico. Al salir por
+  el sur vuelves al pie de la escalera. Ambas visitas comparten la misión
+  y el frasco. Para terminar, ve a las Montañas del Fuego en Timanfaya.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

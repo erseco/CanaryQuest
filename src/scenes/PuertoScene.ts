@@ -50,6 +50,7 @@ export class PuertoScene extends Phaser.Scene {
     // para no repetir indefinidamente el mismo intento de apertura.
     const { rastro, rastroDe = { mision: cabras, mapa: 'dunas', pasos: ['recoger', 'derrotar'] } } = PUEBLOS[pueblo];
     const enRastro = () => {
+      if (rastroDe.siempre) return true;
       const paso = qm.pasoActual(rastroDe.mision)?.tipo;
       return rastroDe.pasos ? paso !== undefined && rastroDe.pasos.includes(paso) : !qm.estaCompletada(rastroDe.mision);
     };

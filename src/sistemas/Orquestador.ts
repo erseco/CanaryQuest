@@ -166,6 +166,10 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     }
     if (!qm.estaActiva(id)) qm.activar(id);
     const paso = qm.pasoActual(id);
+    if (npc === 'guardiana-jameos' && (paso?.tipo === 'recoger' || (paso?.tipo === 'llegar' && paso.poi === 'jameos-del-agua'))) {
+      game.events.emit('dialogo', { clave: paso.tipo === 'recoger' ? 'guardiana-cofre' : 'guardiana-lago', ...interlocutor });
+      return;
+    }
     if (npc === 'astronoma' && paso?.tipo === 'llegar') {
       game.events.emit('dialogo', { clave: 'astronoma-con-lente', ...interlocutor });
       return;

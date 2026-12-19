@@ -55,6 +55,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
+import { destinoJameos, MISION as AGUA, REFLEJO } from './sitios/jameos-plano';
 import { siguientePez } from './sitios/sebo-plano';
 import { proximoJulan } from './sitios/julan-plano';
 import { siguienteMirador } from './sitios/espigon-plano';
@@ -64,7 +65,7 @@ import {
 } from '../sistemas/Tizon';
 import { ID_APAREJOS, AMARRE, CESTOS, alAgua as alAguaFelo, cestosABordo, origenCesto, recuperarBarquilla } from '../sistemas/Barquilla';
 import { PIEZAS_CARMEN, rutaCarmen } from './sebo/carmen-plano';
-import { CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -132,10 +133,11 @@ export async function abrirPuerto(
   const litoral = pueblo === 'frontera';
   const guinea = pueblo === 'guinea';
   const villa = pueblo === 'valverde', pinar = pueblo === 'el-pinar';
+  const jameos = pueblo === 'jameos';
   const sebo = pueblo === 'caleta-de-sebo';
   const julan = pueblo === 'el-julan';
   const medianias = villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  const apertura = sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  const apertura = jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -147,6 +149,7 @@ export async function abrirPuerto(
     : orchilla ? async () => (await import('./sitios/orchilla-costa')).horizonteOrchilla()
     : pueblo === 'betancuria' ? async () => (await import('./sitios/cielo-betancuria')).cieloBetancuria()
     : roque ? async () => (await import('./sitios/cielo-roque')).cieloRoque()
+    : jameos ? async () => (await import('./sitios/jameos')).cieloMalpais()
     : sebo ? async () => (await import('./sebo/risco')).panoramaChinijo()
     : julan ? async () => (await import('./sitios/julan-horizonte')).horizonteJulan()
     : pinar ? async () => (await import('./sitios/pinar-horizonte')).horizontePinar()
@@ -261,7 +264,7 @@ export async function abrirPuerto(
     horizonte.scale.set(2.58, 3.64, 2.58);
   }
   // En El Golfo se camina más allá del radio del cielo en los dos sentidos.
-  const fondo = sebo || litoral || orchilla || guinea || medianias || roque ? new T.Group() : exterior;
+  const fondo = sebo || jameos || litoral || orchilla || guinea || medianias || roque ? new T.Group() : exterior;
   if (fondo !== exterior) exterior.add(fondo);
   fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
@@ -309,7 +312,7 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, corchos, mecer, pisar, actualizarSitio, puntoSitio, callar, repicar, gato } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, abrirCofre, tender, corchos, mecer, pisar, actualizarSitio, puntoSitio, callar, repicar, gato } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
@@ -321,6 +324,8 @@ export async function abrirPuerto(
   tender?.(datosPartida?.partida.puntadas ?? [], conPanuelo());
   const conManifiesto = () => !!datosPartida?.partida.inventario.includes(MANIFIESTO);
   descargar?.(conManifiesto() ? FLETES.length : datosPartida?.partida.fletes ?? 0);
+  const conReflejo = () => !!datosPartida?.partida.inventario.includes(REFLEJO);
+  if (abrirCofre && conReflejo()) abrirCofre(true);
   const fauna = crearFauna(exterior, pueblo);
   const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
@@ -328,12 +333,12 @@ export async function abrirPuerto(
   jugador.visible = !escaparate;
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
-  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
+  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || jameos || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
   const pescaLista = () => pueblo === 'mogan' && datosPartida?.partida.misiones['pesca-de-mogan']?.estado === 'completada';
   let enFaena = pescaLista();
   pastor.visible = !!personaje && !enFaena;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
-  if (sebo) pastor.rotation.y = 0.524;
+  if (sebo || jameos) pastor.rotation.y = 0.524;
   if (gato) pastor.rotation.y = -1.8;
   if (roque || pueblo === 'betancuria') pastor.rotation.y = -0.927;
   const faena = pueblo === 'mogan' && !enFaena && !escaparate ? prepararFaena(exterior, barcos[0], pastor) : undefined;
@@ -495,8 +500,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -823,13 +828,14 @@ export async function abrirPuerto(
     if (!paso) siguiente.focus({ preventScroll: true });
   }
   const andarHastaParada = root.querySelector<HTMLButtonElement>('[data-accion="julan"]')!;
+  const siguienteJameo = () => destinoJameos(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
   function seguirRecorrido() {
-    if ((!julan && !sebo) || andarHastaParada.hidden || trabajo?.open) return;
-    const siguiente = sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
-    cerrarDialogo();
+    if ((!julan && !sebo && !jameos) || andarHastaParada.hidden || trabajo?.open) return;
+    const siguiente = jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
+    if (dialogo.length) cerrarDialogo();
     if (dialogo.length) return; // Al entregar el cuaderno queda por leer la despedida.
     accion.focus({ preventScroll: true });
-    visitar(lugares.findIndex(l => l.nombre === siguiente.nombre));
+    visitar(siguiente ? lugares.findIndex(l => l.nombre === siguiente.nombre) : indicePersona);
   }
   const andarEspigon = root.querySelector<HTMLButtonElement>('[data-accion="espigon"]')!;
   const verGraja = root.querySelector<HTMLButtonElement>('[data-accion="graja"]')!;
@@ -1700,6 +1706,18 @@ export async function abrirPuerto(
     juntoAPilas = r.colada;
     quienHabla = r.nombre;
     dialogo = r.detalle?.tema === 'carro' ? [verCarro()] : r.reverso ? [r.texto, r.reverso] : [r.texto];
+    if (r.detalle?.motivo === 'cofre' && datosPartida) {
+      // Igual que en Detail, se puede descubrir el frasco antes del encargo.
+      const m = datosPartida.partida.misiones[AGUA];
+      if (conReflejo()) dialogo[0] = JAMEOS.cofreVacio;
+      else {
+        abrirCofre?.(movimientoReducido.matches);
+        avisar?.('objeto-conseguido', { item: REFLEJO });
+        datosPartida.sonido?.(true);
+      }
+      if (!m?.paso) dialogo[1] = JAMEOS.sinNira;
+      else if (m.paso === 1) dialogo[1] = DIALOGOS['guardiana-lago'][0];
+    }
     if (r.detalle?.tema === 'buscador' && conLente()) dialogo = [notaSelene()];
     finDialogo = luego;
     if (r.llegar) window.game.events.emit('llegar', { poi: r.llegar });
@@ -1899,7 +1917,8 @@ export async function abrirPuerto(
     recoger.hidden = !conMesa() || !!dialogo.length;
     recoger.setAttribute('aria-disabled', String(enGeologia() && pesando));
     construir.hidden = !enGeologia() || !!dialogo.length;
-    andarHastaParada.hidden = (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
+    andarHastaParada.hidden = jameos ? !!dialogo.length && !detalle
+      : (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
     verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
     const observando = detalle?.vuelo;
     const quieta = movimientoReducido.matches;
@@ -1948,7 +1967,15 @@ export async function abrirPuerto(
       escalera.textContent = museo.piso() ? JULAN.subir : JULAN.bajar;
       recoger.textContent = expositor.abrir;
     }
-    if (!andarHastaParada.hidden) {
+    if (jameos) {
+      marca.visible = !detalle;
+      const destino = siguienteJameo();
+      const objetivo = destino?.detalle?.motivo;
+      andarHastaParada.textContent = !destino ? JAMEOS.guia
+        : objetivo === 'chico' ? detalle ? JAMEOS.volver : JAMEOS.paseo
+        : objetivo === 'lago' ? detalle ? JAMEOS.empezar : JAMEOS.ver
+        : objetivo === 'cofre' ? JAMEOS.abrir : JAMEOS.seguir;
+    } else if (!andarHastaParada.hidden) {
       const paseo = sebo ? SEBO : JULAN;
       andarHastaParada.textContent = quienHabla === paseo.paradas[0].nombre ? paseo.empezar
         : quienHabla === paseo.paradas.at(-1)?.nombre ? sebo ? SEBO.cerrar : JULAN.volver : paseo.seguir;
@@ -2461,7 +2488,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
+      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(barquilla?.visible && !remar.hidden ? [barquilla] : []), ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
@@ -2494,7 +2521,7 @@ export async function abrirPuerto(
       return { gesto: 'andar', hacer: () => ir(punto) };
     // En el jable ya reciben el toque los azulejos y los relieves.
     // Conservar libre el paso entre la bicicleta y la playa.
-    let rincon = -1, minimo = sebo ? 0 : 1.3;
+    let rincon = -1, minimo = sebo || jameos ? 0 : 1.3;
     lugares.forEach((l, i) => {
       if ((l.gesto !== 'mirar' && l.nombre !== GOLFO.pescante) || !disponible(i)) return;
       const distancia = Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z);
@@ -2730,6 +2757,7 @@ export async function abrirPuerto(
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
+      : jameos ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
       : plano.sitio === 'tamaduste' || orchilla || pinar || julan || sebo || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
@@ -2867,8 +2895,8 @@ export async function abrirPuerto(
         activar();
       }
     }
-    const conFelo = sebo && hablante && quienHabla === personaje?.nombre;
-    if (conFelo) {
+    const conVecino = (sebo || jameos) && hablante && quienHabla === personaje?.nombre;
+    if (conVecino) {
       const frente = Math.atan2(pastor.position.x - pos.x, pastor.position.z - pos.z);
       jugador.rotation.y = reducir ? frente : girar(jugador.rotation.y, frente, dt);
     }
@@ -2887,14 +2915,16 @@ export async function abrirPuerto(
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
     if (barquilla) reflejarBote(barquilla.position.x, barquilla.position.z, barquilla.rotation.y);
-    if (sebo && pastor.visible) {
+    if ((sebo || jameos) && pastor.visible) {
       const mirar = pos.distanceTo(pastor.position) < 3.8
         ? Math.atan2(pos.x - pastor.position.x, pos.z - pastor.position.z) : .226 + .69 * Math.sin(tiempo * .62);
       const diferencia = mirar - pastor.rotation.y;
-      pastor.rotation.y = reducir ? conFelo ? mirar : .524
+      pastor.rotation.y = reducir ? conVecino ? mirar : .524
         : pastor.rotation.y + Math.atan2(Math.sin(diferencia), Math.cos(diferencia)) * (1 - Math.exp(-5 * dt));
       pastor.bracear(0, 0, 0, reducir ? 0 : tiempo);
-      if (conFelo && dialogo[0] === DIALOGOS['pescador-encargo'][0])
+      if (conVecino && jameos && dialogo[0] === DIALOGOS['guardiana-encargo'][1])
+        pastor.senalar(1, reducir ? .765 : .76 + .073 * Math.sin(tiempo * 2.61));
+      if (conVecino && sebo && dialogo[0] === DIALOGOS['pescador-encargo'][0])
         pastor.senalar(Math.cos(pastor.rotation.y) * (AMARRE.x - pastor.position.x)
           - Math.sin(pastor.rotation.y) * (AMARRE.z - pastor.position.z) > 0 ? 1 : -1, reducir ? .716 : .72 + .064 * Math.sin(tiempo * 2.71));
     }
@@ -2988,7 +3018,7 @@ export async function abrirPuerto(
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
     }
     if (roque) fondo.position.copy(camara.position);
-    if (guinea || medianias || sebo) {
+    if (guinea || medianias || sebo || jameos) {
       // El cielo se proyecta detrás del risco incluso al levantar la mirada.
       fondo.position.set(camara.position.x, 0, camara.position.z);
     }
