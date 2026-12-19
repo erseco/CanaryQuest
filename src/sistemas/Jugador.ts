@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import type { Punto } from '../data/islas';
+import { oirPuerto } from '../puerto/sebo/cabos';
+import { salidaAudio } from './Musica';
 
 export const VELOCIDAD = 120;
 
@@ -21,6 +23,9 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
   public direccion: 'front' | 'back' | 'left' | 'right' = 'front';
   public invulnerable = false;
   private ultimoAtaque = 0;
+  private readonly botas = oirPuerto(() => salidaAudio(this.scene.sound));
+  private distancia = 0;
+  private derecha = false;
 
   constructor(
     escena: Phaser.Scene,
@@ -37,6 +42,7 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     this.puedeEstar = puedeEstar ?? (() => true);
     this.cursors = escena.input.keyboard!.createCursorKeys();
     this.teclas = escena.input.keyboard!.addKeys('W,A,S,D') as Jugador['teclas'];
+    this.once('destroy', this.botas.callar);
   }
 
   irA(x: number, y: number): void {
@@ -82,8 +88,16 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     // Arcade ya ha avanzado el cuerpo cuando se ejecuta Scene.update.
     // El sprite recibe esa posición en postUpdate. Usar los pies actuales
     // evita pasar de largo en el último fotograma junto a un acantilado.
-    const x = this.pasos.length ? this.body!.center.x : this.x;
-    const y = this.pasos.length ? this.body!.bottom : this.y;
+    const cuerpo = this.body as Phaser.Physics.Arcade.Body;
+    const x = this.pasos.length ? cuerpo.center.x : this.x;
+    const y = this.pasos.length ? cuerpo.bottom : this.y;
+    const avance = Math.hypot(cuerpo.center.x - this.x, cuerpo.bottom - this.y);
+    if (avance < 14) this.distancia += avance;
+    if (this.distancia >= 32) {
+      this.distancia -= 32;
+      this.derecha = !this.derecha;
+      this.botas.sonar('jable', this.derecha ? 1.04 : 0.96);
+    }
     let restante = 0;
     if (dx !== 0 || dy !== 0) {
       this.pararObjetivo(); // el teclado/pad manda

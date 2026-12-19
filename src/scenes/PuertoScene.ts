@@ -11,6 +11,7 @@ import { PUEBLOS, type Pueblo } from '../data/pueblos';
 import { camino, muelle, type PuntoPuerto } from '../puerto/paseo';
 import { ISLAS, type Punto } from '../data/islas';
 import { avisarSinVista, esperarLlegada } from '../atlas/llegada';
+import { Musica, salidaAudio } from '../sistemas/Musica';
 
 export class PuertoScene extends Phaser.Scene {
   constructor() {
@@ -115,14 +116,13 @@ export class PuertoScene extends Phaser.Scene {
           partida,
           enRastro,
           guardar: () => this.game.events.emit('guardar-partida'),
-          salidaSilbo: () => {
-            const s = this.sound;
-            if ('context' in s && 'destination' in s && !s.locked && !s.mute && s.volume > 0
-              && s.context.state === 'running') return { context: s.context, destination: s.destination };
-          },
+          ajustar: () => Musica.aplicarAjustes(this.game),
+          silencio: Musica.silenciada(),
+          silenciar: () => Musica.alternarMute(this.game),
+          salidaSilbo: () => salidaAudio(this.sound),
           sonido: fin => {
-            if (!this.sound.locked && !this.sound.mute)
-              this.sound.play(fin ? 'sfx-achievement' : 'sfx-loot', { volume: fin ? 0.45 : 0.18 });
+            if (fin) Musica.progreso(this.sound, true);
+            else if (!this.sound.locked && !this.sound.mute) this.sound.play('sfx-loot', { volume: 0.18 });
           },
         },
         viaje.signal,
@@ -160,6 +160,7 @@ export class PuertoScene extends Phaser.Scene {
       vista.destruir();
       return;
     }
+    Musica.reproducir(this, 'musica-paseo');
     const dialogo = ({ clave, alTerminar, npc }: EventoDialogo) => {
       const lineas = DIALOGOS[clave];
       if (lineas) vista.mostrar(lineas, alTerminar, npc);

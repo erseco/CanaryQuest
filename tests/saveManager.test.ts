@@ -275,16 +275,16 @@ describe('Cuaderno de Ada', () => {
 
 describe('AjustesStore', () => {
   it('sin ajustes guardados usa los valores por defecto', () => {
-    expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.5 });
+    expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.25 });
   });
 
   it('guarda y recorta valores fuera de rango o corruptos', () => {
     AjustesStore.guardar({ volumen: 0.3, musica: 0.8 });
     expect(AjustesStore.cargar()).toEqual({ volumen: 0.3, musica: 0.8 });
     localStorage.setItem('canaryquest-ajustes', '{"volumen": 7, "musica": "alto"}');
-    expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.5 });
+    expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.25 });
     localStorage.setItem('canaryquest-ajustes', 'no es json');
-    expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.5 });
+    expect(AjustesStore.cargar()).toEqual({ volumen: 1, musica: 0.25 });
   });
 });
 

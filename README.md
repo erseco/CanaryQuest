@@ -101,11 +101,13 @@ enlazan con el ferry (Fred. Olsen o Baleària, según la línea real).
 | Mirar, entrar, hablar, salir | Clic en lo que se ve; el cursor cambia (ojo, mano, bocadillo, flecha) | `E` cerca |
 | Girar la cámara | Arrastrar | `Q` / `R` |
 | Cerrar un diálogo | Clic fuera | `E` |
-| Saltar a otro lugar | Botón **Lugares** | — |
-| Mapa de la isla, menú | Botones de arriba | `ESC` |
+| Saltar a otro lugar | **Menú → Lugares** | — |
+| Volver al mapa de la isla | **Mapa** | `M` |
+| Menú de paseo | **Menú** | `Esc` |
 
 Los diálogos salen en un bocadillo sobre quien habla. Cada lugar muestra su
-municipio y su isla.
+municipio y su isla. Al caminar se apartan el diario y los controles secundarios.
+El menú del paseo permite ajustar la música y el volumen general o silenciar el juego.
 
 ## Desarrollo
 

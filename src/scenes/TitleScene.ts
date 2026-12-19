@@ -79,7 +79,7 @@ export class TitleScene extends Phaser.Scene {
 
     const sonido = portada.querySelector<HTMLButtonElement>('.portada-sonido')!;
     const pintarSonido = () => {
-      const mudo = this.game.sound.mute;
+      const mudo = Musica.silenciada();
       sonido.setAttribute('aria-label', mudo ? t.sonido : t.silencio);
       sonido.setAttribute('aria-pressed', String(mudo));
     };

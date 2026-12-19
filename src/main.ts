@@ -11,6 +11,7 @@ import { DetailScene } from './scenes/DetailScene';
 import { UIScene } from './scenes/UIScene';
 import { TravelMapScene } from './scenes/TravelMapScene';
 import { PausaScene } from './scenes/PausaScene';
+import { Musica } from './sistemas/Musica';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -32,6 +33,9 @@ declare global {
 }
 window.game = game;
 game.events.on('estado-guardado', avisarGuardado);
+game.events.on('mision-cambiada', (fin?: boolean) => {
+  if (fin !== undefined) Musica.progreso(game.sound, fin);
+});
 
 // Menú para saltar entre localizaciones: en desarrollo, o con ?debug=1 en el juego publicado.
 if (import.meta.env.DEV || new URLSearchParams(location.search).get('debug') === '1')

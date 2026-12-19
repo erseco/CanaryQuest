@@ -94,6 +94,9 @@ export class PreloadScene extends Phaser.Scene {
     this.load.audio('musica-titulo', 'assets/audio/title-music.ogg');
     this.load.audio('musica-mapa', 'assets/audio/overworld-music.ogg');
     this.load.audio('musica-isla', 'assets/audio/island-music.ogg');
+    this.load.audio('musica-paseo', 'assets/audio/brisa.mp3');
+    this.load.audio('sfx-avance', 'assets/audio/avance.mp3');
+    this.load.audio('sfx-logro', 'assets/audio/logro.mp3');
     this.load.audio('sfx-npc', 'assets/audio/npc.mp3');
     this.load.audio('sfx-chest', 'assets/audio/chest.mp3');
     this.load.audio('sfx-loot', 'assets/audio/loot.mp3');

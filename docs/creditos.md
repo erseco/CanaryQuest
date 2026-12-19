@@ -20,7 +20,8 @@
 | Sprite héroe RPG-Maker | `public/assets/sprites/hero.png` | Intento previo canarias-rpg (formato RPG Maker 3×4) | Verificar antes de publicar |
 | Enemigos (cangrejo, culebra, rata, murciélago, goblin, esqueleto, espectro), NPCs, cofre, espada y humo | `public/assets/sprites/bq/` (imágenes a escala 2 + JSON de animación) | [BrowserQuest](https://github.com/mozilla/BrowserQuest) (Mozilla / Little Workshop) | CC-BY-SA 3.0 |
 | Música (título, mapa, isla) | `public/assets/audio/*.ogg` | BrowserQuest | CC-BY-SA 3.0 |
-| Efectos de sonido | `public/assets/audio/*.mp3` | BrowserQuest | CC-BY-SA 3.0 |
+| Efectos de sonido | `public/assets/audio/` (achievement, chest, hit1, hurt, loot, npc, npctalk y teleport) | BrowserQuest | CC-BY-SA 3.0 |
+| «Brisa de las islas», motivos de avance y logro, pisadas y viento de La Rambleta | `public/assets/audio/{brisa,avance,logro}.mp3` y síntesis en el juego | Composición y sonidos originales de CanaryQuest | GPL-3.0 |
 
 ## Cartografía y visitas
 

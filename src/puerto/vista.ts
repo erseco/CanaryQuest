@@ -13,7 +13,8 @@ import { DISTANCIA_INICIAL, marcoPanorama, mirarDetalle, mirarPanorama, seguirPa
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
 import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
-import { pasosLibres } from './zancada';
+import { pasosLibres, type Pisada } from './zancada';
+import { oirPuerto } from './sebo/cabos';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import { cargarJuego, type Diorama } from './cargarJuego';
@@ -74,7 +75,7 @@ import { PIEZAS_CARMEN, rutaCarmen } from './sebo/carmen-plano';
 import { FICHA as DIBUJO_NIRA } from '../sistemas/Grietas';
 import { BILLETE } from '../sistemas/RutaVolcanes';
 import { TIRA, TIRADA } from '../sistemas/Rafagas';
-import { RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -87,6 +88,7 @@ import { crearVistaTramo } from './tramo/vista';
 import { abrirLance } from './tramo/lance';
 import { crearRetratosDialogo } from './retratosDialogo';
 import { crearCuaderno, nombreObjeto } from './cuaderno';
+import { menuPaseo, type AjustesPaseo } from './menuPaseo';
 import { entregas, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { abrirOficio } from './oficios';
 import { crearMedidor } from './rendimiento';
@@ -127,7 +129,7 @@ export async function abrirPuerto(
   avisar?: (evento: 'npc-hablar' | 'llegar' | 'derrotado' | 'reparto-quesos' | 'objeto-conseguido' | 'recoger', datos?: { npc: string } | { poi: string } | { enemigo: string } | { item: string; origen?: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate: Panorama | false = false,
-  datosPartida?: {
+  datosPartida?: AjustesPaseo & {
     partida: Partida;
     guardar: () => void;
     sonido: (fin: boolean) => void;
@@ -188,9 +190,14 @@ export async function abrirPuerto(
   const root = document.createElement('section');
   root.className = escaparate ? 'puerto escaparate' : 'puerto';
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
-    <div class="acciones"><button data-accion="luz" aria-label="${t.luz}">☀ ${t.dia}</button><button data-accion="lugares">${LUGARES.boton}</button><button data-accion="mapa">${t.mapa} ↗</button><button data-accion="pantalla" aria-label="${t.pantalla}">⛶</button>
-    ${datosPartida ? `<button data-accion="inventario">${CUADERNO.inventario}</button><button data-accion="misiones">${CUADERNO.misiones}</button>` : ''}
-    <details><summary aria-label="${t.controles}">?</summary><p>${t.ayuda}</p></details></div>
+    <div class="acciones">
+      <button data-accion="mapa" aria-keyshortcuts="M" aria-label="${t.mapa}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg>${t.mapaCorto}<kbd>M</kbd>
+      </button>
+      <button data-accion="menu" aria-keyshortcuts="Escape" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>${t.menu}<kbd>Esc</kbd>
+      </button>
+    </div>
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
@@ -200,6 +207,8 @@ export async function abrirPuerto(
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor, () => sugerirLugar('teide'), fotosDeSalmor);
   root.prepend(renderer.domElement);
   const canvas = renderer.domElement;
+  const menu = menuPaseo(datosPartida);
+  root.append(menu);
   canvas.setAttribute('aria-label', barrio.nombre);
   const escena = new T.Scene(),
     camara = new T.PerspectiveCamera(37, 1, 0.5, 175);
@@ -581,6 +590,14 @@ export async function abrirPuerto(
   const pos = jugador.position;
   const relieve = sueloParaBotas(pueblo);
   const apoyarBotas = pasosLibres(jugador, (x, z) => casaActual ? 0 : relieve(x, z));
+  const botas = oirPuerto(datosPartida?.salidaSilbo);
+  const pisada: Pisada = (x, z, rumbo, derecha, carrera, reducir) => {
+    if (pisar && !casaActual) return pisar(x, z, rumbo, derecha, carrera, reducir);
+    const arena = (plano.playa && x < -14.5) || pueblo === 'dunas' || pueblo === 'cofete'
+      || (pueblo === 'las-canteras' && relieve(x, z) <= 0)
+      || (pueblo === 'las-teresitas' && relieve(x, z) < 0);
+    botas.sonar(casaActual ? 'tabla' : arena ? 'jable' : 'muelle', (derecha ? 1.04 : 0.96) + carrera * 0.13);
+  };
   const sendero = root.querySelector<HTMLButtonElement>('[data-accion="sendero"]');
   const haciaPuntas = () => zona === GOLFO.maceta
     || (zona !== GOLFO.hotel && datosPartida?.partida.escala === ACCESO_MACETA);
@@ -2494,11 +2511,19 @@ export async function abrirPuerto(
       }
     }
   }
+  function abrirMenu() {
+    teclas.clear();
+    menu.showModal();
+  }
   root.addEventListener(
     'click',
     (e) => {
       const boton = (e.target as HTMLElement).closest('button')?.dataset.accion;
+      if (menu.open && boton && boton !== 'luz' && boton !== 'pantalla') menu.close();
       switch (boton) {
+        case 'menu':
+          abrirMenu();
+          break;
         case 'misi':
           visitar(indiceGato);
           break;
@@ -2891,13 +2916,21 @@ export async function abrirPuerto(
   window.addEventListener(
     'keydown',
     (e) => {
-      if (e.target === selector || escaparate || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
+      if (e.target === selector || escaparate || menu.open || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (enVitrina && ['ArrowLeft', 'ArrowRight', 'Escape'].includes(e.code)) {
         e.preventDefault();
         if (!e.repeat) {
           if (e.code === 'Escape') cerrarDialogo();
           else verMuestra(e.code === 'ArrowLeft' ? -1 : 1);
+        }
+        return;
+      }
+      if (e.code === 'Escape' || e.code === 'KeyM') {
+        e.preventDefault();
+        if (!e.repeat) {
+          if (e.code === 'Escape') abrirMenu();
+          else salir();
         }
         return;
       }
@@ -3140,7 +3173,7 @@ export async function abrirPuerto(
   refrescar();
   const pulsada = (...codigos: string[]) => Number(codigos.some((c) => teclas.has(c)));
   const posicionSombra = new T.Vector3();
-  let giroSombra = 0;
+  let giroSombra = 0, ultimoPaso = -1;
   let ultimaSombra = 0, oleajeQuieto = movimientoReducido.matches;
   function frame(ahora: number) {
     // Un fotograma ya despachado no debe volver a guardar la escala de
@@ -3191,7 +3224,7 @@ export async function abrirPuerto(
       z0 = pos.z;
     const antesCasa = casaActual;
     let giroPaso = 0;
-    const enMenu = carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open;
+    const enMenu = menu.open || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open;
     if (!dialogo.length && !enMenu) {
       const h = pulsada('KeyD', 'ArrowRight') - pulsada('KeyA', 'ArrowLeft'),
         v = pulsada('KeyS', 'ArrowDown') - pulsada('KeyW', 'ArrowUp');
@@ -3263,13 +3296,15 @@ export async function abrirPuerto(
     if (antes !== cercano()) refrescar();
     // Desplazamiento efectivo tras la colisión: solo cuenta lo que realmente se avanzó.
     const desplazado = antesCasa === casaActual ? Math.hypot(pos.x - x0, pos.z - z0) : 0;
+    if (desplazado > 0) ultimoPaso = tiempo;
+    root.classList.toggle('andando', !enMenu && !dialogo.length && tiempo - ultimoPaso < 0.18);
     const paso = pasoViajero(faseCaminar, pesoCaminar, desplazado, dt);
     faseCaminar = paso.fase;
     pesoCaminar = paso.peso;
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
     jugador.bracear(faseCaminar, pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
-    apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, casaActual || escaparate ? undefined : pisar);
+    apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, escaparate ? undefined : pisada);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
@@ -3457,6 +3492,8 @@ export async function abrirPuerto(
     },
     destruir() {
       callar?.();
+      botas.callar();
+      menu.close();
       carta?.close();
       maqueta?.cerrar();
       trabajo?.close();

@@ -189,8 +189,9 @@ export const PUERTO = {
   objetivo: 'Encuentra las cabras en las dunas de Maspalomas.',
   alimana: 'Deja paso al cangrejo sin acercarte demasiado.', entrega: 'Vuelve a hablar con el pastor.', completada: 'Has reunido al rebaño.',
   mapa: 'Mapa de la isla', dia: 'Día', noche: 'Noche', luz: 'Luz del puerto', pantalla: 'Pantalla completa',
-  controles: 'Controles', correr: 'Correr',
-  ayuda: 'Toca el suelo para caminar y arrastra para girar la vista. Activa «Correr» para ir más rápido. Con teclado, usa WASD o las flechas, mantén Mayús para correr, gira con Q y R y habla con E.',
+  controles: 'Cómo jugar', correr: 'Correr', menu: 'Menú', mapaCorto: 'Mapa', volver: 'Seguir paseando',
+  volumen: 'Volumen general', musica: 'Música', activar: 'Activar sonido',
+  ayuda: 'Toca el suelo para caminar y arrastra para girar la vista. Activa «Correr» para ir más rápido. Con teclado, usa WASD o las flechas, mantén Mayús para correr, gira con Q y R y habla con E. Esc abre el menú y M vuelve al mapa de la isla.',
   izquierda: 'Girar a la izquierda', derecha: 'Girar a la derecha', cerca: 'Acercar la vista', lejos: 'Alejar la vista',
   escena: 'Puerto de Mogán en tres dimensiones', salir: 'Volver al mapa',
 };
