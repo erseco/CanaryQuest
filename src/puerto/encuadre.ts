@@ -281,6 +281,20 @@ export function mirarDetalle(
     camara.lookAt(centro, y - 0.349 + 0.33 * k, z);
     return;
   }
+  if (punto.tema === 'herrerillo') {
+    // Alejarse antes de que abra las primarias, sea cual sea el sentido del vuelo.
+    const avance = T.MathUtils.smoothstep(y - (1.065 + 0.3655 * T.MathUtils.clamp((z - 10.187) / 3.341, 0, 1)), 0.048, 0.47);
+    const radio = 0.913 + avance * 0.841;
+    const aumento = T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.67, 1.14);
+    const zoom = Math.min(1.016, camara.aspect * (1.022 - 0.188 * avance)) * aumento;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x + radio * Math.sin(angulo), y + 0.359 + avance * 0.383, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y + 0.128 - 0.088 * avance, z);
+    return;
+  }
   if (punto.tema === 'serin') {
     // Dejar sitio a las primarias al abrir las alas y al segundo
     // aleteo, cuando la mirada ya ha cruzado el canto del pretil.

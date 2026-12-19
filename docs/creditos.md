@@ -1437,3 +1437,11 @@ cauce se inspira en la [memoria municipal, p. 15](https://www.aytobetancuria.org
 Para la cara sur del puente de Roberto Roldán, el Muro de la Almena y
 el puente de madera se consultaron las [fichas 38 a 40 del mismo documento](https://www.aytobetancuria.org/wp-content/uploads/2023/05/MEMORIA_compressed_compressed.pdf#page=32).
 El arco, las pendientes y la distancia entre los pasos se adaptan al paseo.
+
+
+El herrerillo, su animación y su llamada sintetizada son originales
+(GPL-3.0). La llamada es una frase musical inventada. Para la presencia
+del ave en los valles se consultó la [guía del macizo de Betancuria, p. 57](https://www.cabildofuer.es/documentos/Patrimonio_cultural/libros/guia_campo_macizo_betancuria.pdf#page=57).
+El plumaje y la distribución de *Cyanistes teneriffae degener* se basan
+en [SEO/BirdLife](https://seo.org/ave/herrerillo-canario/). El nombre
+popular «alegría» se recoge en [Visit Jandía](https://visitjandia.es/herrerillo-canario/).

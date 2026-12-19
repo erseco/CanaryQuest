@@ -21,7 +21,10 @@
   el pretil de la otra orilla se ven de frente las tres bandas del Muro
   de la Almena. Se puede volver por el puente de madera y subir por el
   empedrado a la plaza. Verificar los dos sentidos del circuito, también
-  con el zoom al máximo. Junto al museo está el taller de Rosa. Su mesa
+  con el zoom al máximo. Toca al herrerillo o elige «Herrerillo del
+  barranco». Al avanzar el diálogo, la vista sigue al ave hasta el
+  posadero opuesto. Con movimiento reducido pasa directamente de un
+  lugar al otro. Junto al museo está el taller de Rosa. Su mesa
   permite enrollar la pleita, orientar la pinta y marcar ambas caras.
   Se guardan los rombos y las fases en `pleita` y un único calco en el
   inventario. Se conserva el acceso al Camino del malpaís.

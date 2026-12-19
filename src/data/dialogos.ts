@@ -1835,6 +1835,11 @@ export const CAJA = {
 };
 
 export const BETANCURIA = {
+  alegria: {
+    nombre: 'Herrerillo del barranco',
+    texto: 'En Fuerteventura le dicen «alegría». Mira sus mejillas blancas y la raya oscura que cruza el ojo.',
+    reverso: '¡De la madera a la piedra y vuelta! Al desplegar las alas se le ve el añil. En Lanzarote vive la misma subespecie.',
+  },
   madera: {
     nombre: 'Puente de madera',
     texto: 'El pasamanos y el suelo son de madera. Por aquí cruza el barranco la calle Alcalde Carmelo Silveira.',

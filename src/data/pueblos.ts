@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'puentes' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'puentes' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3208,6 +3208,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         detalle: { tema: 'puentes', x: 17, y: -0.93, z: 6.74, segunda: 1.22 } },
       { ...BETANCURIA.madera, x: 17.39, z: 14.8, vista: 0.944,
         detalle: { tema: 'puentes', x: 17, y: 0.463, z: 14.8, segunda: -0.41 } },
+      { ...BETANCURIA.alegria, x: 14.806, z: 15.341, vista: 0.192,
+        detalle: { tema: 'herrerillo', x: 15, y: 1.4305, z: 13.528, segunda: -0.339 } },
       { ...BETANCURIA.almena, x: 22.911, z: 10.02, vista: -1.03,
         detalle: { tema: 'puentes', x: 13.114, y: -0.7, z: 10.174, segunda: 0.696 } },
       {
