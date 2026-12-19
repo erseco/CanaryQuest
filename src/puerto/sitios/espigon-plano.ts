@@ -32,7 +32,7 @@ export const MIRADORES: Rincon[] = VISTAS.map(([x, z, y, , , vista, segunda], i)
 }));
 
 /** Remate de piedra donde la graja apoya las patas. */
-export const PERCHA = { x: -18.785, y: 0.233, z: 19.397 };
+export const PERCHA = { x: -19.116, y: 0.233, z: 19.397 };
 export const GRAJA_DEL_ROQUE: Rincon = {
   ...GRAJA,
   x: -17.128,

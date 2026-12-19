@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { grantecan } from './grantecan';
 import { grajas } from './grajas';
 import { marDeNubes } from './mar-de-nubes';
 import { espigon, cantos, diques } from './espigon';
@@ -64,7 +65,7 @@ function ladera(x: number, z: number) {
  * `PUEBLOS['roque-de-los-muchachos'].plano.suelos`: si se mueve un camino, hay que moverlo allí.
  */
 export function trazarRoque(t: Taller): Sitio {
-  const { pieza, superficie, azar, ventanas, madera } = t;
+  const { pieza, superficie, azar, madera } = t;
   const { caja, esfera, poste } = t.formas;
   const { adoquin, basalto } = t.materiales;
   const suelos = PUEBLOS[LUGAR].plano.suelos!;
@@ -244,14 +245,7 @@ export function trazarRoque(t: Taller): Sitio {
     }
   }
   // Gran Telescopio Canarias: la mayor cúpula, plateada, con el edificio de control al sur.
-  const gy = -1.2;
-  observatorio(19.5, -38, gy, 5.5, 4.6, ['#e3e1db', '#b5bcc4', '#cdd3da'], 'media', -1.1);
-  pieza(caja, '#ecebe6', 13.215, gy + 1, -38, 2.7, 5, 9);
-  pieza(caja, '#d6d4cd', 13.215, gy + 3.55, -38, 2.85, 0.12, 9.15);
-  for (const z of [-41, -38, -35]) pieza(caja, '#2b4677', 13.115, gy + 3.8, z, 1.7, 0.06, 2.6, 0, 0, 0.35);
-  for (const z of [-41.2, -39.8, -36.2, -34.8]) pieza(caja, '#3b4a5a', 11.845, gy + 1.5, z, 0.05, 0.8, 1.1);
-  pieza(caja, '#4a5560', 11.835, gy + 1, -38, 0.06, 2, 1.2);
-  ventanas.push([11.795, gy + 2.3, -38, 0.04, 0.16, 0.36]);
+  const gtc = grantecan(t.escena);
   // Telescopio Nazionale Galileo: tambor octogonal y, encima, la casa angulosa que gira entera.
   const ty = altura(12, -21) - 0.2;
   pieza(octogono, '#e6e4de', 12, ty, -21, 2.4, 4, 2.4, 0, Math.PI / 8);
@@ -430,10 +424,11 @@ export function trazarRoque(t: Taller): Sitio {
   for (const g of [disco, octogono, tronco, media, cebolla, gajo, aro, via]) g.dispose();
   return {
     amarres: [], enSeco: [],
-    hitos: [...camino.hitos, aves.hito],
+    hitos: [...camino.hitos, aves.hito, gtc.hito],
     callar: aves.callar,
-    recortables: [tierra, aves.material, ...camino.recortables],
+    recortables: [tierra, aves.material, ...camino.recortables, ...gtc.recortables],
     actualizar(dt, instante, pos, _charla, _npc, reducir, _fase, _viajero, detalle, noche, segunda) {
+      gtc.actualizar(dt, noche ?? 0, reducir);
       aves.actualizar(dt, instante, pos, reducir, detalle, noche, segunda);
       nubes(instante, reducir);
     },

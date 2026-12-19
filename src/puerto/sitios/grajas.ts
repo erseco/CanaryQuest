@@ -21,7 +21,7 @@ const eco = [
 const posadero = new T.Vector3(PERCHA.x, PERCHA.y, PERCHA.z);
 const senda = new T.CatmullRomCurve3([
   posadero,
-  new T.Vector3(-20.114, 1.947, 19.821),
+  new T.Vector3(-20.446, 1.947, 19.821),
   new T.Vector3(-23.571, 3.027, 19.817),
   new T.Vector3(-28.176, 2.098, 18.632),
   new T.Vector3(-32.078, -0.541, 15.854),
@@ -32,7 +32,7 @@ const senda = new T.CatmullRomCurve3([
   new T.Vector3(-30.457, 2.842, 30.686),
   new T.Vector3(-24.946, 3.649, 27.894),
   new T.Vector3(-21.071, 2.041, 23.092),
-  new T.Vector3(-19.144, 0.768, 20.441),
+  new T.Vector3(-19.475, 0.768, 20.441),
   posadero,
 ]);
 const rumbo = -1.263;

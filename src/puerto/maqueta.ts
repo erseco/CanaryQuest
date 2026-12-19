@@ -926,7 +926,8 @@ export function crearMaqueta(
   hornear(escena);
   if (piezasVegetacion.length) hornear(escena, mateVegetacion, piezasVegetacion);
   for (const [x, y, z, w, h, d] of ventanas) pieza(caja, '#ffc572', x, y, z, w, h, d);
-  hornear(escena, cristal);
+  // En la cumbre se mantienen apagadas las ventanas del observatorio.
+  if (piezas.length) hornear(escena, cristal);
   // Los veleros y los cascos del varadero también pueden cruzarse delante
   // de los ojos del viajero. Sus copias comparten el material del modelo.
   const cascos = new Set<T.MeshStandardMaterial>();

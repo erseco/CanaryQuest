@@ -564,13 +564,14 @@ export async function abrirPuerto(
   const centroCalle = new T.Vector3();
   let giroRincon: number | undefined;
   let detalle: Rincon['detalle'];
-  let luzAntesDelFaro: number | undefined;
+  let luzAntesDeLaVisita: number | undefined;
   function iluminar(noche: number) {
     destinoLuz = noche;
     const boton = root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!;
     boton.textContent = noche ? '☾ ' + t.noche : '☀ ' + t.dia;
     boton.setAttribute('aria-pressed', String(!!noche));
   }
+  iluminar(destinoLuz);
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
   const andarEspigon = root.querySelector<HTMLButtonElement>('[data-accion="espigon"]')!;
   const verGraja = root.querySelector<HTMLButtonElement>('[data-accion="graja"]')!;
@@ -1767,9 +1768,9 @@ export async function abrirPuerto(
       angulo = vistaAnterior.angulo;
       distancia = vistaAnterior.distancia;
       detalle = vistaAnterior = giroRincon = undefined;
-      if (luzAntesDelFaro !== undefined) {
-        iluminar(luzAntesDelFaro);
-        luzAntesDelFaro = undefined;
+      if (luzAntesDeLaVisita !== undefined) {
+        iluminar(luzAntesDeLaVisita);
+        luzAntesDeLaVisita = undefined;
       }
       jugador.visible = !escaparate;
       sol.shadow.needsUpdate = true;
@@ -1793,8 +1794,8 @@ export async function abrirPuerto(
     if (dialogo.length) {
       dialogo.shift();
       if (detalle && dialogo[0] !== REPARTO.jiron) {
-        if (detalle.tema === 'linterna') {
-          luzAntesDelFaro = destinoLuz;
+        if (detalle.tema === 'linterna' || detalle.tema === 'gran-telescopio') {
+          luzAntesDeLaVisita = destinoLuz;
           iluminar(1);
         }
         const cola = detalle.segunda;
@@ -1916,7 +1917,7 @@ export async function abrirPuerto(
           if (indiceTramo >= 0) visitar(indiceTramo);
           break;
         case 'luz': {
-          luzAntesDelFaro = undefined;
+          luzAntesDeLaVisita = undefined;
           iluminar(1 - destinoLuz);
           break;
         }
@@ -2453,8 +2454,11 @@ export async function abrirPuerto(
     if (estrellas) estrellas.opacity = orchilla ? luz * 0.92 : luz;
     for (const farol of luces) farol.intensity = luz * 11;
     cristal.emissiveIntensity = 0.2 + luz * 2.2;
-    ambiente.intensity = 1.42 - luz * 1.05;
-    sol.intensity = 2.45 - luz * 2.12;
+    // Adaptación al mirar la estructura metálica a oscuras. El exterior
+    // conserva sus luces apagadas durante la observación.
+    const nocturna = detalle?.tema === 'gran-telescopio' ? luz : 0;
+    ambiente.intensity = 1.42 - luz * 1.05 + .364 * nocturna;
+    sol.intensity = 2.45 - luz * 2.12 + .407 * nocturna;
     if (casaActual) cielo.copy(fondoInterior);
     else cielo.copy(dia).lerp(noche, luz);
     (escena.fog as T.Fog).color.copy(cielo);

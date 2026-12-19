@@ -145,7 +145,17 @@ export function seguirPaseo(
       0.691 + 0.403 * T.MathUtils.smoothstep(Math.abs(lado), 0.16, 0.546));
     inclinacion = T.MathUtils.lerp(sobreTejados, base, T.MathUtils.smoothstep(alcance, 26, 44));
   }
+  let accesoGtc = 0, cumbre = 0;
   if (plano.sitio === 'roque') {
+    // De frente al GTC, distinguir a pie la puerta y la gran compuerta.
+    const dx = 19.5 - centro.x, dz = -38 - centro.z;
+    const d = Math.hypot(dx, dz);
+    const hacia = T.MathUtils.smoothstep(-(dx * lado + dz * frente) / Math.max(1, d), .485, .931);
+    accesoGtc = hacia * (1 - T.MathUtils.smoothstep(d, 15, 23));
+    // Al lado de los roques aún se ve la cúpula por encima del Galileo.
+    cumbre = (1 - T.MathUtils.smoothstep(Math.hypot(centro.x, centro.z), 3.27, 8.44))
+      * T.MathUtils.smoothstep(-(dx * lado + dz * frente) / Math.max(1, d), .866, .981);
+    inclinacion = T.MathUtils.lerp(base, .219, cumbre);
     // Al girar desde las explanadas el ojo puede acabar dentro de una
     // cúpula. Elevarlo gradualmente antes de cruzar el tambor.
     const x = centro.x + lado * alcance, z = centro.z + frente * alcance;
@@ -154,12 +164,13 @@ export function seguirPaseo(
       const alto = Math.max(0, cota + 0.91 - centro.y);
       const largo = alcance * Math.sqrt(1 + base * base);
       const sobre = alto / Math.sqrt(Math.max(1, largo * largo - alto * alto));
-      inclinacion = Math.max(inclinacion, T.MathUtils.lerp(base, sobre, junto));
+      inclinacion = Math.max(inclinacion, T.MathUtils.lerp(inclinacion, sobre, junto));
     };
-    salvar(19.5, -38, 7.01, 10.1);
+    salvar(19.5, -38, 8.15, 12.421);
     salvar(34, 11, 4.46, 8.86);
     salvar(26.5, 18.5, 3.13, 9.91);
     salvar(5, 2.3, 3.7, 6.4);
+    inclinacion = T.MathUtils.lerp(inclinacion, .145, accesoGtc);
   }
   if (plano.sitio === 'betancuria') {
     // Salvar la torre a corta distancia y los tejados al cruzar el
@@ -193,14 +204,15 @@ export function seguirPaseo(
   // En Guinea también se compensa el acortamiento aparente del cuerpo
   // al mirar desde la parte alta del risco.
   const radio = alcance * escala * (plano.sitio === 'guinea' ? Math.min(1, escala)
-    : plano.sitio === 'valverde' ? Math.min(1, Math.sqrt(escala)) : 1);
+    : plano.sitio === 'valverde' ? Math.min(1, Math.sqrt(escala)) : 1 + .199 * accesoGtc);
   const margen = alto < 660 ? 0.026 : 0.051;
   const balcones = plano.sitio === 'tamaduste'
     ? 1.137 * T.MathUtils.smoothstep(frente, 0.18, 0.69) * T.MathUtils.smoothstep(centro.z, -3.2, 4.1)
       * (1 - T.MathUtils.smoothstep(centro.z, 9.6, 14.9)) : 0;
   const linterna = faro * Math.min(3.495, Math.max(0, radio * (0.105 - margen) - 0.534));
   const entrada = plano.sitio === 'el-pinar' ? Math.min(1.33, Math.max(0, 0.558 - inclinacion) * 5.38) : 0;
-  const mira = centro.y + entrada + linterna + Math.min(2.2, radio * margen) + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
+  const techo = T.MathUtils.lerp(Math.min(2.2, radio * margen), Math.min(5.372, radio * .196), accesoGtc);
+  const mira = centro.y + entrada + linterna + cumbre * Math.min(1.63, radio * .085) + techo + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
   camara.position.set(
     centro.x + lado * radio,
     mira + radio * inclinacion,
@@ -216,6 +228,23 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'gran-telescopio') {
+    // De la base de hormigón a la ranura de observación. Tomar el
+    // ángulo más corto para que al dar una vuelta no haya un salto.
+    const delta = Math.abs(Math.atan2(Math.sin(angulo - punto.segunda), Math.cos(angulo - punto.segunda)));
+    const deFrente = 1 - T.MathUtils.smoothstep(delta, .127, .916);
+    const radio = 25.264 - deFrente * 6.21;
+    const alto = 3.412 + deFrente * 2.914;
+    const aumento = T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .689, 1.363);
+    const zoom = Math.min(.873, camara.aspect * .91) * aumento;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x + radio * Math.sin(angulo), y + alto, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y - 1.453 + deFrente * 1.976, z);
+    return;
+  }
   if (punto.tema === 'graja') {
     // Dejar sitio a los dedos de las alas antes de que baje en picado.
     const avance = T.MathUtils.smoothstep(Math.hypot(x - PERCHA.x, y - PERCHA.y, z - PERCHA.z), 0.045, 0.689);

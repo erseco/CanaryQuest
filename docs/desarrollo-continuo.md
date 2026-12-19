@@ -317,6 +317,13 @@
   reduce el movimiento se pasa de la postura de descanso al planeo
   sin barrido de cámara. Al terminar, T regresa a la cumbre.
 
+- **Gran Telescopio Canarias**. Desde el aparcamiento sigue la
+  carretera de líneas discontinuas. Toca el edificio de control o la
+  cúpula. La segunda página trae la noche y deja ver el espejo.
+  Al cerrarla se recupera la hora de llegada, salvo que se haya elegido
+  otra. Puedes invertir la maniobra en cualquier momento con el botón
+  de luz. Con movimiento reducido se omite la animación.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

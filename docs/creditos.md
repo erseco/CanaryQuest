@@ -1515,3 +1515,17 @@ documenta su distribución en Canarias, las patas rojas, el pico y
 los reflejos del plumaje. [SEO/BirdLife](https://seo.org/ave/chova-piquirroja/)
 describe los picados, el perfil de las alas y la voz de la especie.
 Los sonidos y el posadero son interpretaciones para la aventura.
+
+
+### Gran Telescopio Canarias
+
+La cúpula móvil, el edificio anexo, el espejo segmentado y la
+animación son originales (GPL-3.0). La [guía del IAC](https://www.iac.es/system/files/documents/2019-02/Gran_Telescopio_Canarias_espejo_primario_segmento_maestro.pdf#page=14)
+describe el casquete y las dieciséis compuertas de ventilación. El
+[suplemento de IAC Noticias](https://www.iac.es/system/files/documents/2019-02/Especia_GTC_2_2001.pdf#page=8)
+da las dimensiones de la base. Se consultaron el [esquema de los arcos
+y las hojas de observación](https://www.gtc.iac.es/gtc/media/dome/SHUTTER_SOW_Ingles.pdf#page=7)
+y la [óptica de GRANTECAN](https://www.gtc.iac.es/observing/GTCoptics.php).
+Se ha interpretado el aspecto del edificio de control y se han
+simplificado las articulaciones, la apertura, el giro y la iluminación.
+La secuencia acelerada se inventó para el juego.

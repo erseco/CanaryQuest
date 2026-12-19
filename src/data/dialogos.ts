@@ -2042,3 +2042,10 @@ export const GRAJA = {
   texto: '¿Ves el pico curvo y las patas rojas? Es una chova piquirroja. En Canarias solo vive en La Palma. Avanza para seguir su vuelo.',
   reverso: 'Abre los extremos de las alas como dedos. Baja en picado y vuelve a ganar altura sin batirlas. ¡Otra graja le responde desde el risco!',
 };
+
+
+export const GRANTECAN = {
+  nombre: 'Gran Telescopio Canarias',
+  texto: 'Treinta y seis espejos hexagonales forman un solo espejo de 10,4 metros. Avanza para ver la cúpula del GTC de noche.',
+  reverso: 'Las dos compuertas ruedan por los arcos. Las ventanas dejan entrar aire de fuera. Con menos diferencia de temperatura, la imagen de la estrella tiembla menos.',
+};

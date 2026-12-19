@@ -4,6 +4,7 @@ import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO,
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as PUNTA from '../puerto/sitios/orchilla-plano';
+import { RINCON_GTC } from '../puerto/sitios/gtc-plano';
 import { ESPOLON, GRAJA_DEL_ROQUE, MIRADORES as MIRADORES_ROQUE } from '../puerto/sitios/espigon-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
@@ -139,7 +140,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'espigon-roque' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'espigon-roque' | 'gran-telescopio' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -1674,14 +1675,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         vista: -1.2,
         texto: 'Tras el pretil, la Caldera de Taburiente cae a pico cientos de metros. Muchos días el mar de nubes se queda abajo, a tus pies.',
       },
-      {
-        nombre: 'Gran Telescopio Canarias',
-        x: 8.5,
-        z: -38.5,
-        vista: -1.57,
-        texto: 'El GTC es el mayor telescopio óptico e infrarrojo del mundo. Su espejo de 10,4 metros está hecho de 36 piezas hexagonales.',
-        llegar: 'roque-de-los-muchachos',
-      },
+      RINCON_GTC,
       {
         nombre: 'Telescopio Nazionale Galileo',
         x: 7.4,
