@@ -46,6 +46,7 @@ export function recuperarViajero(p: Partida) {
   if (Array.isArray(p.visitas)) {
     p.visitas = [...new Set(p.visitas.filter(v => typeof v === 'string' && Object.hasOwn(PUEBLOS, v)))];
   } else delete p.visitas;
+  if (p.postal !== undefined && p.postal !== 'mapa' && !p.visitas?.includes(p.postal)) delete p.postal;
   if (typeof p.chispa !== 'boolean' || !p.visitas?.includes('mogan')) delete p.chispa;
   // Las partidas anteriores ya podían estar dentro del Teide o haber avanzado en sus galerías.
   const m = p.misiones[TEIDE_ID];
@@ -54,6 +55,10 @@ export function recuperarViajero(p: Partida) {
   else if (p.mapaTeide !== 1 && p.mapaTeide !== 2) delete p.mapaTeide;
   if (p.atuendo) p.atuendo = atuendo(p);
   else delete p.atuendo;
+}
+
+export function postalActiva(p: Partida): Pueblo | undefined {
+  return p.postal === 'mapa' ? undefined : p.postal ?? p.visitas?.at(-1);
 }
 
 /** Solo se llama tras abrir el paseo, nunca desde la portada ni al reservar el viaje. */

@@ -205,10 +205,18 @@ export const VIAJERO = {
   descubre: (n: number) => `Descubre ${n} lugares`,
   viajes: (n: number, total: number) => `${n} de ${total} lugares descubiertos`,
   estreno: (premio: string) => `¡${premio}! Ya puedes elegir este premio en Menú → Mi viajero.`,
-  aviso: 'Elige el color de tu camisa en Menú → Mi viajero.',
+  aviso: '¡Tu primera postal! Abre el menú para verla y cambiar de camisa en Mi viajero.',
   chispa: 'Viajar con Chispa', pistaPerro: 'Busca a Chispa en la playa de Mogán.',
   encuentro: '¡Has encontrado a Chispa!',
   amigo: 'El perrito de la playa se apunta al viaje. Seguirá tus pasos. En Menú → Mi viajero puedes dejarlo descansar o volver a llamarlo.',
+};
+
+export const POSTALES = {
+  titulo: 'Postales', anterior: 'Postal anterior', siguiente: 'Postal siguiente',
+  paisaje: 'Elige una postal', recuerdo: 'Recuerdo de viaje', error: 'No se pudo cargar la postal.',
+  elegir: 'Usar esta postal al viajar', mapa: 'Ver el mapa al viajar', ultima: 'Usar la más reciente',
+  seleccion: (nombre: string) => `Al viajar verás ${nombre}.`,
+  automatico: 'Al viajar verás tu última postal.', conMapa: 'Al viajar verás el mapa de destino.',
 };
 
 export const SUBIDA = {

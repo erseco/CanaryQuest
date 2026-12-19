@@ -44,10 +44,12 @@ describe('SaveManager', () => {
   it('guarda el aspecto y recuerda cada lugar visitado una sola vez', () => {
     const p = SaveManager.nueva();
     p.visitas = ['mogan', 'agaete', 'teror', 'mogan'];
+    p.postal = 'agaete';
     p.atuendo = { camisa: 'pino', gafas: true, sombrero: true };
     SaveManager.guardar(p);
     const copia = SaveManager.cargar()!;
     expect(copia.atuendo).toEqual(p.atuendo);
+    expect(copia.postal).toBe('agaete');
     expect(copia.visitas).toEqual(['mogan', 'agaete', 'teror']);
   });
 

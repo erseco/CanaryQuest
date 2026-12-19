@@ -1,6 +1,27 @@
 import { expect, it } from 'vitest';
 import { SaveManager } from '../src/sistemas/SaveManager';
-import { atuendo, descubrir, paraPasear, recuperarViajero, resolverSubida } from '../src/sistemas/Viajero';
+import { atuendo, descubrir, paraPasear, postalActiva, recuperarViajero, resolverSubida } from '../src/sistemas/Viajero';
+import { PUEBLOS } from '../src/data/pueblos';
+
+it('cada lugar tiene una postal que solo se gana al descubrirlo', () => {
+  const fotos = import.meta.glob('../public/assets/postales/*.webp', { query: '?url' });
+  for (const id of Object.keys(PUEBLOS)) expect(fotos).toHaveProperty([`../public/assets/postales/${id}.webp`]);
+  const p = SaveManager.nueva();
+  expect(postalActiva(p)).toBeUndefined();
+  descubrir(p, 'mogan');
+  p.postal = 'teror';
+  recuperarViajero(p);
+  expect(postalActiva(p)).toBe('mogan');
+  descubrir(p, 'agaete');
+  expect(postalActiva(p)).toBe('agaete');
+  p.postal = 'mogan';
+  descubrir(p, 'teror');
+  recuperarViajero(p);
+  expect(postalActiva(p)).toBe('mogan');
+  p.postal = 'mapa';
+  recuperarViajero(p);
+  expect(postalActiva(p)).toBeUndefined();
+});
 
 it('abre el vestuario a partidas anteriores sin contar dos veces el mismo paseo', () => {
   const p = SaveManager.nueva();

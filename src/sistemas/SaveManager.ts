@@ -48,6 +48,7 @@ export interface Partida {
   islaActual: IslaId;
   pueblo?: Pueblo;
   visitas?: Pueblo[];
+  postal?: Pueblo | 'mapa';
   atuendo?: Atuendo;
   mapaTeide?: 1 | 2;
   /** Sin valor hasta encontrar a Chispa. Con false descansa en casa. */

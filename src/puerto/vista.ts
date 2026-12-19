@@ -93,6 +93,7 @@ import { menuPaseo, type AjustesPaseo } from './menuPaseo';
 import { prepararRopa } from './ropa';
 import { paraPasear, PREMIOS } from '../sistemas/Viajero';
 import { VIAJERO } from '../data/dialogos';
+import { abrirPostales } from './postales';
 import { entregas, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { abrirOficio } from './oficios';
 import { crearMedidor } from './rendimiento';
@@ -2538,6 +2539,9 @@ export async function abrirPuerto(
       switch (boton) {
         case 'menu':
           abrirMenu();
+          break;
+        case 'postales':
+          if (datosPartida) trabajo = abrirPostales(root, datosPartida.partida, datosPartida.guardar);
           break;
         case 'viajero':
           if (datosPartida && vestir) {

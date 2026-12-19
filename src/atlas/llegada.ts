@@ -1,14 +1,33 @@
 import type { Punto } from '../data/islas';
-import { LLEGADA as t } from '../data/dialogos';
+import { LLEGADA as t, POSTALES } from '../data/dialogos';
+import { PUEBLOS, type Pueblo } from '../data/pueblos';
+import { ISLAS } from '../data/islas';
 import { medallon } from './medallon';
 import './llegada.css';
 
 type Mapa = { imagen: HTMLImageElement; punto?: Punto };
 
+export function crearPostal(pueblo: Pueblo) {
+  const { nombre, isla } = PUEBLOS[pueblo];
+  const postal = document.createElement('figure');
+  postal.className = 'postal-viaje';
+  const foto = new Image(640, 400);
+  foto.alt = '';
+  foto.src = `assets/postales/${pueblo}.webp`;
+  const pie = document.createElement('figcaption');
+  pie.textContent = nombre;
+  const sello = document.createElement('small');
+  sello.textContent = ISLAS[isla].nombre;
+  pie.append(sello);
+  postal.append(foto, pie);
+  return { postal, foto };
+}
+
 /** No se impone ningún tiempo mínimo de espera. Con el lugar en memoria
  * ni se pinta el mapa ni se cambia el foco. */
 export function esperarLlegada(
   destino: string, municipio: string, isla: string, leerMapa: () => Mapa, volver: () => void,
+  recuerdo?: Pueblo,
 ) {
   let panel: HTMLDialogElement | undefined;
   let vigente = true;
@@ -47,6 +66,15 @@ export function esperarLlegada(
     }
     document.body.append(panel);
     panel.showModal();
+    if (recuerdo) {
+      const { postal, foto } = crearPostal(recuerdo);
+      postal.setAttribute('aria-label', POSTALES.recuerdo);
+      foto.onload = () => {
+        if (!vigente) return;
+        panel?.querySelector('div')?.remove();
+        panel?.prepend(postal);
+      };
+    }
   }, 185);
   return cerrar;
 }

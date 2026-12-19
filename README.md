@@ -114,6 +114,10 @@ camisa y guardar tu aspecto. Al conocer dos lugares distintos ganas unas gafas
 de sol y al llegar al tercero, un sombrero de palma. Las visitas de la portada
 solo cuentan cuando entras a pasear.
 
+Cada paseo nuevo añade una imagen a **Menú → Postales**. Puedes elegir una
+para los viajes, dejar que se muestre la más reciente o volver al mapa de
+destino. Si el lugar se abre al instante, entras directamente.
+
 Para subir a **La Rambleta** por primera vez, completa las dos partes del
 mapa del teleférico. Cada acierto se guarda. En la cumbre llevas abrigo,
 bufanda y gorro de lana y al bajar recuperas tu aspecto anterior. El reto
