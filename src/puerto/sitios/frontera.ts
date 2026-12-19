@@ -1,4 +1,5 @@
 import type { Sitio, Taller } from '../maqueta';
+import { bandoPardelas } from '../pardelas/bando';
 import { armarGolfo } from './escarpe';
 import { laMaceta } from './maceta';
 import { rocaCurva } from './abanico';
@@ -18,6 +19,7 @@ export function trazarFrontera(t: Taller): Sitio {
   const { muro, entrada, hitos, falua } = puntagrande(t);
   const piscinas = laMaceta(t, muro);
   const patio = tendedero(t);
+  const pardelas = bandoPardelas(t.escena);
 
   for (const s of PLAZAS) losa(t, s, s.r[0] >= 43.8 ? '#938887' : '#b4aa9c', 0.33);
   const paradas = senderoLitoral(t, muro, altura);
@@ -37,6 +39,41 @@ export function trazarFrontera(t: Taller): Sitio {
     const base = apoyo(x, 7.8, w, d);
     pieza(caja, '#7d7770', x, base - 0.9, 7.8, w + 0.1, 2, d + 0.1);
     casa(x, 7.8, w, h, d, tinte, base);
+    // Frente de las casas que se ve desde el agua. Las repisas y los
+    // toldos quedan por detrás del límite de la plaza, en z = 5.
+    const z = 7.8 - d * .5;
+    const bajo = Math.max(.39, base);
+    if (x > 40) {
+      // Dos escaparates y persiana acanalada del almacén.
+      pieza(caja, '#48565c', x, bajo + .894, z - .04, 1.65, 1.75, .09);
+      for (let i = 0; i < 10; i++) pieza(caja, '#879799', x, bajo + .082 + i * .171, z - .094, 1.54, .147, .042);
+      pieza(caja, '#a4423b', x, bajo + 1.86, z - .146, 4.93, .187, .411);
+    } else if (x === 24 || x === 36) {
+      const toldo = x === 24 ? '#449283' : '#be6041';
+      for (let j = -5; j <= 5; j++) {
+        const color = j % 2 ? toldo : '#ffebc5';
+        pieza(caja, color, x + .34 * j, base + h - .356, z - .373, .345, .069, .81, -.286);
+        pieza(caja, color, x + .34 * j, base + h - .537, z - .758, .345, .171, .057);
+      }
+    }
+    const y = base + h * .53;
+    for (const lado of [-1, 1]) {
+      const cx = x + w * .29 * lado;
+      pieza(caja, tinte, cx, y, z - .039, .965, 1.091, .098);
+      t.ventanas.push([cx, y, z - .092, .763, .913, .025]);
+      pieza(caja, '#624f40', cx, y, z - .119, .051, .956, .047);
+      pieza(caja, '#f4e3bf', cx, y - .578, z - .129, 1.087, .13, .298);
+      if (x < 40 && x !== 24) {
+        pieza(caja, tinte, cx - lado * .65, y, z - .156, .381, .98, .064, 0, -.287 * lado);
+        if (lado === (x === 30 ? 1 : -1)) {
+          pieza(caja, '#a35837', cx, y - .457, z - .196, .784, .188, .194);
+          for (let j = -2; j <= 2; j++) {
+            pieza(t.formas.esfera, j % 2 ? '#829044' : '#4f793e', cx + .152 * j, y - .343, z - .243, .19, .157, .174);
+            pieza(t.formas.esfera, x === 30 ? '#eb6681' : '#ffc342', cx + .157 * j, y - .296 + .033 * (j % 2), z - .31, .098, .114, .093);
+          }
+        }
+      }
+    }
   };
   for (const [x, w, h, d, tinte] of [
     [18, 4.2, 2.6, 2.6, '#2f6f9f'],
@@ -74,13 +111,14 @@ export function trazarFrontera(t: Taller): Sitio {
     pieza(caja, '#ddd1b9', 21.53 + 2.64 * i, 0.398, 2, 0.14, 0.018, 5.91);
 
   return {
-    falua, corchos: piscinas.corchos, tender: patio.mostrar, fachadas: [entrada.puerta],
+    falua, pardelas, corchos: piscinas.corchos, tender: patio.mostrar, fachadas: [entrada.puerta],
     hitos: [
       ...hitos, ...piscinas.hitos, ...paradas, patio.hito, ermita.hito,
       { nombre: GOLFO.abanico.nombre, superficies: [rocaCurva(t, lava)] },
       { nombre: GOLFO.plaza.nombre, superficies: [techo] },
     ],
     actualizar(...args) {
+      pardelas.libres(args[1], args[2].x, args[5]);
       piscinas.actualizar(...args);
       patio.actualizar(...args);
       ermita.actualizar(...args);

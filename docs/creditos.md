@@ -1796,3 +1796,15 @@ inventado para la aventura. En la [versión del Parque Nacional](https://www.gob
 Achamán libera a Magec y cubre la boca del volcán con el Pan de Azúcar.
 La conversación de la revancha alude a [la sombra triangular del Teide](https://www.iac.es/es/divulgacion/noticias/la-superluna-de-marzo-despedira-al-invierno-junto-la-sombra-del-teide)
 según el Instituto de Astrofísica de Canarias.
+
+#### Pardelas de El Golfo
+
+El modelo articulado, el vuelo, las fachadas desde el mar y los
+controles de recorrido son originales de CanaryQuest (GPL-3.0).
+La silueta, la envergadura, el pico y el plumaje toman como referencia
+la ficha de la [pardela cenicienta atlántica de SEO/BirdLife](https://seo.org/ave/pardela-cenicienta-atlantica/).
+El [Cabildo de El Hierro](https://www.elhierro.es/es/cabildo-de-el-hierro-inicia-la-campana-de-atencion-la-pardela-cenicienta-2023)
+documenta su presencia en la isla. El itinerario de las aves es una
+recreación para observar el litoral. La vista desde el mar conserva
+la escala reducida del sendero. La [Reserva de los Roques de Salmor](https://elhierro.travel/espacios-naturales/el-hierro/reserva-natural-integral-de-roques-de-salmor/)
+queda fuera del trayecto.

@@ -20,7 +20,10 @@ export function cotaGolfo(x: number, z: number) {
   const falda = Math.max(0, z - 11 - 0.1 * x) * 0.067;
   const surco = Math.sin(0.39 * x + 0.16 * z) + 0.57 * Math.sin(x * 0.91);
   const pared = Math.max(0, z - 43 + 0.043 * x + 1.2 * surco);
-  const roca = 0.21 + colada + falda + pared * (0.63 + 0.15 * surco);
+  // El piedemonte enlaza con la pared pintada. A distancia predominan
+  // los lomos anchos sobre los dientes pequeños de la orilla.
+  const lomo = Math.sin(0.106 * x + 0.041 * z) + 0.35 * Math.cos(0.177 * x);
+  const roca = 0.21 + colada + falda + pared * (0.367 + 0.069 * lomo + 0.024 * surco);
   if (!camino) return Math.min(0.5 + 0.98 * borde, roca);
   const cota = Math.max(0, 1 - Math.abs(z - camino.z) / 18) * (camino.y - 0.29);
   return Math.max(-4.3, Math.min(0.4 + 2.4 * borde, roca + cota));

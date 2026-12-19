@@ -1,0 +1,81 @@
+dialog.pardelas {
+  background: linear-gradient(#07252d9e, transparent 20%, transparent 67%, #072a36bc);
+}
+.pardelas .mar {
+  min-height: 0;
+  touch-action: none;
+  cursor: zoom-in;
+}
+.pardelas.cerca .mar { cursor: zoom-out; }
+.pardelas .mar:active { cursor: grabbing; }
+.pardelas header > div {
+  padding: .45rem .88rem;
+  background: #0e333bec;
+  border-radius: .92rem;
+}
+.pardelas header small { color: #ffda84; }
+.pardelas footer { width: 100%; }
+.pardelas footer p {
+  box-sizing: border-box;
+  min-height: calc(2.52em + 1.05rem);
+  margin: 0 auto;
+  width: min(100%,36em);
+  display: grid;
+  align-content: center;
+}
+.pardelas .costa {
+  display: flex;
+  align-items: center;
+  gap: .57rem;
+  margin: .34rem auto;
+  max-width: 35em;
+}
+.pardelas .costa button {
+  padding-inline: 5px;
+  font-size: 1.34rem;
+}
+.pardelas button[aria-disabled=true] {
+  background: #34494c;
+  opacity: .73;
+  cursor: default;
+}
+.pardelas input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  margin: 0;
+  cursor: ew-resize;
+  accent-color: #ffca60;
+  touch-action: none;
+}
+.pardelas input:focus-visible { outline: 3px solid white; }
+.pardelas .mandos button { min-width: min(28vw, 122px); }
+@media (max-width: 650px), (max-height: 510px) {
+  .pardelas header > div { padding: .27rem .54rem; }
+  .pardelas footer p { min-height: calc(2.52em + .66rem); }
+  .pardelas .costa { margin-block: .22rem; }
+}
+@media (max-width: 395px) {
+  .pardelas header h2 { font-size: 1rem; }
+  .pardelas footer p { min-height: calc(3.78em + .65rem); font-size: 13px; }
+  .pardelas .mandos button { padding-inline: 5px; }
+}
+@media (max-height: 500px) and (min-width: 510px) {
+  .pardelas header h2 { font-size: 1rem; }
+  .pardelas footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    max-width: 60rem;
+    gap: .39rem;
+  }
+  .pardelas footer p {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    width: auto;
+    max-width: min(95%, 56em);
+    min-height: calc(2.52em + .63rem);
+  }
+  .pardelas .costa { width: 100%; margin: 0; gap: .32rem; }
+  .pardelas .mandos button { min-width: min(15vw, 88px); padding-inline: .33rem; }
+}

@@ -135,6 +135,14 @@
   calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
   Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,
   el regreso desde la portada y la entrega única del manifiesto.
+- **Pardelas de El Golfo**. Durante el paseo, toca un ave o pulsa J.
+  Las pardelas recorren los ocho miradores, el hotel, la ermita, el
+  Roque del Dragón y las piscinas. P detiene o reanuda el vuelo. E
+  acerca la vista. Las flechas, la barra y el arrastre permiten parar
+  en cualquier punto. Con movimiento reducido se empieza en pausa.
+  T lleva al viajero a pie a la parada indicada. Salir mantiene el
+  rumbo anterior. Comprobar la vuelta desde los charcos, la carga
+  en ambos extremos y el regreso al hotel con un camino iniciado.
 - **La Maceta**. Las tres piscinas se alcanzan por el sendero, desde
   Lugares o desde su propia marca en El Hierro. La partida v1 conserva
   en `escala` la entrada a los charcos. Al cruzar a pie hacia el hotel o

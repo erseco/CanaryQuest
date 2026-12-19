@@ -29,6 +29,19 @@ export function sanJuan(t: Taller, altura: (x: number, z: number) => number) {
   geo.computeVertexNormals();
   const nave = superficie(geo, hormigon, 0, 0, 0, 1, 1, 1, 2.2);
   geo.dispose();
+  // Las juntas del encofrado continúan por la cara oblicua que mira al
+  // mar. Quedan dentro de la reserva de la nave, detrás de la baranda.
+  const largo = Math.hypot(der - izq, c[2] - d[2]);
+  const giro = Math.atan2(d[2] - c[2], der - izq);
+  for (let i = 1; i < 8; i++) {
+    const x = izq + (der - izq) * i / 8;
+    const z = d[2] + (c[2] - d[2]) * i / 8 - .017;
+    const h = a[1] - suelo + (b[1] - a[1]) * i / 8;
+    pieza(caja, '#a69d93', x, suelo + h * .49, z, .022, h * .98, .029, 0, giro);
+  }
+  for (const y of [.57, 1.451, 2.43]) {
+    pieza(caja, y < 1 ? '#867973' : '#a69d93', 50, y, 2.167, largo - .073, y < 1 ? .35 : .021, .055, 0, giro);
+  }
   const pilar = superficie(caja, hormigon, 52.33, 1.42, 4.33, 1.26, 2.06, 0.42, 2.2);
   pieza(caja, '#544e53', 53, 4.06, 3.93, 0.08, 0.8, 0.072);
   pieza(caja, '#544e53', 53, 4.13, 3.93, 0.08, 0.071, 0.73);
@@ -132,6 +145,13 @@ function calle(t: Taller) {
       pieza(caja, bajo, x + l * 1.36, 0.77, 3.9, 0.175, 0.69, 1.1);
       pieza(caja, '#dfded1', x + l * 1.36, 1.12, 3.9, 0.19, 0.067, 1.15);
       pieza(caja, '#483e36', x + l * 0.67, 1.4, 0.69, 0.54, 0.66, 0.07);
+    }
+    // Huecos del piso alto hacia el mar con repisas claras.
+    for (const l of [-1, 1]) {
+      pieza(caja, '#fff0d4', x + .669 * l, 2.746, .672, .78, 1.047, .094);
+      t.ventanas.push([x + .669 * l, 2.746, .601, .621, .914, .057]);
+      pieza(caja, '#745246', x + .669 * l, 2.894, .557, .659, .05, .047);
+      pieza(caja, '#fff0d4', x + .669 * l, 2.196, .621, .885, .089, .211);
     }
     pieza(caja, '#555153', x, 2.6, 3.68, 1.11, 0.07, 0.06);
     pieza(caja, color, x, 2.04, 3.63, 1.18, 0.16, 0.49);

@@ -655,6 +655,7 @@
 
 
 /* Mismo acceso a la mesa desde la curva y las dos salas del centro. */
+.puerto article [data-accion="pardelas"],
 .puerto article [data-accion="barquilla"],
 .puerto article [data-accion="tizon"] {
   margin: 0 5px 4px 0;

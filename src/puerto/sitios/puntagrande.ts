@@ -76,6 +76,18 @@ export function puntagrande(t: Taller) {
       ventanas.push([x + a, 3.5, z + lado * 0.13, 0.39, 0.96, 0.045]);
     }
   }
+  // Testero hacia el agua. El pretil de la cubierta sube en las
+  // esquinas. Las tres escotillas repiten el latón de los costados.
+  for (let j = -5; j <= 5; j++) {
+    const h = .149 + .478 * (j / 5) ** 4;
+    pieza(caja, j % 3 ? '#504643' : '#514849', x + .466 * j, 4.603 + h / 2, 2.021, .477, h, .226);
+  }
+  for (const a of [-1.57, 0, 1.57]) {
+    pieza(poste, laton, x + a, 1.61, 1.57, .528, .081, .528, Math.PI / 2);
+    pieza(poste, '#234455', x + a, 1.61, 1.508, .41, .061, .41, Math.PI / 2);
+    pieza(caja, crema, x + a, 2.833, 1.754, .822, .094, .269);
+    pieza(caja, '#544842', x + a, 3.717, 1.72, .445, .046, .036);
+  }
   // Puerta azul sobre el rellano. Los escalones reciben el sol desde un lado.
   superficie(caja, muro, x, 4.73, 9.47, 4.25, 0.43, 0.43, 3);
   const entrada = portal(t);
@@ -87,6 +99,10 @@ export function puntagrande(t: Taller) {
   }
   for (const dx of [-1.02, 1.02]) pieza(poste, '#32383b', x + dx, 5.05, 9.4, 0.06, 0.71, 0.06);
   pieza(caja, '#333139', x, 5.41, 9.4, 2.7, 0.8, 0.09);
+  for (const dx of [-1.02, 1.02]) {
+    pieza(caja, '#7b6f61', x + dx, 5.276, 9.323, .069, .879, .065);
+    pieza(caja, '#7b6f61', x + dx, 5.021, 8.929, .061, .097, 1.112, -.748);
+  }
   letras(t, GOLFO.rotulo, x, 5.14, 9.485, 0.108, ['#ffeab1']);
   baranda(t, 79.45, 12.94, 79.45, 15.92);
   baranda(t, 84.65, 12.86, 84.65, 15.92);

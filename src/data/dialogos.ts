@@ -2837,3 +2837,28 @@ export const GUAYOTA = {
   mandos:
     'Flechas o WASD para moverte · E para saltar o alzar el disco · H para jugar sin prisa · R para volver al centro',
 };
+
+export const PARDELAS = {
+  boton: 'Ver pardelas · J',
+  nombre: 'Pardela cenicienta atlántica',
+  vuelo: 'Vuelo por El Golfo',
+  pista: 'Desliza la línea para elegir un lugar. El viajero puede ir a pie desde donde lo dejaste.',
+  anterior: 'Parada anterior',
+  siguiente: 'Parada siguiente',
+  lugar: 'Punto de la costa',
+  andar: 'Ir a pie',
+  aqui: (nombre: string) => `Ir a pie hasta ${nombre}`,
+  hacia: (sentido: number) => sentido > 0 ? 'Hacia Las Puntas' : 'Hacia La Maceta',
+  posicion: (i: number, n: number, nombre: string) => `${i} de ${n} · ${nombre}`,
+  contador: (i: number, n: number) => `${i}/${n}`,
+  enPausa: 'En pausa',
+  meta: 'Fin del vuelo',
+  pausa: 'Pausa',
+  volar: 'Volar',
+  volver: 'Regresar',
+  zoom: 'Acercar',
+  paisaje: 'Alejar',
+  salir: 'Salir',
+  detalle: 'Fíjate en el pico curvo, las alas largas y el contraste entre el dorso pardo y el vientre blanco.',
+  teclas: '← → Elegir parada · P Pausa o vuelo · E Acercar · T Ir a pie'
+};

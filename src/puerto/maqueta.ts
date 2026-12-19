@@ -70,6 +70,8 @@ export interface Sitio {
   ferry?: T.Group;
   /** Barca de carga y su plataforma en el antiguo embarcadero. */
   falua?: { amarre: T.Group; descargar: (n: number) => void };
+  /** El mismo grupo de aves para el paseo y la vista desde el mar. */
+  pardelas?: ReturnType<typeof import('./pardelas/bando').bandoPardelas>;
   /** Embarcaciones de juguete de La Maceta. */
   corchos?: ReturnType<typeof import('./brazadas/flota').flotaDeCorcho>;
   /** El mismo cofre que en el mapa clásico. Al cargar se restituye la tapa sin animación. */
@@ -1018,6 +1020,7 @@ export function crearMaqueta(
     abrirCofre: sitio?.abrirCofre,
     iluminarBrujula: sitio?.iluminarBrujula,
     tender: sitio?.tender,
+    pardelas: sitio?.pardelas,
     corchos: sitio?.corchos,
     mecer(dt: number) { brisa.value += dt; },
     actualizarSitio: sitio?.actualizar,
