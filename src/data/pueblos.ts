@@ -7,7 +7,7 @@ import * as PUNTA from '../puerto/sitios/orchilla-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho'; segunda: number };
+    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3459,7 +3459,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sinFaroles: true,
       cuesta: { desnivel: 8, picado: 0.685 },
       bruma: [31, 123],
-      palmeras: [[23.95, -2.251, 5.464], [23.9, 6.384, 4.65], [23.9, 13.624, 5.602], [23.915, 21.765, 5.064]],
+      palmeras: [[-5.867, -1.957, 7.24], [-4.18, -4.121, 5.372], [23.95, -2.251, 5.464], [23.9, 6.384, 4.65], [23.9, 13.624, 5.602], [23.915, 21.765, 5.064]],
       foco: [18, 4],
       suelos: [
         { r: [26.5, -13.5, 32.5, 24.0] },                                  // Avenida Primero de Mayo
@@ -3519,11 +3519,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'La calle que sube por el este, entre la gasolinera y las casas del Risco, paralela a la Avenida Primero de Mayo.',
       },
       {
-        nombre: 'Castillo de Mata',
+        ...RISCO.mata,
         x: 6.5,
         z: -6.5,
-        texto: 'Baluarte poligonal del siglo XVI en piedra de cantería, junto a la Carretera de Mata. Hoy alberga el Museo de la Ciudad y del Mar.',
-        vista: Math.PI,
+        vista: 2.826,
+        detalle: { tema: 'mata', x: 5.408, y: 1.6, z: -1.14, segunda: 3.839 },
       },
       {
         nombre: 'Calle Domingo Guerra del Río',

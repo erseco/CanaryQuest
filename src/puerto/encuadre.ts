@@ -187,6 +187,20 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'mata') {
+    // De la entrada acristalada a la esquina que mira a la subida.
+    const giro = T.MathUtils.smoothstep(Math.cos(angulo - punto.segunda), 0.529, 1);
+    const zoom = Math.min(0.771, camara.aspect * 0.546) * DISTANCIA_INICIAL / distancia;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const radio = 12.671 + giro * 0.811;
+    const eje = x + 1.212 - 5.69 * giro;
+    camara.position.set(eje + radio * Math.sin(angulo), y + 7.862 + giro * 2.717, z + radio * Math.cos(angulo));
+    camara.lookAt(eje, y + 2.157, z);
+    return;
+  }
   if (punto.tema === 'bizcocho') {
     const k = T.MathUtils.smoothstep(angulo, -1.757, punto.segunda);
     const zoom = T.MathUtils.lerp(

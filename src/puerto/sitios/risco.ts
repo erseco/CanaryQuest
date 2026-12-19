@@ -4,6 +4,7 @@ import { alturaPaseo } from '../paseo';
 import type { Sitio, Taller } from '../maqueta';
 import { losa, terreno } from './terreno';
 import { alfeizar, jardines, laderaRisco } from './ladera-risco';
+import { castilloDeMata } from './mata';
 import { seguirABizcocho } from './bizcocho';
 
 /** Hacia dónde mira una fachada; el norte es −z. */
@@ -21,7 +22,7 @@ const NORMAL: Record<Frente, [number, number]> = { n: [0, -1], s: [0, 1], e: [1,
  */
 export function trazarRisco(t: Taller): Sitio {
   const { pieza, superficie, ventanas } = t;
-  const { caja, esfera, poste, piramide } = t.formas;
+  const { caja, esfera, poste } = t.formas;
   const { adoquin, basalto, teja } = t.materiales;
   const tenido = (base: T.MeshStandardMaterial, color: string) => {
     const m = base.clone();
@@ -32,7 +33,7 @@ export function trazarRisco(t: Taller): Sitio {
   const calle = (x: number, z: number) => alturaPaseo(x, z, 'risco-san-nicolas');
 
   const tierra = tenido(basalto, '#baa98e'),
-    canteria = tenido(adoquin, '#c7b9a2');
+    canteria = tenido(adoquin, '#92897e');
   tierra.map = null;
 
   // --- Ladera de tierra: baja al este (Primero de Mayo, y=0) y sube hacia el oeste/sur (Risco) ---
@@ -49,6 +50,10 @@ export function trazarRisco(t: Taller): Sitio {
     },
     tierra,
     1.6,
+    undefined,
+    // Encajar las terrazas del castillo en la ladera sin cubrir el jardín.
+    (x, z, y) => x > -8.4 && x < 1.25 && z > -9.78 && z < 1.33
+      ? Math.min(y, 1.56 - 0.044 * z) : y,
   );
 
   laderaRisco(t, altura);
@@ -175,50 +180,7 @@ export function trazarRisco(t: Taller): Sitio {
     ventanas.push([33.03, 4.0, -6.12, 1.15, 0.7, 0.32]);
   }
 
-  // --- Castillo de Mata: baluarte poligonal del siglo XVI y Museo de la Ciudad y del Mar ---
-  // Se alza sobre su plazoleta mirando a Carretera de Mata y a la Subida de Mata; el Museo queda al este.
-  {
-    const cbase = 1.6;
-    // Zócalo inferior en talud de cantería oscura.
-    pieza(caja, '#6e665e', 5.4, cbase + 0.21, -0.9, 8.4, 1.58, 6.6);
-    // Cuerpo principal del baluarte, alto y macizo.
-    superficie(caja, canteria, 5.4, cbase + 3.0, -0.9, 7.4, 5.0, 6.0, 2.4);
-    // Proa abaluartada mirando al oeste-norte, hacia la Subida de Mata.
-    superficie(caja, canteria, 1.6, cbase + 2.9, -0.9, 3.2, 4.8, 4.2, 2.2, Math.PI / 4);
-    // Adarve con pretil y almenas hacia el norte.
-    pieza(caja, '#9c9388', 5.4, cbase + 5.7, -0.9, 7.8, 0.5, 6.4);
-    for (let ax = 1.8; ax <= 9.0; ax += 0.9) pieza(caja, '#cfc5b6', ax, cbase + 6.1, -3.95, 0.5, 0.4, 0.5);
-    // Garitas en las esquinas del adarve.
-    for (const [gx, gz] of [
-      [2.4, -3.4],
-      [8.8, -3.4],
-      [2.4, 1.6],
-      [8.8, 1.6],
-    ] as const) {
-      pieza(poste, '#9a9085', gx, cbase + 5.6, gz, 0.9, 1.3, 0.9);
-      pieza(piramide, '#a46449', gx, cbase + 6.5, gz, 0.7, 0.6, 0.7, 0, Math.PI / 4);
-    }
-    // Bandera de la ciudad en lo alto.
-    pieza(poste, '#5f564d', 5.4, cbase + 6.6, -0.9, 0.06, 1.1, 0.06);
-    pieza(caja, '#2f6f9f', 5.4, cbase + 7.15, -0.7, 0.5, 0.32, 0.06);
-    // Edificio anexo del Museo de la Ciudad y del Mar (lado este, hacia Domingo Guerra del Río).
-    pieza(caja, '#ebe3d3', 10.4, cbase + 2.4, -0.5, 3.4, 4.8, 4.2);
-    pieza(caja, '#cfc5b6', 10.4, cbase + 4.95, -0.5, 3.6, 0.16, 4.4);
-    for (const vz of [-1.7, -0.5, 0.7]) {
-      pieza(caja, '#534134', 12.1, cbase + 2.8, vz, 0.06, 1.2, 0.75);
-      ventanas.push([12.12, cbase + 2.8, vz, 0.04, 1.0, 0.6]);
-    }
-    // Puerta histórica de acceso desde la plazoleta norte.
-    pieza(caja, '#b7a593', 6.5, cbase - 0.12, -4.34, 1.85, 0.29, 0.36);
-    pieza(caja, '#6d645b', 6.5, cbase + 1.4, -4.012, 1.8, 2.9, 0.24);
-    pieza(caja, '#3d2c20', 6.5, cbase + 1.25, -4.108, 1.3, 2.4, 0.14);
-    for (const dx of [-0.48, -0.24, 0, 0.24, 0.48])
-      pieza(caja, '#64432e', 6.5 + dx, cbase + 1.25, -4.186, 0.215, 2.32, 0.025);
-    for (const dy of [0.48, 1.87]) pieza(caja, '#25262b', 6.5, cbase + dy, -4.212, 1.23, 0.115, 0.025);
-    pieza(esfera, '#cb984e', 6.74, cbase + 1.1, -4.208, 0.075, 0.075, 0.035);
-    // Cañoneras / troneras en el muro norte.
-    for (const dx of [3.5, 7.6]) pieza(caja, '#2c2724', dx, cbase + 3.1, -3.95, 0.4, 0.6, 0.16);
-  }
+  const mata = castilloDeMata(t, canteria);
 
   // --- Muro de contención del talud entre Domingo Guerra del Río (alto) y Primero de Mayo (bajo) ---
   for (const [z0, z1] of [
@@ -240,10 +202,10 @@ export function trazarRisco(t: Taller): Sitio {
 
   // --- Árboles urbanos en Primero de Mayo y farolas ---
   for (const [ax, az] of [
-    [32.86, 21.0],
-    [32.86, 14.0],
-    [32.86, 6.0],
-    [32.86, -2.0],
+    [32.949, 21.0],
+    [32.949, 14.0],
+    [32.949, 6.0],
+    [32.949, -2.0],
     [26.09, 20.0],
     [26.09, 13.0],
     [26.09, 3.0],
@@ -423,5 +385,6 @@ export function trazarRisco(t: Taller): Sitio {
   pieza(caja, '#b8afa2', 5.0, 5.0 + 0.75, 43.578, 3.2, 1.5, 0.35);
   pieza(caja, '#cfc5b6', 5.0, 5.0 + 1.54, 43.578, 3.3, 0.1, 0.45);
 
-  return { ...seguirABizcocho(t), recortables: [canteria] };
+  const gato = seguirABizcocho(t);
+  return { ...gato, recortables: [canteria, t.materiales.cal], hitos: [...(gato.hitos ?? []), mata] };
 }

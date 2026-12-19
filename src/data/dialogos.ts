@@ -372,6 +372,14 @@ export const PORTADA = {
 };
 
 /** Lo que pide el diario de viaje en cada paso de las misiones de los personajes de los pueblos. */
+export const RISCO = {
+  mata: {
+    nombre: 'Castillo de Mata',
+    texto: 'Hoy se entra al Museo de la Ciudad y del Mar por un vestíbulo de cristal. Fíjate en las dos filas de huecos de la fortaleza.',
+    reverso: 'Sigue las almenas hasta el quiebro del muro. Aquí se levantó la casamata. Desde Mata la muralla subía hasta el castillo de San Francisco.',
+  },
+};
+
 export const BIZCOCHO = {
   nombre: 'Bizcocho',
   paso: 'Seguir a Bizcocho',

@@ -96,7 +96,6 @@ export function laderaRisco(t: Taller, altura: (x: number, z: number) => number)
   }
   hilera(-14.65, -7.95, 'e', 54, 12, 4.573);
   hilera(-9.24, -7.87, 'e', 55.15, 13, 4.804);
-  hilera(-3.92, -7.65, 'e', 7.23, 2, 4.148);
   hilera(-0.36, 3.8, 'e', 31.52, 8, 4.431);
   hilera(-1.551, 36.64, 'e', 9.87, 2, 2.574);
   hilera(22.702, 26.06, 'o', 15.74, 4, 4.5);
