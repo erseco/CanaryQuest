@@ -2,6 +2,7 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MASPALOMAS } from '../../data/dialogos';
 import type { Sitio, Taller } from '../maqueta';
+import { montarFaro } from '../maspalomas/faro';
 import {
   MALLA,
   cota,
@@ -690,10 +691,23 @@ export function trazarDunas(t: Taller): Sitio {
       const s = 0.5 + azar() * 0.7;
       pieza(esfera, azar() > 0.5 ? '#4a423e' : '#5c524b', FARO[0] + Math.cos(a) * r, -0.6, FARO[1] + 0.6 + Math.sin(a) * r * 0.7, s * 1.3, s * 0.7, s);
     }
+    // La avenida de Meloneras se pierde hacia poniente. Frente irregular
+    // de roca y pequeñas rompientes bajo el paseo, fuera de la zona de paso.
+    for (let i = 0; i < 53; i++) {
+      const x = -46.1 - i * .553;
+      const z = 29.05 + .32 * Math.sin(i * .593) + .21 * Math.sin(i * .166);
+      const r = .55 + .31 * Math.cos(i * 2.67);
+      pieza(esfera, i % 3 ? '#584e47' : '#74695c', x, -.64, z, .91, r, .31 + .57 * r, .091, i * .71);
+      if (i % 3 !== 2) pieza(esfera, '#f5f6df', x, -.827, z + .324 + .5 * r, .61, .032, .152, 0, -.18 * Math.sin(i));
+    }
+    pieza(caja, '#b8a797', -68, -.3, 24.7, 12, 1.137, 7.72);
     // Bulevar de tiendas al norte de la plaza, y el hotel del Oasis tras el palmeral.
     for (const [x, z, w, d, h, toldo] of [
       [-54, 18.9, 3.6, 3.2, 2.6, '#2f7fa0'],
       [-50.3, 18.9, 3.4, 3.2, 3, '#b5463b'],
+      [-58.2, 18.75, 4.35, 3.45, 3.3, '#4e9a98'],
+      [-62.6, 18.75, 4.2, 3.45, 3.95, '#dc914d'],
+      [-68.7, 17.87, 7.75, 5.26, 4.24, '#4e9a98'],
       [-57.5, 10, 6, 5, 3.2, ''],
       [-57, 2, 5, 5, 2.6, ''],
     ] as [number, number, number, number, number, string][]) {
@@ -702,95 +716,16 @@ export function trazarDunas(t: Taller): Sitio {
         pieza(caja, toldo, x, LOSAS + 1.9, z + d / 2 + 0.4, w * 0.9, 0.06, 0.9, 0.25);
         pieza(caja, '#3a5458', x, LOSAS + 0.9, z + d / 2 + 0.02, w * 0.8, 1.3, 0.05);
         ventanas.push([x, LOSAS + 0.9, z + d / 2 + 0.05, w * 0.7, 1.1, 0.02]);
+        pieza(caja, '#edd9ba', x, LOSAS + h + .038, z, w + .105, .11, d + .105);
+        for (const s of [-1, 0, 1]) {
+          pieza(caja, '#385665', x + s * w * .281, LOSAS + h - .47, z + d / 2 + .03, w * .193, .537, .074);
+          pieza(caja, '#f2e4ce', x + s * w * .281, LOSAS + h - .76, z + d / 2 + .074, w * .222, .068, .171);
+        }
       } else pieza(piramide, '#b4634a', x, LOSAS + h + 0.4, z, w * 0.74, 0.8, d * 0.74, 0, Math.PI / 4);
     }
-    const [fx, fz] = FARO,
-      cantera = '#a3aaad',
-      clara = '#b6bcbd';
-    // Casa del torrero: dos plantas, encalada, con esquinas, cornisa y marcos de cantería.
-    const hx = fx,
-      hz = fz - 2.85,
-      hw = 7,
-      hd = 3.6,
-      hh = 3.7;
-    pieza(caja, '#efe9dc', hx, LOSAS + hh / 2, hz, hw, hh, hd);
-    pieza(caja, cantera, hx, LOSAS + hh + 0.1, hz, hw + 0.24, 0.22, hd + 0.24);
-    pieza(caja, cantera, hx, LOSAS + 0.2, hz, hw + 0.06, 0.4, hd + 0.06);
-    for (const sx of [-1, 1])
-      for (const sz of [-1, 1])
-        for (let k = 0; k < 6; k++)
-          pieza(caja, k % 2 ? cantera : clara, hx + sx * (hw / 2 - 0.15), LOSAS + 0.3 + k * 0.6, hz + sz * (hd / 2 - 0.15), 0.36, 0.56, 0.36);
-    for (const [u, frente] of [
-      [-2.4, 1],
-      [2.4, 1],
-      [-2.4, -1],
-      [-0.8, -1],
-      [0.8, -1],
-      [2.4, -1],
-    ])
-      for (const y of [1.05, 2.75]) {
-        const wz = hz + frente * (hd / 2 + 0.02);
-        pieza(caja, cantera, hx + u, LOSAS + y, wz, 0.82, 1.05, 0.06);
-        pieza(caja, '#4a3d33', hx + u, LOSAS + y, wz + frente * 0.02, 0.58, 0.82, 0.04);
-        ventanas.push([hx + u, LOSAS + y, wz + frente * 0.04, 0.4, 0.6, 0.02]);
-      }
-    for (const lado2 of [-1, 1]) {
-      const wx = hx + lado2 * (hw / 2 + 0.02);
-      for (const y of [1.05, 2.75]) {
-        pieza(caja, cantera, wx, LOSAS + y, hz, 0.06, 1.05, 0.82);
-        pieza(caja, '#4a3d33', wx + lado2 * 0.02, LOSAS + y, hz, 0.04, 0.82, 0.58);
-      }
-    }
-    // Puerta al norte con su balconcito de tea encima.
-    pieza(caja, cantera, hx, LOSAS + 1.1, hz - hd / 2 - 0.03, 1.2, 2.2, 0.08);
-    pieza(caja, '#5a3b26', hx, LOSAS + 1, hz - hd / 2 - 0.06, 0.9, 1.9, 0.05);
-    pieza(caja, '#5a3b26', hx, LOSAS + 2.3, hz - hd / 2 - 0.35, 1.5, 0.08, 0.6);
-    pieza(caja, '#5a3b26', hx, LOSAS + 2.62, hz - hd / 2 - 0.62, 1.5, 0.5, 0.05);
-    // La torre: tronco de cono de sillería con hiladas, saeteras, capitel con ménsulas y linterna.
-    const alto = 13,
-      abajo = 1.55,
-      arriba = 1.12;
-    const tronco = new T.CylinderGeometry(arriba, abajo, 1, 18);
-    pieza(tronco, cantera, fx, LOSAS + alto / 2, fz, 1, alto, 1);
-    pieza(poste, '#7f878b', fx, LOSAS + 0.35, fz, 3.4, 0.7, 3.4);
-    for (let y = 1.1; y < alto - 0.4; y += 1.05) {
-      const r = abajo + (arriba - abajo) * (y / alto) + 0.015;
-      pieza(tronco, clara, fx, LOSAS + y, fz, r / abajo, 0.06, r / abajo);
-    }
-    for (const a of [Math.PI / 2, 0, Math.PI]) {
-      for (let y = 2.2; y < alto - 1; y += 2.6) {
-        const r = abajo + (arriba - abajo) * (y / alto);
-        pieza(caja, '#2f2c2a', fx + Math.cos(a) * r, LOSAS + y, fz + Math.sin(a) * r, 0.16, 0.85, 0.16, 0, -a);
-      }
-    }
-    const cima = LOSAS + alto;
-    pieza(poste, clara, fx, cima + 0.2, fz, 2.7, 0.4, 2.7);
-    for (let k = 0; k < 14; k++) {
-      const a = (k * Math.PI * 2) / 14;
-      pieza(caja, cantera, fx + Math.cos(a) * 1.3, cima + 0.05, fz + Math.sin(a) * 1.3, 0.2, 0.32, 0.2, 0, -a);
-    }
-    pieza(poste, cantera, fx, cima + 0.5, fz, 3.4, 0.22, 3.4);
-    const aro = new T.TorusGeometry(1.62, 0.035, 5, 20);
-    pieza(aro, '#e9e6de', fx, cima + 1.2, fz, 1, 1, 1, Math.PI / 2);
-    aro.dispose();
-    for (let k = 0; k < 12; k++) {
-      const a = (k * Math.PI * 2) / 12;
-      pieza(caja, '#e9e6de', fx + Math.cos(a) * 1.62, cima + 0.9, fz + Math.sin(a) * 1.62, 0.05, 0.6, 0.05);
-    }
-    pieza(poste, '#c9ccc9', fx, cima + 0.85, fz, 1.6, 0.5, 1.6);
-    ventanas.push([fx, cima + 1.75, fz, 1.2, 1.25, 1.2]);
-    for (let k = 0; k < 6; k++) {
-      const a = (k * Math.PI) / 3;
-      pieza(caja, '#e9e6de', fx + Math.cos(a) * 0.66, cima + 1.75, fz + Math.sin(a) * 0.66, 0.06, 1.3, 0.06);
-    }
-    pieza(poste, '#e9e6de', fx, cima + 2.45, fz, 1.6, 0.12, 1.6);
-    const cupula = new T.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-    pieza(cupula, '#dfe3e3', fx, cima + 2.5, fz, 0.74, 0.62, 0.74);
-    cupula.dispose();
-    tronco.dispose();
-    pieza(poste, '#3a3a3a', fx, cima + 3.4, fz, 0.05, 0.8, 0.05);
-    pieza(caja, '#3a3a3a', fx + 0.18, cima + 3.6, fz, 0.4, 0.14, 0.02);
   }
+  const faro = montarFaro(escena, ventanas);
+  let origenLuz = 0;
   // Senda de tierra entre las palmeras del Oasis.
   pieza(caja, '#c2ab84', (PALMERAL[0] + PALMERAL[2]) / 2 + 1, 0.31, 15.2, PALMERAL[2] - PALMERAL[0] - 2, 0.03, 1.4);
 
@@ -801,7 +736,17 @@ export function trazarDunas(t: Taller): Sitio {
       [0, 0, -400],
       [2, 0, -400],
     ],
-    recortables: [encalado],
+    recortables: [encalado, faro.edificio.material],
+    hitos: [{ nombre: MASPALOMAS.faro.nombre, superficies: [faro.edificio] }],
+    actualizar(dt, tiempo, _pos, _habla, _npc, reducir, _fase, _viajero, detalle, noche = 0, reverso = false) {
+      if (detalle?.tema === 'faro-maspalomas' && reverso) {
+        // Si anochece ahora, que la primera luz coincida con la llegada a
+        // la galería. De noche se mantiene el ritmo que ya se ve en el paseo.
+        if (!detalle.acercamiento && noche < .5) origenLuz = tiempo + 1.04;
+        detalle.acercamiento = reducir ? 1 : Math.min(1, (detalle.acercamiento ?? 0) + dt / 1.18);
+      }
+      faro.iluminar(Math.max(0, tiempo - origenLuz), noche, reducir);
+    },
     enSeco: [],
   };
 }

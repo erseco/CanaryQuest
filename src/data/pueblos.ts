@@ -18,7 +18,7 @@ import * as JULAN_FISICO from '../puerto/sitios/julan-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { TEIDE, HILARIO, JAMEOS, CARMEN, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -153,9 +153,11 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
+    /** Fracción del recorrido de cámara en la copia de la visita activa. */
+    acercamiento?: number;
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
     motivo?: SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
@@ -1063,6 +1065,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       orillas: [],
       canales: [],
       sitio: 'dunas',
+      // El Atlántico queda al sur y al este. Meloneras se prolonga por el oeste.
+      marAbierto: .56,
       sinFaroles: true,
       costa: 29,
       // La cámara sube y baja con el viajero, de la terraza a las dunas.
@@ -1087,7 +1091,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Playa de Maspalomas', x: 5, z: 25.6, texto: 'Arena dorada abierta al Atlántico, del faro a la punta donde empieza la playa del Inglés. A la espalda, las dunas; delante, mar abierto.', vista: -0.2 },
       { nombre: 'La Charca', x: -24.6, z: 19.5, texto: 'Laguna salobre donde acaba el barranco de Maspalomas, separada del mar por una barra de arena. Es parada de aves migratorias.', vista: 1.5 },
       { nombre: 'Palmeral del Oasis', x: -41, z: 14, texto: 'Palmeras canarias junto a la Charca: lo que queda de un palmeral mucho mayor. Por ellas a este rincón lo llaman el Oasis.', vista: 0.4 },
-      { nombre: 'Faro de Maspalomas', x: -36.8, z: 24.6, texto: 'Torre de cantería gris de 56 metros, obra de Juan de León y Castillo. Se encendió el 1 de febrero de 1890.', vista: 1.1 },
+      { ...MASPALOMAS.faro, x: -36.8, z: 24.6, vista: .586,
+        detalle: { x: DUNAS.FARO[0], z: DUNAS.FARO[1], y: 6.84, tema: 'faro-maspalomas', segunda: 2.891 } },
     ],
     rastro: { nombre: 'Rastro de las cabras', x: -14, z: -4, texto: RASTRO.rastro },
   },

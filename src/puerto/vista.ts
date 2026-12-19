@@ -324,12 +324,12 @@ export async function abrirPuerto(
   }
   // Estrellas y Vía Láctea sobre el mar de nubes, delante del fondo pintado: salen con la noche.
   let estrellas: T.PointsMaterial | undefined;
-  if (cumbre || orchilla) {
+  if (cumbre || orchilla || pueblo === 'dunas') {
     const puntos: number[] = [],
       brillos: number[] = [];
     // La franja estelar conserva su posición en las visitas al mirador.
     let chispa = 9983;
-    const azar = roque || rambleta ? () => (chispa = chispa * 16807 % 2147483647) / 2147483647 : Math.random;
+    const azar = roque || rambleta || pueblo === 'dunas' ? () => (chispa = chispa * 16807 % 2147483647) / 2147483647 : Math.random;
     for (let i = 0; i < 1500; i++) {
       const a = azar() * Math.PI * 2,
         lactea = i % 5 < 2;
@@ -337,7 +337,7 @@ export async function abrirPuerto(
       const y = lactea ? 4 + 9 * Math.sin(a + 1) + (ruido - 0.5) * 5 : -12 + ruido * 31;
       const r = (roque ? 108 : 76) + azar() * 2;
       const alto = lactea ? 12.26 + 10.1 * Math.sin(a + 1) + (ruido - 0.5) * 5.51 : ruido * 48.48 - 0.81;
-      puntos.push(Math.sin(a) * r, roque ? alto : Math.min(19, Math.max(-12, y)), Math.cos(a) * r);
+      puntos.push(Math.sin(a) * r, roque ? alto : pueblo === 'dunas' ? 5 + ruido * 38 : Math.min(19, Math.max(-12, y)), Math.cos(a) * r);
       const b = 0.45 + azar() * 0.55;
       brillos.push(b, b, b * (0.9 + azar() * 0.2));
     }
@@ -2562,7 +2562,7 @@ export async function abrirPuerto(
     if (dialogo.length) {
       dialogo.shift();
       if (detalle && dialogo[0] !== REPARTO.jiron && (detalle.tema !== 'gran-telescopio' || dialogo.length === 1)) {
-        if (detalle.tema === 'linterna' || detalle.tema === 'gran-telescopio') {
+        if (detalle.tema === 'linterna' || detalle.tema === 'faro-maspalomas' || detalle.tema === 'gran-telescopio') {
           luzAntesDeLaVisita = destinoLuz;
           iluminar(1);
         }
@@ -3272,6 +3272,7 @@ export async function abrirPuerto(
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
+      : pueblo === 'dunas' ? T.MathUtils.clamp(camara.aspect * 1.86, .687, 1)
       : rambleta || hilario || jameos || triana || vegueta ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
       : plano.sitio === 'tamaduste' || orchilla || pinar || julan || sebo || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
@@ -3477,7 +3478,10 @@ export async function abrirPuerto(
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
     aguaMaterial.uniforms.azulDistante.value.copy(lineaMar.azul).multiply(oceano.color);
-    if (estrellas) estrellas.opacity = orchilla ? luz * 0.92 : luz;
+    if (estrellas) {
+      estrellas.opacity = orchilla ? luz * 0.92 : pueblo === 'dunas' ? luz * .57 : luz;
+      if (pueblo === 'dunas') estrellas.visible = estrellas.opacity > .01;
+    }
     for (const farol of luces) farol.intensity = luz * 11;
     cristal.emissiveIntensity = 0.2 + luz * 2.2;
     // Adaptación al mirar la estructura metálica a oscuras. El exterior

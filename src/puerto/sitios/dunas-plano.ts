@@ -371,7 +371,7 @@ export const PALMERAS: [number, number, number][] = (() => {
     palmeras.push([+x.toFixed(2), +z.toFixed(2), +(4.2 + azar() * 3.2).toFixed(2)]);
   }
   // Paseo de Meloneras, entre la plaza del faro y el mar.
-  for (const x of [-53, -49.5]) palmeras.push([x, 27.6, 4.8]);
+  for (const x of [-71, -67, -63, -59, -56, -53, -49.5]) palmeras.push([x, 27.6, 4.8]);
   // Avenida de Tirajana, en las dos aceras, y el jardín del Riu.
   for (const z of [-46, -39.5, -33, -26.5, -20]) palmeras.push([5.1, z, TERRAZA + 4.4]);
   for (const z of [-31.5, -25, -18.5]) palmeras.push([10.1, z, TERRAZA + 4.9]);
@@ -404,3 +404,14 @@ export const PALMERAS: [number, number, number][] = (() => {
     palmeras.push([x, z, meseta(x) + 4.6 + (x % 3) * 0.3]);
   return palmeras;
 })();
+
+
+/** Fases de la señal blanca. Los flancos se suavizan dentro de cada segundo
+ * de luz. La opción de movimiento reducido mantiene la linterna encendida. */
+export function destello(tiempo: number, reducir: boolean) {
+  if (reducir) return .65;
+  const t = tiempo % 13;
+  const fase = t >= 8 ? t - 8 : t >= 5 ? t - 5 : t;
+  const r = Math.max(0, Math.min(1, fase / .17, (1 - fase) / .17));
+  return r * r * (3 - 2 * r);
+}

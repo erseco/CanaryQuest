@@ -68,6 +68,11 @@
   mirador. Se comprobaron los apoyos sobre el terreno en 1.053.732
   puntos y la posición de la cámara sobre el barrio y junto al faro.
   La vista muy cercana a la torre se inclina casi hasta la vertical.
+- **Faro de Maspalomas**. Toca la casa o la torre y avanza para ver la
+  señal al anochecer. Gira sobre la galería y vuelve al paseo con la luz
+  que habías elegido. Con movimiento reducido se cambia de plano al instante
+  y la luz queda fija. En simulación se verificaron los cuatro lados con
+  ocho tamaños de pantalla y el encuadre de la veleta y la casa al girar.
 - **Garajonay**. Entre niebla, hojas y helechos, la turqué se adelanta por
   la baranda y se posa en el til. Ada enseña dos vuelos y el tercero se juega
   en el bosque. Cada aro se guarda. «Sin prisa» permite volar por turnos.

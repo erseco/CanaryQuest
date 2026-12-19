@@ -355,7 +355,16 @@ Pepe Chiringo no están contrastados con fotografías.
   [estudio de los flujos de aire en las dunas de Maspalomas](https://www.sciencedirect.com/science/article/abs/pii/S0169555X16309989).
   El perfil de la maqueta es propio y simplificado. El ancho de los
   flancos y el trazado de las balizas se adaptan al paseo del juego.
-- Faro de Maspalomas: torre troncocónica de sillería gris azulada de 56 m, obra de Juan de León y Castillo, encendida el 1 de febrero de 1890, con la casa del torrero adosada al norte y hoy centro etnográfico. [Wikipedia](https://es.wikipedia.org/wiki/Faro_de_Maspalomas).
+- Modelo propio del faro, la casa del torrero, sus miradores y la óptica.
+  Para la planta, el patio, los vanos y la cantería azul se consultó la
+  [descripción arquitectónica](https://centroetnograficodelfarodemaspalomas.org/descripcion-arquitectonica/)
+  del Centro Etnográfico y su [historia del faro](https://centroetnograficodelfarodemaspalomas.org/el-faro-de-maspalomas/).
+  La [guía del Ayuntamiento](https://arqueologia.maspalomas.com/wp-content/uploads/2023/01/AF_Folleto_Tibicena_ar.pdf#page=12)
+  recoge los tres destellos blancos cada trece segundos y la
+  [ficha de la señal](https://santacruzmipuerto.com/?id=3432&mod=noticias&pagina=1)
+  detalla cada fase. La avenida que se adentra por el oeste se inspira en el
+  [paseo de Meloneras](https://www.grancanaria.com/turismo/es/playas/meloneras/).
+  Las distancias se han acortado y el brillo se ha suavizado para el juego.
 - Reserva natural de unas 400 ha, protegida desde 1987, y origen marino de la arena: [Wikipedia, Maspalomas Dunes](https://en.wikipedia.org/wiki/Maspalomas_Dunes). Charca y aves limícolas: [Birding Places](https://birdingplaces.eu/es/birdingplaces/spain/la-charca-de-maspalomas). Balancones y dunas en montículo de la playa del Inglés: [proyecto MASDUNAS, Adaptecca](https://adaptecca.es/en/casos-practicos/environmental-restoration-maspalomas-dune-system-masdunas-project-0).
 - CITA, inaugurado hacia 1970, con monumentos de cartón piedra en sus fachadas y un Volkswagen rosa en el patio: [Dunas Map](https://www.dunasmap.com/post/cita-shopping-centre-playa-del-ingles). Riu Palace Maspalomas, de estilo colonial y primer hotel Palace de la cadena: [Riu](https://www.riu.com/blog/riu-te-ensena-el-antes-y-el-despues-del-riu-palace-maspalomas/). El pasaje público que cruza el hotel hacia el mirador sigue el [Plan Director de la reserva](https://www.idecanarias.es/resources/PLA_ENP_URB/GC/AD/C-07_Las_Dunas_de_Maspalomas/RNE/TIP/pd_rne_dma_mi.pdf).
 ## Playa Blanca (Lanzarote)

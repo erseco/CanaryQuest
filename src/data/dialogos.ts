@@ -352,7 +352,14 @@ export const RASTRO = {
   mando: 'E',
 };
 
-export const MASPALOMAS = {francia:'Av. de Francia · CITA',tirajana:'Av. de Tirajana · Dunas',pepe:'PEPE CHIRINGO',cita:'CITA',riu:'RIU PALACE'};
+export const MASPALOMAS = {
+  francia: 'Av. de Francia · CITA', tirajana: 'Av. de Tirajana · Dunas', pepe: 'PEPE CHIRINGO', cita: 'CITA', riu: 'RIU PALACE',
+  faro: {
+    nombre: 'Faro de Maspalomas',
+    texto: 'La torre nace en la misma casa del torrero. Juan de León y Castillo las diseñó juntas. El faro se encendió el 1 de febrero de 1890.',
+    reverso: 'Un destello blanco, una pausa larga y otros dos más juntos. Cada trece segundos, Maspalomas vuelve a dar su señal.',
+  },
+};
 export const VISITAS = {
   teide: {
     nombre: 'El Teide · La Rambleta', zona: 'La Orotava · Tenerife',

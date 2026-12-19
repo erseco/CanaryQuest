@@ -320,6 +320,23 @@ export function mirarDetalle(
   const { x, y, z } = punto;
   if (punto.tema === 'vegueta') return mirarVegueta(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'triana') return mirarTriana(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
+  if (punto.tema === 'faro-maspalomas') {
+    // De la punta vista desde el mar a la galería. El jugador puede girar
+    // durante el ascenso sin perder la linterna ni reiniciar el recorrido.
+    const u = punto.acercamiento ?? 0;
+    const k = u * u * (3 - 2 * u);
+    const radio = T.MathUtils.lerp(39.2, 8.82, k);
+    const alto = T.MathUtils.lerp(12.54, 16.59, k);
+    const zoom = Math.min(1, camara.aspect * T.MathUtils.lerp(1.812, 1.37, k)) *
+      T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .84, 1.06 + .01 * k);
+    if (zoom !== camara.zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x + Math.sin(angulo) * radio, alto, z + Math.cos(angulo) * radio);
+    camara.lookAt(x, T.MathUtils.lerp(y, 15.29, k), z);
+    return;
+  }
   if (punto.tema === 'ensenada') {
     // De lado se reconoce la casa sobre la lengua de lava. La cámara
     // gira sin salir del hueco entre el murete y la punta del mirador.
