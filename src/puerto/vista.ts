@@ -2,6 +2,7 @@ import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
 import { ACCESO_MACETA, escalaDelPaseo, escaleraHotel } from './sitios/frontera-plano';
+import { GestosPaseo } from './gestos';
 import { MIRADA_INICIAL as ORCHILLA } from './sitios/orchilla-plano';
 import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
@@ -1404,26 +1405,23 @@ export async function abrirPuerto(
   const vuelo = villa ? barrio.rincones.find(r => r.detalle?.tema === 'vencejo') : undefined;
   const indiceVuelo = vuelo ? lugares.findIndex(l => l.punto === vuelo) : -1;
   let dedoVuelo: number | undefined;
-  let inicioX = 0,
-    inicioY = 0,
-    ultimoX = 0,
-    arrastre = false;
+  const gestos = new GestosPaseo();
   /** Distancia de la cámara, dentro de lo que permite el lugar. */
   function acercar(nueva: number) {
     distancia = casaActual ? T.MathUtils.clamp(nueva, 21, 33) : T.MathUtils.clamp(nueva, 16, grande ? 58 : 42);
   }
-  const dedos = new Map<number, { x: number; y: number }>();
-  let pellizco: { separacion: number; distancia: number } | undefined;
-  function separacionDedos() {
-    const [a, b] = [...dedos.values()];
-    return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+  function cancelarDedo(e: PointerEvent) {
+    gestos.soltar(e, distancia);
+    if (e.pointerId === dedoVuelo) dedoVuelo = undefined;
+    canvas.style.cursor = CURSOR.andar;
   }
-  const soltarDedo = (e: PointerEvent) => {
-    dedos.delete(e.pointerId);
-    if (dedos.size < 2) pellizco = undefined;
-  };
-  canvas.addEventListener('pointerup', soltarDedo, opts);
-  canvas.addEventListener('pointercancel', soltarDedo, opts);
+  canvas.addEventListener('pointercancel', cancelarDedo, opts);
+  canvas.addEventListener('lostpointercapture', cancelarDedo, opts);
+  window.addEventListener('blur', () => {
+    gestos.cancelar();
+    dedoVuelo = undefined;
+    canvas.style.cursor = CURSOR.andar;
+  }, opts);
   // La rueda del ratón también acerca y aleja.
   canvas.addEventListener(
     'wheel',
@@ -1438,21 +1436,11 @@ export async function abrirPuerto(
   canvas.addEventListener(
     'pointerdown',
     (e) => {
-      dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      // Dos dedos: se pellizca para acercar o alejar, como en un mapa; ni se anda ni se gira.
-      if (dedos.size === 2) {
-        dedoVuelo = undefined;
-        pellizco = { separacion: separacionDedos(), distancia };
-        arrastre = true;
-        return;
-      }
-      if (e.button !== 0 || !e.isPrimary) return;
-      dedoVuelo = indiceVuelo >= 0 && !dialogo.length && apuntar(e).indice === indiceVuelo
-        ? e.pointerId : undefined;
-      inicioX = ultimoX = e.clientX;
-      inicioY = e.clientY;
-      arrastre = false;
+      if (e.button !== 0) return;
       canvas.setPointerCapture(e.pointerId);
+      const unico = gestos.tocar(e, distancia);
+      dedoVuelo = unico && indiceVuelo >= 0 && !dialogo.length && apuntar(e).indice === indiceVuelo
+        ? e.pointerId : undefined;
     },
     opts,
   );
@@ -1552,13 +1540,6 @@ export async function abrirPuerto(
   canvas.addEventListener(
     'pointermove',
     (e) => {
-      if (dedos.has(e.pointerId)) dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pellizco && dedos.size >= 2) {
-        acercar((pellizco.distancia * pellizco.separacion) / separacionDedos());
-        // Que el dedo que quede al soltar el otro no dé un tirón al girar.
-        if (e.isPrimary) ultimoX = e.clientX;
-        return;
-      }
       if (!canvas.hasPointerCapture(e.pointerId)) {
         // El ratón cambia de gesto al pasar por encima; en pantallas táctiles no hay cursor.
         if (e.pointerType !== 'mouse') return;
@@ -1570,31 +1551,20 @@ export async function abrirPuerto(
         sobre = e;
         return;
       }
-      if (Math.hypot(e.clientX - inicioX, e.clientY - inicioY) > 5) {
-        arrastre = true;
+      const cambio = gestos.mover(e);
+      if (cambio?.distancia !== undefined) acercar(cambio.distancia);
+      if (cambio?.giro !== undefined) {
         canvas.style.cursor = 'grabbing';
-      }
-      if (arrastre) {
         giroRincon = undefined;
-        angulo -= (e.clientX - ultimoX) * 0.007;
+        angulo -= cambio.giro * 0.007;
       }
-      ultimoX = e.clientX;
-    },
-    opts,
-  );
-  canvas.addEventListener(
-    'lostpointercapture',
-    e => {
-      if (e.pointerId === dedoVuelo) dedoVuelo = undefined;
-      if (arrastre) canvas.style.cursor = CURSOR.andar;
-      arrastre = false;
     },
     opts,
   );
   canvas.addEventListener(
     'pointerup',
     (e) => {
-      if (!canvas.hasPointerCapture(e.pointerId) || arrastre) return;
+      if (!gestos.soltar(e, distancia) || !canvas.hasPointerCapture(e.pointerId)) return;
       if (e.pointerId === dedoVuelo) {
         dedoVuelo = undefined;
         if (!dialogo.length && !trabajo?.open && !cuaderno?.dialogo.open) visitar(indiceVuelo);

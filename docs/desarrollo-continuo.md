@@ -219,6 +219,10 @@
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
   en las 20, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
+- Al soltar un pellizco se conserva el zoom sin activar el lugar.
+  Se simularon 192 gestos con dos o tres dedos y capturas canceladas
+  entre Orchilla, el hotel y La Maceta. El toque en la rampa del muelle
+  de Orchilla vuelve a mover al viajero. El aro abre el relato.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos

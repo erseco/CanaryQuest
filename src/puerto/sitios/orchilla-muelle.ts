@@ -40,7 +40,6 @@ function lajas(t: Taller, rampa = false) {
   const losas = new T.Mesh(geo, new T.MeshStandardMaterial({ roughness: 1, vertexColors: true }));
   losas.receiveShadow = true;
   t.escena.add(losas);
-  return losas;
 }
 
 export function embarcadero(t: Taller) {
@@ -48,14 +47,14 @@ export function embarcadero(t: Taller) {
   const muro = t.materiales.basalto.clone();
   muro.color.set('#737079');
   // La pendiente de la calzada llega al arranque del muelle.
-  const obra = superficie(caja, muro, x, y - 1.21, z, 6.278, 2.393, 7.475, 2.51);
-  const piedras = lajas(t);
+  superficie(caja, muro, x, y - 1.21, z, 6.278, 2.393, 7.475, 2.51);
+  lajas(t);
   const cuesta = Math.atan2(0.72, 5.46);
   // El centro queda hacia tierra para que la cara superior se apoye
   // justo bajo las juntas, desde el rellano hasta la punta del muelle.
-  const rampa = superficie(caja, muro, x, 0.803 - 1.31 * Math.cos(cuesta), 5.87 - 1.31 * Math.sin(cuesta),
+  superficie(caja, muro, x, 0.803 - 1.31 * Math.cos(cuesta), 5.87 - 1.31 * Math.sin(cuesta),
     3.41, 2.62, 5.64, 2, cuesta);
-  const calzada = lajas(t, true);
+  lajas(t, true);
   for (const a of [-1, 1]) pieza(caja, '#b7aa93', x + 3.11 * a, y - 0.032, z, 0.144, 0.091, 7.481);
   for (let i = 0; i < 6; i++) pieza(caja, '#908a82', x + 3.274, y - 0.14 - 0.23 * i,
     z - 1.94 + i * 0.402, 0.98, 0.291, 0.433);
@@ -72,7 +71,8 @@ export function embarcadero(t: Taller) {
     for (const b of [-1, 1]) pieza(esfera, '#77695f', 46.93 + 0.057 * a + 0.457 * b,
       y + 0.083, 13.86 + 0.874 * a, 0.152, 0.094, 0.13, 0.1, a);
   }
-  return [aro, piedras, obra, calzada, rampa];
+  // La calzada queda libre para volver a pie. El aro abre el relato.
+  return [aro];
 }
 
 /** Réplicas junto a la pista para recordar el transporte de la cantería. */
