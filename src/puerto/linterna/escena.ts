@@ -86,11 +86,16 @@ export function escenaLinterna() {
 
   return {
     escena, camara, pintar,
-    muesca(x: number, y: number) {
+    muesca(x: number, y: number, tomar = false) {
       if (!proyectar(x, y, 0.412)) return;
+      const placa = tomar && lentes ? lentes.tomar(ray) : undefined;
+      // El centro del vidrio sobresale de la mesa. Pasar suavemente
+      // de su altura a la del pomo según el dedo se acerca al borde.
+      const u = T.MathUtils.smoothstep(Math.hypot(punto.x, punto.z), 1.479, 1.879);
+      if (u < 1) proyectar(x, y, T.MathUtils.lerp(0.78, 0.412, u));
       const r = Math.hypot(punto.x, punto.z);
       if (r < 0.443) return;
-      return { marca: (Math.atan2(punto.x, -punto.z) / MUESCA + 12) % 12, r };
+      return { marca: (Math.atan2(punto.x, -punto.z) / MUESCA + 12) % 12, r, placa };
     },
     rumbo(x: number, y: number) {
       if (!juego?.enMar) return;

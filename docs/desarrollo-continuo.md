@@ -161,7 +161,9 @@
   ritmo de la torre. E da un paso con ayuda. El farol del inventario
   se enciende y se apaga. Se probaron las 165 posiciones de partida,
   las tres bocanas sin ayuda, seis configuraciones de pantalla, cinco
-  retornos al título y la apertura y el cierre de veinte partidas.
+  retornos al título y la apertura y el cierre de veinte partidas. Si se
+  cambia a «Sin prisa» durante una pausa, al volver se reconoce la boya.
+  El toque distingue los cristales de los pomos y de los haces de luz.
 
 ## Navegación, costa y comprobaciones
 

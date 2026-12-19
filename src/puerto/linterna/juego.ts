@@ -220,14 +220,15 @@ export function abrirLinterna(
       return;
     }
     if (!j.libre) return;
-    const x = e.clientX, y = e.clientY, p = modelo.muesca(x, y);
+    const x = e.clientX, y = e.clientY, p = modelo.muesca(x, y, true);
     if (!p || p.r > 2.946) return;
-    const i = j.lentes.indexOf(Math.round(p.marca) % 12);
+    const i = p.placa ?? j.lentes.indexOf(Math.round(p.marca) % 12);
     if (!i && p.r < 2.2) return;
     if (i > 0) j.elegir(i);
     tope = false;
     tocado = true;
-    dedo = { id: e.pointerId, x, y, ultima: p.marca, paso: j.lentes[j.activa], arrastra: false };
+    const paso = j.lentes[j.activa];
+    dedo = { id: e.pointerId, x, y, ultima: i > 0 ? paso : p.marca, paso, arrastra: false };
     zona.setPointerCapture(e.pointerId);
     sincronizar();
   };

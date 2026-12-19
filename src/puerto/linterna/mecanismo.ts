@@ -82,23 +82,23 @@ function panel(fijo: boolean) {
   const perno = new T.CylinderGeometry(1,1,1,16);
   pieza(hierro, 0, 0.217, -1.489, 0.177, 0.172, 1.289);
   pieza(oro, 0, 0.321, -1.522, 0.108, 0.072, 1.253);
-  pieza(verde, 0, 0.341, -1.016, 0.422, 0.143, 0.294);
-  pieza(verde, 0, 1.163, -1.016, 0.46, 0.076, 0.159);
-  pieza(oro, 0, 1.207, -1.016, 0.442, 0.027, 0.176);
-  pieza('#193838', 0, 1.229, -1.016, 0.231, 0.038, 0.106);
+  pieza(verde, 0, 0.341, -1.251, 0.422, 0.143, 0.294);
+  pieza(verde, 0, 1.163, -1.251, 0.46, 0.076, 0.159);
+  pieza(oro, 0, 1.207, -1.251, 0.442, 0.027, 0.176);
+  pieza('#193838', 0, 1.229, -1.251, 0.231, 0.038, 0.106);
   for (const s of [-1, 1]) {
-    pieza(oro, s * 0.204, 0.771, -1.011, 0.034, 0.807, 0.034, perno);
-    pieza(canto, s * 0.204, 1.22, -1.011, 0.077, 0.081, 0.073, bola);
+    pieza(oro, s * 0.204, 0.771, -1.246, 0.034, 0.807, 0.034, perno);
+    pieza(canto, s * 0.204, 1.22, -1.246, 0.077, 0.081, 0.073, bola);
     for (let j = 0; j < 5; j++) {
       const y = 0.78 + s * (0.201 + j * 0.033);
-      pieza(j % 2 ? '#94e9de' : '#36818a', 0, y, -1.035, 0.363, 0.031, 0.107, undefined, s * 0.184);
+      pieza(j % 2 ? '#94e9de' : '#36818a', 0, y, -1.270, 0.363, 0.031, 0.107, undefined, s * 0.184);
     }
   }
   // Anillos concéntricos a ambos lados de la lente para poder leer el
   // relieve desde delante y desde detrás de la linterna.
   for (const s of [-1, 1]) for (let i = 1; i < 6; i++) {
     const forma = new T.TorusGeometry(i * 0.0374, 0.014, 5, 24);
-    pieza(i === 5 ? oro : i % 2 ? '#ffefab' : '#6fa499', 0, 0.78, -1.014 + s * 0.079, 1, 1, 1, forma);
+    pieza(i === 5 ? oro : i % 2 ? '#ffefab' : '#6fa499', 0, 0.78, -1.249 + s * 0.079, 1, 1, 1, forma);
   }
   pieza(fijo ? hierro : bronce, 0, 0.244, -2.104, 0.232, 0.248, 0.232, perno);
   pieza(canto, 0, 0.357, -2.104, 0.197, 0.071, 0.197, perno);
@@ -106,16 +106,17 @@ function panel(fijo: boolean) {
   reunir(placa);
   const vidrio = new T.MeshStandardMaterial({ color: '#69e4e6', roughness: 0.188, metalness: 0.16, emissive: '#245170' });
   const lente = new T.Mesh(new T.SphereGeometry(0.186, 24, 12), vidrio);
-  lente.position.set(0,0.78,-1.013);
+  lente.position.set(0,0.78,-1.248);
   lente.scale.z = 0.481;
   placa.add(lente);
   const pomo = new T.Mesh(new T.CylinderGeometry(0.136, 0.172, 0.116, 16), vidrio);
   pomo.position.set(0,0.417,-2.104);
   placa.add(pomo);
+  const agarres = [...placa.children];
 
-  const haz = new T.Mesh(new T.CylinderGeometry(0.289, 0.082, 1.446, 16, 1, true),
+  const haz = new T.Mesh(new T.CylinderGeometry(0.289, 0.082, 1.211, 16, 1, true),
     new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending }));
-  haz.position.set(0,0.583,-1.773);
+  haz.position.set(0,0.583,-1.8905);
   haz.rotation.x = -PI / 2 - 0.269;
   haz.scale.z = 0.829;
   placa.add(haz);
@@ -123,12 +124,12 @@ function panel(fijo: boolean) {
   puntero.position.set(0,0.488,-2.104);
   puntero.rotation.x = PI / 2;
   placa.add(puntero);
-  const origen = new T.Mesh(new T.CylinderGeometry(0.141, 0.086, 0.789, 12, 1, true), haz.material);
-  origen.position.set(0,0.806,-0.588);
+  const origen = new T.Mesh(new T.CylinderGeometry(0.141, 0.086, 1.024, 12, 1, true), haz.material);
+  origen.position.set(0,0.806,-0.7055);
   origen.rotation.x = -PI / 2;
   placa.add(origen);
   return {
-    placa,
+    placa, agarres,
     pintar(marca: number, activa: boolean, lista: boolean, t: number) {
       placa.rotation.y = -marca * MUESCA;
       puntero.visible = activa;
@@ -157,5 +158,12 @@ export function optica(padre: T.Group) {
       p.pintar(m, !gira && i === j.activa, abs(m - 3 * i) < 0.166, t);
     });
   }
-  return { pintar, destruir: () => luz.dispose() };
+  const agarres = placas.flatMap(p => p.agarres);
+  function tomar(rayo: T.Raycaster) {
+    // Solo vidrio, montura y pomo. Un haz que cruce otro panel no lo tapa.
+    rotor.updateWorldMatrix(true, true);
+    const impacto = rayo.intersectObjects(agarres, false)[0];
+    if (impacto) return placas.findIndex(p => p.placa === impacto.object.parent);
+  }
+  return { pintar, tomar, destruir: () => luz.dispose() };
 }
