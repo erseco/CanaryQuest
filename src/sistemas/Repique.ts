@@ -19,8 +19,8 @@ export function leerRepique(valor: unknown): Golpe[] {
   return golpes;
 }
 
-/** Partitura del reloj de Teror. El reloj avanza solo mientras se mira
- * la espadaña. No quedan notas pendientes al salir o al abrir un menú. */
+/** Partitura del reloj de Teror. El tiempo avanza mientras se mira
+ * la espadaña o la esfera del patio. No quedan notas pendientes al salir o al abrir un menú. */
 export class Repique {
   private golpes: Golpe[];
   private anterior: number | undefined;

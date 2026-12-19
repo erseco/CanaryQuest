@@ -157,6 +157,54 @@ export function mirarTeror(
         0.647 + 0.167 * f,
       );
       break;
+    case 'alameda':
+      vista(
+        lerp(10.636, 12.26, f) + 0.311 * u,
+        lerp(2.121, 3.366, f),
+        lerp(-13.42, -26.765, f),
+        lerp(12.414, 2.42, f),
+        lerp(2.366, 7.728, f),
+        lerp(-21.78, -19.158, f),
+        0.611 - 0.141 * f,
+        0.538 - 0.117 * f,
+      );
+      break;
+    case 'episcopal':
+      vista(
+        7.573 + 5.413 * f,
+        1.601 + 2.818 * f,
+        -20.114 - 1.356 * f + 1.336 * u,
+        x - 0.231,
+        y - 0.688 + 1.787 * f,
+        z,
+        0.679 + 0.108 * f,
+        0.378 + 0.149 * f,
+      );
+      break;
+    case 'cruzSiglo':
+      vista(
+        25.291 + 0.216 * u,
+        2.244 + 0.461 * f,
+        -20.376 - 4.439 * f,
+        x,
+        y - 0.328 + 0.584 * f,
+        z,
+        0.714 + 0.223 * f,
+        0.661 + 0.349 * f,
+      );
+      break;
+    case 'esfera':
+      vista(
+        20.412 + 6.452 * f,
+        2.299 + 0.625 * f,
+        -21.418 + 0.614 * u,
+        x - 0.216,
+        y - 0.418 + 0.307 * f,
+        z,
+        0.659 + 0.05 * f,
+        0.433 + 0.234 * f,
+      );
+      break;
     case 'patronos': {
       // Doblar la esquina antes de entrar en la bocacalle de Herrería.
       const lado = smoothstep(f, 0.273, 0.78);

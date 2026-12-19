@@ -1986,3 +1986,15 @@ descripciones de [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/in
 [Centinela](https://www.biodiversidadcanarias.es/centinela/especie/V00081)
 y [Avifauna canaria](https://www.cabildofuer.es/documentos/Patrimonio_cultural/libros/avifauna_canaria_2.pdf#page=35).
 Modelo y animación propios a escala ampliada, con la licencia del juego.
+
+La [Alameda Pío XII](https://teror.es/calles-y-plazas/) y el
+[Palacio Episcopal](https://teror.es/palacio-episcopal/) se recrean a
+escala de paseo. La portada con escudo y el jardín porticado se inspiran
+en las [vistas del palacio](https://www.fotopaises.com/foto/palacio-episcopal-teror-espana-668782)
+y en el [proyecto de restauración](https://fiestadelpino.teror.es/wp-content/uploads/2019/02/1977.pdf#page=19).
+La [Casa de la Cultura](https://teror.es/casa-de-la-cultura/) ocupa parte
+del recinto. El Ayuntamiento documenta la Cruz del Siglo y la esfera
+antigua en el patio. Para el paseo se han reunido los tres patios en un
+solo jardín y se ha inventado un atajo a Osorio. La numeración, la aguja
+de luz y la respuesta a los dos bronces son licencias del juego.
+Geometría, ornamentación y animación propias, bajo la licencia del proyecto.

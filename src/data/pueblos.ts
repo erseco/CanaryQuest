@@ -160,6 +160,8 @@ export interface Rincon {
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
     acercamiento?: number;
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
+    /** Nota que suena en la esfera antigua del patio de Teror. */
+    eco?: { indice: number; voz: 0 | 1 };
     motivo?: VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
@@ -1917,6 +1919,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-12, 0, 12, 14] }, // plaza de Nuestra Señora del Pino
         ...VILLA_PINO.CALLE,
         ...VILLA_PINO.TERESA,
+        ...VILLA_PINO.ALAMEDA,
         { r: [44, 8, 56, 14] }, // carretera de El Hoyo, ante la fábrica de Donuts
         { r: [-32, 9.5, -12, 13], y: -3, y2: 0, eje: 'x' }, // bajada al barranco
         { r: [-46, 3, -32, 16], y: -3 }, // explanada de la Fuente Agria

@@ -1,6 +1,8 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
+import { alameda } from '../teror/alameda';
+import { palacio } from '../teror/palacio';
 import { plazaTeresa } from '../teror/teresa';
 import { plazaDelPino } from '../teror/pino';
 import { huertas } from '../teror/medianias';
@@ -350,7 +352,8 @@ export function trazarTeror(t: Taller): Sitio {
   // Pretil de piedra en lo alto del muro, con la entrada de la finca.
   for (const [x0, x1] of [
     [-80, -12.5],
-    [-8, 80],
+    [-8, -7.021],
+    [-3.974, 80],
   ])
     pieza(caja, '#7d786a', (x0 + x1) / 2, 2.9, -29.75, x1 - x0, 0.8, 0.4);
   for (const x of [-12.8, -7.7]) {
@@ -464,17 +467,24 @@ export function trazarTeror(t: Taller): Sitio {
     for (let x = x0 + 1.5; x < x1 - 1; x += 3 + azar() * 2) t.maceta(x, z + 0.6);
   }
   pretil(-12, 12, 14.4);
-  // Detrás de la basílica, casas sencillas hasta el muro de la finca.
-  for (const [x0, x1, z1] of [
-    [6.6, 12, -12.702],
-    [12, 24, -14.4],
-  ])
-    hilera(-29.5, z1, (a, b) => casa([x0 + 0.2, a, x1 - 0.2, b], 3 + azar() * 1.5, 'o', elige(paleta), false));
-
+  // Atajo al jardín de Osorio por detrás del templo.
+  superficie(caja, tenido(adoquin, '#afa18c'), -5.664, 2.448, -27.244, 3.292, 0.151, 5.651, 1.441);
+  rampaX(-4.117, 6.902, -29.326, -24.532, 2.5, 0, '#b99f84', 0.192);
+  for (const z of [-29.454, -24.414]) {
+    rampaX(-4.117, 6.902, z - 0.103, z + 0.103, 3.073, 0.573, '#7d776b', 0.654);
+    rampaX(-4.117, 6.902, z - 0.121, z + 0.121, 3.125, 0.625, '#efe5c8', 0.087);
+  }
+  for (const x of [-7.206, -3.733]) {
+    pieza(caja, blanco, x, 3.227, -29.738, 0.428, 1.617, 0.458);
+    pieza(esfera, '#958666', x, 4.22, -29.738, 0.196, 0.231, 0.196);
+  }
   const hitos: NonNullable<Sitio['hitos']> = [];
-  const plazuela = plazaTeresa(t, { frente, tejado, tenido, farolPared, hitos }, frondoso);
+  const manzana = { frente, tejado, tenido, farolPared, hitos };
+  const plazuela = plazaTeresa(t, manzana, frondoso);
+  alameda(t, manzana);
+  const patio = palacio(t, manzana);
   const reloj = plazaDelPino(t, hitos, tenido(cal, blanco), tenido(cal, '#edbc62'));
-  calleReal(t, { frente, tejado, tenido, farolPared, hitos });
+  calleReal(t, manzana);
   // Detrás, hasta la plaza de Teresa de Bolívar, tejados y patios.
   hilera(24, 44, (a, b) => casa([a, -6, b, 3], 3.2 + azar() * 1.2, 's', elige(paleta), false));
   // Más allá, el resto del casco: hileras de casas sencillas con su callejón entre una y otra.
@@ -482,10 +492,10 @@ export function trazarTeror(t: Taller): Sitio {
     for (let z = z0; z1 - z > 4; z += 7.5)
       hilera(x0, x1, (a, b) => casa([a, z, b, Math.min(z + 6, z1)], 3 + azar() * 1.6, 's', elige(paleta), false));
   }
-  relleno(24.2, 44, -29.5, -6.5);
+  relleno(33.683, 44, -29.5, -6.5);
+  relleno(24.2, 33.683, -12.81, -6.5);
   relleno(44, 58, -29.5, -8.5);
   relleno(58.5, 76, -29.5, 7.5);
-  relleno(-6.3, 6.3, -29.5, -24.5);
 
   // --- Fábrica de Donuts, en la carretera de El Hoyo: nave con muelles de carga y furgonetas ---
   muro('#efe6d6', 51, 3, -0.25, 14, 6, 15.5);
@@ -655,12 +665,13 @@ export function trazarTeror(t: Taller): Sitio {
     amarres: [],
     enSeco: [],
     hitos,
-    recortables: [...tintes.values(), ...reloj.materiales],
+    recortables: [...tintes.values(), ...reloj.materiales, ...patio.materiales],
     repicar: reloj.repicar,
     callar: reloj.callar,
     actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, noche, reverso) {
       plazuela.actualizar(dt, tiempo, pos, detalle, reducir, noche, reverso);
-      reloj.actualizar(dt, tiempo, detalle?.motivo === 'bronce' && !!reverso, reducir);
+      patio.actualizar(dt, detalle?.eco, reducir);
+      reloj.actualizar(dt, tiempo, (detalle?.motivo === 'bronce' || detalle?.motivo === 'esfera') && !!reverso, reducir);
     },
   };
 }

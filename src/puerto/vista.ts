@@ -1161,6 +1161,12 @@ export async function abrirPuerto(
   }
   function tocarRepique() {
     if (oirRepique.hidden || oirRepique.disabled || !ritmo) return;
+    if (detalle?.motivo === 'esfera' && !ritmo.notas.length) {
+      cerrarDialogo();
+      accion.focus({ preventScroll: true });
+      visitar(lugares.findIndex(l => l.nombre === TEROR.bronce.nombre));
+      return;
+    }
     const parar = ritmo.reproduciendo;
     pararRepique();
     if (!parar) {
@@ -2213,6 +2219,7 @@ export async function abrirPuerto(
   const sillares = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === TORREROS.arucas.nombre);
   const lenteFaro = relieves.find(o => o.userData.linterna);
   const caratula = relieves.find(o => o.userData.pino);
+  const esferaAntigua = relieves.find(o => o.userData.esferaAntigua);
   const campanas = relieves.filter(o => o.userData.campana !== undefined);
   const esferaReloj = relieves.find(o => o.userData.esferaReloj);
   const cascos = relieves.filter(o => o.userData.casco);
@@ -2283,10 +2290,21 @@ export async function abrirPuerto(
     linterna.hidden = detalle?.tema !== 'linterna' || !datosPartida || !dialogo.length;
     if (!linterna.hidden) linterna.textContent = conFarol() ? PRIMERA_LUZ.otra
       : datosPartida?.partida.linterna ? PRIMERA_LUZ.continuar : PRIMERA_LUZ.jugar;
-    const alReloj = !!ritmo && detalle?.tema === 'teror' && detalle.motivo === 'bronce' && dialogo.length === 1 && !!repicar;
+    const motivoReloj = ritmo && detalle?.tema === 'teror' && dialogo.length === 1 && repicar ? detalle.motivo : undefined;
+    const alReloj = motivoReloj === 'bronce';
+    const enEsfera = motivoReloj === 'esfera';
     grave.hidden = aguda.hidden = !alReloj && (detalle?.tema !== 'campanario' || dialogo.length !== 1 || !repicar);
-    oirRepique.hidden = deshacer.hidden = !alReloj;
+    oirRepique.hidden = !alReloj && !enEsfera;
+    deshacer.hidden = !alReloj;
     root.classList.toggle('repicando', alReloj);
+    if (enEsfera && detalle && ritmo) {
+      const { indice, notas } = ritmo;
+      const actual = notas[indice];
+      detalle.eco = actual ? { indice, voz: actual.voz } : undefined;
+      oirRepique.disabled = false;
+      oirRepique.textContent = !notas.length ? REPIQUE.componer : actual ? REPIQUE.parar : REPIQUE.oir;
+      dialogo[0] = !notas.length ? TEROR.esfera.reverso : actual ? REPIQUE.sonando(indice, notas.length, actual.voz) : REPIQUE.eco;
+    }
     if (alReloj && ritmo) {
       const n = ritmo.notas.length;
       const oyendo = ritmo.reproduciendo;
@@ -2964,6 +2982,8 @@ export async function abrirPuerto(
       if (!hilera.hidden && ray.intersectObjects(sillares, false).length) return { gesto: 'usar', hacer: jugarHilera };
       if (!linterna.hidden && lenteFaro && ray.intersectObject(lenteFaro, false).length)
         return { gesto: 'usar', hacer: jugarLinterna };
+      if (!oirRepique.hidden && detalle?.motivo === 'esfera' && esferaAntigua && ray.intersectObject(esferaAntigua, false).length)
+        return { gesto: 'usar', hacer: tocarRepique };
       if (!grave.hidden) {
         const toque = ray.intersectObjects(campanas, false)[0];
         if (toque) return { gesto: 'usar', hacer: () => pulsarCampana(toque.object.userData.campana) };
@@ -3150,7 +3170,7 @@ export async function abrirPuerto(
         jugarSol();
         return;
       }
-      if (!oirRepique.hidden && (e.code === 'KeyJ' || e.code === 'KeyT')) {
+      if ((!oirRepique.hidden && e.code === 'KeyJ') || (!deshacer.hidden && e.code === 'KeyT')) {
         e.preventDefault();
         if (!e.repeat) {
           if (e.code === 'KeyJ') tocarRepique();

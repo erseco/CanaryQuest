@@ -20,8 +20,11 @@
   Desde Herrería entra en la plaza Teresa de Bolívar. Toca el pilar de
   piedra amarilla y continúa para seguir a la alpispa. J ralentiza el vuelo.
   T lo detiene o cambia de postura si se ha reducido el movimiento.
-  Se simularon las 18 paradas, la recarga, el paseo con Chispa y los
-  toques en ocho tamaños en la calle y en nueve en el reloj y el pilar.
+  Por detrás de la basílica, la Alameda enlaza Osorio con el palacio.
+  Cruza el portón, busca la cruz y toca la esfera del patio. J lleva
+  al reloj si no hay golpes o reproduce el ritmo con aguja y luces.
+  Se simularon las 22 paradas, recargas, el paseo con Chispa y los toques
+  en ocho tamaños en la calle y en nueve en los relojes y las plazas.
   La importación del entorno no conectó con los servicios cartográficos.
   Queda cotejar las distancias de la maqueta con la cartografía.
 - **Triana y Vegueta**. Desde Munguía, toca los números 76 a 82, la

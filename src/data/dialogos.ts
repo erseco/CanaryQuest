@@ -3274,7 +3274,7 @@ export const TEROR = {
   },
   bronce: {
     nombre: 'El reloj del Pino',
-    texto: 'En la espadaña una campana da las horas y otra, los cuartos. Acércate a componer tu propio repique.',
+    texto: 'Una campana da las horas y otra, los cuartos. Compón un repique. Lo podrás oír también en el patio del palacio.',
     reverso: 'Toca las campanas para grabar hasta ocho golpes. Toca el reloj para oírlos.',
   },
   teresa: {
@@ -3294,6 +3294,26 @@ export const TEROR = {
     salto: '¡Un salto corto!',
     caza: 'Caza al vuelo.',
     orilla: 'La lavandera cascadeña vuelve al agua dulce. ¿Ves el lomo gris y el vientre amarillo?',
+  },
+  alameda: {
+    nombre: 'Alameda Pío XII',
+    texto: 'Por delante del templo está la plaza del Pino. A la vuelta, la Alameda. Aquí, los domingos, se instalan los puestos del mercado.',
+    reverso: 'Desde el empedrado se ven las tejas de la iglesia y la cúpula. Para entrar en el palacio, busca las dos farolas de la escalinata.',
+  },
+  episcopal: {
+    nombre: 'Palacio Episcopal',
+    texto: 'Teror regaló este palacio a los obispos que impulsaron la construcción de la basílica. Mira el escudo sobre el portón.',
+    reverso: 'La puerta une dos alas de épocas distintas. Al fondo está el jardín. Sube la escalinata y cruza el portón.',
+  },
+  cruzSiglo: {
+    nombre: 'La Cruz del Siglo',
+    texto: 'Esta cruz de madera estuvo en la Hoya Alta. La subieron en 1901. La que se ve ahora en la montaña es otra.',
+    reverso: 'Parte del palacio acoge la Casa de la Cultura. En el patio se guardan dos recuerdos. Ya has visto la cruz. ¿Dónde está el reloj?',
+  },
+  esfera: {
+    nombre: 'La esfera del patio',
+    texto: 'La esfera antigua del reloj de la basílica se conserva en el patio. Imagina que la piedra guarda el eco de las campanas.',
+    reverso: 'Falta tu repique. Acércate al reloj del Pino y toca las campanas. Luego vuelve al patio para escucharlo.',
   },
   hoyo: { nombre: 'Fábrica de Donuts', texto: 'En Teror hay una fábrica de Donuts. Cada mañana salen de ella las furgonetas que los reparten por la isla.' },
   agria: { nombre: 'Fuente Agria', texto: 'Un manantial de agua agria, con burbujas naturales. Abastece al pueblo desde hace siglos y aún hay quien viene a llenar garrafas.' },
@@ -3333,6 +3353,8 @@ export const TEROR = {
 };
 
 export const REPIQUE = {
+  componer: 'J · Ir al reloj',
+  eco: 'Toca la esfera o pulsa Escuchar para oír tu repique. Cada destello señala un golpe.',
   horas: '1 · Horas', cuartos: '2 · Cuartos', oir: 'J · Escuchar', parar: 'J · Parar', quitar: 'T · Deshacer',
   silueta: (n: number, max: number, ritmo: string) => `${n}/${max} · ${ritmo}${n === max ? ' · Deshaz para cambiar.' : ''}`,
   sonando: (i: number, n: number, voz: number) => `Repique · ${i + 1}/${n} · ${voz ? 'Cuartos' : 'Horas'}`,
