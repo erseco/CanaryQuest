@@ -1,5 +1,6 @@
 import { cuantasLuces } from '../sistemas/AgujaTeide';
-import { AGUJA, MIREYA, TINO, CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { TIRA } from '../sistemas/Rafagas';
+import { AGUJA, RAFAGAS, MIREYA, TINO, CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
@@ -21,7 +22,7 @@ export function nombreObjeto(id: string) {
 }
 
 type VerRecuerdo = (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void;
-export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void) {
+export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void, verAves?: VerRecuerdo) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -107,6 +108,7 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
           for (const [id, abrir, nombre, detalle] of [
             [CAMELLO, verTalla, CANTERIA.mirar, CANTERIA.jugarTalla],
             [VAPOR, verVapor, CAJA.mirar, CAJA.cuaderno],
+            [TIRA, verAves, RAFAGAS.lamina, RAFAGAS.cuaderno],
           ] as const) {
             const fila = objetos?.children[partida.inventario.indexOf(id)];
             if (!fila || !abrir) continue;

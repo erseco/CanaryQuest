@@ -1,3 +1,4 @@
+import { recuperarRafagas, TIRA, TIRADA } from './Rafagas';
 import { rayosGuardados } from './CorazonTeide';
 import { SOL, recuperarSol, type HuellaSol } from './Galerias';
 import { BILLETE, validarPasaje, type Pasaje } from './RutaVolcanes';
@@ -71,6 +72,8 @@ export interface Partida {
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
   fotosub?: Foto[];
+  /** Instantes de las nueve tomas de Salmor, ordenados por especie. */
+  rafagas?: number[];
   /** Pasos abiertos en La Caleta. Volver a la salida completa el cuaderno. */
   callaos?: number;
   /** Cada cesto es una parada. El último aún queda antes de la meta. */
@@ -223,6 +226,13 @@ export const SaveManager = {
         const abiertos = contarCallaos(dato.callaos);
         if (abiertos) dato.callaos = abiertos;
         else delete dato.callaos;
+      }
+      if (dato.rafagas !== undefined || dato.inventario.includes(TIRA)) {
+        const serie = recuperarRafagas(dato.rafagas);
+        if (serie.length < TIRADA) dato.inventario = dato.inventario.filter(id => id !== TIRA);
+        else if (!dato.inventario.includes(TIRA)) dato.inventario.push(TIRA);
+        if (serie.length) dato.rafagas = serie;
+        else delete dato.rafagas;
       }
       if (dato.fotosub !== undefined) {
         const fotos = recuperarFotos(dato.fotosub);
