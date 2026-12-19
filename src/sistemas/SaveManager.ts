@@ -7,6 +7,7 @@ import { refugioValido } from './Bizcocho';
 import { casilla } from './almacen';
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { recuperarViajero, type Atuendo } from './Viajero';
 import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
 import { lecturaValida, MARCAPAGINAS, type Lectura } from './Libro';
 import { VAPOR, amarresValidos } from './Remolque';
@@ -46,6 +47,8 @@ export interface Partida {
   version: 1;
   islaActual: IslaId;
   pueblo?: Pueblo;
+  visitas?: Pueblo[];
+  atuendo?: Atuendo;
   escala?: string;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
@@ -141,6 +144,7 @@ export const SaveManager = {
       if (crudo === null) return null;
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
+      recuperarViajero(dato);
       if (!dato.pueblo || typeof dato.escala !== 'string') delete dato.escala;
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
       if (dato.fletes !== undefined) {

@@ -12,6 +12,7 @@ import { camino, muelle, type PuntoPuerto } from '../puerto/paseo';
 import { ISLAS, type Punto } from '../data/islas';
 import { avisarSinVista, esperarLlegada } from '../atlas/llegada';
 import { Musica, salidaAudio } from '../sistemas/Musica';
+import { descubrir } from '../sistemas/Viajero';
 
 export class PuertoScene extends Phaser.Scene {
   constructor() {
@@ -161,6 +162,10 @@ export class PuertoScene extends Phaser.Scene {
       return;
     }
     Musica.reproducir(this, 'musica-paseo');
+    if (descubrir(partida, pueblo)) {
+      this.game.events.emit('guardar-partida');
+      vista.estreno();
+    }
     const dialogo = ({ clave, alTerminar, npc }: EventoDialogo) => {
       const lineas = DIALOGOS[clave];
       if (lineas) vista.mostrar(lineas, alTerminar, npc);

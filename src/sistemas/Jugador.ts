@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import type { Punto } from '../data/islas';
 import { oirPuerto } from '../puerto/sebo/cabos';
 import { salidaAudio } from './Musica';
+import { atuendo } from './Viajero';
+import { vestirMapa } from './ropaMapa';
 
 export const VELOCIDAD = 120;
 
@@ -34,6 +36,7 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     puedeEstar?: (x: number, y: number) => boolean,
   ) {
     super(escena, x, y, 'viajero', 0);
+    vestirMapa(escena.textures, atuendo(escena.registry.get('partida')));
     escena.add.existing(this);
     escena.physics.add.existing(this);
     this.setOrigin(0.5, 1);

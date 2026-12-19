@@ -109,6 +109,11 @@ Los diálogos salen en un bocadillo sobre quien habla. Cada lugar muestra su
 municipio y su isla. Al caminar se apartan el diario y los controles secundarios.
 El menú del paseo permite ajustar la música y el volumen general o silenciar el juego.
 
+En **Menú → Mi viajero** puedes girar el personaje, probar cinco colores de
+camisa y guardar tu aspecto. Al conocer dos lugares distintos ganas unas gafas
+de sol y al llegar al tercero, un sombrero de palma. Las visitas de la portada
+solo cuentan cuando entras a pasear.
+
 ## Desarrollo
 
 ```bash

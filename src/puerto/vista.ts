@@ -89,6 +89,9 @@ import { abrirLance } from './tramo/lance';
 import { crearRetratosDialogo } from './retratosDialogo';
 import { crearCuaderno, nombreObjeto } from './cuaderno';
 import { menuPaseo, type AjustesPaseo } from './menuPaseo';
+import { prepararRopa } from './ropa';
+import { atuendo, PREMIOS } from '../sistemas/Viajero';
+import { VIAJERO } from '../data/dialogos';
 import { entregas, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { abrirOficio } from './oficios';
 import { crearMedidor } from './rendimiento';
@@ -364,6 +367,8 @@ export async function abrirPuerto(
   escena.add(jugador);
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
   jugador.visible = !escaparate;
+  const vestir = datosPartida && prepararRopa(jugador);
+  if (datosPartida) vestir?.(atuendo(datosPartida.partida));
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
   const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || jameos || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
@@ -2524,6 +2529,16 @@ export async function abrirPuerto(
         case 'menu':
           abrirMenu();
           break;
+        case 'viajero':
+          if (datosPartida && vestir) {
+            const { partida, guardar } = datosPartida;
+            iniciar(() => import('./vestidor'), ({ abrirVestidor }) => abrirVestidor(root, partida, () => {
+              vestir(atuendo(partida));
+              sol.shadow.needsUpdate = true;
+              guardar();
+            }));
+          }
+          break;
         case 'misi':
           visitar(indiceGato);
           break;
@@ -3459,6 +3474,19 @@ export async function abrirPuerto(
   }
   animacion = requestAnimationFrame(frame);
   return {
+    estreno() {
+      if (!datosPartida) return;
+      const n = datosPartida.partida.visitas?.length;
+      const premio = n === PREMIOS.gafas ? VIAJERO.gafas : n === PREMIOS.sombrero ? VIAJERO.sombrero : undefined;
+      if (!premio && n !== 1) return;
+      if (premio) datosPartida.sonido(true);
+      const aviso = document.createElement('div');
+      aviso.className = 'premio-paseo';
+      aviso.setAttribute('role', 'status');
+      aviso.textContent = premio ? VIAJERO.estreno(premio) : VIAJERO.aviso;
+      root.append(aviso);
+      window.setTimeout(() => aviso.remove(), 4900);
+    },
     mostrar(lineas: string[], alTerminar?: () => void, npc?: string) {
       // La recompensa llega dentro de contar(). Conservar el rincón y
       // pasar primero la nota del cole, antes de abrir la cúpula.
@@ -3479,7 +3507,7 @@ export async function abrirPuerto(
           else if (vecino && pastor.visible && pos.distanceTo(pastor.position) < 3) hablante = pastor.position.clone();
           else hablante = puntoSitio?.(npc);
         }
-        retratos = crearRetratosDialogo(npc, quienHabla);
+        retratos = crearRetratosDialogo(npc, quienHabla, datosPartida?.partida.atuendo);
         (hablante ? textoBocadillo : parrafo).before(retratos);
       } else quienHabla = casaActual?.nombre ?? barrio.nombre;
       dialogo = [...lineas];

@@ -196,6 +196,16 @@ export const PUERTO = {
   escena: 'Puerto de Mogán en tres dimensiones', salir: 'Volver al mapa',
 };
 
+export const VIAJERO = {
+  titulo: 'Mi viajero', guardar: 'Guardar', volver: 'Volver', girar: 'Girar', camisa: 'Camisa',
+  colores: { mar: 'Azul mar', coral: 'Coral', pino: 'Verde pino', retama: 'Amarillo', violeta: 'Violeta' },
+  complementos: 'Complementos', gafas: 'Gafas de sol', sombrero: 'Sombrero de palma',
+  descubre: (n: number) => `Descubre ${n} lugares`,
+  viajes: (n: number, total: number) => `${n} de ${total} lugares descubiertos`,
+  estreno: (premio: string) => `¡${premio}! Ya puedes elegir este premio en Menú → Mi viajero.`,
+  aviso: 'Elige el color de tu camisa en Menú → Mi viajero.',
+};
+
 export const PASEO = {
   lugares: 'Lugares del pueblo', entrar: 'Entrar en', dentro: 'Interior',
   puerta: 'Volver a la calle', muelle:'Embarcadero', camino:'Camino de la costa',

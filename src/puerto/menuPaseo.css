@@ -35,6 +35,26 @@
 .puerto.andando footer article { display: none; }
 .puerto.andando .camara { margin-left: auto; }
 .puerto.andando::after { opacity: 0.45; }
+.premio-paseo {
+  position: absolute;
+  top: max(84px, 12dvh);
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: min(91vw, 22em);
+  padding: 10px 16px;
+  border: 1px solid #ffc874;
+  border-radius: 12px;
+  background: #10373df2;
+  color: #ffe4a8;
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+}
+.puerto:is(.andando, .leyendo) .premio-paseo { display: none; }
+@media (max-width: 860px) {
+  .premio-paseo { top: max(168px, 26dvh); font-size: 13px; }
+}
 
 .menu-paseo {
   box-sizing: border-box;

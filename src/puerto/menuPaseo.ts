@@ -1,4 +1,4 @@
-import { PUERTO as t, PORTADA, LUGARES, CUADERNO } from '../data/dialogos';
+import { PUERTO as t, PORTADA, LUGARES, CUADERNO, VIAJERO } from '../data/dialogos';
 import { AjustesStore } from '../sistemas/Ajustes';
 import './menuPaseo.css';
 
@@ -18,6 +18,7 @@ export function menuPaseo(audio?: AjustesPaseo) {
     </div>
     <div class="opciones-paseo">
       <button data-accion="lugares">${LUGARES.boton}</button>
+      <button data-accion="viajero">${VIAJERO.titulo}</button>
       <button data-accion="inventario">${CUADERNO.inventario}</button>
       <button data-accion="misiones">${CUADERNO.misiones}</button>
       <button data-accion="luz" aria-label="${t.luz}"></button>

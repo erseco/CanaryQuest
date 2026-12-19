@@ -1,4 +1,5 @@
 import './retratosDialogo.css';
+import { CAMISAS, type Atuendo } from '../sistemas/Viajero';
 
 const TAMANO = 36;
 const CONTORNO = '#352b35';
@@ -312,12 +313,18 @@ function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string, id = '')
   return figura;
 }
 
-export function crearRetratosDialogo(id: string, nombre: string): HTMLElement {
+export function crearRetratosDialogo(id: string, nombre: string, estilo?: Atuendo): HTMLElement {
   const retratos = document.createElement('div');
   retratos.className = 'retratos-dialogo';
   const perfil = Object.hasOwn(PERFILES, id) ? PERFILES[id] : PERFILES.vecino;
+  const viajero = { ...PERFILES.viajero };
+  if (estilo) {
+    viajero.ropa = [CAMISAS[estilo.camisa], CAMISAS[estilo.camisa]];
+    if (estilo.gafas) viajero.detalle = 'gafas';
+    if (estilo.sombrero) viajero.tocado = 'sombrero';
+  }
   retratos.append(
-    crearRetrato(PERFILES.viajero, 'Viajero', 'Retrato del viajero'),
+    crearRetrato(viajero, 'Viajero', 'Retrato del viajero'),
     crearRetrato(perfil, nombre, `Retrato de ${nombre}`, id),
   );
   return retratos;
