@@ -19,6 +19,7 @@ import { cargarJuego, type Diorama } from './cargarJuego';
 import './diorama.css';
 import { CUADERNO_ORILLA } from '../sistemas/Bajamar';
 import { PIEZAS, POSTAL, type PiezaNaval } from '../sistemas/Postal';
+import { MARCAPAGINAS } from '../sistemas/Libro';
 import { CAMELLO } from '../sistemas/Hilera';
 import { FAROL } from '../sistemas/Linterna';
 import { RELOJ } from '../sistemas/Reloj';
@@ -44,7 +45,7 @@ import {
   transitable,
   type PuntoPuerto,
 } from './paseo';
-import { CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -148,7 +149,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla);
@@ -543,6 +544,7 @@ export async function abrirPuerto(
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
   const irAMaquinas = root.querySelector<HTMLButtonElement>('[data-accion="correo"]')!;
   let juntoAPilas: Rincon['colada'];
+  const leer = root.querySelector<HTMLButtonElement>('[data-accion="libro"]')!;
   const hilera = root.querySelector<HTMLButtonElement>('[data-accion="hilera"]')!;
   const linterna = root.querySelector<HTMLButtonElement>('[data-accion="linterna"]')!;
   const reloj = root.querySelector<HTMLButtonElement>('[data-accion="reloj"]')!;
@@ -609,6 +611,32 @@ export async function abrirPuerto(
       sol.target.position.x = x;
       sol.shadow.needsUpdate = true;
     }
+  }
+  const conMarca = () => !!datosPartida?.partida.inventario.includes(MARCAPAGINAS);
+  function leerLibro() {
+    if (!datosPartida || trabajo?.open || leer.hidden || !dialogo.length) return;
+    if (detalle?.tema === 'serin') {
+      cerrarDialogo();
+      visitar(lugares.findIndex(l => l.nombre === PINAR.libros.nombre));
+      return;
+    }
+    if (detalle?.tema !== 'publiteca') return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    giroRincon = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    leer.focus({ preventScroll: true });
+    iniciar(() => import('./libro/juego'), ({ abrirLibro }) => abrirLibro(root, partida.lectura, conMarca(), (hoja) => {
+      if (hoja) partida.lectura = hoja;
+      else {
+        delete partida.lectura;
+        if (!conMarca()) partida.inventario.push(MARCAPAGINAS);
+      }
+      guardar();
+      refrescar();
+    }, sonido, salidaSilbo));
   }
   const conCamello = () => !!datosPartida?.partida.inventario.includes(CAMELLO);
   function jugarHilera() {
@@ -1168,6 +1196,7 @@ export async function abrirPuerto(
     if (indice >= 0) for (const m of superficies) aRincon.set(m, indice);
   }
   const relieves = [...aRincon.keys()];
+  const casetas = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === PINAR.libros.nombre);
   const sillares = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === TORREROS.arucas.nombre);
   const lenteFaro = relieves.find(o => o.userData.linterna);
   const esferaReloj = relieves.find(o => o.userData.esferaReloj);
@@ -1214,6 +1243,13 @@ export async function abrirPuerto(
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
+    const alLibro = detalle?.tema === 'serin' && dialogo.length === 1;
+    leer.hidden = (!alLibro && detalle?.tema !== 'publiteca') || !datosPartida || !dialogo.length;
+    if (!leer.hidden) {
+      leer.textContent = alLibro ? LIBRO.caseta : conMarca() ? LIBRO.releer
+        : datosPartida?.partida.lectura ? LIBRO.continuar : LIBRO.jugar;
+      leer.title = alLibro ? PINAR.libros.nombre : LIBRO.titulo;
+    }
     hilera.hidden = !orchilla || quienHabla !== TORREROS.arucas.nombre || !datosPartida || !dialogo.length;
     if (!hilera.hidden) hilera.textContent = conCamello() ? CANTERIA.otra
       : datosPartida?.partida.hilera ? CANTERIA.continuar : CANTERIA.jugar;
@@ -1408,6 +1444,9 @@ export async function abrirPuerto(
         case 'correo':
           jugarCorreo();
           break;
+        case 'libro':
+          leerLibro();
+          break;
         case 'hilera':
           jugarHilera();
           break;
@@ -1557,6 +1596,7 @@ export async function abrirPuerto(
       camara,
     );
     if (dialogo.length) {
+      if (!leer.hidden && ray.intersectObjects(casetas, false).length) return { gesto: 'usar', hacer: leerLibro };
       if (!hilera.hidden && ray.intersectObjects(sillares, false).length) return { gesto: 'usar', hacer: jugarHilera };
       if (!linterna.hidden && lenteFaro && ray.intersectObject(lenteFaro, false).length)
         return { gesto: 'usar', hacer: jugarLinterna };
@@ -1687,6 +1727,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyT' && !irAMaquinas.hidden) {
         e.preventDefault();
         jugarCorreo();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyB' && !leer.hidden) {
+        e.preventDefault();
+        leerLibro();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !hilera.hidden) {

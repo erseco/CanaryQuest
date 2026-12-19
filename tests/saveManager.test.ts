@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { RELOJ } from '../src/sistemas/Reloj';
+import { MARCAPAGINAS, comienzo } from '../src/sistemas/Libro';
 import { CAMELLO } from '../src/sistemas/Hilera';
 import { FAROL } from '../src/sistemas/Linterna';
 import { LAMINA, PARADAS } from '../src/sistemas/TuboGuinea';
@@ -378,5 +379,22 @@ it('conserva solo paradas intermedias de la hilera y retira el progreso al obten
   p.inventario.push(CAMELLO);
   SaveManager.guardar(p);
   delete p.hilera;
+  expect(SaveManager.cargar()).toEqual(p);
+});
+
+
+it('retoma el libro y descarta combinaciones imposibles o una lectura ya premiada', () => {
+  const p = SaveManager.nueva();
+  p.lectura = { ...comienzo(0), lugar: 4, pluma: true };
+  SaveManager.guardar(p);
+  expect(SaveManager.cargar()).toEqual(p);
+  for (const lectura of [{ ...comienzo(), lugar: 4 }, { ...comienzo(), vueltas: 2 },
+    { ...comienzo(), lugar: 3, pluma: true }, { ...comienzo(), pagina: 20 }]) {
+    SaveManager.guardar({ ...p, lectura });
+    expect(SaveManager.cargar()?.lectura).toBeUndefined();
+  }
+  p.inventario.push(MARCAPAGINAS);
+  SaveManager.guardar(p);
+  delete p.lectura;
   expect(SaveManager.cargar()).toEqual(p);
 });

@@ -1356,3 +1356,9 @@ El [Gobierno de Canarias](https://www.gobiernodecanarias.org/medioambiente/desca
 describe la envergadura y los colores. Figuras, vuelo y trino sintetizado
 son creaciones propias (GPL-3.0). La frase de ocho sílabas es una
 interpretación musical de juego.
+
+
+El libro desplegable de la [Publiteca del Mentidero](https://www.aytoelpinar.org/index.php/noticias/317-el-pinar-amplia-la-publiteca-del-mentidero)
+es una ficción inspirada en las casetas de intercambio. El texto, los
+mecanismos, las fachadas recortadas, el papel, la madera, las plumas y
+el marcapáginas son originales de CanaryQuest (GPL-3.0).

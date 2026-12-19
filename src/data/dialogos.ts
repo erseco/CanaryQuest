@@ -677,6 +677,7 @@ export const CUADERNO = {
     'campana-del-correillo': 'Recuerdo de la maqueta de La Punta. El puente enviaba una orden por el telégrafo. Desde máquinas, otra aguja confirmaba que la habían recibido.',
     'postal-de-puntagrande': 'La postal del hotel de Las Puntas tiene los sellos de Arturo, la brújula y el telégrafo. En la colección naval puedes volver a mirar las tres piezas.',
     'camion-de-lata': 'Celia aprovechó una lata de sardinas para construirlo. Por San Juan, en El Tamaduste, el ruido de la bocina lo hacían los propios niños. Vuelve a su casa para jugar.',
+    'marcapaginas-del-serin': 'Un recorte de cartulina con tres plumas doradas. El libro se queda en El Mentidero para quien venga detrás.',
     'camello-de-madera': 'En Canarias llamamos camello al dromedario. Esta talla recuerda a los que llevaron la piedra de Arucas hasta la torre. Tienen una sola joroba.',
     'farol-de-orchilla': 'Una miniatura de la luz de Orchilla. Los cuatro paneles de la óptica reparten la vuelta en cuatro partes iguales. Cuenta cinco segundos entre dos destellos.',
     'reloj-de-los-vencejos': 'Un reloj de bolsillo de la villa. El pequeño vencejo de latón da las horas en el juguete. La esfera de la torre de La Concepción se conservó a petición de los vecinos.',
@@ -704,6 +705,7 @@ export const CUADERNO = {
     'postal-de-puntagrande': 'Postal de Puntagrande',
     'camion-de-lata': 'Camión de lata',
     'peine-de-colmo': 'Réplica de un peine de colmo',
+    'marcapaginas-del-serin': 'Marcapáginas del serín',
     'camello-de-madera': 'Camello de madera',
     'farol-de-orchilla': 'Farol de bolsillo',
     'reloj-de-los-vencejos': 'Reloj de los vencejos',
@@ -1621,7 +1623,7 @@ export const PINAR = {
   libros: {
     nombre: 'Publiteca',
     texto: '¡Una biblioteca al aire libre! Los vecinos llenan estas casetas con libros que pasan de mano en mano.',
-    reverso: 'Algunos conservan el nombre de quien los leyó. En la primera página de este hay dibujado un campanario.',
+    reverso: 'Algunos conservan el nombre de quien los leyó. Este se llama «El libro de las cuestas». ¡Mira cómo se levanta la plaza al abrirlo!',
   },
   calle: {
     nombre: 'Calle La Paz',
@@ -1650,4 +1652,40 @@ export const PINAR = {
   },
   mentidero: 'El Mentidero', rotulo: 'CHACHI', cartel: 'PUBLITECA',
   informacion: 'i', guagua: 'GUAGUA', laPaz: 'Calle La Paz', geologia: 'Geología',
+};
+
+
+export const LIBRO = {
+  titulo: 'El libro de las cuestas',
+  jugar: 'Abrir el libro', continuar: 'Seguir leyendo', releer: 'Volver a jugar',
+  caseta: 'Ir a la Publiteca', objeto: 'Marcapáginas del serín',
+  sitios: ['El banco de la guagua','Calle La Paz','Bajo el campanario'],
+  hoja: (n: number) => `Hoja ${n} de 3`,
+  convite: [
+    'Toca la pluma y llévasela al serín. El sol abre un puente y recoge otro.',
+    'Dos soles, una sola rueda. Mira qué pasos se abren al girarla.',
+    'Cruza el arco con la última pluma. Las lunas se mueven juntas, igual que los soles.',
+  ],
+  versos: [
+    '«Me senté a esperar la guagua. El canario ya estaba en el banco».',
+    '«Bajé la calle contando ventanas. Al asomar la torre ya había perdido la cuenta».',
+    '«Pasé bajo el arco y oí cantar al mismo pájaro». El marcapáginas es tuyo.',
+  ],
+  faltaPluma: 'Al serín le falta una pluma. Busca la que flota sobre el papel.',
+  premio: 'La pluma viaja contigo. Llévasela al serín.',
+  correcto: 'Ya tienes el marcapáginas. El libro se queda aquí para el siguiente lector.',
+  cerrado: 'Ese pliegue está levantado. Gira la rueda con el mismo dibujo.',
+  acera: 'Sigue las tiras de papel. Puedes tocar el lugar adonde quieras ir.',
+  andar: 'Toca un camino o muévete con las flechas.',
+  sol: 'Girar el sol', luna: 'Girar la luna',
+  aqui: (luna: boolean) => `Estás sobre ${luna ? 'la luna' : 'el sol'}. Toca de nuevo la rueda para mover sus puentes.`,
+  abrir: (luna: boolean) => `Sigue los puentes ${luna ? 'de la luna' : 'del sol'} que han quedado tendidos.`,
+  pasos: ['a la derecha', 'a la izquierda', 'hacia abajo', 'hacia arriba'],
+  paso: (dir: string) => `Ve ${dir} por las huellas. Pulsa «Seguir» si quieres que camine hasta la marca.`,
+  giro: (luna: boolean) => `Gira ${luna ? 'la luna' : 'el sol'} aquí. Mira cómo cambia el camino.`,
+  guia: 'Flechas para andar · E para girar o pasar hoja · H para una pista',
+  pasar: 'Pasar hoja', salir: 'Salir', reiniciar: 'Reiniciar la hoja', flecha: '↶',
+  ayuda: 'Pista', seguir: 'Seguir', repetir: 'Otra lectura', volver: 'Dejar el libro',
+  teatro: 'El Pinar', firma: 'Publiteca · El Pinar',
+  voltear: 'Dar la vuelta al marcapáginas', verPlumas: 'Ver las tres plumas',
 };

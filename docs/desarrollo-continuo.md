@@ -191,6 +191,17 @@
   Toca uno de los dos serines o elige «Serín canario». Tras el trino, pasa
   a la segunda página para seguirlo hasta la Publiteca. Si el viajero
   ocupa la acera, el segundo pájaro se queda en el tejadillo.
+- **El libro de las cuestas**. En la Publiteca aparecen la parada de
+  la guagua, La Paz y la torre como recortes de papel. Un toque elige
+  destino. Al girar un sol o una luna cambian todos los pasos de ese signo.
+  «Pista» indica una acción y «Seguir» la ejecuta. Hay salida desde los
+  116 estados que admite el guardado. Al entregar cada pluma, el juego
+  guarda la hoja siguiente o entrega el marcapáginas. Se puede girar en
+  el inventario.
+  En simulación se probó el paseo desde el serín y desde la caseta,
+  la salida a medio giro, el cambio de página, la repetición sin duplicar
+  el recuerdo y 234 toques para resolver el libro en seis partidas.
+  Los puentes más largos se pliegan en dos para dejar la rueda a la vista.
 
 ## Navegación, costa y comprobaciones
 
@@ -271,6 +282,6 @@
 
 ## Prioridades
 
-- Dar vida a la Publiteca y al Casino. Revisar la pisada en el paseo libre.
+- Abrir el Casino. Revisar la pisada en el paseo libre.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

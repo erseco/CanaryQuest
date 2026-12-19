@@ -2,6 +2,7 @@ import { casilla } from './almacen';
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
 import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
+import { lecturaValida, MARCAPAGINAS, type Lectura } from './Libro';
 import { CAMELLO, paradaValida } from './Hilera';
 import { FAROL, farolValido, type Farol } from './Linterna';
 import { galeriasGuardadas, LAMINA, PARADAS } from './TuboGuinea';
@@ -60,6 +61,8 @@ export interface Partida {
   /** Posiciones de las lentes o próxima bocana de la maqueta de Orchilla. */
   linterna?: Farol;
   hilera?: number;
+  /** Lugar de la pieza y puentes abiertos en el libro de la Publiteca. */
+  lectura?: Lectura;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -111,6 +114,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.lectura !== undefined) {
+        const lectura = !dato.inventario.includes(MARCAPAGINAS) && lecturaValida(dato.lectura);
+        if (lectura) dato.lectura = lectura;
+        else delete dato.lectura;
       }
       if (dato.hilera !== undefined && (dato.inventario.includes(CAMELLO) || !paradaValida(dato.hilera)))
         delete dato.hilera;

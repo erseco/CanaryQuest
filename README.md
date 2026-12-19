@@ -72,6 +72,13 @@ de guagua de la plaza del Mentidero. Baja por La Paz o por El Chamorro,
 cruza el arco del campanario y sube por San Antón hasta el mirador de
 Taibique. Hay carretera de ida y vuelta a La Restinga.
 
+**El libro de las cuestas** se abre en la Publiteca. Toca una loseta
+para caminar hasta ella y vuelve a tocar la rueda que pisas para girarla.
+Recoge una pluma en cada hoja y llévasela al serín. También puedes usar
+las flechas, **E** para girar o pasar hoja y **H** para ver una pista.
+Con **Esc** vuelves a la plaza. Si dejas el libro a medias, te espera
+en la última loseta que pisaste.
+
 Los puertos de Agaete, Santa Cruz,
 Los Cristianos, San Sebastián, Playa Blanca, Corralejo y Puerto del Rosario
 enlazan con el ferry (Fred. Olsen o Baleària, según la línea real).
