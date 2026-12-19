@@ -56,6 +56,8 @@ export interface Partida {
   mapaTeide?: 1 | 2;
   /** Sin valor hasta encontrar a Chispa. Con false descansa en casa. */
   chispa?: boolean;
+  /** Cara de la chapa elegida al probarla en el collar de Chispa. */
+  chapa?: 'sol' | 'luna';
   escala?: string;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;

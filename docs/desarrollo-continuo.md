@@ -45,6 +45,12 @@
   losas firmes y una sola chapa. La simulación comprobó 13.292 posiciones
   y turnos, nueve configuraciones táctiles, la recarga y la repetición.
   Las pruebas incluyen el toque justo detrás de un perro sobre un pedestal.
+- **Chispa**. Encuéntralo en la playa de Mogán. En Menú → Mi viajero
+  prueba las dos caras de la chapa que dejan los perros de Santa Ana.
+  «Sin chapa» recupera el collar azul. Se probaron el descanso y la
+  recarga con el disfraz, las doce paradas del paseo a La Maceta y los
+  nueve fotogramas del mapa de El Hierro. Revisa la peana al girar y
+  el desplazamiento del vestidor en una pantalla pequeña.
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
@@ -622,6 +628,6 @@
 
 ## Prioridades
 
-- Dar uso a la chapa de Santa Ana y llevar el paseo a los balcones de Teror.
+- Separar a Chispa del viajero en los giros y llevar el paseo a los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

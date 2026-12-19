@@ -1,6 +1,7 @@
 import { PUEBLOS, type Pueblo } from '../data/pueblos';
 import type { Partida } from './SaveManager';
 import { TEIDE_ID } from './AgujaTeide';
+import { aspectoCan } from './Chispa';
 import { SOL } from './Galerias';
 
 export const CAMISAS = {
@@ -50,6 +51,7 @@ export function recuperarViajero(p: Partida) {
   else delete p.selladas;
   if (p.postal !== undefined && p.postal !== 'mapa' && !p.visitas?.includes(p.postal)) delete p.postal;
   if (typeof p.chispa !== 'boolean' || !p.visitas?.includes('mogan')) delete p.chispa;
+  if (aspectoCan(p) === 'playa') delete p.chapa;
   // Las partidas anteriores ya podían estar dentro del Teide o haber avanzado en sus galerías.
   const m = p.misiones[TEIDE_ID];
   if (p.pueblo === 'teide' || p.visitas?.includes('teide') || p.disco || p.inventario.includes(SOL)

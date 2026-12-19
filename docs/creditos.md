@@ -1919,3 +1919,7 @@ La ronda de los canes es un sueño inventado para el juego. Lumbre,
 Sombra, sus movimientos, los cuatro patios de juguete y la chapa son
 diseños propios. Las acequias y los mecanismos son ficticios. El sonido
 se sintetiza a partir de ondas y ruido, sin grabaciones externas.
+
+Las variantes de Chispa en los paseos y los mapas reutilizan las figuras
+y la postura de reposo propias del juego. Los ocho fotogramas de trote
+por aspecto, el pañuelo y la cola se dibujan en el lienzo de Phaser.
