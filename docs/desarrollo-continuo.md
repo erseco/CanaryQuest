@@ -9,6 +9,12 @@
   a Agaete. Lidia enseña a lanzar y controlar la tensión del sedal, también
   por turnos. El catalejo se entrega una sola vez. Las gaviotas se posan en
   los norayes y levantan el vuelo al acercarse el viajero.
+- **Triana y Vegueta**. Desde Munguía, toca los números 76 a 82, la
+  sombrerería, la rosa y el teatro. Al avanzar cambia el encuadre. El
+  cartel de Vegueta lleva a Obispo Codina y permite volver. Cuatro vecinos
+  se apartan. Gira junto a la esquina del 76 y ante las palmeras de Stagno
+  para comprobar la cámara. Con el gestor sin audio las recompensas siguen
+  completándose, incluidas las fotos de Salmor.
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
@@ -586,6 +592,6 @@
 
 ## Prioridades
 
-- Retomar las calles comerciales de Triana y los balcones de Teror.
+- Ampliar el extremo de San Telmo, la vida de Vegueta y los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

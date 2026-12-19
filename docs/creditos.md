@@ -1843,3 +1843,21 @@ el [petrel de Bulwer](https://seo.org/ave/petrel-de-bulwer/) y el
 [paíño europeo](https://seo.org/ave/paino-europeo/). La secuencia de
 avistamientos es ficticia y se ralentiza para facilitar el seguimiento.
 Solo se guardan instantes de la animación. El juego no accede a la cámara.
+
+#### Calle Mayor de Triana y plaza de Stagno
+
+Maqueta, comercios, letras, cielo, pavimento, movimientos y código originales de
+CanaryQuest (GPL-3.0). La [guía de modernismo de Las Palmas](https://lpavisit.com/wp-content/uploads/2025/12/8_Guia-Nestor-modernismo_compressed.pdf)
+describe los números 76 a 82, el balcón de esquina, los mocárabes,
+los pináculos y los huecos bulbosos. El trazado toma como referencias la
+[calle Mayor](https://lpavisit.com/atractivo/calle-triana/), la
+[rosa de terrazo](https://www.sagulpa.com/img/rutas-bicicleta/20/20.pdf#page=11)
+y la [ubicación del teatro](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Teatro_P%C3%A9rez_Gald%C3%B3s).
+Para las tres alturas del Pérez Galdós y el frente de la plaza se consultaron
+la [Fundación](https://auditorioteatrolaspalmasgc.es/arquitectura/2),
+el [catálogo municipal](https://sit.laspalmasgc.es/pgo_2012/firmado/modificaciones/PLANEA_DESARROLLO/PEP_VT/VOL%203_CATALOGO/VT_Catalogo_Vol_II.pdf#page=63)
+y una [vista desde Stagno](https://www.matkaopas.org/laspalmas/perez-galdos-teatteri/).
+
+Se acortan las manzanas y se ensancha el paso al teatro. El mobiliario,
+los colores, el dibujo de la rosa, los comercios y los vecinos son interpretaciones.
+La maqueta se dibuja en el juego sin incluir las imágenes de las fuentes.
