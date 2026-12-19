@@ -55,6 +55,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
+import { destinoHilario, enElMirador } from './sitios/timanfaya-plano';
 import { destinoJameos, MISION as AGUA, REFLEJO } from './sitios/jameos-plano';
 import { siguientePez } from './sitios/sebo-plano';
 import { proximoJulan } from './sitios/julan-plano';
@@ -66,7 +67,7 @@ import {
 import { ID_APAREJOS, AMARRE, CESTOS, alAgua as alAguaFelo, cestosABordo, origenCesto, recuperarBarquilla } from '../sistemas/Barquilla';
 import { PIEZAS_CARMEN, rutaCarmen } from './sebo/carmen-plano';
 import { FICHA as DIBUJO_NIRA } from '../sistemas/Grietas';
-import { SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -134,11 +135,12 @@ export async function abrirPuerto(
   const litoral = pueblo === 'frontera';
   const guinea = pueblo === 'guinea';
   const villa = pueblo === 'valverde', pinar = pueblo === 'el-pinar';
+  const hilario = pueblo === 'timanfaya';
   const jameos = pueblo === 'jameos';
   const sebo = pueblo === 'caleta-de-sebo';
   const julan = pueblo === 'el-julan';
   const medianias = villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  const apertura = jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  const apertura = hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -150,6 +152,7 @@ export async function abrirPuerto(
     : orchilla ? async () => (await import('./sitios/orchilla-costa')).horizonteOrchilla()
     : pueblo === 'betancuria' ? async () => (await import('./sitios/cielo-betancuria')).cieloBetancuria()
     : roque ? async () => (await import('./sitios/cielo-roque')).cieloRoque()
+    : hilario ? async () => (await import('./timanfaya/relieve')).cieloDeFuego()
     : jameos ? async () => (await import('./sitios/jameos')).cieloMalpais()
     : sebo ? async () => (await import('./sebo/risco')).panoramaChinijo()
     : julan ? async () => (await import('./sitios/julan-horizonte')).horizonteJulan()
@@ -264,8 +267,13 @@ export async function abrirPuerto(
     horizonte.position.y = -18.18;
     horizonte.scale.set(2.58, 3.64, 2.58);
   }
+  if (hilario) {
+    // Dejar sitio para los conos tridimensionales entre el islote y la calima.
+    horizonte.position.y = -4.861;
+    horizonte.scale.set(2.773, 3.424, 2.773);
+  }
   // En El Golfo se camina más allá del radio del cielo en los dos sentidos.
-  const fondo = sebo || jameos || litoral || orchilla || guinea || medianias || roque ? new T.Group() : exterior;
+  const fondo = hilario || sebo || jameos || litoral || orchilla || guinea || medianias || roque ? new T.Group() : exterior;
   if (fondo !== exterior) exterior.add(fondo);
   fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
@@ -501,8 +509,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -855,9 +863,10 @@ export async function abrirPuerto(
   }
   const andarHastaParada = root.querySelector<HTMLButtonElement>('[data-accion="julan"]')!;
   const siguienteJameo = () => destinoJameos(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
+  const proximaParada = () => destinoHilario(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
   function seguirRecorrido() {
-    if ((!julan && !sebo && !jameos) || andarHastaParada.hidden || trabajo?.open) return;
-    const siguiente = jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
+    if ((!julan && !sebo && !jameos && !hilario) || andarHastaParada.hidden || trabajo?.open) return;
+    const siguiente = hilario ? proximaParada() : jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
     if (dialogo.length) cerrarDialogo();
     if (dialogo.length) return; // Al entregar el cuaderno queda por leer la despedida.
     accion.focus({ preventScroll: true });
@@ -1753,6 +1762,11 @@ export async function abrirPuerto(
       vistaAnterior = { angulo, distancia };
       // El ave mueve el encuadre durante el vuelo. Conservar el punto del mapa.
       detalle = { ...r.detalle };
+      if (detalle.motivo === 'mirador') {
+        detalle.reflejo = enElMirador(datosPartida?.partida.misiones[AGUA]);
+        if (detalle.reflejo === 'entrega') dialogo = [HILARIO.abrir, HILARIO.destello];
+        else if (detalle.reflejo) dialogo[1] = HILARIO.recuerdo;
+      }
       if (detalle.tema === 'cernicalo') detalle.vuelo = { lento: false, pausa: false, pose: 0 };
       jugador.visible = false;
       sol.shadow.needsUpdate = true;
@@ -1943,7 +1957,7 @@ export async function abrirPuerto(
     recoger.hidden = !conMesa() || !!dialogo.length;
     recoger.setAttribute('aria-disabled', String(enGeologia() && pesando));
     construir.hidden = !enGeologia() || !!dialogo.length;
-    andarHastaParada.hidden = jameos ? !!dialogo.length && !detalle
+    andarHastaParada.hidden = hilario || jameos ? !!dialogo.length && !detalle
       : (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
     verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
     const observando = detalle?.vuelo;
@@ -2004,6 +2018,11 @@ export async function abrirPuerto(
         : objetivo === 'chico' ? detalle ? JAMEOS.volver : JAMEOS.paseo
         : objetivo === 'lago' ? detalle ? JAMEOS.empezar : JAMEOS.ver
         : objetivo === 'cofre' ? JAMEOS.abrir : JAMEOS.seguir;
+    } else if (hilario) {
+      const motivo = proximaParada().detalle?.motivo;
+      andarHastaParada.textContent = motivo === 'mirador' ? HILARIO.alFrasco
+        : motivo === 'guagua' ? HILARIO.guiar : !detalle ? HILARIO.empezar
+        : motivo === 'vapor' ? HILARIO.volver : HILARIO.seguir;
     } else if (!andarHastaParada.hidden) {
       const paseo = sebo ? SEBO : JULAN;
       andarHastaParada.textContent = quienHabla === paseo.paradas[0].nombre ? paseo.empezar
@@ -2520,7 +2539,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
+      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || hilario || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(barquilla?.visible && !remar.hidden ? [barquilla] : []), ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
@@ -2553,7 +2572,7 @@ export async function abrirPuerto(
       return { gesto: 'andar', hacer: () => ir(punto) };
     // En el jable ya reciben el toque los azulejos y los relieves.
     // Conservar libre el paso entre la bicicleta y la playa.
-    let rincon = -1, minimo = sebo || jameos ? 0 : 1.3;
+    let rincon = -1, minimo = hilario || sebo || jameos ? 0 : 1.3;
     lugares.forEach((l, i) => {
       if ((l.gesto !== 'mirar' && l.nombre !== GOLFO.pescante) || !disponible(i)) return;
       const distancia = Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z);
@@ -2794,7 +2813,7 @@ export async function abrirPuerto(
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
-      : jameos ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
+      : hilario || jameos ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
       : plano.sitio === 'tamaduste' || orchilla || pinar || julan || sebo || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
@@ -3004,6 +3023,10 @@ export async function abrirPuerto(
     const nocturna = detalle?.tema === 'gran-telescopio' ? luz : 0;
     ambiente.intensity = 1.42 - luz * 1.05 + .364 * nocturna;
     sol.intensity = 2.45 - luz * 2.12 + .407 * nocturna;
+    if (hilario) {
+      ambiente.intensity += .532 - .268 * luz;
+      sol.intensity += .391 * (1 - luz);
+    }
     const nave = enCarmen();
     if (nave) {
       const tono = nave.encender(enMenu ? 0 : dt, tiempo, reducir);
@@ -3017,7 +3040,7 @@ export async function abrirPuerto(
     if (pueblo === 'garajonay' || julan) (escena.fog as T.Fog).color.lerp(brumaBosque, (1 - luz) * (julan ? .93 : .79));
     // El reflejo bajo la cámara ve por encima del cilindro. Prolongar el azul
     // del cielo a esa altura sin cambiar el tono cálido de la bruma lejana.
-    if (!casaActual && (roque || ((!plano.sinMar || guinea || medianias) && !cumbre))) cielo.copy(cenit).multiply(paisaje.color);
+    if (!casaActual && (roque || hilario || ((!plano.sinMar || guinea || medianias) && !cumbre))) cielo.copy(cenit).multiply(paisaje.color);
     aguaMaterial.uniforms.tiempo.value = reducir ? 0 : tiempo;
     aguaMaterial.uniforms.oscuridad.value = luz;
     if (detalle || enVitrina || talla >= 0) {
@@ -3054,7 +3077,7 @@ export async function abrirPuerto(
     } else {
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
     }
-    if (roque) fondo.position.copy(camara.position);
+    if (roque || hilario) fondo.position.copy(camara.position);
     if (guinea || medianias || sebo || jameos) {
       // El cielo se proyecta detrás del risco incluso al levantar la mirada.
       fondo.position.set(camara.position.x, 0, camara.position.z);
@@ -3075,7 +3098,9 @@ export async function abrirPuerto(
       && (!posicionSombra.equals(pos) || giroSombra !== jugador.rotation.y || pesoCaminar > 0.05);
     const gatoCambio = gato && !enMenu && tiempo - ultimaSombra > 0.1 &&
       (gato.enMarcha || gato.cerca || (!reducir && detalle?.tema === 'bizcocho'));
-    if (viajeroCambio || barcoCambio || lance || gatoCambio) {
+    const vaporCambio = hilario && !reducir && !enMenu && (!detalle || detalle.motivo === 'vapor' || detalle.motivo === 'guagua')
+      && tiempo - ultimaSombra >= .134;
+    if (viajeroCambio || barcoCambio || lance || gatoCambio || vaporCambio) {
       ultimaSombra = tiempo;
       oleajeQuieto = reducir;
       sol.shadow.needsUpdate = true;

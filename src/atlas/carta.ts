@@ -4,6 +4,7 @@ import geografia from '../data/geografia.json';
 import { CARTA } from '../data/dialogos';
 
 export const SITIOS = {
+  timanfaya: { isla: 'lanzarote', carta: proyectarLugar(geografia.lanzarote.timanfaya) },
   jameos: { isla: 'lanzarote', carta: proyectarLugar(geografia.lanzarote.jameos) },
   dunas:{isla:'gran-canaria',carta:proyectarLugar(geografia['gran-canaria'].dunas)},
   'la-restinga': { isla:'el-hierro', carta:proyectarLugar(geografia['el-hierro']['la-restinga']) },

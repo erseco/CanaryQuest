@@ -1696,3 +1696,24 @@ imaginaria. El viajero observa desde la orilla.
 - La [guía de RedPROMAR](https://redpromar.org/storage/documents/pPVldmO1t4Ss2ObWCZpVStBbAWpRFT9moWgV4Djt.pdf#page=10)
   menciona las diatomeas como parte de su dieta. La anatomía se basa
   también en la ficha de Centinela citada arriba.
+
+### Islote de Hilario, Tinajo
+
+Relieve y cielo de los conos, construcción circular, mesas y lámparas,
+horno, guagua, personaje, vapor, sonido sintetizado y el reflejo del
+frasco originales de CanaryQuest (GPL-3.0). La terraza, sus dos alturas y
+la vista de los cráteres son una interpretación de juego a escala reducida.
+Nira, la rosa de los vientos y el cambio de color pertenecen al cuento.
+
+- El [catálogo de Tinajo, ficha 62](https://tinajo.es/sites/default/files/documentos/fichas_catalogo_tinajo_julio_2003_comprimido.pdf#page=62)
+  y la [Fundación César Manrique](https://fcmanrique.org/fcm-obra/restaurante-el-diablo-timanfaya/?cpg=1)
+  documentan la cristalera, el mobiliario y la cúpula abierta del horno.
+- Los [Centros de Arte, Cultura y Turismo de Lanzarote](https://cactlanzarote.com/es/visita/montanas-del-fuego)
+  describen el horno, las demostraciones y el paisaje. El [Parque Nacional de Timanfaya](https://www.gobiernodecanarias.org/parquesnacionales/timanfaya/visita/rutas/ruta_los_volcanes/)
+  y la [guía del MITECO](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/timanfaya/guia-visitante/ruta-volcanes.html)
+  sitúan la salida en guagua y explican los dos tipos de colada.
+- Se contrastó la posición del [restaurante](https://mapcarta.com/es/N1210415033)
+  con la [ficha geológica del IGME](https://info.igme.es/ielig/documentacion/ic/ic1032/documentos/d-ic1032-01.pdf#page=1).
+  Se conserva la entrada de la isla. El sondeo de 150 m no obtuvo datos
+  de Catastro, Overpass ni IGN. No se incluyen fotografías, mapas ni
+  modelos externos.

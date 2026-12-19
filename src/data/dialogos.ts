@@ -280,6 +280,10 @@ export const RASTRO = {
 
 export const MASPALOMAS = {francia:'Av. de Francia · CITA',tirajana:'Av. de Tirajana · Dunas',pepe:'PEPE CHIRINGO',cita:'CITA',riu:'RIU PALACE'};
 export const VISITAS = {
+  timanfaya: {
+    nombre: 'Montañas del Fuego', zona: 'Tinajo · Lanzarote',
+    descripcion: 'Sube al Islote de Hilario, asómate al horno de El Diablo y mira cómo la tierra devuelve el agua en forma de vapor.',
+  },
   jameos: {
     nombre: 'Jameos del Agua', zona: 'Haría · Lanzarote',
     descripcion: 'Conoce a Nira en el Jameo Chico, busca los jameítos y sigue el reflejo del lago hasta el jardín.',
@@ -472,7 +476,7 @@ export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> 
       'Busca a Nira junto al lago en los Jameos del Agua.',
       'Asómate al lago bajo la abertura del techo.',
       'Abre el cofre de Nira en el Jameo Grande.',
-      'Lleva el reflejo a las Montañas del Fuego, en Timanfaya.',
+      'Lleva el reflejo al mirador de las Montañas del Fuego, en Timanfaya.',
     ],
     completada: 'El reflejo del lago se volvió rojo y recibiste el símbolo de Lanzarote.',
   },
@@ -2517,4 +2521,50 @@ export const SOMBRAS = {
   practica: '¡Llegaste! Prueba ahora con otro recorrido por las rocas.',
   parar: 'En pausa. Puedes salir y seguir desde la última diatomea.',
   atajos: 'Toca para ir · Flechas o WASD · E impulso · H pista · P pausa · R volver · Esc salir',
+};
+
+export const HILARIO = {
+  nombre: 'Montañas del Fuego',
+  diablo: 'El Diablo',
+  cartel: 'Timanfaya',
+  guagua: 'Ruta de los Volcanes',
+  empezar: 'T · Ver el vapor',
+  seguir: 'T · Siguiente parada',
+  alFrasco: 'T · Al mirador',
+  guiar: 'T · A la guagua',
+  volver: 'T · Volver al islote',
+  rastro: {
+    nombre: 'Timanfaya en píxeles',
+    texto: 'Este panel abre la excursión clásica en píxeles. Al volver, la guagua te espera en el Islote de Hilario.',
+  },
+  abrir: 'Sacas el frasco de Nira. A través del cristal se ven dos cielos. Uno está sobre las montañas. El otro, en el fondo del lago.',
+  destello: 'Giras el frasco hasta que la última franja de luz cae justo en la caldera. El reflejo cambia de color…',
+  recuerdo: 'Aún se enciende el reflejo de Nira cuando le da la luz de las Montañas del Fuego.',
+  paradas: [
+    {
+      nombre: 'La columna de vapor',
+      texto: '¡Atento al cubo! El personal del parque hace la demostración. Desde la barrera se ve el chorro entero.',
+      reverso: 'El calor que queda bajo el Islote de Hilario convierte el agua en vapor. ¡Mira cómo se lo lleva el viento!',
+    },
+    {
+      nombre: 'El horno del islote',
+      texto: 'El horno tiene un agujero arriba y otro abajo. ¿Ves cómo tiembla el aire sobre la parrilla?',
+      reverso: 'El calor del subsuelo asciende por el pozo. Basta para asar las verduras que se sirven en el restaurante.',
+    },
+    {
+      nombre: 'La cristalera de El Diablo',
+      texto: 'La pared del comedor sigue una curva. Desde cualquier mesa caben un montón de volcanes en la ventana.',
+      reverso: 'César Manrique y su equipo abrieron el edificio al paisaje. Fíjate en las lámparas. ¡Son sartenes!',
+    },
+    {
+      nombre: 'El mirador de los cráteres',
+      texto: 'Las laderas rojas se levantan sobre un mar de lava oscura. Hace siglos que se enfrió en la superficie.',
+      reverso: 'Al otro lado de Lanzarote, Nira recoge reflejos en los Jameos del Agua. ¿Cómo se vería uno desde aquí?',
+    },
+    {
+      nombre: 'La guagua de los volcanes',
+      texto: 'Desde el Islote de Hilario parte la Ruta de los Volcanes. La guagua nos lleva entre los conos sin pisar las coladas.',
+      reverso: 'Por la ventanilla verás lavas plegadas como cuerdas y otras negras y ásperas como un rallador.',
+    },
+  ],
 };

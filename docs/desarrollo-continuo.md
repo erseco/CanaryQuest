@@ -415,6 +415,14 @@
 
 - **A la sombra del lago**. Desde Jameos del Agua, pulsa J para llegar a los jameítos y otra vez para jugar. También puedes tocar la piedra del lago. Deja que el jameíto alcance las algas doradas y se resguarde en la grieta. Toca o arrastra por el fondo, o muévete con flechas o WASD. E da un impulso. La luz te devuelve al último bocado si te quedas bajo ella. «Sin prisas» deja las luces fijas. H traza un camino protegido y E lo recorre. P pausa, R vuelve al último bocado y Esc sale. Se guarda cada bocado y cada grieta. Al final de las tres, abre la lámina de Nira en la mochila para explorar su anatomía. Se puede volver a jugar.
 
+- **Timanfaya**. Desde el mapa de Lanzarote o Lugares, visita las
+  Montañas del Fuego. T lleva del vapor al horno, al comedor, al mirador
+  y a la guagua. También puedes tocar cada motivo. E cambia la vista
+  y Q y R la giran. Con el reflejo y el encargo de Nira, T lleva primero
+  al mirador. Avanza hasta ver el cambio de color y cierra el texto para
+  recibir el símbolo de Lanzarote. El panel del andén abre «Timanfaya
+  en píxeles». Los dos recorridos comparten el mismo encargo.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

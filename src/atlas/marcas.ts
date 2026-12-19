@@ -59,6 +59,13 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-3, -5, 6, 2, tinta);
     g.fillStyle(miel).fillTriangle(-9, -1, 0, 5, 9, -1);
     ola();
+  } else if (id === 'timanfaya') {
+    // Cono abierto y vapor a sotavento.
+    g.fillStyle(miel).fillTriangle(-11, 7, -3, -3, 5, 7);
+    g.fillStyle(0xd56333).fillTriangle(-3, 7, 3, -3, 11, 7);
+    trazo(-4, -2, 4, -2, papel);
+    trazo(-1, -6, 2, -8, agua);
+    trazo(2, -8, 6, -8, agua);
   } else if (id === 'jameos') {
     // Boca del tubo y reflejo del lucernario.
     trazo(-10, 2, -7, -5, papel, 3);

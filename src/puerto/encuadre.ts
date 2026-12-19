@@ -236,7 +236,7 @@ export function seguirPaseo(
   const techo = T.MathUtils.lerp(Math.min(2.2, radio * margen), Math.min(5.372, radio * .196), accesoGtc);
   // En las rampas el centro todavía sigue el paso anterior. Reservar
   // espacio para las botas cuando el viajero corre hacia la cámara.
-  const hueco = plano.sitio === 'jameos' ? T.MathUtils.clamp(
+  const hueco = plano.sitio === 'jameos' || plano.sitio === 'timanfaya' ? T.MathUtils.clamp(
     radio * .116 - techo - Math.max(0, centro.y - pos.y)
       - Math.max(0, lado * (pos.x - centro.x) + frente * (pos.z - centro.z)) * (inclinacion + .16),
     0, 2.396,
@@ -257,9 +257,8 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
-  if (punto.tema === 'jameos') {
-    // Mover el ojo en un arco dentro de la oquedad, también al usar Q/R.
-    // Aproximar con el objetivo para no atravesar el borde del sendero.
+  if (punto.tema === 'jameos' || punto.tema === 'hilario') {
+    // Mover el ojo dentro del arco libre de cada parada, también al usar Q/R.
     const ver = (radio: number, alto: number, giro: number, escala: number, vertical: number) => {
       const zoom = Math.min(escala, vertical * camara.aspect) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .79, 1.174);
       if (camara.zoom !== zoom) {
@@ -271,6 +270,28 @@ export function mirarDetalle(
     };
     const a = Math.sin(angulo);
     switch (punto.motivo) {
+      case 'vapor':
+        ver(8.012, 2.44, Math.PI - .753 * a, .79, .686);
+        break;
+      case 'horno': {
+        const verPozo = T.MathUtils.smoothstep(-a, -.1, .622);
+        ver(7.783 - 6.96 * verPozo, 1.877 + 4.042 * verPozo, a * .38, .684 + .373 * verPozo, .632 + .309 * verPozo);
+        break;
+      }
+      case 'cristalera': {
+        const mesa = T.MathUtils.smoothstep(-a, -.028, .578);
+        ver(14.55 - 6.518 * mesa, 3.623 - 3.32 * mesa, a * .626 + .078 * mesa, .624 + .383 * mesa, .608 + .296 * mesa);
+        break;
+      }
+      case 'mirador': {
+        const mirar = punto.reflejo ? T.MathUtils.smoothstep(a, -.176, .709) : 0;
+        ver(punto.reflejo ? 3.263 - 1.513 * mirar : 3.641, punto.reflejo ? .315 - .161 * mirar : .194,
+          1.708 + a * .611, punto.reflejo ? .969 + .295 * mirar : 1.07, .936 + .153 * mirar);
+        break;
+      }
+      case 'guagua':
+        ver(13.594, 2.275, a * 1.009, .802, .775);
+        break;
       case 'chico':
         ver(8.874, 2.235, a * 1.095 - .057, .501, .524);
         break;
