@@ -306,7 +306,7 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, corchos, mecer, actualizarSitio, puntoSitio, callar, repicar, gato } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, corchos, mecer, pisar, actualizarSitio, puntoSitio, callar, repicar, gato } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
@@ -2355,8 +2355,9 @@ export async function abrirPuerto(
     if (!punto) return { gesto: 'andar' };
     if (litoral && escaleraHotel(punto.x, punto.z) && transitable(punto.x, punto.z, pueblo))
       return { gesto: 'andar', hacer: () => ir(punto) };
-    // Un rincón no tiene objeto propio: se señala el suelo de alrededor.
-    let rincon = -1, minimo = 1.3;
+    // En el jable ya reciben el toque los azulejos y los relieves.
+    // Conservar libre el paso entre la bicicleta y la playa.
+    let rincon = -1, minimo = sebo ? 0 : 1.3;
     lugares.forEach((l, i) => {
       if ((l.gesto !== 'mirar' && l.nombre !== GOLFO.pescante) || !disponible(i)) return;
       const distancia = Math.hypot(punto.x - l.punto.x, punto.z - l.punto.z);
@@ -2724,7 +2725,7 @@ export async function abrirPuerto(
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
     jugador.bracear(faseCaminar, pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
-    apoyarBotas(dt, faseCaminar, pesoCaminar, reducir);
+    apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, casaActual || escaparate ? undefined : pisar);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);

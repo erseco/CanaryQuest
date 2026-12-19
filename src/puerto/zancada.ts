@@ -30,6 +30,7 @@ function bota() {
 
 type Pie = ReturnType<typeof bota>;
 type Suelo = (x: number, z: number) => number;
+export type Pisada = (x: number, z: number, rumbo: number, derecha: boolean, carrera: number, reducir: boolean) => void;
 
 /** La planta se orienta en ambos ejes. Una última consulta en las cuatro
  * esquinas evita que al cruzar el final de la cuesta se hunda la punta. */
@@ -137,7 +138,7 @@ export function pasosLibres(viajero: ReturnType<typeof persona>, suelo: Suelo) {
     inicio = true,
     alAndar = 0;
 
-  return (dt: number, fase: number, peso: number, reducir: boolean) => {
+  return (dt: number, fase: number, peso: number, reducir: boolean, pisar?: Pisada) => {
     const angulo = viajero.rotation.y,
       s = sin(angulo),
       c = cos(angulo);
@@ -179,6 +180,7 @@ export function pasosLibres(viajero: ReturnType<typeof persona>, suelo: Suelo) {
           pie.fijoZ = z + b * (entrada - resto);
           pie.rumbo = angulo;
           pie.huella = indice;
+          pisar?.(pie.fijoX, pie.fijoZ, angulo, i === 1, carrera, reducir);
         }
         const vuelo = smoothstep(u, CONTACTO, CONTACTO + 0.147);
         const t = max(0, (u - CONTACTO) / (2 - CONTACTO));

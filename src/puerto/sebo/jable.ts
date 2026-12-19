@@ -33,7 +33,7 @@ function granos(azar: () => number) {
   return textura;
 }
 
-export function jable({ t, bloque }: Obras) {
+export function jable({ t }: Obras) {
   const arena = new T.MeshStandardMaterial({ map: granos(t.azar), roughness: 1, vertexColors: true });
   const v: number[] = [],
     colores: number[] = [];
@@ -101,7 +101,7 @@ export function jable({ t, bloque }: Obras) {
       t.azar() * 4,
     );
   }
-  // Huellas hundidas y rodadas de bicicleta. Se interrumpen al
+  // Rodadas de bicicleta. Se interrumpen al
   // desembocar en la arena más suelta y retoman detrás de las casas.
   for (const [izq, der, z] of [
     [-25, 5, -1.686],
@@ -116,13 +116,6 @@ export function jable({ t, bloque }: Obras) {
           t.pieza(caja, '#dcb982', x, 0.004, z + Math.sin(x * 0.423) * 0.25 + d, 0.51, 0.006, 0.03, 0, -rumbo);
         }
     }
-  }
-  for (let i = 0; i < 27; i++) {
-    const x = 6.131 + Math.sin(0.236 * i) * 0.237 + (i % 2 ? 0.098 : -0.098);
-    const z = -0.573 * i + 0.53;
-    if (i === 14 || i === 18 || i === 20) continue;
-    t.pieza(esfera, '#c7a773', x, 0.003, z, 0.078, 0.008, 0.153, 0, i % 2 ? -0.178 : 0.162);
-    bloque('#ffe6ab', x, 0.007, z + 0.113, 0.076, 0.008, 0.024);
   }
   // Riscos bajos en ambos extremos, fuera de la zona de paso.
   for (let i = 0; i < 126; i++) {

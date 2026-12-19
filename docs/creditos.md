@@ -1623,3 +1623,8 @@ embarcaciones pequeñas del puerto, acreditadas arriba.
   Para el recuerdo de las vendedoras se consultaron el
   [camino de los Gracioseros](https://turismolanzarote.com/excursiones/camino-de-los-gracioseros/)
   y [Memoria de La Graciosa](https://memoriadelagraciosa.com/item/8332-vendedoras-de-pescado-de-la-graciosa-iv).
+
+La suela, los granos de jable, los sonidos de las pisadas y el golpe de
+los cabos contra el mástil son diseños originales de CanaryQuest (GPL-3.0).
+Los sonidos se sintetizan dentro del juego. La duración de las huellas en
+la arena es una decisión de animación.

@@ -377,6 +377,12 @@
   y el pantalán de madera. Puedes interrumpirla y moverte a tu aire.
   Para volver a Órzola elige «Embarcar hacia Lanzarote» o toca el
   catamarán. Cancelar en el mapa de viaje te deja junto al barco.
+  Al pasear por la arena, cada bota deja una marca en el suelo. Dura
+  menos junto al agua. Corre con Mayúsculas o el botón de ritmo para
+  levantar granitos de jable. Si prefieres reducir el movimiento se
+  conservan las pisadas y se omiten los granos que saltan. Cerca del
+  pantalán se oye el repique de los cabos. El silencio del juego también
+  se aplica a los pasos y al ambiente del puerto.
 
 ## Navegación, costa y comprobaciones
 

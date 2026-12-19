@@ -74,6 +74,8 @@ export interface Sitio {
   corchos?: ReturnType<typeof import('./brazadas/flota').flotaDeCorcho>;
   /** Bordado que conserva la vecina al volver a los lavaderos. */
   tender?: (puntadas: number[], colgado: boolean) => void;
+  /** Un único contacto por bota al tomar el peso del viajero en la calle. */
+  pisar?: import('./zancada').Pisada;
   /** Interrumpe cualquier nota aún pendiente al abandonar la escena. */
   callar?: () => void;
   /** Toque a mano en el campanario de Betancuria. */
@@ -1011,6 +1013,7 @@ export function crearMaqueta(
     corchos: sitio?.corchos,
     mecer(dt: number) { brisa.value += dt; },
     actualizarSitio: sitio?.actualizar,
+    pisar: sitio?.pisar,
     callar: sitio?.callar,
     repicar: sitio?.repicar,
     puntoSitio: sitio?.puntoHablante,

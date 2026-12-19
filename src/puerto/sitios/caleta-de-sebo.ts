@@ -1,3 +1,4 @@
+import { rastros } from '../sebo/pisadas';
 import { obras } from './pinar-taller';
 import { ferry } from './ferry';
 import { casas, iglesia } from '../sebo/casas';
@@ -19,5 +20,17 @@ export function trazarSebo(t: Taller): Sitio {
   peces(o);
   o.cerrar();
   const barco = ferry(8.863, 8.471, 0, 'romero');
-  return { hitos: o.hitos, recortables: o.recortables, amarres: AMARRES, enSeco: [], ferry: barco };
+  const pasos = rastros(t);
+  return {
+    hitos: o.hitos,
+    recortables: o.recortables,
+    amarres: AMARRES,
+    enSeco: [],
+    ferry: barco,
+    pisar: pasos.pisar,
+    callar: pasos.callar,
+    actualizar(dt, _tiempo, pos, _dialogo, _hablar, reducir) {
+      pasos.actualizar(dt, pos.x, pos.z, reducir);
+    },
+  };
 }

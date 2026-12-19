@@ -73,7 +73,7 @@ export const RINCONES: Rincon[] = SEBO.paradas.map((texto, i) => {
     x,
     z,
     vista,
-    cartel: i === 0 || i === 4,
+    cartel: i === 0,
     detalle: { tema: 'sebo', motivo: MOTIVOS[i], x: cx, y, z: cz, segunda },
   };
 });

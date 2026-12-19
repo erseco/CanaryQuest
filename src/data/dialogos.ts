@@ -2239,7 +2239,7 @@ export const SEBO = {
       texto:
         '¡Cuidado con esa caja, que aún gotea! Las nasas ya están en el muelle. En la lonja se pesa el pescado antes de venderlo.',
       reverso:
-        'Desde aquí se distinguen los dos cascos del catamarán de Órzola. La gente que acaba de bajar deja un reguero de pisadas en la arena.',
+        'Desde aquí se distinguen los dos cascos del catamarán de Órzola. Al salir del muelle, fíjate en el rastro que van dejando tus botas.',
     },
     {
       nombre: 'El Río y el Risco de Famara',
@@ -2255,7 +2255,7 @@ export const SEBO = {
     },
     {
       nombre: 'Calle de jable',
-      texto: 'El viento borra las huellas de las ruedas. Al mirar la calle de cerca se ven puntitos blancos en la arena.',
+      texto: '¿Cuánto duran tus pisadas? Prueba a correr por el jable y espera a que el viento las borre. Mira los puntitos blancos de la arena.',
       reverso:
         'Son trocitos de conchas y de otros restos marinos. En estas islas se llama jable a esta arena que el viento empuja tierra adentro.',
     },
