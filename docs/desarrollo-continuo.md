@@ -423,6 +423,12 @@
   recibir el símbolo de Lanzarote. El panel del andén abre «Timanfaya
   en píxeles». Los dos recorridos comparten el mismo encargo.
 
+- **El cuervo del islote**. En Timanfaya, toca al cuervo en el muro o
+  pulsa V para llegar al pretil. V repite su voz. Con E lo sigues cuando
+  levanta el vuelo. V lo pausa y Q y R permiten girar la cámara. Con
+  movimiento reducido, V cambia entre cuatro posturas con su explicación.
+  T enlaza esta parada con la del vapor.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

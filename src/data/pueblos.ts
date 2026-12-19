@@ -153,6 +153,7 @@ export interface Rincon {
     segunda: number;
     motivo?: SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
+    cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
     /** Mandos temporales del observador durante el vuelo del cernícalo. */
     vuelo?: { lento: boolean; pausa: boolean; pose: number; amplitud?: number };
   };

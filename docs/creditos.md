@@ -1717,3 +1717,13 @@ Nira, la rosa de los vientos y el cambio de color pertenecen al cuento.
   Se conserva la entrada de la isla. El sondeo de 150 m no obtuvo datos
   de Catastro, Overpass ni IGN. No se incluyen fotografías, mapas ni
   modelos externos.
+
+#### El cuervo del islote
+
+Modelo articulado del cuervo grande (*Corvus corax*), trayectoria y doble
+graznido sintetizado originales de CanaryQuest (GPL-3.0). La especie
+figura en la [fauna del Parque Nacional de Timanfaya](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/timanfaya/visita-virtual/fauna/cuervo.html).
+La [ficha de SEO/BirdLife](https://seo.org/ave/cuervo-grande/) orienta el
+pico, los brillos metálicos, el vuelo, la cola en cuña y la voz. Se amplía
+el ave para observarla. La percha y el vuelo son de ficción. No se usaron
+grabaciones ni imágenes externas.

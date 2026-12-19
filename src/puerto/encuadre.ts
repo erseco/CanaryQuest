@@ -289,6 +289,14 @@ export function mirarDetalle(
           1.708 + a * .611, punto.reflejo ? .969 + .295 * mirar : 1.07, .936 + .153 * mirar);
         break;
       }
+      case 'cuervo': {
+        const alas = punto.cuervo?.amplitud ?? 0;
+        const cerca = T.MathUtils.smoothstep(DISTANCIA_INICIAL - distancia, 0, 7);
+        // Dar espacio a la cola al posarse y a las puntas de las primarias al girar.
+        ver(2.304 + 3.207 * alas + cerca * (.369 + .049 * alas),
+          .413 + 1.676 * alas, angulo, .736 + .076 * alas, .611 + .069 * alas);
+        break;
+      }
       case 'guagua':
         ver(13.594, 2.275, a * 1.009, .802, .775);
         break;

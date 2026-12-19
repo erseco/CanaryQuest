@@ -1,3 +1,4 @@
+import { MURO } from '../../sistemas/VueloCuervo';
 import { HILARIO } from '../../data/dialogos';
 import type { Rincon, Suelo } from '../../data/pueblos';
 import type { EstadoMision } from '../../sistemas/SaveManager';
@@ -37,7 +38,7 @@ export const VALLAS: [number, number, number, number][] = [
   [11.168, 5.607, 11.668, 6.32],
   [18.125, -1.81, 22.663, 1.235],
 ];
-export const MOTIVOS = ['vapor', 'horno', 'cristalera', 'mirador', 'guagua'] as const;
+export const MOTIVOS = ['vapor', 'horno', 'cristalera', 'mirador', 'guagua', 'cuervo'] as const;
 export type Motivo = (typeof MOTIVOS)[number];
 const VISTAS = [
   [-2.526, 2.486, TUBO.x, COTA + 1.903, TUBO.z, 0.628, -0.73],
@@ -45,6 +46,7 @@ const VISTAS = [
   [-8.516, 2.408, COMEDOR.x, COTA + 2.031, COMEDOR.z, 0.681, -0.624],
   [-15.472, 2.521, VIDRIO.x, COTA + 1.415, VIDRIO.z, 0, 0.864],
   [12.482, 1.093, GUAGUA.x, 1.764, GUAGUA.z, -0.778, 0.471],
+  [2.171, 5.703, MURO.x, MURO.y + 0.364, MURO.z, 1.55, 0.524],
 ];
 export const PARADAS: Rincon[] = HILARIO.paradas.map((r, i) => {
   const [x, z, cx, y, cz, vista, segunda] = VISTAS[i];

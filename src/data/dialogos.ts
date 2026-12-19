@@ -2526,6 +2526,18 @@ export const SOMBRAS = {
 export const HILARIO = {
   nombre: 'Montañas del Fuego',
   diablo: 'El Diablo',
+  ave: 'V · Ver el cuervo',
+  escuchar: 'V · Escuchar',
+  parar: 'V · Pausar vuelo',
+  volar: 'V · Seguir vuelo',
+  postura: 'V · Ver postura',
+  veAlAve: 'T · Al cuervo',
+  poses: [
+    'Despega. Las patas se recogen justo debajo de las plumas del vientre.',
+    'Planea. Apenas mueve las puntas de las alas.',
+    'Gira sobre la ladera. Las plumas del centro de la cola son más largas que las de los lados.',
+    'Antes de posarse, abre la cola, levanta el pecho y adelanta las patas.',
+  ],
   cartel: 'Timanfaya',
   guagua: 'Ruta de los Volcanes',
   empezar: 'T · Ver el vapor',
@@ -2565,6 +2577,11 @@ export const HILARIO = {
       nombre: 'La guagua de los volcanes',
       texto: 'Desde el Islote de Hilario parte la Ruta de los Volcanes. La guagua nos lleva entre los conos sin pisar las coladas.',
       reverso: 'Por la ventanilla verás lavas plegadas como cuerdas y otras negras y ásperas como un rallador.',
+    },
+    {
+      nombre: 'El cuervo del islote',
+      texto: '¡Agr, agr! Dos graznidos graves sobre el pretil. Mira las plumas de la garganta cuando abre el pico.',
+      reverso: 'Bate las alas unas veces y luego planea sobre la lava. ¿Ves cómo la cola termina en cuña?',
     },
   ],
 };
