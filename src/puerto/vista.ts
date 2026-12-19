@@ -78,7 +78,7 @@ import { BILLETE } from '../sistemas/RutaVolcanes';
 import { PASAJE_TRIANA, sellar } from '../sistemas/Tranvia';
 import { TIRA, TIRADA } from '../sistemas/Rafagas';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
-import { RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -428,8 +428,9 @@ export async function abrirPuerto(
             : new T.Vector2(-8, 8),
       },
     },
-    vertexShader: verticeAgua,
-    fragmentShader: barquilla ? '#define BARQUILLA\n' + colorAgua : colorAgua,
+    vertexShader: pueblo === 'dunas' ? '#define CHARCA\n' + verticeAgua : verticeAgua,
+    fragmentShader: barquilla ? '#define BARQUILLA\n' + colorAgua
+      : pueblo === 'dunas' ? '#define CHARCA\n' + colorAgua : colorAgua,
   };
   let mar: Reflector | T.Mesh;
   let aguaMaterial: T.ShaderMaterial;
@@ -818,18 +819,19 @@ export async function abrirPuerto(
   }
   const verCernicalo = root.querySelector<HTMLButtonElement>('[data-accion="cernicalo"]')!;
   const pausaAve = root.querySelector<HTMLButtonElement>('[data-accion="pausa-ave"]')!;
-  function irAlBarranco() {
-    if (!julan || verCernicalo.hidden || trabajo?.open) return;
+  function observarAve() {
+    if (verCernicalo.hidden || trabajo?.open) return;
     if (detalle?.vuelo) {
       detalle.vuelo.lento = !detalle.vuelo.lento;
       refrescar();
       return;
     }
+    if (!julan) return;
     cerrarDialogo();
     accion.focus({ preventScroll: true });
     visitar(lugares.findIndex(l => l.nombre === CERNICALO.nombre));
   }
-  function detenerVuelo() {
+  function detenerAve() {
     if (!detalle?.vuelo || pausaAve.hidden || trabajo?.open) return;
     const v = detalle.vuelo;
     giroRincon = undefined;
@@ -2062,7 +2064,7 @@ export async function abrirPuerto(
         if (detalle.reflejo === 'entrega') dialogo = [HILARIO.abrir, HILARIO.destello];
         else if (detalle.reflejo) dialogo[1] = HILARIO.recuerdo;
       }
-      if (detalle.tema === 'cernicalo') detalle.vuelo = { lento: false, pausa: false, pose: 0 };
+      if (detalle.tema === 'cernicalo' || detalle.tema === 'charca') detalle.vuelo = { lento: false, pausa: false, pose: 0 };
       jugador.visible = false;
       sol.shadow.needsUpdate = true;
       giroRincon = undefined;
@@ -2281,7 +2283,10 @@ export async function abrirPuerto(
     if (!verCernicalo.hidden) verCernicalo.textContent = alAtril ? CERNICALO.ir : observando?.lento ? CERNICALO.normal : CERNICALO.camara;
     if (observando && !pausaAve.hidden) {
       pausaAve.textContent = quieta ? CERNICALO.pose : observando.pausa ? CERNICALO.reanudar : CERNICALO.pausa;
-      dialogo[0] = [CERNICALO.reverso, CERNICALO.picado, CERNICALO.posarse, CERNICALO.espera, CERNICALO.descanso][observando.pose];
+      const charca = MASPALOMAS.charca;
+      dialogo[0] = detalle?.tema === 'charca'
+        ? [charca.reverso, charca.remover, charca.lance, charca.salto][observando.pose]
+        : [CERNICALO.reverso, CERNICALO.picado, CERNICALO.posarse, CERNICALO.espera, CERNICALO.descanso][observando.pose];
     }
     const museo = enMuseo();
     const expositor = museo && JULAN.salas[museo.piso()];
@@ -2639,10 +2644,10 @@ export async function abrirPuerto(
           irALaGraja();
           break;
         case 'cernicalo':
-          irAlBarranco();
+          observarAve();
           break;
         case 'pausa-ave':
-          detenerVuelo();
+          detenerAve();
           break;
         case 'carmen':
           mirarIglesia();
@@ -3109,12 +3114,12 @@ export async function abrirPuerto(
       }
       if (!e.repeat && e.code === 'KeyJ' && !verCernicalo.hidden) {
         e.preventDefault();
-        irAlBarranco();
+        observarAve();
         return;
       }
       if (!e.repeat && e.code === 'KeyT' && !pausaAve.hidden) {
         e.preventDefault();
-        detenerVuelo();
+        detenerAve();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && (!verCentro.hidden || (enMuseo() && !dialogo.length))) {

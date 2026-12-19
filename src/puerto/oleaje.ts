@@ -102,6 +102,10 @@ export const verticeAgua = `
     reflejado = textureMatrix * vec4(position, 1.);
     vec4 p = modelMatrix * vec4(position, 1.);
     p.y += .028 * sin(.30 * p.x + .26 * p.z - tiempo * 1.53) + .015 * sin(.48 * p.z - tiempo * .92);
+    #ifdef CHARCA
+      // Las filas que cruzan el humedal no reciben el oleaje de la playa.
+      if (p.x > -37. && p.x < -23. && p.z > 5. && p.z < 25.) p.y = modelMatrix[3].y;
+    #endif
     pos = p.xyz;
     gl_Position = projectionMatrix * viewMatrix * p;
   }
@@ -177,6 +181,18 @@ export const colorAgua = `
     // exacto. Los cascos lejanos conservan un poco de estela hasta allí.
     float bruma = lejos * (1. - (1. - smoothstep(.81, .98, radio)) * max(arena, casco));
     c = mix(c, azulDistante, bruma);
+    #ifdef CHARCA
+      // La laguna de Maspalomas comparte el reflejo, con menos viento,
+      // fondo verdoso y sin la rompiente de la orilla del Atlántico.
+      if (p.x > -35.6 && p.x < -25.3 && p.y > 8.15 && p.y < 25.65) {
+        vec3 charca = mix(vec3(.021, .162, .158), vec3(.225, .378, .196), pow(arena, 3.));
+        charca *= .91 + .071 * rafaga + .035 * agua;
+        float riel = sin(27. * p.y + 12. * p.x + 2.67 * a + tiempo * .91);
+        charca += vec3(.152, .205, .139) * (.23 + .77 * smoothstep(.49, .98, riel)) * sol;
+        charca *= mix(vec3(1.), vec3(.13, .18, .32), oscuridad);
+        c = mix(charca, min(espejo, vec3(1.11)), .51 - .298 * picado);
+      }
+    #endif
     gl_FragColor = vec4(c, 1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

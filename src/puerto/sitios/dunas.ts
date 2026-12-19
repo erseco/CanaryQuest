@@ -3,13 +3,13 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MASPALOMAS } from '../../data/dialogos';
 import type { Sitio, Taller } from '../maqueta';
 import { montarFaro } from '../maspalomas/faro';
+import { montarCharca, orilla } from '../maspalomas/charca';
 import {
   MALLA,
   cota,
   aLaCharca,
   arena,
   BARRANCO,
-  CHARCA,
   COSTA,
   ESCALERA,
   ESCARPE,
@@ -71,7 +71,7 @@ export function trazarDunas(t: Taller): Sitio {
       return [n.y > 0.93 ? '#d3c6a8' : '#c7a77b', false]; // suelo del barrio y talud
     }
     const c = aLaCharca(x, z);
-    if (c < 0.15) return ['#596449', false];
+    if (c < 0.15) return [y < -.467 ? '#686c4a' : k > .5 ? '#898452' : '#81754c', false];
     if (c < 1.4) return [k > 0.5 ? '#8f8460' : '#9a8c66', false];
     if (cerca(BARRANCO, x, z) < 1.6 && z < 9) return ['#9d9271', false];
     const d = lado(COSTA, x, z);
@@ -178,25 +178,8 @@ export function trazarDunas(t: Taller): Sitio {
   }
 
   // --- La Charca: agua verdosa y quieta, cañas en la orilla, tarajales y garcetas ---
-  {
-    const forma = new T.Shape(CHARCA.map(([x, z]) => new T.Vector2(x, -z)));
-    const geo = new T.ShapeGeometry(forma);
-    const agua = new T.MeshStandardMaterial({ color: '#4d6a3c', transparent: true, opacity: 0.6, roughness: 0.5, depthWrite: false });
-    superficie(geo, agua, 0, -0.82, 0, 1, 1, 1, 4, -Math.PI / 2).castShadow = false;
-    geo.dispose();
-  }
-  for (let i = 0; i < CHARCA.length; i++) {
-    const [ax, az] = CHARCA[i],
-      [bx, bz] = CHARCA[(i + 1) % CHARCA.length];
-    for (let k = 0; k < Math.hypot(bx - ax, bz - az) * 2.4; k++) {
-      const s = azar(),
-        x = ax + (bx - ax) * s + (azar() - 0.5) * 1.4,
-        z = az + (bz - az) * s + (azar() - 0.5) * 1.4;
-      if (z > 23.5) continue; // la barra de arena, frente a la playa, está pelada
-      const h = 0.5 + azar() * 0.7;
-      pieza(caja, azar() > 0.4 ? '#7d8f4c' : '#9aa25e', x, arena(x, z) + h / 2, z, 0.05, h, 0.05, (azar() - 0.5) * 0.4, 0, (azar() - 0.5) * 0.4);
-    }
-  }
+  const charca = montarCharca(escena, t.audio);
+  orilla(t);
   /** Tarajal: tronco torcido y follaje plumoso gris verdoso; alguno florido de rosa. */
   function tarajal(x: number, z: number, h: number) {
     if (aLaCharca(x, z) < 0.8) return;
@@ -223,17 +206,6 @@ export function trazarDunas(t: Taller): Sitio {
       lado2 = (azar() > 0.5 ? 1 : -1) * (1.6 + azar() * 1.6);
     tarajal(ax + (bx - ax) * k + lado2, az + (bz - az) * k, 1.3 + azar() * 1.1);
   }
-  for (const [x, z, giro] of [
-    [-29.6, 15.4, 0.4],
-    [-31.4, 20.6, 2.1],
-    [-30.2, 12.6, -0.6],
-  ]) {
-    // Garcetas en el agua somera.
-    pieza(esfera, '#f4f4ef', x, -0.55, z, 0.22, 0.16, 0.12, 0, giro);
-    pieza(caja, '#f4f4ef', x + 0.12 * Math.cos(giro), -0.3, z - 0.12 * Math.sin(giro), 0.05, 0.4, 0.05, 0, giro, 0.3);
-    pieza(caja, '#2b2b2b', x, -0.75, z, 0.025, 0.3, 0.025);
-  }
-
   // --- Vegetación de la arena: matorral en la hoya, balancones sueltos y montículos junto a la playa ---
   for (let i = 0, puestos = 0; i < 2000 && puestos < 190; i++) {
     const x = -36 + azar() * 40,
@@ -737,8 +709,12 @@ export function trazarDunas(t: Taller): Sitio {
       [2, 0, -400],
     ],
     recortables: [encalado, faro.edificio.material],
-    hitos: [{ nombre: MASPALOMAS.faro.nombre, superficies: [faro.edificio] }],
-    actualizar(dt, tiempo, _pos, _habla, _npc, reducir, _fase, _viajero, detalle, noche = 0, reverso = false) {
+    callar: charca.callar,
+    hitos: [
+      { nombre: MASPALOMAS.faro.nombre, superficies: [faro.edificio] },
+      { nombre: MASPALOMAS.charca.nombre, superficies: charca.superficies },
+    ],
+    actualizar(dt, tiempo, pos, _habla, _npc, reducir, _fase, _viajero, detalle, noche = 0, reverso = false) {
       if (detalle?.tema === 'faro-maspalomas' && reverso) {
         // Si anochece ahora, que la primera luz coincida con la llegada a
         // la galería. De noche se mantiene el ritmo que ya se ve en el paseo.
@@ -746,6 +722,7 @@ export function trazarDunas(t: Taller): Sitio {
         detalle.acercamiento = reducir ? 1 : Math.min(1, (detalle.acercamiento ?? 0) + dt / 1.18);
       }
       faro.iluminar(Math.max(0, tiempo - origenLuz), noche, reducir);
+      charca.actualizar(dt, pos, reducir, detalle, noche, reverso);
     },
     enSeco: [],
   };

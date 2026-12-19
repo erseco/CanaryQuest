@@ -153,7 +153,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -162,7 +162,7 @@ export interface Rincon {
     motivo?: SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
-    /** Mandos temporales del observador durante el vuelo del cernícalo. */
+    /** Mandos de observación del cernícalo de El Julan y la garceta de Maspalomas. */
     vuelo?: { lento: boolean; pausa: boolean; pose: number; amplitud?: number };
   };
   reverso?: string;
@@ -1089,7 +1089,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: 'Campo de dunas', x: 14, z: 8, texto: 'El mar deja arena en la playa del Inglés. Cuando se seca, los alisios la empujan tierra adentro. Fíjate en las crestas y en los pequeños montículos que se forman junto a los balancones.', vista: 2.4 },
       { nombre: 'Balancones de Playa del Inglés', x: 44.5, z: -14, texto: 'El balancón, un arbusto de hojas carnosas, retiene la arena que trae el viento: así nacen estos montículos.', vista: 1.6 },
       { nombre: 'Playa de Maspalomas', x: 5, z: 25.6, texto: 'Arena dorada abierta al Atlántico, del faro a la punta donde empieza la playa del Inglés. A la espalda, las dunas; delante, mar abierto.', vista: -0.2 },
-      { nombre: 'La Charca', x: -24.6, z: 19.5, texto: 'Laguna salobre donde acaba el barranco de Maspalomas, separada del mar por una barra de arena. Es parada de aves migratorias.', vista: 1.5 },
+      { ...MASPALOMAS.charca, x: -24.6, z: 19.5, vista: .62,
+        detalle: { tema: 'charca', x: -31.09, z: 17.46, y: -.58, segunda: 1.816 } },
       { nombre: 'Palmeral del Oasis', x: -41, z: 14, texto: 'Palmeras canarias junto a la Charca: lo que queda de un palmeral mucho mayor. Por ellas a este rincón lo llaman el Oasis.', vista: 0.4 },
       { ...MASPALOMAS.faro, x: -36.8, z: 24.6, vista: .586,
         detalle: { x: DUNAS.FARO[0], z: DUNAS.FARO[1], y: 6.84, tema: 'faro-maspalomas', segunda: 2.891 } },

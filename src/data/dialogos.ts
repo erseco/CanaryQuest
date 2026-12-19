@@ -354,6 +354,14 @@ export const RASTRO = {
 
 export const MASPALOMAS = {
   francia: 'Av. de Francia · CITA', tirajana: 'Av. de Tirajana · Dunas', pepe: 'PEPE CHIRINGO', cita: 'CITA', riu: 'RIU PALACE',
+  charca: {
+    nombre: 'La Charca',
+    texto: 'Una barra de arena separa del mar esta laguna salobre. Aquí, al final del barranco de Maspalomas, descansan aves migratorias. ¿Ves las tres garcetas?',
+    reverso: 'Patas negras, dedos amarillos. La garceta común levanta un pie y tantea el fondo.',
+    remover: 'Remueve el agua con los dedos. Entre las ondas asoma un pececillo.',
+    lance: 'Recoge el cuello y de pronto lo estira. ¡Fíjate en la punta del pico!',
+    salto: '¡Se le escapó! El pez se zambulle y la garceta vuelve a otear la orilla.',
+  },
   faro: {
     nombre: 'Faro de Maspalomas',
     texto: 'La torre nace en la misma casa del torrero. Juan de León y Castillo las diseñó juntas. El faro se encendió el 1 de febrero de 1890.',

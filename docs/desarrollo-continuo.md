@@ -73,6 +73,12 @@
   que habías elegido. Con movimiento reducido se cambia de plano al instante
   y la luz queda fija. En simulación se verificaron los cuatro lados con
   ocho tamaños de pantalla y el encuadre de la veleta y la casa al girar.
+- **La Charca**. Toca el agua o una garceta. Avanza hasta la pesca,
+  cambia la velocidad con J y detén la acción con T. En movimiento
+  reducido, T pasa por cuatro posturas. Se comprobaron los toques
+  sobre el agua desde cuatro orillas en nueve formatos y se repitió
+  la observación del cernícalo en El Julan. La laguna conserva el
+  reflejo sin espuma marina. Las ondas y el sonido siguen cada apoyo.
 - **Garajonay**. Entre niebla, hojas y helechos, la turqué se adelanta por
   la baranda y se posa en el til. Ada enseña dos vuelos y el tercero se juega
   en el bosque. Cada aro se guarda. «Sin prisa» permite volar por turnos.
@@ -646,6 +652,6 @@
 
 ## Prioridades
 
-- Dar vida a las garcetas y al agua de la Charca. Seguir por los balcones de Teror.
+- Recorrer la calle Real de Teror y sus balcones hasta el mercadillo.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

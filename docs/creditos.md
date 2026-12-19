@@ -365,6 +365,13 @@ Pepe Chiringo no están contrastados con fotografías.
   detalla cada fase. La avenida que se adentra por el oeste se inspira en el
   [paseo de Meloneras](https://www.grancanaria.com/turismo/es/playas/meloneras/).
   Las distancias se han acortado y el brillo se ha suavizado para el juego.
+- La Charca. Las garcetas, los alevines, los juncos, las ondas y las
+  salpicaduras son modelos, animaciones y sonidos sintéticos propios.
+  Se consultaron el [inventario de la avifauna de la Charca](https://www.biodiversidadcanarias.es/biota/documento/D03176),
+  la [ficha de la garceta del Atlas Rural de Gran Canaria](https://www.atlasruraldegrancanaria.com/fichas/garceta-comun/),
+  su [conducta de pesca según SEO/BirdLife](https://seo.org/ave/garceta-comun/) y
+  el [documento informativo del plan director de la reserva](https://www.idecanarias.es/resources/PLA_ENP_URB/GC/AD/C-07_Las_Dunas_de_Maspalomas/RNE/TIP/pd_rne_dma_mi.pdf#page=25).
+  La persecución concreta y el salto del pez son escenas inventadas.
 - Reserva natural de unas 400 ha, protegida desde 1987, y origen marino de la arena: [Wikipedia, Maspalomas Dunes](https://en.wikipedia.org/wiki/Maspalomas_Dunes). Charca y aves limícolas: [Birding Places](https://birdingplaces.eu/es/birdingplaces/spain/la-charca-de-maspalomas). Balancones y dunas en montículo de la playa del Inglés: [proyecto MASDUNAS, Adaptecca](https://adaptecca.es/en/casos-practicos/environmental-restoration-maspalomas-dune-system-masdunas-project-0).
 - CITA, inaugurado hacia 1970, con monumentos de cartón piedra en sus fachadas y un Volkswagen rosa en el patio: [Dunas Map](https://www.dunasmap.com/post/cita-shopping-centre-playa-del-ingles). Riu Palace Maspalomas, de estilo colonial y primer hotel Palace de la cadena: [Riu](https://www.riu.com/blog/riu-te-ensena-el-antes-y-el-despues-del-riu-palace-maspalomas/). El pasaje público que cruza el hotel hacia el mirador sigue el [Plan Director de la reserva](https://www.idecanarias.es/resources/PLA_ENP_URB/GC/AD/C-07_Las_Dunas_de_Maspalomas/RNE/TIP/pd_rne_dma_mi.pdf).
 ## Playa Blanca (Lanzarote)

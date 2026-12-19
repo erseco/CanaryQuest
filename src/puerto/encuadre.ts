@@ -5,6 +5,7 @@ import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
 import { CHICO, GRANDE } from './sitios/salmor-plano';
 import { FARO as MASPALOMAS } from './sitios/dunas-plano';
+import { GARZAS } from './maspalomas/pesca';
 import { MURETE } from './sitios/julan-plano';
 import { PERCHA } from './sitios/espigon-plano';
 import type { Panorama } from '../data/panoramas';
@@ -320,6 +321,25 @@ export function mirarDetalle(
   const { x, y, z } = punto;
   if (punto.tema === 'vegueta') return mirarVegueta(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'triana') return mirarTriana(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
+  if (punto.tema === 'charca') {
+    // De la barra de arena a la garceta en la orilla opuesta. El objetivo
+    // queda entre el pecho y el punto en que el pico corta el agua.
+    const u = punto.acercamiento ?? 0;
+    const k = u * u * (3 - 2 * u);
+    const ave = GARZAS[0], dx = T.MathUtils.lerp(x, ave.x + 0.221, k);
+    const dz = T.MathUtils.lerp(z, ave.z + 0.342, k);
+    const radio = T.MathUtils.lerp(12.14, 2.673, k);
+    const altura = T.MathUtils.lerp(10.62, .781 + .976 * T.MathUtils.smoothstep(-Math.sin(angulo - .274), .023, .734), k);
+    const zoom = Math.min(.825 + .175 * k, camara.aspect * (.84 + .069 * k)) *
+      T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .81, 1.052);
+    if (zoom !== camara.zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(dx + radio * Math.sin(angulo), altura, dz + radio * Math.cos(angulo));
+    camara.lookAt(dx, T.MathUtils.lerp(y, -0.591, k), dz);
+    return;
+  }
   if (punto.tema === 'faro-maspalomas') {
     // De la punta vista desde el mar a la galería. El jugador puede girar
     // durante el ascenso sin perder la linterna ni reiniciar el recorrido.
