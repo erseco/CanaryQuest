@@ -171,7 +171,8 @@ function porche(o: Obras) {
     bloque('#d5a540', -10.692, 1.163, z - l * 0.333, 0.062, 0.374, 0.076);
   }
   bloque(madera, -10.595, 2.803, 0.664, 0.197, 0.167, 2.339);
-  rotulo(entrada.nombre, JULAN.cartel, -10.696, 3.014, 0.644, 2.29, 0.306, '#ffeeb9', '#604134', -Math.PI / 2);
+  const acceso = tocar(JULAN.casa, '#65331f', -10.529, 1.366, .663, .074, 2.732, 2.179);
+  rotulo(JULAN.casa, JULAN.cartel, -10.696, 3.014, 0.644, 2.29, 0.306, '#ffeeb9', '#604134', -Math.PI / 2);
   // Pilares con dos bandas de tosca. Por debajo de las vigas se conserva la vista al mar.
   function pilar(x: number, z: number, r: number) {
     bloque('#a9a19b', x, 1.716, z, r, 3.482, r);
@@ -241,7 +242,7 @@ function porche(o: Obras) {
     }
   reunir(techo);
   t.escena.add(techo);
-  return techo;
+  return { techo, acceso };
 }
 
 function atril(o: Obras) {

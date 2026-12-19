@@ -22,6 +22,7 @@ export const SUELOS = [RAMPA, GRADA, PUERTA, ACERA, PORTICO, CALZADA, RAMAL, CUR
 export const PILARES = [-6.998, -4.43, -1.682, 1.099, 3.924];
 export const BANCOS = [-0.821, 1.997];
 export const COCHES = [18.373, 21.753, 24.194, 26.635];
+export const UMBRAL = { x: -11.527, z: 0.641 };
 export const ATRIL = { x: 14.224, z: -3.555 };
 type Rect = [number, number, number, number];
 export const VALLAS: Rect[] = [

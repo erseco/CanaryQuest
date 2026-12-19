@@ -17,7 +17,7 @@ export const muelle = (pueblo: Pueblo) => PUEBLOS[pueblo].embarcadero ?? MUELLE;
 /** Donde aparece el viajero al entrar sin venir de otro pueblo. */
 export const inicio = (pueblo: Pueblo) => PUEBLOS[pueblo].inicio ?? INICIO;
 export type PuntoPuerto = typeof INICIO;
-export const umbral = (c: CasaPuerto) => ({ x: c.x, z: c.z + c.fondo / 2 + 0.52 });
+export const umbral = (c: CasaPuerto) => c.acceso ?? ({ x: c.x, z: c.z + c.fondo / 2 + 0.52 });
 
 type Rect = [number, number, number, number];
 const PUEBLO_IDS = Object.keys(PUEBLOS) as Pueblo[];
@@ -376,6 +376,7 @@ export function tocarPaseo(
 export function plantaInterior(casa?: CasaPuerto) {
   // Centro y dimensiones de la mesa, límite lateral y fondo del mueble de la izquierda.
   switch (casa?.interior) {
+    case 'exposicion': return { x: 2.337, z: -.222, ancho: 2.67, fondo: 2.661, lado: -1.571, hasta: 1.064 };
     case 'chachi': return { x: 2.45, z: 0.21, ancho: 2.72, fondo: 1.879, lado: -1.52, hasta: 1.533 };
     case 'mentidero': return { x: 2.276, z: 0.317, ancho: 2.282, fondo: 1.923, lado: -1.533, hasta: 1.327 };
     case 'geologia': return { x: 2.28, z: 0.187, ancho: 2.583, fondo: 1.923, lado: -1.61, hasta: 0.762 };

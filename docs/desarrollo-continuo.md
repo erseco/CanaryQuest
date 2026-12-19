@@ -343,6 +343,14 @@
   los pilares hasta la barandilla. El paseo termina en el centro.
   La visita al yacimiento en la ladera requiere guía.
 
+- **Las salas de El Julan**. En el porche, J lleva al centro. También
+  se puede tocar la puerta lateral. Usa T o la escalera para cambiar
+  de planta. J o un toque sobre la mesa acercan las maquetas o los
+  relieves. Con las flechas se cambia de pieza. Arrastra, usa Q y R
+  o toca los botones de giro para examinarla de lado. E o Esc cierran
+  el primer plano. La mesa recuerda el turno al cambiar de planta
+  durante la visita. La salida da al porche.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

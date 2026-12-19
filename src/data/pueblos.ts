@@ -103,8 +103,10 @@ export interface CasaPuerto {
   alto: number;
   fondo: number;
   color: string;
+  /** En los edificios con acceso lateral la puerta no da al frente. */
+  acceso?: { x: number; z: number };
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -3701,7 +3703,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       suelos: JULAN_FISICO.SUELOS, vallas: JULAN_FISICO.VALLAS,
     },
     salidas: { tierra: 'el-pinar' }, carretera: JULAN_FISICO.SALIDA,
-    inicio: JULAN_FISICO.LLEGADA, casas: [],
+    inicio: JULAN_FISICO.LLEGADA,
+    casas: [{
+      nombre: JULAN.casa, x: .851, z: -.186, ancho: 22.64, fondo: 8.448, alto: 6.03,
+      color: '#a39c96', interior: 'exposicion', acceso: JULAN_FISICO.UMBRAL,
+    }],
     rincones: JULAN_FISICO.RECORRIDO,
   },
 };

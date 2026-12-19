@@ -153,12 +153,13 @@ export function trazarElJulan(t: Taller): Sitio {
   const obra = { ...o, t: { ...t, materiales: { ...t.materiales, basalto } } };
   o.recortables.push(basalto);
   calzada(obra);
-  const techo = centro(obra);
+  const { techo, acceso } = centro(obra);
   unirMuros(t.escena, basalto);
   o.cerrar();
   return {
     amarres: [],
     enSeco: [],
+    fachadas: [acceso],
     hitos: o.hitos,
     recortables: o.recortables,
     actualizar(_dt, _tiempo, pos, _charla, _hablar, _reducir, _fase, _viajero, detalle) {

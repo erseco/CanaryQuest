@@ -2125,7 +2125,28 @@ export const ORIENTAR = {
 
 export const JULAN = {
  nombre: 'Parque Cultural de El Julan',
- bienvenida: 'Sigue la curva hasta el porche. Al cruzarlo se abre la terraza sobre el Mar de las Calmas.',
+ bienvenida: 'Sigue la curva hasta el porche. A la derecha está la entrada al centro y al fondo, la terraza del Mar de las Calmas.',
+ casa: 'Centro de interpretación', entrar: 'J · Entrar', salir: 'Salir', bajar: 'T · Bajar', subir: 'T · Subir',
+ antes: '← Anterior', despues: 'Siguiente →', dejar: 'E · Volver',
+ salas: [
+  {
+   titulo: 'La vida en El Julan', abrir: 'J · Maqueta',
+   pista: 'Gira la maqueta de la derecha. Hay tres escenas de la vida bimbache. La escalera lleva a la sala de los grabados.',
+   muestras: [
+    ['El conchero', 'Las conchas cuentan qué recogían en la costa para comer. Arrastra la maqueta o usa Q y R para girarla.'],
+    ['El tagoror', 'Fíjate en las piedras que rodean el claro. El tagoror era un lugar de reunión para los bimbaches.'],
+    ['El refugio', 'Al lado del pino hay un pequeño refugio de pastor. Mira cómo se sostienen unas sobre otras las piedras del muro.'],
+   ],
+  },{
+   titulo: 'Una luz sobre la piedra', abrir: 'J · Relieves',
+   pista: 'Mira las tres piezas del taller. Son modelos inventados para explorar lo que ocurre al cambiar la dirección de la luz.',
+   muestras: [
+    ['Un surco en la roca', 'Con luz lateral, un borde del surco queda en sombra. Arrastra la pieza o usa Q y R para girarla.'],
+    ['Formas y figuras', 'En El Julan hay trazos geométricos y figuras. Este dibujo es una prueba del taller. ¿Qué líneas se ven mejor de lado?'],
+    ['Las inscripciones', 'También hay inscripciones líbico-bereberes. Aquí jugamos con trazos inventados. Los originales se observan sin tocarlos.'],
+   ],
+  },
+ ],
  entrada: '← ENTRADA', cartel: 'PARQUE CULTURAL DE EL JULAN',
  atril:['El Julan', 'Mar de las Calmas', 'Centro de interpretación'],
  seguir: 'T · Seguir a pie', empezar: 'T · Al porche', volver: 'T · Volver a la curva',

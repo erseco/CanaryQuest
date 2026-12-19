@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { montarExposicion } from './julan/exposicion';
 import { tallerDePiezas } from './piezas';
 import type { CasaPuerto } from '../data/pueblos';
 import { plantaInterior } from './paseo';
@@ -17,13 +18,14 @@ import type { Foto } from '../sistemas/Fotosub';
 export { sueloInterior } from './paseo';
 
 // Solo se monta la habitación que se visita. La mesa y el recuerdo se tocan por separado.
-export function crearInterior() {
+export function crearInterior(museo?: typeof montarExposicion) {
   const grupo = new T.Group(), sala = new T.Group(), mesa = new T.Group(), objeto = new T.Group();
   const pendulo = new T.Group(), vecino = new T.Group();
   const fotos = new T.Group(), vitrinas = new T.Group(), campana = new T.Group();
   grupo.add(sala, mesa, objeto, pendulo, vecino, fotos, vitrinas, campana);
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
+  let exposicion: ReturnType<typeof montarExposicion> | undefined;
   let marcar: ReturnType<typeof salaNaval> | undefined;
   let inclinar: ReturnType<typeof salaEscolar> | undefined;
   let servir: ((t: number) => void) | undefined;
@@ -31,6 +33,7 @@ export function crearInterior() {
   let artesana: ReturnType<typeof persona> | undefined;
   return {
     grupo, mesa, objeto, vecino, fotos, vitrinas, campana,
+    salas: () => exposicion,
     matasellos(sellos: readonly PiezaNaval[], recibida: boolean) {
       marcar?.(sellos);
       campana.visible = recibida;
@@ -57,7 +60,8 @@ export function crearInterior() {
         inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa, objeto) : undefined;
         servir = casa.interior === 'chachi' ? cocinaChachi(sala, mesa, objeto)
           : casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
-        cargar = marcar || inclinar || servir ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
+        exposicion = casa.interior === 'exposicion' ? museo?.(casa, sala, mesa, vitrinas) : undefined;
+        cargar = marcar || inclinar || servir || exposicion ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = casa.interior === 'chachi' ? 'cocinera' : servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
         artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;

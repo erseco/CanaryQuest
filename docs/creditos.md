@@ -1565,3 +1565,13 @@ documenta los contenidos de la exposición. Los nombres de los
 conjuntos de grabados y los tipos de motivos proceden de
 [Caminos Naturales](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa3-circular).
 El dibujo del atril es esquemático y no marca una ruta por el yacimiento.
+
+Las dos salas de El Julan están inspiradas en los temas del centro. Las
+vitrinas, el torno, las maquetas, los motivos abstractos y la lámpara de
+brazo son diseños originales del juego (GPL-3.0). La distribución,
+el mobiliario y la orientación de la puerta son aproximaciones.
+El [Parque Rural de Frontera](https://elhierro.travel/espacios-naturales/el-hierro/parque-rural-de-frontera/)
+y [Caminos Naturales](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa3-circular)
+sirvieron para los textos del conchero, el tagoror y el refugio.
+Las piezas del taller son ejercicios de iluminación inventados y no
+proponen una traducción de las inscripciones.
