@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
+import { plazaTeresa } from '../teror/teresa';
 import { plazaDelPino } from '../teror/pino';
 import { huertas } from '../teror/medianias';
 import { calleReal } from '../teror/calle';
@@ -377,7 +378,6 @@ export function trazarTeror(t: Taller): Sitio {
     banco(x, z, g);
   for (const [x, z] of [
     [-11.5, 0.6],
-    [11.5, 0.6],
     [-11.5, 13.4],
     [11.5, 13.4],
   ])
@@ -451,21 +451,6 @@ export function trazarTeror(t: Taller): Sitio {
   pieza(caja, hierro, 0, 14.5, -18, 0.06, 0.7, 0.06);
 
   // --- Alrededor de la plaza ---
-  // Al este de la torre, el caserón que cierra la plaza.
-  muro('#efe0b8', 18, 3, -5.5, 12, 6, 17);
-  tejado(18, 6, -5.5, 12.4, 17.4, 1.6);
-  {
-    const p = fachada([12, -14, 24, 3], 'o');
-    for (const u of [-6, -3, 3, 6]) ventana(p, u, 1.4, madera);
-    puerta(p, 0, 2.4, madera);
-    balcon(p, 0, 3.1, 6.5, madera);
-    for (const u of [-6, -3, 3, 6]) puertaBalcon(p, u, 3.1, madera);
-    const q = fachada([12, -14, 24, 3], 's');
-    for (const u of [-4, 0, 4]) {
-      ventana(q, u, 1.4, madera);
-      ventana(q, u, 4.4, madera);
-    }
-  }
   // Al oeste, la manzana del callejón de Osorio, con las fachadas hacia él.
   hilera(-29.498, 9.123, (a, b) => {
     const m = (a + b) / 2;
@@ -481,15 +466,16 @@ export function trazarTeror(t: Taller): Sitio {
   pretil(-12, 12, 14.4);
   // Detrás de la basílica, casas sencillas hasta el muro de la finca.
   for (const [x0, x1, z1] of [
-    [6.6, 12, -3.8],
+    [6.6, 12, -12.702],
     [12, 24, -14.4],
   ])
     hilera(-29.5, z1, (a, b) => casa([x0 + 0.2, a, x1 - 0.2, b], 3 + azar() * 1.5, 'o', elige(paleta), false));
 
   const hitos: NonNullable<Sitio['hitos']> = [];
+  const plazuela = plazaTeresa(t, { frente, tejado, tenido, farolPared, hitos }, frondoso);
   const reloj = plazaDelPino(t, hitos, tenido(cal, blanco), tenido(cal, '#edbc62'));
   calleReal(t, { frente, tejado, tenido, farolPared, hitos });
-  // Detrás, hasta la torre y el caserón, tejados y patios.
+  // Detrás, hasta la plaza de Teresa de Bolívar, tejados y patios.
   hilera(24, 44, (a, b) => casa([a, -6, b, 3], 3.2 + azar() * 1.2, 's', elige(paleta), false));
   // Más allá, el resto del casco: hileras de casas sencillas con su callejón entre una y otra.
   function relleno(x0: number, x1: number, z0: number, z1: number) {
@@ -672,7 +658,8 @@ export function trazarTeror(t: Taller): Sitio {
     recortables: [...tintes.values(), ...reloj.materiales],
     repicar: reloj.repicar,
     callar: reloj.callar,
-    actualizar(dt, tiempo, _pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, _noche, reverso) {
+    actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, noche, reverso) {
+      plazuela.actualizar(dt, tiempo, pos, detalle, reducir, noche, reverso);
       reloj.actualizar(dt, tiempo, detalle?.motivo === 'bronce' && !!reverso, reducir);
     },
   };

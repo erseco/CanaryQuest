@@ -3,7 +3,7 @@ import type { Taller, Sitio } from '../maqueta';
 import type { Motivo } from '../sitios/teror-plano';
 import { TEROR } from '../../data/dialogos';
 
-interface Frente {
+export interface Frente {
   d(
     forma: T.BufferGeometry,
     color: string,
@@ -19,7 +19,7 @@ interface Frente {
   luz(u: number, y: number, v: number, ancho: number, alto: number, fondo?: number): void;
 }
 
-interface Manzana {
+export interface Manzana {
   frente(x: number, z: number, giro: number): Frente;
   tejado(x: number, y: number, z: number, w: number, d: number, alto: number, hastial?: string): void;
   tenido(base: T.MeshStandardMaterial, color: string): T.MeshStandardMaterial;

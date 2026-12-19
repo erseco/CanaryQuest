@@ -163,7 +163,7 @@ export interface Rincon {
     motivo?: VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
-    /** Mandos de observación del cernícalo de El Julan y la garceta de Maspalomas. */
+    /** Mandos de observación de aves en los rincones. */
     vuelo?: { lento: boolean; pausa: boolean; pose: number; amplitud?: number };
   };
   reverso?: string;
@@ -1916,6 +1916,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       suelos: [
         { r: [-12, 0, 12, 14] }, // plaza de Nuestra Señora del Pino
         ...VILLA_PINO.CALLE,
+        ...VILLA_PINO.TERESA,
         { r: [44, 8, 56, 14] }, // carretera de El Hoyo, ante la fábrica de Donuts
         { r: [-32, 9.5, -12, 13], y: -3, y2: 0, eje: 'x' }, // bajada al barranco
         { r: [-46, 3, -32, 16], y: -3 }, // explanada de la Fuente Agria

@@ -2109,7 +2109,8 @@ export async function abrirPuerto(
         if (detalle.reflejo === 'entrega') dialogo = [HILARIO.abrir, HILARIO.destello];
         else if (detalle.reflejo) dialogo[1] = HILARIO.recuerdo;
       }
-      if (detalle.tema === 'cernicalo' || detalle.tema === 'charca') detalle.vuelo = { lento: false, pausa: false, pose: 0 };
+      if (detalle.tema === 'cernicalo' || detalle.tema === 'charca' || detalle.motivo === 'alpispa')
+        detalle.vuelo = { lento: false, pausa: false, pose: 0 };
       jugador.visible = false;
       sol.shadow.needsUpdate = true;
       giroRincon = undefined;
@@ -2343,9 +2344,12 @@ export async function abrirPuerto(
     if (observando && !pausaAve.hidden) {
       pausaAve.textContent = quieta ? CERNICALO.pose : observando.pausa ? CERNICALO.reanudar : CERNICALO.pausa;
       const charca = MASPALOMAS.charca;
-      dialogo[0] = detalle?.tema === 'charca'
-        ? [charca.reverso, charca.remover, charca.lance, charca.salto][observando.pose]
-        : [CERNICALO.reverso, CERNICALO.picado, CERNICALO.posarse, CERNICALO.espera, CERNICALO.descanso][observando.pose];
+      const alpispa = TEROR.alpispa;
+      dialogo[0] = detalle?.motivo === 'alpispa'
+        ? [alpispa.reverso, alpispa.salto, alpispa.caza, alpispa.orilla][observando.pose]
+        : detalle?.tema === 'charca'
+          ? [charca.reverso, charca.remover, charca.lance, charca.salto][observando.pose]
+          : [CERNICALO.reverso, CERNICALO.picado, CERNICALO.posarse, CERNICALO.espera, CERNICALO.descanso][observando.pose];
     }
     const museo = enMuseo();
     const expositor = museo && JULAN.salas[museo.piso()];

@@ -121,6 +121,42 @@ export function mirarTeror(
         0.864 - 0.186 * f,
       );
       break;
+    case 'teresa':
+      vista(
+        lerp(16.944, 15.895, f) + 1.576 * u * u,
+        2.413 + 1.284 * Math.sin(f * Math.PI) - 0.984 * f,
+        1.831 - 8.665 * f,
+        lerp(x, 14.224, f),
+        lerp(1.924, 1.138, f),
+        lerp(-6.481, -9.763, f),
+        0.582 + 0.191 * f,
+        0.413 + 0.133 * f,
+      );
+      break;
+    case 'pinoTallado':
+      vista(
+        15.772 + 2.155 * f + 0.526 * u,
+        1.631 + 2.19 * f,
+        -6.913 - 2.497 * f,
+        x,
+        y + 1.312 * f,
+        z + 0.721,
+        0.461 + 0.202 * f,
+        0.563 + 0.103 * f,
+      );
+      break;
+    case 'alpispa':
+      vista(
+        lerp(19.918, x + 0.396, f) + 0.718 * u,
+        lerp(2.07, y + 0.104, f),
+        0.685 - 2.508 * f,
+        x,
+        lerp(1.386, y - 0.036, f),
+        z - 0.879 * (1 - f),
+        0.867 + 0.191 * f,
+        0.647 + 0.167 * f,
+      );
+      break;
     case 'patronos': {
       // Doblar la esquina antes de entrar en la bocacalle de Herrería.
       const lado = smoothstep(f, 0.273, 0.78);

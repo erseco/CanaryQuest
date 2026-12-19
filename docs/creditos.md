@@ -1971,3 +1971,18 @@ campanas de la torre se basan en el [inventario de campanas](https://campanasdem
 Los timbres son síntesis propia. Las notas y el ritmo del reloj
 son de juego. El adorno del pilar evoca la [Cruz Verde](https://fiestadelpino.teror.es/historia-6/)
 junto al [laurel de Indias](https://turismo.teror.es/que-ver/).
+
+La [plaza Teresa de Bolívar](https://teror.es/calles-y-plazas/), de
+Néstor Álamo y Santiago Santana, se interpreta con sus dos bancos, la
+hornacina del pino y el pilar de piedra amarilla. Referencias para los
+escudos de los bancos y la fuente en la [memoria del casco histórico](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/Vice_Politica_Territorial/SJAP_Urb_ORI/EAEO/2022_37892_PEPCH_TEROR/DIFU_ENTREGA_firmado/02_DOCUMENTO_BORRADOR/MEM_BORRADOR.pdf#page=86)
+y para las formas de la taza y la verja en [vistas de la plaza](https://www.tripadvisor.es/Attraction_Review-g1189139-d10136888-Reviews-Plaza_Teresa_de_Bolivar-Teror_Gran_Canaria_Canary_Islands.html).
+Las tallas, los surtidores y las conexiones a pie son recreaciones.
+
+La visita de una alpispa a la fuente es ficticia. La especie figura en
+el [inventario de Teror](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/GC/Tror/532/TIP/pgo_tror_mi01/pgo_tror_mi01.pdf#page=62).
+Plumaje, movimiento de la cola y caza de insectos basados en las
+descripciones de [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Alpispa),
+[Centinela](https://www.biodiversidadcanarias.es/centinela/especie/V00081)
+y [Avifauna canaria](https://www.cabildofuer.es/documentos/Patrimonio_cultural/libros/avifauna_canaria_2.pdf#page=35).
+Modelo y animación propios a escala ampliada, con la licencia del juego.
