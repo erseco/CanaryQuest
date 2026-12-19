@@ -2,6 +2,7 @@ import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import { PARADAS as SALMOR } from '../puerto/sitios/salmor-plano';
+import * as SANTA_ANA from '../puerto/sitios/vegueta-plano';
 import * as CALLE_MAYOR from '../puerto/sitios/triana-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
@@ -152,11 +153,11 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
-    motivo?: CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
+    motivo?: SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
     /** Mandos temporales del observador durante el vuelo del cernícalo. */
@@ -629,15 +630,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       canales: [],
       sitio: 'vegueta',
       sinMar: true,
-      palmeras: [
-        // Las dos hileras de la plaza, a lo largo de sus lados mayores.
-        ...[-11.2, -7.6, -4, -0.4, 3.2, 6.8, 10.4].flatMap((x, i): [number, number, number][] => [
-          [x, 1.9, 6.6 + (i % 3) * 0.5],
-          [x + 0.3, 10.3, 7.3 - (i % 2) * 0.6],
-        ]),
-        [4.4, -6.4, 4.4], // patio del Palacio Episcopal
-        [26.4, 13.6, 4.8], // patio de los Naranjos
-      ],
+      foco: [2.4, 6.1], bruma: [33, 83], palmeras: SANTA_ANA.PALMERAS,
       suelos: [
         { r: [13.2, 4.9, 14.3, 7.3], y: 0.15, y2: 0, eje: 'x' }, // gradas entre los perros
         { r: [-13, 1, 13.2, 11.2], y: 0.15 }, // plaza de Santa Ana
@@ -651,28 +644,13 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [34.6, 9, 38, 15] }, // callejón hacia el Pilar Nuevo
         { r: [33.6, 1.5, 45, 9] }, // plaza del Pilar Nuevo
       ],
-      vallas: [
-        [12.7, 1, 13.4, 4.9], // pedestales de los perros, al norte de las gradas
-        [12.7, 7.3, 13.4, 11.2], // y al sur
-        [39.7, 4.7, 41.3, 6.3], // pilar de la plaza
-        [-33.7, 11.8, -31.3, 14.2], // templete del Espíritu Santo
-      ],
+      vallas: SANTA_ANA.VALLAS,
     },
     salidas: { tierra: 'triana' },
     carretera: { x: 15.18, z: -2.175 },
     casas: [],
-    inicio: { x: 4, z: 8 },
-    rincones: [
-      { nombre: 'Plaza de Santa Ana', x: 0, z: 6.1, texto: 'La plaza mayor de Vegueta, el barrio donde nació la ciudad: la Iglesia y el Cabildo frente a frente, entre dos hileras de palmeras.', vista: -0.3 },
-      { nombre: 'Los perros de Santa Ana', x: 12.2, z: 6.1, texto: 'Ocho perros de hierro fundido miran a la catedral. Recuerdan a los canes que, según Plinio, dieron nombre a las islas.', vista: -0.75 },
-      { nombre: 'Catedral de Santa Ana', x: 16.2, z: 6.1, texto: 'Se empezó hacia 1500 y tardó casi cuatro siglos en terminarse. Por dentro es gótica, con columnas que se abren como palmeras.', vista: -0.9 },
-      { nombre: 'Palacio Episcopal', x: 6, z: -0.5, texto: 'La casa del obispo. Cuando la armada holandesa quemó la ciudad en 1599, de ella solo quedó en pie esta portada de piedra, de aire mudéjar.', vista: -0.2 },
-      { nombre: 'Casa Regental', x: -7.25, z: -0.5, texto: 'Casa del regente de la Real Audiencia. Su portada renacentista es de las más bellas de Canarias; hoy alberga el Tribunal Superior de Justicia.', vista: -0.2 },
-      { nombre: 'Casas Consistoriales', x: -15.2, z: 6.1, texto: 'El antiguo ayuntamiento, frente a la catedral. Se rehízo tras el incendio de 1842, con un soportal de nueve arcos.', vista: 1.45 },
-      { nombre: 'Calle del Castillo', x: -27.6, z: 12.7, texto: 'Empedrado, fachadas de colores y balcones de madera de tea. En una casa de esta calle vivió y murió el ilustrado Viera y Clavijo.', vista: -0.5 },
-      { nombre: 'Plaza del Espíritu Santo', x: -30.4, z: 15.4, texto: 'Una plazoleta recogida, con su fuente bajo un templete neoclásico y la pequeña ermita del Espíritu Santo.', vista: -0.36 },
-      { nombre: 'Casa de Colón', x: 40, z: 2.6, texto: 'La antigua casa de los gobernadores. Según la tradición, Colón se alojó aquí en 1492; hoy es un museo sobre Canarias y América.', vista: -0.2 },
-    ],
+    inicio: { x: -0.216, z: 6.425 },
+    rincones: SANTA_ANA.PARADAS,
   },
   // Lanzarote, la punta sur, frente a Fuerteventura. Trazado sobre la ortofoto PNOA y comprimido de
   // oeste a este: el puerto del ferry de Corralejo, la playa del Pueblo con el casco viejo y la iglesia

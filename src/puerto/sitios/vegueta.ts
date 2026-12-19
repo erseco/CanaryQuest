@@ -1,4 +1,8 @@
 import * as T from 'three';
+import { labrarFuentes, aguaFuente } from '../vegueta/fuentes';
+import { plantarCanes } from '../vegueta/canes';
+import { VEGUETA } from '../../data/dialogos';
+import { BANCOS, FAROLES, JARDIN, PILARES } from './vegueta-plano';
 import { PUEBLOS } from '../../data/pueblos';
 import type { Sitio, Taller } from '../maqueta';
 
@@ -212,11 +216,21 @@ export function trazarVegueta(t: Taller): Sitio {
     }
   }
   function naranjo(x: number, z: number) {
-    pieza(poste, '#6b5440', x, 0.8, z, 0.12, 1.6, 0.12);
-    pieza(esfera, '#3d6a3a', x, 2.6, z, 0.85, 0.75, 0.85);
-    for (let i = 0; i < 7; i++) {
-      const a = i * 2.1;
-      pieza(esfera, '#f08a24', x + Math.cos(a) * 0.62, 2.45 + (i % 3) * 0.25, z + Math.sin(a) * 0.62, 0.08, 0.08, 0.08);
+    pieza(poste, '#6b5440', x, 1.091, z, .181, 2.184, .181);
+    for (let i=0; i<5; i++) {
+      const a=i*2.39, c=Math.cos(a), s=Math.sin(a);
+      pieza(poste,'#77513d',x+c*.167,2,z+s*.167,.101,.812,.103,.431*s,0,-.441*c);
+      pieza(esfera,['#3d6638','#579447','#4a7434'][i%3],
+        x+c*.362,2.536+(i%3)*.249,z+s*.362,.668,.652,.609);
+    }
+    pieza(esfera,'#729941',x,3.257,z,.671,.484,.653);
+    for (let i = 0; i < 21; i++) {
+      const a = i * 2.438 + x, y = 2.338 + i*.061;
+      const r = .973 - Math.abs(y-2.682)**1.644*.537;
+      const xx=x+Math.cos(a)*r, zz=z+Math.sin(a)*r*.855;
+      pieza(esfera, i%3 ? '#ff8b19' : '#f7a422', xx,y,zz,.128,.139,.129);
+      pieza(esfera,'#609044',xx+.062,y+.113,zz,.121,.038,.057,.255,a,.466);
+      pieza(esfera,'#ffd168',xx-.051,y+.089,zz+.031,.044,.032,.039);
     }
   }
 
@@ -228,7 +242,7 @@ export function trazarVegueta(t: Taller): Sitio {
     if (y2 !== undefined) {
       // Gradas entre los perros, de la plaza a la calle.
       for (let k = 0; k < 2; k++) pieza(caja, '#aaa49b', x0 + 0.28 + k * 0.55, 0.05 - k * 0.025, (z0 + z1) / 2, 0.55, 0.1 - k * 0.05, z1 - z0);
-    } else if (y > 0) superficie(caja, losas, (x0 + x1) / 2, y / 2, (z0 + z1) / 2, x1 - x0, y, z1 - z0, 2.4);
+    } else if (y > 0) superficie(caja, losas, (x0 + x1) / 2, y / 2, (z0 + z1) / 2, x1 - x0 + 0.006, y, z1 - z0 + 0.006, 2.4);
     else superficie(caja, empedrado, (x0 + x1) / 2, -0.03, (z0 + z1) / 2, x1 - x0, 0.06, z1 - z0, 1.5);
   });
 
@@ -244,60 +258,35 @@ export function trazarVegueta(t: Taller): Sitio {
     pieza(caja, '#7a5a3f', x, 0.82, z - s * 0.2, 1.5, 0.32, 0.06);
     for (const dx of [-0.62, 0.62]) pieza(caja, hierro, x + dx, 0.45, z, 0.07, 0.6, 0.46);
   };
-  for (const x of [-5.8, 1.4, 8.6]) banco(x, 2.3, 1);
-  for (const x of [-9.4, -2.2, 5]) banco(x + 0.3, 9.9, -1);
-  for (const x of [-9.4, -2.2, 5]) farol(x, 1.5);
-  for (const x of [-5.8, 1.4, 8.6]) farol(x + 0.3, 10.7);
-  for (const [x, z] of [
-    [-13.7, 1.5],
-    [-13.7, 10.7],
-    [16.9, -0.6],
-    [16.9, 12.8],
-    [-36.3, 7.6],
-    [-28.6, 18.4],
-    [34.2, 2.1],
-    [44.4, 8.4],
-  ])
-    farol(x, z);
+  for (const [x, z, lado] of BANCOS) banco(x, z, lado);
+  for (const [x, z] of FAROLES) farol(x, z);
 
-  // --- Los ocho perros, de hierro pintado como bronce, a los lados de las gradas y mirando a la catedral ---
-  for (const z of [1.6, 2.6, 3.6, 4.5, 7.7, 8.6, 9.6, 10.6]) {
-    const x = 12.95,
-      y = 0.67,
-      c = '#4a5444',
-      o = '#37402f';
-    pieza(caja, '#a39d94', x, 0.38, z, 0.62, 0.46, 0.62);
-    pieza(caja, '#b8b2a8', x, 0.64, z, 0.7, 0.06, 0.7);
-    pieza(esfera, c, x - 0.12, y + 0.17, z, 0.2, 0.18, 0.17);
-    pieza(poste, c, x + 0.02, y + 0.36, z, 0.21, 0.5, 0.18, 0, 0, -0.45);
-    for (const s of [-1, 1]) {
-      pieza(poste, c, x + 0.14, y + 0.17, z + s * 0.07, 0.06, 0.34, 0.06);
-      pieza(caja, c, x + 0.17, y + 0.02, z + s * 0.07, 0.1, 0.04, 0.07);
-      pieza(esfera, c, x - 0.06, y + 0.06, z + s * 0.1, 0.14, 0.08, 0.06);
-      pieza(caja, o, x + 0.18, y + 0.66, z + s * 0.075, 0.07, 0.15, 0.025, s * 0.2);
-    }
-    pieza(esfera, c, x + 0.2, y + 0.73, z, 0.13, 0.12, 0.1);
-    pieza(caja, c, x + 0.32, y + 0.69, z, 0.15, 0.08, 0.08);
-    pieza(caja, c, x - 0.24, y + 0.03, z + 0.1, 0.22, 0.04, 0.045, 0, 0.7);
+  const { perros, pinturas } = plantarCanes(t);
+  const hitos: NonNullable<Sitio['hitos']> = [{ nombre: VEGUETA.canes.nombre, superficies: perros }];
+  function marcar(motivo: keyof typeof VEGUETA, malla: T.Mesh) {
+    const { nombre } = VEGUETA[motivo];
+    const hito = hitos.find(h => h.nombre === nombre);
+    if (hito) hito.superficies.push(malla);
+    else hitos.push({ nombre, superficies: [malla] });
   }
 
   // --- Catedral de Santa Ana: fachada neoclásica de cantería gris entre dos torres, tres naves
   // con bóvedas blancas por fuera y el cimborrio sobre el crucero ---
   const fx = 18.4,
     fz = 6.1,
-    piedra = tenido(cal, '#8792a0'),
-    gris = '#8b8b89',
-    claro = '#aeaeab',
-    sombra = '#5c5c5a';
+    piedra = tenido(cal, '#727e8b'),
+    gris = '#707782',
+    claro = '#a8a6a4',
+    sombra = '#515363';
   ocupado.push([17.4, -0.6, 34.6, 15]);
   for (let k = 0; k < 3; k++) pieza(caja, claro, fx - 0.15 - k * 0.3, 0.075 * (3 - k), fz, 0.3, 0.15 * (3 - k), 13.4);
   for (const s of [-1, 1]) {
     const tx = fx + 1.4,
       tz = fz + s * 5.25;
-    superficie(caja, piedra, tx, 2.95, tz, 2.8, 5.9, 2.8, 2.2);
+    marcar('catedral', superficie(caja, piedra, tx, 2.95, tz, 2.8, 5.9, 2.8, 2.2));
     pieza(caja, claro, tx, 0.62, tz, 2.95, 0.34, 2.95);
     pieza(caja, claro, tx, 5.95, tz, 3.05, 0.22, 3.05);
-    superficie(caja, piedra, tx, 7.3, tz, 2.5, 2.5, 2.5, 2.2);
+    marcar('catedral', superficie(caja, piedra, tx, 7.3, tz, 2.5, 2.5, 2.5, 2.2));
     pieza(caja, claro, tx, 8.6, tz, 2.75, 0.2, 2.75);
     pieza(caja, gris, tx, 9.65, tz, 2.2, 1.9, 2.2);
     pieza(caja, claro, tx, 10.65, tz, 2.45, 0.18, 2.45);
@@ -347,8 +336,8 @@ export function trazarVegueta(t: Taller): Sitio {
     pieza(caja, sombra, tx, 13.6, tz, 0.3, 0.05, 0.05);
   }
   // Cuerpo central: abajo, tres puertas entre columnas pareadas; arriba, el gran vano con el
-  // rosetón; y un frontón con la cruz.
-  superficie(caja, piedra, fx + 1.3, 4.6, fz, 2.6, 9.2, 7.7, 2.2);
+  // rosetón. El templete central se abre entre las torres.
+  marcar('catedral', superficie(caja, piedra, fx + 1.3, 4.6, fz, 2.6, 9.2, 7.7, 2.2));
   const cat = frente(fx, fz, -Math.PI / 2);
   for (const [u, ancho, alto] of [
     [0, 1.5, 3.1],
@@ -376,21 +365,40 @@ export function trazarVegueta(t: Taller): Sitio {
   // Rosetón: anillo de piedra, tracería y cristal.
   cat.d(disco, claro, 0, 7.55, 0.05, 1.9, 0.06, 1.9, Math.PI / 2);
   cat.d(disco, oscuro, 0, 7.55, 0.08, 1.55, 0.04, 1.55, Math.PI / 2);
-  cat.luz(0, 7.55, 0.1, 1.15, 0.5, 0.03);
-  cat.luz(0, 7.55, 0.1, 0.5, 1.15, 0.03);
-  for (let k = 0; k < 4; k++) cat.d(caja, claro, 0, 7.55, 0.13, 1.5, 0.05, 0.03, 0, (k * Math.PI) / 4);
-  cat.d(disco, claro, 0, 7.55, 0.14, 0.32, 0.05, 0.32, Math.PI / 2);
+  for (let k = 0; k < 12; k++) {
+    const a = k * Math.PI / 6, u = Math.cos(a), v = Math.sin(a);
+    cat.d(disco, '#739497', u * 0.531, 7.55 + v * 0.531, 0.12, 0.243, 0.048, 0.243, Math.PI / 2);
+    cat.luz(0.536 * u, 7.55 + v * 0.536, 0.154, 0.122, 0.122);
+    cat.d(caja, claro, 0.467 * u, 7.55 + v * 0.467, 0.16, 0.566, 0.047, 0.052, 0, a);
+    cat.d(esfera, '#ddd1b4', u * 0.803, 7.55 + v * 0.803, 0.097, 0.049, 0.049, 0.075);
+  }
+  cat.d(disco, claro, 0, 7.55, 0.18, 0.498, 0.07, 0.498, Math.PI / 2);
+  cat.d(disco, sombra, 0, 7.55, 0.21, 0.366, 0.043, 0.366, Math.PI / 2);
+  cat.luz(0, 7.55, 0.244, 0.206, 0.206);
   for (const u of [-3.45, -1.85, 1.85, 3.45]) {
     cat.d(poste, claro, u, 7.3, 0.22, 0.32, 3.4, 0.32);
     cat.d(caja, claro, u, 9.05, 0.22, 0.46, 0.16, 0.46);
   }
   cat.d(caja, claro, 0, 9.28, 0.28, 8.0, 0.26, 0.58);
-  cat.d(fronton, gris, 0, 9.4, 0.15, 7.6, 1.2, 0.4);
-  const rampa = Math.atan2(1.2, 3.8);
-  for (const s of [-1, 1]) cat.d(caja, claro, s * 1.9, 10.0, 0.3, 4.05, 0.18, 0.3, 0, -s * rampa);
-  cat.d(caja, sombra, 0, 11.0, 0.2, 0.08, 0.8, 0.08);
-  cat.d(caja, sombra, 0, 11.15, 0.2, 0.42, 0.08, 0.08);
-  for (const s of [-1, 1]) cat.d(esfera, claro, s * 3.8, 9.6, 0.2, 0.18, 0.22, 0.18);
+  cat.d(caja, gris, 0, 9.498, -0.224, 7.636, 0.21, 1.343);
+  cat.d(caja, claro, 0, 9.674, -0.232, 3.869, 0.151, 1.437);
+  for (const s of [-1, 1]) {
+    for (const u of [0.977, 1.498]) {
+      cat.d(poste, claro, s * u, 10.655, 0.097, 0.291, 1.872, 0.291);
+      cat.d(caja, gris, s * u, 10.655, -0.364, 0.275, 1.872, 0.29);
+      for (const h of [9.814, 11.501]) cat.d(caja, claro, s * u, h, 0.094, 0.38, 0.138, 0.377);
+    }
+    cat.d(caja, gris, s * 2.657, 9.717, 0.092, 2.016, 0.168, 0.202);
+    for (let j = 0; j < 5; j++) cat.d(poste, claro, s * (1.84 + 0.387 * j), 9.68, 0.092, 0.114, 0.353, 0.11);
+    cat.d(esfera, claro, s * 3.72, 9.83, 0.1, 0.195, 0.235, 0.197);
+  }
+  cat.d(enjuta, gris, 0, 10.419, -0.234, 2.414, 2.414, 0.788);
+  cat.d(aro, claro, 0, 10.419, 0.164, 1.716, 1.716, 1.215);
+  cat.d(caja, claro, 0, 11.739, -0.153, 3.85, 0.22, 1.281);
+  cat.d(fronton, gris, 0, 11.843, -0.16, 3.712, 0.682, 1.149);
+  for (const s of [-1, 1]) cat.d(caja, claro, s * 0.937, 12.176, 0.49, 2.095, 0.146, 0.251, 0, -s * 0.352);
+  cat.d(caja, sombra, 0, 12.902, 0.2, 0.08, 0.88, 0.08);
+  cat.d(caja, sombra, 0, 13.111, 0.2, 0.46, 0.08, 0.08);
   // Naves: muros de cantería con contrafuertes y pináculos, ventanales apuntados.
   superficie(caja, piedra, 26.5, 3.4, fz, 11, 6.8, 13, 2.6);
   for (const x of [22.2, 24.8, 27.4, 30, 31.7])
@@ -442,7 +450,7 @@ export function trazarVegueta(t: Taller): Sitio {
   pieza(hexagono, claro, 32, 6.05, fz, 3.4, 0.2, 7.5);
   // Al sur, el patio de los Naranjos tras su muro, con la puerta gótica, y el Museo Diocesano.
   const crema = tenido(cal, '#ece0c8');
-  superficie(caja, crema, 24.4, 1.6, 14.8, 11.6, 3.2, 0.4, 2.6);
+  marcar('naranjos', superficie(caja, crema, 24.4, 1.6, 14.8, 11.6, 3.2, 0.4, 2.6));
   superficie(caja, crema, 18.8, 1.6, 13.8, 0.4, 3.2, 2.4, 2.6);
   pieza(caja, claro, 24.4, 3.25, 14.8, 11.8, 0.12, 0.55);
   const patio = frente(25.5, 15, 0);
@@ -450,7 +458,11 @@ export function trazarVegueta(t: Taller): Sitio {
   patio.d(caja, claro, 0, 1.1, 0.06, 1.5, 2.2, 0.1);
   patio.d(caja, '#4b3524', 0, 1.05, 0.12, 1.0, 2.1, 0.04);
   patio.d(arco, '#4b3524', 0, 2.1, 0.12, 1.0, 1.0, 0.04);
-  pieza(caja, '#b9b2a6', 24.4, 0.02, 13.7, 11.4, 0.04, 2.1);
+  pieza(caja, '#ad9881', 24.4, 0.02, 13.656, 11.4, 0.04, 2.16);
+  for (let i = 0; i < 19; i++)
+    for (let k = 0; k < 4; k++)
+      pieza(caja, (i + k) % 2 ? '#cca787' : '#dfa97c', 19.087 + i * .58, .048, 12.948 + k*.515, .565, .018, .497);
+  for (const x of [20.8, 23, 28.2]) pieza(octogono,'#694835',x,.138,13.7,1.127,.188,1.137);
   for (const x of [20.8, 23, 28.2]) naranjo(x, 13.7);
   superficie(caja, crema, 32.3, 2.1, 13.8, 4.6, 4.2, 2.4, 2.6);
   superficie(caja, crema, 33.3, 2.1, 11.2, 2.6, 4.2, 2.8, 2.6);
@@ -476,10 +488,10 @@ export function trazarVegueta(t: Taller): Sitio {
   const muroCC = tenido(cal, '#efe2c2'),
     piedraCC = '#9a948b';
   ocupado.push([-28, 1, -17, 11.2]);
-  superficie(caja, muroCC, -23.3, 3.1, 6.1, 9.4, 6.2, 10.2, 2.6);
-  superficie(caja, muroCC, -17.8, 4.55, 6.1, 1.6, 3.3, 10.2, 2.6);
+  marcar('arcos', superficie(caja, muroCC, -23.3, 3.1, 6.1, 9.4, 6.2, 10.2, 2.6));
+  marcar('arcos', superficie(caja, muroCC, -17.8, 4.55, 6.1, 1.6, 3.3, 10.2, 2.6));
   const cc = frente(-17, 6.1, Math.PI / 2);
-  for (let i = 0; i < 10; i++) cc.d(caja, piedraCC, -4.95 + i * 1.1, 1.15, -0.2, 0.34, 2.3, 0.36);
+  for (const z of PILARES) cc.d(caja, piedraCC, 6.1 - z, 1.15, -0.2, 0.34, 2.3, 0.36);
   for (let i = 0; i < 9; i++) cc.d(enjuta, piedraCC, -4.4 + i * 1.1, 2.3, -0.2, 1.1, 1.1, 0.36);
   cc.d(caja, piedraCC, 0, 2.95, -0.1, 10.2, 0.12, 0.28);
   // Dentro del soportal, puertas y ventanas en el muro del fondo.
@@ -542,32 +554,51 @@ export function trazarVegueta(t: Taller): Sitio {
   }
 
   // --- Lado norte: Casa Regental y Palacio Episcopal ---
-  // Casa Regental: dos plantas, portada renacentista de columnas con escudo.
+  // Casa Regental. Bajo renacentista, tres huecos y balcón de forja en el piso alto.
   ocupado.push([-13, -6.6, -1.5, -1.6]);
-  superficie(caja, tenido(cal, '#e8d2a0'), -7.25, 2.5, -4.1, 11.5, 5.0, 5, 2.6);
-  tejado(-7.25, -4.1, 11.5, 5, 5.0);
+  marcar('regente', superficie(caja, tenido(cal, '#ead7ab'), -7.25, 3.053, -4.1, 11.5, 6.106, 5, 2.6));
+  tejado(-7.25, -4.1, 11.5, 5, 6.106);
   const reg = frente(-7.25, -1.6, 0);
-  lienzo(reg, 11.5, 5.0, canteria, blanco);
-  portada(reg, 0, 1.25, 2.3, canteria, '#3f2c20');
+  lienzo(reg, 11.5, 6.1, canteria, blanco);
+  reg.d(caja, '#989185', 0, 1.549, .021, 11.128, 3.061, .031);
+  portada(reg, 0, 1.414, 2.012, canteria, '#3f2c20');
   for (const s of [-1, 1]) {
-    reg.d(poste, canteria, s * 1.05, 1.5, 0.2, 0.26, 2.9, 0.26);
-    reg.d(caja, canteria, s * 1.05, 0.12, 0.2, 0.4, 0.24, 0.4);
-    reg.d(caja, canteria, s * 1.05, 3.0, 0.2, 0.36, 0.16, 0.36);
+    reg.d(poste, canteria, s * 1.12, 1.39, .219, .297, 2.68, .297);
+    reg.d(caja, canteria, s * 1.12, .17, .2, .415, .34, .4);
+    reg.d(caja, canteria, s * 1.12, 2.794, .214, .416, .209, .382);
+    for (const u of [2.4, 4.3]) ventana(reg, s*u, 1.48, .678, 1.28, '#543d2e', true, '#bdb5a8');
+    for (const u of [1.737,4.981]) {
+      reg.d(caja, canteria, s * u, 4.586, .084, .338, 2.637, .169);
+      for (let k=-1; k<=1; k++) reg.d(caja, '#635c57', s*u+k*.073, 4.581, .166, .023, 2.193, .024);
+      for (const h of [3.383,5.746]) reg.d(caja, canteria, s*u, h, .153, .457, .17, .274);
+    }
+    ventana(reg,s*3.353,4.389,.897,1.574,'#454e3c',false,canteria);
+    reg.d(arco,canteria,s*3.353,5.283,.096,1.537,.776,.16);
+    reg.d(arco,'#b3a897',s*3.353,5.282,.187,1.285,.571,.054);
+    reg.d(caja,canteria,s*3.353,5.241,.132,1.701,.136,.287);
   }
-  reg.d(caja, canteria, 0, 3.2, 0.2, 2.6, 0.26, 0.4);
-  reg.d(fronton, canteria, 0, 3.33, 0.15, 2.4, 0.55, 0.3);
-  reg.d(caja, '#9d968c', 0, 4.15, 0.1, 0.55, 0.6, 0.1);
-  reg.d(esfera, '#9d968c', 0, 4.5, 0.1, 0.18, 0.12, 0.08);
-  for (const u of [-4.3, -2.4, 2.4, 4.3]) ventana(reg, u, 1.45, 0.62, 1.0, '#6b4632', true);
-  for (const u of [2.4, 4.3]) ventana(reg, u, 3.75, 0.62, 1.05, '#6b4632');
-  balcon(reg, -3.35, 2.7, 2.6, 1);
+  reg.d(caja,canteria,0,3.126,.132,11.538,.21,.316);
+  reg.d(caja,canteria,0,4.315,.096,1.64,2.1,.138);
+  reg.luz(0,4.289,.18,1.296,1.923);
+  reg.d(caja,tea,0,4.285,.221,.067,1.96,.081);
+  reg.d(fronton,canteria,0,5.317,.123,2.213,.445,.248);
+  reg.d(caja,canteria,0,3.342,.49,2.978,.179,.942);
+  for (const h of [3.47, 4.011]) reg.d(caja,hierro,0,h,.915,2.811,.051,.056);
+  for (let k=-10;k<=10;k++) {
+    reg.d(poste,hierro,k*.139,3.727,.915,.033,.554,.034);
+    if(k%2===0) reg.d(esfera,hierro,k*.139,3.779,.915,.049,.062,.047);
+  }
+  for(const s of [-1,1]){
+    reg.d(caja,hierro,s*1.389,4.01,.549,.046,.054,.763);
+    for(let k=0;k<4;k++)reg.d(poste,hierro,s*1.389,3.72,.31+k*.151,.034,.559,.034);
+  }
   farolPared(reg, 5.2, 2.6);
-  // Palacio Episcopal: fachada de una planta con portada mudéjar (arco con alfiz y escudo),
-  // patio con palmera y una crujía alta al fondo.
+  // El alfiz enmarca la portada del palacio. El balcón protegido por
+  // listones de madera vuelve la esquina hacia Obispo Codina.
   const piedraPE = '#8b7f71',
     muroPE = tenido(cal, '#f2eadb');
   ocupado.push([-1.5, -11.4, 13.2, -1.6]);
-  superficie(caja, muroPE, 5.85, 2.0, -3.0, 14.7, 4.0, 2.8, 2.6);
+  marcar('palacio', superficie(caja, muroPE, 5.85, 2.0, -3.0, 14.7, 4.0, 2.8, 2.6));
   tejado(5.85, -3.0, 14.7, 2.8, 4.0);
   superficie(caja, muroPE, 5.85, 2.6, -9.9, 14.7, 5.2, 3.0, 2.6);
   tejado(5.85, -9.9, 14.7, 3.0, 5.2);
@@ -583,6 +614,33 @@ export function trazarVegueta(t: Taller): Sitio {
   for (const s of [-1, 1]) obispo.d(caja, piedraPE, 0.15 + s * 1.1, 2.76, 0.15, 0.12, 1.2, 0.06);
   obispo.d(caja, '#9d968c', 0.15, 3.65, 0.1, 0.5, 0.42, 0.08);
   for (const u of [-5.6, -3.0, 3.3, 5.9]) ventana(obispo, u, 1.7, 0.66, 1.15, '#2f4d3a', true);
+  const celosia = frente(12.451, -1.598, 0);
+  for (const altura of [2.463, 4.221]) {
+    celosia.d(caja, tea, 0, altura, .387, 2.477, .136, 1.163);
+    celosia.d(caja, '#985438', 0, altura + .084, .388, 2.533, .046, 1.232);
+  }
+  celosia.d(caja,'#51321f',0,3.323,.375,2.337,1.688,.965);
+  for(const [x,z,giro,w] of [[12.451,-.695,0,2.413],[13.659,-1.286,Math.PI/2,1.176],[11.243,-1.286,-Math.PI/2,1.176]]) {
+    const p=frente(x,z,giro);
+    for(let i=0;i<5;i++)p.d(caja,tea,(i/4-.5)*w,3.334,.041,.067,1.637,.073);
+    for(const h of [2.579,3.085,4.102])p.d(caja,'#ae683e',0,h,.058,w,.068,.071);
+    for(let k=-1;k<=1;k++){
+      const u=w*k*.328;
+      for(let j=0;j<3;j++)p.d(caja,'#895432',u+(j-1)*w*.103,2.821,.071,w*.081,.339,.062);
+    }
+    for(let k=-4;k<=4;k++){
+      const h=3.588+k*.099;
+      p.d(caja,'#a8663d',0,h,.086,w,.038,.033);
+    }
+    for(let j=0;j<Math.ceil(w/.117);j++)p.d(caja,'#a8663d',j*.117-w/2+.03,3.588,.093,.027,.964,.033);
+  }
+  for(const s of [-1,1]){
+    obispo.d(caja,'#97816c',.15+s*1.1,2.056,.219,.254,.271,.348);
+    obispo.d(esfera,'#ccad8b',.15+s*1.1,2.091,.414,.106,.133,.079);
+  }
+  for(let k=-3;k<=3;k++)obispo.d(esfera,'#c7ae93',.15+.269*k,3.321,.204,.069,.056,.071);
+  for(let k=0;k<50;k++)obispo.d(poste,piedraPE,k*.292-7.112,4.197,.124,.086,.402,.086);
+  obispo.d(caja,piedraPE,0,4.41,.138,14.618,.096,.167);
   farolPared(obispo, -1.6, 2.7);
   farolPared(obispo, 1.9, 2.7);
   const fondoPE = frente(5.85, -8.4, 0);
@@ -601,14 +659,14 @@ export function trazarVegueta(t: Taller): Sitio {
   fila([-23.6, -20.2, -17, -11, -5.6], 14.2, 18.2, Math.PI, [2.6, 2.5, 2.7, 2.6]);
   fila([5, 9.2, 13.2], 14.2, 18.2, Math.PI, [2.6, 2.7]);
   ocupado.push([-5.6, 14.2, 5, 18.4]);
-  superficie(caja, tenido(cal, '#efe3c6'), -0.3, 1.7, 16.3, 10.6, 3.4, 4.2, 2.6);
+  marcar('castillo', superficie(caja, tenido(cal, '#efe3c6'), -0.3, 1.7, 16.3, 10.6, 3.4, 4.2, 2.6));
   azotea(-0.3, 16.3, 10.6, 4.2, 3.4);
   const viera = frente(-0.3, 14.2, Math.PI);
   lienzo(viera, 10.6, 3.4, canteria, canteria);
   portada(viera, 0, 1.0, 1.75, canteria, '#3f2c20');
   viera.d(caja, canteria, 0, 2.95, 0.12, 0.4, 0.4, 0.1);
   for (const s of [-1, 1]) {
-    balcon(viera, s * 2.8, 1.85, 2.2, 0.75);
+    balcon(viera, s * 2.8, 2.116, 2.2, 0.71);
     ventana(viera, s * 2.8, 1.1, 0.6, 0.8, '#3e6b4d', true);
     ventana(viera, s * 4.5, 2.6, 0.5, 0.7, '#3e6b4d');
     ventana(viera, s * 4.5, 1.1, 0.5, 0.7, '#3e6b4d', true);
@@ -637,69 +695,121 @@ export function trazarVegueta(t: Taller): Sitio {
   fila([18.4, 22.6, 26.8, 31, 35], -9.6, -5.4, 0, [4.4, 4.8, 4.2, 4.6]);
 
   // --- Pilar Nuevo y Casa de Colón ---
-  // Pilar: pila octogonal con su columna.
-  pieza(octogono, '#9d958a', 40.5, 0.28, 5.5, 1.5, 0.56, 1.5);
-  pieza(octogono, '#5d96a2', 40.5, 0.55, 5.5, 1.3, 0.04, 1.3);
-  pieza(poste, '#a8a094', 40.5, 0.95, 5.5, 0.22, 1.0, 0.22);
-  pieza(esfera, '#a8a094', 40.5, 1.5, 5.5, 0.2, 0.14, 0.2);
+  const agua = aguaFuente(t.escena);
+  const pilas = labrarFuentes(t);
+  for (const malla of pilas.pilar) marcar('pilar', malla);
+  for (const malla of pilas.fuente) marcar('fuente', malla);
   // Casa de Colón: muros blancos, gran portada de piedra labrada y balcones de tea.
   ocupado.push([35, -5, 45, 1.5]);
-  superficie(caja, tenido(cal, '#f4ecdb'), 40, 2.7, -1.75, 10, 5.4, 6.5, 2.6);
+  marcar('colon', superficie(caja, tenido(cal, '#f4ecdb'), 40, 2.7, -1.75, 10, 5.4, 6.5, 2.6));
   azotea(40, -1.75, 10, 6.5, 5.4);
   const colon = frente(40, 1.5, 0),
-    dorada = '#b39d78';
-  lienzo(colon, 10, 5.4, dorada, dorada);
-  portada(colon, 0, 1.4, 2.4, dorada, '#3f2c20');
+    piedraVerde = '#759686';
+  lienzo(colon, 10, 5.4, piedraVerde, piedraVerde);
+  portada(colon, 0, 1.4, 2.4, piedraVerde, '#3f2c20');
   for (const u of [-1.55, -1.15, 1.15, 1.55]) {
-    colon.d(caja, dorada, u, 0.25, 0.22, 0.32, 0.5, 0.32);
-    colon.d(poste, dorada, u, 1.9, 0.22, 0.22, 2.8, 0.22);
-    colon.d(caja, dorada, u, 3.36, 0.22, 0.3, 0.14, 0.3);
+    colon.d(caja, piedraVerde, u, 0.25, 0.22, 0.32, 0.5, 0.32);
+    colon.d(poste, piedraVerde, u, 1.9, 0.22, 0.22, 2.8, 0.22);
+    colon.d(caja, piedraVerde, u, 3.36, 0.22, 0.3, 0.14, 0.3);
   }
-  colon.d(caja, dorada, 0, 3.6, 0.24, 3.7, 0.32, 0.48);
-  colon.d(caja, dorada, 0, 4.35, 0.12, 2.1, 1.2, 0.2);
+  colon.d(caja, piedraVerde, 0, 3.6, 0.24, 3.7, 0.32, 0.48);
+  colon.d(caja, piedraVerde, 0, 4.35, 0.12, 2.1, 1.2, 0.2);
   colon.d(caja, '#3a2a1f', 0, 4.3, 0.23, 0.7, 0.9, 0.04);
   colon.luz(0, 4.3, 0.26, 0.5, 0.75);
   for (const s of [-1, 1]) {
-    colon.d(poste, dorada, s * 0.55, 4.3, 0.28, 0.12, 0.95, 0.12);
-    colon.d(esfera, dorada, s * 1.45, 3.95, 0.3, 0.16, 0.2, 0.16);
+    colon.d(poste, piedraVerde, s * 0.55, 4.3, 0.28, 0.12, 0.95, 0.12);
+    colon.d(esfera, piedraVerde, s * 1.45, 3.95, 0.3, 0.16, 0.2, 0.16);
     balcon(colon, s * 3.1, 2.75, 2.3, 1);
-    ventana(colon, s * 3.1, 1.3, 0.62, 0.95, '#3e6b4d', true, dorada);
+    ventana(colon, s * 3.1, 1.3, 0.62, 0.95, '#3e6b4d', true, piedraVerde);
   }
-  colon.d(caja, '#9d8d70', 0, 5.0, 0.18, 0.6, 0.5, 0.1);
+  colon.d(caja, '#607f72', 0, 5.0, 0.18, 0.6, 0.5, 0.1);
+  // Talla de la portada verde. Repetir las rosetas sobre el arco y dar
+  // relieve a la piedra con hojas en las enjutas y columnas anilladas.
+  const relieve = '#a0b8a2', fondo = '#446658';
+  for (let k=0; k<=14; k++){
+    const a=k*Math.PI/14, u=Math.cos(a), v=Math.sin(a);
+    colon.d(caja, k%2 ? '#749784' : '#829e8e', .853*u,2.4+.853*v,.158,.296,.14,.196,0,a);
+    colon.d(esfera,relieve,.839*u,2.4+.839*v,.262,.064,.064,.046);
+  }
+  for(const s of [-1,1]){
+    for (const q of [1.15,1.55]) for (const h of [.637,1.41,2.495,3.187]) {
+      colon.d(poste,fondo,s*q,h,.22,.295,.12,.306);
+      colon.d(poste,relieve,s*q,h+.061,.22,.283,.061,.282);
+    }
+    for (let k=0; k<7; k++) {
+      colon.d(caja,relieve,s*.848,.664+.239*k,.207,.127,.127,.09,0,Math.PI/4);
+      colon.d(esfera,'#8fa799',s*(.812+k*.125),4.038+.517*Math.cos(k*.26),.246,.092,.137,.077,0, -.54*s);
+    }
+    for (const h of [.692,1.416,2.14]){
+      colon.d(caja,'#533a24',s*.343,h,.091,.572,.643,.065);
+      colon.d(caja,'#3e2e22',s*.343,h,.137,.434,.489,.048);
+    }
+    colon.d(esfera, '#c5a75f',s*.101,1.231,.194,.06,.053,.054);
+    colon.d(aro,relieve,s*.85,4.099,.365,.442,.414,.742);
+  }
+  for(let i=-6; i<=6; i++){
+    colon.d(caja, fondo, i*.265,3.64,.503,.171,.171,.061,0,Math.PI/4);
+    colon.d(esfera,relieve,i*.265,3.64,.535,.074,.074,.061);
+  }
   farolPared(colon, -4.72, 2.4);
   farolPared(colon, 4.72, 2.4);
   const colonOeste = frente(35, -1.75, -Math.PI / 2);
   balcon(colonOeste, 0, 2.75, 2.4, 1);
-  ventana(colonOeste, 0, 1.3, 0.62, 0.95, '#3e6b4d', true, dorada);
-  for (const s of [-1, 1]) ventana(colonOeste, s * 2.3, 3.9, 0.55, 1.0, '#3e6b4d', false, dorada);
+  ventana(colonOeste, 0, 1.3, 0.62, 0.95, '#3e6b4d', true, piedraVerde);
+  for (const s of [-1, 1]) ventana(colonOeste, s * 2.3, 3.9, 0.55, 1.0, '#3e6b4d', false, piedraVerde);
 
-  // --- Plazoleta del Espíritu Santo: templete sobre la fuente, laureles y la ermita ---
+  // --- Plazoleta del Espíritu Santo: templete sobre la fuente, jardín y ermita ---
   const tx = -32.5,
     tz = 13;
-  pieza(octogono, '#bdb5a8', tx, 0.15, tz, 2.6, 0.3, 2.6);
-  pieza(octogono, '#a59d90', tx, 0.55, tz, 1.7, 0.5, 1.7);
-  pieza(octogono, '#5d96a2', tx, 0.78, tz, 1.5, 0.04, 1.5);
-  pieza(poste, '#bdb5a8', tx, 1.1, tz, 0.18, 0.7, 0.18);
-  pieza(cupula, '#bdb5a8', tx, 1.45, tz, 0.25, 0.12, 0.25);
   for (const dx of [-0.95, 0.95])
     for (const dz of [-0.95, 0.95]) {
       pieza(poste, '#ebe4d6', tx + dx, 1.55, tz + dz, 0.2, 2.5, 0.2);
       pieza(caja, '#ebe4d6', tx + dx, 2.85, tz + dz, 0.3, 0.12, 0.3);
     }
-  pieza(caja, '#ebe4d6', tx, 3.0, tz, 2.3, 0.26, 2.3);
+  marcar('fuente', superficie(caja, pilas.piedra, tx, 3.0, tz, 2.3, 0.26, 2.3, 2.48));
   pieza(cupula, '#d6cdbd', tx, 3.12, tz, 1.05, 0.85, 1.05);
   pieza(piramide, '#bdb5a8', tx, 4.2, tz, 0.16, 0.45, 0.16);
-  arbol(-35.6, 9.4, 2.4, 2.3);
-  arbol(-35.6, 16.8, 2.5, 2.2);
-  arbol(-29.4, 8.4, 2.2, 1.9);
+  // En el jardín conviven el drago y la araucaria. Abrir la copa del
+  // primero por encima del paso y escalonar la de la conífera.
+  const [[ax, az], [dx, dz], [lx, lz, alto, radio]] = JARDIN;
+  arbol(lx, lz, alto, radio);
+  pieza(poste, '#826241', ax, 3.116, az, .255, 6.24, .266);
+  for (let piso = 0; piso < 8; piso++) {
+    const radio = 1.858 - piso * .209, y = 2.657 + piso * .526;
+    for (let j = 0; j < 8; j++) {
+      const a = j * Math.PI / 4 + piso * .456, c = Math.cos(a), s = Math.sin(a);
+      pieza(esfera, j % 3 === 1 ? '#376452' : '#407058',
+        ax + c * radio * .58, y, az + s * radio * .58, radio * .697, .233, .402, .096 * s, -a, .076 * c);
+      pieza(esfera, '#68904e', ax + c * radio, y + .091, az + s * radio,
+        radio * .294, .115, .217, .138 * s, -a, .137 * c);
+    }
+  }
+  pieza(poste, '#8e674e', dx, 1.237, dz, .487, 2.461, .452);
+  for (let k = 0; k < 9; k++) {
+    const a = k * 2.393, c = Math.cos(a), s = Math.sin(a), r = .483 + k * .097;
+    const h = 3.942 - r * .692;
+    const punta = new T.Vector3(c * r, h - 2.105, s * r);
+    const giro = new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(
+      new T.Vector3(0, 1, 0), punta.clone().normalize()));
+    pieza(poste, '#9a7155', dx + c * r * .5, (h + 2.105) * .5, dz + s * r * .5,
+      .227, punta.length() + .148, .235, giro.x, giro.y, giro.z);
+    const x = dx + c * r, z = dz + s * r;
+    pieza(esfera, '#38544a', x, h, z, .447, .262, .423);
+    for (let j = 0; j < 11; j++) {
+      const b = j * 2.39, d = .19 + .131 * (j % 3);
+      pieza(piramide, ['#385d4e', '#608462', '#92a56a'][j % 3],
+        x + Math.cos(b) * d, h + .213, z + Math.sin(b) * d,
+        .104, .879, .105, Math.sin(b) * d * 2.67, 0, -Math.cos(b) * d * 2.67);
+    }
+  }
   fila([-37, -32.6, -28], 2.5, 7, 0, [4.4, 4.8]);
-  casona([-41.4, 7, -37, 11.5], 4.4, -Math.PI / 2, '#a9bad0', true);
-  casona([-41.4, 11.5, -37, 16], 4.0, -Math.PI / 2, '#d98b5f');
-  casona([-41.4, 16, -37, 19.6], 3.8, -Math.PI / 2, '#e8cd88');
+  casona([-41.4, 7, -37, 11.5], 4.4, Math.PI / 2, '#a9bad0', true);
+  casona([-41.4, 11.5, -37, 16], 4.0, Math.PI / 2, '#d98b5f');
+  casona([-41.4, 16, -37, 19.6], 3.8, Math.PI / 2, '#e8cd88');
   fila([-37, -32.4, -28], 19, 22.6, Math.PI, [2.6, 2.5]);
   // Ermita del Espíritu Santo: blanca, portada de piedra y espadaña con su campana.
   ocupado.push([-28, 14.2, -23.6, 19]);
-  superficie(caja, tenido(cal, '#f6f1e6'), -25.8, 1.9, 16.6, 4.4, 3.8, 4.8, 2.6);
+  marcar('fuente', superficie(caja, tenido(cal, '#f6f1e6'), -25.8, 1.9, 16.6, 4.4, 3.8, 4.8, 2.6));
   tejado(-25.8, 16.6, 4.4, 4.8, 3.8);
   const ermita = frente(-28, 16.6, -Math.PI / 2);
   lienzo(ermita, 4.8, 3.8, canteria, blanco);
@@ -742,5 +852,10 @@ export function trazarVegueta(t: Taller): Sitio {
         }
 
   for (const g of [octogono, disco, cupula, arco, fronton, hexagono, enjuta, aro]) g.dispose();
-  return { amarres: [], enSeco: [] };
+  return {
+    amarres: [], enSeco: [], hitos, recortables: [...tintes.values(), ...pinturas, pilas.piedra],
+    actualizar(_dt, tiempo, pos, _dialogo, _hablar, reducir) {
+      agua(tiempo, pos, reducir);
+    },
+  };
 }

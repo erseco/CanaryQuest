@@ -1888,3 +1888,29 @@ Para el paso de la calle Mayor al parque y la continuación hacia el puerto
 se consultó el [itinerario recogido en Spanish Railway](https://www.spanishrailway.com/5881/).
 Se han acortado las distancias. Las tres paradas, los comercios, el carro
 de flores, las señales y la conducción son una interpretación para el juego.
+
+#### Santa Ana, el Espíritu Santo y el Pilar Nuevo
+
+Modelos, jardines, ornamentos, animación de las fuentes y código originales de
+CanaryQuest (GPL-3.0). Se conservan el trazado y la escala de la maqueta de
+Vegueta. El paseo se contrastó con la [ruta del Cabildo](https://www.grancanaria.com/turismo/serviciosmultimedia/audioguias/las-palmas-de-gran-canaria/ruta-vegueta/),
+la [guía histórica municipal](https://www.laspalmasgc.es/es/la-ciudad/rutas-por-la-ciudad/la-ciudad-historica/)
+y las fichas de [Santa Ana](https://lpavisit.com/atractivo/plaza-de-santa-ana/),
+[las Casas Consistoriales](https://lpavisit.com/atractivo/casas-consistoriales/)
+y [el Pilar Nuevo](https://lpavisit.com/atractivo/plaza-del-pilar-nuevo/).
+
+La posición de los canes, el hierro colado y su acabado verde siguen el
+[inventario de Mapping Canarias](https://mappingcanarias.com/las-palmas-de-gran-canaria/mapa/grupo-escultorico-de-los-perros-de-la-plaza-santa-ana).
+Se alternan cuatro siluetas inspiradas en el [catálogo de fundición](https://e-monumen.net/monumen/chiens-perros-8-vegueta-las-palmas-de-gran-canaria/).
+La talla, los giros y el orden de las parejas son interpretaciones.
+Para el templete de la [catedral](https://mappingcanarias.com/las-palmas-de-gran-canaria/mapa/catedral-de-santa-ana),
+la celosía del [Palacio Episcopal](https://mappingcanarias.com/las-palmas-de-gran-canaria/mapa/palacio-episcopal)
+y la forja de la [Casa Regental](https://mappingcanarias.com/las-palmas-de-gran-canaria/mapa/casa-regental)
+se consultaron sus fichas de arquitectura. Para la calle del Castillo,
+véase el [estudio sobre los balcones de madera](https://revistas.grancanaria.com/index.php/aea/article/download/1048/1040#page=25).
+
+La pila circular y sus dos escalones se basan en el
+[plan especial de Vegueta y Triana, ficha 08](https://www.laspalmasgc.es/export/sites/laspalmasgc/.galleries/documentos-urbanismo/DOC.2_VT_Mem_Inf_Vol2_med_amb.pdf#page=118).
+Para la portada de piedra verde de la Casa de Colón y el jardín del templete se consultó
+[Turismo de Gran Canaria](https://www.grancanaria.com/turismo/isla-de-gran-canaria/municipios-de-gran-canaria/las-palmas-de-gran-canaria/recorrervegueta/).
+La disposición de la vegetación y el caudal de las fuentes se han adaptado al paseo.

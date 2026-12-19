@@ -156,8 +156,9 @@ export async function abrirPuerto(
   const sebo = pueblo === 'caleta-de-sebo';
   const julan = pueblo === 'el-julan';
   const triana = pueblo === 'triana';
-  const medianias = triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  let apertura = triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  const vegueta = plano.sitio === 'vegueta';
+  const medianias = vegueta || triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
+  let apertura = vegueta ? 2.371 : triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -174,7 +175,7 @@ export async function abrirPuerto(
     : jameos ? async () => (await import('./sitios/jameos')).cieloMalpais()
     : sebo ? async () => (await import('./sebo/risco')).panoramaChinijo()
     : julan ? async () => (await import('./sitios/julan-horizonte')).horizonteJulan()
-    : triana ? async () => (await import('./triana/cielo')).cieloTriana()
+    : triana || vegueta ? async () => (await import('./triana/cielo')).cieloTriana()
     : pinar ? async () => (await import('./sitios/pinar-horizonte')).horizontePinar()
     : villa ? async () => (await import('./sitios/villa-horizonte')).horizonteVilla()
     : litoral || guinea ? async () => (await import('./sitios/escarpe')).horizonteGolfo() : undefined;
@@ -547,8 +548,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = vegueta ? -1.533 : triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = vegueta ? 17.358 : triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -3234,7 +3235,7 @@ export async function abrirPuerto(
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
-      : rambleta || hilario || jameos || triana ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
+      : rambleta || hilario || jameos || triana || vegueta ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
       : plano.sitio === 'tamaduste' || orchilla || pinar || julan || sebo || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
@@ -3511,6 +3512,7 @@ export async function abrirPuerto(
     aula?.actualizar(dt, tiempo, camara, jugador.visible && !casaActual && !lance, reducir, ancho, alto);
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);
+    if (vegueta) apertura = 2.371 + 2.942 * T.MathUtils.smoothstep(pendiente ?? 0, .633, 1.454);
     if (rambleta) apertura = 1.434 + 1.35 * T.MathUtils.smoothstep(-pos.z, 1, 3.2);
     despejar(escaparate || casaActual || lance || detalle ? undefined : pos, apertura);
     if (!casaActual && rotulos.length) {

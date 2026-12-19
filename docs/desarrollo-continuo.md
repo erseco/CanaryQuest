@@ -29,6 +29,14 @@
   sellos de precisión. El pasaje de la mochila permite viajar de nuevo
   sin conducir. Se probó la recarga tras dos paradas, la vuelta completa
   y el viaje desde Mogán, con teclas y con arrastres simulados.
+- **Vegueta**. Once rincones con dos vistas. Toca los perros de hierro,
+  las fachadas o las fuentes. Con E se ven los otros cuatro canes,
+  el rosetón, el balcón de celosía o los naranjos. Se puede pasar bajo
+  los nueve arcos y volver desde el Pilar Nuevo por la calle del Espíritu
+  Santo. Se simularon los 96 toques en ocho tamaños, el paseo de ida y
+  vuelta desde Triana y la recarga en los dos barrios. En el giro con
+  la catedral a la espalda, la vista se eleva y se recorta parte de
+  la cubierta. Falta valorar el gesto y las transiciones en móvil real.
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
@@ -606,6 +614,6 @@
 
 ## Prioridades
 
-- Ampliar el paseo por Santa Ana en Vegueta y dar vida a los balcones de Teror.
+- Dar juego a los perros de Santa Ana y llevar el paseo a los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

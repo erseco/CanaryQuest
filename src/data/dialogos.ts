@@ -3127,3 +3127,61 @@ export const TRANVIA = {
   teclasPasos: '↑ Vapor · → Rodar · ↓ Freno · E Silbato · G Vista · H En vivo',
   teclasViaje: 'E Silbato · G Vista · H Turnos · P Pausa',
 };
+
+export const VEGUETA = {
+  plaza: {
+    nombre: 'Plaza de Santa Ana',
+    texto: 'Ponte entre las dos hileras de palmeras. Al fondo se alzan las torres de la catedral. ¿Qué edificio le hace frente?',
+    reverso: 'Las Casas Consistoriales. En esta plaza se reunían quienes gobernaban la ciudad y quienes dirigían la Iglesia.',
+  },
+  canes: {
+    nombre: 'Los perros de Santa Ana',
+    texto: 'Hay cuatro a cada lado de la escalera. Fíjate en las patas. ¿Cuántos esperan de pie?',
+    reverso: 'Ninguno. Hay cuatro sentados y cuatro tumbados. Son de hierro colado y llevan pintura verde. Desde 1895 vigilan la plaza.',
+  },
+  catedral: {
+    nombre: 'Catedral de Santa Ana',
+    texto: 'Las dos torres enmarcan la fachada. Busca la ventana redonda sobre las tres puertas.',
+    reverso: 'El rosetón deja pasar la luz. Tras este frente neoclásico, las columnas góticas se abren arriba como las hojas de una palmera.',
+  },
+  palacio: {
+    nombre: 'Palacio Episcopal',
+    texto: 'Sigue con la vista el rectángulo de piedra que rodea la entrada del palacio. Se llama alfiz.',
+    reverso: 'Asómate a la esquina de Obispo Codina. Desde el balcón de celosía se podía mirar a la calle entre los listones.',
+  },
+  regente: {
+    nombre: 'Casa Regental',
+    texto: 'El regente de la Real Audiencia vivía aquí. Busca el balcón de hierro justo encima del arco.',
+    reverso: 'La casa sigue ligada a la justicia. Hoy es sede del Tribunal Superior de Justicia de Canarias.',
+  },
+  arcos: {
+    nombre: 'Casas Consistoriales',
+    texto: 'Cuenta los arcos del soportal. Hay nueve. El del centro está justo debajo del reloj.',
+    reverso: 'Un incendio destruyó el antiguo ayuntamiento en 1842. Al reconstruirlo, volvieron a abrir el soportal hacia la plaza.',
+  },
+  castillo: {
+    nombre: 'Calle del Castillo',
+    texto: 'A la sombra de los balcones se camina sobre adoquines. Mira por debajo del suelo de madera.',
+    reverso: '¡Más canes! Así se llaman las piezas de madera que salen de la pared para sostener el balcón.',
+  },
+  naranjos: {
+    nombre: 'Patio de los Naranjos',
+    texto: 'A un lado de la catedral, sobre el muro, asoman las copas del patio. Busca los frutos anaranjados.',
+    reverso: 'El patio comunica la catedral con el Museo Diocesano de Arte Sacro. Continúa por el callejón hasta el Pilar Nuevo.',
+  },
+  pilar: {
+    nombre: 'Pilar Nuevo',
+    texto: 'Dos escalones, una pila redonda y una columna de piedra. Aquí se llenaban los cántaros.',
+    reverso: 'Las mujeres se encontraban junto a la fuente al venir por agua. Hoy, los domingos, se monta aquí el mercadillo de artesanía.',
+  },
+  fuente: {
+    nombre: 'Plaza del Espíritu Santo',
+    texto: 'Aquí la fuente tiene techo. Manuel Ponce de León diseñó el templete de piedra en el siglo XIX.',
+    reverso: 'Al volver la vista hacia la ermita verás su campana. El muro sube por encima del tejado para sostenerla.',
+  },
+  colon: {
+    nombre: 'Casa de Colón',
+    texto: 'Mira entre los dos balcones de madera. La portada que da al Pilar Nuevo está tallada en piedra verde.',
+    reverso: 'Parte del museo ocupa la antigua casa del gobernador. Aquí se cuenta la historia de los viajes entre Canarias y América.',
+  },
+};

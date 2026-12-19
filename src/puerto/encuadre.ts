@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { mirarVegueta, seguirVegueta } from './vegueta/camara';
 import { mirarTriana, seguirTriana } from './triana/camara';
 import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
@@ -20,7 +21,7 @@ export function seguirPaseo(
   // Solo el seguimiento urbano cambia la lente a cada paso. Recuperar el
   // zoom recibido si se reutiliza esa cámara para otro paseo.
   const anterior = lenteDeEntrada.get(camara);
-  if (plano.sitio === 'triana') {
+  if (plano.sitio === 'triana' || plano.sitio === 'vegueta') {
     if (anterior === undefined) lenteDeEntrada.set(camara, camara.zoom);
   } else if (anterior !== undefined) {
     lenteDeEntrada.delete(camara);
@@ -224,6 +225,7 @@ export function seguirPaseo(
     const norte = T.MathUtils.smoothstep(-centro.z - frente * alcance, 5, 10.74);
     inclinacion = base + Math.max(.379 * oeste, .208 * norte) * cerca;
   }
+  if (plano.sitio === 'vegueta') return seguirVegueta(camara, centro, alcance, frente, lado);
   if (plano.sitio === 'triana') return seguirTriana(camara, centro, alcance, frente, lado);
   if (plano.sitio === 'betancuria') {
     // Salvar la torre a corta distancia y los tejados al cruzar el
@@ -290,6 +292,7 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'vegueta') return mirarVegueta(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'triana') return mirarTriana(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'ensenada') {
     // De lado se reconoce la casa sobre la lengua de lava. La cámara
