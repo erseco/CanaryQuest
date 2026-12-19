@@ -280,6 +280,10 @@ export const RASTRO = {
 
 export const MASPALOMAS = {francia:'Av. de Francia · CITA',tirajana:'Av. de Tirajana · Dunas',pepe:'PEPE CHIRINGO',cita:'CITA',riu:'RIU PALACE'};
 export const VISITAS = {
+  teide: {
+    nombre: 'El Teide · La Rambleta', zona: 'La Orotava · Tenerife',
+    descripcion: 'Sigue las cabinas del teleférico, mira el pilón del Teide y asómate a Pico Viejo desde lo alto.',
+  },
   timanfaya: {
     nombre: 'Montañas del Fuego', zona: 'Tinajo · Lanzarote',
     descripcion: 'Mira el vapor del Islote de Hilario, asómate al horno de El Diablo y vuela con el cuervo sobre la guagua.',
@@ -2631,4 +2635,51 @@ export const ALISIOS = {
   isla: 'LANZAROTE',
   mirarCaldera: 'Al final del vuelo, el cuervo ve el cráter del Corazoncillo desde lo alto. La guagua sigue por la carretera entre las coladas.',
   plumas: (n: number, total: number) => `¡Billete en la mochila! Has recogido ${n} de ${total} plumas.`,
+};
+
+export const TEIDE = {
+  nombre: 'El Teide · La Rambleta',
+  linea: 'Teleférico del Teide',
+  estacion: 'La Rambleta · 3.555 m',
+  empezar: 'T · Miradores',
+  seguir: 'T · Siguiente vista',
+  volver: 'T · A la estación',
+  cabina: 'V · Teleférico',
+  viajar: 'V · Seguir cabina',
+  pausa: 'V · Pausa',
+  reanudar: 'V · Continuar',
+  pasos: 'V · Otra vista',
+  rotulos: ['Teleférico', 'La Rambleta', 'El Pilón', '11  La Fortaleza', '12  Pico Viejo', 'Pico Viejo'],
+  paradas: [
+    {
+      nombre: 'Las dos cabinas',
+      texto: 'En La Rambleta estás a 3.555 metros de altura. La cabina azul está a punto de asomar por la estación.',
+      reverso: 'Mientras una sube, la otra baja. Las dos recorren la misma distancia. Fíjate en el balanceo al pasar por las torres.',
+    },
+    {
+      nombre: 'Mirador de La Rambleta',
+      texto: 'Asómate al sur. Bajo los cables se abre el circo de Las Cañadas, rodeado por un gran paredón que parece una herradura.',
+      reverso: 'Mira la mancha clara en el fondo. Es el Llano de Ucanca. Desde los Roques de García parece mucho más grande.',
+    },
+    {
+      nombre: 'El Pilón',
+      texto: 'Esa punta clara es el último cono del Teide. ¿Ves las lenguas negras que bajan desde lo alto?',
+      reverso: 'El sendero de Telesforo Bravo sube al pico y tiene acceso restringido. Desde aquí se ve el contraste entre las lavas y la cumbre.',
+    },
+    {
+      nombre: 'Mirador de La Fortaleza',
+      texto: 'Por este lado asoman las laderas verdes del norte de Tenerife. A veces los alisios acumulan nubes sobre los pinos.',
+      reverso: 'Mira cómo se abre el mar de nubes. Abajo queda el valle de La Orotava.',
+    },
+    {
+      nombre: 'Camino de Pico Viejo',
+      texto: 'Al oeste de la estación, el sendero rodea el cono por encima de las coladas. Los bloques oscuros parecen olas detenidas.',
+      reverso: 'A ras de suelo se distinguen los bordes de las coladas. Con la luz de lado, las grietas se ven más profundas.',
+    },
+    {
+      nombre: 'Mirador de Pico Viejo',
+      texto: 'El cráter de Pico Viejo parece un cuenco de muchos colores. ¡Del otro lado queda el oeste de Tenerife!',
+      reverso: 'En un día despejado se distinguen La Gomera, La Palma y El Hierro en el horizonte.',
+    },
+  ],
 };

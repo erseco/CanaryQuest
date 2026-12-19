@@ -1743,3 +1743,28 @@ La [guía del MITECO](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-p
 y el [libro del Geoparque, página 51](https://geoparquelanzarote.org/wp-content/uploads/2020/Libro-Geoparque-Lanzarote-fuego-agua-viento.pdf#page=51)
 orientan los hitos de la ruta y la formación del Manto de la Virgen.
 Solo se han consultado como referencia.
+
+### El Teide · La Rambleta
+
+Relieve, nubes, miradores, pavimentos, estaciones, cables y cabinas
+animadas son obras originales de CanaryQuest (GPL-3.0). La maqueta
+comprime distancias, pendientes y tiempos. Los carteles son del juego.
+No se incluyen fotografías, mapas de terceros ni recorridos de navegación.
+
+La [guía de miradores del parque](https://www.gobiernodecanarias.org/cmsgob1/export/sites/parquesnacionales/recursos/documentos/teide/GUIA-MIRADORES.pdf#page=2)
+orienta la altura y la vista de Ucanca. Los paisajes del norte y del oeste
+se basan en las descripciones de [La Fortaleza](https://www.volcanoteide.com/es/teleferico_del_teide/prepara_tu_visita)
+y del [camino de Pico Viejo](https://blog.volcanoteide.com/es/como-es-el-sendero-del-teide-al-mirador-de-pico-viejo).
+La [historia del teleférico](https://www.volcanoteide.com/es/teleferico_del_teide/la_historia_del_teleferico)
+describe el tendido y las dos cabinas. Referencia visual de la estación
+y los colores del vehículo en [Turismo de Tenerife](https://www.webtenerife.it/cosa-visitare/parco-nazionale-teide/teleferica-teide/).
+
+Para orientar el eje del teleférico y situar los ramales del paseo se
+contrastaron cuatro posiciones en Mapcarta, con datos de
+[© colaboradores de OpenStreetMap (ODbL)](https://www.openstreetmap.org/copyright).
+Se consultaron [La Rambleta](https://mapcarta.com/es/W227708235),
+[estación base](https://mapcarta.com/es/W28523198),
+[La Fortaleza](https://mapcarta.com/es/W227697093) y
+[Pico Viejo](https://mapcarta.com/es/W227697374). La consulta automática
+a Catastro, IGN y Overpass no tuvo conexión. Las formas y los caminos se
+han trazado a mano.

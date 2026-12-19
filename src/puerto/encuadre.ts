@@ -186,6 +186,16 @@ export function seguirPaseo(
     salvar(5, 2.3, 3.7, 6.4);
     inclinacion = T.MathUtils.lerp(inclinacion, .145, accesoGtc);
   }
+  if (plano.sitio === 'teide') {
+    // Dejar el Pilón por encima del paseo, sin meter la cámara dentro
+    // del edificio de la estación al volver por las dos rampas.
+    const cerca = 1 - T.MathUtils.smoothstep(alcance, 17, 36);
+    const x = centro.x + lado * alcance, z = centro.z + frente * alcance;
+    const estacion = Math.max(Math.abs(x + 2.91) - 5.42, Math.abs(z) - 3.84);
+    const cima = Math.hypot(x + 12.62, z + 34.66);
+    inclinacion = Math.max(base, base + .449 * cerca * (1 - T.MathUtils.smoothstep(estacion, 0, 5)),
+      .883 * (1 - T.MathUtils.smoothstep(cima, 3.81, 24)));
+  }
   if (plano.sitio === 'jameos') {
     // Al girar desde el jardín, pasar por encima del hastial del auditorio.
     const cerca = 1 - T.MathUtils.smoothstep(alcance, 16, 25);
@@ -236,8 +246,8 @@ export function seguirPaseo(
   const techo = T.MathUtils.lerp(Math.min(2.2, radio * margen), Math.min(5.372, radio * .196), accesoGtc);
   // En las rampas el centro todavía sigue el paso anterior. Reservar
   // espacio para las botas cuando el viajero corre hacia la cámara.
-  const hueco = plano.sitio === 'jameos' || plano.sitio === 'timanfaya' ? T.MathUtils.clamp(
-    radio * .116 - techo - Math.max(0, centro.y - pos.y)
+  const hueco = plano.sitio === 'teide' || plano.sitio === 'jameos' || plano.sitio === 'timanfaya' ? T.MathUtils.clamp(
+    radio * (plano.sitio === 'teide' ? .103 : .116) - techo - Math.max(0, centro.y - pos.y)
       - Math.max(0, lado * (pos.x - centro.x) + frente * (pos.z - centro.z)) * (inclinacion + .16),
     0, 2.396,
   ) : 0;
@@ -257,7 +267,7 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
-  if (punto.tema === 'jameos' || punto.tema === 'hilario') {
+  if (punto.tema === 'rambleta' || punto.tema === 'jameos' || punto.tema === 'hilario') {
     // Mover el ojo dentro del arco libre de cada parada, también al usar Q/R.
     const ver = (radio: number, alto: number, giro: number, escala: number, vertical: number) => {
       const zoom = Math.min(escala, vertical * camara.aspect) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .79, 1.174);
@@ -270,6 +280,35 @@ export function mirarDetalle(
     };
     const a = Math.sin(angulo);
     switch (punto.motivo) {
+      case 'funicular':
+        if (punto.cabina?.siguiendo) {
+          // Al entrar en cada estación, mirar a lo largo de los cables
+          // desde la boca abierta, dejando fuera de cuadro los dos testeros.
+          const salida = T.MathUtils.smoothstep(z, 2, 20);
+          const llegada = T.MathUtils.smoothstep(z, 51, 79);
+          const giro = T.MathUtils.lerp(.274 + .082 * a, .946 + .324 * a, salida);
+          ver(10.215, 2.864, T.MathUtils.lerp(giro, 2.867 + .083 * a, llegada), .768, .912);
+        }
+        else ver(15.171, 4.197, .411 * a, .742, .689);
+        break;
+      case 'ucanca':
+        ver(64.412, 32.477, 2.924 + .071 * a, .635, .92);
+        break;
+      case 'pilon':
+        ver(30.148, -5.451, .531 + .118 * a, .786, .802);
+        break;
+      case 'fortaleza':
+        ver(42.379, 22.657, -.652 + a * .129, .704, .731);
+        break;
+      case 'negra':
+        ver(5.193, 2.724, 1.63 + a * .367, .857, .711);
+        break;
+      case 'viejo': {
+        const mar = 1 - T.MathUtils.smoothstep(a, .28, .987);
+        ver(38.671, 21.674 + a * 2.226, 1.471 - .419 * a + .443 * mar, .633, .767);
+        camara.lookAt(x, y + 15.317 * mar, z);
+        break;
+      }
       case 'vapor':
         ver(8.012, 2.44, Math.PI - .753 * a, .79, .686);
         break;

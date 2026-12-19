@@ -438,6 +438,13 @@
   los cuatro paisajes. En la mochila, abre las ventanillas del billete
   para volver a verlos.
 
+- **El Teide · La Rambleta**. En Tenerife abre el Teide desde Lugares
+  o el mapa. T recorre seis paradas y E cambia el punto de vista de cada
+  una. V te acerca al teleférico y otra pulsación sigue la cabina. Puedes
+  parar y reanudar con V y girar con Q y R. Con movimiento reducido, V
+  muestra cuatro vistas fijas del trayecto. Cierra la ficha para seguir
+  a pie. El mapa te devuelve al Teide, cerca de Las Cañadas.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón
