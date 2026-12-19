@@ -75,7 +75,7 @@ import { PIEZAS_CARMEN, rutaCarmen } from './sebo/carmen-plano';
 import { FICHA as DIBUJO_NIRA } from '../sistemas/Grietas';
 import { BILLETE } from '../sistemas/RutaVolcanes';
 import { TIRA, TIRADA } from '../sistemas/Rafagas';
-import { RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -149,8 +149,9 @@ export async function abrirPuerto(
   const jameos = pueblo === 'jameos';
   const sebo = pueblo === 'caleta-de-sebo';
   const julan = pueblo === 'el-julan';
-  const medianias = villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  let apertura = rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  const triana = pueblo === 'triana';
+  const medianias = triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
+  let apertura = triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -167,6 +168,7 @@ export async function abrirPuerto(
     : jameos ? async () => (await import('./sitios/jameos')).cieloMalpais()
     : sebo ? async () => (await import('./sebo/risco')).panoramaChinijo()
     : julan ? async () => (await import('./sitios/julan-horizonte')).horizonteJulan()
+    : triana ? async () => (await import('./triana/cielo')).cieloTriana()
     : pinar ? async () => (await import('./sitios/pinar-horizonte')).horizontePinar()
     : villa ? async () => (await import('./sitios/villa-horizonte')).horizonteVilla()
     : litoral || guinea ? async () => (await import('./sitios/escarpe')).horizonteGolfo() : undefined;
@@ -533,8 +535,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -1945,7 +1947,7 @@ export async function abrirPuerto(
   }
   for (const destino of [tierra, salidas.desvio?.destino]) {
     if (!destino) continue;
-    const lugar = destino === 'frontera' ? GOLFO.aPuntas : PUEBLOS[destino].nombre;
+    const lugar = destino === 'frontera' ? GOLFO.aPuntas : destino === 'las-palmas' ? TRIANA.vegueta : PUEBLOS[destino].nombre;
     carteles.push({ indice: lugares.length, texto: lugar });
     lugares.push({
       nombre: guia.ir + ' ' + lugar,
@@ -3149,7 +3151,7 @@ export async function abrirPuerto(
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
-      : rambleta || hilario || jameos ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
+      : rambleta || hilario || jameos || triana ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
       : plano.sitio === 'tamaduste' || orchilla || pinar || julan || sebo || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
@@ -3440,7 +3442,9 @@ export async function abrirPuerto(
       (gato.enMarcha || gato.cerca || (!reducir && detalle?.tema === 'bizcocho'));
     const vaporCambio = hilario && !reducir && !enMenu && (!detalle || detalle.motivo === 'vapor' || detalle.motivo === 'guagua')
       && tiempo - ultimaSombra >= .134;
-    if (viajeroCambio || barcoCambio || lance || gatoCambio || vaporCambio) {
+    const calleCambio = triana && !reducir && !enMenu && (!detalle || detalle.motivo === 'mayor')
+      && tiempo - ultimaSombra >= .188;
+    if (viajeroCambio || barcoCambio || lance || gatoCambio || vaporCambio || calleCambio) {
       ultimaSombra = tiempo;
       oleajeQuieto = reducir;
       sol.shadow.needsUpdate = true;

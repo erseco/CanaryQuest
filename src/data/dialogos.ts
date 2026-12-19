@@ -424,7 +424,7 @@ export const VISITAS = {
   },
   triana: {
     nombre: 'Triana', zona: 'Las Palmas · Gran Canaria',
-    descripcion: 'Pasea por la calle Mayor de Triana entre comercios con toldos, hasta el teatro Pérez Galdós.',
+    descripcion: 'Desde la esquina de Munguía, busca cuatro balcones distintos, la rosa del viento y el teatro junto al camino de Vegueta.',
   },
 };
 
@@ -2933,5 +2933,57 @@ export const RAFAGAS = {
       nombre:'Paíño europeo', pista:'Vuela bajito y cambia de rumbo a cada instante. ¿Ves la mancha blanca encima de la cola?',
       rasgo:'Hay blanco sobre la cola y en las dos bandas bajo las alas. Es el más pequeño de los tres.',
     },
+  },
+};
+
+
+/** Calle Mayor de Triana. Los comercios de la maqueta son imaginarios. */
+export const TRIANA = {
+  vegueta: 'Vegueta · Plaza de Santa Ana',
+  rotulos: ['LA CINTA', 'SOMBREROS', 'LIBROS', 'LA AGUJA', 'LA VELA', 'PAPEL', 'CAFÉ', 'TELAS', 'DULCES', 'LA PLUMA', 'FLORES', 'TÉ'],
+  via: 'TRIANA',
+  teatro: {
+    nombre: 'Teatro Pérez Galdós',
+    texto: 'Desde la plaza de Stagno se ven cinco arcos juntos. Por aquí se entraba al teatro que abrió en 1890, al borde del Guiniguada.',
+    reverso: 'Encima de los arcos se abren las ventanas del salón. Al otro lado del antiguo barranco ya estás en Vegueta.',
+    letrero: 'TEATRO PÉREZ GALDÓS',
+  },
+  calle: {
+    nombre: 'Calle Mayor de Triana',
+    texto: 'Fíjate en las casas de la derecha. Si caminas hacia San Telmo, los números pares suben a partir de la esquina de Munguía.',
+    reverso: 'Los carros y hasta el tranvía pasaban por aquí. Hoy se puede ir a pie desde el Guiniguada hasta la rosa de los vientos.',
+  },
+  comercios: {
+    nombre: 'Comercios históricos',
+    texto: 'Para medir un sombrero, la sombrerera de la esquina te pasa una cinta por encima de las orejas. ¿Ves las hormas de madera entre los fieltros?',
+    reverso: 'En la tienda de al lado ya han encendido la luz del escaparate. Sobre la mesa, los libros esperan al primer lector.',
+  },
+  portales: [
+    {
+      nombre: 'Triana 76 · La esquina de Munguía',
+      texto: 'Mira la barandilla. Gira sobre la esquina de la casa y continúa por la calle Munguía.',
+      reverso: 'Bajo el giro del balcón asoma una piedra tallada. Se llama ménsula y recoge el peso de la esquina.',
+    },
+    {
+      nombre: 'Triana 78 · Las herraduras',
+      texto: 'Los arcos se ensanchan y vuelven a cerrarse antes de tocar los lados de la ventana. ¿A que parecen herraduras?',
+      reverso: 'Sigue la curva del remate. Esas pequeñas puntas de yeso que cuelgan se llaman mocárabes.',
+    },
+    {
+      nombre: 'Triana 80 · Las diademas',
+      texto: 'Si sigues la curva de los balcones de fundición, verás que la baranda se abomba hacia la calle.',
+      reverso: 'Sobre las ventanas hay molduras como pequeñas diademas. Y arriba, contra el cielo, asoman los pináculos.',
+    },
+    {
+      nombre: 'Triana 82 · Las flores de piedra',
+      texto: 'La ventana se abre como el bulbo de una flor. Por encima y por debajo, las líneas de la fachada se curvan para hacerle sitio.',
+      reverso: 'Aquí trabajó Fernando Navarro. Sigue calle arriba y busca una estrella dibujada en el suelo.',
+    },
+  ],
+  rosa: {
+    nombre: 'Rosa de los vientos',
+    texto: 'Al cambiar las losas de la calle guardaron esta parte del pavimento de 1986. Si miras desde arriba aparece una estrella de terrazo.',
+    reverso: 'La punta que señala el norte está desviada unos nueve grados hacia el oeste. Un pequeño giro que se quedó en el suelo.',
+    norte: 'N',
   },
 };

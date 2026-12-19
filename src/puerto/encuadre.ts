@@ -8,6 +8,7 @@ import type { Panorama } from '../data/panoramas';
 import type { Plano, Rincon } from '../data/pueblos';
 
 export const DISTANCIA_INICIAL = 25.5;
+const lenteDeEntrada = new WeakMap<T.PerspectiveCamera, number>();
 
 /** Sigue al viajero también en llano. El centro conserva la cota del camino
  * para que cambiar el zoom no altere la inclinación de las cuestas. */
@@ -15,6 +16,16 @@ export function seguirPaseo(
   camara: T.PerspectiveCamera, centro: T.Vector3, pos: T.Vector3, plano: Plano,
   angulo: number, distancia: number, alto: number, dt: number, pendienteAnterior?: number,
 ) {
+  // Solo el seguimiento urbano cambia la lente a cada paso. Recuperar el
+  // zoom recibido si se reutiliza esa cámara para otro paseo.
+  const anterior = lenteDeEntrada.get(camara);
+  if (plano.sitio === 'triana') {
+    if (anterior === undefined) lenteDeEntrada.set(camara, camara.zoom);
+  } else if (anterior !== undefined) {
+    lenteDeEntrada.delete(camara);
+    camara.zoom = anterior;
+    camara.updateProjectionMatrix();
+  }
   const alcance = distancia * (camara.aspect < 1 ? 1.06 : 1);
   // Amortiguar las pisadas sin perder de vista al viajero en una rampa corta.
   // En vertical, compartir el plano entre quien maneja el pescante y la falúa.
@@ -212,6 +223,48 @@ export function seguirPaseo(
     const norte = T.MathUtils.smoothstep(-centro.z - frente * alcance, 5, 10.74);
     inclinacion = base + Math.max(.379 * oeste, .208 * norte) * cerca;
   }
+  if (plano.sitio === 'triana') {
+    // Recortar el brazo al acercarse a una medianera. Se desplaza el punto
+    // de mira hacia el eje libre y se abre el objetivo en la misma proporción.
+    const m=T.MathUtils;
+    const callejon=centro.z<16;
+    const paso=callejon?m.smoothstep(centro.z,5.747,7.208)*(1-m.smoothstep(centro.z,10.21,11.67)):m.smoothstep(centro.z,21.614,23.41);
+    const salida=paso*m.smoothstep(centro.x,3.575,5.08);
+    // Antes de cruzar el umbral, se ha plegado ya la parte del brazo
+    // perpendicular a la bocacalle. Así la cámara nunca entra por una esquina.
+    const fx=m.lerp(m.clamp(centro.x,-2.729,2.677),m.clamp(centro.x,2.677,callejon?14.062:29.389),salida);
+    const fz=m.lerp(centro.z,callejon?m.clamp(centro.z,8.305,9.089):Math.max(centro.z,24.793),salida);
+    const cambio=paso*m.smoothstep(centro.x,2.888,4.27);
+    const orilla=m.lerp(3.627,callejon?14.815:31.34,m.smoothstep(salida,.438,1));
+    const barrio=lado>0?Math.max(.484,orilla-fx):fx+3.617;
+    const borde=frente>0?(callejon?10.053:38.016)-fz:fz-(callejon?7.376:23.918);
+    const fondo=m.lerp(39.366-Math.sign(frente)*fz,Math.max(.437,borde),cambio);
+    const r=alcance*.914;
+    const brazo=r/Math.pow(1+(r*lado/barrio)**4+(r*frente/fondo)**4,.25);
+    const ox=fx+lado*brazo, oz=fz+frente*brazo;
+    const palmeras=1-m.smoothstep(Math.min(Math.hypot(ox-11.31,oz-25.466),Math.hypot(ox-28.31,oz-25.368)),3.355,6.072);
+    const y=3.588+.238*brazo+.027*(alcance-16)+4.71*palmeras;
+    const centroVista=1.054+.932*m.smoothstep(brazo,4,15);
+    const escala=m.clamp(camara.aspect*1.215,.483,1);
+    const normal=Math.hypot(brazo,y);
+    // Al inclinarse, se acorta la proyección vertical del personaje.
+    // Conservar un mínimo de tamaño aparente antes de abrir el objetivo.
+    const cerca = 1-m.smoothstep(alcance,25,55);
+    const altoObjetivo=.056+.058*cerca;
+    const suelo=Math.max(1.695,brazo-.446);
+    const pie=(suelo*brazo+(centroVista+y)*y)/normal;
+    const cabeza=pie-1.58*y/normal;
+    const minimo=altoObjetivo*Math.tan(m.degToRad(camara.fov/2))*pie*cabeza/(suelo*1.58);
+    const limite=Math.max(.417,.076*normal) * m.clamp(camara.aspect*2.186,.735,1.52);
+    const zoom=Math.max(escala*normal/alcance,Math.min(minimo,limite));
+    if (camara.zoom!==zoom) {
+      camara.zoom=zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(fx+lado*brazo,centroVista+y,fz+frente*brazo);
+    camara.lookAt(fx,centroVista,fz);
+    return y/brazo;
+  }
   if (plano.sitio === 'betancuria') {
     // Salvar la torre a corta distancia y los tejados al cruzar el
     // barranco. A gran distancia, el valle se cierra a ambos lados.
@@ -277,6 +330,37 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'triana') {
+    const fase = .5 - .5 * Math.cos(angulo), u = Math.sin(angulo);
+    const foto = (a: number, b: number, c: number, fx: number, fy: number, fz: number, escala: number, vertical: number) => {
+      const zoom = Math.min(escala, camara.aspect * vertical) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .84, 1.163);
+      if (camara.zoom !== zoom) {
+        camara.zoom = zoom;
+        camara.updateProjectionMatrix();
+      }
+      camara.position.set(a, b, c);
+      camara.lookAt(fx, fy, fz);
+    };
+    if (punto.motivo === 'mayor') {
+      foto(-.883 + 1.893*u, 1.865 + 2.765*fase, z + 4.776 - 6*fase, 1.71 + 7.545*u, 2.437, z - 11.412 + 21.67*fase, .764, 1.045);
+    } else if (punto.motivo === 'rosa') {
+      foto(x + u * 2.346, 8.89 - .465*fase, z + 3.188 - 3.072*fase, x, 0, z + .645 - 1.705*fase, .79 + .465*fase, .798 + .39*fase);
+    } else if (punto.motivo === 'stagno') {
+      foto(x + u*6.57, 4.716 - 1.717*fase, z + 11.77 - 2.95*fase, x, 3.714 + .996*fase, z, .49 + .286*fase, .439 + .217*fase);
+    } else if (punto.motivo === 'mostrador') {
+      foto(x+3.72+u*.425, 1.525, z-6.731*fase+u*.996, x, 1.033, z-6.731*fase, .637, .386);
+    } else {
+      const esquina = punto.motivo === 'mensula';
+      const moldura = punto.motivo === 'herraduras' ? 8.257 : punto.motivo === 'diademas' ? 6.469 : 6.83;
+      const giro = esquina ? 5.558*fase : 0;
+      // Primer vistazo de acera a acera. El segundo descubre el apoyo del
+      // balcón desde Munguía o eleva la vista por encima de los toldos.
+      foto(x - 8.016 + (esquina ? 4.766 : 1.678)*fase, 4.67 + (esquina ? -3.008 : 1.589)*fase, z + 1.7*u + giro,
+        x, y*.404*(1-fase) + (esquina ? 2.646 : moldura)*fase, z + .577*giro,
+        .338 + (esquina ? .329 : .419)*fase, .556 + (esquina ? .298 : .279)*fase);
+    }
+    return;
+  }
   if (punto.tema === 'ensenada') {
     // De lado se reconoce la casa sobre la lengua de lava. La cámara
     // gira sin salir del hueco entre el murete y la punta del mirador.

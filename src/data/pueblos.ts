@@ -2,6 +2,7 @@ import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import { PARADAS as SALMOR } from '../puerto/sitios/salmor-plano';
+import * as CALLE_MAYOR from '../puerto/sitios/triana-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as PUNTA from '../puerto/sitios/orchilla-plano';
@@ -150,11 +151,11 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
-    motivo?: RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
+    motivo?: CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
     /** Mandos temporales del observador durante el vuelo del cernícalo. */
@@ -656,7 +657,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         [-33.7, 11.8, -31.3, 14.2], // templete del Espíritu Santo
       ],
     },
-    salidas: {},
+    salidas: { tierra: 'triana' },
+    carretera: { x: 15.18, z: -2.175 },
     casas: [],
     inicio: { x: 4, z: 8 },
     rincones: [
@@ -3589,59 +3591,22 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       },
     ],
   },
-  // Gran Canaria, Triana: la calle comercial al otro lado del barranco de Guiniguada, con el teatro
-  // Pérez Galdós al fondo. Trazado mínimo en `sitios/triana.ts`.
+  // Triana. Del Guiniguada a la rosa de los vientos, con un giro a la plaza de Stagno.
   triana: {
     nombre: 'Triana',
     isla: 'gran-canaria',
     municipio: 'Las Palmas de Gran Canaria',
     poi: 'triana',
     plano: {
-      orillas: [],
-      canales: [],
-      sitio: 'triana',
-      sinMar: true,
-      sinFaroles: true,
-      palmeras: [
-        [-4.8, -7, 4.6],
-        [4.8, -7, 4.8],
-        [-4.8, 7, 4.4],
-        [4.8, 7, 4.6],
-      ],
-      foco: [0, 0],
-      suelos: [
-        { r: [-4.2, -14, 4.2, 14] },   // calle Mayor de Triana
-      ],
-      vallas: [
-        [-4.2, -14, 4.2, -10],         // teatro Pérez Galdós
-      ],
+      orillas: [], canales: [], sitio: 'triana', sinMar: true, sinFaroles: true,
+      foco: [2.91, 1.35], bruma: [27, 86], palmeras: CALLE_MAYOR.PALMERAS,
+      suelos: CALLE_MAYOR.PASEO, vallas: CALLE_MAYOR.VALLAS,
     },
-    salidas: {},
+    salidas: { tierra: 'las-palmas' },
+    carretera: { x: 1.84, z: 32.87 },
     casas: [],
-    inicio: { x: 0, z: 0 },
-    rincones: [
-      {
-        nombre: 'Calle Mayor de Triana',
-        x: 0,
-        z: -4,
-        texto: 'La calle comercial de la ciudad: comercios históricos, toldos de rayas y balcones de madera sobre las aceras.',
-        vista: Math.PI,
-      },
-      {
-        nombre: 'Teatro Pérez Galdós',
-        x: 0,
-        z: -9.2,
-        texto: 'El gran teatro de la ciudad, con su fachada clasicista. Se inauguró en 1890 y toma el nombre del novelista grancanario.',
-        vista: 0,
-      },
-      {
-        nombre: 'Comercios históricos',
-        x: 0,
-        z: 5,
-        texto: 'Tiendas que llevan más de un siglo en Triana: sombrererías, librerías y confiterías entre escaparates y letreros.',
-        vista: -0.6,
-      },
-    ],
+    inicio: { x: -.525, z: 11.52 },
+    rincones: CALLE_MAYOR.PARADAS,
   },
   'el-tamaduste': {
     nombre: TAMADUSTE.nombre,
