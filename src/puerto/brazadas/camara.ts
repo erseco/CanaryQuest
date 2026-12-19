@@ -9,7 +9,7 @@ const { cos, sin, PI, max, min, abs } = Math;
 /** El encuadre se obtiene de las dos orillas, incluidos los puntos que
  * quedan por delante del centro. En vertical miramos el vaso largo desde
  * un extremo y convertimos las flechas a ese mismo sistema de ejes. */
-export function camaraCharcos() {
+export function camaraCharcos(flecha?: T.Group) {
   const camara = new T.PerspectiveCamera(32, 1, 0.117, 193);
   const puntero = new T.Vector2(),
     rayo = new T.Raycaster();
@@ -55,9 +55,20 @@ export function camaraCharcos() {
   function tocar(x: number, y: number, objetivo: Punto): Punto | undefined {
     if (!w || !h) return;
     puntero.set((x / w) * 2 - 1, 1 - (y / h) * 2);
-    p.set(objetivo[0], -agua.constant, objetivo[1]).project(camara);
-    if (Math.hypot(((puntero.x - p.x) * w) / 2, ((puntero.y - p.y) * h) / 2) < 25) return objetivo;
     rayo.setFromCamera(puntero, camara);
+    function cerca(radio: number) {
+      if (rayo.ray.distanceToPoint(p) <= radio) return true;
+      p.project(camara);
+      return Math.hypot(((puntero.x - p.x) * w) / 2, ((puntero.y - p.y) * h) / 2) < 25;
+    }
+    p.set(objetivo[0], -agua.constant, objetivo[1]);
+    if (cerca(0.28 * (flecha?.scale.x ?? 1))) return objetivo;
+    // La punta flota sobre el objetivo. Su proyección varía con la
+    // inclinación, el cabeceo, el charco y el tamaño de pantalla.
+    if (flecha?.visible) {
+      flecha.localToWorld(p.set(0, 0.056, 0));
+      if (cerca(0.334 * flecha.scale.x)) return objetivo;
+    }
     if (rayo.ray.intersectPlane(agua, p)) return [p.x, p.z];
   }
   function direccion(dx: number, dy: number): Punto {

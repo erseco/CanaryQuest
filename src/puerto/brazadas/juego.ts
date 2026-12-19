@@ -93,7 +93,7 @@ export function abrirBrazadas(
     if (j.pausado) return t.parado;
     if (j.ayudando) return t.guiada;
     if (!j.remolcando) return j.turnos ? t.turno : t.instrucciones[j.tramo];
-    if (j.tiron > 0.016) return t.tirando;
+    if (!j.turnos && j.tiron > 0.016) return t.tirando;
     if (j.alcanzable) return t.atrapado;
     return j.aro > 0 ? t.giro : t.remolque;
   }

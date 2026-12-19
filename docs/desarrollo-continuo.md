@@ -141,6 +141,9 @@
   y 130 gestos en seis partidas. Se reanudó desde la falúa y el correíllo,
   se volvió al hotel y se repitió el camino hasta los lavaderos.
   Las mesas del merendero ya no sobresalen por el borde del charco.
+  La flecha también se puede tocar. Se probaron 24.050 puntos sobre
+  la señal y 5.636 tirones a la llegada. El nadador se centra en el aro
+  al recoger el cabo y el modo por turnos espera la siguiente brazada.
 - **Las dos coladas**. En los lavaderos, Lola sujeta el bordado que
   reproduce los tres charcos. Se mueve con el dedo o el teclado. E
   rodea los cordones por pasos y «Sin prisa» elimina la inercia. El

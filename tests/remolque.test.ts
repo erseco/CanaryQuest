@@ -2,6 +2,18 @@ import { describe, it, expect } from 'vitest';
 import { PISCINAS, Remolque, TOTAL_AMARRES, amarresValidos, hacia, ribera } from '../src/sistemas/Remolque';
 
 describe('A remolque en las piscinas de La Maceta', () => {
+  it('cumple la indicación de tirar al llegar en diagonal y termina la animación en el mismo turno', () => {
+    for (let n = 1; n < TOTAL_AMARRES; n++) {
+      const j = new Remolque(n, true);
+      if (!j.remolcando) continue;
+      for (let k = 0; k < 12 && !j.alcanzable && j.marca === n; k++) j.nadar(j.objetivo);
+      if (j.marca !== n) continue;
+      expect(j.alcanzable).toBe(true);
+      j.tirar();
+      expect(j.tiron).toBe(0);
+      expect(j.marca).toBe(n + 1);
+    }
+  });
   it('excluye las dos escaleras y deja sitio para virar alrededor de cada aro', () => {
     expect(ribera(0, -78.15, -1.2).d).toBeLessThan(0);
     expect(ribera(0, -77.7, 0.87).d).toBeLessThan(0);

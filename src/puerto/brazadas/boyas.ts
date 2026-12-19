@@ -39,7 +39,7 @@ export function boyas(grupo: T.Group) {
   grupo.add(boya, flecha, gancho, acierto);
   let ultima = -1,
     t0 = 0;
-  return (j: Remolque, y: number, t: number, quieto: boolean, camara: T.Camera) => {
+  function marcar(j: Remolque, y: number, t: number, quieto: boolean, camara: T.Camera) {
     const e = j.piscina.escala,
       [x, z] = j.objetivo;
     if (ultima !== j.marca) {
@@ -66,7 +66,8 @@ export function boyas(grupo: T.Group) {
     flecha.quaternion.copy(camara.quaternion);
     flecha.translateY(e * ((j.remolcando ? 0.922 : 0.644) + 0.048 * sin(5.771 * t)));
     flecha.scale.setScalar(e);
-  };
+  }
+  return { marcar, flecha };
 }
 
 /** El seno del cabo descansa en el agua. Al tirar se endereza y se

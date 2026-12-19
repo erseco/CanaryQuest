@@ -2,12 +2,44 @@ import { describe, expect, it } from 'vitest';
 import { Group, Vector3, Scene, DirectionalLight } from 'three';
 import { CHARCOS } from '../src/data/charcos';
 import { PISCINAS, Remolque, TOTAL_AMARRES } from '../src/sistemas/Remolque';
+import { boyas } from '../src/puerto/brazadas/boyas';
 import { camaraCharcos } from '../src/puerto/brazadas/camara';
 import { escenaBrazadas } from '../src/puerto/brazadas/escena';
 import { flotaDeCorcho, nivel } from '../src/puerto/brazadas/flota';
 import { desmontarPiezas } from '../src/puerto/piezas';
 
 describe('Brazadas en la maqueta del Golfo', () => {
+  it('el centro y las dos alas de la flecha envían al bote o al aro incluso al cabecear', () => {
+    const equipo = new Group();
+    const { marcar, flecha } = boyas(equipo),
+      vista = camaraCharcos(flecha);
+    for (const [w, h] of [
+      [320, 568],
+      [844, 390],
+      [1440, 900],
+    ]) {
+      const ventana = { x: w * 0.5, y: h * 0.46, w: w * 0.95, h: h * 0.67 };
+      for (let n = 0; n < TOTAL_AMARRES; n++) {
+        const j = new Remolque(n);
+        vista.encuadrar(j.tramo, w, h, ventana);
+        for (const t of [0, 0.28, 0.81]) {
+          marcar(j, nivel(j.tramo), t, t === 0, vista.camara);
+          for (const [x, y] of [
+            [0, 0.057],
+            [0.209, 0.151],
+            [-0.209, 0.151],
+            [0, -0.116],
+            [0, 0.237],
+          ]) {
+            const q = flecha.localToWorld(new Vector3(x, y, 0.021)).project(vista.camara);
+            const d = vista.tocar(((q.x + 1) * w) / 2, ((1 - q.y) * h) / 2, j.objetivo);
+            expect(d).toEqual(j.objetivo);
+          }
+        }
+      }
+    }
+    desmontarPiezas(equipo);
+  });
   it('incluye los tres bordes y acierta al tocar cada objetivo en los dos sentidos del móvil', () => {
     const vista = camaraCharcos();
     for (const [w, h, an, al] of [

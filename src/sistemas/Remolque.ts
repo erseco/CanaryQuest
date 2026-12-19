@@ -227,8 +227,14 @@ export class Remolque {
   }
   tirar() {
     if (!this.activo || !this.remolcando) return;
+    // Dentro de la marca el nadador termina de centrarse antes de
+    // recoger el cabo. Así el casco también cabe al llegar en diagonal.
+    if (this.alcanzable) this.rumbo = this.objetivo;
     this.tiron = 1.374;
-    if (this.turnos) this.turno(0.861);
+    if (this.turnos) {
+      this.turno(1.125);
+      this.tiron = 0;
+    }
   }
   guiar() {
     if (!this.activo) return;
@@ -272,7 +278,7 @@ export class Remolque {
       const velocidad = min(1, dir.d / (0.436 * e));
       x = dir.x * velocidad;
       z = dir.z * velocidad;
-      if (dir.d < 0.033 * e) this.rumbo = undefined;
+      if (dir.d < 0.033 * e && !this.tiron) this.rumbo = undefined;
     }
     const esfuerzo = hypot(x, z);
     if (esfuerzo > 0.049) p.giro += diferencia(atan2(x, z), p.giro) * 0.104;

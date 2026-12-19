@@ -18,10 +18,10 @@ export type Charcos = {
 /** Cambia la cámara sobre las propias piscinas. Los barcos y el sol
  * pertenecen al paseo, solo se retira el material de natación. */
 export function escenaBrazadas({ escena, viajero, sol, corchos, animar }: Charcos) {
-  const vista = camaraCharcos(),
-    equipo = new T.Group();
+  const equipo = new T.Group();
   const jugador = nadador(),
-    marcar = boyas(equipo),
+    { marcar, flecha } = boyas(equipo),
+    vista = camaraCharcos(flecha),
     atar = cabo(equipo),
     rastro = estelas(equipo);
   const aPie = viajero.visible;
