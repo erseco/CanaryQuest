@@ -3490,7 +3490,7 @@ export async function abrirPuerto(
       (gato.enMarcha || gato.cerca || (!reducir && detalle?.tema === 'bizcocho'));
     const vaporCambio = hilario && !reducir && !enMenu && (!detalle || detalle.motivo === 'vapor' || detalle.motivo === 'guagua')
       && tiempo - ultimaSombra >= .134;
-    const calleCambio = triana && !reducir && !enMenu && (!detalle || detalle.motivo === 'mayor')
+    const calleCambio = triana && !reducir && !enMenu && (!detalle || detalle.motivo === 'mayor' || detalle.motivo === 'palomas')
       && tiempo - ultimaSombra >= .188;
     if (viajeroCambio || barcoCambio || lance || gatoCambio || vaporCambio || calleCambio) {
       ultimaSombra = tiempo;

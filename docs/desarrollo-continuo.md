@@ -15,6 +15,13 @@
   se apartan. Gira junto a la esquina del 76 y ante las palmeras de Stagno
   para comprobar la cámara. Con el gestor sin audio las recompensas siguen
   completándose, incluidas las fotos de Salmor.
+- **San Telmo**. Continúa por Triana más allá de la rosa. Toca la ermita,
+  el templete, el banco o el quiosco modernista. Al avanzar, las palomas
+  hacen una vuelta corta y aterrizan. Con movimiento reducido se ve una
+  pose fija. En simulación se probó la ida y vuelta a Vegueta con recarga,
+  los toques en ocho tamaños y la altura del mobiliario en la zona de paso.
+  En un giro perpendicular muy cerca del muro se sigue viendo al viajero
+  casi desde arriba. Revisar también el control real en móvil.
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
@@ -592,6 +599,6 @@
 
 ## Prioridades
 
-- Ampliar el extremo de San Telmo, la vida de Vegueta y los balcones de Teror.
+- Recuperar el recorrido del tranvía por Triana y ampliar la vida de Vegueta y los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

@@ -1,3 +1,4 @@
+import { JARDIN, PALMAS_TELMO, PARQUE, VALLAS_TELMO } from './san-telmo-plano';
 import { TRIANA } from '../../data/dialogos';
 import type { Rincon, Suelo } from '../../data/pueblos';
 
@@ -18,10 +19,7 @@ export const PORTALES = TRIANA.portales.map((portal, i) => ({
   z: ESQUINA - anchos.slice(0, i).reduce((a, b) => a + b, 0) - anchos[i] / 2,
 }));
 
-export const PALMERAS: [number, number, number][] = [
-  [11.134, 25.466, 7.175],
-  [28.13, 25.368, 7.696],
-];
+export const PALMERAS: [number, number, number][] = [[11.134, 25.466, 7.175], [28.13, 25.368, 7.696], ...PALMAS_TELMO];
 export const BANCOS = [
   [-3.299, -17.937],
   [3.295, -11.89],
@@ -41,18 +39,32 @@ export const PLANTAS = [
   [28.495, 30.477],
 ];
 export const PASEO: Suelo[] = [
-  { r: [-4.231, -34.125, 4.231, 33.66] },
+  { r: [-4.231, -37.486, 4.231, 33.66] },
+  JARDIN,
   { r: [4.1, 7.218, 15.062, 10.196] }, // Munguía
   { r: [4.1, 23.431, 29.476, 33.66] }, // salida al teatro
 ];
 export const VALLAS: Suelo['r'][] = [
-  ...PALMERAS.map(([x, z]): Suelo['r'] => [x - 1.397, z - 1.012, x + 1.397, z + 1.012]),
+  ...VALLAS_TELMO,
+  ...PALMERAS.slice(0, 2).map(([x, z]): Suelo['r'] => [x - 1.397, z - 1.012, x + 1.397, z + 1.012]),
   ...[12.98, 25.342].map((x): Suelo['r'] => [x - 1.81, 31.85, x + 1.81, 33.149]),
   ...BANCOS.map(([x, z]): Suelo['r'] => [x - 0.533, z - 1.446, x + 0.533, z + 1.446]),
   ...PLANTAS.map(([x, z]): Suelo['r'] => [x - 0.749, z - 0.749, x + 0.749, z + 0.749]),
 ];
 
-export type Motivo = 'diademas' | 'herraduras' | 'mensula' | 'bulbos' | 'stagno' | 'rosa' | 'mostrador' | 'mayor';
+export type Motivo =
+  | 'diademas'
+  | 'herraduras'
+  | 'mensula'
+  | 'bulbos'
+  | 'stagno'
+  | 'rosa'
+  | 'mostrador'
+  | 'mayor'
+  | 'conchas'
+  | 'musica'
+  | 'azulejos'
+  | 'palomas';
 
 export const PARADAS: Rincon[] = [
   {
@@ -85,6 +97,7 @@ export const PARADAS: Rincon[] = [
     vista: 0,
     detalle: { tema: 'triana', ...SOMBREROS, y: 0, motivo: 'mostrador', segunda: Math.PI },
   },
+  ...PARQUE,
   { ...TRIANA.rosa, ...ROSA, vista: 0, detalle: { tema: 'triana', ...ROSA, y: 0, motivo: 'rosa', segunda: Math.PI } },
   {
     ...TRIANA.teatro,

@@ -1861,3 +1861,18 @@ y una [vista desde Stagno](https://www.matkaopas.org/laspalmas/perez-galdos-teat
 Se acortan las manzanas y se ensancha el paso al teatro. El mobiliario,
 los colores, el dibujo de la rosa, los comercios y los vecinos son interpretaciones.
 La maqueta se dibuja en el juego sin incluir las imágenes de las fuentes.
+
+#### Parque de San Telmo
+
+Edificios, árboles y aves articuladas originales de CanaryQuest (GPL-3.0).
+Composición a escala de paseo basada en la [reseña del parque y del antiguo muelle](https://lpavisit.com/atractivo/parque-de-san-telmo/),
+la [Banda Municipal](https://www.laspalmasgc.es/opencms/es/areas-tematicas/parques-y-jardines/parques-urbanos/) y los
+[ficus del parque](https://lpgcsostenible.laspalmasgc.es/wp-content/uploads/2025/02/Catalogo_arboles_LPGC.pdf#page=486).
+La maqueta conserva la posición del café al noroeste y deja espacio
+para pasar entre las mesas. La cubierta, las caras largas y cortas y
+la decoración vegetal toman como referencia la
+[ficha del quiosco de Massanet](https://repositorio.icdcultural.org/artes-decorativas-bd/quiosco-plaza-de-san-telmo)
+y la [descripción de CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Kiosco_Modernista_del_Parque_de_San_Telmo).
+El frente de la ermita sigue la [ficha VT-218 del catálogo municipal](https://www.laspalmasgc.es/export/sites/laspalmasgc/.galleries/documentos-urbanismo/DOC.3_VT_Catalogo_Vol_III.pdf#page=38).
+El paso de las palomas se inspira en las [fases de movimiento de la cabeza](https://pubmed.ncbi.nlm.nih.gov/10667977/).
+Los ornamentos, el mobiliario y el vuelo se han interpretado para el juego.

@@ -93,6 +93,7 @@ export function enlosar(t: Taller) {
     for (const n of [2.632, 3.966]) t.pieza(t.formas.caja, '#786661', lado * n, -0.007, 0, 0.108, 0.022, 71);
     t.pieza(t.formas.caja, '#8e8477', 18, -0.007, 28.72 + lado * 3.103, 26, 0.017, 0.127);
   }
+  t.superficie(plano, suelo, 9.25, -0.02, -49.94, 40, 28.72, 1, 5.25, -Math.PI / 2);
   // Mosaico de terrazo original, girado nueve grados al oeste respecto del eje.
   const b = lienzo(512, 512);
   b.translate(256, 256);

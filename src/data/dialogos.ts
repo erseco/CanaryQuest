@@ -484,7 +484,7 @@ export const VISITAS = {
   },
   triana: {
     nombre: 'Triana', zona: 'Las Palmas · Gran Canaria',
-    descripcion: 'Desde la esquina de Munguía, busca cuatro balcones distintos, la rosa del viento y el teatro junto al camino de Vegueta.',
+    descripcion: 'Del teatro a San Telmo, busca cuatro balcones, una rosa de terrazo y las palomas junto al quiosco de música.',
   },
 };
 
@@ -3045,5 +3045,29 @@ export const TRIANA = {
     texto: 'Al cambiar las losas de la calle guardaron esta parte del pavimento de 1986. Si miras desde arriba aparece una estrella de terrazo.',
     reverso: 'La punta que señala el norte está desviada unos nueve grados hacia el oeste. Un pequeño giro que se quedó en el suelo.',
     norte: 'N',
+  },
+};
+
+/** Parque San Telmo, al norte de la zona comercial de Triana. */
+export const TELMO = {
+  cafe: {
+    nombre: 'Quiosco modernista',
+    texto: 'Entre las mesas asoma una casita de azulejos azules. Cuenta las esquinas. Las caras largas tienen puertas con escalones y las cortas, ventanas.',
+    reverso: 'Mira la fruta de la cornisa. Es de cerámica. Rafael Massanet proyectó el quiosco en 1923 y hasta las vidrieras tienen flores.',
+  },
+  musica: {
+    nombre: 'Quiosco de la Música',
+    texto: 'En el centro de San Telmo hay un escenario al aire libre. Cuando toca la Banda Municipal, el parque entero sirve de patio de butacas.',
+    reverso: 'Antes de que hubiera árboles y conciertos, aquí terminaba la ciudad. Junto a la muralla estaba su primer muelle.',
+  },
+  ermita: {
+    nombre: 'Ermita de San Telmo',
+    texto: 'Al salir de la calle Mayor, date la vuelta. La portada de piedra de San Telmo se abre al parque. Durante siglos han entrado aquí familias de marineros.',
+    reverso: 'Justo encima del arco hay siete conchas talladas. Busca la que queda más cerca de la cruz.',
+  },
+  palomas: {
+    nombre: 'Las palomas de San Telmo',
+    texto: 'Quédate junto al banco. Una paloma mira al suelo y las otras ladean la cabeza. Cuando dan un paso, la cabeza se queda quieta un instante.',
+    reverso: 'Cuando vuelven al suelo, abren la cola como un abanico y adelantan las patas. Si les dejas espacio, enseguida reanudan el paseo.',
   },
 };

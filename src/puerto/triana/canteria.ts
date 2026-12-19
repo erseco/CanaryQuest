@@ -3,13 +3,15 @@ import type { Taller } from '../maqueta';
 
 /** Sección de la cabeza de un hueco, recorrida desde la jamba derecha.
  * Las caras se reúnen con el resto de la cantería en un solo lote. */
-type Curva = 'medio' | 'herradura' | 'bulbo' | 'diadema';
+type Curva = 'medio' | 'herradura' | 'bulbo' | 'diadema' | 'hastial' | 'apuntado';
 function tallar(tipo: Curva) {
   const arco = tipo === 'herradura' ? 2.045 : Math.PI / 2;
   const puntos = Array.from({ length: 19 }, (_, i) => {
     const a = arco * (1 - i / 9);
     const seno = Math.sin(a),
       c = Math.cos(a);
+    if (tipo === 'hastial') return [seno, 1 - Math.abs(seno)];
+    if (tipo === 'apuntado') return [seno, Math.sqrt(1.44 - (0.2 + Math.abs(seno)) ** 2)];
     if (tipo === 'diadema') return [seno, 0.52 * c + 0.48 * (1 - Math.abs(seno)) ** 3];
     if (tipo === 'bulbo') return [seno * (0.81 + 0.523 * c), 0.817 * c + 0.183 * (1 - Math.abs(seno)) ** 4];
     return [seno, c];

@@ -4,6 +4,8 @@ import type { Sitio, Taller } from '../maqueta';
 import { letreros, tienda } from '../triana/vitrinas';
 import { este, marfil, negro, oeste, piedra, tallerFachadas } from '../triana/canteria';
 import { modernista, teatro } from '../triana/edificios';
+import { palomas } from '../triana/palomas';
+import { parque } from '../triana/parque';
 import { peatones } from '../triana/peatones';
 import { enlosar } from '../triana/cielo';
 import { BANCOS, PALMERAS, LINEA, PLANTAS, PORTALES, SOMBREROS, TEATRO } from './triana-plano';
@@ -23,6 +25,7 @@ export function trazarTriana(t: Taller): Sitio {
   function marcar(nombre: string, x: number, z: number, a: number, d: number, h: number) {
     const superficie = t.superficie(caja, canteria, x, h * 0.5, z, a, h, d, 1);
     hitos.push({ nombre, superficies: [superficie] });
+    return superficie;
   }
   for (const [i, p] of PORTALES.entries()) {
     modernista(t, frente, letras.pintar, i);
@@ -97,7 +100,6 @@ export function trazarTriana(t: Taller): Sitio {
   ])
     comercio(-LINEA, (a + b) * 0.5, b - a, h, i, este, i % 3 === 0);
   for (const [a, b, h, i] of [
-    [-36, -28.212, 6.176, 11],
     [-28.212, -21.79, 7.983, 5],
     [10.938, 17.1, 7.914, 7],
     [17.1, 22.663, 6.131, 6],
@@ -175,14 +177,14 @@ export function trazarTriana(t: Taller): Sitio {
     }
   }
 
-  for (const z of [-35.67, 34.77, 10.717]) {
+  for (const z of [34.77, 10.717]) {
     const x = z > 0 && z < 20 ? 10.097 : 0;
     const f = frente(x, z, z < 0 ? 0 : Math.PI);
     for (let k = -2; k <= 2; k++) f.pieza(poste, negro, k * 1.824, 0.323, 0, 0.17, 0.671, 0.17);
   }
 
   // A ambos lados de Stagno, alcorques y bancos en la franja exterior.
-  for (const [x, z] of PALMERAS) {
+  for (const [x, z] of PALMERAS.slice(0, 2)) {
     for (const s of [-1, 1]) {
       pieza(caja, '#ccbaa2', x + s * 1.03, 0.169, z, 0.157, 0.33, 1.311);
       pieza(caja, '#ccbaa2', x, 0.169, z + s * 0.627, 2.218, 0.33, 0.166);
@@ -249,7 +251,7 @@ export function trazarTriana(t: Taller): Sitio {
     for (const l of [-1, 1]) {
       for (const j of [0, 1]) {
         const x = j ? l * 44 : 8.152 * k,
-          z = j ? 8.152 * k : l * 46.217;
+          z = j ? 8.152 * k : l < 0 ? -76.44 : 46.217;
         const h = 4.837 + 4.332 * t.azar();
         pieza(caja, tonos[Math.floor(t.azar() * tonos.length)], x, h / 2, z, 7.978, h, 7.937);
         pieza(caja, '#eddbc6', x, h + 0.044, z, 8.211, 0.159, 8.112);
@@ -268,14 +270,17 @@ export function trazarTriana(t: Taller): Sitio {
             );
       }
     }
+  parque(t, frente, letras.pintar, marcar);
   terminar();
   const andar = peatones(t.escena);
+  const volar = palomas(t.escena);
   return {
     hitos,
     recortables: [canteria, letras.instalar(t.escena)],
     amarres: [],
     enSeco: [],
-    actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle) {
+    actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, _noche, reverso) {
+      volar(dt, tiempo, pos, reducir, detalle?.motivo === 'palomas', !!reverso);
       for (const pasear of andar) pasear(dt, tiempo, pos, reducir, !!detalle && detalle.motivo !== 'mayor');
     },
   };
