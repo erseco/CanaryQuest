@@ -45,15 +45,15 @@ export function cesta(t: Taller) {
     pieza(caja, tono, 31.687, 2.146, pz, 0.063, 0.227, 0.354);
   }
   for (const pz of [1.043, 4.97]) {
-    pieza(poste, '#a95837', 32.817, 0.205, pz, 0.36, 0.349, 0.36);
-    pieza(poste, '#e78c55', 32.817, 0.352, pz, 0.38, 0.061, 0.38);
+    pieza(poste, '#a95837', 33.003, 0.205, pz, 0.36, 0.349, 0.36);
+    pieza(poste, '#e78c55', 33.003, 0.352, pz, 0.38, 0.061, 0.38);
     for (let i = 0; i < 6; i++) {
       const dx = Math.cos(i * 2.39),
         dz = Math.sin(i * 2.39);
       pieza(
         esfera,
         i % 2 ? '#42744b' : '#719353',
-        32.829 + dx * 0.11,
+        33.015 + dx * 0.11,
         0.495,
         pz + dz * 0.126,
         0.094,
@@ -66,7 +66,7 @@ export function cesta(t: Taller) {
       pieza(
         esfera,
         i % 2 ? '#e0485f' : '#e86679',
-        32.829 + dx * 0.126,
+        33.015 + dx * 0.126,
         0.658 + i * 0.018,
         pz + dz * 0.114,
         0.069,

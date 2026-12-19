@@ -1383,3 +1383,11 @@ El gatito atigrado, las huellas, la figura de doña Carmen, su mercería y
 la cesta son creaciones propias (GPL-3.0). La mercería y su ubicación en
 la avenida forman parte de la historia del juego. El maullido y el
 ronroneo se sintetizan sin grabaciones externas.
+
+
+La ladera escalonada, las azoteas, las latas con flores y los jardines
+son modelos propios (GPL-3.0). La distribución entre medianeras, el
+crecimiento por plantas y las macetas se inspiran en el [diagnóstico
+municipal del Risco, pág. 17](https://www.laspalmasgc.es/export/sites/laspalmasgc/.galleries/documentos-urbanismo/API-03_Diagnostico_firmado.pdf#page=17).
+Se han comprimido las manzanas para los desplazamientos a pie. El color
+de cada casa, los jardines y la posición de las ventanas son recreaciones.

@@ -134,6 +134,16 @@ export function seguirPaseo(
       ), 2.715, 7.618));
     inclinacion = T.MathUtils.lerp(Math.max(base, 0.554 + 0.284 * callejon, 0.554 + 0.471 * encima), 0.318, portada);
   }
+  if (plano.sitio === 'risco') {
+    // De lado se asoma por encima de las medianeras. En la avenida
+    // se abre la vista en la dirección de la marcha, hacia la mercería.
+    const cuesta = 1 - T.MathUtils.smoothstep(centro.x, 16, 27);
+    const ladera = T.MathUtils.smoothstep(-lado, 0.13, 0.67);
+    const cerca = 1 - T.MathUtils.smoothstep(alcance, 16, 24.7);
+    const sobreTejados = Math.max(base, 0.711 + 0.363 * cuesta, 0.706 + ladera * cerca * 0.484,
+      0.691 + 0.403 * T.MathUtils.smoothstep(Math.abs(lado), 0.16, 0.546));
+    inclinacion = T.MathUtils.lerp(sobreTejados, base, T.MathUtils.smoothstep(alcance, 26, 44));
+  }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
@@ -141,7 +151,7 @@ export function seguirPaseo(
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
   }
-  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste' || plano.sitio === 'valverde' || plano.sitio === 'el-pinar')
+  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste' || plano.sitio === 'valverde' || plano.sitio === 'el-pinar' || plano.sitio === 'risco')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   if (plano.sitio === 'guinea') {
     // De espaldas al risco, levantar el objetivo al alejar la cámara.

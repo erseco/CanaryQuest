@@ -25,23 +25,26 @@ export function despejarPaseo(materiales: T.MeshStandardMaterial[]) {
             if (vViewPosition.z < guia.z - .09 && sobreSuelo > .09) {
               vec2 p = guia.xy - vViewPosition.xy * (guia.z / vViewPosition.z);
               float radio = length(p / vec2(${ANCHO}, ${ALTO}));
-              if (radio < 1.) {
+              // Las calles entre medianeras necesitan un recorte más
+              // ancho. Conservar, en cambio, los peldaños junto a las botas.
+              float apertura = mix(1., pieViajero.w, smoothstep(.44, 1.74, sobreSuelo));
+              if (radio < apertura) {
                 // Trama estable de pantalla para suavizar el borde sin mezclar capas.
                 float grano = fract(52.982 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711, .00584))));
-                if (radio < .77 + .23 * grano) discard;
+                if (radio < apertura * (.77 + .23 * grano)) discard;
               }
             }
           }`);
     };
   }
-  return (pos?: T.Vector3) => {
-    if (pos) viajero.value.set(pos.x, pos.y, pos.z, 1);
+  return (pos?: T.Vector3, apertura = 1) => {
+    if (pos) viajero.value.set(pos.x, pos.y, pos.z, apertura);
     else viajero.value.w = 0;
   };
 }
 
 /** El puntero respeta el mismo recorte aunque la pared siga existiendo para las colisiones. */
-export function paredRecortada(camara: T.Camera, pos: T.Vector3, toque: T.Vector3) {
+export function paredRecortada(camara: T.Camera, pos: T.Vector3, toque: T.Vector3, apertura = 1) {
   if (toque.y <= pos.y + 0.09) return false;
   const guia = pos.clone();
   guia.y += CENTRO;
@@ -49,5 +52,6 @@ export function paredRecortada(camara: T.Camera, pos: T.Vector3, toque: T.Vector
   const p = toque.clone().applyMatrix4(camara.matrixWorldInverse);
   if (p.z <= guia.z + 0.09) return false;
   const escala = guia.z / p.z;
-  return Math.hypot((guia.x - p.x * escala) / ANCHO, (guia.y - p.y * escala) / ALTO) < 1;
+  return Math.hypot((guia.x - p.x * escala) / ANCHO, (guia.y - p.y * escala) / ALTO)
+    < T.MathUtils.lerp(1, apertura, T.MathUtils.smoothstep(toque.y - pos.y, 0.44, 1.74));
 }

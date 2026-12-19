@@ -116,6 +116,7 @@ export async function abrirPuerto(
   const guinea = pueblo === 'guinea';
   const villa = pueblo === 'valverde', pinar = pueblo === 'el-pinar';
   const medianias = villa || pinar;
+  const apertura = plano.sitio === 'risco' ? 2.834 : 1;
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
@@ -448,8 +449,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : -0.36,
-    distancia = orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : DISTANCIA_INICIAL,
+  let angulo = orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : gato ? -0.254 : -0.36,
+    distancia = orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -1676,13 +1677,13 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z)) : undefined);
+      litoral || orchilla || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || medianias || gato ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     ).find(hit => (!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object))
-      || !paredRecortada(camara, pos, hit.point));
+      || !paredRecortada(camara, pos, hit.point, apertura));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
@@ -2062,7 +2063,7 @@ export async function abrirPuerto(
     if (litoral || orchilla) situarCosta(centro.x);
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);
-    despejar(escaparate || casaActual || lance || detalle ? undefined : pos);
+    despejar(escaparate || casaActual || lance || detalle ? undefined : pos, apertura);
     if (!casaActual && rotulos.length) {
       camara.updateMatrixWorld();
       for (const rotulo of rotulos) rotulo.colocar(camara, pos, alto, !!escaparate || !!lance || !!detalle);

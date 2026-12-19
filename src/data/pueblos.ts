@@ -3457,9 +3457,9 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sitio: 'risco',
       sinMar: true,
       sinFaroles: true,
-      cuesta: { desnivel: 8, picado: 0.46 },
-      bruma: [55, 180],
-      palmeras: [],
+      cuesta: { desnivel: 8, picado: 0.685 },
+      bruma: [31, 123],
+      palmeras: [[23.95, -2.251, 5.464], [23.9, 6.384, 4.65], [23.9, 13.624, 5.602], [23.915, 21.765, 5.064]],
       foco: [18, 4],
       suelos: [
         { r: [26.5, -13.5, 32.5, 24.0] },                                  // Avenida Primero de Mayo
@@ -3485,9 +3485,9 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [37.0, -14.5, 42.5, 12.0], y: 0 },                            // Calle Bravo Murillo (al este de la gasolinera)
       ],
       vallas: [
-        [31.43, 2.55, 32.48, 3.63],                                    // Cesta de Bizcocho
+        [31.151, 2.249, 32.775, 3.93],                                    // Cesta de Bizcocho
         [33.0, -10.8, 35.2, -9.8],                                     // Isla de surtidores Moeve
-        [36.0, -13.8, 39.2, -10.8],                                    // Tienda y cafetería Moeve
+        [35.78, -14.007, 39.46, -10.51],                                    // Tienda y cafetería Moeve
       ],
     },
     salidas: {},

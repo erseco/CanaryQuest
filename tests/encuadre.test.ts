@@ -58,6 +58,25 @@ describe('Cámara del paseo', () => {
     expect(paredRecortada(camara, pos, pared.clone().add(new Vector3(3, 0, 0)))).toBe(false);
   });
 
+  it('el recorte del Risco da espacio a ambos lados sin borrar los escalones bajos', () => {
+    const camara = new PerspectiveCamera(37, 390 / 844, 0.5, 175);
+    const pos = new Vector3(14.5, 2.4, 10);
+    seguirPaseo(camara, pos.clone(), pos, PUEBLOS['risco-san-nicolas'].plano, 0, 19.45, 844, 1 / 60);
+    camara.updateMatrixWorld();
+    const centro = pos.clone().add(new Vector3(0, 0.8, 0));
+    const azotea = centro.clone().lerp(camara.position, 0.23).add(new Vector3(1.47, 0, 0));
+    expect(paredRecortada(camara, pos, azotea)).toBe(false);
+    expect(paredRecortada(camara, pos, azotea, 2.834)).toBe(true);
+    expect(paredRecortada(camara, pos, azotea.clone().setY(pos.y + 0.08), 2.834)).toBe(false);
+  });
+
+  it('en la subida de Mata la cámara supera las últimas azoteas incluso a zoom corto', () => {
+    const camara = new PerspectiveCamera(37, 844 / 390, 0.5, 175);
+    const pos = new Vector3(-17.99, alturaPaseo(-17.99, -13.3, 'risco-san-nicolas'), -13.3);
+    seguirPaseo(camara, pos.clone(), pos, PUEBLOS['risco-san-nicolas'].plano, -1.919, 16, 390, 1 / 60);
+    expect(camara.position.y).toBeGreaterThan(15.35);
+  });
+
   it('un toque a los pies recupera la posición 3D en todos los lugares', () => {
     const camara = new PerspectiveCamera(37, 390 / 844, 0.5, 175);
     const rayo = new Raycaster();

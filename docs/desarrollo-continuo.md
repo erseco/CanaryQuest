@@ -210,7 +210,8 @@
   Turia, Tajo y Venus, entra en Saturno desde el mirador. Al terminar,
   sigue a Bizcocho hasta la cesta. También puedes volver al Risco para
   verlo dormirse. Las partidas que ya dieron el corazón van directamente
-  a la cesta.
+  a la cesta. Las casas se escalonan entre medianeras. Al girar desde la
+  subida de Mata la cámara se eleva y se despeja el paso entre azoteas.
 - **El Muelle de Puerto de la Cruz**. Se baja a la playita desde la
   calle del muelle entre los barquillos azul y rojo. Se han cerrado los
   dos saltos laterales desde los cantiles. Toca cualquiera de las dos
@@ -305,6 +306,6 @@
 
 ## Prioridades
 
-- Vestir las calles del Risco y abrir el Casino de El Pinar.
+- Rematar el castillo de Mata y abrir el Casino de El Pinar.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.
