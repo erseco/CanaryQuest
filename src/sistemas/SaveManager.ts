@@ -17,6 +17,7 @@ import { contarCestos } from './Camion';
 import { contarCallaos } from './Bajamar';
 import { ALBUM, ESPECIES, recuperarFotos, type Foto } from './Fotosub';
 import { contarFletes, FLETES, MANIFIESTO } from './Pescante';
+import { ID_APAREJOS, cestosABordo, origenCesto, recuperarBarquilla, type Barquilla } from './Barquilla';
 import { ID_JULAN, origenDibujo, paginaPendiente, recuperarTrazado, type Trazado } from './Tizon';
 import { recuperarObservacion, LENTE, type Observacion } from './Buscador';
 import { recuperarTurno, RECETA, PEDIDOS, type TurnoArepas } from './Arepas';
@@ -52,6 +53,8 @@ export interface Partida {
   buscador?: Observacion;
   /** Posición de la lámpara y secuencia de clavos de la hoja actual. */
   trazado?: Trazado;
+  /** Posición de la última palada completa en el puerto de Caleta de Sebo. */
+  barquilla?: Barquilla;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -237,6 +240,15 @@ export const SaveManager = {
         }
         if (!Array.isArray(e.origenes) || !e.origenes.length) delete e.origenes;
       }
+      const felo = dato.misiones[ID_APAREJOS];
+      if (felo?.estado === 'activa' && felo.paso === 1) {
+        felo.progreso = cestosABordo(felo);
+        if (felo.progreso) felo.origenes = Array.from({ length: felo.progreso }, (_, i) => origenCesto(i));
+        else delete felo.origenes;
+      }
+      const barquilla = recuperarBarquilla(dato.barquilla, felo);
+      if (barquilla) dato.barquilla = barquilla;
+      else delete dato.barquilla;
       const julan = dato.misiones[ID_JULAN];
       if (julan?.estado === 'activa' && julan.paso === 1) {
         // Las hojas se completan en orden. Una marca adelantada o repetida

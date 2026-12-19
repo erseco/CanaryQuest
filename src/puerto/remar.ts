@@ -28,7 +28,7 @@ export function armarFalua(quien: 'viajero' | 'pescador') {
   });
   const eje = new T.Vector3(0, 0, 1), direccion = new T.Vector3();
   return {
-    bote,
+    bote, remos,
     remar(fase: number) {
       remero.remar(fase, manos);
       for (const [i, remo] of remos.entries()) {

@@ -36,6 +36,11 @@ const PERFILES: Record<string, Perfil> = {
     pelo: ['#f1d9bb', '#ac9391'], ropa: ['#338b86', '#285f63'], acento: '#db785f',
     melena: true, tocado: 'gorra', gorra: ['#4b7086', '#33465f'], detalle: 'bufanda',
   },
+  pescador: {
+    fondo: ['#9fd8cb', '#3c818c'], piel: ['#edb681', '#d18356', '#984938'],
+    pelo: ['#f2e7ca', '#978f8a'], ropa: ['#efebdc', '#2a5b88'], acento: '#e8a34a',
+    tocado: 'gorra', gorra: ['#31537a', '#203953'], detalle: 'bigote',
+  },
   'pescador-mogan': {
     fondo: ['#e0af76', '#a0776b'], piel: ['#e9ae75', '#c9875e', '#9d5947'],
     pelo: ['#79655c', '#55464a'], ropa: ['#568da4', '#335a74'], acento: '#ead29c',

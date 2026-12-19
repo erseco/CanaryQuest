@@ -112,6 +112,9 @@ export const colorAgua = `
   uniform float tiempo, oscuridad, costaZ, anchoCosta;
   uniform vec2 orilla;
   uniform float centroCosta, radioMar;
+  #ifdef BARQUILLA
+    uniform vec4 cascoMovil;
+  #endif
   uniform vec3 azulDistante;
   varying vec4 reflejado;
   varying vec3 pos;
@@ -121,6 +124,14 @@ export const colorAgua = `
     float dentro = 1. - smoothstep(.44, .498, max(abs(uvCosta.x), abs(uvCosta.y)));
     vec2 cercania = texture2D(huella, uvCosta + .5).rg * dentro;
     float arena = cercania.r, casco = cercania.g;
+    #ifdef BARQUILLA
+      // La embarcación prestada sale de su amarre. La posición y el eje
+      // de la elipse viajan con ella sin recalcular el mapa de la costa.
+      vec2 rel = p - cascoMovil.xy;
+      vec2 q = vec2(dot(rel, cascoMovil.zw), dot(rel, vec2(-cascoMovil.w, cascoMovil.z)));
+      float orla = abs(length(q * vec2(.51, 1.)) - .50);
+      casco = max(casco, 1. - orla * .48);
+    #endif
     float d = (1. - arena) * ${ALCANCE.toFixed(1)};
     float radio = length(p - vec2(centroCosta, 0.)) / radioMar;
     float lejos = smoothstep(.34, .985, radio);

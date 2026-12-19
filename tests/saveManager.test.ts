@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { alAgua, ID_APAREJOS, origenCesto } from '../src/sistemas/Barquilla';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { RELOJ } from '../src/sistemas/Reloj';
@@ -28,6 +29,29 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('conserva los aparejos de Felo y recupera solo una posición navegable del mismo tramo', () => {
+    const p = SaveManager.nueva();
+    p.pueblo = 'caleta-de-sebo';
+    p.islaActual = 'la-graciosa';
+    const m = p.misiones[ID_APAREJOS] = { estado: 'activa', paso: 1, progreso: 1, origenes: [origenCesto(1)] };
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.misiones[ID_APAREJOS].origenes).toEqual([origenCesto(0)]);
+    const sitio = { ...alAgua(1, 4), x: 2, z: 13.369 };
+    for (const mala of [{ ...sitio, x: 8.86 }, { ...sitio, recogidos: 2 }, { ...sitio, giro: Infinity }]) {
+      p.barquilla = mala;
+      SaveManager.guardar(p);
+      const q = SaveManager.cargar()!;
+      expect(q.barquilla).toBeUndefined();
+      expect(q.misiones[ID_APAREJOS].progreso).toBe(1);
+    }
+    p.barquilla = sitio;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.barquilla).toMatchObject({ x: 2, z: 13.369, recogidos: 1, paladas: 4 });
+    m.paso = 2;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.barquilla).toBeUndefined();
+  });
+
   it('conserva los saltos y la luz de El Julan aunque hubiese una marca adelantada', () => {
     const p = SaveManager.nueva();
     p.misiones[ID_JULAN] = { estado: 'activa', paso: 1, progreso: 1, origenes: [origenDibujo(1)] };

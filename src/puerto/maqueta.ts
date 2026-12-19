@@ -997,7 +997,7 @@ export function crearMaqueta(
     if (sitio.falua) barcos.push(sitio.falua.amarre);
   }
   const jugador = persona(inicio.x, inicio.z, false),
-    pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'mogan' ? 'pescador' : pueblo === 'risco-san-nicolas' ? 'vecina' : pueblo === 'betancuria' ? 'cabrero' : pueblo === 'roque-de-los-muchachos' ? 'astronoma' : undefined);
+    pastor = persona(PASTOR.x, PASTOR.z, true, pueblo === 'caleta-de-sebo' ? 'graciosero' : pueblo === 'mogan' ? 'pescador' : pueblo === 'risco-san-nicolas' ? 'vecina' : pueblo === 'betancuria' ? 'cabrero' : pueblo === 'roque-de-los-muchachos' ? 'astronoma' : undefined);
   escena.add(jugador, pastor);
   for (const geo of [caja, esfera, poste, piramide]) geo.dispose();
   return {

@@ -3701,6 +3701,14 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   },
   'caleta-de-sebo': {
     nombre: SEBO.nombre,
+    personaje: {
+      npc: 'pescador',
+      nombre: 'Felo, el pescador',
+      x: -3.277, z: -1.731,
+      encargo: 'Los aparejos del pescador',
+      buscar: 'Felo está en el jable, donde empieza la playa de La Laja.',
+      mision: 'aparejos-pescador',
+    },
     isla: 'la-graciosa', municipio: 'Teguise', poi: 'lgr-caleta-sebo',
     plano: {
       sitio: 'sebo', orillas: [], canales: [], palmeras: [], costa: 5.34, marAbierto: -1.768,

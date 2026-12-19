@@ -62,7 +62,8 @@ import {
   ID_JULAN, DIBUJO, DIBUJOS, LAGARTO_JULAN, empezarTizon, recuperarTrazado,
   completadoTizon, paginaPendiente, origenDibujo,
 } from '../sistemas/Tizon';
-import { SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { ID_APAREJOS, AMARRE, CESTOS, alAgua as alAguaFelo, cestosABordo, origenCesto, recuperarBarquilla } from '../sistemas/Barquilla';
+import { FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -175,7 +176,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="cernicalo" aria-keyshortcuts="J" hidden></button><button data-accion="pausa-ave" aria-keyshortcuts="T" hidden></button><button data-accion="tizon" aria-keyshortcuts="V" hidden></button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="cernicalo" aria-keyshortcuts="J" hidden></button><button data-accion="pausa-ave" aria-keyshortcuts="T" hidden></button><button data-accion="barquilla" aria-keyshortcuts="J" hidden></button><button data-accion="tizon" aria-keyshortcuts="V" hidden></button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
@@ -325,11 +326,12 @@ export async function abrirPuerto(
   jugador.visible = !escaparate;
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
-  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
+  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
   const pescaLista = () => pueblo === 'mogan' && datosPartida?.partida.misiones['pesca-de-mogan']?.estado === 'completada';
   let enFaena = pescaLista();
   pastor.visible = !!personaje && !enFaena;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
+  if (sebo) pastor.rotation.y = 0.524;
   if (gato) pastor.rotation.y = -1.8;
   if (roque || pueblo === 'betancuria') pastor.rotation.y = -0.927;
   const faena = pueblo === 'mogan' && !enFaena && !escaparate ? prepararFaena(exterior, barcos[0], pastor) : undefined;
@@ -342,7 +344,9 @@ export async function abrirPuerto(
   // shader de agua (olas, costa, tiempo, oscuridad…) sigue animándose cada frame.
   mecerBarcos(barcosVisibles, 0, true);
   const anchoCosta = litoral ? 216 : ANCHO_COSTA;
-  const huella = plano.sinMar ? undefined : huellaCosta(exterior, barcosVisibles, anchoCosta);
+  const barquilla = sebo ? barcos.find(b => Math.hypot(b.position.x - AMARRE.x, b.position.z - AMARRE.z) < .028) : undefined;
+  const fijos = barquilla ? barcosVisibles.filter(b => b !== barquilla) : barcosVisibles;
+  const huella = plano.sinMar ? undefined : huellaCosta(exterior, fijos, anchoCosta);
   const geometriaAgua = new T.PlaneGeometry(litoral ? 360 : 240, 240, litoral ? 60 : 40, 40);
   const shaderAgua = {
     name: 'Agua del puerto',
@@ -350,6 +354,7 @@ export async function abrirPuerto(
       color: { value: null },
       tDiffuse: { value: null },
       huella: { value: null },
+      cascoMovil: { value: new T.Vector4() },
       anchoCosta: { value: anchoCosta },
       centroCosta: { value: 0 },
       radioMar: { value: lineaMar.radio },
@@ -368,7 +373,7 @@ export async function abrirPuerto(
       },
     },
     vertexShader: verticeAgua,
-    fragmentShader: colorAgua,
+    fragmentShader: barquilla ? '#define BARQUILLA\n' + colorAgua : colorAgua,
   };
   let mar: Reflector | T.Mesh;
   let aguaMaterial: T.ShaderMaterial;
@@ -473,6 +478,9 @@ export async function abrirPuerto(
   }
   mar.rotation.x = -Math.PI / 2;
   aguaMaterial.uniforms.huella.value = huella ?? null;
+  function reflejarBote(x: number, z: number, rumbo: number) {
+    aguaMaterial.uniforms.cascoMovil.value.set(x, z, Math.cos(rumbo), -Math.sin(rumbo));
+  }
   mar.position.y = NIVEL_MAR;
   mar.visible = !plano.sinMar;
   exterior.add(mar);
@@ -618,6 +626,47 @@ export async function abrirPuerto(
       guardar();
       refrescar();
     }, sonido, salidaSilbo));
+  }
+  const remar = root.querySelector<HTMLButtonElement>('[data-accion="barquilla"]')!;
+  const pasosFelo = () => datosPartida?.partida.misiones[ID_APAREJOS];
+  function jugarBarquilla() {
+    if (!sebo || !datosPartida || remar.hidden || trabajo?.open || casaActual) return;
+    if (dialogo.length) cerrarDialogo();
+    const mision = pasosFelo();
+    const practica = mision?.estado === 'completada';
+    if (!practica && (mision?.estado !== 'activa' || mision.paso !== 1)) {
+      visitar(indicePersona);
+      return;
+    }
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    giroRincon = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, guardar, salidaSilbo } = datosPartida;
+    const b = practica ? alAguaFelo() : recuperarBarquilla(partida.barquilla, mision) ?? alAguaFelo(cestosABordo(mision));
+    const inicio = tiempo;
+    remar.focus({ preventScroll: true });
+    iniciar(() => import('./barquilla/juego'), ({ abrirBarquilla }) => abrirBarquilla(root, {
+      escena, sol, viajero: jugador, barcos,
+      animar(dt, t, vista, reducir, x, z, giro) {
+        reflejarBote(x, z, giro);
+        const instante = reducir ? 0 : inicio + t;
+        despejar();
+        for (const rotulo of senales) rotulo.visible = false;
+        aguaMaterial.uniforms.tiempo.value = reducir ? 0 : t;
+        mecerBarcos(barcosVisibles, instante, reducir);
+        fauna.actualizar(dt, instante, pos, reducir, vista);
+        fondo.position.set(vista.position.x, 0, vista.position.z);
+      },
+    }, b, practica, (estado, recogido) => {
+      if (practica) return;
+      if (estado.recogidos === CESTOS.length) delete partida.barquilla;
+      else partida.barquilla = estado;
+      if (recogido !== undefined) avisar?.('recoger', { item: 'aparejo', origen: origenCesto(recogido) });
+      else guardar();
+      refrescar();
+    }, () => visitar(indicePersona), salidaSilbo));
   }
   const tizon = root.querySelector<HTMLButtonElement>('[data-accion="tizon"]')!;
   const pasosTizon = () => datosPartida?.partida.misiones[ID_JULAN];
@@ -1813,6 +1862,15 @@ export async function abrirPuerto(
     }
     const museo = enMuseo();
     const expositor = museo && JULAN.salas[museo.piso()];
+    const felo = sebo ? pasosFelo() : undefined;
+    const desdeLaLaja = detalle?.tema === 'sebo' && detalle.motivo === 'laja';
+    remar.hidden = !sebo || !datosPartida || !!casaActual || (!!dialogo.length && !desdeLaLaja);
+    if (!remar.hidden) {
+      remar.title = FELO.detalles;
+      remar.textContent = felo?.estado === 'completada' ? FELO.practicar
+        : felo?.estado !== 'activa' || !felo.paso ? FELO.buscar
+        : felo.paso === 2 ? FELO.entrega : datosPartida?.partida.barquilla || felo.progreso ? FELO.volver : FELO.jugar;
+    }
     const pasos = julan ? pasosTizon() : undefined;
     const entregado = pasos?.estado === 'completada';
     const listoJulan = paginaPendiente(pasos) === DIBUJOS.length && !entregado;
@@ -2065,6 +2123,9 @@ export async function abrirPuerto(
           break;
         case 'pausa-ave':
           detenerVuelo();
+          break;
+        case 'barquilla':
+          jugarBarquilla();
           break;
         case 'tizon':
           buscarTizon();
@@ -2327,7 +2388,7 @@ export async function abrirPuerto(
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
       litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
     const elegido = ray.intersectObjects(
-      [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
+      [...fachadas, ...relieves, ...(barquilla?.visible && !remar.hidden ? [barquilla] : []), ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     ).find(hit => (hit.object !== retalRosa || hit.object.visible)
@@ -2338,6 +2399,7 @@ export async function abrirPuerto(
     // Evita pulsar un cartel o una puerta al otro lado de un desnivel.
     const objeto = elegido && (!punto || elegido.distance <= punto.distancia + 0.06) ? elegido.object : null;
     for (let obj: T.Object3D | null = objeto; obj; obj = obj.parent) {
+      if (obj === barquilla) return { gesto: 'usar', hacer: jugarBarquilla };
       const i = aRincon.get(obj) ?? fachadas.indexOf(obj as T.Mesh);
       const cartel = senales.indexOf(obj as T.Sprite);
       const indice =
@@ -2416,6 +2478,11 @@ export async function abrirPuerto(
           if (e.code === 'Escape') cerrarDialogo();
           else verMuestra(e.code === 'ArrowLeft' ? -1 : 1);
         }
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyJ' && !remar.hidden) {
+        e.preventDefault();
+        jugarBarquilla();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !verCernicalo.hidden) {
@@ -2715,6 +2782,11 @@ export async function abrirPuerto(
         activar();
       }
     }
+    const conFelo = sebo && hablante && quienHabla === personaje?.nombre;
+    if (conFelo) {
+      const frente = Math.atan2(pastor.position.x - pos.x, pastor.position.z - pos.z);
+      jugador.rotation.y = reducir ? frente : girar(jugador.rotation.y, frente, dt);
+    }
     if (!casaActual) situarViajero();
     if (antes !== cercano()) refrescar();
     // Desplazamiento efectivo tras la colisión: solo cuenta lo que realmente se avanzó.
@@ -2729,6 +2801,18 @@ export async function abrirPuerto(
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
+    if (barquilla) reflejarBote(barquilla.position.x, barquilla.position.z, barquilla.rotation.y);
+    if (sebo && pastor.visible) {
+      const mirar = pos.distanceTo(pastor.position) < 3.8
+        ? Math.atan2(pos.x - pastor.position.x, pos.z - pastor.position.z) : .226 + .69 * Math.sin(tiempo * .62);
+      const diferencia = mirar - pastor.rotation.y;
+      pastor.rotation.y = reducir ? conFelo ? mirar : .524
+        : pastor.rotation.y + Math.atan2(Math.sin(diferencia), Math.cos(diferencia)) * (1 - Math.exp(-5 * dt));
+      pastor.bracear(0, 0, 0, reducir ? 0 : tiempo);
+      if (conFelo && dialogo[0] === DIALOGOS['pescador-encargo'][0])
+        pastor.senalar(Math.cos(pastor.rotation.y) * (AMARRE.x - pastor.position.x)
+          - Math.sin(pastor.rotation.y) * (AMARRE.z - pastor.position.z) > 0 ? 1 : -1, reducir ? .716 : .72 + .064 * Math.sin(tiempo * 2.71));
+    }
     if ((roque || pueblo === 'betancuria') && pastor.visible) {
       const mira = Math.atan2(pos.x - pastor.position.x, pos.z - pastor.position.z);
       const giro = pos.distanceTo(pastor.position) < 3.674 ? T.MathUtils.clamp(mira, -1.631, 0.182) : -1.103;

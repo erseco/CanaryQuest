@@ -384,6 +384,18 @@
   pantalán se oye el repique de los cabos. El silencio del juego también
   se aplica a los pasos y al ambiente del puerto.
 
+- **La barquilla de Felo**. En Caleta de Sebo, J lleva hasta Felo en
+  La Laja. Tras hablar con él, toca la barca o pulsa J para salir. Toca
+  el mar o arrastra desde el bote para medir el impulso y suelta para
+  remar. Las flechas o WASD apuntan y E da una palada. El rastro blanco
+  se curva con la corriente. La cruz avisa de un obstáculo. Cuando
+  aparezcan dos aros, toca el cesto o usa E para lanzar el cabo. H
+  prepara una palada segura que puedes cambiar antes de confirmarla.
+  Z deshace, R reinicia el tramo, P pausa y Esc vuelve al paseo.
+  Se guarda cada palada terminada y cada cesto subido a bordo. Tras
+  recoger los tres regresa con Felo para recibir el símbolo de La Graciosa.
+  Después puedes repetir la travesía e intentar mejorar tus paladas.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

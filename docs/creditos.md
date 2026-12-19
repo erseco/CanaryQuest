@@ -1628,3 +1628,14 @@ La suela, los granos de jable, los sonidos de las pisadas y el golpe de
 los cabos contra el mástil son diseños originales de CanaryQuest (GPL-3.0).
 Los sonidos se sintetizan dentro del juego. La duración de las huellas en
 la arena es una decisión de animación.
+
+### La barquilla de Felo
+
+Personaje, retrato, aparejos, espuma, sombras del casco y maniobras
+originales de CanaryQuest (GPL-3.0). La barquilla usa la falúa articulada
+del juego. Los golpes de madera, el agua y los tonos metálicos se
+sintetizan en la partida. El
+[Ministerio de Agricultura, Pesca y Alimentación](https://www.mapa.gob.es/es/pesca/temas/proteccion-recursos-pesqueros/reservas-marinas-de-espana/isla-graciosa/caracteristicas/)
+menciona el cordel entre los aparejos de esta zona. Felo, su historia,
+las corrientes y las maniobras entre boyas son ficción. La actividad
+consiste en recoger material perdido dentro de la maqueta del puerto.

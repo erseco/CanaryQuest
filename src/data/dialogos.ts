@@ -4,6 +4,19 @@
  * de la Academia Canaria de la Lengua); nada de muletillas inventadas ni tópicos.
  */
 export const DIALOGOS: Record<string, string[]> = {
+  'pescador-encargo': [
+    '¡Eh, desde ahí arriba! ¿Ves el banderín que flota junto al velero? Es uno de mis tres cestos. Los amarré juntos y el cabo se partió.',
+    'Te presto mi barquilla. Rema hasta cada cesto y echa el cabo en cuanto lo tengas a tiro. Vigila cómo se curva la estela.',
+    'Trae los tres a La Laja. Si te arrima la corriente al dique, pide una pista. Desde aquí te iré guiando.',
+  ],
+  'aparejos-pescador-en-curso': [
+    'Primero busca junto al velero. Después pasa por delante del ferry y sigue hasta la boca del puerto. ¡Ojo con las boyas!',
+  ],
+  'pescador-gracias': [
+    '¡Ni una vuelta de hilo perdida! Mi madre me enseñó a adujar el cabo, vuelta sobre vuelta, para largarlo sin enredos.',
+    'Ella me dio este símbolo de La Graciosa cuando aprendí a remar. Hoy te toca a ti.',
+  ],
+  'aparejos-pescador-completada': ['Acabo de atar unos cestos vacíos. ¿Otra vuelta? Prueba a llegar con menos paladas.'],
   'lagarto-encargo': [
     '¡Eh, aquí abajo! Soy Tizón, el lagarto de cuerda del centro. Se han borrado tres dibujos de mi cuaderno. ¿Me ayudas a repasarlos?',
     'En la maqueta puedo correr por los surcos. Gira la lámpara para ver cada línea de lado y llévame por todas sin pasar dos veces por la misma.',
@@ -447,6 +460,14 @@ export const BIZCOCHO = {
 };
 
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'aparejos-pescador': {
+    pasos: [
+      'Busca a Felo entre el muelle y La Laja, en Caleta de Sebo.',
+      'Rema entre las boyas y recoge los tres cestos de Felo.',
+      'Lleva los aparejos a Felo, junto a La Laja.',
+    ],
+    completada: 'Le devolviste sus aparejos a Felo y recibiste el símbolo de La Graciosa.',
+  },
   'petroglifos-julan': {
     pasos: [
       'Busca a Tizón en el centro de interpretación de El Julan.',
@@ -2271,4 +2292,64 @@ export const SEBO = {
       reverso: 'Una gaviota se posa en el poste. Cuando te acercas, despega y da una vuelta por la dársena antes de regresar.',
     },
   ],
+};
+
+export const FELO = {
+  titulo: 'La barquilla de Felo',
+  buscar: 'J · Ir con Felo',
+  jugar: 'J · Remar',
+  volver: 'J · Volver al bote',
+  entrega: 'J · Entregar a Felo',
+  practicar: 'J · Otra vuelta',
+  detalles: 'Baja a La Laja para hablar con Felo y salir a por los tres cestos.',
+  ayuda: 'Flechas para apuntar · E para remar o izar · H pista · Z deshacer · R reiniciar tramo · P pausa',
+  nombres: ['El cabo', 'El cordel', 'Los corchos'],
+  cabecera: (i: number) => `${i + 1}/3 · ${FELO.nombres[i]}`,
+  remar: 'Remar',
+  izar: 'Echar cabo',
+  entregar: 'Ir con Felo',
+  salir: 'Salir',
+  fin: '¡Todo a bordo!',
+  regresar: 'A La Laja',
+  paladas: (n: number) => (n === 1 ? '1 palada' : `${n} paladas`),
+  estado: (n: number, d: string) => `${n} m · Corriente ${d}`,
+  flechas: ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'],
+  rumbo: [
+    'a la derecha',
+    'hacia abajo y a la derecha',
+    'hacia abajo',
+    'hacia abajo y a la izquierda',
+    'a la izquierda',
+    'hacia arriba y a la izquierda',
+    'hacia arriba',
+    'hacia arriba y a la derecha',
+  ],
+  aviso: 'Apunta con las flechas o arrastra sobre el mar y suelta para remar.',
+  primera: 'Rema hacia el banderín. Toca el agua o arrastra y suelta.',
+  pista: 'Pista',
+  guia: 'Rumbo preparado. Pulsa Remar para seguirlo.',
+  soltar: 'Suelta para remar. Vuelve al bote para cancelar.',
+  toca: '¡A tiro! Toca el cesto o echa el cabo.',
+  cobro: '¡A la borda!',
+  llevando: 'Tira del cabo…',
+  recogido: ['¡Cabo a bordo! Pasa entre la boya y los barcos.', '¡Cordel a bordo! Rodea la boya y busca el último cesto.'],
+  finMensaje: 'Los tres cestos están a bordo. Felo te espera en La Laja.',
+  practicaFin: '¡Tres de tres! Vuelve al puerto cuando quieras.',
+  acierto: '¡Vas a quedar al alcance del cesto!',
+  corregir: 'Prueba otro rumbo o pide una pista.',
+  freno: {
+    proa: 'Deja sitio para los remos junto al barco.',
+    dique: 'Te acercas al dique. Apunta a mar abierto.',
+    boya: 'La boya corta el paso. Rodéala.',
+    limite: 'Sigue dentro de la dársena.',
+  },
+  deshacer: 'Deshacer',
+  reiniciar: 'Reiniciar tramo',
+  reinicio: 'De vuelta al inicio del tramo. Conservas tus cestos.',
+  pausa: 'Pausa',
+  seguir: 'Seguir',
+  parado: 'La barca está en pausa.',
+  pausaCorta: 'Ⅱ',
+  devuelta: 'Palada deshecha.',
+  enMarcha: 'Sigue la estela…',
 };

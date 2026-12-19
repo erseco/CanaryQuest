@@ -1,0 +1,38 @@
+.barquilla .cerrar, .barquilla .info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+}
+.barquilla .info {
+  width: fit-content;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+  background: #103c40ef;
+  color: #fff3da;
+  padding: .2rem .8rem;
+  font-size: .94em;
+  border-radius: 1.15rem;
+}
+.barquilla .info strong { color: #ffce68; }
+.barquilla .darsena { touch-action: none; cursor: crosshair; }
+.barquilla .principal[aria-disabled=true] { opacity: .8; cursor: default; }
+.barquilla footer { width: min(100%, 41rem); }
+.barquilla p { align-content: center; min-height: 1.26em; }
+.barquilla .cerrar > :first-child { font-weight: bold; }
+.barquilla .mandos > :last-child { font-size: 1.35em; line-height: 1; }
+@media (max-width: 480px) {
+  .barquilla .mandos button { padding: .25rem .4rem; }
+  .barquilla .mandos button.principal { min-width: 6rem; }
+  .barquilla p { min-height: 2.52em; }
+}
+@media (max-width: 359px) {
+  dialog.diorama.barquilla { font-size: 13px; }
+  .barquilla .mandos button { padding-inline: .28rem; }
+  .barquilla small { font-size: 11px; }
+  .barquilla h2 { font-size: 17px; }
+}
+@media (max-height: 410px) and (min-width: 520px) {
+  .barquilla .info { position: absolute; top: max(.89rem, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); }
+  .barquilla p { font-size: 13px; }
+}
