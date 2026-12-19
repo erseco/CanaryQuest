@@ -1681,3 +1681,18 @@ al paseo. Nira, el cofre y su reflejo son elementos de ficción.
   del juego. La consulta del entorno de 150 m no devolvió datos de
   Catastro, Overpass ni IGN. La maqueta es una interpretación propia.
   No se distribuyen imágenes ni ficheros cartográficos externos.
+
+#### A la sombra del lago
+
+Diorama sumergido, grietas, modelo de diatomeas, reflejos, sonidos
+sintetizados y dibujo interactivo de Nira originales de CanaryQuest
+(GPL-3.0). La forma de las algas y el comportamiento del jameíto se
+simplifican. Las tres rutas y las manchas de luz son una representación
+imaginaria. El viajero observa desde la orilla.
+
+- El [registro de especies de cuevas marinas](https://www.marinespecies.org/worcs/aphia.php?id=107179&p=taxdetails)
+  describe su alimentación, la respuesta a la luz, el refugio entre las
+  rocas y la detección de otros individuos con las antenas.
+- La [guía de RedPROMAR](https://redpromar.org/storage/documents/pPVldmO1t4Ss2ObWCZpVStBbAWpRFT9moWgV4Djt.pdf#page=10)
+  menciona las diatomeas como parte de su dieta. La anatomía se basa
+  también en la ficha de Centinela citada arriba.

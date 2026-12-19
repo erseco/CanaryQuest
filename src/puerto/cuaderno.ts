@@ -2,6 +2,7 @@ import { MIREYA, TINO, CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESC
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
+import { FICHA } from '../sistemas/Grietas';
 import { estampa } from './tubo/lamina';
 import { MARCAPAGINAS } from '../sistemas/Libro';
 import { VAPOR } from '../sistemas/Remolque';
@@ -64,6 +65,13 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
         contenido.append(aviso);
       }
       if (tipo === 'inventario') {
+        if (partida.inventario.includes(FICHA)) {
+          const dibujo = document.createElement('figure');
+          contenido.append(dibujo);
+          void import('./jameos/dibujo').then(({ dibujoDeNira }) => {
+            if (dialogo.open && dibujo.isConnected) dibujoDeNira(dibujo);
+          }).catch(() => dibujo.remove());
+        }
         if (partida.inventario.includes(FAROL)) {
           const figura = document.createElement('figure');
           contenido.append(figura);

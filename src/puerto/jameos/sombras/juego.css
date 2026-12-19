@@ -1,0 +1,106 @@
+dialog.sombras-lago {
+  grid-template-rows: auto minmax(94px, 1fr) auto;
+  background: linear-gradient(#011a2adb, transparent 19%, transparent 76%, #02192cdf);
+}
+.sombras-lago [hidden] {
+  display: none;
+}
+.sombras-lago header > div:last-child {
+  display: flex;
+  gap: 0.47rem;
+}
+.sombras-lago header small {
+  color: #b4faeb;
+}
+.sombras-lago footer {
+  width: 100%;
+}
+.sombras-lago .cueva {
+  touch-action: none;
+  cursor: crosshair;
+}
+.sombras-lago .principal {
+  min-width: 9rem;
+}
+.sombras-lago .reset {
+  font:
+    24px/1 system-ui,
+    sans-serif;
+  padding: 0;
+}
+.sombras-lago p {
+  width: min(37rem, 100%);
+  box-sizing: border-box;
+  min-height: calc(2.55em + 1rem);
+  display: grid;
+  align-content: center;
+  border: 1px solid #74d4d8;
+  background: #052837f7;
+}
+.sombras-lago .mandos {
+  flex-wrap: wrap;
+}
+.sombras-lago.luz p {
+  background: #80352b;
+  color: #fff4d6;
+  border-color: #ffc37f;
+}
+.sombras-lago.parado {
+  background: #00182599;
+}
+.sombras-lago.recogido p {
+  background: #0b453e;
+  border-color: #ffe798;
+}
+.sombras-lago .principal[aria-disabled='true'] {
+  background: #213e4e;
+  color: #ffe4a8;
+  box-shadow: none;
+}
+@media (max-width: 650px), (max-height: 500px) {
+  .sombras-lago p {
+    min-height: calc(2.55em + 0.7rem);
+    font-size: 13px;
+  }
+  .sombras-lago .principal {
+    min-width: 7rem;
+  }
+}
+@media (max-width: 480px) {
+  .sombras-lago header small {
+    font-size: 12px;
+  }
+  .sombras-lago h2 {
+    font-size: 17px;
+  }
+  .sombras-lago .mandos,
+  .sombras-lago header > div:last-child {
+    gap: 0.22rem;
+  }
+  .sombras-lago .mandos button:not(.reset),
+  .sombras-lago header button {
+    font-size: 13px;
+    padding-inline: 0.39em;
+  }
+  .sombras-lago .principal {
+    min-width: 5.8rem;
+  }
+  .sombras-lago p {
+    min-height: calc(3.8em + 0.71rem);
+  }
+}
+@media (max-width: 350px) {
+  .sombras-lago .mandos button:not(.reset) {
+    font-size: 12px;
+    padding-inline: 0.24em;
+  }
+  .sombras-lago .principal {
+    min-width: 4.7rem;
+  }
+  .sombras-lago header small {
+    font-size: 11px;
+  }
+  .sombras-lago header {
+    gap: 0.24rem;
+  }
+}

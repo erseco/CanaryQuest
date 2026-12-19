@@ -1,3 +1,4 @@
+import { FICHA, recuperarHuella, type Huella } from './Grietas';
 import { refugioValido } from './Bizcocho';
 import { casilla } from './almacen';
 import type { IslaId } from '../data/islas';
@@ -55,6 +56,8 @@ export interface Partida {
   trazado?: Trazado;
   /** Posición de la última palada completa en el puerto de Caleta de Sebo. */
   barquilla?: Barquilla;
+  /** Diatomeas y última grieta. El reloj no avanza durante la ausencia. */
+  jameito?: Huella;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -137,6 +140,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.jameito !== undefined) {
+        const h = !dato.inventario.includes(FICHA) && recuperarHuella(dato.jameito);
+        if (h) dato.jameito = h;
+        else delete dato.jameito;
       }
       if (dato.lectura !== undefined) {
         const lectura = !dato.inventario.includes(MARCAPAGINAS) && lecturaValida(dato.lectura);
