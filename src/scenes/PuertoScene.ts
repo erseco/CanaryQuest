@@ -116,6 +116,9 @@ export class PuertoScene extends Phaser.Scene {
           partida,
           enRastro,
           guardar: () => this.game.events.emit('guardar-partida'),
+          ajustar: () => Musica.aplicarAjustes(this.game),
+          silencio: Musica.silenciada(),
+          silenciar: () => Musica.alternarMute(this.game),
           salidaSilbo: () => salidaAudio(this.sound),
           sonido: fin => {
             if (fin) Musica.progreso(this.sound, true);

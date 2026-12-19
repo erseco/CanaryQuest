@@ -57,7 +57,8 @@ export const Musica = {
 
   /** Activa o silencia el sonido y lo recuerda; devuelve si queda silenciado. */
   alternarMute(game: Phaser.Game): boolean {
-    const nuevo = !game.sound.mute;
+    // Antes del primer gesto el contexto suspendido aún no refleja la ganancia.
+    const nuevo = !Musica.silenciada();
     game.sound.mute = nuevo;
     silencio.guardar(nuevo ? '1' : '0');
     return nuevo;

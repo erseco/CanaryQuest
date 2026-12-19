@@ -233,23 +233,24 @@ export class UIScene extends Phaser.Scene {
   }
 
   private crearBotonMute(): void {
-    let silencio = Musica.silenciada();
-    this.game.sound.mute = silencio;
+    this.game.sound.mute = Musica.silenciada();
     const g = this.botonSuperior(30, () => {
-      silencio = Musica.alternarMute(this.game);
+      Musica.alternarMute(this.game);
       pintar();
     });
-    function pintar() {
+    const pintar = () => {
       g.clear().fillStyle(0xffefc9).fillRect(-10, -4, 6, 8);
       g.fillTriangle(-7, 0, 0, -9, 0, 9);
-      if (silencio) {
+      if (Musica.silenciada()) {
         g.lineStyle(2.4, 0xffae79).lineBetween(3, -4, 11, 4).lineBetween(3, 4, 11, -4);
       } else {
         for (const r of [5, 10])
           g.lineStyle(2, 0xffefc9).beginPath().arc(0, 0, r, -0.84, 0.84, false).strokePath();
       }
-    }
+    };
     pintar();
+    this.events.on('wake', pintar);
+    this.events.once('shutdown', () => this.events.off('wake', pintar));
   }
 
   private pintarAccion() {
