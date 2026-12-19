@@ -3257,9 +3257,26 @@ export const RONDA = {
 };
 
 export const TEROR = {
-  plaza: { nombre: 'Plaza del Pino', texto: 'Cada 8 de septiembre, fiesta de la Virgen del Pino, patrona de Gran Canaria, esta plaza se llena de peregrinos llegados a pie.' },
-  basilica: { nombre: 'Basílica del Pino', texto: 'Se levantó entre 1760 y 1767. Se cuenta que la Virgen se apareció aquí, sobre un pino, en 1481.' },
-  amarilla: { nombre: 'Torre Amarilla', texto: 'La llaman así por el color de su piedra. Se inauguró en 1708 y es de lo poco que queda del templo anterior.' },
+  plaza: {
+    nombre: 'Plaza del Pino',
+    texto: 'Cada 8 de septiembre llegan peregrinos a pie. Busca una cruz verde junto al laurel de Indias.',
+    reverso: 'Es de metal. En mayo adornan su pilar con ramas. La cruz de madera que estuvo aquí se conserva en la basílica.',
+  },
+  basilica: {
+    nombre: 'Basílica del Pino',
+    texto: 'En la fachada, tres puertas dan a tres naves. La basílica actual se levantó entre 1760 y 1767.',
+    reverso: 'Sobre los arcos hay vidrieras de colores. Cuenta la tradición que aquí, en 1481, apareció la Virgen en las ramas de un pino.',
+  },
+  amarilla: {
+    nombre: 'Torre Amarilla',
+    texto: 'Empieza a contar desde abajo. La piedra amarilla va estrechándose piso a piso hasta la punta.',
+    reverso: 'Son siete cuerpos. En 1708 la torre ya vigilaba la plaza. Sobrevivió al templo anterior. ¿Ves las campanas?',
+  },
+  bronce: {
+    nombre: 'El reloj del Pino',
+    texto: 'En la espadaña una campana da las horas y otra, los cuartos. Acércate a componer tu propio repique.',
+    reverso: 'Toca las campanas para grabar hasta ocho golpes. Toca el reloj para oírlos.',
+  },
   hoyo: { nombre: 'Fábrica de Donuts', texto: 'En Teror hay una fábrica de Donuts. Cada mañana salen de ella las furgonetas que los reparten por la isla.' },
   agria: { nombre: 'Fuente Agria', texto: 'Un manantial de agua agria, con burbujas naturales. Abastece al pueblo desde hace siglos y aún hay quien viene a llenar garrafas.' },
   aguas: { nombre: 'Aguas de Teror', texto: 'La planta embotelladora. Desde 1982, una empresa municipal envasa y vende el agua de la Fuente Agria.' },
@@ -3295,4 +3312,10 @@ export const TEROR = {
     texto: '¿Ves los dos colores de la ristra? En Teror hay chorizo blanco y rojo. Al rojo le da ese color el pimentón.',
     reverso: 'El de aquí es blando. Abres el pan por la mitad y lo untas. Los domingos se come en el mercadillo.',
   },
+};
+
+export const REPIQUE = {
+  horas: '1 · Horas', cuartos: '2 · Cuartos', oir: 'J · Escuchar', parar: 'J · Parar', quitar: 'T · Deshacer',
+  silueta: (n: number, max: number, ritmo: string) => `${n}/${max} · ${ritmo}${n === max ? ' · Deshaz para cambiar.' : ''}`,
+  sonando: (i: number, n: number, voz: number) => `Repique · ${i + 1}/${n} · ${voz ? 'Cuartos' : 'Horas'}`,
 };

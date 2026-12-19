@@ -53,7 +53,12 @@ export function seguirTeror(camara: T.PerspectiveCamera, centro: T.Vector3, alca
 
 /** Cada segunda página acerca la mirada al detalle mencionado. Al girar
  * a mano, el recorrido de ida y vuelta siempre queda dentro de la calle. */
-export function mirarTeror(camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, ampliacion: number) {
+export function mirarTeror(
+  camara: T.PerspectiveCamera,
+  punto: NonNullable<Rincon['detalle']>,
+  angulo: number,
+  ampliacion: number,
+) {
   const { x, y, z, motivo } = punto;
   const u = Math.sin(angulo),
     f = (1 - Math.cos(angulo)) * 0.5;
@@ -67,6 +72,55 @@ export function mirarTeror(camara: T.PerspectiveCamera, punto: NonNullable<Rinco
     camara.lookAt(tx, ty, tz);
   };
   switch (motivo) {
+    case 'plaza': {
+      vista(
+        -0.436 - 3.243 * f + 1.314 * u,
+        3.858 - 2.122 * f,
+        19.617 - 13.462 * f,
+        lerp(0.512, x, f),
+        lerp(5.06, y, f),
+        1.21 + 2.361 * f,
+        0.517 + 0.311 * f,
+        0.588 + 0.248 * f,
+      );
+      break;
+    }
+    case 'basilica':
+      vista(
+        -1.972 * (1 - f) + 1.285 * u,
+        1.567 + 4.032 * f,
+        13.923 - 9.777 * f,
+        x,
+        y + 2.063 * f,
+        z,
+        0.769 + 0.232 * f,
+        0.557 + 0.447 * f,
+      );
+      break;
+    case 'bronce':
+      vista(
+        -1.76 * (1 - f) + 0.913 * u,
+        3.326 + 5.357 * f,
+        14.53 - 9.213 * f,
+        x,
+        y - 1.947 + 1.447 * f,
+        z,
+        0.791 - 0.104 * f,
+        0.728 - 0.294 * f,
+      );
+      break;
+    case 'amarilla':
+      vista(
+        2.567 + 1.387 * f + 1.448 * u,
+        1.916 + 8.432 * f,
+        16.889 - 14.379 * f,
+        x,
+        y - 3.123 + 3.388 * f,
+        z,
+        0.545 + 0.273 * f,
+        0.864 - 0.186 * f,
+      );
+      break;
     case 'patronos': {
       // Doblar la esquina antes de entrar en la bocacalle de Herrería.
       const lado = smoothstep(f, 0.273, 0.78);

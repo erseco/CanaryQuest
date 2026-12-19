@@ -1962,3 +1962,12 @@ El escaparate de embutidos combina las dos variedades descritas en
 [Productos típicos](https://teror.es/productos-tipicos/) y en la visita
 de [Turismo de Gran Canaria](https://www.grancanaria.com/blog/es/article/teror-tiene-un-sabor-especial/).
 La tienda es ficticia. No se han incorporado fotografías o grabaciones.
+
+La fachada sigue el [inventario municipal](https://teror.es/wp-content/uploads/2010/03/Inventario%20servicios%20comunitarios%20y%20espacios%20libres.pdf#page=21)
+y la [historia de la basílica](https://teror.es/basilica-del-pino/).
+Para la silueta de la Torre Amarilla se consultó el [estudio de arquitectura canaria](https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/_galerias/descargas/contenidos_canarios/hacultartcan4.pdf#page=55).
+Las voces de horas y cuartos, sus tamaños relativos y las tres
+campanas de la torre se basan en el [inventario de campanas](https://campanasdemexico.com/torrepdf.php?numer=4973#page=1).
+Los timbres son síntesis propia. Las notas y el ritmo del reloj
+son de juego. El adorno del pilar evoca la [Cruz Verde](https://fiestadelpino.teror.es/historia-6/)
+junto al [laurel de Indias](https://turismo.teror.es/que-ver/).

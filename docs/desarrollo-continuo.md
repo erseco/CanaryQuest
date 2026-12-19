@@ -12,8 +12,13 @@
 - **Teror**. En la calle Real, toca la acera de madera y la de forja.
   Abre las dos páginas de los Patronos, la casa del telégrafo, la de los
   Henríquez, la barbería y la tienda. Gira junto al número 10. Se deben
-  ver el balcón y el viajero. En simulación se probaron las 14 paradas,
-  la recarga, el paseo con Chispa y los toques en ocho tamaños. La
+  ver el balcón y el viajero. En la plaza, busca la Cruz Verde, las
+  vidrieras y las tres campanas de la torre. En «El reloj del Pino»,
+  continúa y toca las dos campanas de la espadaña (1 y 2). El reloj
+  reproduce el ritmo (J). Con T deshaces el último golpe. La partida
+  conserva hasta ocho golpes con sus pausas. Se simularon las 15
+  paradas y dos recargas, el paseo con Chispa, los toques en ocho
+  tamaños en la calle y en nueve en el reloj. La
   importación del entorno no conectó con los servicios cartográficos.
   Queda cotejar las distancias de la maqueta con la cartografía.
 - **Triana y Vegueta**. Desde Munguía, toca los números 76 a 82, la

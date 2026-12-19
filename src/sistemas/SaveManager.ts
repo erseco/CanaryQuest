@@ -1,3 +1,4 @@
+import { leerRepique, type Golpe } from './Repique';
 import { CHAPA, recuperarCanes, type HuellaCanes } from './ParejasSantaAna';
 import { leerTalon, PASAJE_TRIANA, type Talon } from './Tranvia';
 import { recuperarRafagas, TIRA, TIRADA } from './Rafagas';
@@ -77,6 +78,8 @@ export interface Partida {
   /** Última corriente que el cuervo atravesó por completo. */
   alisios?: Pasaje;
   tranvia?: Talon;
+  /** Ritmo que dejó el viajero en el reloj de Teror. */
+  repique?: Golpe[];
   /** Últimas dos losas firmes de la ronda de Santa Ana. */
   canes?: HuellaCanes;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
@@ -177,6 +180,11 @@ export const SaveManager = {
         const pareja = !dato.inventario.includes(CHAPA) && recuperarCanes(dato.canes);
         if (pareja) dato.canes = pareja;
         else delete dato.canes;
+      }
+      if (dato.repique !== undefined) {
+        const golpes = leerRepique(dato.repique);
+        if (golpes.length) dato.repique = golpes;
+        else delete dato.repique;
       }
       const pasaje = leerTalon(dato.tranvia, dato.inventario.includes(PASAJE_TRIANA));
       if (pasaje) dato.tranvia = pasaje;

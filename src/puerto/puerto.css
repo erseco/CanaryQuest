@@ -720,3 +720,36 @@
   .puerto.interior.carmen article h2 { display: none; }
   .puerto.interior.carmen article button { padding-inline: 5px; }
 }
+
+/* La botonera del reloj conserva el ancho al cambiar de nota. */
+.puerto.observando.repicando article:has([data-accion="repique"]:not([hidden])) {
+  grid-template-columns: 1fr 1.08fr 1.22fr 1.24fr .92fr;
+  max-width: 100%;
+  width: min(94vw, 546px);
+}
+.puerto.observando.repicando article:has([data-accion="repique"]:not([hidden])) button {
+  min-width: 0;
+  padding-inline: 3px;
+  font-size: clamp(12px, 2.3vw, 14px);
+  touch-action: manipulation;
+}
+.puerto.observando.repicando article button:disabled {
+  opacity: .67;
+  cursor: default;
+  outline: 0;
+}
+@media (max-width: 475px) {
+  .puerto.observando.repicando article:has([data-accion="repique"]:not([hidden])) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+  }
+  .puerto.observando.repicando article button { grid-column: span 2; }
+  .puerto.observando.repicando article :is([data-accion="grave"], [data-accion="aguda"]) { grid-column: span 3; }
+  .puerto.observando.repicando article p { font-size: 13px; line-height: 1.22; }
+}
+@media (max-height: 440px) {
+  .puerto.observando.repicando article h2 { display: none; }
+  .puerto.observando.repicando article p { font-size: 12px; line-height: 1.15; }
+  .puerto.observando.repicando footer { bottom: max(4px, env(safe-area-inset-bottom)); }
+}

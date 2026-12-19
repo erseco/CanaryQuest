@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
+import { plazaDelPino } from '../teror/pino';
 import { huertas } from '../teror/medianias';
 import { calleReal } from '../teror/calle';
 
@@ -43,7 +44,6 @@ export function trazarTeror(t: Taller): Sitio {
 
   const azul = '#6c7880', // cantería azul de las portadas y pilastras
     amarilla = '#d2a24a', // sillería amarilla de la torre
-    juntaAmarilla = '#a57a33',
     blanco = '#f3eee2',
     madera = '#4b2f1f',
     verdeMadera = '#3f5a3a',
@@ -409,9 +409,6 @@ export function trazarTeror(t: Taller): Sitio {
   }
   {
     const f = frente(0, 0, 0);
-    // Muro de la fachada: el cuerpo central, más alto, y los laterales.
-    muro(blanco, 0, 5.1, 0.25, 6, 10.2, 0.5);
-    for (const s of [-1, 1]) muro(blanco, s * 4.75, 3.6, 0.25, 3.5, 7.2, 0.5);
     for (const u of [-6.4, -3.05, 3.05, 6.4])
       f.d(caja, azul, u, Math.abs(u) > 4 ? 3.6 : 5.1, 0.55, 0.4, Math.abs(u) > 4 ? 7.2 : 10.2, 0.14);
     f.d(caja, azul, 0, 0.3, 0.55, 13.1, 0.6, 0.14);
@@ -428,16 +425,6 @@ export function trazarTeror(t: Taller): Sitio {
       f.d(caja, azul, u, h + w / 2 + 0.2, 0.62, w + 0.8, 0.2, 0.18);
       f.d(caja, oscuro, u, h * 0.48, 0.55, 0.03, h * 0.85, 0.01);
     }
-    f.d(caja, azul, 0, 5.15, 0.62, 2.6, 0.18, 0.18);
-    f.d(piramide, azul, 0, 5.5, 0.6, 1.5, 0.5, 0.12, 0, 0);
-    // Ventanas altas.
-    f.d(caja, azul, 0, 6.2, 0.53, 1.0, 1.2, 0.06);
-    f.d(arco, azul, 0, 6.8, 0.53, 1.0, 1.0, 0.06);
-    f.luz(0, 6.25, 0.57, 0.7, 1.0);
-    for (const u of [-4.75, 4.75]) {
-      f.d(caja, azul, u, 4.6, 0.53, 0.8, 1.0, 0.06);
-      f.luz(u, 4.6, 0.57, 0.55, 0.8);
-    }
     // Balaustrada con florones sobre los cuerpos laterales.
     for (const s of [-1, 1]) {
       f.d(caja, azul, s * 4.75, 7.45, 0.5, 3.4, 0.12, 0.4);
@@ -448,22 +435,6 @@ export function trazarTeror(t: Taller): Sitio {
         f.d(esfera, azul, s * u, 8.5, 0.5, 0.2, 0.3, 0.2);
       }
     }
-    // Cuerpo central: el reloj en medio y una campana a cada lado, bajo un remate con la cruz.
-    f.d(caja, azul, 0, 10.25, 0.6, 6.3, 0.22, 0.26);
-    f.d(disco, '#f6f2e8', 0, 8.6, 0.55, 1.05, 0.06, 1.05, Math.PI / 2);
-    f.d(disco, azul, 0, 8.6, 0.52, 1.25, 0.04, 1.25, Math.PI / 2);
-    f.d(caja, oscuro, 0.08, 8.72, 0.6, 0.04, 0.34, 0.02, 0, -0.5);
-    f.d(caja, oscuro, -0.06, 8.6, 0.6, 0.04, 0.24, 0.02, 0, 1.2);
-    for (const s of [-1, 1]) {
-      f.d(caja, oscuro, s * 2, 8.5, 0.52, 0.8, 1.2, 0.04);
-      f.d(arco, oscuro, s * 2, 9.1, 0.52, 0.8, 0.8, 0.04);
-      f.d(cupula, '#8a6a3a', s * 2, 8.35, 0.35, 0.28, 0.45, 0.28);
-    }
-    muro(blanco, 0, 11.0, 0.25, 3.0, 1.3, 0.5);
-    f.d(caja, azul, 0, 11.7, 0.55, 3.2, 0.16, 0.2);
-    for (const s of [-1, 1]) f.d(esfera, azul, s * 1.5, 12.0, 0.5, 0.18, 0.28, 0.18);
-    f.d(caja, hierro, 0, 12.4, 0.5, 0.08, 0.9, 0.08);
-    f.d(caja, hierro, 0, 12.55, 0.5, 0.45, 0.07, 0.07);
   }
   // Cúpula del crucero, austera y rematada como un faro.
   pieza(octogono, naves, 0, 10.0, -18, 4.2, 2.6, 4.2);
@@ -478,49 +449,6 @@ export function trazarTeror(t: Taller): Sitio {
   ventanas.push([0, 13.1, -18, 0.6, 0.6, 0.6]);
   pieza(aguja, azul, 0, 13.85, -18, 1.0, 0.6, 1.0);
   pieza(caja, hierro, 0, 14.5, -18, 0.06, 0.7, 0.06);
-
-  // --- Torre Amarilla: sillería amarilla, caña cuadrada con balconcillos, cuerpo octogonal de
-  // campanas y chapitel de piedra con pináculos ---
-  const tx = 8.3,
-    tz = -1.7;
-  pieza(caja, amarilla, tx, 4.5, tz, 3.4, 9, 3.4);
-  for (let y = 0.4; y < 9; y += 0.4) pieza(caja, juntaAmarilla, tx, y, tz, 3.42, 0.025, 3.42);
-  for (const y of [3, 6, 9]) pieza(caja, '#b88a3a', tx, y, tz, 3.6, 0.2, 3.6);
-  pieza(caja, azul, tx, 0.3, tz, 3.5, 0.6, 3.5);
-  for (const g of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
-    const c = frente(tx + Math.sin(g) * 1.7, tz + Math.cos(g) * 1.7, g);
-    c.d(caja, '#b88a3a', 0, 1.6, 0.02, 0.6, 0.9, 0.05);
-    c.d(caja, oscuro, 0, 1.6, 0.04, 0.4, 0.7, 0.03);
-    for (const y of [4.4, 7.4]) {
-      c.d(caja, '#b88a3a', 0, y, 0.02, 0.7, 1.15, 0.05);
-      c.d(arco, '#b88a3a', 0, y + 0.58, 0.02, 0.7, 0.7, 0.05);
-      c.luz(0, y, 0.05, 0.48, 0.95);
-      c.d(caja, '#b88a3a', 0, y - 0.62, 0.16, 0.9, 0.07, 0.3);
-      c.d(caja, hierro, 0, y - 0.25, 0.3, 0.9, 0.035, 0.025);
-      for (let k = -3; k <= 3; k++) c.d(caja, hierro, k * 0.13, y - 0.42, 0.3, 0.02, 0.34, 0.02);
-    }
-  }
-  // Cuerpo de campanas, octogonal, con un arco por cara.
-  pieza(octogono, amarilla, tx, 10.6, tz, 3.2, 3.2, 3.2, 0, Math.PI / 8);
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4;
-    const c = frente(tx + Math.sin(a) * 1.48, tz + Math.cos(a) * 1.48, a);
-    c.d(caja, oscuro, 0, 10.35, 0.01, 0.62, 1.3, 0.03);
-    c.d(arco, oscuro, 0, 11.0, 0.01, 0.62, 0.62, 0.03);
-    if (k % 2 === 0) c.d(cupula, '#8a6a3a', 0, 10.25, -0.3, 0.22, 0.38, 0.22);
-    c.d(caja, juntaAmarilla, 0, 11.35, 0.02, 0.8, 0.05, 0.06);
-  }
-  pieza(octogono, '#b88a3a', tx, 12.3, tz, 3.7, 0.24, 3.7, 0, Math.PI / 8);
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4 + Math.PI / 8;
-    const [px, pz] = [tx + Math.sin(a) * 1.65, tz + Math.cos(a) * 1.65];
-    pieza(caja, amarilla, px, 12.65, pz, 0.24, 0.5, 0.24);
-    pieza(aguja, amarilla, px, 13.15, pz, 0.24, 0.5, 0.24);
-  }
-  pieza(aguja, amarilla, tx, 14.3, tz, 2.6, 3.4, 2.6, 0, Math.PI / 8);
-  pieza(esfera, '#b88a3a', tx, 16.05, tz, 0.16, 0.2, 0.16);
-  pieza(caja, hierro, tx, 16.5, tz, 0.07, 0.8, 0.07);
-  pieza(caja, hierro, tx, 16.65, tz, 0.4, 0.06, 0.06);
 
   // --- Alrededor de la plaza ---
   // Al este de la torre, el caserón que cierra la plaza.
@@ -559,6 +487,7 @@ export function trazarTeror(t: Taller): Sitio {
     hilera(-29.5, z1, (a, b) => casa([x0 + 0.2, a, x1 - 0.2, b], 3 + azar() * 1.5, 'o', elige(paleta), false));
 
   const hitos: NonNullable<Sitio['hitos']> = [];
+  const reloj = plazaDelPino(t, hitos, tenido(cal, blanco), tenido(cal, '#edbc62'));
   calleReal(t, { frente, tejado, tenido, farolPared, hitos });
   // Detrás, hasta la torre y el caserón, tejados y patios.
   hilera(24, 44, (a, b) => casa([a, -6, b, 3], 3.2 + azar() * 1.2, 's', elige(paleta), false));
@@ -736,5 +665,15 @@ export function trazarTeror(t: Taller): Sitio {
   cocer(tejados, teja, 1.85);
   for (const [color, geos] of muros) cocer(geos, tenido(cal, color), 2.6);
   for (const g of [arco, octogono, disco, aguja, cupula, rosca]) g.dispose();
-  return { amarres: [], enSeco: [], hitos, recortables: [...tintes.values()] };
+  return {
+    amarres: [],
+    enSeco: [],
+    hitos,
+    recortables: [...tintes.values(), ...reloj.materiales],
+    repicar: reloj.repicar,
+    callar: reloj.callar,
+    actualizar(dt, tiempo, _pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, _noche, reverso) {
+      reloj.actualizar(dt, tiempo, detalle?.motivo === 'bronce' && !!reverso, reducir);
+    },
+  };
 }
