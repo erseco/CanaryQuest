@@ -1,4 +1,5 @@
 import type { Sitio, Taller } from '../maqueta';
+import { vigia } from '../julan/barranco';
 import { obras, type Obras } from './pinar-taller';
 import { centro } from './julan-centro';
 import { mamposteria, unirMuros } from './julan-muros';
@@ -156,13 +157,16 @@ export function trazarElJulan(t: Taller): Sitio {
   const { techo, acceso } = centro(obra);
   unirMuros(t.escena, basalto);
   o.cerrar();
+  const cernicalo = vigia(t);
   return {
     amarres: [],
     enSeco: [],
     fachadas: [acceso],
-    hitos: o.hitos,
+    hitos: [...o.hitos, cernicalo.hito],
+    callar: cernicalo.callar,
     recortables: o.recortables,
-    actualizar(_dt, _tiempo, pos, _charla, _hablar, _reducir, _fase, _viajero, detalle) {
+    actualizar(dt, _tiempo, pos, _charla, _hablar, reducir, _fase, _viajero, detalle, noche, segunda) {
+      cernicalo.actualizar(dt, pos, reducir, detalle, noche, segunda);
       techo.visible = !!detalle || pos.x < -21.342 || pos.x > -9.759 || pos.z > 6.605;
     },
   };

@@ -2168,7 +2168,7 @@ export const JULAN = {
  ],
  entrada: '← ENTRADA', cartel: 'PARQUE CULTURAL DE EL JULAN',
  atril:['El Julan', 'Mar de las Calmas', 'Centro de interpretación'],
- seguir: 'T · Seguir a pie', empezar: 'T · Al porche', volver: 'T · Volver a la curva',
+ seguir: 'T · Seguir a pie', empezar: 'T · Al porche', volver: 'T · A la curva',
  paradas: [
   { nombre:'La curva del pinar', texto:'Al dar la curva asoma el centro de interpretación. Mira las dos alturas. Abajo, celosías de madera. Arriba, el porche donde empieza el paseo.', reverso:'Los pinos canarios crecen sobre el corte de roca. Por el otro lado de la carretera, la ladera cae hasta el mar.' },
   { nombre:'El porche del centro',texto:'Una flecha en la piedra señala la entrada. A la sombra de las vigas se reúnen los grupos para la visita guiada.',reverso:'El centro tiene dos plantas de exposición. Una habla del paisaje y de la vida de los bimbaches. La otra, de los grabados y de cómo cuidarlos.' },
@@ -2204,4 +2204,20 @@ export const TIZON = {
  logrado:['La primera hoja vuelve al cuaderno. Cuando la luz cruza el surco, su borde se distingue mejor.','¡Dos hojas! En la última hay tres cajas unidas. Prueba a cerrar una antes de pasar a la siguiente.','Los tres dibujos están completos. Llévalos a la terraza para ver la última página.'],
  practica:'¡Tres dibujos otra vez! El cuaderno de Tizón está completo.',
  instrucciones:'Flechas o deslizar para saltar · Q y R para la luz · Z deshace · H da una pista · E confirma',
+};
+
+export const CERNICALO = {
+  nombre: 'El cernícalo del barranco',
+  ir: 'J · Cernícalo',
+  texto: 'Sobre el muro, un cernícalo. El dorso rojizo, la cabeza gris y la bigotera oscura son buenas pistas para reconocer al macho. Sigue su vuelo.',
+  reverso: 'Ahora se cierne. Bate las alas y abre la cola en abanico para mirar el suelo desde un punto fijo.',
+  espera: 'Mira cómo levanta las alas y recoge las patas al separarse del muro.',
+  picado: 'Recoge la cola y se lanza. En el giro inclina todo el cuerpo.',
+  posarse: 'Ya llega al muro. Extiende las patas y abre la cola para frenar.',
+  camara: 'J · Lento',
+  normal: 'J · Normal',
+  pausa: 'T · Pausa',
+  reanudar: 'T · Seguir',
+  pose: 'T · Otra postura',
+  descanso: 'Ha vuelto al posadero. Mira cómo se recogen las alas y la cola antes del próximo vuelo.',
 };

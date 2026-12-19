@@ -1586,3 +1586,14 @@ La iluminación rasante se inspira en la demostración del
 y la explicación de [Yale](https://digitalcoffee.yale.edu/visible-light-imaging).
 En la maqueta, las cuatro posiciones de la lámpara permiten practicar
 con surcos horizontales y verticales. Los dibujos son ficticios.
+
+
+El cernícalo del barranco de El Julan es un macho adulto modelado y
+animado para CanaryQuest (GPL-3.0). La distribución insular se contrastó
+con el [Banco de Datos de Biodiversidad de Canarias](https://www.biodiversidadcanarias.es/centinela/especie/V00044/informe#page=1).
+La [descripción de SEO/BirdLife](https://seo.org/ave/cernicalo-vulgar/)
+orientó el color del manto, la cabeza, la bigotera y el reclamo agudo.
+La [ficha de Parques Nacionales](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/garajonay/visita-virtual/fauna/cernicalo.html)
+describe la apertura de la cola durante el cernido. El vuelo, el punto de
+observación y el remate de piedra son una interpretación jugable.
+El reclamo es una frase sintética original. No se incluyen grabaciones.

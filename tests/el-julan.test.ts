@@ -21,11 +21,11 @@ describe('El Julan, del pinar al Mar de las Calmas', () => {
     expect(rutaPuerto(a, b, travesia).at(-1)).toEqual(b);
   });
   it('enlaza el mapa y la carretera con cinco paradas y sus segundas vistas', () => {
-    expect(rincones).toHaveLength(5);
-    for (const [i, r] of rincones.entries()) {
-      expect(r.detalle?.tema).toEqual('julan');
+    const paradas = rincones.filter(r => r.detalle?.tema === 'julan');
+    expect(paradas).toHaveLength(5);
+    for (const [i, r] of paradas.entries()) {
       expect(typeof r.detalle?.segunda).toBe('number');
-      expect(proximoJulan(r.nombre)).toEqual(rincones[(i + 1) % rincones.length]);
+      expect(proximoJulan(r.nombre)).toEqual(paradas[(i + 1) % paradas.length]);
       expect(transitable(r.x, r.z, id)).toBe(true);
       for (const p of [inicio(id), camino(id), ...rincones]) if (r !== p) expect(rutaPuerto(p, r, id).at(-1)).toEqual(r);
     }

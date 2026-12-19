@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
+import { MURETE } from './sitios/julan-plano';
 import { PERCHA } from './sitios/espigon-plano';
 import type { Panorama } from '../data/panoramas';
 import type { Plano, Rincon } from '../data/pueblos';
@@ -291,6 +292,24 @@ export function mirarDetalle(
     }
     camara.position.set(x + radio * Math.sin(angulo), y + alto, z + radio * Math.cos(angulo));
     camara.lookAt(x, y - 1.453 + deFrente * 1.976, z);
+    return;
+  }
+  if (punto.tema === 'cernicalo') {
+    // Dejar sitio a las primarias ya desde el primer aleteo. El objetivo
+    // sube con la batida y se mantiene centrado durante el cernido.
+    const lejos = Math.hypot(x - MURETE.x, y - MURETE.y, z - MURETE.z);
+    const alas = punto.vuelo?.amplitud ?? T.MathUtils.smoothstep(lejos, 0, .086);
+    const libre = T.MathUtils.smoothstep(lejos, .291, 3.673);
+    const radio = 2.186 + 1.596 * alas + .449 * libre;
+    const altura = .756 + alas * .451 + libre * .484;
+    const aumento = T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .664, 1.096);
+    const zoom = Math.min(1, camara.aspect * (.991 - .14 * alas)) * aumento;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x + radio * Math.sin(angulo), y + altura, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y + .267 - .095 * alas, z);
     return;
   }
   if (punto.tema === 'graja') {

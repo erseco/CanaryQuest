@@ -1,4 +1,4 @@
-import { JULAN } from '../../data/dialogos';
+import { CERNICALO, JULAN } from '../../data/dialogos';
 import type { Suelo, Rincon } from '../../data/pueblos';
 
 /** El origen queda en el cuerpo principal. El eje X sigue su fachada
@@ -62,3 +62,14 @@ export function proximoJulan(nombre: string) {
   const i = RECORRIDO.findIndex(r => r.nombre === nombre);
   return RECORRIDO[(i + 1) % RECORRIDO.length];
 }
+
+/** En el tramo de parapeto al que se llega por el lado libre del
+ * aparcamiento. Un desvío opcional al acabar las cinco paradas. */
+export const MURETE = { x: 31.391, y: 1.068, z: -4.559 };
+export const MIRAR_BARRANCO: Rincon = {
+  nombre: CERNICALO.nombre,
+  texto: CERNICALO.texto,
+  reverso: CERNICALO.reverso,
+  x: 30.683, z: -2.732, vista: 0.561,
+  detalle: { tema: 'cernicalo', ...MURETE, segunda: -0.725 },
+};

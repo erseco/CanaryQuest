@@ -145,7 +145,11 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'espigon-roque' | 'julan' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'espigon-roque' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
+    segunda: number;
+    /** Mandos temporales del observador durante el vuelo del cernícalo. */
+    vuelo?: { lento: boolean; pausa: boolean; pose: number; amplitud?: number };
+  };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3708,7 +3712,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       nombre: JULAN.casa, x: .851, z: -.186, ancho: 22.64, fondo: 8.448, alto: 6.03,
       color: '#a39c96', interior: 'exposicion', acceso: JULAN_FISICO.UMBRAL,
     }],
-    rincones: JULAN_FISICO.RECORRIDO,
+    rincones: [...JULAN_FISICO.RECORRIDO, JULAN_FISICO.MIRAR_BARRANCO],
   },
 };
 /** Punto redondeado al centímetro, para los rincones de un trazado calculado. */

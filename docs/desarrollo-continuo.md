@@ -361,6 +361,14 @@
   de leer para recibir el símbolo de El Hierro. La mesa se puede volver
   a usar para practicar.
 
+- **El cernícalo del barranco**. Desde el atril de «Los Letreros y
+  Los Números», J lleva al final del aparcamiento. También se puede elegir
+  el ave en Lugares del pueblo o tocar su posadero. Al avanzar el texto,
+  la cámara sigue el despegue, el cernido, el picado y la vuelta al muro.
+  J alterna dos velocidades, T pausa el vuelo y Q y R giran la vista.
+  Con movimiento reducido, T cambia de postura. Se puede salir con E o
+  con el botón de cerrar en cualquier momento de la pasada.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón
