@@ -7,7 +7,7 @@ import * as PUNTA from '../puerto/sitios/orchilla-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'puentes' | 'santa-maria' | 'campanario' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3128,6 +3128,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     isla: 'fuerteventura',
     municipio: 'Betancuria',
     poi: 'betancuria',
+    personaje: {
+      npc: 'testigo-dunas', nombre: BETANCURIA.nestor, mision: 'queso-majorero',
+      x: 8.05, z: 3.373, encargo: QUESERIA.titulo, buscar: QUESERIA.buscar,
+    },
     plano: {
       orillas: [],
       canales: [],
@@ -3162,6 +3166,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         [-5.819, 4.181, -4.181, 5.819], // laureles de la plaza
         [2.181, 4.181, 3.819, 5.819],
         [-1.82, 8.18, -0.18, 9.82], // cruz de la plaza
+        [4.303, 2.048, 6.727, 4.324], [7.324, 2.63, 8.776, 4.118], // Pimienta, la paja y Néstor
         [21.716, -1.17, 28.19, -0.44], // umbral de Rosa
         [21.716, -1, 24.281, 0.347], [25.719, -1, 28, 0.347], // madera y jardineras de la quesería
         [-9.033, 1.09, -6.967, 2.11], [4.967, 1.09, 7.033, 2.11], [-11.113, 6.971, -10.087, 9.029], // bancos
@@ -3199,6 +3204,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'Casa de piedra con balcón de madera, frente a la iglesia. Hoy es restaurante y sala de artesanía.',
         vista: 1.3,
       },
+      { ...BETANCURIA.pimienta, x: 5.816, z: 5.316, vista: 0.167,
+        detalle: { tema: 'pimienta', x: 5.247, y: 0.41, z: 3.332, segunda: -0.262 } },
       { ...BETANCURIA.barranco, x: 17, z: 5.25, vista: -0.17,
         detalle: { tema: 'puentes', x: 17, y: -0.93, z: 6.74, segunda: 1.22 } },
       { ...BETANCURIA.madera, x: 17.39, z: 14.8, vista: 0.944,

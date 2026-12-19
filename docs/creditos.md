@@ -1456,3 +1456,10 @@ Para los vanos y la piedra de la torre se consultaron las [fotografías
 del Cabildo](https://www.cabildofuer.es/documentos/Patrimonio_cultural/libros/Libro_Pena2021_sinmarcas.pdf#page=116).
 El perfil lejano, las medidas, la talla animal y el timbre de las
 dos campanas son interpretaciones para la maqueta.
+
+
+Néstor, la baifa Pimienta y el fardo son creaciones propias (GPL-3.0).
+Los personajes y el episodio de las cajas son ficticios. El perfil,
+las orejas y las manchas de Pimienta se inspiran en la [ficha de la
+cabra majorera del Gobierno de Canarias](https://www.gobiernodecanarias.org/ganaderia/temas/razas_autoctonas/cabra_majorera.html).
+Para el uso de «baifa» se consultó el [Diccionario básico de canarismos](https://www.academiacanarialengua.org/diccionario/entrada/baifa/).

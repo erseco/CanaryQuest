@@ -295,12 +295,13 @@ export async function abrirPuerto(
   jugador.visible = !escaparate;
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
-  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato ? personaje.nombre : personaje.nombre.toLowerCase()}`;
+  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
   const pescaLista = () => pueblo === 'mogan' && datosPartida?.partida.misiones['pesca-de-mogan']?.estado === 'completada';
   let enFaena = pescaLista();
   pastor.visible = !!personaje && !enFaena;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
   if (gato) pastor.rotation.y = -1.8;
+  if (pueblo === 'betancuria') pastor.rotation.y = -0.927;
   const faena = pueblo === 'mogan' && !enFaena && !escaparate ? prepararFaena(exterior, barcos[0], pastor) : undefined;
   const rebano = pueblo === 'dunas'
     ? reunirCabras(exterior, datosPartida?.partida.misiones['pastor-roque-nublo'])
@@ -2222,6 +2223,12 @@ export async function abrirPuerto(
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
+    if (pueblo === 'betancuria' && pastor.visible) {
+      const mira = Math.atan2(pos.x - pastor.position.x, pos.z - pastor.position.z);
+      const giro = pos.distanceTo(pastor.position) < 3.674 ? T.MathUtils.clamp(mira, -1.631, 0.182) : -1.103;
+      pastor.rotation.y = reducir ? -0.927 : T.MathUtils.damp(pastor.rotation.y, giro, 3.817, dt);
+      pastor.bracear(0, 0, 0, reducir ? 0 : tiempo);
+    }
     if (faena && pastor.visible && (!movimientoReducido.matches || enFaena)) {
       faena.actualizar(dt, tiempo);
       if (enFaena && !casaActual) sol.shadow.needsUpdate = true;

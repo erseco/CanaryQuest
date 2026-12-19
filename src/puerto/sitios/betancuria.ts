@@ -5,6 +5,7 @@ import { alturaPaseo } from '../paseo';
 import type { Sitio, Taller } from '../maqueta';
 import { losa } from './terreno';
 import { pasosDelBarranco } from './puentes-betancuria';
+import { pimienta } from './pimienta';
 import { santaMaria } from './santa-maria';
 import { alegria } from './alegria';
 import { BETANCURIA } from '../../data/dialogos';
@@ -652,6 +653,7 @@ export function trazarBetancuria(t: Taller): Sitio {
   cocer(tejados, teja, 1.85);
   arco.dispose();
 
+  const baifa = pimienta(t);
   const pajaro = alegria(t.audio);
   t.escena.add(pajaro.ave.raiz);
   pasos.hitos.push({ nombre: BETANCURIA.alegria.nombre, superficies: pajaro.ave.superficies });
@@ -659,7 +661,7 @@ export function trazarBetancuria(t: Taller): Sitio {
   // Un pueblo de interior no tiene barcos: los de la maqueta quedan fondeados lejos de la vista.
   return {
     fachadas: [muro],
-    hitos: [...pasos.hitos, ...templo.hitos],
+    hitos: [...pasos.hitos, ...templo.hitos, baifa.hito],
     repicar: templo.repicar,
     callar() {
       templo.callar();
@@ -667,6 +669,7 @@ export function trazarBetancuria(t: Taller): Sitio {
     },
     actualizar(dt, _tiempo, pos, _hablar, _npc, reducir, _fase, _viajero, detalle, _noche, reverso) {
       pajaro.actualizar(dt, pos, reducir, detalle, reverso);
+      baifa.actualizar(dt, pos, reducir, detalle, reverso);
       templo.actualizar(dt, detalle?.tema === 'campanario' && !!reverso, reducir);
     },
     recortables: [encalado, mamposteria, ...pasos.recortables, ...templo.recortables],

@@ -3,6 +3,7 @@ import { QuestManager, type EventoJuego } from './QuestManager';
 import { SaveManager, type Partida } from './SaveManager';
 import type { IslaId } from '../data/islas';
 import { MISIONES } from '../data/misiones';
+import { ID_QUESO, pistaQueso } from './Queso';
 import { CLARO, ECO, ID_SILBO, MAESTRA, turnoSilbo } from './Silbo';
 import type { EventoDialogo } from './DialogueBox';
 
@@ -144,6 +145,14 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     );
     if (mision === undefined) return;
     const id = mision.id;
+    if (id === ID_QUESO) {
+      // Un único testigo y un único encargo en el sendero y en la plaza.
+      const clave = pistaQueso(npc, qm.pasoActual(id), qm.estaCompletada(id));
+      if (clave) {
+        game.events.emit('dialogo', { clave, ...interlocutor });
+        return;
+      }
+    }
     if (qm.estaCompletada(id)) {
       game.events.emit('dialogo', { clave: `${id}-completada`, ...interlocutor });
       return;

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { PUEBLOS } from '../src/data/pueblos';
 import { MISIONES } from '../src/data/misiones';
+import { pistaQueso, ID_QUESO } from '../src/sistemas/Queso';
+import { DIALOGOS } from '../src/data/dialogos';
 import { SITIOS } from '../src/atlas/carta';
 import { alturaPaseo, inicio, rutaPuerto, transitable, umbral } from '../src/puerto/paseo';
 
@@ -98,6 +100,33 @@ describe('Betancuria', () => {
       expect(pisa(x, 2.52)).toBe(true);
     }
     expect(pisa(-5.14, 3.54)).toBe(true);
+  });
+
+  it('Néstor es el mismo testigo que en el malpaís y no adelanta el encargo de Rosa', () => {
+    const n = PUEBLOS.betancuria.personaje!;
+    expect(n.npc).toBe('testigo-dunas');
+    const parada = { x: n.x - 0.75, z: n.z };
+    expect(pisa(n.x, n.z)).toBe(false);
+    for (const r of [...rincones, rastro!, umbral(PUEBLOS.betancuria.casas[0])]) {
+      expect(rutaPuerto(r, parada, 'betancuria').at(-1)).toEqual(parada);
+      expect(rutaPuerto(parada, r, 'betancuria').at(-1)).toEqual(r);
+    }
+    const pasos = MISIONES[ID_QUESO].pasos;
+    expect(pistaQueso(n.npc, null, false)).toBe('cabrero-rosa');
+    expect(pasos.map(p => pistaQueso(n.npc, p, false))).toEqual([
+      'cabrero-rosa',
+      undefined,
+      'cabrero-falta-puerta',
+      'cabrero-rastro',
+      'cabrero-regreso',
+    ]);
+    expect(pistaQueso(n.npc, null, true)).toBe('cabrero-fin');
+    for (const p of pasos)
+      for (const npc of [n.npc, 'quesera']) {
+        const clave = pistaQueso(npc, p, false);
+        if (p.tipo === 'hablar' && p.npc === npc) expect(clave).toBeUndefined();
+        if (clave) expect(DIALOGOS[clave]?.length).toBeGreaterThan(0);
+      }
   });
 
   it('los textos de los rincones son breves', () => {

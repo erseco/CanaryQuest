@@ -1,3 +1,22 @@
+import type { PasoMision } from '../data/misiones';
+
+/** Solo se sustituye el diálogo de espera. Aceptar el encargo, declarar
+ * como testigo y entregar los quesos siguen siendo los mismos tres pasos. */
+export function pistaQueso(npc: string, turno: PasoMision | null, completada: boolean) {
+  if (npc === 'quesera') {
+    if (turno?.tipo === 'llegar') return 'quesera-puerta';
+    if (turno?.tipo === 'derrotar') return 'quesera-rastro';
+    return;
+  }
+  if (npc !== 'testigo-dunas') return;
+  if (completada) return 'cabrero-fin';
+  if (!turno) return 'cabrero-rosa';
+  if (turno.tipo === 'llegar') return 'cabrero-falta-puerta';
+  if (turno.tipo === 'derrotar') return 'cabrero-rastro';
+  if (turno.tipo === 'hablar' && turno.npc !== npc)
+    return turno.dialogo === 'quesera-encargo' ? 'cabrero-rosa' : 'cabrero-regreso';
+}
+
 /** Maqueta de la quesería. Una vuelta de la pleita y una impresión por cara.
  * Las doce divisiones de la tabla son una ayuda del juego. */
 export const CALCO = 'calco-de-pinta';

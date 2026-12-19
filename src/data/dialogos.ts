@@ -69,10 +69,20 @@ export const DIALOGOS: Record<string, string[]> = {
   'quesera-encargo': [
     'Soy Rosa. Me han robado los quesos que llevaba a la plaza. Cada uno tiene un sol en las dos caras.',
     'En mi taller de Betancuria puedes probar la pinta de madera con la que los marqué.',
-    'Busca al cabrero por el camino del malpaís. Desde allí vio a los ladrones.',
+    'Busca a Néstor, el cabrero. Suele parar con su baifa en la plaza de Santa María o en el Camino del malpaís.',
   ],
-  'testigo-pista': ['Vi a unos tipos corriendo con quesos hacia Betancuria, al norte.'],
-  'queso-majorero-en-curso': ['¿Has hablado ya con el cabrero? El rastro lleva a Betancuria.'],
+  'testigo-pista': [
+    'Pimienta levantó las orejas al oír un estruendo. Detrás del carro vi a dos hombres llevándose las cajas de Rosa.',
+    'Se separaron junto a la puerta grande de Santa María. Empieza por allí. Yo me quedo con la baifa.',
+  ],
+  'cabrero-rosa': ['Soy Néstor. A Rosa le ha pasado algo con los quesos. Ve a su taller, junto al museo, y luego hablamos.'],
+  'cabrero-falta-puerta': ['Busca la puerta de los dos jarrones, en la plaza de Santa María. Allí se separaron los hombres del carro.'],
+  'cabrero-rastro': ['Los vi coger el Camino del malpaís. Busca el cartel, al sur de la plaza.'],
+  'cabrero-regreso': ['¡Los encontraste! Cruza el puente y lleva los quesos al taller de Rosa.'],
+  'cabrero-fin': ['Rosa ya tiene los quesos y yo tengo las dos alforjas llenas de paja. ¿Has visto cómo salta Pimienta en cuanto las ve?'],
+  'queso-majorero-en-curso': ['Néstor te puede ayudar. Busca al cabrero en la plaza de Santa María o en el Camino del malpaís.'],
+  'quesera-puerta': ['Néstor me contó lo que vio. Busca la pista en la puerta de Santa María.'],
+  'quesera-rastro': ['En el Camino del malpaís está la última pista. Fíjate en las caras de los quesos.'],
   'quesera-taller': ['Con esta maqueta verás cómo la pleita trenzada marca el borde. Después gira la pinta para grabar el sol en las dos caras.'],
   'quesera-calco': ['Tu calco tiene ocho rayos, como mi pinta. Otras queseras usan también la pleita de palma. Fíjate en las caras.'],
   'quesera-gracias': ['¡Mis quesos! Ten, este es el símbolo de Fuerteventura. Gracias por traerlos de vuelta.'],
@@ -411,7 +421,7 @@ export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> 
   'queso-majorero': {
     pasos: [
       'Entra en el taller de la quesera, al otro lado del puente.',
-      'Busca al cabrero por el Camino del malpaís.',
+      'Habla con Néstor en la plaza o en el Camino del malpaís.',
       'Acércate a la Iglesia de Santa María.',
       'Sigue a los ladrones por el Camino del malpaís.',
       'Vuelve al taller para entregarle los quesos a Rosa.',
@@ -1835,6 +1845,12 @@ export const CAJA = {
 };
 
 export const BETANCURIA = {
+  nestor: 'Néstor, el cabrero',
+  pimienta: {
+    nombre: 'Pimienta, la baifa',
+    texto: '¿Ves cómo mueve esas orejas tan largas? Es una cría de cabra majorera. Néstor la reconoce por las manchas de la cara.',
+    reverso: '¡Arriba, Pimienta! Néstor siempre deja el fardo más bajo junto al banco. Desde lo alto, la baifa vigila la plaza.',
+  },
   puerta: {
     nombre: 'Iglesia de Santa María',
     texto: 'De cada jarrón de piedra brota una rama. Sigue los tallos hasta el arco y busca arriba, bajo las tejas, una cabeza de madera.',

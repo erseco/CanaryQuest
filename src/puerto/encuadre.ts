@@ -300,6 +300,17 @@ export function mirarDetalle(
     camara.lookAt(centro, y - 0.349 + 0.33 * k, z);
     return;
   }
+  if (punto.tema === 'pimienta') {
+    const zoom = Math.min(0.997, camara.aspect * 0.977) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.702, 1.191);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const giro = T.MathUtils.clamp(angulo, -0.544, 0.755);
+    camara.position.set(5.41 + 2.98 * Math.sin(giro), 1.245 + 0.433 * y, z + 2.958 * Math.cos(giro));
+    camara.lookAt(x * 0.738 + 5.472 * 0.262, y * 0.569 + 0.204, z);
+    return;
+  }
   if (punto.tema === 'herrerillo') {
     // Alejarse antes de que abra las primarias, sea cual sea el sentido del vuelo.
     const avance = T.MathUtils.smoothstep(y - (1.065 + 0.3655 * T.MathUtils.clamp((z - 10.187) / 3.341, 0, 1)), 0.048, 0.47);

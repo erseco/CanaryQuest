@@ -30,7 +30,11 @@
   lugar al otro. Junto al museo está el taller de Rosa. Su mesa
   permite enrollar la pleita, orientar la pinta y marcar ambas caras.
   Se guardan los rombos y las fases en `pleita` y un único calco en el
-  inventario. Se conserva el acceso al Camino del malpaís.
+  inventario. Hablar con Néstor en la plaza da la misma pista que
+  verlo en el Camino del malpaís. Si llegas antes del encargo, te
+  dirige al taller. Al volver con los quesos, recuerda dónde está Rosa.
+  Toca a Pimienta o la paja y avanza el relato para verla saltar.
+  Se conserva el acceso al Camino del malpaís.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
   El paseo recorre el solárium entre palmeras, verodes, pretil y olas.
