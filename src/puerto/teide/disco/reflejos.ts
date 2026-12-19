@@ -3,7 +3,7 @@ import { GALERIAS } from '../../../sistemas/Galerias';
 
 /** Una única superficie. La franja pálida sigue la distancia a los
  * cantiles y a los plintos de las campanas, incluso con el reloj parado. */
-export function corriente(sala: number) {
+export function corriente(sala: number, ribera?: (x: number, z: number) => number) {
   const s = GALERIAS[sala],
     horno = sala === 2;
   const g = new T.PlaneGeometry(32, 23, 152, 112).rotateX(-Math.PI / 2);
@@ -14,6 +14,10 @@ export function corriente(sala: number) {
     let d = 4;
     const x = pos.getX(i),
       z = pos.getZ(i);
+    if (ribera) {
+      orilla.setX(i, ribera(x - 6, z));
+      continue;
+    }
     for (const [a, b, c, h, l] of s.suelo) {
       if (l !== undefined) continue;
       const dx = Math.max(0, a - x - 0.471, x - c - 0.471),

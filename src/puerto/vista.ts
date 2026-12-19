@@ -57,6 +57,7 @@ import {
 } from './paseo';
 import { SOL } from '../sistemas/Galerias';
 import { sieteLuces } from '../sistemas/AgujaTeide';
+import { ENTRADA_TEIDE, ESPIRITU, RAYOS, SOMBRA_TEIDE, turnoTeide } from '../sistemas/CorazonTeide';
 import { siguienteTeide } from './sitios/teide-plano';
 import { POSTALES as POSTALES_TEIDE } from '../sistemas/Cabinas';
 import { destinoHilario, enElMirador } from './sitios/timanfaya-plano';
@@ -72,7 +73,7 @@ import { ID_APAREJOS, AMARRE, CESTOS, alAgua as alAguaFelo, cestosABordo, origen
 import { PIEZAS_CARMEN, rutaCarmen } from './sebo/carmen-plano';
 import { FICHA as DIBUJO_NIRA } from '../sistemas/Grietas';
 import { BILLETE } from '../sistemas/RutaVolcanes';
-import { DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -122,7 +123,7 @@ export async function abrirPuerto(
   /** Mientras la misión del pastor pasa por aquí: lleva al mapa de tiles tras el rastro de las cabras. */
   seguirRastro?: () => void,
   /** Eventos de misión de los rincones: hablar con el personaje que espera en uno, o llegar a él. */
-  avisar?: (evento: 'npc-hablar' | 'llegar' | 'reparto-quesos' | 'objeto-conseguido' | 'recoger', datos?: { npc: string } | { poi: string } | { item: string; origen?: string }) => void,
+  avisar?: (evento: 'npc-hablar' | 'llegar' | 'derrotado' | 'reparto-quesos' | 'objeto-conseguido' | 'recoger', datos?: { npc: string } | { poi: string } | { enemigo: string } | { item: string; origen?: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate: Panorama | false = false,
   datosPartida?: {
@@ -850,23 +851,55 @@ export async function abrirPuerto(
   }
   const verSol = root.querySelector<HTMLButtonElement>('[data-accion="sol"]')!;
   const conSol = () => !!datosPartida?.partida.inventario.includes(SOL);
-  function jugarSol() {
+  function textoDelVolcan() {
+    const p = datosPartida?.partida;
+    const turno = p && turnoTeide(p);
+    if (turno === 'amanecer') return GUAYOTA.espera;
+    if (turno === 'recuerdo') return GUAYOTA.termina;
+    if (turno === 'guayota') return GUAYOTA.prologo;
+    return GUAYOTA.dentro;
+  }
+  function jugarSol(salas = false) {
     if (!rambleta || !datosPartida || verSol.hidden || trabajo?.open) return;
     teclas.clear();
     ruta = [];
     alLlegar = undefined;
     velocidad = pesoCaminar = inclinacionGiro = 0;
     const { partida, guardar, sonido, salidaSilbo } = datosPartida;
-    verSol.focus({ preventScroll: true });
+    const turno = turnoTeide(partida);
+    (salas ? andarHastaParada : verSol).focus({ preventScroll: true });
+    if (!salas && turno !== 'galerias') {
+      const oir = () => {
+        cerrarDialogo();
+        avisar?.('npc-hablar', { npc: ESPIRITU });
+        accion.focus({ preventScroll: true });
+      };
+      iniciar(() => import('./teide/guayota/juego'), ({ abrirGuayota }) => {
+        const panel = abrirGuayota(root, turno === 'amanecer' ? RAYOS : partida.rayos ?? 0, turno === 'recuerdo',
+          n => {
+            if (turno !== 'guayota') return;
+            partida.rayos = n;
+            if (n === RAYOS) {
+              avisar?.('derrotado', { enemigo: SOMBRA_TEIDE });
+              dialogo = [textoDelVolcan()];
+            } else guardar();
+            refrescar();
+          }, oir, sonido, salidaSilbo);
+        if (turno === 'guayota') avisar?.('llegar', { poi: ENTRADA_TEIDE });
+        return panel;
+      });
+      return;
+    }
     iniciar(() => import('./teide/disco/juego'), ({ abrirSol }) => abrirSol(
       root, partida.disco, conSol(), (avance, fin) => {
         if (fin) {
           delete partida.disco;
           if (!conSol()) partida.inventario.push(SOL);
+          dialogo = [textoDelVolcan(), AGUJA.reverso];
         } else partida.disco = avance;
         guardar();
         refrescar();
-      }, sonido, salidaSilbo,
+      }, sonido, salidaSilbo, sieteLuces(partida.simbolos) ? () => jugarSol() : undefined,
     ));
   }
   const verAguja = root.querySelector<HTMLButtonElement>('[data-accion="aguja"]')!;
@@ -882,7 +915,7 @@ export async function abrirPuerto(
     velocidad = pesoCaminar = inclinacionGiro = 0;
     const { partida, sonido, salidaSilbo } = datosPartida;
     verAguja.focus({ preventScroll: true });
-    iniciar(() => import('./teide/brujula'), ({ abrirBrujula }) => abrirBrujula(root, partida, sugerirLugar, sonido, salidaSilbo, jugarSol));
+    iniciar(() => import('./teide/brujula'), ({ abrirBrujula }) => abrirBrujula(root, partida, sugerirLugar, sonido, salidaSilbo, () => jugarSol(), verSol.textContent ?? DISCO.pedestal));
   }
   const verCabina = root.querySelector<HTMLButtonElement>('[data-accion="cabina"]')!;
   function seguirCabina() {
@@ -954,6 +987,10 @@ export async function abrirPuerto(
   const proximaParada = () => destinoHilario(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
   function seguirRecorrido() {
     if ((!julan && !sebo && !jameos && !hilario && !rambleta) || andarHastaParada.hidden || trabajo?.open) return;
+    if (rambleta && detalle?.motivo === 'aguja') {
+      jugarSol(true);
+      return;
+    }
     const siguiente = rambleta ? siguienteTeide(detalle ? quienHabla : undefined) : hilario ? proximaParada() : jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
     if (dialogo.length) cerrarDialogo();
     if (dialogo.length) return; // Al entregar el cuaderno queda por leer la despedida.
@@ -1869,7 +1906,8 @@ export async function abrirPuerto(
       // El ave mueve el encuadre durante el vuelo. Conservar el punto del mapa.
       detalle = { ...r.detalle };
       if (detalle.motivo === 'aguja' && datosPartida) {
-        if (sieteLuces(datosPartida.partida.simbolos)) dialogo[0] = AGUJA.completa;
+        if (conSol()) dialogo[0] = textoDelVolcan();
+        else if (sieteLuces(datosPartida.partida.simbolos)) dialogo[0] = AGUJA.completa;
         if (!conSol()) dialogo.splice(1, 0, DISCO.prologo);
       }
       if (detalle.motivo === 'funicular') detalle.cabina = { pausa: false, punto: 0, siguiendo: false };
@@ -2133,9 +2171,12 @@ export async function abrirPuerto(
     } else if (rambleta) {
       verSol.hidden = !datosPartida || detalle?.motivo !== 'aguja';
       if (!verSol.hidden) {
-        andarHastaParada.hidden = true;
+        const turno = datosPartida ? turnoTeide(datosPartida.partida) : 'galerias';
+        andarHastaParada.hidden = turno === 'galerias';
         const punto = datosPartida?.partida.disco;
-        verSol.textContent = conSol() ? DISCO.vuelta : punto ? DISCO.reanudar(punto.sala) : DISCO.pedestal;
+        verSol.textContent = turno === 'guayota' ? GUAYOTA.abrir : turno === 'amanecer' ? GUAYOTA.hablar
+          : turno === 'recuerdo' ? GUAYOTA.volver : conSol() ? DISCO.vuelta
+          : punto ? DISCO.reanudar(punto.sala) : DISCO.pedestal;
       }
       verAguja.hidden = !datosPartida || (!!dialogo.length && detalle?.motivo !== 'aguja');
       verAguja.textContent = detalle ? AGUJA.leer : AGUJA.ir;
@@ -2143,7 +2184,8 @@ export async function abrirPuerto(
       verCabina.hidden = !!dialogo.length && !c;
       verCabina.textContent = !c ? TEIDE.cabina : dialogo.length > 1 ? TEIDE.viajar
         : quieta ? TEIDE.pasos : c.pausa ? TEIDE.reanudar : TEIDE.pausa;
-      andarHastaParada.textContent = !detalle ? TEIDE.empezar : detalle.motivo === 'viejo' || detalle.motivo === 'aguja' ? TEIDE.volver : TEIDE.seguir;
+      andarHastaParada.textContent = !detalle ? TEIDE.empezar : detalle.motivo === 'aguja' ? GUAYOTA.salas
+        : detalle.motivo === 'viejo' ? TEIDE.volver : TEIDE.seguir;
     } else if (hilario) {
       const c = detalle?.cuervo;
       verGuagua.hidden = !datosPartida || (!!dialogo.length && detalle?.motivo !== 'guagua');
@@ -3308,7 +3350,7 @@ export async function abrirPuerto(
         const anfitrion = casaActual?.anfitrion;
         const rincon = npcRincon?.npc === npc ? npcRincon : undefined;
         const vecino = personaje?.npc === npc ? personaje : undefined;
-        quienHabla = (anfitrion?.npc === npc ? anfitrion.nombre : undefined) ?? rincon?.nombre ?? vecino?.nombre ?? (npc === 'bizcocho' ? BIZCOCHO.nombre : npc === LAGARTO_JULAN ? TIZON.nombre : npc);
+        quienHabla = (anfitrion?.npc === npc ? anfitrion.nombre : undefined) ?? rincon?.nombre ?? vecino?.nombre ?? (npc === 'bizcocho' ? BIZCOCHO.nombre : npc === LAGARTO_JULAN ? TIZON.nombre : npc === ESPIRITU ? GUAYOTA.espiritu : npc);
         if (!casaActual) {
           if (rincon) hablante = new T.Vector3(rincon.x, alturaPaseo(rincon.x, rincon.z, pueblo), rincon.z);
           else if (vecino && pastor.visible && pos.distanceTo(pastor.position) < 3) hablante = pastor.position.clone();

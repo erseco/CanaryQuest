@@ -1,23 +1,14 @@
 import type { WebGLRenderer } from 'three';
-import { DISCO as t } from '../../../data/dialogos';
+import { mandosDelDisco } from './mandos';
+import { DISCO as t, GUAYOTA } from '../../../data/dialogos';
 import { ALCANCE, aTiro, casillaSol, type HuellaSol } from '../../../sistemas/Galerias';
 import { SolDeMadera } from '../../../sistemas/SolDeMadera';
 import type { SalidaSilbo } from '../../vozSilbo';
 import { mostrarDiorama, ventanaDiorama } from '../../diorama';
 import { escenaSol } from './vista';
 import { acordes } from './acordes';
-import './juego.css';
+import { tableroDisco } from './tablero';
 
-const dir: Record<string, [number, number]> = {
-  ArrowRight: [1, 0],
-  KeyD: [1, 0],
-  ArrowLeft: [-1, 0],
-  KeyA: [-1, 0],
-  ArrowUp: [0, -1],
-  KeyW: [0, -1],
-  ArrowDown: [0, 1],
-  KeyS: [0, 1],
-};
 export function abrirSol(
   puerto: HTMLElement,
   desde: HuellaSol | undefined,
@@ -25,35 +16,25 @@ export function abrirSol(
   guardar: (avance: HuellaSol, fin: boolean) => void,
   sonido: (fin: boolean) => void,
   canal?: () => SalidaSilbo | undefined,
+  alVolcan?: () => void,
 ) {
-  const panel = document.createElement('dialog');
-  panel.className = 'diorama sol-madera';
-  panel.setAttribute('aria-label', t.nombre);
-  panel.setAttribute('aria-describedby', 'info-sol');
-  panel.innerHTML = `<header>
-  <div><small></small><h2></h2></div>
-  <div><button class="pausa" aria-keyshortcuts="P"></button><button class="cerrar">${t.cerrar}</button></div>
- </header>
- <div class="campo"></div>
- <footer>
- <p role="status" id="info-sol"></p>
- <div class="mandos">
- <button class="guia" aria-keyshortcuts="H"></button>
- <button class="volver" aria-label="${t.reiniciar}" title="${t.reiniciar}" aria-keyshortcuts="R">↺</button>
- <button class="principal" aria-keyshortcuts="E"></button>
- <button class="otra" hidden>${t.otra}</button>
- </div><small>${t.mandos}</small>
- </footer>`;
-  const [pausa, salir, guia, reinicio, principal, otra] = panel.querySelectorAll('button');
-  const cuenta = panel.querySelector('small')!,
-    nombre = panel.querySelector('h2')!,
-    aviso = panel.querySelector('p')!;
-  const campo = panel.querySelector<HTMLElement>('.campo')!;
-  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const control = new AbortController(),
-    opts = { signal: control.signal },
-    teclas = new Set<string>();
-  const abierto = () => panel.open && !control.signal.aborted;
+  const {
+    panel,
+    pausa,
+    guia,
+    reinicio,
+    principal,
+    otra,
+    cuenta,
+    nombre,
+    aviso,
+    campo,
+    reducido,
+    control,
+    abierto,
+    vincular,
+    observar,
+  } = tableroDisco(t.nombre, t.reiniciar, t.mandos);
   const musica = acordes(() => canal?.(), sonido);
   let j = new SolDeMadera(practica ? undefined : desde, reducido.matches);
   let modelo = escenaSol(j),
@@ -64,7 +45,6 @@ export function abrirSol(
     rect = { x: 0, y: 0, w: 0, h: 0 };
   let ultima = '',
     finalReciente = false;
-  let dedo: { id: number; x: number; y: number; arrastre: boolean } | undefined;
   function marcar() {
     if (practica) return;
     const h = j.guardado,
@@ -77,12 +57,6 @@ export function abrirSol(
       finalReciente = true;
     }
   }
-  function soltar() {
-    dedo = undefined;
-    teclas.clear();
-    j.soltar();
-    cambio = true;
-  }
   function cerrar() {
     if (!abierto()) return;
     marcar();
@@ -94,6 +68,7 @@ export function abrirSol(
   }
   function mensaje() {
     if (j.pausa) return t.pausar;
+    if (j.fin && alVolcan) return GUAYOTA.salida;
     if (j.fin) return finalReciente ? t.final : t.practica;
     if (j.salida) return practica ? t.repetir : t.completada;
     if (j.listo) return t.mensajes.salir;
@@ -107,7 +82,7 @@ export function abrirSol(
     return aTiro(j.pos, tiro) ? t.apuntar[j.sala] : t.buscar[j.sala];
   }
   function rotulo() {
-    if (j.fin) return t.paseo;
+    if (j.fin) return alVolcan ? GUAYOTA.entrar : t.paseo;
     if (j.salida) return t.avanzar;
     if (j.disco) return j.guia ? t.volando : t.recobrar;
     if (j.guia) {
@@ -160,6 +135,7 @@ export function abrirSol(
     if (!abierto() || j.pausa) return;
     if (j.fin) {
       cerrar();
+      alVolcan?.();
       return;
     }
     if (j.salida) {
@@ -188,122 +164,30 @@ export function abrirSol(
     j.ayuda(b);
     indicar();
   }
-  function teclado() {
-    let x = 0,
-      z = 0;
-    for (const k of teclas) {
-      x += dir[k][0];
-      z += dir[k][1];
-    }
-    j.mover(Math.sign(x), Math.sign(z));
-    cambio = true;
-  }
-
-  panel.oncancel = e => {
-    e.preventDefault();
-    cerrar();
-  };
-  salir.onclick = cerrar;
-  pausa.onclick = pausar;
-  principal.onclick = accion;
-  guia.onclick = () => ayudar();
-  reinicio.onclick = volver;
+  vincular(cerrar, pausar, accion, ayudar, volver);
   otra.onclick = () => {
     if (j.fin) otraSala();
   };
-  window.addEventListener(
-    'keydown',
-    e => {
-      if (!abierto() || e.metaKey || e.altKey || e.ctrlKey) return;
-      const k = e.code;
-      if (dir[k]) {
-        e.preventDefault();
-        if (!e.repeat && j.jugando) {
-          dedo = undefined;
-          teclas.add(k);
-          teclado();
-        }
-        return;
-      }
-      if (e.repeat) return;
-      if (k === 'Escape') cerrar();
-      else if (k === 'KeyP') pausar();
-      else if (k === 'KeyE' || (k === 'Space' && !(e.target instanceof HTMLButtonElement))) accion();
-      else if (k === 'KeyR') volver();
-      else if (k === 'KeyH' && j.jugando) ayudar();
-      else return;
-      e.preventDefault();
+  const soltar = mandosDelDisco({
+    panel,
+    campo,
+    control,
+    partida: () => j,
+    activo: () => !!ancho,
+    tocar: (x, y) => modelo.tocar(x, y),
+    cambiar: () => {
+      cambio = true;
     },
-    opts,
-  );
-  window.addEventListener(
-    'keyup',
-    e => {
-      if (teclas.delete(e.code)) teclado();
-    },
-    opts,
-  );
-  campo.onpointerdown = e => {
-    if (!j.jugando || e.button !== 0 || dedo || !ancho) return;
-    e.preventDefault();
-    soltar();
-    dedo = { x: e.clientX, y: e.clientY, id: e.pointerId, arrastre: false };
-    campo.setPointerCapture(e.pointerId);
-  };
-  campo.onpointermove = e => {
-    if (dedo?.id !== e.pointerId || !j.jugando) return;
-    const dx = e.clientX - dedo.x,
-      dz = e.clientY - dedo.y;
-    if (Math.hypot(dx, dz) > 10) dedo.arrastre = true;
-    if (dedo.arrastre) j.mover(dx / 26, dz / 26);
-    cambio = true;
-  };
-  campo.onpointerup = e => {
-    if (dedo?.id !== e.pointerId) return;
-    const breve = !dedo.arrastre;
-    soltar();
-    if (j.jugando && breve) modelo.tocar(e.clientX, e.clientY);
-  };
-  campo.onpointercancel = campo.onlostpointercapture = e => {
-    if (dedo?.id === e.pointerId) soltar();
-  };
+    cerrar,
+    pausar,
+    accion,
+    volver,
+    ayudar,
+  });
   const reajustar = () => {
     cambio = medir = true;
   };
-  window.addEventListener(
-    'blur',
-    () => {
-      if (!j.pausa) pausar();
-    },
-    opts,
-  );
-  window.addEventListener(
-    'resize',
-    () => {
-      soltar();
-      reajustar();
-    },
-    opts,
-  );
-  document.addEventListener(
-    'visibilitychange',
-    () => {
-      if (document.hidden && !j.pausa) pausar();
-    },
-    opts,
-  );
-  reducido.addEventListener(
-    'change',
-    () => {
-      ayudar(reducido.matches);
-      reajustar();
-    },
-    opts,
-  );
-  puerto.querySelector('canvas')?.addEventListener('webglcontextrestored', reajustar, opts);
-  const observador = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(reajustar);
-  observador?.observe(campo);
-  control.signal.addEventListener('abort', () => observador?.disconnect());
+  observar(puerto, () => j.pausa, pausar, soltar, ayudar, reajustar);
   indicar();
   const restaurar = mostrarDiorama(puerto, panel, principal);
   return {

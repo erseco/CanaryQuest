@@ -460,6 +460,18 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
         codo.localToWorld(manos[i].set(0, -0.159, 0.012));
       }
     },
+    saltarConDisco(u: number) {
+      // Un pie lleva el salto, el de atrás se recoge y llega después.
+      const vuelo = Math.sin(Math.PI * u);
+      const recoger = Math.sin(Math.PI * u * u);
+      tronco.rotation.x += .193 * vuelo;
+      cabeza.rotation.x -= .216 * vuelo;
+      piernas[0].muslo.rotation.x -= .793 * vuelo;
+      piernas[0].rodilla.rotation.x += .757 * vuelo;
+      piernas[1].muslo.rotation.x += .249 * vuelo - .344 * recoger;
+      piernas[1].rodilla.rotation.x += .926 * vuelo;
+      brazos[1].brazo.rotation.z += .778 * vuelo;
+    },
     soltarDisco(mano: T.Vector3, peso: number, vuelta: number) {
       // Sacar el disco del costado derecho, girar hombros y extender el brazo.
       const { brazo, codo } = brazos[0];

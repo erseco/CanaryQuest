@@ -1,0 +1,11 @@
+.guayota.escapar p {
+  background: #621e21f5;
+  border-color: #ff9a54;
+}
+.guayota.cruzar .principal {
+  background: #fff3a1;
+  box-shadow: 0 3px #d9922f, 0 0 0 3px #ffcb39;
+}
+.guayota .campo {
+  cursor: pointer;
+}

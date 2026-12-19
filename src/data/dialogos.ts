@@ -4,6 +4,16 @@
  * de la Academia Canaria de la Lengua); nada de muletillas inventadas ni tópicos.
  */
 export const DIALOGOS: Record<string, string[]> = {
+  final: [
+    '¡Qué cosquillas! Siete luces me rozaron la nariz y la octava me hizo abrir los ojos.',
+    'Mira el disco. En el último rayo ha quedado la huella de mi pico. Es el símbolo de Tenerife.',
+    '¿Oyes el silbo de Ada? Ya llega a La Gomera la luz de Magec. En El Hierro, Tizón estira las patas. Y en La Graciosa…',
+    '¡Felo ha salido a navegar! Anda, guarda la brújula. Todavía te quedan amigos a quienes visitar.',
+  ],
+  'mazmorra-del-teide-en-curso': ['Desde el aro de cada isla, devuelve la brasa con el disco.'],
+  'mazmorra-del-teide-completada': [
+    'Hoy desperté antes que tú. ¿Has visto mi sombra al amanecer? Se alarga sobre el mar y parece un triángulo.',
+  ],
   'pescador-encargo': [
     '¡Eh, desde ahí arriba! ¿Ves el banderín que flota junto al velero? Es uno de mis tres cestos. Los amarré juntos y el cabo se partió.',
     'Te presto mi barquilla. Rema hasta cada cesto y echa el cabo en cuanto lo tengas a tiro. Vigila cómo se curva la estela.',
@@ -475,6 +485,14 @@ export const BIZCOCHO = {
 };
 
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'mazmorra-del-teide': {
+    pasos: [
+      'Vuelve a la brújula de La Rambleta con las siete luces y el sol de madera.',
+      'Pulsa B en la brújula. Desde los aros, devuelve las brasas de Guayota con el disco.',
+      'Con B en la brújula, escucha al espíritu del Teide.',
+    ],
+    completada: 'Magec vuelve a alumbrar las ocho islas. El espíritu del Teide te ha dado el símbolo de Tenerife.',
+  },
   'agua-de-los-jameos': {
     pasos: [
       'Busca a Nira junto al lago en los Jameos del Agua.',
@@ -2774,4 +2792,48 @@ export const DISCO = {
     puente: '¡Suena la campana! Ha subido un puente de madera.',
     salir: '¡Se ha abierto la puerta! Ve al círculo bajo el arco.',
   },
+};
+
+export const GUAYOTA = {
+  nombre: 'Guayota',
+  espiritu: 'Espíritu del Teide',
+  sol: 'Magec',
+  abrir: 'B · Guayota',
+  volver: 'B · Revancha',
+  hablar: 'B · Despertar',
+  salas: 'T · Tres salas',
+  entrar: 'Ver a Guayota',
+  prologo:
+    'Las siete figuras giran a la vez. Coloca el disco en el cráter de bronce con B para que se abra la cámara de Guayota.',
+  dentro: 'Ya tienes el disco. Reúne las siete luces de la brújula y vuelve a ver qué guarda el volcán.',
+  salida: 'Las nueve campanas y las siete figuras suenan juntas. ¡Se abre el volcán!',
+  espera: 'Tras el último golpe se oye una voz bajo el bronce. Acércate con B.',
+  termina: 'La luz de Magec cae sobre las siete figuras. En el disco brilla también el símbolo de Tenerife.',
+  pista: 'Guayota guarda el sol. Ve al aro con la estrella y alza el disco cuando se cierren las puntas.',
+  ayuda: 'La guía detiene el fuego hasta que levantes el disco. Pulsa Caminar o sigue el rastro blanco.',
+  preparada: 'Desde el aro, levanta el disco. Guayota soltará una brasa.',
+  ir: 'Sigue la estrella. Toca el aro o anda con las flechas. Puedes saltar hacia él.',
+  proteger: 'Espera en el aro. Levanta el disco cuando las puntas toquen el borde.',
+  ahora: '¡Ahora! Alza el disco para devolver la brasa.',
+  huir: '¡El suelo se abre! Salta o sal del círculo agrietado antes de que estalle.',
+  dano: '¡Te ha empujado el fuego! Vuelve al aro de la estrella.',
+  temprano: 'Has bajado el disco. Vuelve a levantarlo cuando las puntas toquen el aro.',
+  fallo: 'La brasa pasó de largo. Vuelve al aro o prueba la guía.',
+  protegido: 'Sujeta el disco. La brasa está en camino.',
+  reflejo: '¡De vuelta a Guayota!',
+  eco: (isla: string) => `¡Se ha encendido la luz de ${isla}!`,
+  cuenta: (n: number, isla: string) => `${n}/7 · ${isla}`,
+  libre: '¡Magec sale del volcán! Hay alguien dentro de la montaña. Escucha su voz.',
+  jornada: 'Las ocho islas',
+  repetir: 'Magec vuelve a iluminar las figuras. El disco sigue en tu mochila.',
+  saltar: 'Saltar',
+  alzar: 'Alzar disco',
+  cubierto: 'En alto',
+  cruzando: 'En el aire',
+  oir: 'Escuchar',
+  andar: 'Caminar',
+  volverInicio: 'Vuelve al centro sin perder ninguna luz.',
+  pausa: 'El tiempo se ha detenido. Continúa cuando quieras.',
+  mandos:
+    'Flechas o WASD para moverte · E para saltar o alzar el disco · H para jugar sin prisa · R para volver al centro',
 };

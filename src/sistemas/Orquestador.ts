@@ -1,4 +1,6 @@
 import type Phaser from 'phaser';
+import { corazonAbierto, ENTRADA_TEIDE, ESPIRITU, RAYOS, SOMBRA_TEIDE } from './CorazonTeide';
+import { TEIDE_ID } from './AgujaTeide';
 import { QuestManager, type EventoJuego } from './QuestManager';
 import { SaveManager, type Partida } from './SaveManager';
 import type { IslaId } from '../data/islas';
@@ -73,15 +75,26 @@ export function iniciarOrquestador(game: Phaser.Game): void {
   });
 
   game.events.on('derrotado', ({ enemigo }: { enemigo: string }) => {
+    if (enemigo === SOMBRA_TEIDE) {
+      const p = partida();
+      if (!corazonAbierto(p) || p.rayos !== RAYOS || qm.pasoActual(TEIDE_ID)?.tipo !== 'derrotar') return;
+      delete p.rayos;
+    }
     avanzar({ tipo: 'derrotar', objetivo: enemigo });
   });
 
   game.events.on('llegar', ({ poi }: { poi: string }) => {
+    if (poi === ENTRADA_TEIDE) {
+      if (!corazonAbierto(partida())) return;
+      qm.activar(TEIDE_ID);
+    }
     if (poi === CLARO && turnoSilbo(partida().misiones[ID_SILBO], partida().silbo) === 'eco') return;
     avanzar({ tipo: 'llegar', objetivo: poi });
   });
 
   game.events.on('npc-hablar', ({ npc, retrato }: Interlocutor) => {
+    if (npc === ESPIRITU && (!corazonAbierto(partida()) ||
+      (!qm.estaCompletada(TEIDE_ID) && qm.pasoActual(TEIDE_ID)?.tipo !== 'hablar'))) return;
     const interlocutor = { npc, retrato };
     if (npc === 'pastor') hablarConPastor(interlocutor);
     else if (npc === 'comico') game.events.emit('dialogo', { clave: 'comico-chistera', ...interlocutor });

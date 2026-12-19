@@ -19,6 +19,7 @@ export function abrirBrujula(
   sonido: (fin: boolean) => void,
   salida?: () => SalidaSilbo | undefined,
   jugar?: () => void,
+  volcan = DISCO.pedestal,
 ) {
   const panel = document.createElement('dialog');
   panel.className = 'diorama brujula';
@@ -84,8 +85,8 @@ export function abrirBrujula(
   if (jugar) {
     centro.className = 'boton-del-sol';
     centro.setAttribute('aria-keyshortcuts', 'B');
-    centro.setAttribute('aria-label', DISCO.pedestal);
-    centro.title = DISCO.pedestal;
+    centro.setAttribute('aria-label', volcan);
+    centro.title = volcan;
     centro.onclick = abrirVolcan;
     zona.append(centro);
   }

@@ -1,3 +1,4 @@
+import { rayosGuardados } from './CorazonTeide';
 import { SOL, recuperarSol, type HuellaSol } from './Galerias';
 import { BILLETE, validarPasaje, type Pasaje } from './RutaVolcanes';
 import { FICHA, recuperarHuella, type Huella } from './Grietas';
@@ -64,6 +65,8 @@ export interface Partida {
   alisios?: Pasaje;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
   disco?: HuellaSol;
+  /** Luces que ya han atravesado el disco en el encuentro con Guayota. */
+  rayos?: number;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -264,6 +267,9 @@ export const SaveManager = {
         }
         if (!Array.isArray(e.origenes) || !e.origenes.length) delete e.origenes;
       }
+      const rayos = rayosGuardados(dato, dato.rayos);
+      if (rayos) dato.rayos = rayos;
+      else delete dato.rayos;
       const felo = dato.misiones[ID_APAREJOS];
       if (felo?.estado === 'activa' && felo.paso === 1) {
         felo.progreso = cestosABordo(felo);

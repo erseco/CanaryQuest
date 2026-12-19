@@ -464,6 +464,17 @@
   pasos con E. P pausa, R vuelve a la entrada y Esc sale. Se conserva
   cada campana al activarla, la sala al cruzar el arco y la posición
   al salir. Tras nueve campanas, el disco queda en la mochila.
+- **El corazón del Teide** se abre con las siete luces y el disco.
+  Toca el volcán o pulsa B en la mesa para ir a ver a Guayota. T
+  permite volver a las salas. Avanza hasta el aro de puntas doradas
+  y alza el disco con E o tocando el aro cuando se cierre el círculo.
+  Fuera del aro E sirve para saltar las grietas. H permite caminar y
+  alzar el disco por turnos sin grietas ni límite de tiempo. P pausa
+  el juego, R vuelve al centro y Esc sale. Cada luz se guarda cuando
+  el disco vuelve a la mano. Con la séptima queda pendiente «Escuchar».
+  Puedes salir, continuar desde la portada y despertar al espíritu con
+  B en la mesa. Al hablar recibes el símbolo de Tenerife. La revancha
+  tampoco borra los encargos ni vuelve a dar el símbolo.
 
 ## Navegación, costa y comprobaciones
 
@@ -552,6 +563,6 @@
 
 ## Prioridades
 
-- Completar la ruta por los Jameos del Agua y Timanfaya antes del desenlace en el Teide.
+- Retomar las calles comerciales de Triana y los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

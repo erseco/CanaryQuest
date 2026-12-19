@@ -225,6 +225,42 @@ function pintarGato(ctx: CanvasRenderingContext2D): void {
   rect(16, 22, 4, 1, CONTORNO);
 }
 
+/** Perfil de la montaña al despertarse, con el sol tras el Pilón. */
+function pintarTeide(c: CanvasRenderingContext2D) {
+  const r = (x: number, y: number, w: number, h: number, tono: string) => {
+    c.fillStyle = tono;
+    c.fillRect(x, y, w, h);
+  };
+  r(0, 0, 36, 36, '#344465');
+  for (const [i, color] of ['#874864', '#c95b54', '#ef965a', '#f8c56d'].entries()) r(0, 9 + i * 5, 36, 6, color);
+  for (const x of [3, 10, 28, 32]) r(x, x % 9 + 1, 1, 1, '#fff3ce');
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5;
+    r(17 + Math.round(11 * Math.sin(a)), 12 + Math.round(11 * Math.cos(a)), 2, 2, '#ffc651');
+  }
+  for (let i = -8; i <= 8; i++) {
+    const w = Math.round(Math.sqrt(68 - i * i));
+    r(18 - w, 13 + i, 2 * w, 1, '#fff9bd');
+  }
+  for (let i = 0; i < 20; i++) {
+    const x = Math.max(0, 15 - Math.floor(i * .83) - (i > 8 ? 2 : 0));
+    r(x, 12 + i, 36 - 2 * x, 1, i < 4 ? '#f9c26e' : '#954337');
+    r(17 - Math.floor(i * .39), 12 + i, 19 - x + Math.floor(i * .39), 1, i < 4 ? '#d98244' : '#523249');
+  }
+  for (const x of [12, 21]) {
+    r(x, 21, 3, 4, '#211e35');
+    r(x, 21, 2, 2, '#ffe49a');
+    r(x - 1, 19, 5, 1, '#e2874c');
+  }
+  r(15, 26, 6, 1, '#fbbe65');
+  r(16, 27, 4, 1, '#fbbe65');
+  for (let x = 0; x < 36; x += 2) {
+    const y = 31 + Math.floor(1.7 * Math.sin(x * .62));
+    r(x, y, 2, 6, '#fff1c8');
+    r(x, y + 2, 2, 6, '#d3a8a4');
+  }
+}
+
 function pintarTizon(c: CanvasRenderingContext2D) {
   const r = (x: number, y: number, w: number, h: number, tono: string) => {
     c.fillStyle = tono;
@@ -267,6 +303,7 @@ function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string, id = '')
   if (contexto) {
     if (id === 'bizcocho') pintarGato(contexto);
     else if (id === 'lagarto-gigante') pintarTizon(contexto);
+    else if (id === 'espiritu-teide') pintarTeide(contexto);
     else pintarRetrato(contexto, perfil);
   }
   const nombreVisible = document.createElement('figcaption');

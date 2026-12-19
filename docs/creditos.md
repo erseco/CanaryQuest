@@ -1786,3 +1786,13 @@ y los puentes que responden a la música forman parte de la fantasía de
 la brújula. Los escarabajos son juguetes de cuerda. El disco toma el
 motivo de ocho rayos del taller de Betancuria. Las ondas y la lava se
 generan en tiempo real. No se usaron grabaciones ni texturas externas.
+
+#### El corazón del Teide
+
+La figura de Guayota, el rosetón, los saltos del viajero, el retrato
+del espíritu de la montaña y las voces de percusión y cuerda son
+originales de CanaryQuest (GPL-3.0). La brújula representa un cuento
+inventado para la aventura. En la [versión del Parque Nacional](https://www.gobiernodecanarias.org/parquesnacionales/teide/el_parque/historia/),
+Achamán libera a Magec y cubre la boca del volcán con el Pan de Azúcar.
+La conversación de la revancha alude a [la sombra triangular del Teide](https://www.iac.es/es/divulgacion/noticias/la-superluna-de-marzo-despedira-al-invierno-junto-la-sombra-del-teide)
+según el Instituto de Astrofísica de Canarias.

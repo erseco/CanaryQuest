@@ -4,6 +4,7 @@ import type { SolDeMadera } from '../../../sistemas/SolDeMadera';
 import { persona } from '../../persona';
 import { pasoViajero } from '../../marcha';
 import { desmontarPiezas } from '../../piezas';
+import { cuenta, sombra } from './chispas';
 import { corriente } from './reflejos';
 import { carbon } from './carbon';
 import { isletas } from './isletas';
@@ -18,33 +19,6 @@ const luz = '#fff384',
   agua = '#5cffe3';
 const alto = 22 / Math.hypot(22, 16),
   fondo = 16 / Math.hypot(22, 16);
-function sombra(r: number) {
-  const m = new T.Mesh(
-    new T.CircleGeometry(r, 16).rotateX(-PI / 2),
-    new T.MeshBasicMaterial({ color: '#1d142a', transparent: true, opacity: 0.526, depthWrite: false }),
-  );
-  m.scale.z = 0.741;
-  return m;
-}
-function cuenta(n: number, c: string) {
-  const g = new T.InstancedMesh(new T.IcosahedronGeometry(1), new T.MeshBasicMaterial({ color: c }), n);
-  const muestra = new T.Object3D();
-  g.frustumCulled = false;
-  let k = 0;
-  function poner(x: number, y: number, z: number, r: number) {
-    if (k >= n) return;
-    muestra.position.set(x, y, z);
-    muestra.scale.setScalar(r);
-    muestra.updateMatrix();
-    g.setMatrixAt(k++, muestra.matrix);
-  }
-  function presentar() {
-    g.count = k;
-    if (k) g.instanceMatrix.needsUpdate = true;
-    k = 0;
-  }
-  return { g, poner, presentar };
-}
 export function escenaSol(j: SolDeMadera) {
   const escena = new T.Scene(),
     camara = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
