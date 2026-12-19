@@ -29,6 +29,12 @@
   en ocho tamaños en la calle y en nueve en los relojes y las plazas.
   La importación del entorno no conectó con los servicios cartográficos.
   Queda cotejar las distancias de la maqueta con la cartografía.
+- **El horno de Maruca**. En el puesto de Toño pulsa T o toca la puerta
+  de la espiga junto a la tienda de chorizos. J o un toque acerca la
+  cámara a Maruca, al horno y al mostrador. T en el horno mueve la pala
+  y permite adelantar la cocción. Con movimiento reducido pasa por cuatro
+  posturas. T en la cesta devuelve al mercado. Se probaron la recarga,
+  los toques en nueve tamaños y la entrada y salida de las 94 casas.
 - **Domingo de cuerda**. En Teror, J lleva al puesto de Saro. J en
   cualquiera de los tres puestos abre la caja. Corre con ← y → y salta
   con E, o toca las piezas. Los toldos impulsan y los carros se mueven.
@@ -678,6 +684,6 @@
 
 ## Prioridades
 
-- Conectar la mesa de Toño con un obrador visitable.
+- Subir desde la plaza de Candelaria a Joapira y orientarse sobre El Golfo.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

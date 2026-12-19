@@ -7,7 +7,7 @@ import { tallerDePiezas } from './piezas';
 export type Apoyo = { posicion: T.Vector3; giro: T.Quaternion };
 export const SEMICADERA = 0.116;
 
-export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'guardiana' | 'graciosero' | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia' | 'vecina' | 'geologa' | 'cabrero' | 'cafetero' | 'cocinera' | 'astronoma') {
+export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'guardiana' | 'graciosero' | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia' | 'vecina' | 'geologa' | 'cabrero' | 'cafetero' | 'cocinera' | 'panadera' | 'astronoma') {
   const { pieza, reunir, bola, cubo } = tallerDePiezas();
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 10);
   const redondo = new T.IcosahedronGeometry(0.5, 1);
@@ -28,10 +28,10 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   const verano = oficio === 'veraneante';
   const cabrero = oficio === 'cabrero';
   const cafetero = oficio === 'cafetero';
-  const cocina = oficio === 'cocinera';
-  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', graciosero: '#fff1d2', guardiana: '#247d76', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354', guia: '#ce5d29', vecina: '#47878f', astronoma: '#24416c', geologa: '#356477', cabrero: '#4d7463', cafetero: '#f5e1c4', cocinera: '#ffcf73' }[oficio]
+  const cocina = oficio === 'cocinera', panadera = oficio === 'panadera';
+  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', graciosero: '#fff1d2', guardiana: '#247d76', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354', guia: '#ce5d29', vecina: '#47878f', astronoma: '#24416c', geologa: '#356477', cabrero: '#4d7463', cafetero: '#f5e1c4', cocinera: '#ffcf73', panadera: '#9ac2c2' }[oficio]
     : pastor ? '#c89860' : '#168897';
-  const piel = '#e6a370', cuero = '#9e4c2b', hilo = '#ffae4b', pelo = nira ? '#3d2533' : felo ? '#c1bab0' : cafetero ? '#726762' : cabrero ? '#6d4938' : oficio === 'vecina' ? '#aaa1a0' : bordadora ? '#575063' : verano ? '#c8b7a3' : pastor ? '#a68862' : '#4a2d23';
+  const piel = '#e6a370', cuero = '#9e4c2b', hilo = '#ffae4b', pelo = panadera ? '#6d4934' : nira ? '#3d2533' : felo ? '#c1bab0' : cafetero ? '#726762' : cabrero ? '#6d4938' : oficio === 'vecina' ? '#aaa1a0' : bordadora ? '#575063' : verano ? '#c8b7a3' : pastor ? '#a68862' : '#4a2d23';
   const pelvis = articulacion(grupo, 0, CADERA);
   const tronco = articulacion(pelvis, 0, 0);
   const cabeza = articulacion(tronco, 0, 0.661);
@@ -147,6 +147,15 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
     pieza('#fff1bd', 0, 0.086, 0.239, 0.116, 0.135, 0.03);
     pieza('#287a78', 0, 0.127, 0.261, 0.105, 0.033, 0.019);
     pieza('#1a2934', 0, -0.07, 0, 0.56, 0.12, 0.404, poste);
+  } else if (panadera) {
+    pieza('#fff2d6', 0, 0.104, 0.202, 0.456, 0.519, 0.042);
+    pieza('#fff4d8', 0, 0.063, 0, 0.54, 0.072, 0.442, poste);
+    for (const s of [-1, 1]) {
+      pieza('#fff2d6', s * 0.139, 0.351, 0.164, 0.053, 0.187, 0.067, cubo, 0, 0, -s * 0.283);
+      pieza('#c34838', s * 0.198, 0.091, 0.226, 0.022, 0.508, 0.015);
+      for (let i = 0; i < 3; i++) pieza('#bb6325', s * 0.031, 0.154 + i * 0.047, 0.232, 0.034, 0.083, 0.02, bola, 0, 0, -s * 0.791);
+    }
+    pieza('#c34838', 0, -0.106, 0.228, 0.405, 0.035, 0.012);
   } else if (cocina) {
     // Delantal cruzado y espiga de maíz bordada.
     pieza('#25847d', 0, 0.091, 0.198, 0.443, 0.552, 0.041);
@@ -298,6 +307,17 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
       pieza('#54d1da', l * 0.119, 0.176, 0.302, 0.189, 0.115, 0.069, redondo);
       pieza('#ddfbfa', l * 0.118 - 0.032, 0.19, 0.337, 0.073, 0.022, 0.013, bola, 0, 0, 0.56);
     }
+  } else if (panadera) {
+    pieza(pelo, 0, 0.119, -0.062, 0.653, 0.416, 0.554, redondo);
+    pieza(pelo, 0.065, 0.194, -0.312, 0.416, 0.348, 0.364, redondo);
+    pieza('#fff4d0', 0, 0.226, -0.043, 0.682, 0.285, 0.628, redondo, 0.221);
+    pieza('#cf5636', 0, 0.208, -0.024, 0.676, 0.078, 0.612, poste, 0.081, 0, -0.104);
+    for (const s of [-1, 1]) {
+      pieza('#feb945', s * 0.281, -0.073, 0.026, 0.076, 0.082, 0.082, redondo);
+      pieza(pelo, s * 0.244, 0.076, 0.088, 0.129, 0.239, 0.204, redondo);
+      pieza('#f7d8ad', s * 0.128, 0.089, 0.219, 0.092, 0.019, 0.037, redondo, 0, s * 0.332, -s * 0.148);
+    }
+    pieza('#fff4d0', 0, 0.329, 0.022, 0.426, 0.148, 0.356, redondo);
   } else if (cocina) {
     pieza(pelo, 0, 0.092, -0.086, 0.649, 0.509, 0.517, redondo);
     pieza(pelo, 0.013, 0.225, -0.333, 0.419, 0.388, 0.379, redondo);

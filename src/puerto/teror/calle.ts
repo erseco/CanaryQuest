@@ -48,16 +48,20 @@ export function calleReal(t: Taller, { frente, tejado, tenido, farolPared, hitos
   const boleado = new T.CylinderGeometry(0.51, 0.42, 1, 6);
   const hoja = new T.IcosahedronGeometry(0.5, 0);
   const lados = [-1, 1];
-  function solar(motivo: Motivo, x0: number, x1: number, linea: number, alto: number, color: string, sur = false) {
+  const fachadas: T.Mesh[] = [];
+  function solar(motivo: Motivo | 'obrador', x0: number, x1: number, linea: number, alto: number, color: string, sur = false) {
     const ancho = x1 - x0,
       fondo = sur ? 5.8 : linea - 3.013;
     const x = (x0 + x1) / 2,
       z = linea + ((sur ? 1 : -1) * fondo) / 2;
     const muro = t.superficie(caja, tenido(cal, color), x, alto / 2, z, ancho - 0.014, alto, fondo, 2.4);
-    const { nombre } = TEROR[motivo],
-      h = hitos.find(h => h.nombre === nombre);
-    if (h) h.superficies.push(muro);
-    else hitos.push({ nombre, superficies: [muro] });
+    if (motivo === 'obrador') fachadas.push(muro);
+    else {
+      const { nombre } = TEROR[motivo],
+        h = hitos.find(h => h.nombre === nombre);
+      if (h) h.superficies.push(muro);
+      else hitos.push({ nombre, superficies: [muro] });
+    }
     const p = frente(x, linea, sur ? Math.PI : 0);
     if (!sur) tejado(x, alto, z, ancho + 0.187, fondo + 0.257, 1.228, motivo === 'patronos' ? color : undefined);
     else {
@@ -258,13 +262,32 @@ export function calleReal(t: Taller, { frente, tejado, tenido, farolPared, hitos
   }
   for (const s of lados) ventana(tienda, s * 1.019, 4.325, 0.94, 1.664, '#8e3c2a');
   tribuna(tienda, 3.793, 3.232, '#733228', 2);
-  const altos = solar('calle', 39.3, 44, 8.975, 4.661, '#b85c41');
+  const altos = solar('obrador', 39.3, 44, 8.975, 4.661, '#b85c41');
   for (const s of lados) {
     ventana(altos, 1.046 * s, 3.422, 0.832, 1.326, '#356558', true);
     macetero(altos, 1.046 * s, 2.814, 0.349, 3 + s);
   }
   porton(altos, -0.954, 1.064, 2.263, '#2c5546');
-  ventana(altos, 1.078, 1.36, 0.814, 1.166, nogal, true);
+  // El escaparate y la espiga de la puerta señalan el obrador de Maruca.
+  altos.d(caja, hueso, 0.975, 1.346, 0.113, 1.973, 1.904, 0.132);
+  altos.d(caja, '#24564a', 0.975, 1.346, 0.182, 1.791, 1.738, 0.077);
+  altos.d(caja, '#47242a', 0.975, 1.346, 0.224, 1.587, 1.56, 0.071);
+  for (let fila = 0; fila < 3; fila++) {
+    const y = 0.618 + fila * 0.502;
+    altos.d(caja, pino, 0.975, y, 0.263, 1.661, 0.076, 0.217);
+    for (let i = 0; i < 3; i++) {
+      const u = 0.457 + i * 0.517;
+      altos.d(hoja, fila === 1 ? '#df8533' : '#f6b951', u, y + 0.173, 0.293, 0.494, 0.319, 0.185);
+      for (let j = -1; j <= 1; j++)
+        altos.d(hoja, '#ffe4a8', u + j * 0.096, y + 0.208, 0.367, 0.045, 0.159, 0.035, 0, -0.472);
+    }
+  }
+  altos.d(caja, nogal, 0.975, 2.337, 0.259, 2.091, 0.102, 0.45, 0.272);
+  altos.d(caja, laton, -0.954, 1.747, 0.244, 0.032, 0.657, 0.036);
+  for (let k = 0; k < 4; k++)
+    for (const s of lados)
+      altos.d(esfera, k % 2 ? laton : hueso, -0.954 + 0.067 * s, 1.579 + 0.138 * k, 0.26, 0.074, 0.207, 0.053, 0, -s * 0.651);
+  farolPared(altos, -1.821, 1.903);
 
   // La acera de piedra. Hierros curvos enlazados en cada paño y
   // ménsulas de cantería bajo la repisa, sin tejadillo.
@@ -383,4 +406,5 @@ export function calleReal(t: Taller, { frente, tejado, tenido, farolPared, hitos
     }
   }
   for (const g of [moldura, concha, boleado, hoja]) g.dispose();
+  return fachadas;
 }

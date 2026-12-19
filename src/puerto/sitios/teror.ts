@@ -486,7 +486,7 @@ export function trazarTeror(t: Taller): Sitio {
   const puestos = mercadillo(t.escena, hitos);
   const patio = palacio(t, manzana);
   const reloj = plazaDelPino(t, hitos, tenido(cal, blanco), tenido(cal, '#edbc62'));
-  calleReal(t, manzana);
+  const fachadas = calleReal(t, manzana);
   // Detrás, hasta la plaza de Teresa de Bolívar, tejados y patios.
   hilera(24, 44, (a, b) => casa([a, -6, b, 3], 3.2 + azar() * 1.2, 's', elige(paleta), false));
   // Más allá, el resto del casco: hileras de casas sencillas con su callejón entre una y otra.
@@ -667,6 +667,7 @@ export function trazarTeror(t: Taller): Sitio {
     amarres: [],
     enSeco: [],
     hitos,
+    fachadas,
     recortables: [...tintes.values(), ...reloj.materiales, ...patio.materiales, ...puestos.materiales],
     repicar: reloj.repicar,
     callar: reloj.callar,

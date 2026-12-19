@@ -19,7 +19,7 @@ import * as JULAN_FISICO from '../puerto/sitios/julan-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { OBRADOR, MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -115,7 +115,7 @@ export interface CasaPuerto {
   /** En los edificios con acceso lateral la puerta no da al frente. */
   acceso?: { x: number; z: number };
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion' | 'carmen';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion' | 'carmen' | 'obrador';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -1946,7 +1946,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       ],
     },
     salidas: {},
-    casas: [],
+    casas: [{
+      ...casa(OBRADOR.nombre, 41.65, 5.994, 4.7, 4.661, 5.962, '#b85c41', 'obrador'),
+      acceso: { x: 40.696, z: 10.281 },
+    }],
     inicio: { x: 0, z: 12 },
     rincones: VILLA_PINO.PARADAS,
   },

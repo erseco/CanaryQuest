@@ -3310,7 +3310,7 @@ export const TEROR = {
   horno: {
     nombre: 'El pan de Toño',
     texto: '«Soy Toño. Antes del amanecer ya tenía la leña en el horno. Acerca la nariz. ¿A qué huele el domingo en Teror?»',
-    reverso: '«A pan con chorizo. Mira cómo se unta. A mí me gusta el rojo, con pimentón. Mi hermana siempre me pide el blanco».',
+    reverso: '«A pan con chorizo. A mí me gusta el rojo, con pimentón. Mi hermana Maruca prefiere el blanco. Su horno está junto a la tienda».',
   },
   miel: {
     nombre: 'Los tarros de Dori',
@@ -3375,6 +3375,41 @@ export const REPIQUE = {
   horas: '1 · Horas', cuartos: '2 · Cuartos', oir: 'J · Escuchar', parar: 'J · Parar', quitar: 'T · Deshacer',
   silueta: (n: number, max: number, ritmo: string) => `${n}/${max} · ${ritmo}${n === max ? ' · Deshaz para cambiar.' : ''}`,
   sonando: (i: number, n: number, voz: number) => `Repique · ${i + 1}/${n} · ${voz ? 'Cuartos' : 'Horas'}`,
+};
+
+export const OBRADOR = {
+  nombre: 'El horno de Maruca',
+  acceso: 'Entrar en el horno de Maruca',
+  ir: 'T · Ir al obrador',
+  volver: 'T · Volver con Toño',
+  inicio: 'La hermana de Toño trabaja junto a la ventana. Toca la mesa, el horno o el mostrador para mirar de cerca.',
+  pasos: ['J · Con Maruca', 'J · Ver el horno', 'J · Al mostrador'],
+  meter: 'T · Al horno',
+  adelantar: 'T · Adelantar',
+  repetir: 'T · Otra hornada',
+  hornada: [
+    '«Mira cómo se desliza la pala. Voy a dejar la masa en la piedra».',
+    '«Fíjate en la miga que asoma por las rayas. ¡Cuánto ha crecido!»',
+    '«Ya está dorado. Acércame el paño de cuadros, que lo saco».',
+    '«Este va directo al puesto de mi hermano. ¿Quieres ver otra hornada?»',
+  ],
+  paradas: [
+    {
+      nombre: 'Maruca, la panadera',
+      texto: '«¿Te manda Toño? Soy Maruca. Al amanecer él se lleva una cesta a la Alameda y yo me quedo con la segunda hornada».',
+      reverso: '«Esta mesa la hizo mi padre. De chicos nos escondíamos debajo. Desde ahí se veía pasar la pala con el pan».',
+    },
+    {
+      nombre: 'El horno de leña',
+      texto: '«Ya aparté las brasas. Toca la pala para meter este pan y mira cómo cambia la corteza».',
+      reverso: '«Abajo cabe la leña para mañana. El calor se queda en la piedra y en la bóveda de encima».',
+    },
+    {
+      nombre: 'La cesta de Toño',
+      texto: '«En el puesto de mi hermano, el pan se acaba antes de mediodía. A mí me guarda uno con chorizo blanco».',
+      reverso: '«El rojo lleva pimentón. En casa preferimos discutir por la última trucha de batata. ¿Ves las medias lunas?»',
+    },
+  ],
 };
 
 export const DOMINGO = {

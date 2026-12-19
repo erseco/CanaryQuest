@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { montarObrador } from './teror/obrador';
 import type { montarCarmen } from './sebo/carmen';
 import type { montarExposicion } from './julan/exposicion';
 import { tallerDePiezas } from './piezas';
@@ -19,13 +20,14 @@ import type { Foto } from '../sistemas/Fotosub';
 export { sueloInterior } from './paseo';
 
 // Solo se monta la habitación que se visita. La mesa y el recuerdo se tocan por separado.
-export function crearInterior(museo?: typeof montarExposicion, templo?: typeof montarCarmen) {
+export function crearInterior(museo?: typeof montarExposicion, templo?: typeof montarCarmen, tahona?: typeof montarObrador) {
   const grupo = new T.Group(), sala = new T.Group(), mesa = new T.Group(), objeto = new T.Group();
   const pendulo = new T.Group(), vecino = new T.Group();
   const fotos = new T.Group(), vitrinas = new T.Group(), campana = new T.Group();
   grupo.add(sala, mesa, objeto, pendulo, vecino, fotos, vitrinas, campana);
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
+  let obrador: ReturnType<typeof montarObrador> | undefined;
   let carmen: ReturnType<typeof montarCarmen> | undefined;
   let exposicion: ReturnType<typeof montarExposicion> | undefined;
   let marcar: ReturnType<typeof salaNaval> | undefined;
@@ -37,6 +39,7 @@ export function crearInterior(museo?: typeof montarExposicion, templo?: typeof m
     grupo, mesa, objeto, vecino, fotos, vitrinas, campana,
     salas: () => exposicion,
     nave: () => carmen,
+    horno: () => obrador,
     matasellos(sellos: readonly PiezaNaval[], recibida: boolean) {
       marcar?.(sellos);
       campana.visible = recibida;
@@ -51,6 +54,7 @@ export function crearInterior(museo?: typeof montarExposicion, templo?: typeof m
         const geometrias = new Set<T.BufferGeometry>();
         grupo.traverse(m => {
           if (m instanceof T.Mesh) {
+            if (m instanceof T.InstancedMesh) m.dispose();
             geometrias.add(m.geometry);
             for (const mat of [m.material].flat()) materiales.add(mat);
           }
@@ -65,7 +69,8 @@ export function crearInterior(museo?: typeof montarExposicion, templo?: typeof m
           : casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
         exposicion = casa.interior === 'exposicion' ? museo?.(casa, sala, mesa, vitrinas) : undefined;
         carmen = casa.interior === 'carmen' ? templo?.(sala) : undefined;
-        cargar = marcar || inclinar || servir || exposicion || carmen ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
+        obrador = casa.interior === 'obrador' ? tahona?.(sala) : undefined;
+        cargar = marcar || inclinar || servir || exposicion || carmen || obrador ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = casa.interior === 'chachi' ? 'cocinera' : servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
         artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;

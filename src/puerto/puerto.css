@@ -753,3 +753,29 @@
   .puerto.observando.repicando article p { font-size: 12px; line-height: 1.15; }
   .puerto.observando.repicando footer { bottom: max(4px, env(safe-area-inset-bottom)); }
 }
+
+/* Dejar el centro de la mesa y la pala libres al hablar con Maruca. */
+.puerto.interior.tahona::after {
+  background: radial-gradient(ellipse at 50% 45%, transparent 42%, #2f1d3799 100%);
+}
+.puerto.interior.tahona article {
+  max-width: min(94vw, 456px);
+  gap: 5px;
+}
+.puerto.interior.tahona article button { padding-inline: 8px; }
+.puerto.interior.tahona [data-accion="hornada"] { color: #fff3da; background: #953d26; }
+.puerto.interior.tahona [data-accion="hornada"]:is(:hover, :focus-visible) { background: #693024; }
+@media (max-width: 470px), (max-height: 500px) {
+  .puerto.interior.tahona article {
+    padding: 6px;
+    gap: 4px;
+    max-height: 44dvh;
+  }
+  .puerto.interior.tahona article h2 { font-size: 15px; }
+  .puerto.interior.tahona article button { font-size: 12px; padding-inline: 5px; }
+}
+@media (max-height: 500px) and (min-width: 471px) {
+  .puerto.interior.tahona article { max-width: min(68vw, 376px); }
+  .puerto.interior.tahona article h2 { display: none; }
+  .puerto.interior.tahona article p { line-height: 1.24; }
+}

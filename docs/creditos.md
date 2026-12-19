@@ -2012,3 +2012,11 @@ La caja de Saro y su feria nocturna son un juguete ficticio del mercadillo.
 Escenarios de plataformas, taracea, modelos de madera, animación y efectos
 de sonido sintetizados para «Domingo de cuerda» son creaciones propias
 bajo la licencia del proyecto.
+
+El horno de Maruca es un obrador ficticio de la calle Real. El Ayuntamiento
+de Teror documenta el [pan de leña, los dulces y el chorizo blanco y colorado](https://teror.es/productos-tipicos/).
+La solera y la bóveda se inspiran en la [descripción de los hornos artesanales de Canarias](https://www.tbn.es/templates/images/documents/33_1.pdf#page=30).
+En el plato del mostrador hay [truchas de batata](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Trucha_de_Batata).
+El parentesco con Toño, la casa y el relato son inventados. La hornada
+se condensa en unos segundos. Decorado, personaje y animación de creación
+propia, con la licencia del proyecto.
