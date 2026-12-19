@@ -2353,3 +2353,42 @@ export const FELO = {
   devuelta: 'Palada deshecha.',
   enMarcha: 'Sigue la estela…',
 };
+
+export const CARMEN = {
+  nombre: 'Iglesia del Carmen',
+  entrar: 'J · Entrar en la iglesia',
+  acceso: 'Entrar en la iglesia del Carmen',
+  salir: 'Volver a la plaza',
+  ver: 'J · Ver el timón',
+  siguiente: 'J · Siguiente',
+  otro: 'J · Ver otra vez',
+  luces: ['T · Atardecer', 'T · Velas', 'T · Mañana'],
+  inicio: 'Toca el timón, el ancla, el barco o la concha. Con la luz de la tarde, fíjate en el suelo de la nave.',
+  piezas: [
+    {
+      nombre: 'El timón',
+      texto: 'Junto al altar hay una rueda con empuñaduras de madera. Aquí, el timón forma parte del púlpito.',
+      reverso:
+        'En el puerto, el patrón gira la rueda para gobernar el barco. ¿Y Felo? En la barquilla cambia de rumbo con los remos.',
+    },
+    {
+      nombre: 'El ancla de hierro',
+      texto: 'Mira bajo el mantel. Los brazos del ancla se curvan hacia arriba y sostienen la mesa del altar.',
+      reverso:
+        'En una barca fondeada, el cabo une la embarcación al ancla. Aquí puedes seguir la curva del hierro hasta sus dos puntas.',
+    },
+    {
+      nombre: 'Una barca por retablo',
+      texto: 'La Virgen del Carmen y el crucifijo van a bordo. Detrás cuelga una red de pesca que se abre como un manto.',
+      reverso:
+        'En julio, la procesión del Carmen sale de la iglesia hacia el muelle y las embarcaciones acompañan a la Virgen en el mar.',
+    },
+    {
+      nombre: 'La concha de piedra',
+      texto:
+        'La pila de agua bendita tiene la forma de una almeja. Fíjate en las estrías que se abren en abanico sobre la piedra volcánica.',
+      reverso:
+        'Desde la pila se distinguen los bancos de la única nave. Vuelve a la plaza para seguir los peces de cerámica por el jable.',
+    },
+  ],
+};

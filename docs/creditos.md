@@ -1639,3 +1639,20 @@ sintetizan en la partida. El
 menciona el cordel entre los aparejos de esta zona. Felo, su historia,
 las corrientes y las maniobras entre boyas son ficción. La actividad
 consiste en recoger material perdido dentro de la maqueta del puerto.
+
+### El interior de la iglesia del Carmen
+
+La nave, los bancos, los motivos marineros, las tallas y las luces
+son modelos y efectos originales de CanaryQuest (GPL-3.0). Se adaptan
+la planta, las distancias, los colores y la luz a la visita jugable.
+Las referencias permiten reconocer los objetos del templo. No se han
+incluido fotos, texturas ni planos de terceros.
+
+- [CanariWiki del Gobierno de Canarias](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Iglesia_de_Nuestra_Se%C3%B1ora_del_Carmen)
+  describe la nave única, la barca, la red, el timón, el ancla y la
+  pila de agua bendita tallada en piedra volcánica.
+- Las fotografías de la [iglesia de La Graciosa](https://lanzaroteparaelmundo.wordpress.com/2012/07/06/iglesia-de-la-graciosa/)
+  y la [figura de la Virgen del Carmen en Memoria de Lanzarote](https://memoriadelanzarote.com/item/22164-figura-de-la-virgen-del-carmen)
+  orientaron la interpretación del mobiliario y la iconografía.
+- [Visit La Graciosa](https://www.visitlagraciosa.com/fiestas-nuestra-senora-del-carmen-la-graciosa-2025/)
+  explica el recorrido de la procesión marítima.

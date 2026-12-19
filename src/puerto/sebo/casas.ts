@@ -1,3 +1,4 @@
+import { CARMEN } from '../../data/dialogos';
 import * as T from 'three';
 import type { Obras } from '../sitios/pinar-taller';
 import { MANZANAS, RINCONES } from '../sitios/sebo-plano';
@@ -149,8 +150,8 @@ export function iglesia(o: Obras) {
   const marco = new T.TorusGeometry(1.107, 0.162, 6, 26, Math.PI);
   t.pieza(marco, '#dcd3b9', x, 1.812, z + 0.283, 1, 1, 1);
   marco.dispose();
-  t.pieza(poste, madera, x, 1.812, z + 0.162, 2.192, 0.174, 2.192, Math.PI / 2);
-  o.tocar(nombre, madera, x, 1.009, z + 0.173, 2.198, 1.69, 0.251);
+  o.tocar(CARMEN.nombre, madera, x, 1.812, z + 0.162, 2.192, 0.174, 2.192, poste).rotation.x = Math.PI / 2;
+  o.tocar(CARMEN.nombre, madera, x, 1.009, z + 0.173, 2.198, 1.69, 0.251);
   for (let i = -5; i <= 5; i++) {
     const h = 1.633 + Math.sqrt(1.169 - (i * 0.194) ** 2);
     bloque(i % 2 ? '#915937' : '#87482a', x + i * 0.194, 0.161 + h / 2, z + 0.317, 0.169, h, 0.039);

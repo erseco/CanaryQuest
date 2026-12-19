@@ -371,7 +371,7 @@
 
 - **Caleta de Sebo**. Embarca en Órzola o entra por el puerto de
   La Graciosa en su mapa. Toca un azulejo con un pez o elige la lonja
-  en Rincones. E cambia la vista y T camina hasta la siguiente parada.
+  en Lugares del pueblo. E cambia la vista y T avanza a la siguiente parada.
   La vuelta pasa por la punta verde frente al Risco de Famara, la
   iglesia del Carmen, una calle de jable, las barquillas de La Laja
   y el pantalán de madera. Puedes interrumpirla y moverte a tu aire.
@@ -395,6 +395,15 @@
   Se guarda cada palada terminada y cada cesto subido a bordo. Tras
   recoger los tres regresa con Felo para recibir el símbolo de La Graciosa.
   Después puedes repetir la travesía e intentar mejorar tus paladas.
+
+- **Iglesia del Carmen**. Toca la puerta de madera de la plaza o
+  elige «Entrar en la iglesia del Carmen» en Lugares del pueblo. Desde
+  la vista de la plaza también se puede entrar con J. Una vez dentro,
+  toca el timón, el ancla, la barca o la concha. J lleva a la siguiente
+  pieza. E enseña otra vista y luego vuelve a la nave. T alterna la
+  luz de mañana, de tarde y de las velas. Los bancos dejan paso por
+  el centro y los dos lados. Para salir, toca el umbral o «Volver a la
+  plaza». El cambio de luz solo afecta al interior.
 
 ## Navegación, costa y comprobaciones
 
@@ -483,4 +492,6 @@
 
 ## Prioridades
 
-- Incluir el interior de Santa María. Continuar con el observatorio y La Graciosa.
+- Completar la ruta por los Jameos del Agua y Timanfaya antes del desenlace en el Teide.
+- Volver a Santa María de Betancuria y al interior del observatorio.
+- Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

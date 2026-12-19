@@ -6,12 +6,13 @@ import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as PUNTA from '../puerto/sitios/orchilla-plano';
 import { RINCON_GTC } from '../puerto/sitios/gtc-plano';
 import { ESPOLON, GRAJA_DEL_ROQUE, MIRADORES as MIRADORES_ROQUE } from '../puerto/sitios/espigon-plano';
+import { UMBRAL_CARMEN } from '../puerto/sebo/carmen-plano';
 import * as SEBO_FISICO from '../puerto/sitios/sebo-plano';
 import * as JULAN_FISICO from '../puerto/sitios/julan-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { CARMEN, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -107,7 +108,7 @@ export interface CasaPuerto {
   /** En los edificios con acceso lateral la puerta no da al frente. */
   acceso?: { x: number; z: number };
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion' | 'carmen';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -3716,7 +3717,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     },
     salidas: { mar: 'ferry' },
     embarcadero: SEBO_FISICO.EMBARQUE, inicio: SEBO_FISICO.INICIO,
-    casas: [], rincones: SEBO_FISICO.RINCONES,
+    casas: [{
+      nombre: CARMEN.nombre, x: 1.592, z: -24.367, ancho: 7.372, fondo: 11.09, alto: 4.024,
+      color: '#fcf2d9', interior: 'carmen', acceso: UMBRAL_CARMEN,
+    }],
+    rincones: SEBO_FISICO.RINCONES,
   },
   'el-julan': {
     nombre: JULAN.nombre,
