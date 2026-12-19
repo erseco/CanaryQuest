@@ -183,3 +183,23 @@ it('Valverde mantiene la cúpula en cuadro y acerca el reloj al avanzar el diál
     expect(borde.clone().project(camara).y).toBeLessThan(0.8);
   }
 });
+
+
+it('muestra la entrada del museo y sigue el quiebro de la muralla de Mata', () => {
+  const visita = PUEBLOS['risco-san-nicolas'].rincones.find(r => r.detalle?.tema === 'mata')!;
+  const punto = visita.detalle!;
+  for (const [ancho, alto] of [[320, 568], [390, 844], [844, 390], [1280, 720]]) {
+    const camara = new PerspectiveCamera(37, ancho / alto, 0.5, 175);
+    const comprobar = (angulo: number, motivos: number[][]) => {
+      mirarDetalle(camara, punto, angulo, DISTANCIA_INICIAL);
+      camara.updateMatrixWorld();
+      for (const [x, y, z] of motivos) {
+        const p = new Vector3(x, y, z).project(camara);
+        expect(Math.max(Math.abs(p.x), Math.abs(p.y))).toBeLessThan(0.92);
+        expect(p.z).toBeLessThan(1);
+      }
+    };
+    comprobar(visita.vista!, [[6.5, 2.814, -4.18], [11.84, 5.436, -3.32], [3.41, 7.08, -3.89]]);
+    comprobar(punto.segunda, [[1.23, 6.43, -3.98], [-5.496, 5.61, 1.611]]);
+  }
+});

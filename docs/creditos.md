@@ -1391,3 +1391,12 @@ crecimiento por plantas y las macetas se inspiran en el [diagnóstico
 municipal del Risco, pág. 17](https://www.laspalmasgc.es/export/sites/laspalmasgc/.galleries/documentos-urbanismo/API-03_Diagnostico_firmado.pdf#page=17).
 Se han comprimido las manzanas para los desplazamientos a pie. El color
 de cada casa, los jardines y la posición de las ventanas son recreaciones.
+
+
+El Castillo de Mata, su vestíbulo y las terrazas son modelos propios
+(GPL-3.0). La silueta escalonada y los huecos se basan en la [ficha
+ARQ-211](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/GC/LPGC/779/TNP/pgo_lpgc_ctpt01/pgo_lpgc_ctpt01_2.pdf#page=160). Para el encuentro de la
+casamata con la muralla se consultó el [expediente de protección](https://www.gobiernodecanarias.org/boc/1997/062/006.html)
+y para el acceso, la [información turística del museo](https://www.hellocanaryislands.com/museums-and-places-of-interest/gran-canaria/museum-of-the-city-and-the-sea/).
+Las ventanas, el portón y la posición de las plantas se adaptan a la
+escala del juego. El tramo representado recuerda la antigua muralla.
