@@ -1263,3 +1263,33 @@ El fondo reutiliza el relieve de cada isla y el punto de su mapa Tiled.
 La rosa de los vientos, las flechas y el altavoz de la portada se
 dibujaron para el juego en SVG (GPL-3.0). Cada panorama muestra el
 escenario de la visita, con su propia cámara y la luz de la maqueta.
+
+## Faro de Orchilla
+
+Modelos, luz de cuatro haces, efecto de bruma, textura de cantería, pista de
+picón, lajial y malpaís, horizonte, vegetación, muelle y globo del meridiano
+son creaciones propias (GPL-3.0). La maqueta comprime los caminos y exagera
+las formas del relieve para que se puedan comparar desde la pista. Los dos
+afloramientos de esa parada ilustran procesos geológicos de la zona.
+
+- [Google Maps](https://www.google.com/maps/@27.7067,-18.1475,16z)
+  y vistas esféricas de Street View como referencias visuales. Fachadas
+  [lateral](https://www.google.com/maps/@27.7065088,-18.1477967,3a,75y,173.34h,94.2t/data=!3m4!1e1!3m2!1sCIHM0ogKEICAgIC6vZbshwE!2e10)
+  y [principal](https://www.google.com/maps/@27.7060284,-18.1476103,3a,90y,287.96h,102.02t/data=!3m4!1e1!3m2!1sCIHM0ogKEICAgIC6vZbsFw!2e10)
+  de Julio Martínez Cano (2014), [embarcadero](https://www.google.com/maps/@27.7050489,-18.1339247,3a,75y,276.63h,75.02t/data=!3m4!1e1!3m2!1sCIHM0ogKEICAgICk4YKYRQ!2e10)
+  de Hilquias Faustino (2019) y [monumento](https://www.google.com/maps/@27.7121867,-18.1534871,3a,90y,209.06h,89.21t/data=!3m4!1e1!3m2!1sCIHM0ogKEICAgID-iK29KQ!2e10)
+  de Gianluca Rizzetto (2022). El juego no incluye capturas ni texturas de
+  estas imágenes. Orientación del [muelle](https://mapcarta.com/es/N5500539236)
+  y del [meridiano](https://mapcarta.com/es/N1142277254) cotejada con
+  Mapcarta y © colaboradores de OpenStreetMap (ODbL).
+- [Instituto Canario de Desarrollo Cultural](https://repositorio.icdcultural.org/artes-decorativas-bd/faro-de-orchilla),
+  [Camino Natural de El Hierro](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa4-gr)
+  y [expediente del faro](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2002-23016)
+  para la arquitectura, los torreros y la antigua referencia cartográfica.
+- [Puertos de Tenerife](https://www.puertosdetenerife.org/senales-maritimas/)
+  y [descripción de la óptica](https://www.mgar.net/mar/faro-orchilla.htm)
+  para el traslado de la piedra y el ritmo de destellos. El relato de la
+  llegada en el *Viera y Clavijo* procede del [testimonio de Carmelo Heredia](https://pellagofio.es/patrimonio-cultural-de-canarias/100-anos-del-vapor-la-palma-una-joya-del-mar/).
+- [Itinerarios didácticos y geopatrimoniales por la isla de El Hierro](https://volcanescalatrava.web.uclm.es/Itinerarios%20Geopatrimoniales.%20El%20Hierro.pdf#page=173)
+  y [Naturaleza canaria](https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/.content/publicaciones/archivos/documento/naturaleza_canaria_medio_fisico.pdf#page=155)
+  para las lavas cordadas y las coladas de escorias.

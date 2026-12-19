@@ -5,7 +5,8 @@ export const SEMIARCO_MAR = 1.45, SOLAPE_COSTA = 0.35;
 // El degradado debe acabar antes de que termine el lienzo de tierra.
 // Se reserva algo de margen por el distinto radio de los dos cilindros.
 export const FUNDIDO = 0.77 * SOLAPE_COSTA / (2 * (SEMIARCO_MAR + SOLAPE_COSTA));
-const LINEA = 0.771, CALADO = 0.88;
+export const LINEA = 0.771;
+const CALADO = 0.88;
 // Mismos colores en el degradado del lienzo y en la unión con el plano de agua.
 const lejos = '#759fbc', cerca = '#386794';
 

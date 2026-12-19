@@ -33,4 +33,5 @@ export const PANORAMAS: readonly Panorama[] = [
   { pueblo: 'las-teresitas', foco: [3.012, 0.9, 3.19], giro: 0.841, picado: 0.23, distancia: 21.73 },
   { pueblo: 'la-laguna', foco: [4.131, 3.43, 50.84], giro: -0.386, picado: 0.416, distancia: 23.67 },
   { pueblo: 'loro-parque', foco: [34.1, 3.42, 5.049], giro: 1.214, picado: 0.314, distancia: 22.12, arco: 0.184 },
+  { pueblo: 'orchilla', foco: [-4.76, 12.127, -9.19], giro: -2.146, picado: 0.244, distancia: 29.064, arco: 0.22, noche: true },
 ];

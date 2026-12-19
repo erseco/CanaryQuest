@@ -3,9 +3,10 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
+import * as PUNTA from '../puerto/sitios/orchilla-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { VALVERDE, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { VALVERDE, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -135,7 +136,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo'; segunda: number };
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -434,41 +435,32 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
   // El Hierro, punta oeste. El faro sobre el malpaís, la pista que baja al embarcadero por el
   // que llegó su piedra y la senda al monumento del antiguo meridiano cero.
   orchilla: {
-    nombre: 'Faro de Orchilla',
+    nombre: ORCHILLA.faro.nombre,
     isla: 'el-hierro',
     municipio: 'El Pinar de El Hierro',
     poi: 'orchilla',
     plano: {
-      orillas: [],
-      canales: [],
-      lava: true,
-      sitio: 'orchilla',
-      palmeras: [],
-      costa: 12,
-      sinFaroles: true,
-      suelos: [
-        { r: [-9, -13, 9, -5], y: 3.2 }, // explanada del faro
-        { r: [6, -5, 9, 1], y: 3.2, y2: 2 }, // la pista baja hacia el sur
-        { r: [-8, 1, 9, 4], y: 1, y2: 2, eje: 'x' }, // revuelve al oeste
-        { r: [-11, 1, -8, 9], y: 1, y2: 0.3 }, // y vuelve a bajar
-        { r: [-11, 9, 2, 12], y: 0.3 }, // tramo de costa
-        { r: [-2, 12, 2, 17], y: 0.3 }, // embarcadero
-        { r: [-20, -10, -9, -7.5], y: 2.2, y2: 3.2, eje: 'x' }, // senda al monumento
-        { r: [-24, -11.5, -20, -6], y: 2.2 }, // plazoleta del meridiano
-      ],
-      vallas: [
-        [-6.3, -10.9, -2.7, -7.3], // torre del faro
-        [-2, -12.7, 7.3, -6.4], // casa del farero
-        [-22.9, -9.6, -21.1, -7.8], // monolito
-      ],
+      orillas: [], canales: [], palmeras: [], sinFaroles: true,
+      sitio: 'orchilla', lava: true, estilo: 'blanca', marAbierto: -0.552,
+      costa: 10, foco: [8, -9], bruma: [40, 121],
+      suelos: PUNTA.SUELOS, vallas: PUNTA.VALLAS,
     },
     salidas: {},
     casas: [],
-    inicio: { x: 8, z: -5.6 },
+    inicio: PUNTA.LLEGADA,
     rincones: [
-      { nombre: 'Faro de Orchilla', x: -7.4, z: -6, texto: 'Piedra gris de cantería sobre la lava. Desde 1933 es la última luz de España hacia poniente.' },
-      { nombre: 'Monumento al Meridiano Cero', x: -20.6, z: -8.7, texto: 'Por aquí pasó durante siglos el meridiano cero de los mapas, antes de que se lo llevaran a Greenwich.' },
-      { nombre: 'Embarcadero de Orchilla', x: 0, z: 16, texto: 'Por este muellito desembarcaron la piedra y la linterna del faro. Hoy el agua quieta invita a bañarse.' },
+      { ...ORCHILLA.faro, x: -8.13, z: -7.15, vista: -1.172,
+        detalle: { tema: 'linterna', ...PUNTA.TORRE, segunda: -2.151 } },
+      { ...ORCHILLA.casa, x: 3.64, z: 0.42, vista: -0.47 },
+      { ...ORCHILLA.agua, x: 7.6, z: -10.52, vista: 0.48 },
+      { ...ORCHILLA.piedras, x: -18.51, z: -25.19, vista: 0.89 },
+      { ...ORCHILLA.meridiano, x: -28.42, z: -30.46, vista: 0.61,
+        detalle: { tema: 'meridiano', ...PUNTA.HITO,
+          segunda: Math.atan2(PUNTA.HITO.x - PUNTA.TORRE.x, PUNTA.HITO.z - PUNTA.TORRE.z) } },
+      { ...ORCHILLA.colada, x: 25.862, z: 5.624, vista: -0.647,
+        detalle: { tema: 'lajial', ...PUNTA.LAJIAL, segunda: 0.881 } },
+      { ...ORCHILLA.arucas, x: 49, z: -0.49, vista: -0.46 },
+      { ...ORCHILLA.muelle, x: 48.19, z: 13.77, vista: 2.67 },
     ],
   },
   // El Hierro, la capital: un pueblo de interior a unos 600 m, en una ladera que mira al nordeste,

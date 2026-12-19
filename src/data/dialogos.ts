@@ -1468,3 +1468,44 @@ export const HORARIO = {
   seguir: 'Seguir',
   repetir: 'Jugar otra vez',
 };
+
+export const ORCHILLA = {
+  faro: {
+    nombre: 'Faro de Orchilla',
+    texto: 'Mira la torre de abajo arriba. De cuatro lados pasa a ocho. ¿Ves las dos galerías bajo la linterna?',
+    reverso: 'El 25 de septiembre de 1933, Carmelo Heredia y Rafael Medina encendieron la luz por primera vez. Hoy se distingue por un destello cada cinco segundos.',
+  },
+  casa: {
+    nombre: 'Casa de los torreros',
+    texto: 'Carmelo contaba que llegó en el correíllo Viera y Clavijo. Esta vez el vapor vino hasta Orchilla con los muebles y el petróleo del faro.',
+  },
+  agua: {
+    nombre: 'Aljibe de Orchilla',
+    texto: 'Una de las primeras necesidades de los torreros era guardar agua. El aljibe formaba parte del proyecto, igual que la casa y la torre.',
+  },
+  piedras: {
+    nombre: 'Camino del meridiano',
+    texto: 'La pista se aparta de la torre y dobla hacia el noroeste. Busca un círculo de cielo en medio del malpaís.',
+  },
+  meridiano: {
+    nombre: 'Monumento al Meridiano Cero',
+    texto: 'El Hierro fue el origen de las longitudes en muchos mapas. Desde aquí, hacia el este, los números iban creciendo.',
+    reverso: 'Busca el faro entre los aros. La torre llegó después. Cuando se encendió, el meridiano de referencia ya pasaba por Greenwich.',
+  },
+  colada: {
+    nombre: 'Coladas de Orchilla',
+    texto: '¿Ves los pliegues como cuerdas? La lava seguía corriendo bajo una piel que se arrugaba al enfriarse. Estás ante un lajial.',
+    reverso: 'Ahora mira los bloques. En esta otra colada, la costra se rompía al avanzar. A ese terreno tan áspero lo llamamos malpaís.',
+  },
+  arucas: {
+    nombre: 'Piedra de Arucas',
+    texto: 'Una hilera de camellos subió la piedra del muelle hasta el faro. Cada sillar gris había cruzado antes el mar desde Gran Canaria.',
+  },
+  muelle: {
+    nombre: 'Embarcadero de Orchilla',
+    texto: 'Entre la piedra negra y la espuma se abre este pequeño abrigo. El camino de los suministros del faro empezaba aquí, al pie del acantilado.',
+  },
+  flecha: 'Faro',
+  cero: 'Meridiano',
+  costa: 'Muelle',
+};

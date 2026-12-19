@@ -147,6 +147,14 @@
   La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
+- **Faro de Orchilla**. Toca la torre y avanza el relato para ver la
+  linterna en marcha al anochecer. El camino del norte permite encuadrar
+  el faro en el globo del meridiano. El de levante baja hasta el muelle
+  y permite comparar dos tipos de lava desde la pista. En la simulación
+  se probaron los 72 trayectos entre la llegada y los ocho rincones,
+  72 pulsaciones en seis configuraciones y el regreso a la luz elegida.
+  La posición relativa se contrastó con mapas y panorámicas. Las consultas
+  de Catastro y elevaciones del IGN no devolvieron datos para esta maqueta.
 
 ## Navegación, costa y comprobaciones
 
@@ -207,9 +215,9 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
-- La portada deja recorrer 19 paisajes y visitar el que está a la vista.
+- La portada deja recorrer 20 paisajes y visitar el que está a la vista.
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
-  en las 19, el encuadre en siete tamaños y el descarte de respuestas
+  en las 20, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
@@ -219,6 +227,6 @@
 
 ## Prioridades
 
-- Revisar la costa de Orchilla y la llegada al faro.
+- Dar vida al primer encendido en Orchilla y al viaje de la piedra.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

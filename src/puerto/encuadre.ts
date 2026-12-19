@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import type { Panorama } from '../data/panoramas';
 import type { Plano, Rincon } from '../data/pueblos';
 
@@ -79,6 +80,24 @@ export function seguirPaseo(
     const palmeras = 1 - T.MathUtils.smoothstep(alcance, 17.6, 25.49);
     inclinacion = Math.max(inclinacion, base + (0.607 - base) * palmeras);
   }
+  const faro = plano.sitio === 'orchilla'
+    ? 1 - T.MathUtils.smoothstep(Math.hypot(centro.x - TORRE.x, centro.z - TORRE.z), 13.72, 23.5) : 0;
+  if (plano.sitio === 'orchilla') {
+    // Dejar sitio a la torre sin mirar desde dentro de la ladera
+    // al volver por la pista del muelle.
+    const cono = T.MathUtils.smoothstep(-frente, 0.19, 0.69)
+      * (1 - T.MathUtils.smoothstep(Math.abs(centro.x + alcance * lado - 25), 6.1, 21));
+    const x = centro.x + lado * alcance, z = centro.z + frente * alcance;
+    const cerca = 1 - T.MathUtils.smoothstep(Math.hypot(x - TORRE.x, z - TORRE.z), 2.09, 6.99);
+    const ladera = 1 - T.MathUtils.smoothstep(Math.hypot(x - 25, z + 27), 9, 15);
+    inclinacion = Math.max(base, 0.429 + 0.396 * cono, 0.43 + 0.571 * ladera,
+      0.43 + 0.75 * cerca * (1 - T.MathUtils.smoothstep(alcance, 25.9, 38)));
+    // Desde la punta suroeste se ve la torre completa sin apartar
+    // al viajero del centro. Al girar o echar a andar se recupera el picado.
+    const llegada = (1 - T.MathUtils.smoothstep(Math.hypot(centro.x - LLEGADA.x, centro.z - LLEGADA.z), 1.29, 8.376))
+      * T.MathUtils.smoothstep(Math.cos(angulo - MIRADA_INICIAL.angulo), 0.569, 0.961);
+    inclinacion = T.MathUtils.lerp(inclinacion, 0.184, llegada);
+  }
   const plaza = plano.sitio === 'valverde'
     ? (1 - T.MathUtils.smoothstep(Math.hypot(centro.x + 9.76, centro.z - 10.83), 1.91, 5.67))
       * T.MathUtils.smoothstep(frente * 0.77 - lado * 0.638, 0.648, 0.946)
@@ -127,7 +146,8 @@ export function seguirPaseo(
   const balcones = plano.sitio === 'tamaduste'
     ? 1.137 * T.MathUtils.smoothstep(frente, 0.18, 0.69) * T.MathUtils.smoothstep(centro.z, -3.2, 4.1)
       * (1 - T.MathUtils.smoothstep(centro.z, 9.6, 14.9)) : 0;
-  const mira = centro.y + Math.min(2.2, radio * margen) + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
+  const linterna = faro * Math.min(3.495, Math.max(0, radio * (0.105 - margen) - 0.534));
+  const mira = centro.y + linterna + Math.min(2.2, radio * margen) + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
   camara.position.set(
     centro.x + lado * radio,
     mira + radio * inclinacion,
@@ -143,6 +163,21 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'linterna' || punto.tema === 'meridiano') {
+    const torre = punto.tema === 'linterna';
+    const aumento = DISTANCIA_INICIAL / distancia;
+    const zoom = Math.min(torre ? 1 : 0.904, Math.max(0.536, camara.aspect * 1.4)) * aumento;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const giro = T.MathUtils.smoothstep(Math.cos(angulo - punto.segunda), torre ? 0.589 : 0.51, 1);
+    const radio = torre ? 27.846 - giro * 16.91 : 8.275 - 3.26 * giro;
+    const altura = torre ? 9.57 + 3.925 * giro : 2.849 - 1.76 * giro;
+    camara.position.set(x + radio * Math.sin(angulo), y + altura, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y + (torre ? 5.897 + 4.993 * giro : 1.415 + 0.853 * giro), z);
+    return;
+  }
   const escala = punto.tema === 'lagarto' ? Math.min(1.059, camara.aspect * 0.884)
     : punto.tema === 'rodadero' ? Math.min(0.858, Math.max(0.54, camara.aspect * 0.94))
     : punto.tema === 'aves' ? Math.min(0.908, camara.aspect * 0.779) : Math.min(0.742, camara.aspect * 0.765);
@@ -220,6 +255,14 @@ export function mirarDetalle(
     const radio = 4.367 - 1.146 * cerca;
     camara.position.set(x + radio * Math.sin(angulo), y + 3.16 - 1.34 * cerca, z + radio * Math.cos(angulo));
     camara.lookAt(x + 0.467 - cerca * 0.81, y - 0.324 / zoom + 0.157 * cerca, z - 0.29 + cerca * 0.537);
+    return;
+  }
+  if (punto.tema === 'lajial') {
+    // Barrido desde los pliegues hasta la colada rota contigua.
+    const bloques = T.MathUtils.smoothstep(Math.cos(angulo - punto.segunda), 0.16, 1);
+    const radio = 4.496 - 0.588 * bloques, foco = x + 3.974 * bloques;
+    camara.position.set(foco + radio * Math.sin(angulo), y + 3.694, z + radio * Math.cos(angulo));
+    camara.lookAt(foco, y - 0.286 * bloques - 0.296 / zoom, z);
     return;
   }
   if (punto.tema === 'columnas') {

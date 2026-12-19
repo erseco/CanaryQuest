@@ -2,6 +2,7 @@ import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
 import { ACCESO_MACETA, escalaDelPaseo, escaleraHotel } from './sitios/frontera-plano';
+import { MIRADA_INICIAL as ORCHILLA } from './sitios/orchilla-plano';
 import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta, trazados } from './maqueta';
@@ -108,12 +109,14 @@ export async function abrirPuerto(
   const litoral = pueblo === 'frontera';
   const guinea = pueblo === 'guinea';
   const villa = pueblo === 'valverde';
+  const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
   /** Un lugar sin casas (un faro, unas piscinas) no es un pueblo: sus textos hablan de rincones. */
   const textoLugares = barrio.casas.length ? guia.lugares : guia.rincones;
   const pintar = pueblo === 'mogan' ? horizonteMogan
     : pueblo === 'la-restinga' ? async () => (await import('./sitios/malpaisRestinga')).horizonteRestinga()
     : pueblo === 'el-tamaduste' ? async () => (await import('./sitios/tamaduste')).horizonteTamaduste()
+    : orchilla ? async () => (await import('./sitios/orchilla-costa')).horizonteOrchilla()
     : villa ? async () => (await import('./sitios/villa-horizonte')).horizonteVilla()
     : litoral || guinea ? async () => (await import('./sitios/escarpe')).horizonteGolfo() : undefined;
   const [recursos, trazar] = await Promise.all([
@@ -158,7 +161,7 @@ export async function abrirPuerto(
     noche = new T.Color(cumbre ? '#070d1f' : '#344e70');
   const cielo = new T.Color(), fondoInterior = new T.Color('#568787');
   const brumaBosque = new T.Color('#a1c9b9');
-  const cenit = new T.Color(guinea || villa ? '#4f9fd8' : pintar ? '#4993bc' : '#3f98ca');
+  const cenit = new T.Color(orchilla || guinea || villa ? '#4f9fd8' : pintar ? '#4993bc' : '#3f98ca');
   escena.background = cielo;
   escena.fog = new T.Fog(cielo, plano.bruma?.[0] ?? (grande ? 44 : 26), plano.bruma?.[1] ?? (grande ? 150 : 68));
   const ambiente = new T.HemisphereLight(cumbre ? 0xe2edff : 0xffedd4, 0x8199ae, 1.5);
@@ -217,7 +220,7 @@ export async function abrirPuerto(
     recursos.horizonte.offset.y = -1;
   }
   // En El Golfo se camina más allá del radio del cielo en los dos sentidos.
-  const fondo = litoral || guinea || villa ? new T.Group() : exterior;
+  const fondo = litoral || orchilla || guinea || villa ? new T.Group() : exterior;
   if (fondo !== exterior) exterior.add(fondo);
   fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
@@ -235,7 +238,7 @@ export async function abrirPuerto(
   }
   // Estrellas y Vía Láctea sobre el mar de nubes, delante del fondo pintado: salen con la noche.
   let estrellas: T.PointsMaterial | undefined;
-  if (cumbre) {
+  if (cumbre || orchilla) {
     const puntos: number[] = [],
       brillos: number[] = [];
     for (let i = 0; i < 1500; i++) {
@@ -251,7 +254,7 @@ export async function abrirPuerto(
     geo.setAttribute('position', new T.Float32BufferAttribute(puntos, 3));
     geo.setAttribute('color', new T.Float32BufferAttribute(brillos, 3));
     estrellas = new T.PointsMaterial({ size: 1.7, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0, depthWrite: false, fog: false });
-    exterior.add(new T.Points(geo, estrellas));
+    fondo.add(new T.Points(geo, estrellas));
   }
   const luces = (plano.sinFaroles ? [] : [-8.5, -3, pueblo === 'mogan' ? 2.03 : 3, 8.5]).map((x) => {
     const luz = new T.PointLight(0xffab52, 0, 6, 1.7);
@@ -434,8 +437,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : -0.36,
-    distancia = pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : DISTANCIA_INICIAL,
+  let angulo = orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : -0.36,
+    distancia = orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -524,6 +527,13 @@ export async function abrirPuerto(
   const centroCalle = new T.Vector3();
   let giroRincon: number | undefined;
   let detalle: Rincon['detalle'];
+  let luzAntesDelFaro: number | undefined;
+  function iluminar(noche: number) {
+    destinoLuz = noche;
+    const boton = root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!;
+    boton.textContent = noche ? '☾ ' + t.noche : '☀ ' + t.dia;
+    boton.setAttribute('aria-pressed', String(!!noche));
+  }
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
   const irAMaquinas = root.querySelector<HTMLButtonElement>('[data-accion="correo"]')!;
   let juntoAPilas: Rincon['colada'];
@@ -1240,6 +1250,10 @@ export async function abrirPuerto(
       angulo = vistaAnterior.angulo;
       distancia = vistaAnterior.distancia;
       detalle = vistaAnterior = giroRincon = undefined;
+      if (luzAntesDelFaro !== undefined) {
+        iluminar(luzAntesDelFaro);
+        luzAntesDelFaro = undefined;
+      }
       jugador.visible = !escaparate;
       sol.shadow.needsUpdate = true;
       encuadrar();
@@ -1262,6 +1276,10 @@ export async function abrirPuerto(
     if (dialogo.length) {
       dialogo.shift();
       if (detalle) {
+        if (detalle.tema === 'linterna') {
+          luzAntesDelFaro = destinoLuz;
+          iluminar(1);
+        }
         const cola = detalle.segunda;
         if (movimientoReducido.matches) angulo = cola;
         else giroRincon = angulo + Math.atan2(Math.sin(cola - angulo), Math.cos(cola - angulo));
@@ -1347,10 +1365,8 @@ export async function abrirPuerto(
           if (indiceTramo >= 0) visitar(indiceTramo);
           break;
         case 'luz': {
-          destinoLuz = 1 - destinoLuz;
-          const btn = root.querySelector<HTMLButtonElement>('[data-accion="luz"]')!;
-          btn.textContent = destinoLuz ? '☾ ' + t.noche : '☀ ' + t.dia;
-          btn.setAttribute('aria-pressed', String(!!destinoLuz));
+          luzAntesDelFaro = undefined;
+          iluminar(1 - destinoLuz);
           break;
         }
         case 'pantalla': {
@@ -1656,7 +1672,7 @@ export async function abrirPuerto(
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
-      : plano.sitio === 'tamaduste' ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
+      : plano.sitio === 'tamaduste' || orchilla ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
   function tamano() {
@@ -1819,12 +1835,12 @@ export async function abrirPuerto(
       alLlegar = undefined;
       teclas.clear();
       avisar?.('npc-hablar', { npc });
-    }, reducir, faseCaminar, jugador, detalle);
+    }, reducir, faseCaminar, jugador, detalle, luz);
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
     aguaMaterial.uniforms.azulDistante.value.copy(lineaMar.azul).multiply(oceano.color);
-    if (estrellas) estrellas.opacity = luz;
+    if (estrellas) estrellas.opacity = orchilla ? luz * 0.92 : luz;
     for (const farol of luces) farol.intensity = luz * 11;
     cristal.emissiveIntensity = 0.2 + luz * 2.2;
     ambiente.intensity = 1.42 - luz * 1.05;
@@ -1868,7 +1884,7 @@ export async function abrirPuerto(
       // El cielo se proyecta detrás del risco incluso al levantar la mirada.
       fondo.position.set(camara.position.x, 0, camara.position.z);
     }
-    if (litoral) {
+    if (litoral || orchilla) {
       fondo.position.x = centro.x;
       aguaMaterial.uniforms.centroCosta.value = centro.x;
       // Cambiar de sector con margen para que la sombra no tiemble a cada paso.

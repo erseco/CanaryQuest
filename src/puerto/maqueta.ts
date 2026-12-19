@@ -77,6 +77,7 @@ export interface Sitio {
     fasePaso: number,
     viajero: T.Group,
     detalle?: Rincon['detalle'],
+    noche?: number,
   ) => void;
   /** Posición actual de un interlocutor dinámico para colocar el bocadillo. */
   puntoHablante?: (npc: string) => T.Vector3 | undefined;
