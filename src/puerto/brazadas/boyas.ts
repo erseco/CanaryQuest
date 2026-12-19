@@ -84,7 +84,7 @@ export function cabo(grupo: T.Group) {
   hilo.instanceMatrix.setUsage(T.DynamicDrawUsage);
   hilo.frustumCulled = false;
   grupo.add(hilo);
-  return (j: Remolque, y: number) => {
+  return (j: Remolque, y: number, pecho: T.Vector3) => {
     hilo.visible = j.remolcando;
     if (!hilo.visible) return;
     const p = j.nadador,
@@ -92,8 +92,8 @@ export function cabo(grupo: T.Group) {
       e = j.piscina.escala;
     const longitud = hypot(m.x - p.x, m.z - p.z);
     const seno = Math.max(0, j.piscina.largo * e - longitud) * (0.36 - 0.32 * Math.min(1, j.tiron * 3));
-    const dx = p.x - 0.061 * e * sin(p.giro),
-      dz = p.z - 0.061 * e * cos(p.giro);
+    const dx = pecho.x - 0.061 * e * sin(p.giro),
+      dz = pecho.z - 0.061 * e * cos(p.giro);
     const bx = m.x + e * (0.235 + j.tramo * 0.038) * sin(m.giro),
       bz = m.z + e * (0.235 + j.tramo * 0.038) * cos(m.giro);
     a.set(dx, y + 0.046 * e, dz);

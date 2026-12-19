@@ -144,6 +144,8 @@
   La flecha también se puede tocar. Se probaron 24.050 puntos sobre
   la señal y 5.636 tirones a la llegada. El nadador se centra en el aro
   al recoger el cabo y el modo por turnos espera la siguiente brazada.
+  El nadador se incorpora junto al barco o al borde. En 17.988 posturas
+  de partida se comprobó la separación del casco y la orilla.
 - **La costa en diez notas**. El vapor de corcho abre una caja de música
   en el cuaderno y en la colección naval del hotel. Toca el barco, pulsa
   V en la sala o usa «Caja de música». Se puede dar cuerda con E, girar

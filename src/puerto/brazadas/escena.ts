@@ -31,11 +31,9 @@ export function escenaBrazadas({ escena, viajero, sol, corchos, animar }: Charco
   let t = 0,
     sombra = -1;
   function pintar(j: Remolque, dt: number, w: number, h: number, ventana: Ventana) {
-    const { escala: e } = j.piscina;
     const i = j.tramo;
     corchos.activa = i;
     const y = nivel(i),
-      p = j.nadador,
       b = j.barco;
     if (!j.pausado && !j.turnos) t += dt;
     const tiempo = j.turnos ? 0 : t;
@@ -45,12 +43,9 @@ export function escenaBrazadas({ escena, viajero, sol, corchos, animar }: Charco
     m.position.set(b.x, y + 0.015 * Math.sin(tiempo * 3.1), b.z);
     const cabeceo = Math.sin(tiempo * 3.287);
     m.rotation.set(0.059 * cabeceo + 0.068 * Math.min(1, j.tiron * 2), b.giro, 0.061 * Math.sin(tiempo * 2.489), 'YXZ');
-    jugador.raiz.position.set(p.x, y, p.z);
-    jugador.raiz.rotation.y = p.giro;
-    jugador.raiz.scale.setScalar(e);
-    jugador.mover(j.brazada, j.empuje, tiempo);
+    jugador.colocar(j, y, tiempo);
     marcar(j, y, tiempo, j.turnos, vista.camara);
-    atar(j, y);
+    atar(j, y, jugador.raiz.position);
     rastro(j, y, tiempo, j.turnos);
     if (j.turnos || t - sombra > 0.135) {
       sol.shadow.needsUpdate = true;

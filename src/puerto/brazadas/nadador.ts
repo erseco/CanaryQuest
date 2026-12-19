@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { ribera, type Remolque } from '../../sistemas/Remolque';
 import { tallerDePiezas } from '../piezas';
 const { sin, cos, PI } = Math;
 const { lerp } = T.MathUtils;
@@ -71,37 +72,53 @@ export function nadador() {
     n.quaternion.setFromUnitVectors(eje, direccion);
     if (fin) fin.position.copy(n.position).addScaledVector(direccion, largo);
   }
-  function mover(fase: number, ritmo: number, t: number) {
+  function colocar(j: Remolque, y: number, t: number) {
+    const { nadador: p, barco: b, brazada: fase } = j;
+    const e = j.piscina.escala;
+    const dx = p.x - b.x,
+      dz = p.z - b.z;
+    const d = Math.hypot(dx, dz) / e;
+    // En el último palmo el nadador recoge los brazos, baja los pies
+    // y saca la cabeza. El pecho cede ante la proa sin alterar la
+    // distancia del enganche ni la tensión que resuelve Remolque.
+    const pared = ribera(j.piscina.vaso, p.x, p.z).d / e;
+    const cerca = 1 - Math.min(T.MathUtils.smoothstep(d, 0.762, 1.137), T.MathUtils.smoothstep(pared, 0.463, 0.697));
+    const ceder = d > 0 ? Math.max(0, 0.739 - d) / d : 0;
+    raiz.position.set(p.x + dx * ceder, y, p.z + dz * ceder);
+    raiz.rotation.y = p.giro;
+    raiz.scale.setScalar(e);
+    const ritmo = j.empuje * (1 - cerca);
     const descanso = sin(2.46 * t);
     const lado = sin(fase);
     cabeza.position.set(
       0.007 * lado * ritmo,
-      0.151 - 0.056 * ritmo + 0.014 * descanso - 0.013 * ritmo * cos(2 * fase),
-      0.036 + 0.018 * ritmo,
+      0.151 + 0.067 * cerca - 0.056 * ritmo + 0.014 * descanso - 0.013 * ritmo * cos(2 * fase),
+      0.036 + 0.018 * ritmo - 0.027 * cerca,
     );
     cabeza.rotation.set(-0.187 + 0.438 * ritmo, 0.414 * lado * ritmo, 0.052 * descanso + 0.131 * lado * ritmo);
-    cuerpo.rotation.z = 0.256 * ritmo * lado;
+    cuerpo.rotation.set(-0.818 * cerca, 0, 0.256 * ritmo * lado);
+    cuerpo.position.y = 0.078 * cerca;
     for (const { s, brazo, antebrazo, muslo, pierna } of extremidades) {
       const f = fase + (s > 0 ? PI : 0);
       const pala = f - 0.416;
       orientar(
         brazo,
-        s * lerp(0.841, 0.629 - 0.276 * cos(f), ritmo),
-        lerp(-0.34 + 0.174 * descanso, -sin(f), ritmo),
-        lerp(-0.227, 0.936 * cos(f), ritmo),
+        s * lerp(0.841 - 0.547 * cerca, 0.629 - 0.276 * cos(f), ritmo),
+        lerp(-0.34 + 0.174 * descanso - 0.391 * cerca, -sin(f), ritmo),
+        lerp(-0.227 - 0.334 * cerca, 0.936 * cos(f), ritmo),
         antebrazo,
         0.137,
       );
       orientar(
         antebrazo,
-        s * lerp(0.627, 0.228 + 0.28 * sin(pala), ritmo),
-        lerp(-0.115, -sin(pala) - 0.387, ritmo),
-        lerp(0.814 + 0.28 * descanso, cos(pala), ritmo),
+        s * lerp(0.627 - 0.562 * cerca, 0.228 + 0.28 * sin(pala), ritmo),
+        lerp(-0.115 - 0.757 * cerca, -sin(pala) - 0.387, ritmo),
+        lerp(0.814 + 0.28 * descanso - 1.354 * cerca, cos(pala), ritmo),
       );
       const batir = 2 * fase + (s * PI) / 2;
       orientar(muslo, s * 0.061, lerp(-0.835, -0.03 + 0.43 * sin(batir), ritmo), lerp(-0.431, -1, ritmo), pierna, 0.106);
       orientar(pierna, s * 0.101, lerp(-0.803, 0.271 + 0.458 * sin(batir - 0.846), ritmo), lerp(-0.602, -1, ritmo));
     }
   }
-  return { raiz, mover };
+  return { raiz, cabeza, colocar };
 }

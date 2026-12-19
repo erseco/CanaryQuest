@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Group, Vector3, Scene, DirectionalLight } from 'three';
+import { Group, Vector3, Scene, DirectionalLight, Mesh } from 'three';
 import { CHARCOS } from '../src/data/charcos';
 import { PISCINAS, Remolque, TOTAL_AMARRES } from '../src/sistemas/Remolque';
 import { boyas } from '../src/puerto/brazadas/boyas';
 import { camaraCharcos } from '../src/puerto/brazadas/camara';
 import { escenaBrazadas } from '../src/puerto/brazadas/escena';
-import { flotaDeCorcho, nivel } from '../src/puerto/brazadas/flota';
+import { nadador } from '../src/puerto/brazadas/nadador';
+import { barquito, flotaDeCorcho, nivel } from '../src/puerto/brazadas/flota';
 import { desmontarPiezas } from '../src/puerto/piezas';
 
 describe('Brazadas en la maqueta del Golfo', () => {
@@ -72,6 +73,36 @@ describe('Brazadas en la maqueta del Golfo', () => {
         expect(proyectar(x + u, z + v)[1]).toBeGreaterThan(proyectar(x, z)[1]);
       }
     }
+  });
+  it('tras girar hacia el correíllo, las gafas y la cabeza quedan fuera del casco', () => {
+    const j = new Remolque(8, true);
+    j.paso(0, 1);
+    j.paso(-1, 0);
+    const modelo = nadador(), casco = barquito(j.tramo);
+    const e = j.piscina.escala, { x, z } = j.barco;
+    const quieto = JSON.stringify(j);
+    const p = new Vector3();
+    const vertices = casco.geometry.attributes.position;
+    let radio = 0, margen = Infinity;
+    for (let i = 0; i < vertices.count; i++)
+      radio = Math.max(radio, p.fromBufferAttribute(vertices, i).length());
+    for (const t of [0, 0.63, 1.84]) {
+      modelo.colocar(j, 0, t);
+      modelo.raiz.updateMatrixWorld(true);
+      modelo.cabeza.traverse(o => {
+        if (!(o instanceof Mesh)) return;
+        const puntos = o.geometry.attributes.position;
+        for (let i = 0; i < puntos.count; i++) {
+          p.fromBufferAttribute(puntos, i).applyMatrix4(o.matrixWorld);
+          margen = Math.min(margen, Math.hypot(p.x - x, p.z - z) / e - radio);
+        }
+      });
+    }
+    expect(Number.isFinite(margen)).toBe(true);
+    expect(margen).toBeGreaterThan(0.02);
+    expect(JSON.stringify(j)).toBe(quieto);
+    desmontarPiezas(casco);
+    desmontarPiezas(modelo.raiz);
   });
   it('permite volver desde cada charco y reutiliza los cascos del paseo', () => {
     const exterior = new Group(),
