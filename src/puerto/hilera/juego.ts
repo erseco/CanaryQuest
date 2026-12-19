@@ -85,7 +85,7 @@ export function abrirHilera(
   function sincronizar() {
     const { tramo, fin, pausado, tranquilo, marcha, retenido, equilibrado } = j;
     if ((!marcha || tranquilo) && (apagar || espera)) silenciar();
-    const recorrido = Math.round(j.d / RECORRIDO * 100);
+    const recorrido = fin ? 100 : Math.min(99, Math.round(j.d / RECORRIDO * 100));
     if (medidor.value !== recorrido) medidor.value = recorrido;
     const meta = Math.round(j.centro * 100);
     const mando = Math.round(j.mando * 100);

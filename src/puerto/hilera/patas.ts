@@ -1,11 +1,11 @@
 import * as T from 'three';
 import type { sombrasDePaso } from './sombras';
-import { pisada, type porte } from './paso';
+import { pisada, type PistaDePaso, type porte } from './paso';
 
 /** Apoyo en coordenadas del suelo y dos tramos de longitud constante.
  * El carpo se pliega hacia delante y el corvejón hacia atrás. La parte
  * alta se desplaza con la escápula para alcanzar la huella al girar. */
-export function patas(grupo: T.Group, capa: string, claro: string) {
+export function patas(grupo: T.Group, capa: string, claro: string, pista?: PistaDePaso) {
   const pelo = new T.MeshStandardMaterial({ roughness: 0.94 });
   const miembros = new T.InstancedMesh(new T.SphereGeometry(0.5, 10, 7), pelo, 44);
   const canas = new T.InstancedMesh(new T.CylinderGeometry(0.52, 0.387, 1, 10), pelo, 8);
@@ -50,7 +50,7 @@ export function patas(grupo: T.Group, capa: string, claro: string) {
     i = k = 0;
     torso.updateMatrix();
     for (const lado of [-1, 1]) for (const delante of [true, false]) {
-      const paso = pisada(d, fase, lado, delante);
+      const paso = pisada(d, fase, lado, delante, pista);
       const tam = 1 - 4.5 * paso.vuelo;
       sombra?.(paso.x, paso.z, -Math.atan2(paso.dz, paso.dx), 0.531 * tam, 0.411 * tam);
       const dx = paso.x - pose.x, dz = paso.z - pose.z;

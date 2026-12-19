@@ -1584,5 +1584,17 @@ export const CANTERIA = {
   menos: '←', mas: '→', paso: 'Un paso', ayuda: 'Ayuda', pausa: 'Pausa',
   calma: 'Sin prisa', seguir: 'Continuar', salir: 'Salir', faro: 'Ver el faro',
   repetir: 'Repetir', recuerdo: 'Camello de madera', inicio: 'Dos tallas de madera · Orchilla',
-  senda: 'Camino hasta el faro', mirar: 'Ver caminar', quieto: 'Detener', avanzar: 'Cambiar de postura',
+  senda: 'Camino hasta el faro', mirar: 'Ver caminar', quieto: 'Detener', avanzar: 'Paso',
+  jugarTalla: 'Ver caminar al camello de madera',
+  manivela: 'Gira la manivela o pulsa «Paso» para ver qué patas levanta.',
+  rodar: 'Arrastra a los lados para girar la talla. Gira la rueda para mover las patas.',
+  desliza: '← → gira la talla. E da un paso. Espacio arranca o detiene la cinta.',
+  vistaMas: 'Ver desde la derecha', vistaMenos: 'Ver desde la izquierda',
+  caminar: 'Caminar', volver: 'Mochila', talla: 'Taller de Orchilla',
+  reposo: 'Las cuatro patas tocan la cinta.',
+  pata: (derecha: boolean, ambas: boolean, delantera: boolean) => {
+    const lado = derecha ? 'derecha' : 'izquierda';
+    return ambas ? `Se alzan las dos patas ${lado}s.`
+      : `En el aire, la pata ${delantera ? 'delantera' : 'trasera'} ${lado}.`;
+  },
 };

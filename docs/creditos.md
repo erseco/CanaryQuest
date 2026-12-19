@@ -1309,3 +1309,6 @@ su [morfología](https://www.mapa.gob.es/es/ganaderia/temas/zootecnia/razas-gana
 el [paso](https://zslpublications.onlinelibrary.wiley.com/doi/10.1111/j.1469-7998.1974.tb03144.x),
 los [apoyos](https://pmc.ncbi.nlm.nih.gov/articles/PMC7051995/) y los
 travesaños de la [silla](https://hdiecan.org/wp-content/uploads/tainacan-items/5/8551/MAFFIOTE-1993-Glosario-de-canarismos.pdf#page=142).
+
+La peana de madera, los volantes de latón y la cinta de 48 listones
+del camello de la mochila son un juguete mecánico original (GPL-3.0).

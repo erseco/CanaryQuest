@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { tallerDePiezas } from '../piezas';
 import { patas } from './patas';
-import { porte } from './paso';
+import { type PistaDePaso, porte } from './paso';
 import type { sombrasDePaso } from './sombras';
 import { silla } from './silla';
 
@@ -120,7 +120,7 @@ function tronco(t: Taller, capa: string, claro: string) {
 
 /** Dos tallas con distinto pelaje, pañete y compás. El eje +x mira a la
  * cabeza, el +z apunta al costado derecho. d mide la marcha individual. */
-export function camello(primero: boolean, sombra?: ReturnType<typeof sombrasDePaso>) {
+export function camello(primero: boolean, sombra?: ReturnType<typeof sombrasDePaso>, pista?: PistaDePaso) {
   const raiz = new T.Group(), taller = tallerDePiezas();
   const capa = primero ? '#cf8342' : '#995338', claro = primero ? '#f2be75' : '#df955c';
   const bies = primero ? '#187c81' : '#be4134', fase = primero ? 0.197 : 0.491;
@@ -128,7 +128,7 @@ export function camello(primero: boolean, sombra?: ReturnType<typeof sombrasDePa
   const pescuezo = cuello(taller, capa, claro);
   const { testuz, ojos, orejas, belfo } = cabeza(taller, capa, claro, bies, primero);
   const { carga, corredera } = silla(taller, bies);
-  const apoyar = patas(raiz, capa, claro);
+  const apoyar = patas(raiz, capa, claro, pista);
   raiz.add(cuerpo);
   cuerpo.add(pescuezo, carga);
   pescuezo.position.set(0.574, 0.012, 0);
@@ -136,7 +136,7 @@ export function camello(primero: boolean, sombra?: ReturnType<typeof sombrasDePa
   testuz.position.set(0.503, 0.625, 0);
   const pausa = primero ? 4.132 : 3.047;
   function mover(d: number, t: number, volcar: number, peso: number, quieto = false) {
-    const p = porte(d, fase), a = p.a;
+    const p = porte(d, fase, pista), a = p.a;
     const aliento = quieto ? 0 : sin(t * 2.67 + 7 * fase);
     raiz.position.set(p.x, p.y, p.z);
     raiz.rotation.y = -Math.atan2(p.dz, p.dx);
@@ -156,5 +156,5 @@ export function camello(primero: boolean, sombra?: ReturnType<typeof sombrasDePa
     orejas.forEach((o, i) => { o.rotation.x = quieto ? 0 : 0.49 * Math.max(0, cos(4.23 * t + i + fase)) ** 9; });
     return p;
   }
-  return { raiz, mover, cabeza: testuz, carga };
+  return { raiz, mover, cabeza: testuz, carga, fase };
 }

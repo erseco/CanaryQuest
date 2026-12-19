@@ -174,6 +174,11 @@
   el encuadre en cinco tamaños, el sonido al equilibrar la carga y la
   liberación de los recursos de las figuras tras veinte recorridos.
 
+- **Camello de madera**. En la mochila, abre «Ver caminar». Desliza
+  para girar la talla, mueve la rueda o pulsa «Paso» para ver los apoyos
+  de las patas. Se simularon los dos sentidos de giro en seis formatos,
+  el regreso al mismo objeto en la mochila y veinte aperturas y cierres.
+
 ## Navegación, costa y comprobaciones
 
 - En el mapa, tocar un nombre o su marca traza una ruta de puntos por tierra.
@@ -253,6 +258,7 @@
 
 ## Prioridades
 
-- Hacer que la talla camine en la mochila. Recorrer y documentar El Pinar.
+- Ajustar los apoyos del viajero y separar la hilera de los postes
+  del sombrajo. Recorrer y documentar El Pinar.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

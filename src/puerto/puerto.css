@@ -401,6 +401,18 @@
   margin-block: 0.75rem 0.25rem;
 }
 
+.cuaderno li .ver-talla {
+  display: block;
+  margin-block: .4rem;
+  padding: .5rem 1rem;
+  min-height: 44px;
+  color: #fff3da;
+  font: inherit;
+  background: #136360;
+  border-radius: 2rem;
+  border: 2px solid #ffc571;
+  cursor: pointer;
+}
 .cuaderno li {
   margin-block: 0.32rem;
 }

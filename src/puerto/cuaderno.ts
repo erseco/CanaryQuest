@@ -1,8 +1,9 @@
-import { CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { estampa } from './tubo/lamina';
+import { CAMELLO } from '../sistemas/Hilera';
 import { FAROL } from '../sistemas/Linterna';
 import { RELOJ } from '../sistemas/Reloj';
 import { LAMINA } from '../sistemas/TuboGuinea';
@@ -14,7 +15,8 @@ export function nombreObjeto(id: string) {
     ?? id.replaceAll('-', ' ');
 }
 
-export function crearCuaderno(partida: Partida, reintentar: () => void) {
+export function crearCuaderno(partida: Partida, reintentar: () => void,
+  verTalla?: (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -36,6 +38,7 @@ export function crearCuaderno(partida: Partida, reintentar: () => void) {
       ul.append(li);
     }
     contenido.append(ul);
+    return ul;
   }
 
   return {
@@ -73,11 +76,23 @@ export function crearCuaderno(partida: Partida, reintentar: () => void) {
             if (dialogo.open && figura.isConnected) deBolsillo(dialogo, figura);
           }).catch(() => figura.remove()); // El texto del recuerdo sigue en la lista sin conexión.
         }
-        if (partida.inventario.length) lista(partida.inventario.map(id => {
-          const nota = CUADERNO.recuerdos[id];
-          return nota ? `${nombreObjeto(id)} · ${nota}` : nombreObjeto(id);
-        }));
-        else {
+        if (partida.inventario.length) {
+          const objetos = lista(partida.inventario.map(id => {
+            const nota = CUADERNO.recuerdos[id];
+            return nota ? `${nombreObjeto(id)} · ${nota}` : nombreObjeto(id);
+          }));
+          const fila = objetos?.children[partida.inventario.indexOf(CAMELLO)];
+          if (fila && verTalla) {
+            const boton = document.createElement('button');
+            boton.className = 'ver-talla';
+            boton.textContent = CANTERIA.mirar;
+            boton.setAttribute('aria-label', CANTERIA.jugarTalla);
+            boton.onclick = () => {
+              if (dialogo.open && boton.isConnected) verTalla(dialogo, boton);
+            };
+            fila.append(boton);
+          }
+        } else {
           const p = document.createElement('p');
           p.textContent = CUADERNO.vacio;
           contenido.append(p);
