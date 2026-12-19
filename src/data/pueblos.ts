@@ -7,7 +7,7 @@ import * as PUNTA from '../puerto/sitios/orchilla-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'puentes' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3143,20 +3143,28 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-12, -10, -7, 1] }, // calle de poniente, ante la portada y la torre
         { r: [-7, -10, 9, -7] }, // calle tras la iglesia
         { r: [9, -10, 12, 19] }, // calle del barranco
-        { r: [12, 4, 22, 6.5] }, // puente sobre el barranco
+        { r: [12, 4.316, 22, 6.184] }, // puente sobre el barranco
         { r: [22, -1, 28, 12] }, // explanada del Museo Arqueológico
         { r: [9, -40, 12, -10], y: 1.6, y2: 0 }, // camino del convento, valle arriba
         { r: [-11, -50, 12, -40], y: 1.6 }, // explanada del convento
         { r: [-1, -57, 9, -50], y: 1.6 }, // nave sin techo del convento
+        { r: [22, 11.6, 25.3, 16.4] }, // senda de la orilla oriental
+        { r: [12, 13.953, 15, 15.647], y: 0, y2: 0.248, eje: 'x' },
+        { r: [15, 13.953, 19, 15.647], y: 0.248 },
+        { r: [19, 13.953, 22, 15.647], y: 0.248, y2: 0, eje: 'x' }, // puente de madera
       ],
       vallas: [
-        [-6.7, -8, -3.7, -5], // torre de Santa María, junto a la portada
+        [-6.96, -8.294, -3.432, -4.705], // torre de Santa María, junto a la portada
         [-1.4, -50.3, 3.2, -49.7], // muro sur del convento, a los lados de la puerta
         [4.8, -50.3, 9.4, -49.7],
-        [-5.6, 4.4, -4.4, 5.6], // laureles de la plaza
-        [2.4, 4.4, 3.6, 5.6],
-        [-1.6, 8.4, -0.4, 9.6], // cruz de la plaza
-        [22, -1, 23.55, 0.1], [26.45, -1, 28, 0.1], // porche de la quesería
+        [-5.819, 4.181, -4.181, 5.819], // laureles de la plaza
+        [2.181, 4.181, 3.819, 5.819],
+        [-1.82, 8.18, -0.18, 9.82], // cruz de la plaza
+        [21.716, -1.17, 28.19, -0.44], // umbral de Rosa
+        [21.716, -1, 24.281, 0.347], [25.719, -1, 28, 0.347], // madera y jardineras de la quesería
+        [-9.033, 1.09, -6.967, 2.11], [4.967, 1.09, 7.033, 2.11], [-11.113, 6.971, -10.087, 9.029], // bancos
+        [-12.43, 2.14, -11.507, 4.043], [-12.43, 7.48, -11.507, 9.685], // tinajas
+        [-0.008, -7.338, 5.025, -6.9], [8.9, -4.641, 9.376, -0.02], // sacristía y capilla
       ],
     },
     salidas: {},
@@ -3196,13 +3204,12 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'Casa de piedra con balcón de madera, frente a la iglesia. Hoy es restaurante y sala de artesanía.',
         vista: 1.3,
       },
-      {
-        nombre: 'Barranco de Betancuria',
-        x: 17,
-        z: 5.25,
-        texto: 'Palmeras y tarajales siguen el cauce, seco casi todo el año. Baja hacia la Vega de Río Palmas.',
-        vista: 0.2,
-      },
+      { ...BETANCURIA.barranco, x: 17, z: 5.25, vista: -0.17,
+        detalle: { tema: 'puentes', x: 17, y: -0.93, z: 6.74, segunda: 1.22 } },
+      { ...BETANCURIA.madera, x: 17.39, z: 14.8, vista: 0.944,
+        detalle: { tema: 'puentes', x: 17, y: 0.463, z: 14.8, segunda: -0.41 } },
+      { ...BETANCURIA.almena, x: 22.911, z: 10.02, vista: -1.03,
+        detalle: { tema: 'puentes', x: 13.114, y: -0.7, z: 10.174, segunda: 0.696 } },
       {
         nombre: 'Museo Arqueológico',
         x: 26,

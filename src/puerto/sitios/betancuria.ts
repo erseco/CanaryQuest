@@ -4,6 +4,8 @@ import { PUEBLOS } from '../../data/pueblos';
 import { alturaPaseo } from '../paseo';
 import type { Sitio, Taller } from '../maqueta';
 import { losa } from './terreno';
+import { pasosDelBarranco } from './puentes-betancuria';
+import { palmeraDelValle } from './palmeral';
 
 /** Hacia dónde mira una fachada; el norte es −z. */
 type Frente = 'n' | 's' | 'e' | 'o';
@@ -38,7 +40,7 @@ interface Vivienda {
  * occidental, trazada sobre la ortofoto PNOA y comprimida a escala de maqueta, con el norte hacia −z.
  * En el centro, la iglesia de Santa María: nave encalada con esquinas de cantería, torre al noroeste
  * junto a la portada de poniente y portada lateral sobre la plaza, que queda al sur. Al este corre el
- * barranco, encajado entre muros de piedra, con palmeras y tarajales; un puente lo cruza hacia el
+ * barranco, encajado entre muros de piedra, con palmeras y tarajales. Dos puentes dan acceso al
  * Museo Arqueológico. Valle arriba, al norte, las ruinas sin techo del convento de San Buenaventura
  * y la ermita de San Diego. Alrededor, lomas peladas pardas y ocres.
  * Las calles pisables están en `PUEBLOS.betancuria.plano.suelos`; si se mueve una, hay que mover
@@ -252,10 +254,10 @@ export function trazarBetancuria(t: Taller): Sitio {
       a += w + 0.04;
     }
   }
-  hilera('e', -12.4, -10.4, 1.4); // calle de poniente, frente a la portada
-  hilera('s', -10.4, -7, 8.6); // tras la iglesia, al norte
-  hilera('o', 28.4, -1.4, 0.9, 3.4); // junto al museo
-  hilera('o', 28.4, 9.2, 12.4, 3.4);
+  hilera('e', -12.564, -10.4, 1.4); // calle de poniente, frente a la portada
+  hilera('s', -11.12, -7, 8.6); // tras la iglesia, al norte
+  hilera('o', 28.565, -1.4, 0.9, 3.4); // junto al museo
+  hilera('o', 28.565, 9.2, 12.4, 3.4);
   // Taller ficticio de Rosa, en el lado norte de la explanada del museo.
   // El sol de ocho rayos de la pinta se repite sobre la puerta del porche.
   const taller = PUEBLOS.betancuria.casas[0];
@@ -296,10 +298,28 @@ export function trazarBetancuria(t: Taller): Sitio {
 
   // --- Firme: losas en la plaza; piedra en las calles y el camino; tierra en la explanada del convento ---
   superficie(caja, losas, -1.5, -0.09, 5.5, 21, 0.18, 9, 2.6);
+  const empedrado: T.BufferGeometry[] = [];
   suelos.forEach((s, i) => {
-    if (i === 0 || i === 4) return; // la plaza va enlosada y el puente lleva su propio firme
-    losa(t, s, i >= 6 ? '#a58f72' : '#8f8577', 0.02);
+    if (i === 0 || (s.r[0] >= 12 && s.r[2] <= 22)) return; // los puentes llevan su propio firme
+    if (i === 6 || i === 7 || i === 8) losa(t, s, '#a58f72', 0.02);
+    else {
+      const [izquierda, inicio, fin, sur] = s.r;
+      const z0 = i === 9 ? suelos[5].r[3] : inicio; // no pintar dos veces la unión con el museo
+      // Margen en los bordes exteriores, también con un pie en la unión de las losas.
+      const x0 = izquierda === 22 ? izquierda - 0.013 : izquierda;
+      const x1 = fin >= 12 ? fin + 0.013 : fin;
+      const z1 = i === 9 || i === 3 ? sur + 0.013 : sur;
+      bloque(empedrado, (x0 + x1) / 2, -0.07, (z0 + z1) / 2, x1 - x0, 0.14, z1 - z0);
+    }
   });
+  cocer(empedrado, tenido(adoquin, '#a59f92'), 2.85);
+  // Lajas enteras a ambos lados de la calzada. Los dos puentes interrumpen la hilera.
+  for (const [x, desde, hasta] of [[11.86, -10, 3.78], [11.86, 6.72, 13.03], [11.86, 16.56, 19], [22.14, 0.5, 3.78],
+    [22.14, 6.72, 13.03], [25.16, 12, 16.4], [27.86, 0.5, 12], [9.13, 10, 19]]) {
+    const n = Math.round((hasta - desde) / 0.655), d = (hasta - desde) / n;
+    for (let k = 0; k < n; k++) pieza(caja, ['#ae927c', '#d2b798', '#bf9e7e'][k % 3],
+      x, -0.017, desde + (k + 0.5) * d, 0.277, 0.067, d - 0.019);
+  }
   // Laureles de Indias en la plaza, con su alcorque encalado, y la cruz de piedra.
   for (const x of [-5, 3]) {
     pieza(caja, blanco, x, 0.2, 5, 1.1, 0.4, 1.1);
@@ -310,8 +330,8 @@ export function trazarBetancuria(t: Taller): Sitio {
     }
   }
   // Pretil encalado al sur de la plaza, que se asoma a las huertas de palmeras valle abajo.
-  pieza(caja, blanco, -1.7, 0.35, 10.3, 20.6, 0.7, 0.3);
-  pieza(caja, canteria, -1.7, 0.74, 10.3, 20.8, 0.08, 0.4);
+  pieza(caja, blanco, -1.7, 0.35, 10.541, 20.6, 0.7, 0.3);
+  pieza(caja, canteria, -1.7, 0.74, 10.541, 20.8, 0.08, 0.4);
   ocupado.push([-12.4, 10, 9, 15]);
   pieza(caja, canteria, -1, 0.25, 9, 1.1, 0.5, 1.1);
   pieza(caja, canteria, -1, 0.6, 9, 0.7, 0.3, 0.7);
@@ -430,10 +450,10 @@ export function trazarBetancuria(t: Taller): Sitio {
   ocupado.push([nx0 - 0.3, -7.9, 9.1, nz1 + 0.6]);
 
   // --- Casa Santa María: piedra vista, balcón de madera y macetas, frente a la iglesia ---
-  const santa = vivienda({ x: -14.4, z: 5.9, w: 7.6, d: 4, h: 5, base: 0, frente: 'e', tinte: '#5b3a24', piedra: true, balcon: true });
+  const santa = vivienda({ x: -14.524, z: 5.9, w: 7.6, d: 4, h: 5, base: 0, frente: 'e', tinte: '#5b3a24', piedra: true, balcon: true });
   balcon(santa, -2.6, 2.8, 1.4, '#5b3a24');
   for (const u of [-3.2, -2.2, 2.4, 3.2]) {
-    const [x, z] = santa.donde(u, 0.3);
+    const [x, z] = santa.donde(u, 0.41);
     pieza(poste, '#9b5b3a', x, 0.22, z, 0.42, 0.44, 0.42);
     pieza(esfera, u > 0 ? '#5d7f3f' : '#c2485c', x, 0.62, z, 0.36, 0.3, 0.36);
   }
@@ -457,19 +477,7 @@ export function trazarBetancuria(t: Taller): Sitio {
     if (azar() < 0.55) palmeras.push([CAUCE[0] + 1 + azar() * 7.4, y, z + azar() * 2, 4 + azar() * 3]);
     if (azar() < 0.6) tarajales.push([CAUCE[0] + 1 + azar() * 7.4, y, z + azar() * 2]);
   }
-  // El puente: losa sobre un ojo de medio punto, pretiles encalados.
-  const yb = lecho(5.25);
-  bloque(piedra, (CAUCE[0] + CAUCE[1]) / 2, (yb - 0.1) / 2, 5.25, CAUCE[1] - CAUCE[0], -yb + 0.1, 2.9);
-  for (const z of [3.78, 6.72]) {
-    pieza(poste, '#2c2620', 17, yb, z, 4.2, 0.05, 4.2, Math.PI / 2);
-    pieza(arco, canteria, 17, yb, z, 2.1, 2.1, 0.6);
-  }
-  pieza(caja, '#9a8f80', 17, -0.06, 5.25, CAUCE[1] - CAUCE[0] + 0.4, 0.12, 2.5);
-  for (const z of [3.85, 6.65]) {
-    pieza(caja, blanco, 17, 0.32, z, CAUCE[1] - CAUCE[0] + 0.2, 0.64, 0.24);
-    pieza(caja, canteria, 17, 0.67, z, CAUCE[1] - CAUCE[0] + 0.3, 0.08, 0.32);
-  }
-  ocupado.push([12, 3.4, 22, 7.1]);
+  const pasos = pasosDelBarranco(t, lecho(5.25));
 
   // --- Valle arriba: ruinas del convento de San Buenaventura y ermita de San Diego ---
   const yc = 1.6;
@@ -515,7 +523,7 @@ export function trazarBetancuria(t: Taller): Sitio {
     const x = -0.4 + azar() * 9,
       z = -57 + azar() * 6.5;
     if (Math.abs(x - 4) < 1.6 && z > -54) continue;
-    pieza(esfera, i % 2 ? '#8f7a60' : '#a08a6c', x, yc + 0.12, z, 0.3 + azar() * 0.3, 0.2, 0.3 + azar() * 0.25, 0, azar() * 3);
+    pieza(esfera, i % 2 ? '#8f7a60' : '#a08a6c', x, yc + 0.017, z, 0.3 + azar() * 0.3, 0.087, 0.3 + azar() * 0.25, 0, azar() * 3);
   }
   ocupado.push([-2, -58, 14, -49.4]);
   // Ermita de San Diego: blanca, de teja, con espadaña y portada de cantería mirando al convento.
@@ -540,7 +548,7 @@ export function trazarBetancuria(t: Taller): Sitio {
   ermita.pieza(canteria, 0, 6.5, -0.15, 0.6, 0.12, 0.34);
   ocupado.push([ex - 2.8, ez - 2.3, ex + 2.8, ez + 2.3]);
   // Pared de piedra seca a lo largo del camino del convento, del lado de las huertas.
-  for (let z = -39; z < -11; z += 1.6) pieza(caja, '#968167', 8.6, calle(9.2, z) + 0.3, z + 0.8, 0.5, 0.75, 1.62);
+  for (let z = -39.38; z < -11; z += 1.6) pieza(caja, '#968167', 8.442, calle(9.2, z) + 0.3, z + 0.8, 0.5, 0.75, 1.62);
 
   // --- Terreno: el valle llano en el fondo y lomas peladas que suben a los lados ---
   const ladera = (x: number, z: number) => {
@@ -548,12 +556,12 @@ export function trazarBetancuria(t: Taller): Sitio {
       este = Math.max(0, x - 36),
       norte = Math.max(0, -z - 78),
       sur = Math.max(0, z - 42);
-    const subida = oeste * 0.5 + oeste * oeste * 0.011 + este * 0.55 + este * este * 0.012 + norte * 0.4 + sur * 0.35;
+    const subida = oeste * 0.423 + oeste * oeste * 0.00195 + este * 0.451 + este * este * 0.0021 + norte * 0.38 + sur * 0.32;
     // Lomos y barranquillos que bajan por las laderas.
-    const surcos = (Math.sin(x * 0.21 + z * 0.09) * Math.sin(z * 0.17 - x * 0.06) + 0.5 * Math.sin(x * 0.07 - z * 0.13)) * (0.3 + subida * 0.12);
+    const surcos = (Math.sin(x * 0.21 + z * 0.09) * Math.sin(z * 0.17 - x * 0.06) + 0.5 * Math.sin(x * 0.07 - z * 0.13)) * (0.3 + subida * 0.084);
     return -Math.min(0, z) * 0.035 + subida + surcos + 0.25 * Math.sin(x * 0.33 + z * 0.27);
   };
-  const tramos = suelos.filter((_, i) => i !== 4).map((s) => s.r);
+  const tramos = suelos.filter(s => s.r[0] < 12 || s.r[2] > 22).map(s => s.r);
   const altura = (x: number, z: number): number => {
     if (x > CAUCE[0] && x < CAUCE[1]) return lecho(z);
     let cerca = Infinity,
@@ -625,11 +633,14 @@ export function trazarBetancuria(t: Taller): Sitio {
   }
   // Muros del cauce, de mampostería, desde el lecho hasta el borde de cada orilla.
   for (let z = -66; z < 62; z += 2) {
-    if (z > 2.6 && z < 7.6) continue; // el puente
+    const vano = z === 12 || z === 14;
+    if (z === 4 || z === 6) continue;
     for (const x of CAUCE) {
       const fondo = lecho(z + 1) - 0.3,
-        borde = altura(x + (x < 17 ? -0.6 : 0.6), z + 1) + 0.25;
-      bloque(piedra, x, (fondo + borde) / 2, z + 1, 0.6, borde - fondo, 2.02);
+        borde = vano ? -0.269 : altura(x + (x < 17 ? -0.6 : 0.6), z + 1) + 0.25;
+      const muro = x + (x < 17 ? 0.302 : -0.302);
+      bloque(piedra, muro, (fondo + borde) / 2, z + 1, 0.6, borde - fondo, 2.02);
+      bloque(piedra, x, (fondo - 0.14) / 2, z + 1, 0.642, -0.14 - fondo, 2.02);
     }
   }
   // Grava y cantos rodados en el lecho.
@@ -640,27 +651,8 @@ export function trazarBetancuria(t: Taller): Sitio {
   }
 
   // --- Plantas: palmeras canarias, tarajales, tuneras y aulagas ---
-  const hoja = (() => {
-    const a = new T.BoxGeometry(0.5, 0.04, 1.2).rotateX(-0.31).translate(0, 0.17, 0.55),
-      b = new T.BoxGeometry(0.36, 0.04, 1.3).rotateX(0.66).translate(0, -0.1, 1.62);
-    const g = mergeGeometries([a, b]);
-    a.dispose();
-    b.dispose();
-    return g;
-  })();
   function palmera(x: number, y: number, z: number, h: number) {
-    const ladeo = (azar() - 0.5) * 0.24,
-      giro = azar() * 6;
-    for (let j = 0; j < 8; j++)
-      pieza(poste, j % 2 ? '#8f7150' : '#7d6146', x + ladeo * h * (j / 8) ** 2, y + (h * (j + 0.5)) / 8, z, 0.44 - j * 0.02, h / 8 + 0.03, 0.46 - j * 0.02);
-    const cx = x + ladeo * h,
-      cy = y + h;
-    pieza(esfera, '#7a6a3a', cx, cy, z, 0.46, 0.38, 0.46);
-    for (let k = 0; k < 13; k++) {
-      const a = giro + (k * Math.PI * 2) / 13,
-        s = 0.95 + (k % 3) * 0.12;
-      pieza(hoja, k % 2 ? '#4d7a3c' : '#5f8a45', cx, cy + 0.1, z, s, s, s, 0, a, 0);
-    }
+    palmeraDelValle(t, x, y, z, h);
   }
   function tarajal(x: number, y: number, z: number) {
     const h = 1.6 + azar() * 1.2,
@@ -676,8 +668,14 @@ export function trazarBetancuria(t: Taller): Sitio {
     for (let k = 0; k < 6; k++)
       pieza(esfera, '#6f8a4a', x + (azar() - 0.5) * 0.9, y + 0.35 + k * 0.26, z + (azar() - 0.5) * 0.5, 0.36, 0.42, 0.1, 0, azar() * 3);
   };
-  for (const [x, y, z, h] of palmeras) palmera(x, y, z, h);
-  for (const [x, y, z] of tarajales) tarajal(x, y, z);
+  // El hueco entre los tableros deja ver el arco desde el puente sur.
+  const bordePasarela = (z: number) => z > 7 && z < 19;
+  for (const [x, y, z, h] of palmeras) palmera(x, y, bordePasarela(z) ? z + 12 : z, h);
+  for (const [x, y, z] of tarajales) tarajal(T.MathUtils.clamp(x, 14.128, 19.648), y, bordePasarela(z) ? z + 10 : z);
+  for (const [x,z] of [[13.91,8.096],[20.283,10.264],[14.351,11.603],[18.742,17.716]]) {
+    pieza(esfera,'#637c55',x,lecho(z)+0.311,z,0.758,0.616,0.757);
+    pieza(esfera,'#8e9b69',x+0.527,lecho(z)+0.36,z,0.561,0.678,0.523);
+  }
   // Palmeras de la plaza, de las huertas y de las orillas, como las que se ven en la ortofoto.
   for (const [x, z, h] of [
     [8.2, 0.5, 6.4],
@@ -724,11 +722,13 @@ export function trazarBetancuria(t: Taller): Sitio {
   cocer(muros, encalado, 2.6);
   cocer(piedra, mamposteria, 1.6);
   cocer(tejados, teja, 1.85);
-  for (const g of [arco, ojo, hoja]) g.dispose();
+  for (const g of [arco, ojo]) g.dispose();
 
   // Un pueblo de interior no tiene barcos: los de la maqueta quedan fondeados lejos de la vista.
   return {
     fachadas: [muro],
+    hitos: pasos.hitos,
+    recortables: [encalado, mamposteria, ...pasos.recortables],
     amarres: [
       [0, 0, -400],
       [1, 0, -400],

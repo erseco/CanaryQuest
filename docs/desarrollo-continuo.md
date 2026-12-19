@@ -17,7 +17,11 @@
   la baranda y se posa en el til. Ada enseña dos vuelos y el tercero se juega
   en el bosque. Cada aro se guarda. «Sin prisa» permite volar por turnos.
   Las partidas v1 que ya pasaron las dos lecciones pueden llegar directamente.
-- **Betancuria**. Al otro lado del puente está el taller de Rosa. Su mesa
+- **Betancuria**. Por Roberto Roldán se cruza hacia el museo. Al tocar
+  el pretil de la otra orilla se ven de frente las tres bandas del Muro
+  de la Almena. Se puede volver por el puente de madera y subir por el
+  empedrado a la plaza. Verificar los dos sentidos del circuito, también
+  con el zoom al máximo. Junto al museo está el taller de Rosa. Su mesa
   permite enrollar la pleita, orientar la pinta y marcar ambas caras.
   Se guardan los rombos y las fases en `pleita` y un único calco en el
   inventario. Se conserva el acceso al Camino del malpaís.
@@ -345,5 +349,5 @@
 ## Prioridades
 
 - Abrir los bares de la plaza de El Mentidero en El Pinar.
-- Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
-  las palmeras del valle y continuar con el observatorio y La Graciosa.
+- Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Continuar
+  con la portada de Santa María, el observatorio y La Graciosa.

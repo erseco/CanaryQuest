@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PUEBLOS } from '../src/data/pueblos';
 import { MISIONES } from '../src/data/misiones';
 import { SITIOS } from '../src/atlas/carta';
-import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
+import { alturaPaseo, inicio, rutaPuerto, transitable, umbral } from '../src/puerto/paseo';
 
 const pisa = (x: number, z: number) => transitable(x, z, 'betancuria');
 const { rincones, rastro, rastroDe, plano, poi } = PUEBLOS.betancuria;
@@ -20,17 +20,67 @@ describe('Betancuria', () => {
   });
 
   it('del pueblo se sube al convento, valle arriba, y se cruza al museo', () => {
-    const [convento, museo, ermita] = ['Convento de San Buenaventura', 'Museo Arqueológico', 'Ermita de San Diego'].map(
-      (n) => rincones.find((r) => r.nombre === n)!,
+    const [convento, museo, ermita] = ['Convento de San Buenaventura', 'Museo Arqueológico', 'Ermita de San Diego'].map(n =>
+      rincones.find(r => r.nombre === n)!,
     );
     for (const r of [...rincones, rastro!]) expect(rutaPuerto(inicio('betancuria'), r, 'betancuria').at(-1)).toEqual(r);
     expect(alturaPaseo(convento.x, convento.z, 'betancuria')).toBeGreaterThan(alturaPaseo(-3, 6, 'betancuria'));
     expect(rutaPuerto(museo, ermita, 'betancuria').at(-1)).toEqual(ermita);
   });
 
+  it('el circuito vuelve por el puente de madera y no deja bajar al cauce por las barandas', () => {
+    for (const z of [5.25, 14.8]) {
+      const o = { x: 10.5, z };
+      const e = { x: 23, z };
+      expect(rutaPuerto(o, e, 'betancuria')).toEqual([e]);
+      expect(rutaPuerto(e, o, 'betancuria')).toEqual([o]);
+      for (const d of [-1, 1]) expect(pisa(17, z + d * 1.17)).toBe(false);
+    }
+    for (const x of [12, 13.5, 15, 17]) {
+      const cota = Math.min(1, (x - 12) / 3) * 0.248;
+      for (const a of [x, 34 - x]) expect(alturaPaseo(a, 14.8, 'betancuria')).toBeCloseTo(cota, 6);
+    }
+    expect(pisa(17, 10.5)).toBe(false);
+    expect(pisa(22.91, 10.02)).toBe(true);
+    for (const [x, z] of [
+      [-8, 1.6],
+      [6, 1.6],
+      [-10.6, 8],
+      [23.2, -0.38],
+      [8.44, -15],
+    ]) {
+      expect(pisa(x, z)).toBe(false);
+    }
+  });
+
+  it('enlaza las dos orillas, el obrador, cada visita y el camino del malpaís en ambos sentidos', () => {
+    const puntos = [inicio('betancuria'), umbral(PUEBLOS.betancuria.casas[0]), ...rincones, rastro!];
+    let salto = 0;
+    for (const desde of puntos)
+      for (const hasta of puntos) {
+        const ruta = rutaPuerto(desde, hasta, 'betancuria');
+        expect(ruta.at(-1)).toEqual(hasta);
+        let a = desde;
+        for (const b of ruta) {
+          const n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) * 12);
+          let y = alturaPaseo(a.x, a.z, 'betancuria');
+          for (let k = 1; k <= n; k++) {
+            const x = a.x + (b.x - a.x) * (k / n),
+              z = a.z + (b.z - a.z) * (k / n);
+            if (!pisa(x, z)) throw new Error(`La ruta pisa fuera del camino en ${x}, ${z}`);
+            const siguiente = alturaPaseo(x, z, 'betancuria');
+            salto = Math.max(salto, Math.abs(siguiente - y));
+            y = siguiente;
+          }
+          a = b;
+        }
+      }
+    expect(salto).toBeLessThan(0.008);
+  });
+
   it('la misión del queso sigue: llegar a la iglesia cuenta y el rastro lleva al mapa de tiles', () => {
     const pasos = MISIONES['queso-majorero'].pasos;
-    const iglesia = rincones.find((r) => r.llegar)!;
+    const iglesia = rincones.find(r => r.llegar)!;
     expect(pasos).toContainEqual({ tipo: 'llegar', poi: iglesia.llegar });
     expect(iglesia.llegar).toBe(poi);
     expect(rastroDe).toEqual({ mision: 'queso-majorero', mapa: 'betancuria' });

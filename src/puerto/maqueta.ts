@@ -26,6 +26,8 @@ export interface Taller {
     ry?: number,
     rz?: number,
   ) => void;
+  /** Hoja con pesos de flexión desde el cogollo a la punta. */
+  fronda: (forma: T.BufferGeometry, color: string, x: number, y: number, z: number, giro: number) => void;
   superficie: (
     forma: T.BufferGeometry,
     material: T.MeshStandardMaterial,
@@ -524,6 +526,7 @@ export function crearMaqueta(
   const taller: Taller = {
     audio,
     pieza,
+    fronda: (geo, color, x, y, z, giro) => apilar(geo, color, x, y, z, 1, 1, 1, 0, giro, 0, piezasVegetacion),
     superficie,
     casa,
     farol,

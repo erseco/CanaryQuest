@@ -144,6 +144,18 @@ export function seguirPaseo(
       0.691 + 0.403 * T.MathUtils.smoothstep(Math.abs(lado), 0.16, 0.546));
     inclinacion = T.MathUtils.lerp(sobreTejados, base, T.MathUtils.smoothstep(alcance, 26, 44));
   }
+  if (plano.sitio === 'betancuria') {
+    // Salvar la torre a corta distancia y los tejados al cruzar el
+    // barranco. A gran distancia, el valle se cierra a ambos lados.
+    const cerca = 1 - T.MathUtils.smoothstep(alcance, 15, 33);
+    const torreX = -5.2 - centro.x, torreZ = -6.5 - centro.z;
+    const enEje = 1 - T.MathUtils.smoothstep(Math.abs(torreX * frente - torreZ * lado), 2.72, 8.31);
+    const haciaTorre = enEje * T.MathUtils.smoothstep(torreX * lado + torreZ * frente, 2.5, 6);
+    const x = centro.x + lado * alcance;
+    const monte = T.MathUtils.smoothstep(Math.max(-17 - x, x - 36) / alcance, 0.44, 0.97);
+    inclinacion = Math.max(base, 0.463 + 0.325 * cerca, 0.46 + 0.428 * monte,
+      0.46 + 1.147 * haciaTorre * cerca * cerca);
+  }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
     for (const d of [0.85, 1.4, 2, 2.8, 4.2, 6.3]) {
@@ -187,6 +199,22 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'puentes') {
+    // El barranco es estrecho. Recorrerlo de una orilla a otra sin
+    // cruzar el pretil ni los tablones al girar o ampliar en vertical.
+    const muro = x < 15, madera = z > 13;
+    const cos = Math.cos(angulo), sin = Math.sin(angulo);
+    const zoom = Math.min(0.761, Math.max(0.426, camara.aspect * 0.648)) * DISTANCIA_INICIAL / distancia;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    if (muro) camara.position.set(19.956 + 0.685 * cos, 1.323 + 0.817 * cos, z + 1.862 * sin);
+    else if (madera) camara.position.set(x + 4.613 * sin, 4.257 + 0.834 * cos, 20.236 + 0.611 * cos);
+    else camara.position.set(x + 2.214 * sin, 1.056 + 0.62 * cos, 12.305 + 0.327 * cos);
+    camara.lookAt(x, y, z);
+    return;
+  }
   if (punto.tema === 'mata') {
     // De la entrada acristalada a la esquina que mira a la subida.
     const giro = T.MathUtils.smoothstep(Math.cos(angulo - punto.segunda), 0.529, 1);

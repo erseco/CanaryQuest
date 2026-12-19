@@ -1833,3 +1833,19 @@ export const CAJA = {
   paseo: 'Ir a pie', paseoHasta: (nombre: string) => `Ir a pie hasta ${nombre}`,
   ayuda: '← → Elegir parada · E Dar cuerda o parar · Esc Volver',
 };
+
+export const BETANCURIA = {
+  madera: {
+    nombre: 'Puente de madera',
+    texto: 'El pasamanos y el suelo son de madera. Por aquí cruza el barranco la calle Alcalde Carmelo Silveira.',
+  },
+  almena: {
+    nombre: 'Muro de la Almena',
+    texto: 'Asómate al barranco. ¿Ves las tres bandas que se apoyan una en otra? Las piedras de arriba parecen las almenas de un castillo.',
+  },
+  barranco: {
+    nombre: 'Barranco de Betancuria',
+    texto: 'Por encima pasa la calle Roberto Roldán. Mira cómo las piedras más pequeñas calzan las grandes en la cara sur del puente.',
+    reverso: 'Aguas abajo, el cauce seco se abre entre tarajales y palmeras. El siguiente puente es de madera.',
+  },
+};

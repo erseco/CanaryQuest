@@ -1429,3 +1429,11 @@ casamata con la muralla se consultó el [expediente de protección](https://www.
 y para el acceso, la [información turística del museo](https://www.hellocanaryislands.com/museums-and-places-of-interest/gran-canaria/museum-of-the-city-and-the-sea/).
 Las ventanas, el portón y la posición de las plantas se adaptan a la
 escala del juego. El tramo representado recuerda la antigua muralla.
+
+
+El palmeral, la mampostería, los dos puentes y la senda de Betancuria
+se modelaron para el juego (GPL-3.0). La disposición de los pasos y el
+cauce se inspira en la [memoria municipal, p. 15](https://www.aytobetancuria.org/wp-content/uploads/2023/05/MEMORIA_compressed_compressed.pdf#page=15).
+Para la cara sur del puente de Roberto Roldán, el Muro de la Almena y
+el puente de madera se consultaron las [fichas 38 a 40 del mismo documento](https://www.aytobetancuria.org/wp-content/uploads/2023/05/MEMORIA_compressed_compressed.pdf#page=32).
+El arco, las pendientes y la distancia entre los pasos se adaptan al paseo.
