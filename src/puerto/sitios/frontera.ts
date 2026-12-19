@@ -9,6 +9,7 @@ import { tendedero } from '../colada/tendedero';
 import { sanJuan } from './san-juan';
 import { GOLFO } from '../../data/dialogos';
 import { senderoLitoral } from './sendero';
+import { miradorSalmor } from './salmor';
 import { losa } from './terreno';
 
 /** La Frontera. La costa se recorre sin corte de cámara ni cambio de escena. */
@@ -110,12 +111,14 @@ export function trazarFrontera(t: Taller): Sitio {
   for (let i = 0; i < 9; i++)
     pieza(caja, '#ddd1b9', 21.53 + 2.64 * i, 0.398, 2, 0.14, 0.018, 5.91);
 
+  const salmor = miradorSalmor(t, muro, altura);
   return {
     falua, pardelas, corchos: piscinas.corchos, tender: patio.mostrar, fachadas: [entrada.puerta],
     hitos: [
       ...hitos, ...piscinas.hitos, ...paradas, patio.hito, ermita.hito,
       { nombre: GOLFO.abanico.nombre, superficies: [rocaCurva(t, lava)] },
       { nombre: GOLFO.plaza.nombre, superficies: [techo] },
+      ...salmor.hitos,
     ],
     actualizar(...args) {
       pardelas.libres(args[1], args[2].x, args[5]);
@@ -124,7 +127,7 @@ export function trazarFrontera(t: Taller): Sitio {
       ermita.actualizar(...args);
       entrada.actualizar(...args);
     },
-    recortables: [muro, entrada.fondo, ermita.hormigon, ermita.acero, lava, piscinas.solarium, piscinas.madera],
+    recortables: [muro, entrada.fondo, ermita.hormigon, ermita.acero, lava, piscinas.solarium, piscinas.madera, ...salmor.recortables],
     amarres: [[1, 51, -29], [0, -40, -24], [2, -95, -19]],
     enSeco: [],
   };

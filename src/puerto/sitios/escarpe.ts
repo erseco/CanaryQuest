@@ -3,13 +3,24 @@ import type { Taller } from '../maqueta';
 import { pintarOceano } from '../horizonte';
 import { terreno } from './terreno';
 import { ejeSendero } from './sendero-plano';
+import { lomoSalmor } from './roques';
 import { rebajarMaceta } from './maceta-plano';
+
+/** Hacia Salmor la entrada del mar se estrecha entre las dos puntas.
+ * La costa de lava vuelve a abrirse en el camino de El Cantadal. */
+function puntaSalmor(x: number) {
+  if (x < 97) return 2.45 + 2.194 * (97 - x);
+  if (x < 105) return 2.45 + .405 * (x - 97);
+  if (x < 111) return 5.69 - 1.074 * (x - 105);
+  if (x < 119) return -.754 + .44 * (x - 111);
+  return 2.766 - 1.49 * (x - 119) - 3.03 * Math.sin(.993 * (x - 119));
+}
 
 /** Altura natural antes de encajar el sendero. Dos ensenadas flanquean el
  * antiguo embarcadero. Los salientes cortos son coladas, no playas de arena. */
 export function cotaGolfo(x: number, z: number) {
   const diente = 0.75 * Math.sin(2.4 * x) + 1.1 * Math.sin(x * 0.93);
-  const orilla = x < -62 ? 7 + 4 * Math.sin(x * 0.31) : x > 89 ? 16 + 4 * Math.sin(0.65 * x)
+  const orilla = x < -62 ? 7 + 4 * Math.sin(x * 0.31) : x > 89 ? puntaSalmor(x)
     : x > 54 ? Math.min(20, 0.93 * (x - 55)) : 0.25 + 2.4 * Math.sin(0.3 * x);
   // El perfil se adelanta en las puntas, se retira en las calas y
   // cae a plomo cuando se acaba la colada.
@@ -68,14 +79,6 @@ export function armarGolfo(t: Taller) {
     const r = 0.43 + 1.05 * azar();
     roca(x, y - 0.07, z, r, 0.39 + 0.36 * azar(), 0.85 * r);
   }
-  // Siluetas de Salmor hacia el nordeste.
-  for (const [x, z, h, ancho] of [[108, -29, 6, 6.4], [101, -32, 3.2, 3.8]]) {
-    for (let i = 0; i < 17; i++) {
-      const u = azar() - 0.48;
-      roca(x + ancho * u, -0.74, z + azar() * 2, 1.36 + azar(), h * (1.1 - u * u * 2) * (0.89 + 0.18 * azar()), 1.9);
-    }
-  }
-
   for (let i = 0; i < 250; i++) {
     const x = -100 + 205 * azar(), z = 14 + 31 * azar(), y = altura(x, z);
     if (y < 0.52 || (x > 53 && z < 26) || (x < -60 && z < 25)) continue;
@@ -88,6 +91,7 @@ export function armarGolfo(t: Taller) {
         z + 0.21 * Math.sin(a), 0.15, h, 0.16);
     }
   }
+  lomoSalmor(t, lava, cotaGolfo);
   return { altura, lava };
 }
 

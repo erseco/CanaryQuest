@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
+import { CHICO, GRANDE } from './sitios/salmor-plano';
 import { MURETE } from './sitios/julan-plano';
 import { PERCHA } from './sitios/espigon-plano';
 import type { Panorama } from '../data/panoramas';
@@ -276,6 +277,42 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'ensenada') {
+    // De lado se reconoce la casa sobre la lengua de lava. La cámara
+    // gira sin salir del hueco entre el murete y la punta del mirador.
+    const giro = 1.041 + .324 * Math.sin(angulo - 1.041);
+    const zoom = Math.min(.827, camara.aspect * .679) *
+      T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .79, 1.184);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x + 13.576 * Math.sin(giro), y + 3.037, z + 13.576 * Math.cos(giro));
+    camara.lookAt(x, y - .453, z);
+    return;
+  }
+  if (punto.tema === 'salmor' || punto.tema === 'cantadal') {
+    // Prismáticos en el mirador. Desde el segundo puesto se barre
+    // el perfil de la costa hasta ver las dos puntas separadas.
+    const costa = punto.tema === 'cantadal';
+    const u = costa ? 0 : Math.sin(angulo);
+    const giro = costa ? T.MathUtils.smoothstep(Math.sin(angulo), -.99, -.2) : 1;
+    const cerca = .5 * (1 - u);
+    const fx = T.MathUtils.lerp(CHICO.x, GRANDE.x, cerca);
+    const fz = T.MathUtils.lerp(CHICO.z, GRANDE.z, cerca);
+    const foco = 2.275 - 1.06 * u + .377 * u * u;
+    const zoom = Math.min(1.357, camara.aspect * .832) *
+      T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .79, 1.23) *
+      (1 + (.47 + .255 * u) * u * u) * (.74 + .26 * giro);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x, y + 1.754 + (1 - giro) * 1.132, z - (costa ? 1.058 : .133));
+    camara.lookAt(T.MathUtils.lerp(x + 7.963, fx, giro), T.MathUtils.lerp(.672, foco, giro),
+      T.MathUtils.lerp(z - 12.673, fz, giro));
+    return;
+  }
   if (punto.tema === 'rambleta' || punto.tema === 'jameos' || punto.tema === 'hilario') {
     // Mover el ojo dentro del arco libre de cada parada, también al usar Q/R.
     const ver = (radio: number, alto: number, giro: number, escala: number, vertical: number) => {

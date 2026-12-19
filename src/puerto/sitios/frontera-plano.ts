@@ -1,4 +1,5 @@
 import type { Suelo } from '../../data/pueblos';
+import { SUELOS as SUELOS_SALMOR, VALLAS as VALLAS_SALMOR } from './salmor-plano';
 import { SUELOS_SENDERO } from './sendero-plano';
 import { SUELOS_MACETA, VALLAS_MACETA } from './maceta-plano';
 
@@ -37,9 +38,10 @@ export function escaleraHotel(x: number, z: number) {
   return entrada.some(({ r }) => x >= r[0] && z >= r[1] && x <= r[2] && z <= r[3]);
 }
 
-export const SUELOS: Suelo[] = [...entrada, ...SUELOS_MACETA, ...PLAZAS, ...SUELOS_SENDERO];
+export const SUELOS: Suelo[] = [...entrada, ...SUELOS_MACETA, ...PLAZAS, ...SUELOS_SENDERO, ...SUELOS_SALMOR];
 export const VALLAS: Suelo['r'][] = [
   ...VALLAS_MACETA,
+  ...VALLAS_SALMOR,
   [24.7, 0, 27.9, 1.4], // marquesina
   [46.9, 0.96, 53.1, 4.79], // ermita de San Juan Bautista
   [49.76, 4.61, 50.92, 5.55], // alcorque

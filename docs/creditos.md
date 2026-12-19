@@ -1808,3 +1808,20 @@ documenta su presencia en la isla. El itinerario de las aves es una
 recreación para observar el litoral. La vista desde el mar conserva
 la escala reducida del sendero. La [Reserva de los Roques de Salmor](https://elhierro.travel/espacios-naturales/el-hierro/reserva-natural-integral-de-roques-de-salmor/)
 queda fuera del trayecto.
+
+
+#### De Las Puntas al mirador de los Roques de Salmor
+
+La costa, los estratos, los muebles y las vistas son originales de
+CanaryQuest (GPL-3.0). La planta se orientó con [Google Maps](https://www.google.com/maps/@27.7983777,-17.9902787,380m/data=!3m1!1e3)
+y se consultaron en Street View de julio de 2012 [la marquesina de guagua](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7971479,-17.9909311&heading=283&pitch=0)
+y [la explanada con postes, bancos y picón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7971479,-17.9909311&heading=14&pitch=2).
+El juego acorta las distancias y representa solo el arranque del camino
+hacia El Cantadal. No incorpora imágenes ni datos de navegación de Google.
+
+Las siluetas y las bajas siguen la descripción del [documento informativo
+de la reserva](https://www.idecanarias.es/resources/PLA_ENP_URB/EH/AD/H-02_Roques_de_Salmor/1002/TIP/pd_rni_rsal_mi.pdf)
+de IDECanarias, pp. 5 y 6. El relato se apoya en las páginas de turismo
+de El Hierro sobre [la reserva natural integral](https://elhierro.travel/espacios-naturales/el-hierro/reserva-natural-integral-de-roques-de-salmor/)
+y [el regreso del lagarto gigante al Roque Chico](https://elhierro.travel/experiencias/un-paseo-por-la-fauna-endemica-de-el-hierro/).
+El viajero observa desde la costa.

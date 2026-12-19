@@ -105,7 +105,7 @@ export function puntagrande(t: Taller) {
   }
   letras(t, GOLFO.rotulo, x, 5.14, 9.485, 0.108, ['#ffeab1']);
   baranda(t, 79.45, 12.94, 79.45, 15.92);
-  baranda(t, 84.65, 12.86, 84.65, 15.92);
+  baranda(t, 84.65, 12.86, 84.65, 15.76);
   baranda(t, 85.65, -1.02, 85.65, 10.86);
   baranda(t, 85.65, -1.02, 80.98, -1.02);
   baranda(t, 84.68, 15.76, 86.57, 15.76);
@@ -180,7 +180,7 @@ export function puntagrande(t: Taller) {
 
 
 /** Los dos extremos del paseo se pueden escoger tocando la propia señal. */
-export function posteSendero(t: Taller, x: number, z: number, y: number, oeste: boolean) {
+export function posteSendero(t: Taller, x: number, z: number, y: number, oeste: boolean, destino?: string) {
   const tabla = document.createElement('canvas');
   tabla.width = 512;
   tabla.height = 112;
@@ -194,7 +194,7 @@ export function posteSendero(t: Taller, x: number, z: number, y: number, oeste: 
   c.font = 'bold 66px sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  c.fillText(oeste ? GOLFO.aMaceta : GOLFO.aPuntas, oeste ? 305 : 207, 58, 367);
+  c.fillText(destino ?? (oeste ? GOLFO.aMaceta : GOLFO.aPuntas), oeste ? 305 : 207, 58, 367);
   c.translate(oeste ? 73 : 439, 56);
   if (!oeste) c.scale(-1, 1);
   c.beginPath();

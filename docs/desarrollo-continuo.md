@@ -135,6 +135,13 @@
   calcula la inercia del gancho. «Sin prisa» permite moverlo por pasos.
   Solo se guarda cada bulto al tocar el suelo. Se probaron 20 aperturas,
   el regreso desde la portada y la entrega única del manifiesto.
+- **Roques de Salmor**. En la explanada del Hotel Puntagrande toca la
+  señal de la derecha o sigue el murete blanco. La marquesina encuadra
+  el hotel desde el otro lado de la ensenada. Toca un banco y gira
+  la vista para acercarte a cada roque. El camino de losas llega a
+  un recodo hacia El Cantadal. Al avanzar el diálogo se mira desde
+  las coladas hacia los roques. Comprueba el regreso a La Maceta con
+  la flecha y la continuación de la partida en las dos entradas.
 - **Pardelas de El Golfo**. Durante el paseo, toca un ave o pulsa J.
   Las pardelas recorren los ocho miradores, el hotel, la ermita, el
   Roque del Dragón y las piscinas. P detiene o reanuda el vuelo. E

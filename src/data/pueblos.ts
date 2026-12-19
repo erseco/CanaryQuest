@@ -1,6 +1,7 @@
 import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
+import { PARADAS as SALMOR } from '../puerto/sitios/salmor-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as PUNTA from '../puerto/sitios/orchilla-plano';
@@ -149,7 +150,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
@@ -609,6 +610,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { nombre: GOLFO.mirador, x: 77.3, z: 17.2, texto: GOLFO.camino, vista: -0.16 },
       { nombre: GOLFO.pescante, x: 78, z: 0.5, texto: GOLFO.muelle, vista: -2.46, cartel: true, pescante: true },
       { nombre: GOLFO.hotel, x: 80.4, z: 12.65, texto: GOLFO.escalera, vista: 0.47 },
+      ...SALMOR,
     ],
   },
   // Gran Canaria, Vegueta. La plaza de Santa Ana girada 30° para que su eje corra de oeste a

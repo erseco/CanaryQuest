@@ -212,7 +212,7 @@ export async function abrirPuerto(
   const cielo = new T.Color(), fondoInterior = new T.Color('#568787');
   const brumaValle = new T.Color('#978886');
   const brumaBosque = new T.Color(julan ? '#81949c' : '#a1c9b9');
-  const cenit = new T.Color(rambleta ? '#2e6aaa' : roque ? '#4279bf' : orchilla || guinea || medianias ? '#4f9fd8' : pintar ? '#4993bc' : '#3f98ca');
+  const cenit = new T.Color(rambleta ? '#2e6aaa' : roque ? '#4279bf' : litoral || orchilla || guinea || medianias ? '#4f9fd8' : pintar ? '#4993bc' : '#3f98ca');
   escena.background = cielo;
   escena.fog = new T.Fog(cielo, plano.bruma?.[0] ?? (grande ? 44 : 26), plano.bruma?.[1] ?? (grande ? 150 : 68));
   const ambiente = new T.HemisphereLight(cumbre ? 0xe2edff : 0xffedd4, 0x8199ae, 1.5);
@@ -373,7 +373,7 @@ export async function abrirPuerto(
   // reflejo se redibuja a un WebGLRenderTarget propio solo cada N fotogramas y el
   // shader de agua (olas, costa, tiempo, oscuridad…) sigue animándose cada frame.
   mecerBarcos(barcosVisibles, 0, true);
-  const anchoCosta = litoral ? 216 : ANCHO_COSTA;
+  const anchoCosta = litoral ? 286 : ANCHO_COSTA;
   const barquilla = sebo ? barcos.find(b => Math.hypot(b.position.x - AMARRE.x, b.position.z - AMARRE.z) < .028) : undefined;
   const fijos = barquilla ? barcosVisibles.filter(b => b !== barquilla) : barcosVisibles;
   const huella = plano.sinMar ? undefined : huellaCosta(exterior, fijos, anchoCosta);
@@ -594,7 +594,7 @@ export async function abrirPuerto(
   let zona = barrio.nombre;
   function situarViajero() {
     if (!litoral || escaparate) return;
-    const sitio = pos.x <= -62 ? GOLFO.maceta : pos.x >= 63 ? GOLFO.hotel
+    const sitio = pos.x >= 95.4 ? GOLFO.salmor.nombre : pos.x <= -62 ? GOLFO.maceta : pos.x >= 63 ? GOLFO.hotel
       : pos.x >= 18 ? GOLFO.aPuntas : GOLFO.paseo;
     if (sitio !== zona) {
       nombre.textContent = zona = sitio;
@@ -2333,7 +2333,8 @@ export async function abrirPuerto(
             : sebo ? SEBO.bienvenida
             : guinea ? GUINEA.bienvenida
             : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
-              : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
+              : litoral ? zona === GOLFO.salmor.nombre ? GOLFO.cruceSalmor
+                : zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
                 ? conManifiesto() ? GOLFO.cargado : GOLFO.salida : GOLFO.travesia
               : pueblo === 'la-restinga' && !tieneAlbum() ? FOTOSUB.buscar
               : roque ? ESPIGON.entrada
