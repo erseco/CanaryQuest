@@ -4,7 +4,7 @@ import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO,
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as PUNTA from '../puerto/sitios/orchilla-plano';
-import { ESPOLON, MIRADORES as MIRADORES_ROQUE } from '../puerto/sitios/espigon-plano';
+import { ESPOLON, GRAJA_DEL_ROQUE, MIRADORES as MIRADORES_ROQUE } from '../puerto/sitios/espigon-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
@@ -139,7 +139,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'espigon-roque' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'espigon-roque' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -1666,6 +1666,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         llegar: 'roque-de-los-muchachos',
       },
       ...MIRADORES_ROQUE,
+      GRAJA_DEL_ROQUE,
       {
         nombre: 'Borde de la Caldera',
         x: -2.4,

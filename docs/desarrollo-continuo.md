@@ -312,6 +312,10 @@
   Al terminar, T lleva de vuelta por el camino. Los cuatro miradores
   figuran en Rincones. Al continuar una partida se vuelve al acceso
   del Roque. El paseo no es necesario para entregar la lente.
+  En el último mirador pulsa V, toca la graja o su piedra. Con la
+  segunda página se puede seguir su vuelo y girar la cámara. Si se
+  reduce el movimiento se pasa de la postura de descanso al planeo
+  sin barrido de cámara. Al terminar, T regresa a la cumbre.
 
 ## Navegación, costa y comprobaciones
 

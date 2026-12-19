@@ -2009,7 +2009,7 @@ export const ESPIGON = {
   cumbre: 'Roque de los Muchachos',
   empezar: 'T · Ir al Espigón',
   siguiente: 'T · Siguiente mirador',
-  volver: 'T · Volver a la cumbre',
+  volver: 'T · Cumbre',
   entrada: 'Desde el aparcamiento sale el camino del Espigón. Busca el picón rojo y sigue los cuatro miradores de la Caldera.',
   paradas: [
     {
@@ -2033,4 +2033,12 @@ export const ESPIGON = {
       reverso: 'Mira hacia atrás. La pequeña subida del final esconde el collado. Más arriba, entre los roques, está el pretil de la cumbre.',
     },
   ],
+};
+
+
+export const GRAJA = {
+  nombre: 'La graja del Espigón',
+  ver: 'V · Graja',
+  texto: '¿Ves el pico curvo y las patas rojas? Es una chova piquirroja. En Canarias solo vive en La Palma. Avanza para seguir su vuelo.',
+  reverso: 'Abre los extremos de las alas como dedos. Baja en picado y vuelve a ganar altura sin batirlas. ¡Otra graja le responde desde el risco!',
 };

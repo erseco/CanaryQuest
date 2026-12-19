@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { grajas } from './grajas';
 import { marDeNubes } from './mar-de-nubes';
 import { espigon, cantos, diques } from './espigon';
 import { ESPOLON } from './espigon-plano';
@@ -425,12 +426,15 @@ export function trazarRoque(t: Taller): Sitio {
   }
   const nubes = marDeNubes(t, ladera);
   const camino = espigon(t, altura);
+  const aves = grajas(t);
   for (const g of [disco, octogono, tronco, media, cebolla, gajo, aro, via]) g.dispose();
   return {
     amarres: [], enSeco: [],
-    hitos: camino.hitos,
-    recortables: [tierra, ...camino.recortables],
-    actualizar(_dt, instante, _pos, _charla, _npc, reducir) {
+    hitos: [...camino.hitos, aves.hito],
+    callar: aves.callar,
+    recortables: [tierra, aves.material, ...camino.recortables],
+    actualizar(dt, instante, pos, _charla, _npc, reducir, _fase, _viajero, detalle, noche, segunda) {
+      aves.actualizar(dt, instante, pos, reducir, detalle, noche, segunda);
       nubes(instante, reducir);
     },
   };

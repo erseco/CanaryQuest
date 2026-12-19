@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
+import { PERCHA } from './sitios/espigon-plano';
 import type { Panorama } from '../data/panoramas';
 import type { Plano, Rincon } from '../data/pueblos';
 
@@ -215,6 +216,20 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'graja') {
+    // Dejar sitio a los dedos de las alas antes de que baje en picado.
+    const avance = T.MathUtils.smoothstep(Math.hypot(x - PERCHA.x, y - PERCHA.y, z - PERCHA.z), 0.045, 0.689);
+    const radio = 2.184 + avance * 2.742;
+    const aumento = T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.731, 1.091);
+    const zoom = Math.min(1, camara.aspect * (0.983 - 0.126 * avance)) * aumento;
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x + radio * Math.sin(angulo), y + 0.685 + avance * 1.463, z + radio * Math.cos(angulo));
+    camara.lookAt(x, y + 0.219 - 0.212 * avance, z);
+    return;
+  }
   if (punto.tema === 'espigon-roque') {
     // Ojo sobre el atril. Poder mirar a ambos lados del lomo estrecho
     // sin que la cámara atraviese la pared de enfrente al arrastrar.

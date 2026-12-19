@@ -54,7 +54,8 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
-import { ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { siguienteMirador } from './sitios/espigon-plano';
+import { GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -162,7 +163,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
@@ -572,10 +573,18 @@ export async function abrirPuerto(
   }
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
   const andarEspigon = root.querySelector<HTMLButtonElement>('[data-accion="espigon"]')!;
+  const verGraja = root.querySelector<HTMLButtonElement>('[data-accion="graja"]')!;
+  function irALaGraja() {
+    if (!roque || verGraja.hidden || trabajo?.open) return;
+    const i = lugares.findIndex(l => l.nombre === GRAJA.nombre);
+    if (i < 0) return;
+    cerrarDialogo();
+    accion.focus({ preventScroll: true });
+    visitar(i);
+  }
   function irPorElLomo() {
     if (!roque || andarEspigon.hidden || trabajo?.open) return;
-    const actual = ESPIGON.paradas.findIndex(p => p.nombre === quienHabla);
-    const nombre = ESPIGON.paradas[actual+1]?.nombre ?? ESPIGON.cumbre;
+    const nombre = siguienteMirador(quienHabla);
     const i = lugares.findIndex(l => l.nombre === nombre);
     if (i < 0) return;
     cerrarDialogo();
@@ -1616,10 +1625,13 @@ export async function abrirPuerto(
     recoger.hidden = !conMesa() || !!dialogo.length;
     recoger.setAttribute('aria-disabled', String(enGeologia() && pesando));
     construir.hidden = !enGeologia() || !!dialogo.length;
-    andarEspigon.hidden = !roque || !dialogo.length || (quienHabla !== ESPIGON.cumbre && detalle?.tema !== 'espigon-roque');
+    const alFinal = quienHabla === ESPIGON.paradas.at(-1)?.nombre;
+    const conGraja = detalle?.tema === 'graja';
+    verGraja.hidden = !roque || !dialogo.length || !alFinal;
+    andarEspigon.hidden = !roque || !dialogo.length || (!conGraja && quienHabla !== ESPIGON.cumbre && detalle?.tema !== 'espigon-roque');
     if (!andarEspigon.hidden) {
       andarEspigon.textContent = quienHabla === ESPIGON.cumbre ? ESPIGON.empezar
-        : quienHabla === ESPIGON.paradas.at(-1)?.nombre ? ESPIGON.volver : ESPIGON.siguiente;
+        : alFinal || conGraja ? ESPIGON.volver : ESPIGON.siguiente;
     }
     if (enGeologia()) {
       construir.disabled = pesando;
@@ -1815,6 +1827,9 @@ export async function abrirPuerto(
       switch (boton) {
         case 'misi':
           visitar(indiceGato);
+          break;
+        case 'graja':
+          irALaGraja();
           break;
         case 'espigon':
           irPorElLomo();
@@ -2186,6 +2201,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyH' && !reloj.hidden) {
         e.preventDefault();
         jugarReloj();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyV' && !verGraja.hidden) {
+        e.preventDefault();
+        irALaGraja();
         return;
       }
       if (!e.repeat && e.code === 'KeyV' && !vapor.hidden) {

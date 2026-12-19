@@ -1506,3 +1506,12 @@ procede de © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/cop
 maqueta desde las coordenadas del Roque. Las curvas intermedias,
 los colores del cielo y las alturas aparentes de las islas se han
 adaptado para jugar. La banda de estrellas es una ilustración.
+
+
+La graja del Espigón, las seis aves del bando, sus vuelos y sus
+reclamos sintetizados son originales (GPL-3.0).
+[CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Chova_piquirroja)
+documenta su distribución en Canarias, las patas rojas, el pico y
+los reflejos del plumaje. [SEO/BirdLife](https://seo.org/ave/chova-piquirroja/)
+describe los picados, el perfil de las alas y la voz de la especie.
+Los sonidos y el posadero son interpretaciones para la aventura.

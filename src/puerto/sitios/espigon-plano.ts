@@ -1,4 +1,4 @@
-import { ESPIGON } from '../../data/dialogos';
+import { ESPIGON, GRAJA } from '../../data/dialogos';
 import type { Suelo, Rincon } from '../../data/pueblos';
 
 /** El Espigón queda a unos 315 m al este y 291 al sur del Roque.
@@ -30,3 +30,21 @@ export const MIRADORES: Rincon[] = VISTAS.map(([x, z, y, , , vista, segunda], i)
   vista,
   detalle: { tema: 'espigon-roque', x, y, z, segunda },
 }));
+
+/** Remate de piedra donde la graja apoya las patas. */
+export const PERCHA = { x: -18.785, y: 0.233, z: 19.397 };
+export const GRAJA_DEL_ROQUE: Rincon = {
+  ...GRAJA,
+  x: -17.128,
+  z: 18.954,
+  vista: 3.827,
+  detalle: { ...PERCHA, tema: 'graja', segunda: 2.631 },
+};
+
+
+/** La graja es un desvío al final de la ruta. Desde ella también se vuelve a la cumbre. */
+export function siguienteMirador(nombre: string) {
+  if (nombre === ESPIGON.cumbre) return MIRADORES[0].nombre;
+  const i = MIRADORES.findIndex(p => p.nombre === nombre);
+  return i < 0 ? ESPIGON.cumbre : MIRADORES[i + 1]?.nombre ?? ESPIGON.cumbre;
+}
