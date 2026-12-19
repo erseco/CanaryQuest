@@ -723,6 +723,7 @@ export const CUADERNO = {
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
     'album-de-la-restinga': 'Un mero, un angelote y un pejeverde. En el centro de buceo de La Restinga puedes volver a ver tus fotos.',
     'manifiesto-de-la-punta': 'Recreación de una hoja de carga de Las Puntas. La falúa trajo legumbres, teja marsellesa y cemento. En 1934 la carretera de Valverde cambió el comercio del valle.',
+    'ficha-de-cira': 'El Pinar. A igual volumen, la tosca porosa de Cira pesó menos que su basalto compacto. Al intercambiarlos, volvió a bajar el basalto.',
     'calco-de-pinta': 'El sol de ocho rayos de la pinta de madera de Rosa. En el canto quedan los rombos de la pleita.',
     'cuaderno-de-mareas': 'Los pescadores se guiaban por la Piedra Picúa para saber si había suficiente agua para descargar la pesca.',
     'postal-del-canal': 'Una postal de Inés para su hermano Tomás. «Si ves la buganvilla desde el barco, ya te falta poco para llegar a casa».',
@@ -750,6 +751,7 @@ export const CUADERNO = {
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'album-de-la-restinga': 'Álbum de La Restinga',
     'manifiesto-de-la-punta': 'Manifiesto de La Punta',
+    'ficha-de-cira': 'Ficha de la balanza de Cira',
     'calco-de-pinta': 'Calco de la pinta de Rosa',
     espada: 'Espada',
     lente: 'Lente',
@@ -1636,17 +1638,35 @@ export const CANTERIA = {
   },
 };
 
+export const BALANZA = {
+  persona: 'Cira, guía del centro',
+  hablar: 'Hablar con Cira',
+  soltar: 'Soltar la balanza',
+  mover: 'Cambiar de lado',
+  pesando: 'Pesando…',
+  inicio: 'Centro de Interpretación Geológica · Estos dos cubos tienen el mismo tamaño. Toca la balanza para soltar el seguro.',
+  cambio: 'Baja el basalto de la izquierda. ¿Será cosa del platillo? Prueba a cambiar los cubos de lado.',
+  moviendo: 'Fíjate en el cubo oscuro y sigue el movimiento de los platillos.',
+  prueba: 'Ahora baja el platillo derecho. El cubo de basalto compacto pesa más que el de tosca. Tienes la ficha en el cuaderno.',
+  derecha: 'El basalto vuelve a bajar a la derecha. La tosca queda arriba.',
+  izquierda: 'Baja el basalto a la izquierda. La tosca queda arriba.',
+  consejo: [
+    'Aquí estaba el Casino de El Pinar. De pequeña me pasaba el día buscando piedras para mi colección.',
+    'Ahora las traigo a la sala para que las pesen los escolares. Hoy he puesto un basalto compacto y una tosca porosa.',
+    '¿Ves los poros? Toca la balanza y prueba a cambiar las muestras de sitio.',
+  ],
+  gracias: [
+    'Hay basaltos con burbujas. Este es muy compacto. La otra muestra es tosca, hecha de cenizas y otros fragmentos volcánicos.',
+    'En algunas casas de El Hierro se tallaba la tosca para rematar el muro bajo las dos aguas del tejado.',
+  ],
+};
 export const PINAR = {
   plaza: {
     nombre: 'Plaza del Mentidero',
     texto: '¡Qué oficio el de este banco! Guarda el sitio a quien espera la guagua y a quien se queda un rato más de tertulia.',
     reverso: 'Frente a los dos tejadillos, busca la casa de los balcones blancos. Ahí estaba el Casino de El Pinar.',
   },
-  casino: {
-    nombre: 'Antiguo Casino',
-    texto: 'El antiguo Casino guarda la historia de la isla en piedras. Hoy alberga el Centro de Interpretación Geológica.',
-    reverso: 'En sus salas se aprende cómo nació El Hierro y qué usos encontraron los artesanos para los materiales volcánicos.',
-  },
+  casino: { nombre: 'Antiguo Casino', entrar: 'Entrar en el Antiguo Casino' },
   chachi: {
     nombre: 'Bar Chachi',
     texto: 'En las mesas verdes de la esquina ya huele a arepas y a carne en vueltas. Desde aquí se ve quién sube por La Paz.',

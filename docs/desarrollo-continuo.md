@@ -191,6 +191,11 @@
   Toca uno de los dos serines o elige «Serín canario». Tras el trino, pasa
   a la segunda página para seguirlo hasta la Publiteca. Si el viajero
   ocupa la acera, el segundo pájaro se queda en el tejadillo.
+- **La balanza de Cira**. Entra por la puerta de la izquierda del antiguo
+  Casino. Habla con Cira, suelta la balanza y cambia los cubos de lado.
+  Puedes tocar los objetos, usar los botones o pulsar E al acercarte.
+  La segunda pesada da una ficha para el cuaderno. Puedes repetirla
+  sin duplicar la ficha y salir en cualquier momento.
 - **El libro de las cuestas**. En la Publiteca aparecen la parada de
   la guagua, La Paz y la torre como recortes de papel. Un toque elige
   destino. Al girar un sol o una luna cambian todos los pasos de ese signo.
@@ -308,6 +313,6 @@
 
 ## Prioridades
 
-- Abrir el Casino de El Pinar y dar vida a la plaza del Mentidero.
+- Montar una casa de dos piedras con Cira. Abrir los bares de la plaza.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

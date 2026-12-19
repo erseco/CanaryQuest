@@ -3,6 +3,8 @@ import { tallerDePiezas } from './piezas';
 import type { CasaPuerto } from '../data/pueblos';
 import { plantaInterior } from './paseo';
 import { persona } from './persona';
+import type { estadoBalanza } from '../sistemas/Balanza';
+import { salaEscolar } from './geologia/sala';
 import { casaDeColmo } from './guinea/casa';
 import { casaDeVerano, jugarEnLaMesa } from './mudada/casa';
 import { camaraSubmarina, revelar, vestuario } from './buceo';
@@ -21,6 +23,7 @@ export function crearInterior() {
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
   let marcar: ReturnType<typeof salaNaval> | undefined;
+  let inclinar: ReturnType<typeof salaEscolar> | undefined;
   let cargar: ((n: number) => void) | undefined;
   let artesana: ReturnType<typeof persona> | undefined;
   return {
@@ -29,6 +32,7 @@ export function crearInterior() {
       marcar?.(sellos);
       campana.visible = recibida;
     },
+    mostrarPesada(estado: ReturnType<typeof estadoBalanza>) { inclinar?.(estado); },
     mudarse(n: number) { cargar?.(n); },
     exponer(tomas: Foto[]) { if (actual?.interior === 'buceo') revelar(fotos, tomas); },
     decorar(casa: CasaPuerto, disponible: boolean) {
@@ -46,8 +50,9 @@ export function crearInterior() {
         grupo.children.forEach(g => g.clear());
         actual = casa;
         marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana) : undefined;
-        cargar = marcar ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
-        const ocupacion = casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
+        inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa) : undefined;
+        cargar = marcar || inclinar ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
+        const ocupacion = inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
         artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;
         if (artesana) {

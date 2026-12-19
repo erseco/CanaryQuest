@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { PUEBLOS } from '../../data/pueblos';
 import type { Sitio, Taller } from '../maqueta';
 import { alturaPaseo } from '../paseo';
 import { terreno } from './terreno';
@@ -37,6 +38,7 @@ export function trazarElPinar(t: Taller): Sitio {
   let repique = 0;
   return {
     amarres: [], enSeco: [], hitos: o.hitos, recortables: o.recortables,
+    fachadas: PUEBLOS['el-pinar'].casas.map(c => o.hitos.find(h => h.nombre === c.nombre)!.superficies[0]),
     callar: aves.callar,
     actualizar(dt, _tiempo, pos, _hablar, _npc, reducir, _fase, _viajero, detalle, _noche, reverso) {
       aves.actualizar(dt, pos, reducir, detalle, reverso);

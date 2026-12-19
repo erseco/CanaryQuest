@@ -1364,6 +1364,15 @@ mecanismos, las fachadas recortadas, el papel, la madera, las plumas y
 el marcapáginas son originales de CanaryQuest (GPL-3.0).
 
 
+La sala con el relieve del volcán, la balanza, las muestras y Cira son
+creaciones propias (GPL-3.0). La distribución interior y el experimento
+son de ficción. El [Cabildo de El Hierro](https://www.elhierro.es/es/centro-de-interpretacion-geologica) documenta el uso
+escolar de una de las salas y la presencia de la piedra en la artesanía.
+La porosidad de la [tosca](https://www.academiacanarialengua.org/diccionario/entrada/tosca/) inspira el aspecto de la muestra.
+La pesada es cualitativa y compara solo los dos cubos de la exposición.
+Para los usos constructivos se han consultado el [artículo 21 sobre la piedra](https://www.elhierro.es/sites/portalc18site/files/Anuncioterri.pdf#page=12)
+y el [planeamiento de El Pinar, pág. 50](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/EH/Pina/PGO/TIP/pgo-epi-die-mi/pgo-epi-die-mi-01.pdf#page=50).
+
 ## Barquillos del Puerto de la Cruz
 
 Los dos modelos sobre los callaos son originales de CanaryQuest (GPL-3.0).
