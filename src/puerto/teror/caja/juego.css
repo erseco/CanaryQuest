@@ -1,0 +1,92 @@
+dialog.diorama.domingo {
+  background: linear-gradient(#1b1638c5, transparent 23%, transparent 73%, #2c1622d1);
+}
+.domingo .campo {
+  cursor: pointer;
+}
+.domingo .rumbo:not([hidden]) {
+  display: flex;
+  gap: 0.32rem;
+  touch-action: none;
+}
+.domingo .rumbo button {
+  font:
+    700 25px/1 system-ui,
+    sans-serif;
+  touch-action: none;
+  padding: 0;
+  min-width: 3.74rem;
+}
+.domingo button.pisado {
+  background: #ffdf89;
+  color: #4f2521;
+}
+.domingo .mandos .principal {
+  min-width: 8rem;
+}
+.domingo button {
+  border-radius: 0.87rem;
+  background: #3e2732;
+  border-color: #ffc677;
+}
+.domingo p {
+  background: #43232cf5;
+}
+.domingo.pausado {
+  background: #271529a6;
+}
+@media (max-width: 490px) {
+  .domingo .mandos .principal {
+    min-width: 5rem;
+  }
+  .domingo .rumbo button {
+    min-width: 2.86rem;
+  }
+  .domingo .rumbo button:not(.volver) {
+    padding: 0;
+    font-size: 21px;
+  }
+  .domingo .mandos,
+  .domingo .rumbo:not([hidden]) {
+    gap: 0.23rem;
+  }
+  .domingo .mandos button:not(.volver) {
+    padding-inline: 0.38em;
+  }
+  .domingo header h2 {
+    font-size: 16px;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.domingo {
+    background: linear-gradient(to right, transparent 48%, #23162c30 61%, #190e20ed 94%);
+  }
+  .domingo .rumbo {
+    grid-column: span 2;
+    grid-row: 2;
+  }
+  .domingo .rumbo button {
+    flex: 1;
+  }
+  .domingo .rumbo button:not(.volver) {
+    padding-block: 0;
+    font-size: 21px;
+  }
+  .domingo .mandos {
+    column-gap: 0.22rem;
+  }
+  .domingo p {
+    min-height: calc(4.75em + 0.48rem);
+  }
+}
+@media (max-height: 325px) and (orientation: landscape) {
+  .domingo .mandos button {
+    min-height: 39px;
+  }
+  .domingo p {
+    min-height: calc(3.88em + 0.38rem);
+  }
+  .domingo header h2 {
+    font-size: 15px;
+  }
+}

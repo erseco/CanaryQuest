@@ -2007,3 +2007,8 @@ Saro, Toño y Dori son personajes ficticios. El juego reúne en la Alameda
 tres puestos representativos del mercado que se extiende por el casco.
 Mesas, mercancías, rótulos y animaciones de creación propia, con la
 licencia del proyecto.
+
+La caja de Saro y su feria nocturna son un juguete ficticio del mercadillo.
+Escenarios de plataformas, taracea, modelos de madera, animación y efectos
+de sonido sintetizados para «Domingo de cuerda» son creaciones propias
+bajo la licencia del proyecto.

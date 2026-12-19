@@ -1,3 +1,4 @@
+import { CAJA_SARO, marcaDomingo, type MarcaDomingo } from './TablasDomingo';
 import { leerRepique, type Golpe } from './Repique';
 import { CHAPA, recuperarCanes, type HuellaCanes } from './ParejasSantaAna';
 import { leerTalon, PASAJE_TRIANA, type Talon } from './Tranvia';
@@ -82,6 +83,7 @@ export interface Partida {
   repique?: Golpe[];
   /** Últimas dos losas firmes de la ronda de Santa Ana. */
   canes?: HuellaCanes;
+  domingo?: MarcaDomingo;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
   disco?: HuellaSol;
   /** Luces que ya han atravesado el disco en el encuentro con Guayota. */
@@ -175,6 +177,11 @@ export const SaveManager = {
         const h = !dato.inventario.includes(SOL) && recuperarSol(dato.disco);
         if (h) dato.disco = h;
         else delete dato.disco;
+      }
+      if (dato.domingo !== undefined) {
+        const marca = !dato.inventario.includes(CAJA_SARO) && marcaDomingo(dato.domingo);
+        if (marca) dato.domingo = marca;
+        else delete dato.domingo;
       }
       if (dato.canes !== undefined) {
         const pareja = !dato.inventario.includes(CHAPA) && recuperarCanes(dato.canes);

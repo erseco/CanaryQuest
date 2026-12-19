@@ -29,6 +29,12 @@
   en ocho tamaños en la calle y en nueve en los relojes y las plazas.
   La importación del entorno no conectó con los servicios cartográficos.
   Queda cotejar las distancias de la maqueta con la cartografía.
+- **Domingo de cuerda**. En Teror, J lleva al puesto de Saro. J en
+  cualquiera de los tres puestos abre la caja. Corre con ← y → y salta
+  con E, o toca las piezas. Los toldos impulsan y los carros se mueven.
+  H permite ir por pasos. R baja al suelo. Se guarda cada encargo.
+  Abre la feria nocturna en la mochila tras reunir los nueve.
+  Se simularon teclado, toques, giro, recarga y repetición desde Mogán.
 - **Triana y Vegueta**. Desde Munguía, toca los números 76 a 82, la
   sombrerería, la rosa y el teatro. Al avanzar cambia el encuadre. El
   cartel de Vegueta lleva a Obispo Codina y permite volver. Cuatro vecinos
@@ -672,6 +678,6 @@
 
 ## Prioridades
 
-- Dar a Saro un encargo jugable y conectar el mercado con un interior.
+- Conectar la mesa de Toño con un obrador visitable.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

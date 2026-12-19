@@ -27,6 +27,7 @@ export function mercadillo(escena: T.Group, hitos: NonNullable<Sitio['hitos']>) 
     const superficies: T.Mesh[] = [];
     g.traverse(o => {
       if (o instanceof T.Mesh) {
+        o.userData.puesto = id;
         superficies.push(o);
         if (o.material instanceof T.MeshStandardMaterial) materiales.add(o.material);
       }
