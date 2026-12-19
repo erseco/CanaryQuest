@@ -3462,27 +3462,27 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       palmeras: [],
       foco: [18, 4],
       suelos: [
-        { r: [26.5, -12.5, 32.5, 24.0] },                              // Avenida Primero de Mayo
-        { r: [31.5, -14.5, 39.5, -6.5] },                              // Explanada Gasolinera Moeve
-        { r: [12.5, -13.5, 27.5, -9.0], y: 1.4, y2: 0, eje: 'x' },     // Carretera de Mata (tramo este)
-        { r: [11.5, -13.5, 16.5, -8.5], y: 1.4 },                      // Enlace norte Domingo Guerra del Río
-        { r: [-18.0, -13.5, 12.5, -9.0], y: 2.2, y2: 1.4, eje: 'x' },  // Carretera de Mata (frente al Castillo, prolongada a la Subida de Mata)
-        { r: [1.0, -9.5, 13.0, -4.5], y: 1.6 },                        // Plazoleta del Castillo de Mata
-        { r: [15.5, 8.5, 27.0, 11.5], y: 2.4, y2: 0, eje: 'x' },       // Escaleras de Primero de Mayo al Risco
-        { r: [12.5, -9.0, 16.5, 9.0], y: 1.4, y2: 2.4, eje: 'z' },     // Domingo Guerra del Río (tramo 1)
-        { r: [12.5, 8.0, 16.5, 12.0], y: 2.4 },                        // Rellano 1 (Escaleras / Calle Turia)
-        { r: [4.5, 8.5, 13.0, 11.2], y: 3.0, y2: 2.4, eje: 'x' },      // Ramificación: Calle Turia
-        { r: [12.5, 11.5, 16.5, 18.0], y: 2.4, y2: 3.1, eje: 'z' },    // Domingo Guerra del Río (tramo 2)
-        { r: [12.5, 17.5, 16.5, 20.5], y: 3.1 },                       // Rellano 2 (Calle Tajo)
-        { r: [3.5, 17.7, 13.0, 20.3], y: 3.8, y2: 3.1, eje: 'x' },     // Ramificación: Calle Tajo
-        { r: [12.5, 20.0, 16.5, 26.5], y: 3.1, y2: 3.8, eje: 'z' },    // Domingo Guerra del Río (tramo 3)
-        { r: [12.5, 26.0, 16.5, 29.0], y: 3.8 },                       // Rellano 3 (Calle Venus)
-        { r: [3.0, 26.2, 13.0, 28.8], y: 4.5, y2: 3.8, eje: 'x' },     // Ramificación: Calle Venus
-        { r: [12.5, 28.5, 16.5, 35.0], y: 3.8, y2: 4.6, eje: 'z' },    // Domingo Guerra del Río (tramo 4)
-        { r: [11.5, 34.5, 17.5, 39.0], y: 4.6 },                       // Mirador alto de Domingo Guerra del Río
-        { r: [4.0, 34.8, 13.0, 37.5], y: 5.0, y2: 4.6, eje: 'x' },     // Ramificación: Calle Saturno
-        { r: [3.5, 36.8, 6.5, 43.0], y: 5.0 },                         // Fondo del callejón Saturno (Bizcocho)
-        { r: [37.0, -14.5, 42.5, 12.0], y: 0 },                        // Calle Bravo Murillo (al este de la gasolinera)
+        { r: [26.5, -13.5, 32.5, 24.0] },                                  // Avenida Primero de Mayo
+        { r: [31.5, -14.5, 39.5, -6.5] },                                  // Explanada Gasolinera Moeve
+        { r: [16.5, -13.5, 26.5, -9.0], y: 1.45, y2: 0, eje: 'x' },        // Carretera de Mata (tramo este)
+        { r: [12.5, -13.5, 16.5, -4.5], y: 1.45 },                         // Enlace norte Domingo Guerra del Río
+        { r: [-18.0, -13.5, 12.5, -9.0], y: 2.2125, y2: 1.45, eje: 'x' },  // Carretera de Mata (frente al Castillo, prolongada a la Subida de Mata)
+        { r: [1.0, -9.0, 12.5, -4.5], y: 1.7375, y2: 1.45, eje: 'x' },     // Plazoleta del Castillo de Mata
+        { r: [16.5, 8.5, 26.5, 11.5], y: 2.4, y2: 0, eje: 'x' },           // Escaleras de Primero de Mayo al Risco
+        { r: [12.5, -4.5, 16.5, 8.0], y: 1.45, y2: 2.4, eje: 'z' },        // Domingo Guerra del Río (tramo 1)
+        { r: [12.5, 8.0, 16.5, 12.0], y: 2.4 },                            // Rellano 1 (Escaleras / Calle Turia)
+        { r: [4.5, 8.5, 12.5, 11.2], y: 3.0, y2: 2.4, eje: 'x' },          // Ramificación: Calle Turia
+        { r: [12.5, 12.0, 16.5, 17.5], y: 2.4, y2: 3.1, eje: 'z' },        // Domingo Guerra del Río (tramo 2)
+        { r: [12.5, 17.5, 16.5, 20.5], y: 3.1 },                           // Rellano 2 (Calle Tajo)
+        { r: [3.5, 17.7, 12.5, 20.3], y: 3.8, y2: 3.1, eje: 'x' },         // Ramificación: Calle Tajo
+        { r: [12.5, 20.5, 16.5, 26.0], y: 3.1, y2: 3.8, eje: 'z' },        // Domingo Guerra del Río (tramo 3)
+        { r: [12.5, 26.0, 16.5, 29.0], y: 3.8 },                           // Rellano 3 (Calle Venus)
+        { r: [3.0, 26.2, 12.5, 28.8], y: 4.5, y2: 3.8, eje: 'x' },         // Ramificación: Calle Venus
+        { r: [12.5, 29.0, 16.5, 34.5], y: 3.8, y2: 4.6, eje: 'z' },        // Domingo Guerra del Río (tramo 4)
+        { r: [11.5, 34.5, 17.5, 39.0], y: 4.6 },                           // Mirador alto de Domingo Guerra del Río
+        { r: [6.5, 34.8, 11.5, 37.5], y: 5.0, y2: 4.6, eje: 'x' },         // Ramificación: Calle Saturno
+        { r: [3.5, 34.8, 6.5, 43.0], y: 5.0 },                             // Fondo del callejón Saturno (Bizcocho)
+        { r: [37.0, -14.5, 42.5, 12.0], y: 0 },                            // Calle Bravo Murillo (al este de la gasolinera)
       ],
       vallas: [
         [33.0, -10.8, 35.2, -9.8],                                     // Isla de surtidores Moeve

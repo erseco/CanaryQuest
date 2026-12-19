@@ -36,6 +36,29 @@ describe('Risco de San Nicolás', () => {
     expect(alturaPaseo(5.0, 41.8, 'risco-san-nicolas')).toBeCloseTo(5.0, 2);
   });
 
+  it('une sin saltos la plazoleta, las escaleras y los rellanos por los que corre Bizcocho', () => {
+    const suelo = (x: number, z: number) => alturaPaseo(x, z, 'risco-san-nicolas');
+    let desnivel = 0;
+    let cruces = 0;
+    function cruzar(x: number, z: number, dx: number, dz: number) {
+      if (!pisa(x - dx, z - dz) || !pisa(x + dx, z + dz)) return;
+      cruces++;
+      desnivel = Math.max(desnivel, Math.abs(suelo(x - dx, z - dz) - suelo(x + dx, z + dz)));
+    }
+    for (const { r: [x0, z0, x1, z1] } of PUEBLOS['risco-san-nicolas'].plano.suelos!) {
+      for (let x = x0; x <= x1; x += 0.125) {
+        cruzar(x, z0, 0, 0.035);
+        cruzar(x, z1, 0, 0.035);
+      }
+      for (let z = z0; z <= z1; z += 0.125) {
+        cruzar(x0, z, 0.035, 0);
+        cruzar(x1, z, 0.035, 0);
+      }
+    }
+    expect(cruces).toBeGreaterThan(500);
+    expect(desnivel).toBeLessThan(0.018);
+  });
+
   it('desde Primero de Mayo se llega andando a cada rincón y al callejón Saturno', () => {
     const origen = inicio('risco-san-nicolas');
     for (const r of PUEBLOS['risco-san-nicolas'].rincones) {

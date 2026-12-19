@@ -203,6 +203,11 @@
   el recuerdo y 234 toques para resolver el libro en seis partidas.
   Los puentes más largos se pliegan en dos para dejar la rueda a la vista.
 
+- **Risco de San Nicolás**. Las rampas enlazan con el rellano de cada
+  callejón. Escalinatas de peldaños completos, pasamanos a los lados y
+  asfalto hacia Mata. Habla con doña Carmen, sube junto al castillo,
+  sigue a Bizcocho por Turia, Tajo y Venus y entra en Saturno desde el
+  mirador. Se ha probado la entrega del corazón al final del callejón.
 - **El Muelle de Puerto de la Cruz**. Se baja a la playita desde la
   calle del muelle entre los barquillos azul y rojo. Se han cerrado los
   dos saltos laterales desde los cantiles. Toca cualquiera de las dos

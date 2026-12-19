@@ -152,6 +152,7 @@ export function trazarRisco(t: Taller): Sitio {
   suelos.forEach((s, idx) => {
     const [x0, z0, x1, z1] = s.r;
     const cuesta = s.y2 !== undefined;
+    const escaleras = idx === 6 || idx === 9 || idx === 12 || idx === 15 || idx === 18;
     // Primero de Mayo (0), Carretera de Mata (2,3,4), Bravo Murillo (20) y Domingo Guerra del Río (7,8,10,11,13,14,16,17) llevan asfalto.
     const esAvenida =
       idx === 0 ||
@@ -168,27 +169,40 @@ export function trazarRisco(t: Taller): Sitio {
       idx === 17 ||
       idx === 20;
     const color = idx === 1 ? '#8f8b85' : idx === 5 ? '#b6ab99' : esAvenida ? '#52545a' : cuesta ? '#9b9187' : '#a89a84';
-    losa(t, s, color, 0.02);
+    if (!escaleras) losa(t, s, color, 0.02);
 
     if (idx === 0) {
       // Aceras y mediana/línea en Avenida Primero de Mayo
       for (const xAcera of [x0 + 0.55, x1 - 0.55]) {
-        pieza(caja, '#c7bfb2', xAcera, 0.04, (z0 + z1) / 2, 1.1, 0.06, z1 - z0);
+        pieza(caja, '#c7bfb2', xAcera, -0.01, (z0 + z1) / 2, 1.1, 0.06, z1 - z0);
       }
       for (let z = z0 + 1.5; z < z1 - 1.5; z += 2.8) {
         pieza(caja, '#e8e2d5', (x0 + x1) / 2, 0.03, z, 0.14, 0.02, 1.2);
       }
-    } else if (idx === 6) {
-      // Escaleras que suben desde Primero de Mayo hasta Domingo Guerra del Río
-      for (let x = x0 + 0.4; x < x1 - 0.4; x += 0.65) {
-        pieza(caja, '#8d8378', x, calle(x, 10) + 0.04, 10, 0.28, 0.12, 2.7);
+    } else if (escaleras) {
+      // Cada huella corta el plano de marcha por su centro. El desnivel visual
+      // en el borde de un escalón queda por debajo de cinco centímetros.
+      const z = (z0 + z1) * 0.5;
+      const n = Math.ceil((x1 - x0) / 0.4);
+      const paso = (x1 - x0) / n;
+      for (let i = 0; i < n; i++) {
+        const x = x0 + (i + 0.5) * paso;
+        const y = calle(x, z);
+        const borde = i === 0 ? -0.008 : i === n - 1 ? 0.008 : 0;
+        pieza(caja, i % 2 ? '#a69584' : '#ab9b88', x + borde, y - 0.16, z, paso + Math.abs(2 * borde), 0.32, z1 - z0 + 0.03);
+        pieza(caja, '#d7c6af', x + paso * 0.4, y - 0.018, z, paso * 0.22, 0.045, z1 - z0);
       }
-      for (const zBar of [8.6, 11.4]) {
-        const y0 = calle(x0, zBar),
-          y1 = calle(x1, zBar);
-        const largo = Math.hypot(x1 - x0, y1 - y0);
-        const incl = Math.atan2(y1 - y0, x1 - x0);
-        pieza(caja, '#4a4e54', (x0 + x1) / 2, (y0 + y1) / 2 + 0.72, zBar, largo, 0.06, 0.06, 0, 0, incl);
+      if (idx !== 6) return;
+      const dy = (s.y2 ?? 0) - (s.y ?? 0);
+      for (const zBar of [z0 - 0.24, z1 + 0.24]) {
+        for (let i = 0; i <= 8; i++) {
+          const x = x0 + 0.34 + i * (x1 - x0 - 0.68) / 8;
+          pieza(poste, '#3a585a', x, calle(x, z) + 0.22, zBar, 0.055, 1.18, 0.055);
+        }
+        for (const y of [0.4, 0.8]) {
+          pieza(caja, '#3a585a', (x0 + x1) / 2, calle((x0 + x1) / 2, z) + y, zBar,
+            Math.hypot(x1 - x0, dy) - 0.45, 0.075, 0.075, 0, 0, Math.atan2(dy, x1 - x0));
+        }
       }
     } else if (esAvenida && idx >= 7) {
       // Aceras de Domingo Guerra del Río
@@ -197,17 +211,12 @@ export function trazarRisco(t: Taller): Sitio {
           y1 = calle(xAcera, z1);
         const largo = Math.hypot(z1 - z0, y1 - y0);
         const incl = Math.atan2(y1 - y0, z1 - z0);
-        pieza(caja, '#bdb4a6', xAcera, (y0 + y1) / 2 + 0.03, (z0 + z1) / 2, 0.7, 0.06, largo, -incl);
+        pieza(caja, '#bdb4a6', xAcera, (y0 + y1) / 2 - 0.01, (z0 + z1) / 2, 0.7, 0.06, largo, -incl);
       }
-    } else if (cuesta) {
-      // Peldaños en las ramificaciones del Risco (Turia, Tajo, Venus, Saturno)
-      const porX = s.eje === 'x';
-      const desde = porX ? x0 : z0;
-      const hasta = porX ? x1 : z1;
-      for (let a = desde + 0.4; a < hasta - 0.4; a += 0.65) {
-        const x = porX ? a : (x0 + x1) / 2;
-        const z = porX ? (z0 + z1) / 2 : a;
-        pieza(caja, '#7c7167', x, calle(x, z) + 0.03, z, porX ? 0.24 : 1.8, 0.08, porX ? 1.8 : 0.24);
+    } else if (idx === 2 || idx === 4) {
+      const pendiente = Math.atan2((s.y2 ?? 0) - (s.y ?? 0), x1 - x0);
+      for (let x = x0 + 1.2; x < x1 - 0.8; x += 2.5) {
+        pieza(caja, '#e8e2d5', x, calle(x, -11.25) + 0.007, -11.25, 1.2, 0.012, 0.085, 0, 0, pendiente);
       }
     }
   });
@@ -227,9 +236,7 @@ export function trazarRisco(t: Taller): Sitio {
     // Marquesina blanca con franja naranja/roja Moeve
     pieza(caja, '#f3efe8', gx + 0.4, 3.4, gz, 4.6, 0.3, 4.2);
     pieza(caja, '#e25326', gx + 0.4, 3.6, gz, 4.72, 0.14, 4.32);
-    for (const dz of [-1.4, 1.4]) {
-      pieza(caja, '#d8d3cb', gx + 0.4, 1.7, gz + dz, 0.32, 3.4, 0.32);
-    }
+    pieza(caja, '#d8d3cb', gx, 1.7, gz, 0.32, 3.4, 0.32);
     // Isla de surtidores (`vallas`: [33.0, -10.8, 35.2, -9.8])
     pieza(caja, '#c4bdb4', 34.1, 0.1, gz, 2.1, 0.2, 0.85);
     for (const sx of [33.5, 34.7]) {
@@ -244,10 +251,10 @@ export function trazarRisco(t: Taller): Sitio {
     pieza(caja, '#7fa9bc', 37.4, 1.25, -10.87, 2.1, 1.7, 0.05);
     ventanas.push([37.4, 1.25, -10.85, 2.0, 1.6, 0.04]);
     // Rótulo alto en la esquina del cruce
-    pieza(caja, '#5e6268', 32.0, 2.2, -7.2, 0.24, 4.4, 0.24);
-    pieza(caja, '#f2eee8', 32.0, 4.1, -7.2, 1.35, 1.1, 0.28);
-    pieza(caja, '#e25326', 32.0, 4.35, -7.2, 1.4, 0.34, 0.3);
-    ventanas.push([32.0, 4.0, -7.2, 1.15, 0.7, 0.32]);
+    pieza(caja, '#5e6268', 33.03, 2.2, -6.12, 0.24, 4.4, 0.24);
+    pieza(caja, '#f2eee8', 33.03, 4.1, -6.12, 1.35, 1.1, 0.28);
+    pieza(caja, '#e25326', 33.03, 4.35, -6.12, 1.4, 0.34, 0.3);
+    ventanas.push([33.03, 4.0, -6.12, 1.15, 0.7, 0.32]);
   }
 
   // --- Castillo de Mata: baluarte poligonal del siglo XVI y Museo de la Ciudad y del Mar ---
@@ -255,7 +262,7 @@ export function trazarRisco(t: Taller): Sitio {
   {
     const cbase = 1.6;
     // Zócalo inferior en talud de cantería oscura.
-    pieza(caja, '#6e665e', 5.4, cbase + 0.5, -0.9, 8.4, 1.0, 6.6);
+    pieza(caja, '#6e665e', 5.4, cbase + 0.21, -0.9, 8.4, 1.58, 6.6);
     // Cuerpo principal del baluarte, alto y macizo.
     superficie(caja, canteria, 5.4, cbase + 3.0, -0.9, 7.4, 5.0, 6.0, 2.4);
     // Proa abaluartada mirando al oeste-norte, hacia la Subida de Mata.
@@ -284,8 +291,13 @@ export function trazarRisco(t: Taller): Sitio {
       ventanas.push([12.12, cbase + 2.8, vz, 0.04, 1.0, 0.6]);
     }
     // Puerta histórica de acceso desde la plazoleta norte.
-    pieza(caja, '#6d645b', 6.5, cbase + 1.4, -4.0, 1.8, 2.9, 0.2);
-    pieza(caja, '#3d2c20', 6.5, cbase + 1.25, -4.03, 1.3, 2.4, 0.14);
+    pieza(caja, '#b7a593', 6.5, cbase - 0.12, -4.34, 1.85, 0.29, 0.36);
+    pieza(caja, '#6d645b', 6.5, cbase + 1.4, -4.1, 1.8, 2.9, 0.24);
+    pieza(caja, '#3d2c20', 6.5, cbase + 1.25, -4.18, 1.3, 2.4, 0.14);
+    for (const dx of [-0.48, -0.24, 0, 0.24, 0.48])
+      pieza(caja, '#64432e', 6.5 + dx, cbase + 1.25, -4.26, 0.215, 2.32, 0.025);
+    for (const dy of [0.48, 1.87]) pieza(caja, '#25262b', 6.5, cbase + dy, -4.29, 1.23, 0.115, 0.025);
+    pieza(esfera, '#cb984e', 6.74, cbase + 1.1, -4.33, 0.075, 0.075, 0.075);
     // Cañoneras / troneras en el muro norte.
     for (const dx of [3.5, 7.6]) pieza(caja, '#2c2724', dx, cbase + 3.1, -3.95, 0.4, 0.6, 0.16);
   }
@@ -300,37 +312,40 @@ export function trazarRisco(t: Taller): Sitio {
   }
 
   // --- Subida de Mata: la carretera que trepa por el oeste, con su murete y su aparcamiento en alto ---
-  pieza(caja, '#8e8477', -12, 1.9, -11.2, 8, 0.5, 1.6);
-  pieza(caja, '#cfc5b6', -12, 2.18, -11.2, 8.2, 0.1, 1.7);
-  pieza(caja, '#7d7770', -16.5, 2.15, -10.5, 3.2, 0.14, 2.0); // aparcamiento de la Subida de Mata
-  for (const dx of [-1.0, 0.0, 1.0]) pieza(caja, '#9b9187', -16.5 + dx, 2.1, -10.5, 0.08, 0.05, 2.0);
+  const angulo = Math.atan2(calle(-8, -11) - calle(-16, -11), 8);
+  const cota = calle(-12, -11);
+  pieza(caja, '#8e8477', -12, cota + 0.05, -13.94, 8, 0.78, 0.45, 0, 0, angulo);
+  pieza(caja, '#cfc5b6', -12, cota + 0.47, -13.94, 8.2, 0.1, 0.54, 0, 0, angulo);
+  for (const x of [-17.8, -16.3, -14.8]) {
+    pieza(caja, '#dedbc6', x, calle(x, -10.1) + 0.01, -10.1, 0.055, 0.016, 1.95, 0, 0, angulo);
+  }
 
   // --- Árboles urbanos en Primero de Mayo y farolas ---
   for (const [ax, az] of [
-    [32.1, 21.0],
-    [32.1, 14.0],
-    [32.1, 6.0],
-    [32.1, -2.0],
-    [26.9, 20.0],
-    [26.9, 13.0],
-    [26.9, 3.0],
-    [26.9, -5.0],
+    [32.86, 21.0],
+    [32.86, 14.0],
+    [32.86, 6.0],
+    [32.86, -2.0],
+    [26.09, 20.0],
+    [26.09, 13.0],
+    [26.09, 3.0],
+    [26.09, -5.0],
   ]) {
-    pieza(poste, '#684f3b', ax, 1.15, az, 0.22, 2.3, 0.22);
-    pieza(esfera, '#4f7a44', ax, 2.7, az, 1.15, 0.95, 1.15);
-    pieza(esfera, '#5f8d50', ax + 0.32, 2.5, az - 0.25, 0.72, 0.62, 0.72);
+    pieza(poste, '#684f3b', ax, 1, az, 0.22, 2.65, 0.22);
+    pieza(esfera, '#4f7a44', ax, 3.26, az, 1.15, 0.95, 1.15);
+    pieza(esfera, '#5f8d50', ax + 0.32, 3.03, az - 0.25, 0.72, 0.62, 0.72);
   }
   for (const [fx, fz] of [
-    [27.2, 17.0],
-    [27.2, 1.0],
-    [16.2, -5.0],
-    [12.8, 4.0],
-    [16.2, 14.0],
-    [12.8, 22.0],
-    [16.2, 31.0],
+    [26.13, 17.0],
+    [26.13, 1.0],
+    [16.85, -5.0],
+    [12.15, 4.0],
+    [16.85, 14.0],
+    [12.15, 22.0],
+    [16.85, 31.0],
   ]) {
-    const fy = calle(fx, fz);
-    pieza(poste, '#32363a', fx, fy + 1.65, fz, 0.11, 3.3, 0.11);
+    const fy = calle(fx > 20 ? 27 : 14.5, fz);
+    pieza(poste, '#32363a', fx, fy + 1.5, fz, 0.11, 3.6, 0.11);
     pieza(caja, '#ffe09b', fx, fy + 3.32, fz, 0.34, 0.22, 0.34);
     ventanas.push([fx, fy + 3.32, fz, 0.28, 0.18, 0.28]);
   }
@@ -379,7 +394,7 @@ export function trazarRisco(t: Taller): Sitio {
       sz = nx ? w : d;
     ocupado.push([x - sx / 2, z - sz / 2, x + sx / 2, z + sz / 2]);
     pieza(caja, color, x, h / 2, z, sx, h, sz);
-    pieza(caja, '#6e6a64', x, 0.9, z, sx + 0.06, 1.8, sz + 0.06);
+    pieza(caja, '#6e6a64', x, 0.76, z, sx + 0.06, 2.08, sz + 0.06);
     pieza(caja, '#e5ddd0', x, h + 0.12, z, sx + 0.16, 0.24, sz + 0.16);
     const f = fachada(x, z, d / 2, 0, frente);
     f.pieza('#455563', 0, 1.1, 0.04, w * 0.65, 1.6, 0.06);
@@ -398,7 +413,7 @@ export function trazarRisco(t: Taller): Sitio {
     [14.5, 5.2, 7.0, '#c8d2da'],
     [20.4, 4.8, 6.2, '#e6c68e'],
   ] as [number, number, number, string][]) {
-    edificioUrbano(35.5, z, w, 4.2, h, 'o', color);
+    edificioUrbano(35.0, z, w, 3.34, h, 'o', color);
   }
 
   /** Casita de una o dos plantas del Risco de San Nicolás, de fachada pintada. */
@@ -419,7 +434,7 @@ export function trazarRisco(t: Taller): Sitio {
     const tinte = paleta[i % paleta.length],
       pg = postigos[i % postigos.length];
     pieza(caja, tinte, x, base + h / 2, z, sx, h, sz);
-    pieza(caja, '#7d7368', x, base + 0.08, z, sx + 0.04, 0.16, sz + 0.04);
+    pieza(caja, '#7d7368', x, base - 0.44, z, sx + 0.04, 1.2, sz + 0.04);
     if (i % 2 === 0) {
       for (const lado of [-1, 1])
         superficie(caja, teja, x, base + h + 0.28 + sz * 0.06, z + lado * sz * 0.25, sx + 0.3, 0.13, sz * 0.57, 1.85, lado * 0.24);
@@ -455,24 +470,23 @@ export function trazarRisco(t: Taller): Sitio {
 
   // Casitas en las calles Turia, Tajo y Venus
   for (const [x, z, f] of [
-    [7.2, 6.4, 's'],
-    [7.2, 13.3, 'n'],
-    [6.8, 15.6, 's'],
-    [6.8, 22.4, 'n'],
-    [6.2, 24.1, 's'],
-    [6.2, 30.9, 'n'],
+    [7.2, 12.75, 'n'],
+    [6.8, 16.15, 's'],
+    [6.8, 21.77, 'n'],
+    [6.2, 24.75, 's'],
+    [6.2, 30.2, 'n'],
   ] as [number, number, Frente][]) {
-    casita(x, z, 2.8, 3.0, 3.1, f);
+    casita(x, z, 2.8, 2.1, 3.1, f);
   }
 
   // Calle Turia, 3: la casita del vecino, con su número junto a la puerta.
   {
     const bx = 5.8,
-      bz = 7.8,
-      by = altura(bx, bz);
-    casita(bx, bz, 2.8, 3.0, 2.8, 's');
-    pieza(caja, '#f6f1e6', bx + 1.0, by + 1.4, bz + 1.42, 0.32, 0.26, 0.06);
-    pieza(caja, '#4a3b30', bx + 1.0, by + 1.4, bz + 1.46, 0.22, 0.18, 0.03);
+      bz = 6.46,
+      by = calle(bx, 9.8) - 0.03;
+    casita(bx, bz, 3.4, 3.0, 2.8, 's', by);
+    pieza(caja, '#f6f1e6', bx + 1.0, by + 1.4, bz + 1.53, 0.32, 0.26, 0.06);
+    pieza(caja, '#4a3b30', bx + 1.0, by + 1.4, bz + 1.58, 0.22, 0.18, 0.03);
   }
 
   // Calle Bravo Murillo: casas escalonadas al este de la gasolinera.
@@ -485,7 +499,7 @@ export function trazarRisco(t: Taller): Sitio {
   ] as [number, number][])
     casita(44.5, z, 3.0, 3.0, h, 'o');
 
-  // --- Callejón sin salida de Calle Saturno (x ∈ [3.5, 6.5], z ∈ [36.8, 43.0], y = 5.0) ---
+  // --- Callejón sin salida de Calle Saturno (x ∈ [3.5, 6.5], z ∈ [34.8, 43.0], y = 5.0) ---
   casita(1.5, 38.8, 2.8, 3.0, 3.2, 'e', 5.0);
   casita(1.5, 42.0, 2.8, 3.0, 3.4, 'e', 5.0);
   casita(8.5, 39.8, 2.8, 3.0, 3.2, 'o', 5.0);

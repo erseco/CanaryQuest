@@ -1370,3 +1370,10 @@ Los dos modelos sobre los callaos son originales de CanaryQuest (GPL-3.0).
 El casco se construye a partir de siete secciones y se coloca con la
 pendiente de la playa de la maqueta. Los colores, los remos y los
 calzos son interpretaciones del juego.
+
+
+## Risco de San Nicolás
+
+El firme de las calles, las escalinatas, sus pasamanos y la puerta
+de madera del castillo son modelos propios de CanaryQuest (GPL-3.0).
+El desnivel y el tamaño de las huellas se adaptan al paso del personaje.
