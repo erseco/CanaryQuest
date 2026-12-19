@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { VUELTA } from '../../sistemas/Linterna';
 import type { Taller } from '../maqueta';
 import { EJE_LINTERNA as eje, TORRE } from './orchilla-plano';
 
@@ -94,6 +95,7 @@ function optica() {
   const cristal = new T.MeshStandardMaterial({ color: '#b7c8b7', emissive: '#ffcb68', roughness: 0.18 });
   const lente = new T.Mesh(new T.CylinderGeometry(0.61, 0.61, 0.986, 20), cristal);
   lente.position.copy(farol.position);
+  lente.userData.linterna = true;
   farol.visible = false;
   return {
     farol, lente,
@@ -101,7 +103,7 @@ function optica() {
       // Una vuelta en veinte segundos. Cada panel ilumina el mismo rumbo
       // cinco segundos después del anterior.
       farol.visible = noche > 0.07;
-      farol.rotation.y = quieto ? 0.576 : tiempo * PI / 10;
+      farol.rotation.y = quieto ? 0.576 : tiempo * 2 * PI / VUELTA;
       cristal.emissiveIntensity = 0.147 + 2.4 * noche;
       haz.uniforms.intensidad.value = noche;
     },

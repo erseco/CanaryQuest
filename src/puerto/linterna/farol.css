@@ -1,0 +1,38 @@
+.farol-de-bolsillo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: .55rem auto 1rem;
+  padding: .68rem;
+  gap: .36rem;
+  color: #fff2cc;
+  background: radial-gradient(ellipse at 25% 80%, #286477, #173044 54%, #171d36);
+  border: 2px solid #986b41;
+  border-radius: 14px;
+  font: bold 1rem/1.26 Georgia, serif;
+  text-align: center;
+}
+.farol-de-bolsillo svg { width: min(45%, 12rem, 27dvh); flex-shrink: 0; }
+.farol-de-bolsillo figcaption { max-width: 16rem; }
+.cuaderno .farol-de-bolsillo button {
+  display: block;
+  min-height: 44px;
+  border-radius: 1.5rem;
+  padding: .3rem .9rem;
+  margin: .45rem auto 0;
+  color: #3b260f;
+  border: 2px solid #ffdfa3;
+  background: #fdc868;
+  font-weight: bold;
+  cursor: pointer;
+}
+.farol-de-bolsillo button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.farol-de-bolsillo .luz { opacity: 0; }
+.farol-de-bolsillo.encendido .luz { animation: luz-de-orchilla var(--intervalo) ease-in-out infinite; }
+@keyframes luz-de-orchilla {
+  0%, 100% { opacity: 1; }
+  11%, 91% { opacity: .14; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farol-de-bolsillo.encendido .luz { animation: none; opacity: 1; }
+}

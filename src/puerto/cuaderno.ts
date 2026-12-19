@@ -3,6 +3,7 @@ import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { estampa } from './tubo/lamina';
+import { FAROL } from '../sistemas/Linterna';
 import { RELOJ } from '../sistemas/Reloj';
 import { LAMINA } from '../sistemas/TuboGuinea';
 import { MANIFIESTO } from '../sistemas/Pescante';
@@ -58,6 +59,13 @@ export function crearCuaderno(partida: Partida, reintentar: () => void) {
         contenido.append(aviso);
       }
       if (tipo === 'inventario') {
+        if (partida.inventario.includes(FAROL)) {
+          const figura = document.createElement('figure');
+          contenido.append(figura);
+          void import('./linterna/farol').then(({ deOrchilla }) => {
+            if (dialogo.open && figura.isConnected) deOrchilla(figura);
+          }).catch(() => figura.remove());
+        }
         if (partida.inventario.includes(RELOJ)) {
           const figura = document.createElement('figure');
           contenido.append(figura);

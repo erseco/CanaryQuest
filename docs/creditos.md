@@ -1293,3 +1293,9 @@ afloramientos de esa parada ilustran procesos geológicos de la zona.
 - [Itinerarios didácticos y geopatrimoniales por la isla de El Hierro](https://volcanescalatrava.web.uclm.es/Itinerarios%20Geopatrimoniales.%20El%20Hierro.pdf#page=173)
   y [Naturaleza canaria](https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/.content/publicaciones/archivos/documento/naturaleza_canaria_medio_fisico.pdf#page=155)
   para las lavas cordadas y las coladas de escorias.
+
+En **La primera luz** se puede montar una maqueta de cuatro paneles y
+escuchar un tono de juego cada cinco segundos. El banco de pruebas, las
+tres bocanas, las boyas de juguete y el farol son invenciones. La falúa
+comparte casco y animación de remo con el viaje del correíllo. Modelos,
+oleaje, farol en SVG y sonidos sintetizados son propios (GPL-3.0).

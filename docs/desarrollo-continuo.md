@@ -156,6 +156,13 @@
   La posición relativa se contrastó con mapas y panorámicas. Las consultas
   de Catastro y elevaciones del IGN no devolvieron datos para esta maqueta.
 
+- **La primera luz**. En el faro, toca el cristal o pulsa F. Arrastra
+  las tres lentes hasta las estrellas y rema hacia la boya que repite el
+  ritmo de la torre. E da un paso con ayuda. El farol del inventario
+  se enciende y se apaga. Se probaron las 165 posiciones de partida,
+  las tres bocanas sin ayuda, seis configuraciones de pantalla, cinco
+  retornos al título y la apertura y el cierre de veinte partidas.
+
 ## Navegación, costa y comprobaciones
 
 - En el mapa, tocar un nombre o su marca traza una ruta de puntos por tierra.
@@ -235,6 +242,6 @@
 
 ## Prioridades
 
-- Dar vida al primer encendido en Orchilla y al viaje de la piedra.
+- Recrear el viaje de la piedra en Orchilla. Recorrer y documentar El Pinar.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

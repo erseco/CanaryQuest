@@ -1,9 +1,8 @@
 import * as T from 'three';
 import { FONDEADERO } from '../../sistemas/Correo';
-import { falua } from '../falua';
+import { armarFalua } from '../remar';
 import { modeloGaviota } from '../gaviotas';
 import { aguaDeLaPunta } from '../muelleAntiguo';
-import { persona } from '../persona';
 import { tallerDePiezas } from '../piezas';
 
 const { PI, sin, cos } = Math;
@@ -99,49 +98,12 @@ function aves(escena: T.Scene) {
   };
 }
 
-/** El punto de apoyo del remo es fijo. Cada empuñadura sigue a su mano
- * al doblar los codos, también cuando el bote cabecea o vira. */
-function armarFalua(escena: T.Scene) {
-  const bote = falua(), remero = persona(0.196, 0, false, 'pescador');
-  remero.scale.setScalar(0.791);
-  remero.rotation.y = -PI / 2;
-  remero.position.y = -0.066;
-  bote.add(remero);
-  bote.scale.setScalar(0.637);
-  escena.add(bote);
-  const { pieza, reunir, bola } = tallerDePiezas();
-  pieza('#c78245', 0.2, 0.236, 0, 0.39, 0.109, 1.703);
-  for (const l of [-1, 1])
-    pieza('#884129', -0.037, 0.353, l * 0.869, 0.087, 0.216, 0.091);
-  reunir(bote);
-  const manos = [new T.Vector3(), new T.Vector3()];
-  const remos = manos.map(() => {
-    const remo = new T.Group();
-    pieza('#b47439', 0, 0, 0.929, 0.065, 0.066, 2.149);
-    pieza('#e49043', 0, 0, 1.893, 0.276, 0.086, 0.987, bola);
-    pieza('#fddfa4', 0, 0, 1.985, 0.174, 0.072, 0.109);
-    reunir(remo, false);
-    bote.add(remo);
-    return remo;
-  });
-  const eje = new T.Vector3(0, 0, 1), direccion = new T.Vector3();
-  return {
-    bote,
-    remar(llegada: number) {
-      remero.remar(llegada * 8 * PI - 0.831, manos);
-      for (const [i, remo] of remos.entries()) {
-        remo.position.copy(bote.worldToLocal(manos[i]));
-        direccion.set(-0.037, 0.389, i ? 0.869 : -0.869).sub(remo.position);
-        remo.quaternion.setFromUnitVectors(eje, direccion.normalize());
-      }
-    },
-  };
-}
-
 export function costa(escena: T.Scene) {
   orilla(escena);
   const moverAves = aves(escena), mar = aguaDeLaPunta(escena, false);
-  const { bote, remar } = armarFalua(escena);
+  const { bote, remar } = armarFalua('pescador');
+  bote.scale.setScalar(0.637);
+  escena.add(bote);
   const viaje = new T.CatmullRomCurve3([
     [4.015, -4.273], [6.244, -3.085], [7.136, -0.551], [6.82, 1.99], [4.831, 3.115], [1.315, 3.036],
   ].map(([x, z]) => new T.Vector3(x + punta, 0, z)));
@@ -154,6 +116,6 @@ export function costa(escena: T.Scene) {
     viaje.getTangentAt(tramo, dir);
     bote.position.y = 0.208 + 0.063 * sin(t * 2.17);
     bote.rotation.set(0.096 * sin(t * 1.991), Math.atan2(-dir.z, dir.x), 0.034 * sin(t * 1.4), 'YXZ');
-    remar(llegada);
+    remar(llegada * 8 * PI - 0.831);
   };
 }

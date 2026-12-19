@@ -2,6 +2,7 @@ import { casilla } from './almacen';
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
 import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
+import { FAROL, farolValido, type Farol } from './Linterna';
 import { galeriasGuardadas, LAMINA, PARADAS } from './TuboGuinea';
 import { LAGARTO, SOLANAS, solesGuardados } from './Solana';
 import { OJALES, PANUELO, puntadasValidas } from './Colada';
@@ -55,6 +56,8 @@ export interface Partida {
   tubo?: number;
   /** Posición de las agujas y campanadas ya acertadas en la villa. */
   reloj?: Cuerda;
+  /** Posiciones de las lentes o próxima bocana de la maqueta de Orchilla. */
+  linterna?: Farol;
   oficios?: Partial<Record<Oficio, number[]>>;
   inventario: string[];
   corazones: number;
@@ -106,6 +109,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.linterna !== undefined) {
+        const farol = !dato.inventario.includes(FAROL) && farolValido(dato.linterna);
+        if (farol) dato.linterna = farol;
+        else delete dato.linterna;
       }
       if (dato.reloj !== undefined) {
         const cuerda = !dato.inventario.includes(RELOJ) && cuerdaValida(dato.reloj);

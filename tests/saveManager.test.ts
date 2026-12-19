@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { RELOJ } from '../src/sistemas/Reloj';
+import { FAROL } from '../src/sistemas/Linterna';
 import { LAMINA, PARADAS } from '../src/sistemas/TuboGuinea';
 import { LAGARTO, SOLANAS } from '../src/sistemas/Solana';
 import { PANUELO } from '../src/sistemas/Colada';
@@ -345,5 +346,22 @@ it('conserva las agujas y campanadas y descarta avances incoherentes de la villa
   p.inventario.push(RELOJ);
   SaveManager.guardar(p);
   delete p.reloj;
+  expect(SaveManager.cargar()).toEqual(p);
+});
+
+it('conserva un ajuste de la óptica o una cala de Orchilla sin duplicar la recompensa', () => {
+  const p = SaveManager.nueva();
+  p.linterna = { lentes: [0, 3, 5, 11], tramo: -1 };
+  SaveManager.guardar(p);
+  expect(SaveManager.cargar()).toEqual(p);
+  p.linterna.tramo = 2;
+  SaveManager.guardar(p);
+  expect(SaveManager.cargar()?.linterna).toBeUndefined();
+  p.linterna.lentes = [0, 3, 6, 9];
+  SaveManager.guardar(p);
+  expect(SaveManager.cargar()).toEqual(p);
+  p.inventario.push(FAROL);
+  SaveManager.guardar(p);
+  delete p.linterna;
   expect(SaveManager.cargar()).toEqual(p);
 });
