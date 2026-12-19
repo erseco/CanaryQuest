@@ -7,6 +7,7 @@ import { refugioValido } from './Bizcocho';
 import { casilla } from './almacen';
 import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
+import { recuperarViajero, type Atuendo } from './Viajero';
 import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
 import { lecturaValida, MARCAPAGINAS, type Lectura } from './Libro';
 import { VAPOR, amarresValidos } from './Remolque';
@@ -46,6 +47,12 @@ export interface Partida {
   version: 1;
   islaActual: IslaId;
   pueblo?: Pueblo;
+  visitas?: Pueblo[];
+  postal?: Pueblo | 'mapa';
+  atuendo?: Atuendo;
+  mapaTeide?: 1 | 2;
+  /** Sin valor hasta encontrar a Chispa. Con false descansa en casa. */
+  chispa?: boolean;
   escala?: string;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
@@ -302,6 +309,7 @@ export const SaveManager = {
       else delete dato.trazado;
       const gato = dato.misiones.bizcocho;
       if (!refugioValido(dato.refugio) || gato?.estado !== 'activa' || gato.paso !== 1) delete dato.refugio;
+      recuperarViajero(dato);
       return dato;
     } catch {
       return null;

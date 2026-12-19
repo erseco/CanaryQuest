@@ -8,6 +8,7 @@ import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta, trazados } from './maqueta';
 import { crearFauna } from './fauna';
+import { crearChispa } from './chispa';
 import type { Panorama } from '../data/panoramas';
 import { DISTANCIA_INICIAL, marcoPanorama, mirarDetalle, mirarPanorama, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
@@ -89,6 +90,10 @@ import { abrirLance } from './tramo/lance';
 import { crearRetratosDialogo } from './retratosDialogo';
 import { crearCuaderno, nombreObjeto } from './cuaderno';
 import { menuPaseo, type AjustesPaseo } from './menuPaseo';
+import { prepararRopa } from './ropa';
+import { paraPasear, PREMIOS } from '../sistemas/Viajero';
+import { VIAJERO } from '../data/dialogos';
+import { abrirPostales } from './postales';
 import { entregas, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { abrirOficio } from './oficios';
 import { crearMedidor } from './rendimiento';
@@ -366,6 +371,12 @@ export async function abrirPuerto(
   escena.add(jugador);
   if (llegada) jugador.position.set(llegada.x, 0, llegada.z);
   jugador.visible = !escaparate;
+  const vestir = datosPartida && prepararRopa(jugador);
+  if (datosPartida) vestir?.(paraPasear(datosPartida.partida));
+  const playaChispa = barrio.rincones.find(r => r.chispa);
+  const chispa = datosPartida && (playaChispa || datosPartida.partida.chispa !== undefined)
+    ? crearChispa(pueblo, datosPartida.partida, playaChispa) : undefined;
+  if (chispa) escena.add(chispa.grupo);
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
   const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || jameos || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
@@ -2029,7 +2040,12 @@ export async function abrirPuerto(
       nombre: r.nombre,
       punto: r,
       activar: () => {
-        if (r.pescante && datosPartida) descargarFalua(r);
+        if (r.chispa && datosPartida && datosPartida.partida.chispa === undefined) {
+          datosPartida.partida.chispa = true;
+          datosPartida.guardar();
+          datosPartida.sonido(true);
+          contar({ ...r, nombre: VIAJERO.encuentro, texto: VIAJERO.amigo, reverso: r.texto });
+        } else if (r.pescante && datosPartida) descargarFalua(r);
         else if (r.tramo && tramo) {
           teclas.clear();
           ruta = [];
@@ -2526,6 +2542,19 @@ export async function abrirPuerto(
         case 'menu':
           abrirMenu();
           break;
+        case 'postales':
+          if (datosPartida) trabajo = abrirPostales(root, datosPartida.partida, datosPartida.guardar);
+          break;
+        case 'viajero':
+          if (datosPartida && vestir) {
+            const { partida, guardar } = datosPartida;
+            iniciar(() => import('./vestidor'), ({ abrirVestidor }) => abrirVestidor(root, partida, () => {
+              vestir(paraPasear(partida));
+              sol.shadow.needsUpdate = true;
+              guardar();
+            }));
+          }
+          break;
         case 'misi':
           visitar(indiceGato);
           break;
@@ -2835,6 +2864,7 @@ export async function abrirPuerto(
       litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(pardelas?.g.visible && !verPardelas.hidden ? [pardelas.g] : []),
+        ...(chispa?.grupo.visible && datosPartida?.partida.chispa === undefined ? [chispa.grupo] : []),
         ...(barquilla?.visible && !remar.hidden ? [barquilla] : []), ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
@@ -2846,6 +2876,7 @@ export async function abrirPuerto(
     // Evita pulsar un cartel o una puerta al otro lado de un desnivel.
     const objeto = elegido && (!punto || elegido.distance <= punto.distancia + 0.06) ? elegido.object : null;
     for (let obj: T.Object3D | null = objeto; obj; obj = obj.parent) {
+      if (obj === chispa?.grupo) return { gesto: 'mirar', hacer: () => visitar(lugares.findIndex(l => l.punto === playaChispa)) };
       if (obj === pardelas?.g) return { gesto: 'mirar', hacer: volarConPardelas };
       if (obj === barquilla) return { gesto: 'usar', hacer: jugarBarquilla };
       const i = aRincon.get(obj) ?? fachadas.indexOf(obj as T.Mesh);
@@ -3306,6 +3337,7 @@ export async function abrirPuerto(
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
     jugador.bracear(faseCaminar, pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
+    chispa?.actualizar(jugador, casaActual, tiempo, dt, reducir);
     apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, escaparate ? undefined : pisada);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
@@ -3463,6 +3495,19 @@ export async function abrirPuerto(
   }
   animacion = requestAnimationFrame(frame);
   return {
+    estreno() {
+      if (!datosPartida) return;
+      const n = datosPartida.partida.visitas?.length;
+      const premio = n === PREMIOS.gafas ? VIAJERO.gafas : n === PREMIOS.sombrero ? VIAJERO.sombrero : undefined;
+      if (!premio && n !== 1) return;
+      if (premio) datosPartida.sonido(true);
+      const aviso = document.createElement('div');
+      aviso.className = 'premio-paseo';
+      aviso.setAttribute('role', 'status');
+      aviso.textContent = premio ? VIAJERO.estreno(premio) : VIAJERO.aviso;
+      root.append(aviso);
+      window.setTimeout(() => aviso.remove(), 4900);
+    },
     mostrar(lineas: string[], alTerminar?: () => void, npc?: string) {
       // La recompensa llega dentro de contar(). Conservar el rincón y
       // pasar primero la nota del cole, antes de abrir la cúpula.
@@ -3483,7 +3528,7 @@ export async function abrirPuerto(
           else if (vecino && pastor.visible && pos.distanceTo(pastor.position) < 3) hablante = pastor.position.clone();
           else hablante = puntoSitio?.(npc);
         }
-        retratos = crearRetratosDialogo(npc, quienHabla);
+        retratos = crearRetratosDialogo(npc, quienHabla, datosPartida && paraPasear(datosPartida.partida));
         (hablante ? textoBocadillo : parrafo).before(retratos);
       } else quienHabla = casaActual?.nombre ?? barrio.nombre;
       dialogo = [...lineas];

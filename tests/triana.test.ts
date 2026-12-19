@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Group, PerspectiveCamera, Vector3 } from 'three';
 import { PUEBLOS } from '../src/data/pueblos';
 import { TRIANA } from '../src/data/dialogos';
@@ -6,9 +6,26 @@ import { alturaPaseo, camino, inicio, rutaPuerto, transitable } from '../src/pue
 import { mirarDetalle, seguirPaseo, DISTANCIA_INICIAL } from '../src/puerto/encuadre';
 import { ESQUINA, PARADAS, PORTALES, ROSA, TEATRO, VALLAS } from '../src/puerto/sitios/triana-plano';
 import { peatones } from '../src/puerto/triana/peatones';
+import { cieloTriana } from '../src/puerto/triana/cielo';
 import { desmontarPiezas } from '../src/puerto/piezas';
 
 describe('De Triana a Vegueta', () => {
+  it('dibuja las nubes con radios positivos para que el navegador pueda abrir el paseo', () => {
+    const ellipse = vi.fn();
+    const contexto = {
+      createLinearGradient: () => ({ addColorStop() {} }),
+      fillRect() {}, beginPath() {}, moveTo() {}, fill() {}, ellipse,
+    };
+    vi.stubGlobal('document', { createElement: () => ({ getContext: () => contexto }) });
+    try {
+      cieloTriana().dispose();
+      expect(ellipse).toHaveBeenCalled();
+      for (const [, , rx, ry] of ellipse.mock.calls) expect(Math.min(rx, ry)).toBeGreaterThan(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('conecta la salida, los comercios, la rosa y el teatro sin atravesar el mobiliario', () => {
     for (const sitio of ['triana', 'las-palmas'] as const) {
       const pueblo = PUEBLOS[sitio],

@@ -109,6 +109,24 @@ Los diálogos salen en un bocadillo sobre quien habla. Cada lugar muestra su
 municipio y su isla. Al caminar se apartan el diario y los controles secundarios.
 El menú del paseo permite ajustar la música y el volumen general o silenciar el juego.
 
+En **Menú → Mi viajero** puedes girar el personaje, probar cinco colores de
+camisa y guardar tu aspecto. Al conocer dos lugares distintos ganas unas gafas
+de sol y al llegar al tercero, un sombrero de palma. Las visitas de la portada
+solo cuentan cuando entras a pasear.
+
+Cada paseo nuevo añade una imagen a **Menú → Postales**. Puedes elegir una
+para los viajes, dejar que se muestre la más reciente o volver al mapa de
+destino. Si el lugar se abre al instante, entras directamente.
+
+Para subir a **La Rambleta** por primera vez, completa las dos partes del
+mapa del teleférico. Cada acierto se guarda. En la cumbre llevas abrigo,
+bufanda y gorro de lana y al bajar recuperas tu aspecto anterior. El reto
+de las siete luces y el sol de madera sigue esperando en la cima.
+
+Elige **Playa de Mogán** en el selector del pueblo para encontrar a
+**Chispa**. El perrito sigue tus pasos por los paseos y los mapas. Puedes
+dejarlo descansar y volver a llamarlo desde **Menú → Mi viajero**.
+
 ## Desarrollo
 
 ```bash

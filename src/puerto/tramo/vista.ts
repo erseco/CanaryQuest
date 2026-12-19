@@ -71,7 +71,7 @@ export function crearVistaTramo(
       herramientas.textContent = objetos.length ? TRAMO.inventario + ' · ' + objetos.join(' · ') : '';
     };
     actualizarHerramientas();
-    ventana.append(cabecera, crearRetratosDialogo(conversacion.id, conversacion.nombre), contenido, herramientas);
+    ventana.append(cabecera, crearRetratosDialogo(conversacion.id, conversacion.nombre, partida.atuendo), contenido, herramientas);
     ventana.addEventListener('keydown', (event) => event.stopPropagation());
     ventana.addEventListener('cancel', () => {
       if (panel === ventana) quitarCana();

@@ -62,7 +62,7 @@ export class PreloadScene extends Phaser.Scene {
     }
 
     // Personajes
-    this.load.spritesheet('viajero','assets/sprites/viajero.png',{frameWidth:32,frameHeight:64});
+    this.load.image('viajero-base', 'assets/sprites/viajero.png');
     this.load.spritesheet('hero', 'assets/sprites/hero.png', {
       frameWidth: 32,
       frameHeight: 32,
@@ -107,6 +107,11 @@ export class PreloadScene extends Phaser.Scene {
   }
 
   create(): void {
+    const base = this.textures.get('viajero-base').getSourceImage() as HTMLImageElement;
+    const viajero = this.textures.createCanvas('viajero', base.width, base.height)!;
+    viajero.context.drawImage(base, 0, 0);
+    viajero.refresh();
+    this.textures.addSpriteSheet('viajero', viajero, { frameWidth: 32, frameHeight: 64 });
     this.crearAnimaciones();
     this.crearTexturasGeneradas();
     // Siempre a la portada: allí se elige continuar o empezar, y es la que retira la pantalla de carga.

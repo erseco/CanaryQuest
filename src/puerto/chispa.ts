@@ -1,0 +1,94 @@
+import * as T from 'three';
+import type { CasaPuerto, Pueblo } from '../data/pueblos';
+import type { Partida } from '../sistemas/SaveManager';
+import { seguirHuellas } from '../sistemas/Chispa';
+import { alturaPaseo, sueloInterior, transitable } from './paseo';
+import { tallerDePiezas } from './piezas';
+
+/** Patas diagonales al trote, peto blanco, collar azul y cola con la punta clara. */
+export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: number }) {
+  const { pieza, reunir, bola } = tallerDePiezas();
+  const grupo = new T.Group(), cuerpo = new T.Group(), cabeza = new T.Group(), cola = new T.Group();
+  const pelo = '#b85f29', canela = '#da873c', blanco = '#fff1cb', negro = '#271d21';
+  const redondo = new T.IcosahedronGeometry(0.5, 1);
+  grupo.add(cuerpo);
+  cuerpo.add(cabeza, cola);
+  pieza(pelo, 0, 0.338, -0.035, 0.369, 0.348, 0.641, redondo);
+  pieza(blanco, 0, 0.32, 0.136, 0.337, 0.35, 0.36, redondo);
+  pieza('#146c85', 0, 0.46, 0.18, 0.384, 0.086, 0.358, new T.CylinderGeometry(0.5, 0.5, 1, 10));
+  pieza('#ffbc37', 0, 0.414, 0.367, 0.09, 0.093, 0.037, bola);
+  reunir(cuerpo);
+  cola.position.set(0, 0.384, -0.297);
+  pieza(pelo, 0, 0.087, -0.093, 0.09, 0.289, 0.092, redondo, -0.793);
+  pieza(blanco, 0, 0.189, -0.17, 0.091, 0.158, 0.099, bola, -0.243);
+  reunir(cola);
+  cabeza.position.set(0, 0.611, 0.215);
+  pieza(canela, 0, 0.01, 0, 0.421, 0.392, 0.425, redondo);
+  pieza(blanco, 0, -0.066, 0.176, 0.245, 0.17, 0.23, redondo);
+  pieza(negro, 0, -0.021, 0.282, 0.101, 0.074, 0.066, bola);
+  pieza('#e87479', 0, -0.138, 0.242, 0.069, 0.092, 0.051, bola);
+  for (const l of [-1, 1]) {
+    pieza('#844223', l * 0.19, 0.178, -0.019, 0.152, 0.286, 0.161, bola, -0.147, 0, -l * 0.33);
+    pieza('#e4a178', l * 0.187, 0.188, 0.038, 0.079, 0.156, 0.063, bola, -0.147, 0, -l * 0.33);
+    pieza(negro, l * 0.097, 0.039, 0.177, 0.063, 0.079, 0.064, redondo);
+    pieza('#ffffff', l * 0.097 - 0.009, 0.048, 0.204, 0.02, 0.022, 0.016, bola);
+  }
+  reunir(cabeza);
+  const patas: T.Group[] = [];
+  for (const l of [-1, 1]) for (const f of [-1, 1]) {
+    const pata = new T.Group();
+    pata.position.set(l * 0.111, 0.315, f * 0.192 - 0.025);
+    pieza(canela, 0, -0.111, 0, 0.132, 0.341, 0.155, redondo);
+    pieza(blanco, 0, -0.265, 0.023, 0.136, 0.111, 0.175, redondo);
+    reunir(pata);
+    grupo.add(pata);
+    patas.push(pata);
+  }
+  const rastro = seguirHuellas(1.02);
+  let anterior: CasaPuerto | undefined;
+  let siguiendo = false, fase = 0;
+  function actualizar(jugador: T.Group, casa: CasaPuerto | undefined, t: number, dt: number, reducir: boolean) {
+    const espera = p.chispa === undefined && playa && !casa;
+    grupo.visible = jugador.visible && (!!p.chispa || !!espera);
+    const pos = grupo.position;
+    if (!grupo.visible) {
+      siguiendo = false;
+      return;
+    }
+    const { x, z } = jugador.position;
+    let paso = 0;
+    if (espera && playa) {
+      pos.set(playa.x + 0.92, 0, playa.z + 0.34);
+      grupo.rotation.y = Math.hypot(x - pos.x, z - pos.z) < 3 ? Math.atan2(x - pos.x, z - pos.z) : -0.714;
+    } else {
+      if (!siguiendo || casa !== anterior) {
+        const libre = (a: number, b: number) => casa ? sueloInterior(a, b, casa) : transitable(a, b, pueblo);
+        pos.set(x, 0, z);
+        for (const [a, b] of [[0.92, 0.34], [-0.92, 0.34], [0, -0.91], [0, 0.91]]) {
+          if (libre(x + a, z + b) && libre(x + a / 2, z + b / 2)) {
+            pos.set(x + a, 0, z + b);
+            break;
+          }
+        }
+        rastro.empezar(pos.x, pos.z);
+        anterior = casa;
+        siguiendo = true;
+      }
+      const meta = rastro.seguir(x, z);
+      const dx = meta.x - pos.x, dz = meta.z - pos.z;
+      paso = Math.hypot(dx, dz);
+      const giro = paso ? Math.atan2(dx, dz) : Math.atan2(x - pos.x, z - pos.z);
+      const dif = giro - grupo.rotation.y;
+      grupo.rotation.y += Math.atan2(Math.sin(dif), Math.cos(dif)) * (reducir ? 1 : 1 - Math.exp(-dt * 11));
+      pos.set(meta.x, 0, meta.z);
+    }
+    pos.y = casa ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
+    fase += paso * 5.4;
+    const trote = paso ? Math.sin(fase) : 0;
+    patas.forEach((pata, i) => { pata.rotation.x = (i === 0 || i === 3 ? 1 : -1) * trote * 0.58; });
+    cuerpo.position.y = reducir ? 0 : 0.035 * Math.abs(trote);
+    cabeza.rotation.z = reducir ? 0 : 0.096 * Math.sin(t * 2.26);
+    cola.rotation.y = reducir ? 0 : 0.91 * Math.sin(t * 12.5);
+  }
+  return { grupo, actualizar };
+}

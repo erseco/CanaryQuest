@@ -12,6 +12,8 @@ import { camino, muelle, type PuntoPuerto } from '../puerto/paseo';
 import { ISLAS, type Punto } from '../data/islas';
 import { avisarSinVista, esperarLlegada } from '../atlas/llegada';
 import { Musica, salidaAudio } from '../sistemas/Musica';
+import { descubrir, postalActiva } from '../sistemas/Viajero';
+import { prepararSubida } from '../atlas/subida';
 
 export class PuertoScene extends Phaser.Scene {
   constructor() {
@@ -23,6 +25,26 @@ export class PuertoScene extends Phaser.Scene {
     const pueblo = datos.pueblo ?? 'mogan';
     const { isla: islaId, poi } = PUEBLOS[pueblo];
     const partida = this.registry.get('partida') as Partida;
+    if (this.scene.isActive('UI')) this.scene.sleep('UI');
+    const iniciarUI = () => {
+      if (this.scene.isSleeping('UI')) this.scene.wake('UI');
+      else this.scene.launch('UI');
+    };
+    if (pueblo === 'teide' && partida.mapaTeide !== 2) {
+      const imagen = this.textures.get('isla-tenerife').getSourceImage() as HTMLImageElement;
+      const cerrar = prepararSubida(partida, imagen, () => {
+        this.game.events.emit('guardar-partida');
+        Musica.progreso(this.sound, partida.mapaTeide === 2);
+      }, subir => {
+        if (subir) this.scene.restart(datos);
+        else {
+          iniciarUI();
+          this.scene.start('Island', { islaId, lugar: poi });
+        }
+      });
+      this.events.once('shutdown', cerrar);
+      return;
+    }
     const acceso = datos.escala ? PUEBLOS[pueblo].rincones.find(r => r.acceso === datos.escala) : undefined;
     const llegada = datos.llegada ?? acceso;
     if (acceso && !datos.llegada) partida.escala = acceso.acceso;
@@ -34,12 +56,6 @@ export class PuertoScene extends Phaser.Scene {
     const personaje = PUEBLOS[pueblo].personaje;
     const mision = personaje?.mision ?? (pueblo === 'garajonay' ? ID_SILBO : pueblo === 'betancuria' ? ID_QUESO : 'pastor-roque-nublo');
     const cabras = 'pastor-roque-nublo';
-    if (this.scene.isActive('UI')) this.scene.sleep('UI');
-
-    const iniciarUI = () => {
-      if (this.scene.isSleeping('UI')) this.scene.wake('UI');
-      else this.scene.launch('UI');
-    };
     const objetivo = () => {
       const textos = OBJETIVOS[mision];
       if (!textos) return '';
@@ -87,7 +103,7 @@ export class PuertoScene extends Phaser.Scene {
     }, () => {
       viaje.abort();
       alMapa();
-    });
+    }, postalActiva(partida));
     this.events.once('shutdown', () => {
       viaje.abort();
       quitarLlegada();
@@ -161,6 +177,10 @@ export class PuertoScene extends Phaser.Scene {
       return;
     }
     Musica.reproducir(this, 'musica-paseo');
+    if (descubrir(partida, pueblo)) {
+      this.game.events.emit('guardar-partida');
+      vista.estreno();
+    }
     const dialogo = ({ clave, alTerminar, npc }: EventoDialogo) => {
       const lineas = DIALOGOS[clave];
       if (lineas) vista.mostrar(lineas, alTerminar, npc);

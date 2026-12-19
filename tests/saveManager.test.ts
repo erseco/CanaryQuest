@@ -29,6 +29,30 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('reanuda media subida y reconoce a quien ya había llegado a La Rambleta', () => {
+    const p = SaveManager.nueva();
+    SaveManager.guardar({ ...p, mapaTeide: 1 });
+    expect(SaveManager.cargar()?.mapaTeide).toBe(1);
+    SaveManager.guardar({ ...p, mapaTeide: 3 } as unknown as Partida);
+    expect(SaveManager.cargar()?.mapaTeide).toBeUndefined();
+    SaveManager.guardar({ ...p, pueblo: 'teide', islaActual: 'tenerife' });
+    expect(SaveManager.cargar()?.mapaTeide).toBe(2);
+    SaveManager.guardar({ ...p, inventario: ['sol-de-madera'] });
+    expect(SaveManager.cargar()?.mapaTeide).toBe(2);
+  });
+
+  it('guarda el aspecto y recuerda cada lugar visitado una sola vez', () => {
+    const p = SaveManager.nueva();
+    p.visitas = ['mogan', 'agaete', 'teror', 'mogan'];
+    p.postal = 'agaete';
+    p.atuendo = { camisa: 'pino', gafas: true, sombrero: true };
+    SaveManager.guardar(p);
+    const copia = SaveManager.cargar()!;
+    expect(copia.atuendo).toEqual(p.atuendo);
+    expect(copia.postal).toBe('agaete');
+    expect(copia.visitas).toEqual(['mogan', 'agaete', 'teror']);
+  });
+
   it('conserva los aparejos de Felo y recupera solo una posición navegable del mismo tramo', () => {
     const p = SaveManager.nueva();
     p.pueblo = 'caleta-de-sebo';

@@ -37,7 +37,7 @@ export function cieloTriana() {
     c.fillStyle = '#fffbec75';
     c.beginPath();
     for (let i = -6; i <= 6; i++) {
-      const alto = 13 + 10 * Math.cos(i * 0.422) + 9 * Math.sin(i * 1.63);
+      const alto = Math.max(1, 13 + 10 * Math.cos(i * 0.422) + 9 * Math.sin(i * 1.63));
       c.moveTo(x + i * 21 + 47, y - i * 2.7 - alto);
       c.ellipse(x + i * 21, y - i * 2.7 - alto, 47, alto, -0.013, 0, Math.PI * 2);
     }
