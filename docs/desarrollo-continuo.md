@@ -130,6 +130,17 @@
   y desde arriba. El color de los seis vasos de la isla varía con el
   calado y la distancia al borde. Se probaron los dos encuadres en cinco
   tamaños y 2.018 muestras de agua entre La Maceta y La Caleta.
+- **A remolque**. Haz el sendero desde Puntagrande o llega a La Maceta
+  por el mapa. Toca el agua o un barco de corcho. «Al agua» o N cambia
+  la vista sobre los mismos tres charcos. Nada con las flechas, un toque
+  o un arrastre. Lleva el casco hasta el aro. Con E acortas el cabo.
+  H guía hasta la siguiente marca. En «Sin prisa» se avanza a brazadas.
+  Se guarda cada enganche y cada aro en `amarres`. El vapor de corcho
+  queda en el inventario y se puede volver al hotel por el sendero.
+  Se probaron las 13 marcas, 66.561 maniobras, 574.569 líneas de visión
+  y 130 gestos en seis partidas. Se reanudó desde la falúa y el correíllo,
+  se volvió al hotel y se repitió el camino hasta los lavaderos.
+  Las mesas del merendero ya no sobresalen por el borde del charco.
 - **Las dos coladas**. En los lavaderos, Lola sujeta el bordado que
   reproduce los tres charcos. Se mueve con el dedo o el teclado. E
   rodea los cordones por pasos y «Sin prisa» elimina la inercia. El

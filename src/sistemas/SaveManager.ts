@@ -4,6 +4,7 @@ import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
 import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
 import { lecturaValida, MARCAPAGINAS, type Lectura } from './Libro';
+import { VAPOR, amarresValidos } from './Remolque';
 import { CASA, recuperarCasa, type PasoCasa } from './Mamposteria';
 import { CAMELLO, paradaValida } from './Hilera';
 import { FAROL, farolValido, type Farol } from './Linterna';
@@ -54,6 +55,8 @@ export interface Partida {
   correo?: number;
   /** Orden de los charcos del pañuelo. El pozo es la meta final. */
   puntadas?: number[];
+  /** Enganches y aros ya recorridos por los barcos de La Maceta. */
+  amarres?: number;
   /** Lajas alcanzadas por el juguete de Guinea. */
   solana?: number;
   /** Paradas iluminadas bajo el poblado de Guinea. */
@@ -128,6 +131,11 @@ export const SaveManager = {
       }
       if (dato.hilera !== undefined && (dato.inventario.includes(CAMELLO) || !paradaValida(dato.hilera)))
         delete dato.hilera;
+      if (dato.amarres !== undefined) {
+        const n = dato.inventario.includes(VAPOR) ? 0 : amarresValidos(dato.amarres);
+        if (n) dato.amarres = n;
+        else delete dato.amarres;
+      }
       if (dato.mamposteria !== undefined) {
         const pasos = dato.inventario.includes(CASA) ? [] : recuperarCasa(dato.mamposteria);
         if (pasos.length) dato.mamposteria = pasos;

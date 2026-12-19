@@ -957,6 +957,15 @@ sintetizada son creaciones originales de CanaryQuest (GPL-3.0).
 
 ### Piscinas de La Maceta
 
+Los tres recorridos de «A remolque» son de ficción y se juegan en
+los mismos vasos del paseo. La [ficha de El Hierro](https://elhierro.travel/piscinas-naturales/el-hierro/la-maceta/)
+describe los charcos, las escaleras y las barandas. Los juguetes recuerdan
+el tráfico marítimo de Las Puntas documentado en el
+[Decreto 170/2018, anexo](https://www.gobiernodecanarias.org/boc/2018/238/016.html).
+El bote, la falúa, el correíllo de corcho, el nadador, las boyas, el cabo,
+las estelas, las voces de la campana y el chapoteo sintetizado son
+originales de CanaryQuest (GPL-3.0).
+
 Las tres plantas de los charcos, la Y que los separa, los escalones, los
 efectos de agua, el Roque del Dragón, el cañizo, la señal y los vehículos
 son diseños originales (GPL-3.0). La distribución se interpreta a escala

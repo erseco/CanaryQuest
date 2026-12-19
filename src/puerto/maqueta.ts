@@ -68,6 +68,8 @@ export interface Sitio {
   ferry?: T.Group;
   /** Barca de carga y su plataforma en el antiguo embarcadero. */
   falua?: { amarre: T.Group; descargar: (n: number) => void };
+  /** Embarcaciones de juguete de La Maceta. */
+  corchos?: ReturnType<typeof import('./brazadas/flota').flotaDeCorcho>;
   /** Bordado que conserva la vecina al volver a los lavaderos. */
   tender?: (puntadas: number[], colgado: boolean) => void;
   /** Interrumpe cualquier nota aún pendiente al abandonar la escena. */
@@ -998,6 +1000,7 @@ export function crearMaqueta(
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
     descargar: sitio?.falua?.descargar,
     tender: sitio?.tender,
+    corchos: sitio?.corchos,
     mecer(dt: number) { brisa.value += dt; },
     actualizarSitio: sitio?.actualizar,
     callar: sitio?.callar,

@@ -586,3 +586,15 @@
     line-height: 1.13;
   }
 }
+
+@media (max-height: 500px) and (min-width: 510px) {
+  .puerto.observando article:has([data-accion="nadar"]:not([hidden])) {
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+    max-width: calc(100vw - 130px);
+  }
+  .puerto.observando article:has([data-accion="nadar"]:not([hidden])) p { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+  .puerto.observando article:has([data-accion="nadar"]:not([hidden])) button { padding-inline: 5px; }
+}

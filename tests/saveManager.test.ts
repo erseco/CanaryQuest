@@ -3,6 +3,7 @@ import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { RELOJ } from '../src/sistemas/Reloj';
 import { MARCAPAGINAS, comienzo } from '../src/sistemas/Libro';
+import { TOTAL_AMARRES, VAPOR } from '../src/sistemas/Remolque';
 import { CASA, Mamposteria } from '../src/sistemas/Mamposteria';
 import { CAMELLO } from '../src/sistemas/Hilera';
 import { FAROL } from '../src/sistemas/Linterna';
@@ -428,4 +429,19 @@ it('conserva en v1 el orden del muro y lo retira al recibir la maqueta', () => {
   }
   SaveManager.guardar({ ...p, mamposteria: casa.pasos, inventario: [CASA] });
   expect(SaveManager.cargar()).toEqual({ ...p, inventario: [CASA] });
+});
+
+it('recuerda la última marca en La Maceta sin dar un vapor al recuperar un contador roto', () => {
+  const p = SaveManager.nueva();
+  for (let amarres = 1; amarres < TOTAL_AMARRES; amarres++) {
+    SaveManager.guardar({ ...p, amarres });
+    expect(SaveManager.cargar()).toEqual({ ...p, amarres });
+  }
+  for (const amarres of [-1, 0, 0.41, TOTAL_AMARRES, 752, Infinity]) {
+    SaveManager.guardar({ ...p, amarres });
+    expect(SaveManager.cargar()).toEqual(p);
+  }
+  p.inventario.push(VAPOR);
+  SaveManager.guardar({ ...p, amarres: 5 });
+  expect(SaveManager.cargar()).toEqual(p);
 });

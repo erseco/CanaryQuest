@@ -1,6 +1,8 @@
 export type Punto = [number, number];
 type Rect = [number, number, number, number];
 
+export const nivelDelVaso = (borde: number, indice: number) => borde - (indice === 2 ? 0.055 : 0.13);
+
 /** Cada horizontal corta un solo tramo de agua en la envolvente de cada vaso.
  * Incluye los extremos de cada arista dentro de la franja, también en
  * los vértices. Tomar solo la sección central dejaba pisar las esquinas. */

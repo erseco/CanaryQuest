@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Taller } from '../maqueta';
-import type { Punto } from './vasos-plano';
+import { nivelDelVaso, type Punto } from './vasos-plano';
 
 /** Contorno desplazado hacia fuera: el bordillo de un vaso. */
 function ensanchar(contorno: Punto[], d: number): Punto[] {
@@ -121,7 +121,7 @@ export function llenarVasos(t: Taller, reloj: { value: number }, vasos: Punto[][
   vasos.forEach((v, i) => {
     const y = cotas[i];
     const cota = y - profundidades[i];
-    const nivel = y - (i === 2 ? 0.055 : 0.13);
+    const nivel = nivelDelVaso(y, i);
     const hueco = ensanchar(v, -0.035);
     pisos.push(losaPlana(v, cota, cota - 0.13), losaPlana(v, y + 0.026, cota - 0.053, [hueco]));
     labios.push(losaPlana(ensanchar(v, 0.196), y + 0.082, y - 0.085, [ensanchar(v, -0.053)]));

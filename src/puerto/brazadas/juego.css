@@ -1,0 +1,56 @@
+dialog.a-remolque {
+  background: linear-gradient(#032739b5, transparent 22%, transparent 64%, #052d38bd);
+}
+.a-remolque [hidden] { display: none; }
+.a-remolque header { gap: .25rem; }
+.a-remolque header > div:last-child { display: flex; gap: .35rem; }
+.a-remolque header small { color: #ffeda9; }
+.a-remolque .piscina { min-height: 0; touch-action: none; cursor: crosshair; }
+.a-remolque.atracado .piscina, .a-remolque.parado .piscina { cursor: auto; }
+.a-remolque.parado { background: #001c29a6; }
+.a-remolque .mandos { flex-wrap: wrap; }
+.a-remolque footer { width: 100%; }
+.a-remolque footer p {
+  width: min(33em, 100%);
+  box-sizing: border-box;
+  min-height: calc(2.52em + 1.1rem);
+  display: grid;
+  align-content: center;
+  border: 1px solid #fbecab;
+}
+.a-remolque.atracado footer p { background: #59321bf5; }
+@media (max-width: 650px), (max-height: 500px) {
+  .a-remolque header h2 { font-size: 1.1rem; }
+  .a-remolque header small { font-size: .79rem; }
+  .a-remolque footer p { min-height: calc(2.52em + .7rem); }
+}
+@media (max-width: 430px) {
+  .a-remolque header h2 { font-size: .94rem; }
+  .a-remolque header button { font-size: .8rem; padding-inline: .33rem; }
+  .a-remolque header small { font-size: .73rem; }
+  .a-remolque footer p { min-height: calc(3.78em + .71rem); }
+  .a-remolque .mandos button { padding-inline: .52rem; }
+}
+@media (min-height: 640px) and (max-width: 400px) {
+  .a-remolque .mandos button { padding-block: .68rem; }
+}
+@media (max-height: 460px) and (min-width: 500px) {
+  .a-remolque footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .38rem;
+    width: 100%;
+    max-width: 60rem;
+    padding-top: .2rem;
+    box-sizing: border-box;
+  }
+  .a-remolque footer p { font-size: .8rem; width: auto; margin: 0; }
+  .a-remolque .mandos { flex-wrap: nowrap; flex-shrink: 0; }
+  .a-remolque footer button { padding-inline: .5rem; }
+  .a-remolque footer button.principal { padding-inline: .66rem; }
+}
+@media (max-height: 460px) and (max-width: 594px) {
+  .a-remolque.atracado footer { flex-direction: column; }
+  .a-remolque .mandos button { font-size: 13px; }
+}

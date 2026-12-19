@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type { Sitio, Taller } from '../maqueta';
+import { flotaDeCorcho } from '../brazadas/flota';
 import { GOLFO } from '../../data/dialogos';
 import { aparcar } from './coches';
 import { CHARCOS, DESCANSO, ORILLA, PASEO, SOLARIUM, SUELOS_MACETA } from './maceta-plano';
@@ -22,10 +23,12 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
   const solarium = pavimento();
   superficie(piso, solarium, 0, 0, 0, 1, 1, 1, 4.65);
   piso.dispose();
+  const corchos = flotaDeCorcho(t.escena);
   const ola = pleamar(t.escena, SOLARIUM[4], SOLARIUM[5], ORILLA);
   const actualizar: Sitio['actualizar'] = (dt, _tiempo, pos, _dialogo, _npc, reducir) => {
     if (!reducir) reloj.value += dt;
-    ola(reloj.value, reducir, Math.hypot(pos.x + 82, pos.z + 3.6));
+    corchos.mecer(reducir ? 0 : reloj.value);
+    ola(reloj.value, reducir || corchos.activa >= 0, Math.hypot(pos.x + 82, pos.z + 3.6));
   };
   // Rellano alto, dos escaleras y el muro con banco corrido bajo el mirador.
   for (const [i, s] of SUELOS_MACETA.entries()) {
@@ -111,7 +114,8 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
   for (let i = 0; i < 12; i++)
     pieza(caja, '#d7bf9c', -82.44 + 0.71 * i, 2.49, 9.04, 0.65, 0.09, 0.36);
   // Mesas bajo el cañizo, al otro lado del último charco.
-  pieza(caja, '#484041', -88.32, -0.44, 9.2, 1.96, 1.68, 2.91);
+  // Bajo las dos mesas, sin invadir el extremo sur del segundo vaso.
+  pieza(caja, '#484041', -87.95, -0.448, 9.484, 2.55, 1.68, 2.342);
   for (const x of [-88.28, -86.93]) {
     pieza(poste, '#6d5144', x, 0.73, 8.86, 0.23, 0.79, 0.23);
     pieza(caja, '#b79675', x, 1.09, 8.86, 1.22, 0.08, 0.7);
@@ -150,9 +154,9 @@ export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
   const indicador = posteSendero(t, -75.95, 10.61, PASEO, false);
   const { mesas, madera } = terraza(t, piedra);
   return {
-    solarium, madera, actualizar,
+    solarium, madera, actualizar, corchos,
     hitos: [
-      { nombre: GOLFO.maceta, superficies: [espejo] },
+      { nombre: GOLFO.maceta, superficies: [espejo, ...corchos.figuras] },
       { nombre: GOLFO.quiosco.nombre, superficies: mesas },
       { nombre: GOLFO.hotel, superficies: [indicador] },
     ],

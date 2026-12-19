@@ -74,7 +74,7 @@ export function trazarFrontera(t: Taller): Sitio {
     pieza(caja, '#ddd1b9', 21.53 + 2.64 * i, 0.398, 2, 0.14, 0.018, 5.91);
 
   return {
-    falua, tender: patio.mostrar, fachadas: [entrada.puerta],
+    falua, corchos: piscinas.corchos, tender: patio.mostrar, fachadas: [entrada.puerta],
     hitos: [
       ...hitos, ...piscinas.hitos, ...paradas, patio.hito, ermita.hito,
       { nombre: GOLFO.abanico.nombre, superficies: [rocaCurva(t, lava)] },
