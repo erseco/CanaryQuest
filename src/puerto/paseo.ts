@@ -4,8 +4,14 @@ export const PASTOR = { x: 4.5, z: 1 };
 export const INICIO = { x: -5, z: 2.8 };
 export const MUELLE = { x: -6.5, z: 3.35 };
 /** Salida por carretera hacia el otro pueblo: en Mogán queda al final del barrio del espigón. */
-export const camino = (pueblo: Pueblo) =>
-  PUEBLOS[pueblo].carretera ?? { x: pueblo === 'mogan' ? 30.6 : 13.5, z: -5.3 };
+export function camino(pueblo: Pueblo, desde?: Pueblo) {
+  const { salidas, carretera } = PUEBLOS[pueblo];
+  if (salidas.desvio && salidas.desvio.destino === desde) {
+    const { x, z } = salidas.desvio;
+    return { x, z };
+  }
+  return carretera ?? { x: pueblo === 'mogan' ? 30.6 : 13.5, z: -5.3 };
+}
 /** Donde se coge y se deja el barco. */
 export const muelle = (pueblo: Pueblo) => PUEBLOS[pueblo].embarcadero ?? MUELLE;
 /** Donde aparece el viajero al entrar sin venir de otro pueblo. */

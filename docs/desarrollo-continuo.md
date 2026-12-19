@@ -334,6 +334,15 @@
   hablado con ella. El símbolo se recibe una vez en la cumbre o en la
   explanada del Gran Telescopio Canarias.
 
+- **Parque Cultural de El Julan**. Entra por el mapa de El Hierro,
+  por Lugares o por el otro extremo de la Travesía del Pino en El Pinar.
+  Toca las celosías de madera en la curva o elige la primera parada.
+  Cada visita tiene dos vistas. T o el botón de seguir te llevan al
+  porche, la terraza, el rellano y el atril. Desde allí vuelves a la curva.
+  Se puede subir al rellano por la escalera o por la rampa y pasar entre
+  los pilares hasta la barandilla. El paseo termina en el centro.
+  La visita al yacimiento en la ladera requiere guía.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

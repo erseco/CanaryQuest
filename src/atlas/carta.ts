@@ -11,6 +11,7 @@ export const SITIOS = {
   'el-tamaduste': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['el-tamaduste']) },
   'la-caleta': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['la-caleta']) },
   'las-palmas': { isla: 'gran-canaria', carta: proyectarLugar(geografia['gran-canaria']['las-palmas']) },
+  'el-julan': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['el-julan']) },
   'el-pinar': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['el-pinar']) },
   valverde: { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro'].valverde) },
   frontera: { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro'].frontera) },

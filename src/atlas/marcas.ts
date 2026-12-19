@@ -59,6 +59,12 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-3, -5, 6, 2, tinta);
     g.fillStyle(miel).fillTriangle(-9, -1, 0, 5, 9, -1);
     ola();
+  } else if (id === 'el-julan') {
+    // Ladera sobre el mar, mirador de piedra y cubierta rojiza.
+    g.fillStyle(miel).fillTriangle(-10, -5, 6, -8, 10, -5);
+    for (const x of [-7, -2, 3, 8]) caja(x, -5, 2, 6);
+    caja(-9, 0, 19, 3, miel);
+    ola();
   } else if (id === 'guinea') {
     // Lagarto sobre el muro, con los ocelos en el costado.
     trazo(-7, 0, -10, -5, agua);

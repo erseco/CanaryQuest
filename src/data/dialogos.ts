@@ -272,6 +272,10 @@ export const VISITAS = {
     nombre: 'Las Palmas de Gran Canaria', zona: 'Vegueta · Gran Canaria',
     descripcion: 'Cruza la plaza de Santa Ana entre la catedral y las Casas Consistoriales.',
   },
+  'el-julan': {
+    nombre: 'Parque Cultural de El Julan', zona: 'El Pinar · El Hierro',
+    descripcion: 'Cruza el porche de piedra, mira la ladera de los bimbaches y llega al atril de Los Letreros.',
+  },
   'el-pinar': {
     nombre: 'El Pinar de El Hierro', zona: 'Taibique · El Hierro',
     descripcion: 'De la Publiteca de El Mentidero, baja por La Paz y cruza el arco del campanario de Taibique.',
@@ -2117,4 +2121,19 @@ export const ORIENTAR = {
   menos: 'Girar una muesca a la izquierda', mas: 'Girar una muesca a la derecha',
   control: 'Arrastra el cielo o usa las flechas. También puedes tocar una estrella en el ocular o en la carta.',
   enfoque: 'Arrastra en horizontal o usa ← →. H ajusta el foco.',
+};
+
+export const JULAN = {
+ nombre: 'Parque Cultural de El Julan',
+ bienvenida: 'Sigue la curva hasta el porche. Al cruzarlo se abre la terraza sobre el Mar de las Calmas.',
+ entrada: '← ENTRADA', cartel: 'PARQUE CULTURAL DE EL JULAN',
+ atril:['El Julan', 'Mar de las Calmas', 'Centro de interpretación'],
+ seguir: 'T · Seguir a pie', empezar: 'T · Al porche', volver: 'T · Volver a la curva',
+ paradas: [
+  { nombre:'La curva del pinar', texto:'Al dar la curva asoma el centro de interpretación. Mira las dos alturas. Abajo, celosías de madera. Arriba, el porche donde empieza el paseo.', reverso:'Los pinos canarios crecen sobre el corte de roca. Por el otro lado de la carretera, la ladera cae hasta el mar.' },
+  { nombre:'El porche del centro',texto:'Una flecha en la piedra señala la entrada. A la sombra de las vigas se reúnen los grupos para la visita guiada.',reverso:'El centro tiene dos plantas de exposición. Una habla del paisaje y de la vida de los bimbaches. La otra, de los grabados y de cómo cuidarlos.' },
+  { nombre:'Terraza del Mar de las Calmas',texto:'Asómate entre los pilares. En la ladera que baja al Mar de las Calmas hay grabados hechos sobre antiguas coladas de lava.',reverso:'A lo lejos, la costa del sur de El Hierro. Para visitar la zona arqueológica de El Julan se baja con guía.' },
+  { nombre:'El rellano de las ventanas',texto:'Dos líneas de piedra rojiza recorren la pared. Entre ellas, una puerta de madera. Sube por los escalones o prueba la rampa del otro lado.',reverso:'Al pie del pinar, el viento se oye hasta en el aparcamiento. El último atril está al otro lado de esta esquina.' },
+  { nombre:'Los Letreros y Los Números',texto:'En El Julan, los pastores dieron estos nombres a dos conjuntos de grabados en la roca. Se distinguen motivos geométricos, figuras e inscripciones.',reverso:'Algunos signos pertenecen al alfabeto líbico-bereber. En el atril hay un dibujo de la ladera. ¿Ves cómo se abre el barranco hacia el mar?' },
+ ],
 };

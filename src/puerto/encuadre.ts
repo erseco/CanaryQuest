@@ -123,6 +123,19 @@ export function seguirPaseo(
       + Math.max(0.33 * monte, 0.37 * torre * (1 - T.MathUtils.smoothstep(alcance, 19.8, 24.7)));
     inclinacion = T.MathUtils.lerp(Math.max(alto, cuestaVilla), 0.302, plaza);
   }
+  if (plano.sitio === 'el-julan') {
+    // De entrada se ven los dos pisos, al doblar se mira sobre la cornisa.
+    const cerca = 1 - T.MathUtils.smoothstep(alcance, 16, 29);
+    const este = T.MathUtils.smoothstep(-lado, 0.1, 0.8);
+    const risco = T.MathUtils.smoothstep(frente, 0.17, 0.87) * T.MathUtils.smoothstep(centro.z, -6.68, 11.6);
+    const curva = (1 - T.MathUtils.smoothstep(centro.z, -3.2, 4))
+      * (1 - T.MathUtils.smoothstep(centro.x, -22.1, -17.2))
+      * T.MathUtils.smoothstep(-lado * .901 - frente * .434, .885, .984);
+    const alto = T.MathUtils.smoothstep(centro.z, 11.4, 17.12) * cerca;
+    const sobrePinar = Math.max(base, .644 + .286 * cerca, .736 + .621 * risco + .23 * este, .746 + 1.355 * alto);
+    const lejos = T.MathUtils.smoothstep(alcance, 31, 54);
+    inclinacion = T.MathUtils.lerp(T.MathUtils.lerp(sobrePinar, .825, lejos), .231, curva);
+  }
   if (plano.sitio === 'el-pinar') {
     // Solo a la llegada se ve la fachada del Casino casi de frente.
     const portada = (1 - T.MathUtils.smoothstep(Math.hypot(centro.x - MENTIDERO.x, centro.z - MENTIDERO.z), 1.6, 6.671))
@@ -191,7 +204,7 @@ export function seguirPaseo(
       inclinacion = Math.max(inclinacion, Math.min(0.9, (cota - centro.y) / d + 0.03));
     }
   }
-  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste' || plano.sitio === 'valverde' || plano.sitio === 'el-pinar' || plano.sitio === 'risco')
+  if (plano.cota || plano.sitio === 'frontera' || plano.sitio === 'restinga' || plano.sitio === 'caleta' || plano.sitio === 'tamaduste' || plano.sitio === 'valverde' || plano.sitio === 'el-pinar' || plano.sitio === 'el-julan' || plano.sitio === 'risco')
     inclinacion = T.MathUtils.damp(pendienteAnterior ?? inclinacion, inclinacion, 5, dt);
   if (plano.sitio === 'guinea') {
     // De espaldas al risco, levantar el objetivo al alejar la cámara.
@@ -210,7 +223,8 @@ export function seguirPaseo(
     ? 1.137 * T.MathUtils.smoothstep(frente, 0.18, 0.69) * T.MathUtils.smoothstep(centro.z, -3.2, 4.1)
       * (1 - T.MathUtils.smoothstep(centro.z, 9.6, 14.9)) : 0;
   const linterna = faro * Math.min(3.495, Math.max(0, radio * (0.105 - margen) - 0.534));
-  const entrada = plano.sitio === 'el-pinar' ? Math.min(1.33, Math.max(0, 0.558 - inclinacion) * 5.38) : 0;
+  const entrada = plano.sitio === 'el-julan' ? Math.min(1.37, Math.max(0, .66 - inclinacion) * 3.53)
+    : plano.sitio === 'el-pinar' ? Math.min(1.33, Math.max(0, 0.558 - inclinacion) * 5.38) : 0;
   const techo = T.MathUtils.lerp(Math.min(2.2, radio * margen), Math.min(5.372, radio * .196), accesoGtc);
   const mira = centro.y + entrada + linterna + cumbre * Math.min(1.63, radio * .085) + techo + balcones + Math.max(0, radio * (0.096 - margen)) * plaza;
   camara.position.set(
@@ -228,6 +242,28 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'julan') {
+    const curva = x < -17, atril = x > 12, terraza = z < -5;
+    const zoom = Math.min(1, camara.aspect * 1.17) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .877, 1.284);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const a = Math.atan2(Math.sin(angulo), Math.cos(angulo));
+    if (terraza) {
+      const giro = T.MathUtils.clamp(a, -1.175, .985);
+      camara.position.set(x, y + .283, z - .334);
+      camara.lookAt(x - 16 * Math.sin(giro), y - 2.383, z - 16 * Math.cos(giro));
+      return;
+    }
+    const giro = curva ? T.MathUtils.clamp(a, -2.471, -1.072) : T.MathUtils.clamp(a, -.729, .826);
+    const radio = curva ? 16.233 : atril ? 2.715 : x > 0 ? 6.535 : 8.86;
+    const alto = curva ? 2.169 + 4.528 * T.MathUtils.smoothstep(giro, -1.89, -1.065)
+      : atril ? 2.385 : x > 0 ? 1.46 : 1.246;
+    camara.position.set(x + Math.sin(giro) * radio, y + alto, z + Math.cos(giro) * radio);
+    camara.lookAt(x, y, z);
+    return;
+  }
   if (punto.tema === 'buscador') {
     // Límite de giro hacia la cúpula del Nordic, detrás de la mesa.
     const orientacion = T.MathUtils.clamp(Math.atan2(Math.cos(angulo), -Math.sin(angulo)), -1.168, 1.168);

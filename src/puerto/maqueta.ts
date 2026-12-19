@@ -103,6 +103,7 @@ type Trazado = (taller: Taller) => Sitio;
 export const trazados: Record<NonNullable<Plano['sitio']>, () => Promise<Trazado>> = {
   restinga: async () => (await import('./sitios/restinga')).trazarRestinga,
   orchilla: async () => (await import('./sitios/orchilla')).trazarOrchilla,
+  'el-julan': async () => (await import('./sitios/el-julan')).trazarElJulan,
   'el-pinar': async () => (await import('./sitios/el-pinar')).trazarElPinar,
   valverde: async () => (await import('./sitios/valverde')).trazarValverde,
   guinea: async () => (await import('./sitios/guinea')).trazarGuinea,

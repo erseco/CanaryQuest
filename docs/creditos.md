@@ -1542,3 +1542,26 @@ La NASA describe [el cinturón](https://science.nasa.gov/image-article/apod-2009
 y [las estrellas y la nebulosa de Orión](https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/).
 Se han exagerado el brillo y el color y se ha inventado el fondo de
 estrellas débiles para facilitar la búsqueda.
+
+### El Julan
+
+La curva, el edificio, los coches, la textura de mampostería, el atril y
+el horizonte son modelos y dibujos originales (GPL-3.0). La planta está
+orientada con el eje largo del edificio y se ha simplificado la curva para
+el paseo. La carretera fuera de la zona jugable es una interpretación.
+El [vértice del IGN](https://www.ign.es/web/resources/gravimetria/absoluta/HIER_CJUL.pdf#page=1)
+sirvió para situar el extremo del aparcamiento. Se consultaron
+[la vista aérea](https://www.google.com/maps/@27.71373,-18.05693,190m/data=!3m1!1e3)
+y tres vistas de junio de 2025 en Google Street View, desde
+[la curva](https://www.google.com/maps/@27.713634,-18.0560669,800a,75y,244.31h,88.04t/data=!3m7!1e1!3m5!1ss2GEjiVBA-24vQvCP9N5XA!2e0),
+[el porche](https://www.google.com/maps/@27.713676,-18.056443,803a,75y,149.36h,90t/data=!3m7!1e1!3m5!1sUvk7udngcqBy-lCmJWmwSA!2e0)
+y [el aparcamiento](https://www.google.com/maps/@27.7135981,-18.0566352,806a,75y,62.23h,90t/data=!3m7!1e1!3m5!1sHr1fN0bXCYabZ72qW4sWkA!2e0).
+Ninguna fotografía ni tesela se incorporó al juego.
+
+El [Ayuntamiento de El Pinar](https://www.elpinardeelhierro.es/index.php/es/puntos-de-interes/item/174-parque-cultural-el-julan)
+y el [centro de interpretación](https://www.meridianosau.es/centros/centro-de-interpretacion-del-parque-cultural-de-el-julan/)
+describen la visita. El [Gobierno de Canarias](https://www3.gobiernodecanarias.org/noticias/hemeroteca/canarias-recupera-yacimiento-arqueologico-julan/)
+documenta los contenidos de la exposición. Los nombres de los
+conjuntos de grabados y los tipos de motivos proceden de
+[Caminos Naturales](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa3-circular).
+El dibujo del atril es esquemático y no marca una ruta por el yacimiento.

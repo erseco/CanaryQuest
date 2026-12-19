@@ -104,7 +104,7 @@ export class PuertoScene extends Phaser.Scene {
             this.scene.start('TravelMap', { origen: islaId, terminal: poi, desdePueblo: true });
             return;
           }
-          this.scene.restart({ pueblo: destino, llegada: porMar ? muelle(destino) : camino(destino) });
+          this.scene.restart({ pueblo: destino, llegada: porMar ? muelle(destino) : camino(destino, pueblo) });
         },
         llegada,
         seguirRastro,
