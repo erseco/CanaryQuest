@@ -1826,3 +1826,17 @@ de IDECanarias, pp. 5 y 6. El relato se apoya en las páginas de turismo
 de El Hierro sobre [la reserva natural integral](https://elhierro.travel/espacios-naturales/el-hierro/reserva-natural-integral-de-roques-de-salmor/)
 y [el regreso del lagarto gigante al Roque Chico](https://elhierro.travel/experiencias/un-paseo-por-la-fauna-endemica-de-el-hierro/).
 El viajero observa desde la costa.
+
+
+#### Tres vuelos de Salmor
+
+Los modelos de petrel y paíño, las animaciones, el visor, la lámina
+y el sonido de obturador son originales de CanaryQuest (GPL-3.0).
+El repertorio procede del [documento informativo de la reserva](https://www.idecanarias.es/resources/PLA_ENP_URB/EH/AD/H-02_Roques_de_Salmor/1002/TIP/pd_rni_rsal_mi.pdf#page=9)
+y la [ficha de Caminos Naturales](https://caminosnaturales.es/es/red-de-caminos-naturales/poi-detalle/ID.07.03.15.05/8d9ba82d-8a75-45e6-afb3-f2f8c960c2e4).
+Las proporciones, el plumaje y la manera de volar se basan en las
+fichas de SEO/BirdLife sobre la [pardela cenicienta atlántica](https://seo.org/ave/pardela-cenicienta-atlantica/),
+el [petrel de Bulwer](https://seo.org/ave/petrel-de-bulwer/) y el
+[paíño europeo](https://seo.org/ave/paino-europeo/). La secuencia de
+avistamientos es ficticia y se ralentiza para facilitar el seguimiento.
+Solo se guardan instantes de la animación. El juego no accede a la cámara.

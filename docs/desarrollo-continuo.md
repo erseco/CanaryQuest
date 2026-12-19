@@ -142,6 +142,14 @@
   un recodo hacia El Cantadal. Al avanzar el diálogo se mira desde
   las coladas hacia los roques. Comprueba el regreso a La Maceta con
   la flecha y la continuación de la partida en las dos entradas.
+- **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
+  pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
+  o apunta con flechas y dispara con E. P detiene el vuelo. H activa
+  la guía por pasos. Se guarda cada instante capturado en la primera
+  partida. Al volver a jugar se conserva la tira anterior hasta completar
+  las nueve fotos. V anima la secuencia. G cambia entre foto y modelo.
+  Gira el modelo con el dedo o WASD. En la mochila, abre «Ver las alas»
+  desde cualquier pueblo y cambia de foto con las flechas.
 - **Pardelas de El Golfo**. Durante el paseo, toca un ave o pulsa J.
   Las pardelas recorren los ocho miradores, el hotel, la ermita, el
   Roque del Dragón y las piscinas. P detiene o reanuda el vuelo. E

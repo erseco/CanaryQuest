@@ -13,7 +13,8 @@ type Punto = [number, number, number];
 
 /** Perfil del ala en sección, con intradós claro, rémiges que se
  * estrechan hacia la punta y una bisagra en la muñeca. */
-function planoAla(mano: boolean) {
+type Plumaje = 'pardela' | 'petrel' | 'paino';
+function planoAla(mano: boolean, pluma: Plumaje) {
   // x, altura, borde de ataque, borde de salida, grosor del ala
   const secciones = mano
     ? [
@@ -37,6 +38,17 @@ function planoAla(mano: boolean) {
         [0.25, 0.005, 0.075, -0.081, 0.029],
         [0.277, 0.002, 0.076, -0.073, 0.025],
       ];
+  if (pluma !== 'pardela') {
+    // Rémiges largas en el petrel, ala más corta y redondeada en el paíño.
+    for (const seccion of secciones) {
+      const radio = seccion[0] + (mano ? 0.277 : 0);
+      const flecha = (pluma === 'paino' ? 0.19 : 0.082) * radio ** 2;
+      const ancho = pluma === 'paino' ? 1.226 : 0.874;
+      seccion[1] *= pluma === 'paino' ? 0.452 : 0.783;
+      seccion[2] = seccion[2] * ancho - flecha;
+      seccion[3] = seccion[3] * ancho - flecha;
+    }
+  }
   const pos: number[] = [],
     tinte: number[] = [];
   const vert = (p: Punto, c: string) => {
@@ -61,16 +73,29 @@ function planoAla(mano: boolean) {
     const u = hilera(secciones[i - 1]),
       v = hilera(secciones[i]);
     const clara = mano ? (i < 4 ? '#bdab98' : '#77685f') : vientre;
-    const paleta = [
-      mano ? '#947e71' : '#b6a08b',
-      i % 2 ? '#917967' : '#967c66',
-      i % 2 ? '#79665a' : '#8e7c6d',
-      i % 2 ? oscuro : '#5b4b46',
-      '#9c8270',
-      clara,
-      clara,
-      oscuro,
-    ];
+    const contorno = pluma === 'paino' ? '#302d3e' : '#41323b';
+    const paleta =
+      pluma === 'pardela'
+        ? [
+            mano ? '#947e71' : '#b6a08b',
+            i % 2 ? '#917967' : '#967c66',
+            i % 2 ? '#79665a' : '#8e7c6d',
+            i % 2 ? oscuro : '#5b4b46',
+            '#9c8270',
+            clara,
+            clara,
+            oscuro,
+          ]
+        : [
+            contorno,
+            pluma === 'petrel' && (!mano || i < 4) ? '#99867b' : '#464254',
+            contorno,
+            '#292638',
+            '#343340',
+            pluma === 'paino' && !mano ? '#fff8e4' : '#4b414a',
+            pluma === 'paino' && !mano ? '#ded4be' : '#453943',
+            contorno,
+          ];
     for (let k = 0; k < u.length; k++) {
       const n = (k + 1) % u.length;
       registrar(u[k], v[k], v[n], u[n], mano && i > 5 ? (k === 0 ? sombra : oscuro) : paleta[k]);
@@ -142,8 +167,14 @@ export function pardela() {
   reunir(cabeza, false);
   ovo.dispose();
   g.add(cabeza);
-  const derecha = planoAla(false),
-    mano = planoAla(true);
+  return articular(g, cabeza, cola, 'pardela');
+}
+
+/** El hombro y la muñeca se flexionan por separado. En el planeo,
+ * la cabeza sigue el horizonte mientras las alas se inclinan. */
+export function articular(g: T.Group, cabeza: T.Group, cola: T.Group, pluma: Plumaje) {
+  const derecha = planoAla(false, pluma),
+    mano = planoAla(true, pluma);
   mano.position.set(0.277, 0.002, 0);
   derecha.add(mano);
   const izquierda = derecha.clone();
@@ -163,7 +194,12 @@ export function pardela() {
         ang = t - 0.019 * l;
       const impulso = v.peso * sin(ang);
       const repliegue = v.peso * max(0, cos(ang));
-      ala.rotation.set(-0.221 * v.peso * cos(ang), 0, l * (0.018 + 0.646 * impulso) - 0.144 * v.alabeo, 'YZX');
+      ala.rotation.set(
+        -0.221 * v.peso * cos(ang),
+        0,
+        l * (0.018 + (pluma === 'paino' ? 0.794 : 0.646) * impulso) - 0.144 * v.alabeo,
+        'YZX',
+      );
       ala.children[0].rotation.set(-0.319 * repliegue, 0.139 * repliegue, 0.114 + 0.389 * v.peso * sin(ang - 0.784));
     }
   }
