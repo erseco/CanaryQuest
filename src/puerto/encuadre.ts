@@ -195,6 +195,14 @@ export function seguirPaseo(
     const cima = Math.hypot(x + 12.62, z + 34.66);
     inclinacion = Math.max(base, base + .449 * cerca * (1 - T.MathUtils.smoothstep(estacion, 0, 5)),
       .883 * (1 - T.MathUtils.smoothstep(cima, 3.81, 24)));
+    // El tejado de la estación queda entre el viajero y la cámara
+    // al caminar por detrás. Seguir la cornisa por encima del hastial.
+    for (let d = 2.4; d <= 14.5; d += 2) {
+      const px = Math.abs(centro.x + d * lado + 2.897) - 4.65;
+      const pz = Math.abs(centro.z + d * frente - .131) - 3.14;
+      const pared = 1 - T.MathUtils.smoothstep(Math.max(px, pz), -.376, 2.894);
+      inclinacion = Math.max(inclinacion, pared * Math.min(1.562, 7.158 / (d - 1.335)));
+    }
   }
   if (plano.sitio === 'jameos') {
     // Al girar desde el jardín, pasar por encima del hastial del auditorio.
@@ -235,6 +243,7 @@ export function seguirPaseo(
   // En Guinea también se compensa el acortamiento aparente del cuerpo
   // al mirar desde la parte alta del risco.
   const radio = alcance * escala * (plano.sitio === 'guinea' ? Math.min(1, escala)
+    : plano.sitio === 'teide' ? 1 - .146 * T.MathUtils.smoothstep(inclinacion, .861, 1.53)
     : plano.sitio === 'valverde' ? Math.min(1, Math.sqrt(escala)) : 1 + .199 * accesoGtc);
   const margen = alto < 660 ? 0.026 : 0.051;
   const balcones = plano.sitio === 'tamaduste'
@@ -280,6 +289,9 @@ export function mirarDetalle(
     };
     const a = Math.sin(angulo);
     switch (punto.motivo) {
+      case 'aguja':
+        ver(3.622, 3.147 + 1.682 * a, .334 * a, .874, .873);
+        break;
       case 'funicular':
         if (punto.cabina?.siguiendo) {
           // Al entrar en cada estación, mirar a lo largo de los cables

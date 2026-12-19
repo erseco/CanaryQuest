@@ -3716,7 +3716,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       suelos: RAMBLETA.SUELOS, vallas: RAMBLETA.VALLAS,
     },
     inicio: RAMBLETA.INICIO, casas: [], salidas: {},
-    rincones: RAMBLETA.PARADAS,
+    rincones: [...RAMBLETA.PARADAS, RAMBLETA.BRUJULA],
   },
   timanfaya: {
     nombre: HILARIO.nombre,

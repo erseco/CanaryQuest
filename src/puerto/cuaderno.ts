@@ -1,4 +1,5 @@
-import { MIREYA, TINO, CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { cuantasLuces } from '../sistemas/AgujaTeide';
+import { AGUJA, MIREYA, TINO, CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
@@ -20,7 +21,7 @@ export function nombreObjeto(id: string) {
 }
 
 type VerRecuerdo = (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void;
-export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo) {
+export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -139,6 +140,20 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
           oficios.push(`${PESCANTE.nombre} · ${PESCANTE.cuenta(partida.fletes)}`);
         lista(oficios, OFICIOS.enCurso);
       } else {
+        if (rumboTeide) {
+          const luces = document.createElement('p'), boton = document.createElement('button');
+          luces.textContent = AGUJA.resumen(cuantasLuces(partida.simbolos)) + ' ';
+          boton.className = 'ver-talla';
+          boton.dataset.rumbo = 'teide';
+          boton.textContent = AGUJA.regresar;
+          boton.onclick = () => {
+            if (!dialogo.open || !boton.isConnected) return;
+            dialogo.close();
+            rumboTeide();
+          };
+          luces.append(boton);
+          contenido.append(luces);
+        }
         const grupos = { activa: [] as string[], completada: [] as string[], pendiente: [] as string[] };
         const rutaCompleta = Object.values(PREMIOS_TRAMO).every(id => partida.inventario.includes(id));
         grupos[rutaCompleta ? 'completada' : 'activa'].push(

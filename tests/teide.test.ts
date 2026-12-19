@@ -7,6 +7,7 @@ import { alturaPaseo, transitable, rutaPuerto, puebloDeTerminal } from '../src/p
 import {
   INICIO,
   CENTRAL,
+  BRUJULA,
   PARADAS,
   MIRADOR,
   OESTE,
@@ -22,13 +23,13 @@ describe('El Teide · La Rambleta', () => {
     expect(puebloDeTerminal('teide')).toBe(lugar);
     expect(puebloDeTerminal('canadas')).toBe('canadas');
     expect(SITIOS[lugar].isla).toBe('tenerife');
-    expect(PUEBLOS[lugar].rincones).toEqual(PARADAS);
+    expect(PUEBLOS[lugar].rincones).toEqual([...PARADAS, BRUJULA]);
     expect(transitable(-3, 1, lugar)).toBe(false);
     expect(transitable(-12, -34, lugar)).toBe(false);
     expect(transitable(-68, -21, lugar)).toBe(false);
   });
   it('se puede ir a cualquier mirador por el camino y volver', () => {
-    const puntos = [INICIO, ...PARADAS];
+    const puntos = [INICIO, BRUJULA, ...PARADAS];
     for (const p of puntos) {
       expect(transitable(p.x, p.z, lugar)).toBe(true);
       for (const q of puntos) if (p !== q) expect(rutaPuerto(p, q, lugar).at(-1)).toEqual(q);

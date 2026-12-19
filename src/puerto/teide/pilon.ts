@@ -1,6 +1,6 @@
 import * as T from 'three';
 import type { Obras } from '../sitios/pinar-taller';
-import { CIMA, CRATER, senda } from '../sitios/teide-plano';
+import { CIMA, CRATER, MESA, senda } from '../sitios/teide-plano';
 
 const { sin, cos, hypot, atan2, PI, min, max, exp, abs } = Math;
 const { smoothstep, lerp } = T.MathUtils;
@@ -234,6 +234,7 @@ export function pilon(o: Obras) {
     matriz.position.set(x, p.alto - 0.144, z);
     matriz.scale.set(r, r * (0.42 + 0.691 * t.azar()), r * (0.73 + 0.54 * t.azar()));
     matriz.rotation.set(t.azar(), t.azar() * PI, t.azar());
+    if (hypot(x-MESA.x, z-MESA.z) < 1.105 + r) continue;
     matriz.updateMatrix();
     bloques.setMatrixAt(n, matriz.matrix);
     bloques.setColorAt(n++, c.set(color));

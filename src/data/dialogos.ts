@@ -523,11 +523,11 @@ export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> 
     completada: 'Has devuelto los quesos. Puedes volver a practicar con la pinta de Rosa.',
   },
   'silbo-del-bosque': {
-    pasos: ['', 'Practica los dos primeros vuelos con Ada, en Laguna Grande.', 'Busca el Corazón del bosque al norte del claro.'],
+    pasos: ['Habla con Ada en Laguna Grande, en Garajonay.', 'Practica los dos primeros vuelos con Ada, en Laguna Grande.', 'Busca el Corazón del bosque al norte del claro.'],
     completada: 'Has recuperado el símbolo de La Gomera. Con Ada puedes repasar los dibujos.',
   },
   'pastor-roque-nublo': {
-    pasos: ['', 'Elige «Rastro de las cabras» y sigue las huellas.', 'Vuelve al rastro y deja paso al cangrejo.', 'Vuelve con el pastor.'],
+    pasos: ['Habla con el pastor de las Dunas de Maspalomas.', 'Elige «Rastro de las cabras» y sigue las huellas.', 'Vuelve al rastro y deja paso al cangrejo.', 'Vuelve con el pastor.'],
     completada: 'Has reunido al rebaño.',
   },
   'pesca-de-mogan': {
@@ -2682,4 +2682,35 @@ export const TEIDE = {
       reverso: 'En un día despejado se distinguen La Gomera, La Palma y El Hierro en el horizonte.',
     },
   ],
+};
+
+export const AGUJA = {
+  nombre: 'La brújula de las siete luces',
+  ir: 'J · Brújula',
+  leer: 'J · Girar la rueda',
+  rotulo: 'Siete luces',
+  texto: 'Sobre el bronce hay un volcán y siete figuras. Cada vez que ayudas a alguien a recuperar un símbolo, se enciende su figura.',
+  reverso: 'Dicen que Guayota escondió a Magec, el Sol, dentro del Teide. Este juguete cuenta otra versión. ¿Qué habrá debajo de la montaña?',
+  salir: 'Cerrar',
+  antes: 'Figura anterior',
+  despues: 'Figura siguiente',
+  carta: 'Ver en la carta',
+  regresar: 'Ir a La Rambleta',
+  pendiente: 'Por descubrir',
+  encargo: 'En curso',
+  hallado: 'Símbolo conseguido',
+  completa: 'Las siete figuras ya iluminan el volcán.',
+  teclas: 'Toca una figura o gira con ← y →. E abre la carta.',
+  resumen: (n: number) => `${n} de 7 luces en el Teide`,
+  situacion: (figura: string, estado: string) => `${figura} · ${estado}`,
+  destino: (nombre: string) => `Ver en la carta · ${nombre}`,
+  piezas: {
+    'el-hierro': 'Tizón',
+    'la-palma': 'El telescopio',
+    'la-gomera': 'El laurel',
+    'gran-canaria': 'La cabra',
+    fuerteventura: 'El queso',
+    lanzarote: 'El frasco',
+    'la-graciosa': 'La barquilla',
+  },
 };

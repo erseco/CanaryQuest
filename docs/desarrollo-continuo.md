@@ -445,6 +445,14 @@
   muestra cuatro vistas fijas del trayecto. Cierra la ficha para seguir
   a pie. El mapa te devuelve al Teide, cerca de Las Cañadas.
 
+- **La brújula de las siete luces**. En Misiones puedes ver cuántos
+  símbolos llevas y buscar La Rambleta en la carta. Una vez allí, toca
+  la mesa detrás de la estación o pulsa J para llegar. J abre la rueda.
+  Elige una miniatura con el dedo o las flechas. La indicación depende
+  del paso que tienes pendiente. E abre la carta en ese destino. Esc
+  cierra la brújula. Las siete figuras se pueden encender en cualquier
+  orden.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

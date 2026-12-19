@@ -1,4 +1,4 @@
-import { TEIDE } from '../../data/dialogos';
+import { AGUJA, TEIDE } from '../../data/dialogos';
 import type { Rincon, Suelo } from '../../data/pueblos';
 
 /** El eje +z desciende hacia la estación base. La cornisa gana anchura
@@ -23,7 +23,7 @@ export const SUELOS: Suelo[] = [
   { r: [-31.227, -19.019, -26.142, -14.303], y: OESTE.y },
 ];
 export const VALLAS: [number, number, number, number][] = [];
-export const MOTIVOS = ['funicular', 'ucanca', 'pilon', 'fortaleza', 'negra', 'viejo'] as const;
+export const MOTIVOS = ['funicular', 'ucanca', 'pilon', 'fortaleza', 'negra', 'viejo', 'aguja'] as const;
 export type Motivo = (typeof MOTIVOS)[number];
 const VISTAS = [
   [3.582, 4.818, -3.147, 2.088, 2.834, 0.827, -0.76],
@@ -37,6 +37,16 @@ export const PARADAS: Rincon[] = TEIDE.paradas.map((datos, i) => {
   const [x, z, cx, y, cz, vista, segunda] = VISTAS[i];
   return { ...datos, x, z, vista, detalle: { x: cx, y, z: cz, tema: 'rambleta', motivo: MOTIVOS[i], segunda } };
 });
+export const MESA = { x: -5.862, z: -9.621, y: 1.168 };
+export const BRUJULA: Rincon = {
+  nombre: AGUJA.nombre,
+  texto: AGUJA.texto,
+  reverso: AGUJA.reverso,
+  x: MESA.x,
+  z: -7.289,
+  vista: -0.222,
+  detalle: { ...MESA, tema: 'rambleta', motivo: 'aguja', segunda: 1.286 },
+};
 export function siguienteTeide(nombre?: string) {
   return PARADAS[(PARADAS.findIndex(r => r.nombre === nombre) + 1) % PARADAS.length];
 }

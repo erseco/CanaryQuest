@@ -1768,3 +1768,11 @@ Se consultaron [La Rambleta](https://mapcarta.com/es/W227708235),
 [Pico Viejo](https://mapcarta.com/es/W227697374). La consulta automática
 a Catastro, IGN y Overpass no tuvo conexión. Las formas y los caminos se
 han trazado a mano.
+
+#### La brújula de las siete luces
+
+Mesa, mecanismos, figuras y notas de bronce originales de CanaryQuest
+(GPL-3.0). La brújula es un juguete inventado para enlazar los siete
+encargos de la aventura. La alusión a Guayota y Magec procede de la
+leyenda recogida en la [historia del Parque Nacional del Teide](https://www.gobiernodecanarias.org/parquesnacionales/teide/el_parque/historia/)
+y la [ficha del Ministerio](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html).

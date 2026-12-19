@@ -55,6 +55,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
+import { sieteLuces } from '../sistemas/AgujaTeide';
 import { siguienteTeide } from './sitios/teide-plano';
 import { POSTALES as POSTALES_TEIDE } from '../sistemas/Cabinas';
 import { destinoHilario, enElMirador } from './sitios/timanfaya-plano';
@@ -70,7 +71,7 @@ import { ID_APAREJOS, AMARRE, CESTOS, alAgua as alAguaFelo, cestosABordo, origen
 import { PIEZAS_CARMEN, rutaCarmen } from './sebo/carmen-plano';
 import { FICHA as DIBUJO_NIRA } from '../sistemas/Grietas';
 import { BILLETE } from '../sistemas/RutaVolcanes';
-import { TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -144,7 +145,7 @@ export async function abrirPuerto(
   const sebo = pueblo === 'caleta-de-sebo';
   const julan = pueblo === 'el-julan';
   const medianias = villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  const apertura = rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  let apertura = rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -190,10 +191,10 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="cabina" aria-keyshortcuts="V" hidden></button><button data-accion="alisios" aria-keyshortcuts="J" hidden></button><button data-accion="cuervo" aria-keyshortcuts="V" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="cernicalo" aria-keyshortcuts="J" hidden></button><button data-accion="pausa-ave" aria-keyshortcuts="T" hidden></button><button data-accion="carmen" aria-keyshortcuts="J" hidden></button><button data-accion="sol-carmen" aria-keyshortcuts="T" hidden></button><button data-accion="barquilla" aria-keyshortcuts="J" hidden></button><button data-accion="jameito" aria-keyshortcuts="J" hidden></button><button data-accion="tizon" aria-keyshortcuts="V" hidden></button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="aguja" aria-keyshortcuts="J" hidden></button><button data-accion="cabina" aria-keyshortcuts="V" hidden></button><button data-accion="alisios" aria-keyshortcuts="J" hidden></button><button data-accion="cuervo" aria-keyshortcuts="V" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="cernicalo" aria-keyshortcuts="J" hidden></button><button data-accion="pausa-ave" aria-keyshortcuts="T" hidden></button><button data-accion="carmen" aria-keyshortcuts="J" hidden></button><button data-accion="sol-carmen" aria-keyshortcuts="T" hidden></button><button data-accion="barquilla" aria-keyshortcuts="J" hidden></button><button data-accion="jameito" aria-keyshortcuts="J" hidden></button><button data-accion="tizon" aria-keyshortcuts="V" hidden></button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
-  const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
+  const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor, () => sugerirLugar('teide'));
   root.prepend(renderer.domElement);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', barrio.nombre);
@@ -330,7 +331,7 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, abrirCofre, tender, corchos, mecer, pisar, actualizarSitio, puntoSitio, callar, repicar, gato } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, abrirCofre, iluminarBrujula, tender, corchos, mecer, pisar, actualizarSitio, puntoSitio, callar, repicar, gato } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
@@ -344,6 +345,7 @@ export async function abrirPuerto(
   descargar?.(conManifiesto() ? FLETES.length : datosPartida?.partida.fletes ?? 0);
   const conReflejo = () => !!datosPartida?.partida.inventario.includes(REFLEJO);
   if (abrirCofre && conReflejo()) abrirCofre(true);
+  if (datosPartida) iluminarBrujula?.(datosPartida.partida.simbolos);
   const fauna = crearFauna(exterior, pueblo);
   const barcosVisibles = barcos.filter((barco) => barco.visible);
   escena.add(jugador);
@@ -844,6 +846,21 @@ export async function abrirPuerto(
     sol.shadow.needsUpdate = true;
     refrescar();
     if (!paso) siguiente.focus({ preventScroll: true });
+  }
+  const verAguja = root.querySelector<HTMLButtonElement>('[data-accion="aguja"]')!;
+  function girarAguja() {
+    if (!rambleta || !datosPartida || verAguja.hidden || trabajo?.open) return;
+    if (detalle?.motivo !== 'aguja') {
+      visitar(lugares.findIndex(l => l.nombre === AGUJA.nombre));
+      return;
+    }
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, sonido, salidaSilbo } = datosPartida;
+    verAguja.focus({ preventScroll: true });
+    iniciar(() => import('./teide/brujula'), ({ abrirBrujula }) => abrirBrujula(root, partida, sugerirLugar, sonido, salidaSilbo));
   }
   const verCabina = root.querySelector<HTMLButtonElement>('[data-accion="cabina"]')!;
   function seguirCabina() {
@@ -1829,6 +1846,7 @@ export async function abrirPuerto(
       vistaAnterior = { angulo, distancia };
       // El ave mueve el encuadre durante el vuelo. Conservar el punto del mapa.
       detalle = { ...r.detalle };
+      if (detalle.motivo === 'aguja' && datosPartida && sieteLuces(datosPartida.partida.simbolos)) dialogo[0] = AGUJA.completa;
       if (detalle.motivo === 'funicular') detalle.cabina = { pausa: false, punto: 0, siguiendo: false };
       if (detalle.motivo === 'cuervo') detalle.cuervo = { amplitud: 0, pausa: false, pose: 0, voz: 0 };
       if (detalle.motivo === 'mirador') {
@@ -2088,11 +2106,13 @@ export async function abrirPuerto(
         : objetivo === 'lago' ? detalle ? JAMEOS.empezar : JAMEOS.ver
         : objetivo === 'cofre' ? JAMEOS.abrir : JAMEOS.seguir;
     } else if (rambleta) {
+      verAguja.hidden = !datosPartida || (!!dialogo.length && detalle?.motivo !== 'aguja');
+      verAguja.textContent = detalle ? AGUJA.leer : AGUJA.ir;
       const c = detalle?.cabina;
       verCabina.hidden = !!dialogo.length && !c;
       verCabina.textContent = !c ? TEIDE.cabina : dialogo.length > 1 ? TEIDE.viajar
         : quieta ? TEIDE.pasos : c.pausa ? TEIDE.reanudar : TEIDE.pausa;
-      andarHastaParada.textContent = !detalle ? TEIDE.empezar : detalle.motivo === 'viejo' ? TEIDE.volver : TEIDE.seguir;
+      andarHastaParada.textContent = !detalle ? TEIDE.empezar : detalle.motivo === 'viejo' || detalle.motivo === 'aguja' ? TEIDE.volver : TEIDE.seguir;
     } else if (hilario) {
       const c = detalle?.cuervo;
       verGuagua.hidden = !datosPartida || (!!dialogo.length && detalle?.motivo !== 'guagua');
@@ -2360,6 +2380,9 @@ export async function abrirPuerto(
           break;
         case 'barquilla':
           jugarBarquilla();
+          break;
+        case 'aguja':
+          girarAguja();
           break;
         case 'cabina':
           seguirCabina();
@@ -2728,6 +2751,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyV' && !verCabina.hidden) {
         e.preventDefault();
         seguirCabina();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyJ' && !verAguja.hidden) {
+        e.preventDefault();
+        girarAguja();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !verGuagua.hidden) {
@@ -3192,6 +3220,7 @@ export async function abrirPuerto(
     if (litoral || orchilla) situarCosta(centro.x);
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);
+    if (rambleta) apertura = 1.434 + 1.35 * T.MathUtils.smoothstep(-pos.z, 1, 3.2);
     despejar(escaparate || casaActual || lance || detalle ? undefined : pos, apertura);
     if (!casaActual && rotulos.length) {
       camara.updateMatrixWorld();
