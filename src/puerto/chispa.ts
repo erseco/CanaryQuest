@@ -1,8 +1,8 @@
 import * as T from 'three';
 import type { CasaPuerto, Pueblo } from '../data/pueblos';
 import type { Partida } from '../sistemas/SaveManager';
-import { aspectoCan, seguirHuellas, type AspectoCan } from '../sistemas/Chispa';
-import { alturaPaseo, sueloInterior, transitable } from './paseo';
+import { aspectoCan, paseoConChispa, type AspectoCan } from '../sistemas/Chispa';
+import { alturaPaseo, rutaPuerto, sueloInterior, transitable } from './paseo';
 import { canDeRonda } from './vegueta/lumbre';
 import { desmontarPiezas, tallerDePiezas } from './piezas';
 
@@ -95,7 +95,7 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
   const { grupo, poner, animar } = probarChapa();
   let cara = aspectoCan(p);
   poner(cara);
-  const rastro = seguirHuellas(1.02);
+  const paseo = paseoConChispa((de, a) => (anterior ? [] : rutaPuerto(de, a, pueblo)));
   let anterior: CasaPuerto | undefined;
   let siguiendo = false,
     fase = 0,
@@ -118,25 +118,23 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
       pos.set(playa.x + 0.92, 0, playa.z + 0.34);
       grupo.rotation.y = Math.hypot(x - pos.x, z - pos.z) < 3 ? Math.atan2(x - pos.x, z - pos.z) : -0.714;
     } else {
-      if (!siguiendo || casa !== anterior) {
-        const libre = (a: number, b: number) => (casa ? sueloInterior(a, b, casa) : transitable(a, b, pueblo));
-        pos.set(x, 0, z);
-        for (const [a, b] of [
-          [0.92, 0.34],
-          [-0.92, 0.34],
-          [0, -0.91],
-          [0, 0.91],
-        ]) {
-          if (libre(x + a, z + b) && libre(x + a / 2, z + b / 2)) {
-            pos.set(x + a, 0, z + b);
-            break;
-          }
-        }
-        rastro.empezar(pos.x, pos.z);
+      const libre = (a: number, b: number, huella: { x: number; z: number }) =>
+        casa
+          ? sueloInterior(a, b, casa)
+          : transitable(a, b, pueblo) &&
+            Math.abs(alturaPaseo(a, b, pueblo) - alturaPaseo(huella.x, huella.z, pueblo)) < 0.38;
+      const llegada = !siguiendo || casa !== anterior;
+      if (llegada) {
+        paseo.empezar(jugador.position, libre);
         anterior = casa;
         siguiendo = true;
       }
-      const meta = rastro.seguir(x, z);
+      const meta = paseo.seguir(jugador.position, dt, libre);
+      if (llegada || Math.hypot(pos.x - meta.x, pos.z - meta.z) > 2) {
+        pos.set(meta.x, 0, meta.z);
+        grupo.rotation.y = Math.atan2(x - pos.x, z - pos.z);
+        peso = fase = 0;
+      }
       const dx = meta.x - pos.x,
         dz = meta.z - pos.z;
       paso = Math.hypot(dx, dz);
@@ -146,7 +144,7 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
       pos.set(meta.x, 0, meta.z);
     }
     pos.y = casa ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
-    fase += paso * 5.4;
+    fase += Math.min(paso * 5.4, dt * 30);
     peso = T.MathUtils.damp(peso, paso > 0.001 ? 1 : 0, 26, dt);
     animar(reducir ? 0 : t, fase, reducir ? 0 : peso);
   }

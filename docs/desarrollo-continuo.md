@@ -51,6 +51,13 @@
   recarga con el disfraz, las doce paradas del paseo a La Maceta y los
   nueve fotogramas del mapa de El Hierro. Revisa la peana al girar y
   el desplazamiento del vestidor en una pantalla pequeña.
+  Al dar media vuelta, Chispa mira dónde puede cruzar y se aparta.
+  Para probarlo invierte la marcha en el mirador de Las Puntas.
+  Se simularon 409 rutas de ida y vuelta a nueve ritmos y los giros
+  desde el umbral en 93 casas. Con cambios aleatorios de dirección
+  junto a las esquinas todavía puede rozar las botas. En la misma
+  secuencia de 395.244 muestras, 76 quedaron a menos de 43 cm
+  (antes, 72.550) y ninguna fuera de suelo (antes, 122).
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
@@ -628,6 +635,6 @@
 
 ## Prioridades
 
-- Separar a Chispa del viajero en los giros y llevar el paseo a los balcones de Teror.
+- Suavizar las pendientes en Maspalomas y llevar el paseo a los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.
