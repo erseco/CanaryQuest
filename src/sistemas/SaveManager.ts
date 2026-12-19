@@ -17,6 +17,7 @@ import { contarCestos } from './Camion';
 import { contarCallaos } from './Bajamar';
 import { ALBUM, ESPECIES, recuperarFotos, type Foto } from './Fotosub';
 import { contarFletes, FLETES, MANIFIESTO } from './Pescante';
+import { recuperarTurno, RECETA, PEDIDOS, type TurnoArepas } from './Arepas';
 import { avanceDomino, type DominoGuardado } from './Domino';
 import { avanceQueso, ID_QUESO } from './Queso';
 import { avanceReparto, type RepartoGuardado } from './Reparto';
@@ -45,6 +46,7 @@ export interface Partida {
   pleita?: number;
   reparto?: RepartoGuardado;
   domino?: DominoGuardado;
+  arepas?: TurnoArepas;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -194,6 +196,9 @@ export const SaveManager = {
         else delete dato.fotosub;
       }
       if (dato.pleita !== undefined) dato.pleita = avanceQueso(dato.pleita);
+      const arepas = recuperarTurno(dato.arepas);
+      if (arepas && (arepas.pedido < PEDIDOS.length || dato.inventario.includes(RECETA))) dato.arepas = arepas;
+      else delete dato.arepas;
       const domino = avanceDomino(dato.domino);
       if (domino) dato.domino = domino;
       else delete dato.domino;

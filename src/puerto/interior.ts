@@ -4,6 +4,7 @@ import type { CasaPuerto } from '../data/pueblos';
 import { plantaInterior } from './paseo';
 import { persona } from './persona';
 import type { estadoBalanza } from '../sistemas/Balanza';
+import { cocinaChachi } from './arepas/cocina';
 import { barMentidero } from './domino/bar';
 import { salaEscolar } from './geologia/sala';
 import { casaDeColmo } from './guinea/casa';
@@ -54,13 +55,14 @@ export function crearInterior() {
         actual = casa;
         marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana, objeto) : undefined;
         inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa, objeto) : undefined;
-        servir = casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
+        servir = casa.interior === 'chachi' ? cocinaChachi(sala, mesa, objeto)
+          : casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
         cargar = marcar || inclinar || servir ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
-        const ocupacion = servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
+        const ocupacion = casa.interior === 'chachi' ? 'cocinera' : servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
         artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;
         if (artesana) {
-          artesana.rotation.y = 0.67;
+          artesana.rotation.y = casa.interior === 'chachi' ? 0.148 : 0.67;
           vecino.add(artesana);
         }
       }
@@ -70,7 +72,12 @@ export function crearInterior() {
       if (actual?.interior === 'reloj') pendulo.rotation.z = Math.sin(t * Math.PI) * 0.25;
       servir?.(t);
       artesana?.caminar(t * 3, 0);
-      if (servir && artesana) {
+      if (artesana && actual?.interior === 'chachi') {
+        const pulso = Math.cos(t * 4.86);
+        artesana.sujetar(0.934 + 0.083 * pulso, 0.196 * Math.sin(t * 4.86), 0.314, 0);
+        artesana.cabeza.rotation.x = 0.288 + 0.082 * pulso;
+        artesana.cabeza.rotation.y = Math.max(0, Math.sin(t * 0.92)) ** 4;
+      } else if (servir && artesana) {
         const saludo = Math.max(0, Math.sin(t * 0.816)) ** 6;
         artesana.senalar(1, saludo * (0.694 + 0.179 * Math.sin(t * 11.1)));
       }

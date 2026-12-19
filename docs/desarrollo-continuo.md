@@ -247,6 +247,20 @@
   la charla con Tino, el acceso a la mesa y la salida por las puertas
   y el letrero en seis configuraciones. Se reanudó una partida desde
   la portada y se jugaron las nueve manos sin duplicar la ficha.
+- **El budare de Mireya**. Entra por el toldo de rayas del Bar Chachi
+  o toca las mesas verdes. Habla con Mireya y toca la plancha de la
+  derecha (J). Rodea la bola con el dedo o aplana el borde por partes.
+  Cuando salgan tres hilos de vapor, desliza hacia arriba. También se
+  puede cocinar con E. Arrastra el queso o el aguacate, o pulsa 1 o 2.
+  Cada cara conserva su calor. En «Sin prisa» (H) puedes hacer que se
+  dore con E. P pausa y Esc guarda. Un cambio de ventana detiene el fuego.
+  Si se pasa, se repite solo esa arepa. Tras servir tres, se puede leer
+  la receta en el pase o en la mochila y volver a hablar con Tino y Cira.
+  En simulación se probó el regreso desde la portada a mitad de cocción,
+  la salida a falta de una arepa, el pedido equivocado, el tueste excesivo
+  y la segunda tanda sin duplicar la receta. Se comprobaron los gestos en
+  seis configuraciones, los 64 estados del borde y los dos órdenes del
+  relleno mixto.
 - **La balanza de Cira**. Entra por la puerta de la izquierda del antiguo
   Casino. Habla con Cira, suelta la balanza y cambia los cubos de lado.
   Puedes tocar los objetos, usar los botones o pulsar E al acercarte.
@@ -378,5 +392,4 @@
 
 ## Prioridades
 
-- En el Bar Chachi de El Pinar, dar la vuelta a las arepas.
 - Incluir el interior de Santa María. Continuar con el observatorio y La Graciosa.

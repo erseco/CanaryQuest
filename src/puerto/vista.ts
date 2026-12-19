@@ -35,6 +35,7 @@ import { CAMION } from '../sistemas/Camion';
 import { ALBUM } from '../sistemas/Fotosub';
 import { FLETES, MANIFIESTO } from '../sistemas/Pescante';
 import { CALCO, ID_QUESO, PASOS_QUESO } from '../sistemas/Queso';
+import { PEDIDOS, RECETA } from '../sistemas/Arepas';
 import { DOMINO } from '../sistemas/Domino';
 import { CARGAS, turnoCarro } from '../sistemas/Reparto';
 import type { SalidaSilbo } from './vozSilbo';
@@ -53,7 +54,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
-import { TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -585,14 +586,19 @@ export async function abrirPuerto(
     if (oficio) {
       quienHabla = OFICIOS[oficio].vecina;
       dialogo = [OFICIOS[oficio].consejo];
+    } else if (enChachi()) {
+      quienHabla = MIREYA.nombre;
+      dialogo = conReceta() ? [MIREYA.gracias, MIREYA.recuerdo] : [...MIREYA.saludo];
     } else if (enBar()) {
       quienHabla = TINO.nombre;
       dialogo = conDomino() ? [TINO.deVuelta] : [...TINO.saludo, TINO.vecino];
       if (conMarca()) dialogo.push(TINO.serin);
+      if (conReceta()) dialogo.push(MIREYA.tino);
     } else if (enGeologia()) {
       quienHabla = BALANZA.persona;
       dialogo = conFicha() ? [...BALANZA.gracias] : [...BALANZA.consejo];
       dialogo.push(conCasa() ? OBRA.gracias : OBRA.consejo);
+      if (conReceta()) dialogo.push(MIREYA.cira);
     } else if (enMudada()) {
       quienHabla = MUDADA.persona;
       dialogo = conCamion() ? [MUDADA.gracias] : [...MUDADA.consejo];
@@ -623,7 +629,9 @@ export async function abrirPuerto(
   const conFicha = () => !!datosPartida?.partida.inventario.includes(MUESTRAS);
   const enBar = () => !!datosPartida && casaActual?.interior === 'mentidero';
   const conDomino = () => !!datosPartida?.partida.inventario.includes(DOMINO);
-  const conVecina = () => !!casaActual?.oficio || enBar() || queseria() || enBuceo() || enMudada() || enGeologia();
+  const enChachi = () => !!datosPartida && casaActual?.interior === 'chachi';
+  const conReceta = () => !!datosPartida?.partida.inventario.includes(RECETA);
+  const conVecina = () => !!casaActual?.oficio || enChachi() || enBar() || queseria() || enBuceo() || enMudada() || enGeologia();
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => enColeccion() || (!!datosPartida && conVecina()) || !!objetoDisponible();
@@ -1141,6 +1149,34 @@ export async function abrirPuerto(
     if (!cambiando) return BALANZA.cambio;
     return BALANZA[ensayo];
   }
+  function verReceta() {
+    if (!enChachi() || !conReceta() || dialogo.length || trabajo?.open) return;
+    ruta = [];
+    alLlegar = undefined;
+    quienHabla = nombreObjeto(RECETA);
+    dialogo = [CUADERNO.recuerdos[RECETA], MIREYA.recuerdo];
+    refrescar();
+    accion.focus();
+  }
+  function hacerArepas() {
+    if (!datosPartida || !enChachi() || trabajo?.open || dialogo.length) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    recoger.focus({ preventScroll: true });
+    iniciar(() => import('./arepas/juego'), ({ abrirBudare }) => abrirBudare(root, partida.arepas, conReceta(), s => {
+      partida.arepas = s;
+      if (s.pedido === PEDIDOS.length && !conReceta()) {
+        partida.inventario.push(RECETA);
+        habitacion.objeto.visible = true;
+        sol.shadow.needsUpdate = true;
+      }
+      guardar();
+      refrescar();
+    }, sonido, salidaSilbo));
+  }
   function jugarDomino() {
     if (!datosPartida || !enBar() || trabajo?.open || dialogo.length) return;
     teclas.clear();
@@ -1162,6 +1198,7 @@ export async function abrirPuerto(
   }
   function recogerObjeto() {
     if (dialogo.length || trabajo?.open) return;
+    if (enChachi()) return hacerArepas();
     if (enBar()) return jugarDomino();
     if (enGeologia()) return probarBalanza();
     if (enColeccion()) return examinar();
@@ -1227,6 +1264,7 @@ export async function abrirPuerto(
       habitacion.matasellos(datosPartida?.partida.sellos ?? [], conCampana());
       habitacion.objeto.visible = conVapor();
     }
+    if (enChachi()) habitacion.objeto.visible = conReceta();
     if (enBar()) habitacion.objeto.visible = conDomino();
     if (enMudada()) habitacion.mudarse(datosPartida?.partida.mudada ?? 0);
     if (enBuceo()) habitacion.exponer(datosPartida?.partida.fotosub ?? []);
@@ -1272,6 +1310,7 @@ export async function abrirPuerto(
   barrio.casas.forEach((c) =>
     lugares.push({
       nombre: c.interior === 'geologia' ? PINAR.casino.entrar
+        : c.interior === 'chachi' ? PINAR.chachi.entrar
         : c.interior === 'mentidero' ? PINAR.bar.entrar : guia.entrar + ' ' + c.nombre,
       punto: umbral(c), activar: () => entrar(c), gesto: c.anfitrion ? 'hablar' : 'usar',
     }),
@@ -1566,6 +1605,11 @@ export async function abrirPuerto(
       recoger.textContent = conPostal() ? COLECCION.abrir : COLECCION.ver;
       irAMaquinas.textContent = conCampana() ? CORREO.otra : datosPartida?.partida.correo ? CORREO.continuar : CORREO.jugar;
     }
+    if (enChachi()) {
+      vecina.textContent = MIREYA.hablar;
+      const turno = datosPartida?.partida.arepas;
+      recoger.textContent = turno && turno.pedido < PEDIDOS.length ? MIREYA.seguir : conReceta() ? MIREYA.otra : MIREYA.jugar;
+    }
     if (enBar()) {
       vecina.textContent = TINO.hablar;
       recoger.textContent = datosPartida?.partida.domino?.jugadas.length ? TINO.seguir : conDomino() ? TINO.otra : TINO.jugar;
@@ -1610,6 +1654,7 @@ export async function abrirPuerto(
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
         ? casaActual.interior === 'colmo' ? id ? GUINEA.hogar : GUINEA.hogarVisto
+          : enChachi() ? conReceta() ? MIREYA.hecho : MIREYA.bar
           : enBar() ? conDomino() ? TINO.listo : TINO.bar
           : enGeologia() ? resultadoPesada()
           : enColeccion() ? conPostal() ? COLECCION.postal : COLECCION.buscar
@@ -1950,6 +1995,8 @@ export async function abrirPuerto(
       }
       if (conVecina() && ray.intersectObject(habitacion.vecino, true).length)
         return { gesto: 'hablar', hacer: pedirConsejo };
+      if (enChachi() && habitacion.objeto.visible && ray.intersectObject(habitacion.objeto, true).length)
+        return { gesto: 'usar', hacer: verReceta };
       if (enBar() && habitacion.objeto.visible && ray.intersectObject(habitacion.objeto, true).length)
         return { gesto: 'usar', hacer: jugarDomino };
       if (enGeologia() && ray.intersectObject(habitacion.objeto, true).some(({ object }) => object.parent?.visible))
@@ -2073,9 +2120,9 @@ export async function abrirPuerto(
         leerLibro();
         return;
       }
-      if (!e.repeat && e.code === 'KeyJ' && !recoger.hidden && enBar()) {
+      if (!e.repeat && e.code === 'KeyJ' && !recoger.hidden && (enBar() || enChachi())) {
         e.preventDefault();
-        jugarDomino();
+        recogerObjeto();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !repartir.hidden) {

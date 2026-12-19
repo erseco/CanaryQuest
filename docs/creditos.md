@@ -1478,3 +1478,15 @@ tapas y las partidas por la tarde procede de la [ficha de El Mentidero
 del Ayuntamiento de El Pinar](https://www.elpinardeelhierro.es/index.php/es/bares-restaurantes/el-pinar/item/199-el-mentidero).
 El interior, el personaje, el reparto de las fichas y el premio son
 invenciones para el juego.
+
+«El budare de Mireya», el interior, los modelos, la animación y los
+sonidos son originales (GPL-3.0). La [guía de la ruta Camino entre
+Volcanes, etapa 1](https://www.caminoentrevolcanes.com/wp-content/uploads/Guia_El_Hierro_Digital.pdf#page=9)
+recoge las arepas y la carne en vueltas del Bar Chachi de Taibique.
+El gesto de aplanar y la cocción por las dos caras se inspiran en el
+[recetario de VenMundo](https://venmundo.org/recetas/Las-mejores-50-recetas-del-dia-mundial-de-la-arepa-1.pdf#page=30)
+y en el [recetario de la Fundación Empresas Polar](https://bibliofep.fundacionempresaspolar.org/media/1378371/libro-harina-pan-para-bibliofep-552021.pdf#page=24).
+Los tiempos y las señales de vapor se inventaron para el juego. La
+familia de Mireya, los pedidos y la receta son ficticios. El contexto
+del viaje de su abuela procede de la [historia de familias herreñas
+entre Venezuela y la isla](https://elpais.com/cultura/territorio-paradores/2026-06-19/la-isla-contenida-que-se-abre-a-todos.html).

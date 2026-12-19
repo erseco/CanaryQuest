@@ -1,0 +1,134 @@
+dialog.budare {
+  background: linear-gradient(#532512db, transparent 23%, transparent 66%, #321912da);
+}
+.budare [hidden] {
+  display: none;
+}
+.budare header > div:last-child {
+  display: flex;
+  gap: 0.45rem;
+}
+.budare header strong {
+  color: #ffdc89;
+  text-shadow: 0 2px 3px #4c2318;
+  display: block;
+  margin-top: 0.25rem;
+}
+.budare .tabla {
+  touch-action: none;
+  cursor: pointer;
+  min-height: 0;
+}
+.budare .tabla:active {
+  cursor: grabbing;
+}
+.budare footer {
+  width: 100%;
+}
+.budare footer p {
+  box-sizing: border-box;
+  width: min(100%, 36em);
+  display: grid;
+  place-content: center;
+  min-height: calc(2.52em + 1.12rem);
+  border: 1px solid #e6c684;
+}
+.budare.punto p,
+.budare.servida p {
+  background: #562d19fa;
+  color: #ffe299;
+}
+.budare .calma[aria-pressed='true']::before {
+  content: '✓ ';
+}
+.budare .mandos {
+  flex-wrap: wrap;
+}
+.budare button:disabled {
+  text-decoration: line-through;
+  opacity: 0.63;
+}
+.budare button.aguacate {
+  background: #415c25;
+}
+.budare button.queso {
+  background: #7d4227;
+}
+@media (max-width: 650px), (max-height: 500px) {
+  .budare footer p {
+    min-height: calc(3.78em + 0.78rem);
+  }
+  .budare header {
+    gap: 0.3rem;
+  }
+  .budare header > div:last-child {
+    gap: 0.27rem;
+  }
+  .budare header h2 {
+    font-size: clamp(15px, 4.71vw, 19px);
+  }
+  .budare header strong {
+    font-size: 0.87rem;
+  }
+  .budare header button {
+    padding-inline: 0.38rem;
+  }
+}
+@media (min-width: 500px) and (max-height: 500px) {
+  .diorama.budare[open] {
+    grid-template-columns: minmax(0, 1fr) clamp(186px, 30vw, 274px);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0.43rem;
+    background: linear-gradient(to left, #32180be6, transparent 55%);
+  }
+  .budare .tabla {
+    grid-area: 1/1/3/2;
+  }
+  .budare header {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 0.23rem;
+  }
+  .budare header h2 {
+    font-size: 1.04rem;
+  }
+  .budare footer {
+    align-self: center;
+  }
+  .budare footer p {
+    min-height: 0;
+    max-height: max(5.41em, calc(100dvh - 219px));
+    overflow-y: auto;
+    font-size: 0.86rem;
+  }
+  .budare .mandos button {
+    flex: 1 1 43%;
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-height: 342px) and (min-width: 500px) {
+  .budare .mandos button {
+    min-height: 40px;
+  }
+  .budare header h2 {
+    font-size: 0.97rem;
+  }
+}
+@media (max-aspect-ratio: 3/4) and (min-height: 736px) {
+  .diorama.budare[open] {
+    padding-top: max(6dvh, env(safe-area-inset-top));
+    padding-bottom: max(6dvh, env(safe-area-inset-bottom));
+  }
+  .budare footer p {
+    font-size: 1rem;
+    min-height: calc(3.78em + 1rem);
+  }
+  .budare .mandos {
+    margin-top: 0.65rem;
+  }
+  .budare .mandos button {
+    min-width: 5.3rem;
+    font-size: 1rem;
+    padding-inline: 0.93rem;
+  }
+}
