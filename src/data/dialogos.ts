@@ -282,7 +282,7 @@ export const MASPALOMAS = {francia:'Av. de Francia · CITA',tirajana:'Av. de Tir
 export const VISITAS = {
   timanfaya: {
     nombre: 'Montañas del Fuego', zona: 'Tinajo · Lanzarote',
-    descripcion: 'Sube al Islote de Hilario, asómate al horno de El Diablo y mira cómo la tierra devuelve el agua en forma de vapor.',
+    descripcion: 'Mira el vapor del Islote de Hilario, asómate al horno de El Diablo y vuela con el cuervo sobre la guagua.',
   },
   jameos: {
     nombre: 'Jameos del Agua', zona: 'Haría · Lanzarote',
@@ -819,6 +819,7 @@ export const CUADERNO = {
     'camello-de-madera': 'En Canarias llamamos camello al dromedario. Esta talla recuerda a los que llevaron la piedra de Arucas hasta la torre. Tienen una sola joroba.',
     'farol-de-orchilla': 'Una miniatura de la luz de Orchilla. Los cuatro paneles de la óptica reparten la vuelta en cuatro partes iguales. Cuenta cinco segundos entre dos destellos.',
     'reloj-de-los-vencejos': 'Un reloj de bolsillo de la villa. El pequeño vencejo de latón da las horas en el juguete. La esfera de la torre de La Concepción se conservó a petición de los vecinos.',
+    'billete-de-timanfaya': 'Una ventanilla para cada paisaje de la Ruta de los Volcanes. En una esquina se ve la punta del ala del cuervo.',
     'lamina-del-jameito': 'Nira dibujó al jameíto en una grieta. Tiene dos pinzas largas y ojos sin pigmento. Se aparta de la luz y busca diatomeas y restos orgánicos.',
     'agua-jameos': 'Un frasco de cuento que conserva el reflejo del lago de los Jameos. El agua y los jameítos siguen en su sitio.',
     'lamina-del-jameo': 'Mara dibujó la higuera del Hoyo de Isidro. Un jameo es una abertura que se forma al hundirse parte del techo de una cavidad volcánica. Por él pueden entrar el agua de lluvia y el sol.',
@@ -866,6 +867,7 @@ export const CUADERNO = {
     'calco-de-pinta': 'Calco de la pinta de Rosa',
     espada: 'Espada',
     lente: 'Lente del buscador',
+    'billete-de-timanfaya': 'Billete de la guagua',
     'lamina-del-jameito': 'El dibujo de Nira',
     'agua-jameos': 'Reflejo de los Jameos',
     'fragmento-petroglifo': 'Dibujo de Tizón',
@@ -2576,7 +2578,7 @@ export const HILARIO = {
     {
       nombre: 'La guagua de los volcanes',
       texto: 'Desde el Islote de Hilario parte la Ruta de los Volcanes. La guagua nos lleva entre los conos sin pisar las coladas.',
-      reverso: 'Por la ventanilla verás lavas plegadas como cuerdas y otras negras y ásperas como un rallador.',
+      reverso: 'Ya estás en la guagua. ¿Ves al cuervo por la ventanilla? Imagina que vuelas con él y busca las corrientes de aire.',
     },
     {
       nombre: 'El cuervo del islote',
@@ -2584,4 +2586,49 @@ export const HILARIO = {
       reverso: 'Bate las alas unas veces y luego planea sobre la lava. ¿Ves cómo la cola termina en cuña?',
     },
   ],
+};
+
+export const ALISIOS = {
+  titulo: 'El cuervo de la guagua',
+  ir: 'J · Ir a la guagua',
+  jugar: 'J · Volar',
+  seguir: 'J · Retomar vuelo',
+  repetir: 'J · Volar otra vez',
+  zonas: ['Lava cordada', 'Malpaís negro', 'Manto de la Virgen', 'Caldera del Corazoncillo'],
+  mirar: [
+    '¡Mira las cuerdas! La piel de la lava se arrugó mientras la parte de abajo seguía fluyendo.',
+    '¿Ves los parches blancos en la roca negra? Hay líquenes que crecen sobre estas coladas.',
+    'Ese torreón es un hornito. Al salir del tubo volcánico, el gas lanzó trocitos de lava que se soldaron unos a otros.',
+    'Desde aquí se ve el interior del cráter. Guarda el billete en la mochila para volver a mirar por las cuatro ventanillas.',
+  ],
+  cuenta: (i: number, n: number, total: number, plumas: number) => `${i + 1}/4 · Aros ${n}/${total} · ${plumas} ${plumas === 1 ? 'pluma' : 'plumas'}`,
+  volar: 'Despegar', planear: 'Más lento', rapido: 'Acelerar', orientar: 'Centrar', cruzar: 'Cruzar',
+  pausa: 'Pausa', vuelta: 'Seguir', salir: 'Salir', volver: 'Al islote', nuevo: 'Otra vez',
+  continuar: 'Siguiente paisaje', intento: 'Reintentar', pasos: 'Por pasos', directo: 'En vuelo',
+  repeticion: 'Volver al último aro',
+  inicio: 'Despega y cruza los aros. Toca la pluma o usa las flechas para girar, subir y bajar.',
+  cerca: 'Buen rumbo. Mantén al cuervo en el centro para llevarte la pluma.',
+  centro: '¡En el centro! Mantén el rumbo.',
+  dorada: '¡Pluma de oro! Busca el siguiente aro.',
+  fuera: 'Se te escapó la corriente. Puedes repetir desde el último aro o probar por pasos.',
+  recogida: '¡Pasaste! Si cruzas por el centro, también ganas una pluma.',
+  guia: 'Sin prisa. Usa las flechas, toca la pluma o pulsa Centrar. Después pulsa Cruzar.',
+  quieto: 'Vuelo en pausa. Si sales, conservas los aros que ya cruzaste.',
+  logrado: 'Puedes cruzar ya. Acércate más al centro para recoger la pluma.',
+  listo: '¡En el centro! Pulsa Cruzar para seguir.',
+  indicacion: [
+    'Toca la pluma o usa las flechas. Al centrarte aparece un círculo pequeño.',
+    'El aire te empuja arriba y abajo. Ajusta la altura y apunta a la pluma.',
+    'Viento de lado. Corrige el giro o toca la pluma para mantener el rumbo.',
+    'El viento cambia de dirección. Prueba a ir más lento para acercarte al centro.',
+  ],
+  atajos: 'Flechas o WASD para volar · E acción · H por pasos · P pausa · R reintentar',
+  rumbos: ['→', '↗', '↑', '↖', '←', '↙', '↓', '↘'],
+  acierto: '✓',
+  diana: '◎',
+  billete: 'Billete de la Ruta de los Volcanes',
+  paisaje: 'Ventanilla de la guagua',
+  isla: 'LANZAROTE',
+  mirarCaldera: 'Al final del vuelo, el cuervo ve el cráter del Corazoncillo desde lo alto. La guagua sigue por la carretera entre las coladas.',
+  plumas: (n: number, total: number) => `¡Billete en la mochila! Has recogido ${n} de ${total} plumas.`,
 };

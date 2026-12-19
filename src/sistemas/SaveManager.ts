@@ -1,3 +1,4 @@
+import { BILLETE, validarPasaje, type Pasaje } from './RutaVolcanes';
 import { FICHA, recuperarHuella, type Huella } from './Grietas';
 import { refugioValido } from './Bizcocho';
 import { casilla } from './almacen';
@@ -58,6 +59,8 @@ export interface Partida {
   barquilla?: Barquilla;
   /** Diatomeas y última grieta. El reloj no avanza durante la ausencia. */
   jameito?: Huella;
+  /** Última corriente que el cuervo atravesó por completo. */
+  alisios?: Pasaje;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -140,6 +143,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.alisios !== undefined) {
+        const h = !dato.inventario.includes(BILLETE) && validarPasaje(dato.alisios);
+        if (h) dato.alisios = h;
+        else delete dato.alisios;
       }
       if (dato.jameito !== undefined) {
         const h = !dato.inventario.includes(FICHA) && recuperarHuella(dato.jameito);

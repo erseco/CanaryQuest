@@ -1,0 +1,53 @@
+.billete-hilario {
+  max-width: min(100%, 31rem);
+  margin: 0.36rem auto 1rem;
+  box-shadow: 0 6px 21px #160e1e55;
+  background: #ffe4ae;
+  color: #372331;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: center;
+}
+.billete-hilario canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.billete-hilario figcaption {
+  padding: 0.6rem 0.17rem;
+}
+.billete-hilario strong {
+  display: block;
+  font:
+    bold 1.074rem Georgia,
+    serif;
+}
+.billete-hilario span {
+  display: block;
+  font:
+    600 0.914rem/1.26 'Trebuchet MS',
+    sans-serif;
+  min-height: 3.85em;
+  padding: 0.35rem 0.79rem;
+}
+.billete-hilario figcaption button {
+  font:
+    600 0.91rem 'Trebuchet MS',
+    sans-serif;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.26rem 0.516rem;
+  margin: 0.47rem 0.115rem 0.17rem;
+  background: #682d30;
+  border: 2px solid #572233;
+  border-radius: 50%;
+  color: #fff4d8;
+}
+.billete-hilario figcaption button[aria-pressed='true'] {
+  background: #ffc152;
+  color: #142e39;
+  text-decoration: underline;
+}
+.billete-hilario figcaption button:focus-visible {
+  outline: 3px solid #ac3432;
+}

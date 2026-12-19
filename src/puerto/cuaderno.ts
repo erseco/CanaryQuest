@@ -2,6 +2,7 @@ import { MIREYA, TINO, CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESC
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
+import { BILLETE } from '../sistemas/RutaVolcanes';
 import { FICHA } from '../sistemas/Grietas';
 import { estampa } from './tubo/lamina';
 import { MARCAPAGINAS } from '../sistemas/Libro';
@@ -65,6 +66,13 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
         contenido.append(aviso);
       }
       if (tipo === 'inventario') {
+        if (partida.inventario.includes(BILLETE)) {
+          const marco = document.createElement('figure');
+          contenido.append(marco);
+          void import('./timanfaya/billete').then(({ billete }) => {
+            if (dialogo.open && marco.isConnected) billete(marco);
+          }).catch(() => marco.remove());
+        }
         if (partida.inventario.includes(FICHA)) {
           const dibujo = document.createElement('figure');
           contenido.append(dibujo);

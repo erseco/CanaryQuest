@@ -1727,3 +1727,19 @@ La [ficha de SEO/BirdLife](https://seo.org/ave/cuervo-grande/) orienta el
 pico, los brillos metálicos, el vuelo, la cola en cuña y la voz. Se amplía
 el ave para observarla. La percha y el vuelo son de ficción. No se usaron
 grabaciones ni imágenes externas.
+
+#### El cuervo de la guagua
+
+Terrenos, coladas plegadas, líquenes, hornito, caldera, carretera,
+vuelo, corrientes, sonidos e ilustraciones del billete son obras
+originales de CanaryQuest (GPL-3.0). La excursión condensa distancias
+y alturas para jugar. El viajero sigue en la guagua. El vuelo del cuervo,
+las plumas, los aros y el billete son de ficción.
+
+Las diferencias entre las coladas y los parches claros se apoyan en la
+[descripción del parque](https://www.gobiernodecanarias.org/parquesnacionales/timanfaya/visita/rutas/ruta_los_volcanes/)
+y la [ficha geológica de las lavas](https://info.igme.es/ielig/LIGInfo.aspx?codigo=IC1013).
+La [guía del MITECO](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/timanfaya/guia-visitante/ruta-volcanes.html)
+y el [libro del Geoparque, página 51](https://geoparquelanzarote.org/wp-content/uploads/2020/Libro-Geoparque-Lanzarote-fuego-agua-viento.pdf#page=51)
+orientan los hitos de la ruta y la formación del Manto de la Virgen.
+Solo se han consultado como referencia.

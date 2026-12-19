@@ -1,0 +1,132 @@
+dialog.alisios {
+  grid-template-rows: auto minmax(94px, 1fr) auto;
+  background: linear-gradient(#2c2234dc, transparent 22%, transparent 68%, #24192af5);
+}
+.alisios [hidden] {
+  display: none;
+}
+.alisios header > div:last-child {
+  display: flex;
+  gap: 0.45rem;
+}
+.alisios header small {
+  color: #ffebbe;
+}
+.alisios footer {
+  width: 100%;
+}
+.alisios .cielo {
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+}
+.alisios .cielo span {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #372737ed;
+  color: #ffdf82;
+  border: 1.6px solid currentColor;
+  border-radius: 50%;
+  font:
+    800 24px/1 system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+.alisios .cielo span[hidden] {
+  display: none;
+}
+.alisios .mandos {
+  flex-wrap: wrap;
+}
+.alisios .principal {
+  min-width: 9rem;
+}
+.alisios .reset {
+  font:
+    24px/1 system-ui,
+    sans-serif;
+  padding: 0;
+}
+.alisios p {
+  box-sizing: border-box;
+  width: min(37rem, 100%);
+  border: 1px solid #ffc680;
+  background: #38232df7;
+  min-height: calc(2.53em + 1.15rem);
+  display: grid;
+  align-content: center;
+}
+.alisios.parado {
+  background: #352234a6;
+}
+.alisios.objetivo .cielo span,
+.alisios.objetivo p {
+  color: #ffffff;
+  background: #094947f0;
+  border-color: #94fff3;
+}
+.alisios.postal .cielo {
+  cursor: default;
+}
+.alisios.postal p {
+  background: #41242aea;
+  border-color: #ffd284;
+}
+@media (max-width: 650px), (max-height: 500px) {
+  .alisios p {
+    min-height: calc(2.62em + 0.7rem);
+    font-size: 13px;
+  }
+  .alisios .principal {
+    min-width: 7rem;
+  }
+}
+@media (max-height: 500px) {
+  .alisios .cielo span {
+    left: 7px;
+    top: 44%;
+    transform: none;
+    width: 31px;
+    height: 31px;
+    font-size: 21px;
+  }
+}
+@media (max-width: 480px) {
+  .alisios header small {
+    font-size: 12px;
+  }
+  .alisios h2 {
+    font-size: 17px;
+  }
+  .alisios button:not(.reset) {
+    font-size: 13px;
+    padding-inline: 0.46em;
+  }
+  .alisios .mandos,
+  .alisios header > div:last-child {
+    gap: 0.23rem;
+  }
+  .alisios .principal {
+    min-width: 6.4rem;
+  }
+  .alisios p {
+    min-height: calc(3.83em + 0.71rem);
+  }
+}
+@media (max-width: 350px) {
+  .alisios header {
+    gap: 0.28rem;
+  }
+  .alisios header small {
+    font-size: 11px;
+  }
+  .alisios .principal {
+    min-width: 5.7rem;
+  }
+}

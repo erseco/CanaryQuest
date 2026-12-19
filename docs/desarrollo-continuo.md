@@ -429,6 +429,15 @@
   movimiento reducido, V cambia entre cuatro posturas con su explicación.
   T enlaza esta parada con la del vapor.
 
+- **El cuervo de la guagua**. En Timanfaya, pulsa J para llegar a la
+  guagua y otra vez para jugar. También puedes tocar la guagua. Despega
+  con E. Toca una pluma o usa flechas o WASD para atravesar los aros.
+  Al acertar en el centro se gana una pluma. E alterna la velocidad.
+  H permite ir por pasos y usar E para centrar y cruzar. P pausa, R
+  retoma el último aro y Esc sale. Se guarda cada cruce hasta terminar
+  los cuatro paisajes. En la mochila, abre las ventanillas del billete
+  para volver a verlos.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón
