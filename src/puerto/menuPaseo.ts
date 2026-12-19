@@ -1,4 +1,4 @@
-import { PUERTO as t, PORTADA, LUGARES, CUADERNO, VIAJERO, POSTALES } from '../data/dialogos';
+import { PUERTO as t, PORTADA, LUGARES, CUADERNO, VIAJERO, POSTALES, AULA } from '../data/dialogos';
 import { AjustesStore } from '../sistemas/Ajustes';
 import './menuPaseo.css';
 
@@ -22,6 +22,7 @@ export function menuPaseo(audio?: AjustesPaseo) {
       <button data-accion="inventario">${CUADERNO.inventario}</button>
       <button data-accion="misiones">${CUADERNO.misiones}</button>
       <button data-accion="postales">${POSTALES.titulo}</button>
+      ${audio && document.querySelector('meta[name="canaryquest-aula"]') ? `<button data-accion="aula">${AULA.titulo}</button>` : ''}
       <button data-accion="luz" aria-label="${t.luz}"></button>
       <button data-accion="pantalla" ${document.fullscreenEnabled ? '' : 'hidden'}>${t.pantalla}</button>
     </div>

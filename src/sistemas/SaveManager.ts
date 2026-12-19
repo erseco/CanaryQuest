@@ -49,6 +49,7 @@ export interface Partida {
   pueblo?: Pueblo;
   visitas?: Pueblo[];
   postal?: Pueblo | 'mapa';
+  selladas?: Pueblo[];
   atuendo?: Atuendo;
   mapaTeide?: 1 | 2;
   /** Sin valor hasta encontrar a Chispa. Con false descansa en casa. */

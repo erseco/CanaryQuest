@@ -7,7 +7,7 @@ import './llegada.css';
 
 type Mapa = { imagen: HTMLImageElement; punto?: Punto };
 
-export function crearPostal(pueblo: Pueblo) {
+export function crearPostal(pueblo: Pueblo, sellada = false) {
   const { nombre, isla } = PUEBLOS[pueblo];
   const postal = document.createElement('figure');
   postal.className = 'postal-viaje';
@@ -20,6 +20,11 @@ export function crearPostal(pueblo: Pueblo) {
   sello.textContent = ISLAS[isla].nombre;
   pie.append(sello);
   postal.append(foto, pie);
+  if (sellada) {
+    const marca = document.createElement('span');
+    marca.textContent = POSTALES.sello;
+    postal.append(marca);
+  }
   return { postal, foto };
 }
 
@@ -27,7 +32,7 @@ export function crearPostal(pueblo: Pueblo) {
  * ni se pinta el mapa ni se cambia el foco. */
 export function esperarLlegada(
   destino: string, municipio: string, isla: string, leerMapa: () => Mapa, volver: () => void,
-  recuerdo?: Pueblo,
+  recuerdo?: Pueblo, sellada?: boolean,
 ) {
   let panel: HTMLDialogElement | undefined;
   let vigente = true;
@@ -67,7 +72,7 @@ export function esperarLlegada(
     document.body.append(panel);
     panel.showModal();
     if (recuerdo) {
-      const { postal, foto } = crearPostal(recuerdo);
+      const { postal, foto } = crearPostal(recuerdo, sellada);
       postal.setAttribute('aria-label', POSTALES.recuerdo);
       foto.onload = () => {
         if (!vigente) return;
