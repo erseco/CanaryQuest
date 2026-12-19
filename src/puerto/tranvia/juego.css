@@ -1,0 +1,146 @@
+dialog.tranvia {
+  --noche: #152f35;
+  --laton: #ecb858;
+  --papel: #ffebbd;
+  --remache: 0 3px 0 #411e15c4, inset 0 0 0 2px #172b2e;
+  color: #ffedc8;
+  background: linear-gradient(180deg, #391c124f, transparent 20%, transparent 64%, #251911b8);
+  text-shadow: 0 1px 3px #241813;
+  grid-template-rows: auto minmax(88px, 1fr) auto;
+}
+.tranvia .placa {
+  max-width: 100%;
+  border-radius: 6px;
+  padding: .38rem 1.06rem;
+  color: var(--papel);
+  background: linear-gradient(#33515b, var(--noche));
+  outline: 1px solid #6b331b;
+  box-shadow: var(--remache);
+  border: 2px solid var(--laton);
+}
+.tranvia .placa small { color: #ffcd73; letter-spacing: .045em; }
+.tranvia button {
+  background: linear-gradient(#38575a, #192e30);
+  border: 1.5px solid #ffd589;
+  border-radius: .62rem;
+  color: var(--papel);
+  box-shadow: var(--remache);
+  font-weight: 700;
+}
+.tranvia .cambios, .tranvia .palancas, .tranvia .palanca:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+}
+.tranvia .cambios { flex-wrap: wrap; }
+.tranvia .cambios button { border-radius: 1.4rem; }
+.tranvia footer { width: min(100%, 44rem); }
+.tranvia footer p {
+  background: #152f35f5;
+  box-shadow: 0 3px 5px #361e1740;
+  border: 1px solid #e6b665;
+  padding: .56rem .98rem;
+  text-wrap: pretty;
+}
+.tranvia footer small { text-shadow: 0 1px 4px #181815, 0 1px 2px #181815; }
+.tranvia.anden p { background: #184936f7; }
+.tranvia.corregir p { background: #852d17; }
+.tranvia .palanca { touch-action: none; }
+.tranvia .palanca button {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  height: clamp(52px, 9.5vh, 71px);
+  min-width: 5.2rem;
+  border-bottom-width: 4px;
+  background: linear-gradient(#304d52, #17323b);
+}
+.tranvia .palanca .vapor { background: linear-gradient(#327760, #16463f); }
+.tranvia .palanca .freno { background: linear-gradient(#9b4432, #6b2617); }
+.tranvia button[aria-pressed="true"], .tranvia .principal {
+  background: linear-gradient(#ffe49e, #ecac47);
+  color: #381e14;
+  border-color: #fff1ca;
+  box-shadow: inset 0 0 0 2px #874818, 0 3px 1px #321609bf;
+}
+.tranvia .palancas .principal { min-height: 51px; }
+.tranvia .palanca .sugerido {
+  outline: 3px solid #fff3a2;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px #432011ab;
+}
+.tranvia button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.tranvia .esfera {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 5.68rem;
+  min-height: 4.86rem;
+  padding: 2rem .28rem .14rem;
+  border-radius: 50% 50% 20% 20%;
+  border: 3px solid var(--laton);
+  font-size: .868rem;
+  font-variant-numeric: tabular-nums;
+  background: radial-gradient(circle at 50% 2rem, #32484a, #122426 67%);
+  box-shadow: var(--remache);
+}
+.tranvia .esfera::before {
+  content: '';
+  position: absolute;
+  inset: .28rem .61rem auto;
+  height: 1.6rem;
+  background: repeating-conic-gradient(from -72deg at center bottom, var(--papel) 0deg 3deg, transparent 3deg 14.4deg);
+  mask-image: radial-gradient(circle at center bottom, transparent 53%, black 57% 68%, transparent 71%);
+}
+.tranvia .esfera i {
+  position: absolute;
+  bottom: calc(100% - 1.94rem);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 1.53rem;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--posicion));
+  background: #ff8149;
+}
+.tranvia .esfera span { display: block; color: #ffcd73; }
+@media (max-width: 690px), (max-height: 480px) {
+  .tranvia .placa { padding: .2rem .43rem; }
+  .tranvia .placa h2 { font-size: clamp(15px,3vw,19px); }
+  .tranvia .placa small { letter-spacing: 0; font-size: 11px; }
+  .tranvia button, .tranvia .palancas .principal { min-width: 41px; padding: 6px 9px; }
+  .tranvia .palanca button { min-width: 4.2rem; }
+  .tranvia footer p { font-size: 13px; padding: .29rem .61rem; }
+  .tranvia .palancas .principal, .tranvia .palanca button { min-height: 46px; height: auto; }
+}
+@media (max-width: 536px) {
+  .tranvia header { flex-direction: column; gap: .32rem; }
+  .tranvia .placa { display: flex; align-items: center; gap: .63rem; }
+  .tranvia .palanca button { min-width: 0; font-size: 14px; padding-inline: .62rem; }
+  .tranvia .palanca b { display: none; }
+}
+@media (max-width: 450px) and (min-height: 441px) {
+  .tranvia .palancas { flex-wrap: wrap; gap: .5rem; }
+  .tranvia .palanca:not([hidden]) { order: 2; flex: 1 1 100%; gap: .655rem; }
+  .tranvia .palanca button { width: min(7rem, 28vw); min-height: 52px; font-size: 15px; }
+  .tranvia .esfera { min-height: 4.41rem; font-size: .8125rem; }
+}
+@media (max-height: 440px) {
+  .tranvia .placa { padding-block: .099rem; }
+  .tranvia .esfera { padding: .298rem .334rem; width: auto; min-height: 0; border-radius: .487rem; font-size: .74rem; }
+  .tranvia .esfera i, .tranvia .esfera::before { display: none; }
+  .tranvia button { font-size: 13px; }
+  .tranvia footer p { margin-block: .18rem; }
+}
+@media (max-height: 440px) and (max-width: 536px) {
+  .tranvia .placa { padding: .139rem .271rem; }
+  .tranvia header { flex-direction: row; }
+  .tranvia .placa small { display: none; }
+  .tranvia button,.tranvia .palancas .principal { font-size: 12px; padding-inline: 5px; }
+  .tranvia .palanca button { min-width: 0; padding-inline: 5px; }
+  .tranvia .cambios, .tranvia .palancas, .tranvia .palanca:not([hidden]) { gap: .21rem; }
+}
+@media (forced-colors: active) {
+  .tranvia .palanca .sugerido { outline: 3px dashed Highlight; }
+  .tranvia .palanca [aria-pressed=true] { border-color: Highlight; }
+}

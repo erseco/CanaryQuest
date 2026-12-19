@@ -1,3 +1,4 @@
+import { leerTalon, PASAJE_TRIANA, type Talon } from './Tranvia';
 import { recuperarRafagas, TIRA, TIRADA } from './Rafagas';
 import { rayosGuardados } from './CorazonTeide';
 import { SOL, recuperarSol, type HuellaSol } from './Galerias';
@@ -72,6 +73,7 @@ export interface Partida {
   jameito?: Huella;
   /** Última corriente que el cuervo atravesó por completo. */
   alisios?: Pasaje;
+  tranvia?: Talon;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
   disco?: HuellaSol;
   /** Luces que ya han atravesado el disco en el encuentro con Guayota. */
@@ -166,6 +168,9 @@ export const SaveManager = {
         if (h) dato.disco = h;
         else delete dato.disco;
       }
+      const pasaje = leerTalon(dato.tranvia, dato.inventario.includes(PASAJE_TRIANA));
+      if (pasaje) dato.tranvia = pasaje;
+      else delete dato.tranvia;
       if (dato.alisios !== undefined) {
         const h = !dato.inventario.includes(BILLETE) && validarPasaje(dato.alisios);
         if (h) dato.alisios = h;

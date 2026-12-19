@@ -1876,3 +1876,15 @@ y la [descripción de CanariWiki](https://www3.gobiernodecanarias.org/medusa/wik
 El frente de la ermita sigue la [ficha VT-218 del catálogo municipal](https://www.laspalmasgc.es/export/sites/laspalmasgc/.galleries/documentos-urbanismo/DOC.3_VT_Catalogo_Vol_III.pdf#page=38).
 El paso de las palomas se inspira en las [fases de movimiento de la cabeza](https://pubmed.ncbi.nlm.nih.gov/10667977/).
 Los ornamentos, el mobiliario y el vuelo se han interpretado para el juego.
+
+#### El tranvía de Triana
+
+Calle, tren, personajes, animaciones, rótulos, sonidos y código originales de
+CanaryQuest (GPL-3.0). La línea inició el servicio de vapor en 1890. El modelo
+lleva dos ejes acoplados y arrastra tres coches. El empleado que recorre a pie
+la vía aparece en una postal de Triana impresa hacia 1901 o 1902. Esta medida
+fue temporal. Véase [Carlos Teixidor Cadenas en Vía Libre, pp. 53 y 54](https://vialibre-ffe.com/pdf/11079_pdf_03.pdf#page=2).
+Para el paso de la calle Mayor al parque y la continuación hacia el puerto
+se consultó el [itinerario recogido en Spanish Railway](https://www.spanishrailway.com/5881/).
+Se han acortado las distancias. Las tres paradas, los comercios, el carro
+de flores, las señales y la conducción son una interpretación para el juego.

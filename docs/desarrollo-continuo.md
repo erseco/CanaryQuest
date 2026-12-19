@@ -22,6 +22,13 @@
   los toques en ocho tamaños y la altura del mobiliario en la zona de paso.
   En un giro perpendicular muy cerca del muro se sigue viendo al viajero
   casi desde arriba. Revisar también el control real en móvil.
+- **El tranvía de Triana**. Con J, acércate a la rosa y sube. Pita con E,
+  mantén ↑ para dar vapor, suelta y frena con ↓. Deja cruzar el carro
+  de flores. H permite jugar por turnos y G cambia a la cabina. Puedes
+  repetir el tramo desde la pausa. Se guarda cada parada y se acumulan
+  sellos de precisión. El pasaje de la mochila permite viajar de nuevo
+  sin conducir. Se probó la recarga tras dos paradas, la vuelta completa
+  y el viaje desde Mogán, con teclas y con arrastres simulados.
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
@@ -599,6 +606,6 @@
 
 ## Prioridades
 
-- Recuperar el recorrido del tranvía por Triana y ampliar la vida de Vegueta y los balcones de Teror.
+- Ampliar el paseo por Santa Ana en Vegueta y dar vida a los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.
