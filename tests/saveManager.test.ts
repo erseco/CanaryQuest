@@ -3,6 +3,7 @@ import { ALBUM, ESPECIES, silueta } from '../src/sistemas/Fotosub';
 import { SaveManager, type Partida } from '../src/sistemas/SaveManager';
 import { RELOJ } from '../src/sistemas/Reloj';
 import { MARCAPAGINAS, comienzo } from '../src/sistemas/Libro';
+import { CASA, Mamposteria } from '../src/sistemas/Mamposteria';
 import { CAMELLO } from '../src/sistemas/Hilera';
 import { FAROL } from '../src/sistemas/Linterna';
 import { LAMINA, PARADAS } from '../src/sistemas/TuboGuinea';
@@ -413,4 +414,18 @@ it('solo guarda una esquina válida mientras buscas a Bizcocho y conserva los co
   p.corazones = 4;
   SaveManager.guardar({ ...p, refugio: 4 });
   expect(SaveManager.cargar()).toEqual(p);
+});
+
+
+it('conserva en v1 el orden del muro y lo retira al recibir la maqueta', () => {
+  const p = SaveManager.nueva();
+  const casa = new Mamposteria();
+  for (let i = 1; i < 10; i++) {
+    casa.ayudar();
+    casa.colocar();
+    SaveManager.guardar({ ...p, mamposteria: casa.pasos });
+    expect(SaveManager.cargar()?.mamposteria).toEqual(casa.pasos);
+  }
+  SaveManager.guardar({ ...p, mamposteria: casa.pasos, inventario: [CASA] });
+  expect(SaveManager.cargar()).toEqual({ ...p, inventario: [CASA] });
 });

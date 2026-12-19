@@ -32,7 +32,8 @@ export function crearInterior() {
       marcar?.(sellos);
       campana.visible = recibida;
     },
-    mostrarPesada(estado: ReturnType<typeof estadoBalanza>) { inclinar?.(estado); },
+    mostrarPesada(estado: ReturnType<typeof estadoBalanza>) { inclinar?.bajar(estado); },
+    montarCasa(hecha: boolean) { inclinar?.exponer(hecha); },
     mudarse(n: number) { cargar?.(n); },
     exponer(tomas: Foto[]) { if (actual?.interior === 'buceo') revelar(fotos, tomas); },
     decorar(casa: CasaPuerto, disponible: boolean) {
@@ -50,7 +51,7 @@ export function crearInterior() {
         grupo.children.forEach(g => g.clear());
         actual = casa;
         marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana) : undefined;
-        inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa) : undefined;
+        inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa, objeto) : undefined;
         cargar = marcar || inclinar ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
@@ -60,7 +61,7 @@ export function crearInterior() {
           vecino.add(artesana);
         }
       }
-      objeto.visible = disponible;
+      objeto.visible = disponible || casa.interior === 'geologia';
     },
     actualizar(t: number) {
       if (actual?.interior === 'reloj') pendulo.rotation.z = Math.sin(t * Math.PI) * 0.25;

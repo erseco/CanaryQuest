@@ -196,6 +196,15 @@
   Puedes tocar los objetos, usar los botones o pulsar E al acercarte.
   La segunda pesada da una ficha para el cuaderno. Puedes repetirla
   sin duplicar la ficha y salir en cualquier momento.
+- **La casa de dos piedras**. En la misma sala, toca el dibujo bajo
+  la ventana o pulsa T. Levanta la base, apoya el dintel en los dos
+  lados de la ventana y cierra el triángulo con tosca. Puedes arrastrar,
+  tocar dos veces o usar ↑ ↓ para elegir piedra y ← → para elegir hueco.
+  R gira, E coloca, Z deshace y H orienta una piedra. Otro toque en
+  «Encajar» la coloca. Se guarda cada paso en `mamposteria`.
+  Al llegar el serín puedes girar el conjunto o dejarlo en la repisa.
+  Se comprobaron 1.536 secuencias de solución, el regreso desde Guinea,
+  la repetición sin duplicar la casa y 150 gestos simulados.
 - **El libro de las cuestas**. En la Publiteca aparecen la parada de
   la guagua, La Paz y la torre como recortes de papel. Un toque elige
   destino. Al girar un sol o una luna cambian todos los pasos de ese signo.
@@ -313,6 +322,6 @@
 
 ## Prioridades
 
-- Montar una casa de dos piedras con Cira. Abrir los bares de la plaza.
+- Abrir los bares de la plaza de El Mentidero en El Pinar.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

@@ -27,6 +27,7 @@ import { RELOJ } from '../sistemas/Reloj';
 import { LAMINA } from '../sistemas/TuboGuinea';
 import { LAGARTO } from '../sistemas/Solana';
 import { PANUELO } from '../sistemas/Colada';
+import { CASA } from '../sistemas/Mamposteria';
 import { estadoBalanza, MUESTRAS, pesar, type Ensayo } from '../sistemas/Balanza';
 import { CAMPANA } from '../sistemas/Correo';
 import { CAMION } from '../sistemas/Camion';
@@ -49,7 +50,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
-import { BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -154,7 +155,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla);
@@ -551,6 +552,7 @@ export async function abrirPuerto(
     boton.setAttribute('aria-pressed', String(!!noche));
   }
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
+  const construir = root.querySelector<HTMLButtonElement>('[data-accion="construir"]')!;
   const irAMaquinas = root.querySelector<HTMLButtonElement>('[data-accion="correo"]')!;
   let juntoAPilas: Rincon['colada'];
   const misi = root.querySelector<HTMLButtonElement>('[data-accion="misi"]')!;
@@ -575,6 +577,7 @@ export async function abrirPuerto(
     } else if (enGeologia()) {
       quienHabla = BALANZA.persona;
       dialogo = conFicha() ? [...BALANZA.gracias] : [...BALANZA.consejo];
+      dialogo.push(conCasa() ? OBRA.gracias : OBRA.consejo);
     } else if (enMudada()) {
       quienHabla = MUDADA.persona;
       dialogo = conCamion() ? [MUDADA.gracias] : [...MUDADA.consejo];
@@ -601,6 +604,7 @@ export async function abrirPuerto(
   const enMudada = () => !!datosPartida && casaActual?.interior === 'mudada';
   const conCamion = () => !!datosPartida?.partida.inventario.includes(CAMION);
   const enGeologia = () => !!datosPartida && casaActual?.interior === 'geologia';
+  const conCasa = () => !!datosPartida?.partida.inventario.includes(CASA);
   const conFicha = () => !!datosPartida?.partida.inventario.includes(MUESTRAS);
   const conVecina = () => !!casaActual?.oficio || queseria() || enBuceo() || enMudada() || enGeologia();
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
@@ -960,6 +964,26 @@ export async function abrirPuerto(
   const focoMesa = new T.Vector3(), ojoMesa = new T.Vector3(), miraMesa = new T.Vector3();
   let verMesa = 0, esperaMesa = 0, breve = false;
   let tiempoPesada = 0, cambiando = false, pesando = false, fichaNueva = false;
+  function jugarCasa() {
+    if (!datosPartida || !enGeologia() || pesando || trabajo?.open || dialogo.length) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    verMesa = esperaMesa = 0;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    construir.focus({ preventScroll: true });
+    iniciar(() => import('./mamposteria/juego'), ({ abrirCasa }) => abrirCasa(root, partida.mamposteria, conCasa(), (pasos, fin) => {
+      if (fin || !pasos.length) delete partida.mamposteria;
+      else partida.mamposteria = pasos;
+      if (fin && !conCasa()) {
+        partida.inventario.push(CASA);
+        habitacion.montarCasa(true);
+        sol.shadow.needsUpdate = true;
+      }
+      guardar();
+      refrescar();
+    }, sonido, salidaSilbo));
+  }
   function probarBalanza() {
     if (!datosPartida || pesando) return;
     teclas.clear();
@@ -1080,6 +1104,7 @@ export async function abrirPuerto(
       ensayo = 'sujeta';
       pesando = cambiando = fichaNueva = false;
       habitacion.mostrarPesada(estadoBalanza(ensayo, 0, false));
+      habitacion.montarCasa(conCasa());
     }
     if (enColeccion()) habitacion.matasellos(datosPartida?.partida.sellos ?? [], conCampana());
     if (enMudada()) habitacion.mudarse(datosPartida?.partida.mudada ?? 0);
@@ -1391,7 +1416,10 @@ export async function abrirPuerto(
     }
     recoger.hidden = !conMesa() || !!dialogo.length;
     recoger.setAttribute('aria-disabled', String(enGeologia() && pesando));
+    construir.hidden = !enGeologia() || !!dialogo.length;
     if (enGeologia()) {
+      construir.disabled = pesando;
+      construir.textContent = conCasa() ? OBRA.ver : datosPartida?.partida.mamposteria?.length ? OBRA.continuar : OBRA.construir;
       vecina.textContent = BALANZA.hablar;
       recoger.textContent = pesando ? BALANZA.pesando : ensayo === 'sujeta' ? BALANZA.soltar : BALANZA.mover;
     }
@@ -1570,6 +1598,9 @@ export async function abrirPuerto(
       switch (boton) {
         case 'misi':
           visitar(indiceGato);
+          break;
+        case 'construir':
+          jugarCasa();
           break;
         case 'correo':
           jugarCorreo();
@@ -1755,6 +1786,8 @@ export async function abrirPuerto(
       }
       if (conVecina() && ray.intersectObject(habitacion.vecino, true).length)
         return { gesto: 'hablar', hacer: pedirConsejo };
+      if (enGeologia() && ray.intersectObject(habitacion.objeto, true).some(({ object }) => object.parent?.visible))
+        return { gesto: 'usar', hacer: jugarCasa };
       if (conMesa() && ray.intersectObject(habitacion.mesa, true).length)
         return { gesto: 'usar', hacer: recogerObjeto };
       if (objetoDisponible() && ray.intersectObjects(habitacion.objeto.children).some(({ object }) => object.visible))
@@ -1854,6 +1887,11 @@ export async function abrirPuerto(
     (e) => {
       if (e.target === selector || escaparate || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!e.repeat && e.code === 'KeyT' && !construir.hidden) {
+        e.preventDefault();
+        jugarCasa();
+        return;
+      }
       if (!e.repeat && e.code === 'KeyT' && !irAMaquinas.hidden) {
         e.preventDefault();
         jugarCorreo();

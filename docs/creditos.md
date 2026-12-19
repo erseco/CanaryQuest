@@ -1373,6 +1373,12 @@ La pesada es cualitativa y compara solo los dos cubos de la exposición.
 Para los usos constructivos se han consultado el [artículo 21 sobre la piedra](https://www.elhierro.es/sites/portalc18site/files/Anuncioterri.pdf#page=12)
 y el [planeamiento de El Pinar, pág. 50](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/EH/Pina/PGO/TIP/pgo-epi-die-mi/pgo-epi-die-mi-01.pdf#page=50).
 
+«La casa de dos piedras» interpreta el uso de basalto y tosca descrito
+en esas dos fuentes. Los diez paños del rompecabezas, el reparto de
+apoyos, la casa, las carpinterías, las tejas, los tiestos y la mesa
+de trabajo son diseños propios (GPL-3.0). La miniatura y el dibujo
+en la repisa pertenecen a la historia de Cira.
+
 ## Barquillos del Puerto de la Cruz
 
 Los dos modelos sobre los callaos son originales de CanaryQuest (GPL-3.0).

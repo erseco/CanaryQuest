@@ -6,7 +6,7 @@ import { platillos } from './platillos';
 
 /** Sala escolar imaginada en el antiguo Casino. Corte de un volcán,
  * columnas y colección de muestras alrededor de la balanza de Cira. */
-export function salaEscolar(casa: CasaPuerto, sala: T.Group, mesa: T.Group) {
+export function salaEscolar(casa: CasaPuerto, sala: T.Group, mesa: T.Group, obra: T.Group) {
   const { pieza, reunir, cubo, bola } = tallerDePiezas();
   const { x, z, ancho, fondo } = plantaInterior(casa);
   const nogal = '#663a2c',
@@ -151,7 +151,7 @@ export function salaEscolar(casa: CasaPuerto, sala: T.Group, mesa: T.Group) {
   // Piedras volcánicas sobre peanas, con sus fichas delante.
   pieza('#713f2c', 0.867, 0.433, -2.61, 5.935, 0.864, 0.674);
   pieza('#efc490', 0.857, 0.864, -2.61, 5.996, 0.128, 0.709);
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 6; i++) {
     const a = -1.785 + i * 0.74;
     pieza(sombra, a, 0.967, -2.536, 0.583, 0.063, 0.335);
     pieza(rocas[i], a, 1.092, -2.526, 0.49 + 0.053 * Math.cos(i), 0.294, 0.346, bola, 0.351, i * 0.571);
@@ -190,5 +190,50 @@ export function salaEscolar(casa: CasaPuerto, sala: T.Group, mesa: T.Group) {
   pieza(cal, x, 0.963, z + 0.697, 0.831, 0.027, 0.263);
   for (const s of [-1, 1]) pieza(s > 0 ? '#ec9a48' : '#614f55', x + s * 0.186, 0.991, z + 0.699, 0.275, 0.032, 0.113);
   reunir(mesa);
-  return platillos(mesa, x, z - 0.118);
+  // En la repisa, el dibujo de la fachada se sustituye por la miniatura
+  // que terminó el viajero. Toda la base se puede pulsar.
+  const plano = new T.Group(),
+    maqueta = new T.Group();
+  obra.add(plano, maqueta);
+  pieza(nogal, 3.014, 0.973, -2.523, 1.323, 0.104, 0.796);
+  pieza('#ebb55b', 3.014, 1.019, -2.523, 1.263, 0.059, 0.754);
+  reunir(obra);
+  pieza(verde, 3.012, 1.372, -2.543, 1.125, 0.652, 0.156, cubo, -0.156);
+  pieza(cal, 3.012, 1.372, -2.434, 1.004, 0.558, 0.034, cubo, -0.156);
+  for (const s of [-1, 1]) {
+    pieza(verde, 3.012 + s * 0.17, 1.497, -2.403, 0.409, 0.037, 0.034, cubo, -0.156, 0, -s * 0.541);
+    pieza(verde, 3.012 + s * 0.317, 1.282, -2.377, 0.036, 0.276, 0.041, cubo, -0.156);
+  }
+  pieza(verde, 3.012, 1.165, -2.345, 0.654, 0.044, 0.035);
+  pieza(canela, 3.012, 1.285, -2.37, 0.168, 0.132, 0.049);
+  reunir(plano);
+  pieza('#91a64a', 3.014, 1.064, -2.521, 1.215, 0.066, 0.723);
+  pieza('#615666', 3.014, 1.291, -2.517, 0.767, 0.413, 0.556);
+  for (let i = 0; i < 4; i++)
+    for (let j = 0; j < 3; j++)
+      pieza(rocas[(i + j) % 2 ? 0 : 2], 2.735 + i * 0.186, 1.161 + j * 0.13, -2.233, 0.177, 0.123, 0.051);
+  const pinon = new T.CylinderGeometry(0.445, 0.445, 0.557, 3);
+  pieza('#ec9a48', 3.014, 1.56, -2.517, 1, 1, 0.42, pinon, -mitad);
+  pinon.dispose();
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 6; i++)
+      pieza(i % 2 ? canela : '#c54e35', 3.014 + s * 0.219, 1.616, -2.825 + i * 0.124, 0.54, 0.069, 0.118, cubo, 0, 0, -s * 0.545);
+    pieza('#238585', 3.014 + s * 0.153, 1.293, -2.173, 0.085, 0.198, 0.066, cubo, 0, -s * 0.66);
+    pieza('#b94b2e', 3.014 + s * 0.532, 1.166, -2.278, 0.14, 0.133, 0.14, disco);
+    pieza('#468243', 3.014 + s * 0.532, 1.255, -2.278, 0.183, 0.16, 0.17, bola);
+    pieza('#ffd35d', 3.014 + s * 0.57, 1.32, -2.232, 0.101, 0.091, 0.086, bola);
+  }
+  pieza(nogal, 3.014, 1.302, -2.19, 0.233, 0.226, 0.083);
+  pieza('#75c8d8', 3.014, 1.302, -2.135, 0.19, 0.19, 0.047);
+  pieza(verde, 3.014, 1.302, -2.106, 0.02, 0.192, 0.019);
+  pieza('#efd164', 3.014, 1.795, -2.28, 0.116, 0.107, 0.099, bola);
+  pieza('#eecc3d', 3.046, 1.863, -2.269, 0.079, 0.081, 0.082, bola);
+  reunir(maqueta);
+  return {
+    bajar: platillos(mesa, x, z - 0.118),
+    exponer(terminada: boolean) {
+      plano.visible = !terminada;
+      maqueta.visible = terminada;
+    },
+  };
 }

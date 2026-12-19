@@ -4,6 +4,7 @@ import type { IslaId } from '../data/islas';
 import type { Pueblo } from '../data/pueblos';
 import { cuerdaValida, RELOJ, type Cuerda } from './Reloj';
 import { lecturaValida, MARCAPAGINAS, type Lectura } from './Libro';
+import { CASA, recuperarCasa, type PasoCasa } from './Mamposteria';
 import { CAMELLO, paradaValida } from './Hilera';
 import { FAROL, farolValido, type Farol } from './Linterna';
 import { galeriasGuardadas, LAMINA, PARADAS } from './TuboGuinea';
@@ -62,6 +63,8 @@ export interface Partida {
   /** Posiciones de las lentes o próxima bocana de la maqueta de Orchilla. */
   linterna?: Farol;
   hilera?: number;
+  /** Paños de la maqueta de El Pinar, en orden de colocación. */
+  mamposteria?: PasoCasa[];
   /** Lugar de la pieza y puentes abiertos en el libro de la Publiteca. */
   lectura?: Lectura;
   /** Última esquina de Bizcocho, solo durante la búsqueda en el Risco. */
@@ -125,6 +128,11 @@ export const SaveManager = {
       }
       if (dato.hilera !== undefined && (dato.inventario.includes(CAMELLO) || !paradaValida(dato.hilera)))
         delete dato.hilera;
+      if (dato.mamposteria !== undefined) {
+        const pasos = dato.inventario.includes(CASA) ? [] : recuperarCasa(dato.mamposteria);
+        if (pasos.length) dato.mamposteria = pasos;
+        else delete dato.mamposteria;
+      }
       if (dato.linterna !== undefined) {
         const farol = !dato.inventario.includes(FAROL) && farolValido(dato.linterna);
         if (farol) dato.linterna = farol;

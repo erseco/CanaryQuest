@@ -468,6 +468,7 @@
   min-height: 44px;
   padding-inline: 12px;
 }
+.puerto.interior article [data-accion="construir"],
 .puerto.interior article [data-accion="correo"],
 .puerto.interior article [data-accion="vecina"],
 .puerto.interior article [data-accion="accion"]:not(:first-of-type) {
