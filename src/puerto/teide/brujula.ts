@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { AGUJA as t, OBJETIVOS } from '../../data/dialogos';
+import { DISCO, AGUJA as t, OBJETIVOS } from '../../data/dialogos';
 import { PUEBLOS, type Pueblo } from '../../data/pueblos';
 import { MISIONES } from '../../data/misiones';
 import { ISLAS } from '../../data/islas';
@@ -18,6 +18,7 @@ export function abrirBrujula(
   buscar: (lugar: Pueblo) => void,
   sonido: (fin: boolean) => void,
   salida?: () => SalidaSilbo | undefined,
+  jugar?: () => void,
 ) {
   const panel = document.createElement('dialog');
   panel.className = 'diorama brujula';
@@ -74,6 +75,20 @@ export function abrirBrujula(
     zona.append(b);
     return b;
   });
+  function abrirVolcan() {
+    if (!abierto() || !jugar) return;
+    cerrar();
+    jugar();
+  }
+  const centro = document.createElement('button');
+  if (jugar) {
+    centro.className = 'boton-del-sol';
+    centro.setAttribute('aria-keyshortcuts', 'B');
+    centro.setAttribute('aria-label', DISCO.pedestal);
+    centro.title = DISCO.pedestal;
+    centro.onclick = abrirVolcan;
+    zona.append(centro);
+  }
   function ver() {
     const v = piezas[indice],
       isla = ISLAS[v.isla].nombre;
@@ -127,6 +142,7 @@ export function abrirBrujula(
       if (k === 'ArrowLeft' || k === 'KeyA') elegir(indice - 1);
       else if (k === 'ArrowRight' || k === 'KeyD') elegir(indice + 1);
       else if (k === 'KeyE' && !e.repeat) abrirCarta();
+      else if (k === 'KeyB' && !e.repeat && jugar) abrirVolcan();
       else if (k === 'Escape') cerrar();
       else return;
       e.preventDefault();
@@ -154,6 +170,9 @@ export function abrirBrujula(
     camara.updateMatrixWorld(true);
     anchoFicha = Math.max(44, Math.round(escala * 2.174));
     for (const b of botones) b.style.width = b.style.height = anchoFicha + 'px';
+    centro.style.width = centro.style.height = anchoFicha + 'px';
+    centro.style.left = (rect.w - anchoFicha) * 0.5 + 'px';
+    centro.style.top = (rect.h - anchoFicha) * 0.5 - escala * 0.94 + 'px';
     medir = false;
   }
   const foco = new T.Vector3();

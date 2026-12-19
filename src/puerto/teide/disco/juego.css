@@ -1,0 +1,161 @@
+dialog.diorama.sol-madera {
+  grid-template-rows: auto minmax(124px, 1fr) auto;
+  background: linear-gradient(#181328c7, transparent 23%, transparent 73%, #120c1cd6);
+}
+.sol-madera [hidden] {
+  display: none;
+}
+.sol-madera header > div:last-child {
+  display: flex;
+  gap: 0.45rem;
+}
+.sol-madera header small {
+  color: #ffe7a7;
+}
+.sol-madera .campo {
+  touch-action: none;
+  cursor: crosshair;
+  min-width: 0;
+  min-height: 0;
+}
+.sol-madera footer {
+  width: 100%;
+}
+.sol-madera .mandos {
+  flex-wrap: wrap;
+}
+.sol-madera .principal {
+  min-width: 9rem;
+}
+.sol-madera .volver {
+  font:
+    23px/1 system-ui,
+    sans-serif;
+  padding: 0;
+}
+.sol-madera .principal[aria-disabled='true'] {
+  opacity: 0.85;
+}
+.sol-madera p {
+  width: min(38rem, 100%);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: calc(2.55em + 1.08rem);
+  background: #201c38f5;
+  border: 1px solid #e8ad66;
+}
+.sol-madera.ayudando p {
+  background: #0e3c46fb;
+  border-color: #76edec;
+}
+.sol-madera.cruzar p {
+  background: #123a38fa;
+  border-color: #fff690;
+}
+.sol-madera.pausado {
+  background: #120c238d;
+}
+@media (max-width: 640px), (max-height: 510px) {
+  .sol-madera p {
+    min-height: calc(3.84em + 0.65rem);
+    font-size: 13px;
+  }
+  .sol-madera .principal {
+    min-width: 6.9rem;
+  }
+  .sol-madera .mandos,
+  .sol-madera header > div:last-child {
+    gap: 0.24rem;
+  }
+  .sol-madera button:not(.volver) {
+    font-size: 13px;
+    padding-inline: 0.46em;
+  }
+  .sol-madera h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 361px) {
+  .sol-madera header small {
+    font-size: 11px;
+  }
+  .sol-madera .principal {
+    min-width: 5.7rem;
+  }
+  .sol-madera header {
+    gap: 0.3rem;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.sol-madera[open] {
+    grid-template-areas: 'campo cabecera' 'campo pie';
+    grid-template-columns: minmax(0, 1fr) clamp(176px, 26vw, 245px);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 0.53rem;
+    background: linear-gradient(to right, transparent 52%, #1d132632 65%, #211530ea 100%);
+  }
+  .sol-madera .campo {
+    grid-area: campo;
+  }
+  .sol-madera header {
+    grid-area: cabecera;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 0.32rem;
+  }
+  .sol-madera footer {
+    grid-area: pie;
+    align-self: center;
+  }
+  .sol-madera .mandos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.32rem;
+  }
+  .sol-madera .principal {
+    grid-column: span 2;
+    grid-row: 1;
+  }
+  .sol-madera .otra {
+    grid-column: span 2;
+  }
+  .sol-madera header > div:last-child button {
+    flex: 1;
+  }
+  .sol-madera header small {
+    font-size: 12px;
+  }
+  .sol-madera header h2 {
+    font-size: 16px;
+  }
+  .sol-madera p {
+    min-height: calc(4.99em + 0.68rem);
+    font-size: 13px;
+    padding: 0.25rem 0.4rem;
+  }
+  .sol-madera footer small {
+    display: none;
+  }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .sol-madera .mandos {
+    gap: 0.19rem;
+  }
+  .sol-madera header {
+    gap: 0.16rem;
+  }
+  .sol-madera p {
+    font-size: 12px;
+    padding: 0.2rem 0.28rem;
+  }
+}
+@media (max-height: 320px) and (min-aspect-ratio: 7/5) {
+  .sol-madera button {
+    min-height: 39px;
+  }
+  .sol-madera header small {
+    font-size: 11px;
+  }
+}

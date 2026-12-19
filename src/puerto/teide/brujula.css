@@ -109,3 +109,7 @@ dialog.diorama.brujula {
     outline: 3px solid Highlight;
   }
 }
+
+.brujula .rueda button.boton-del-sol:hover:not(:disabled) {
+  background: #ffe37836;
+}

@@ -1,3 +1,4 @@
+import { SOL, recuperarSol, type HuellaSol } from './Galerias';
 import { BILLETE, validarPasaje, type Pasaje } from './RutaVolcanes';
 import { FICHA, recuperarHuella, type Huella } from './Grietas';
 import { refugioValido } from './Bizcocho';
@@ -61,6 +62,8 @@ export interface Partida {
   jameito?: Huella;
   /** Última corriente que el cuervo atravesó por completo. */
   alisios?: Pasaje;
+  /** Sala de la brújula, puentes levantados y última losa del viajero. */
+  disco?: HuellaSol;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -143,6 +146,11 @@ export const SaveManager = {
         if (sellos.length === PIEZAS.length && !dato.inventario.includes(POSTAL)) sellos.pop();
         if (sellos.length) dato.sellos = sellos;
         else delete dato.sellos;
+      }
+      if (dato.disco !== undefined) {
+        const h = !dato.inventario.includes(SOL) && recuperarSol(dato.disco);
+        if (h) dato.disco = h;
+        else delete dato.disco;
       }
       if (dato.alisios !== undefined) {
         const h = !dato.inventario.includes(BILLETE) && validarPasaje(dato.alisios);

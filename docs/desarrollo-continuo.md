@@ -453,6 +453,18 @@
   cierra la brújula. Las siete figuras se pueden encender en cualquier
   orden.
 
+- **El sol de madera**. En La Rambleta pulsa J hasta llegar a la mesa
+  y B para jugar. También puedes tocar el volcán del centro de la
+  brújula. No hacen falta símbolos. Toca una losa para ir a ella,
+  arrastra para andar o usa las flechas y WASD. Toca las campanas o
+  pulsa E para lanzar el disco. Una segunda pulsación lo llama de vuelta.
+  En el agua toca las campanas, en el bosque deja que el disco regrese y
+  en la fragua pásalo por la llama. Cruza el arco cuando se enciendan
+  sus tres remaches. H muestra una ruta sin escarabajos y permite ir por
+  pasos con E. P pausa, R vuelve a la entrada y Esc sale. Se conserva
+  cada campana al activarla, la sala al cruzar el arco y la posición
+  al salir. Tras nueve campanas, el disco queda en la mochila.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

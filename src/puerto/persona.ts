@@ -460,6 +460,16 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
         codo.localToWorld(manos[i].set(0, -0.159, 0.012));
       }
     },
+    soltarDisco(mano: T.Vector3, peso: number, vuelta: number) {
+      // Sacar el disco del costado derecho, girar hombros y extender el brazo.
+      const { brazo, codo } = brazos[0];
+      tronco.rotation.y += peso * .24 - vuelta * .813;
+      brazo.rotation.x = T.MathUtils.lerp(brazo.rotation.x, -.718, peso) - .616 * vuelta;
+      brazo.rotation.z -= .276 * peso + .249 * vuelta;
+      codo.rotation.x = T.MathUtils.lerp(codo.rotation.x, -.868, peso) - .168 * vuelta;
+      cabeza.rotation.y += vuelta * .395;
+      codo.localToWorld(mano.set(0, -.159, .012));
+    },
     pescar(mano: T.Vector3, tirar: number, recoger: number) {
       // La mano derecha marca el arranque de la caña. La otra gira junto al carrete.
       tronco.rotation.x = 0.055 - tirar * 0.21;

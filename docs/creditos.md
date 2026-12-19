@@ -1776,3 +1776,13 @@ Mesa, mecanismos, figuras y notas de bronce originales de CanaryQuest
 encargos de la aventura. La alusión a Guayota y Magec procede de la
 leyenda recogida en la [historia del Parque Nacional del Teide](https://www.gobiernodecanarias.org/parquesnacionales/teide/el_parque/historia/)
 y la [ficha del Ministerio](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html).
+
+#### El sol de madera
+
+Las tres galerías de juguete, el disco con la pinta de Rosa, las
+campanas, los escarabajos de ceniza, los braseros y el acompañamiento
+musical son creaciones originales de CanaryQuest (GPL-3.0). La fragua
+y los puentes que responden a la música forman parte de la fantasía de
+la brújula. Los escarabajos son juguetes de cuerda. El disco toma el
+motivo de ocho rayos del taller de Betancuria. Las ondas y la lava se
+generan en tiempo real. No se usaron grabaciones ni texturas externas.
