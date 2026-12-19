@@ -4,6 +4,8 @@ import { oirPuerto } from '../puerto/sebo/cabos';
 import { salidaAudio } from './Musica';
 import { atuendo } from './Viajero';
 import { vestirMapa } from './ropaMapa';
+import { perroMapa } from './chispaMapa';
+import type { Partida } from './SaveManager';
 
 export const VELOCIDAD = 120;
 
@@ -28,6 +30,7 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
   private readonly botas = oirPuerto(() => salidaAudio(this.scene.sound));
   private distancia = 0;
   private derecha = false;
+  private chispa?: ReturnType<typeof perroMapa>;
 
   constructor(
     escena: Phaser.Scene,
@@ -36,13 +39,18 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     puedeEstar?: (x: number, y: number) => boolean,
   ) {
     super(escena, x, y, 'viajero', 0);
-    vestirMapa(escena.textures, atuendo(escena.registry.get('partida')));
+    const partida = escena.registry.get('partida') as Partida;
+    vestirMapa(escena.textures, atuendo(partida));
     escena.add.existing(this);
     escena.physics.add.existing(this);
     this.setOrigin(0.5, 1);
     this.body!.setSize(20, 14);
     (this.body as Phaser.Physics.Arcade.Body).setOffset(6, 50);
     this.puedeEstar = puedeEstar ?? (() => true);
+    if (partida.chispa) {
+      const lado = [-31, 31].find(d => this.puedeEstar(x + d, y) && this.puedeEstar(x + d / 2, y));
+      this.chispa = perroMapa(escena, x + (lado ?? 0), y);
+    }
     this.cursors = escena.input.keyboard!.createCursorKeys();
     this.teclas = escena.input.keyboard!.addKeys('W,A,S,D') as Jugador['teclas'];
     this.once('destroy', this.botas.callar);
@@ -71,6 +79,7 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
   }
 
   actualizar(delta: number): void {
+    this.chispa?.(this.x, this.y, this.depth);
     if (this.bloqueado) {
       this.setVelocity(0, 0);
       this.pararAnimacion();

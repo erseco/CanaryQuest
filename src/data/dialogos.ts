@@ -206,6 +206,9 @@ export const VIAJERO = {
   viajes: (n: number, total: number) => `${n} de ${total} lugares descubiertos`,
   estreno: (premio: string) => `¡${premio}! Ya puedes elegir este premio en Menú → Mi viajero.`,
   aviso: 'Elige el color de tu camisa en Menú → Mi viajero.',
+  chispa: 'Viajar con Chispa', pistaPerro: 'Busca a Chispa en la playa de Mogán.',
+  encuentro: '¡Has encontrado a Chispa!',
+  amigo: 'El perrito de la playa se apunta al viaje. Seguirá tus pasos. En Menú → Mi viajero puedes dejarlo descansar o volver a llamarlo.',
 };
 
 export const SUBIDA = {

@@ -8,6 +8,7 @@ import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta, trazados } from './maqueta';
 import { crearFauna } from './fauna';
+import { crearChispa } from './chispa';
 import type { Panorama } from '../data/panoramas';
 import { DISTANCIA_INICIAL, marcoPanorama, mirarDetalle, mirarPanorama, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
@@ -369,6 +370,10 @@ export async function abrirPuerto(
   jugador.visible = !escaparate;
   const vestir = datosPartida && prepararRopa(jugador);
   if (datosPartida) vestir?.(paraPasear(datosPartida.partida));
+  const playaChispa = barrio.rincones.find(r => r.chispa);
+  const chispa = datosPartida && (playaChispa || datosPartida.partida.chispa !== undefined)
+    ? crearChispa(pueblo, datosPartida.partida, playaChispa) : undefined;
+  if (chispa) escena.add(chispa.grupo);
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
   const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || jameos || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
@@ -2032,7 +2037,12 @@ export async function abrirPuerto(
       nombre: r.nombre,
       punto: r,
       activar: () => {
-        if (r.pescante && datosPartida) descargarFalua(r);
+        if (r.chispa && datosPartida && datosPartida.partida.chispa === undefined) {
+          datosPartida.partida.chispa = true;
+          datosPartida.guardar();
+          datosPartida.sonido(true);
+          contar({ ...r, nombre: VIAJERO.encuentro, texto: VIAJERO.amigo, reverso: r.texto });
+        } else if (r.pescante && datosPartida) descargarFalua(r);
         else if (r.tramo && tramo) {
           teclas.clear();
           ruta = [];
@@ -2848,6 +2858,7 @@ export async function abrirPuerto(
       litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(pardelas?.g.visible && !verPardelas.hidden ? [pardelas.g] : []),
+        ...(chispa?.grupo.visible && datosPartida?.partida.chispa === undefined ? [chispa.grupo] : []),
         ...(barquilla?.visible && !remar.hidden ? [barquilla] : []), ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
@@ -2859,6 +2870,7 @@ export async function abrirPuerto(
     // Evita pulsar un cartel o una puerta al otro lado de un desnivel.
     const objeto = elegido && (!punto || elegido.distance <= punto.distancia + 0.06) ? elegido.object : null;
     for (let obj: T.Object3D | null = objeto; obj; obj = obj.parent) {
+      if (obj === chispa?.grupo) return { gesto: 'mirar', hacer: () => visitar(lugares.findIndex(l => l.punto === playaChispa)) };
       if (obj === pardelas?.g) return { gesto: 'mirar', hacer: volarConPardelas };
       if (obj === barquilla) return { gesto: 'usar', hacer: jugarBarquilla };
       const i = aRincon.get(obj) ?? fachadas.indexOf(obj as T.Mesh);
@@ -3319,6 +3331,7 @@ export async function abrirPuerto(
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
     jugador.bracear(faseCaminar, pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
+    chispa?.actualizar(jugador, casaActual, tiempo, dt, reducir);
     apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, escaparate ? undefined : pisada);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;

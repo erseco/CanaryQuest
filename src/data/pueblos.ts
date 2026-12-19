@@ -135,6 +135,7 @@ function casa(
 /** Lugar del pueblo al que se puede pasear y que se describe al llegar. */
 export interface Rincon {
   nombre: string;
+  chispa?: boolean;
   /** Lola juega junto a las pilas. Desde las piscinas y la terraza se llega a pie. */
   colada?: 'visitar' | 'jugar';
   /** Entrada alternativa en el mapa y la carta. Identificador estable en partidas v1. */
@@ -271,7 +272,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       casa('Chiringuito de la playa', -20.5, -4.2, 3.4, 2.3, 2.6, '#c9824a', 'taberna'),
     ],
     rincones: [
-      { nombre: 'Playa de Mogán', x: -23, z: 1.6, texto: 'La arena dorada baja mansa hasta el agua, al abrigo del espigón.' },
+      { nombre: 'Playa de Mogán', x: -23, z: 1.6, chispa: true, texto: 'La arena dorada baja mansa hasta el agua, al abrigo del espigón.' },
       { nombre: 'Faro del espigón', x: 24.9, z: 12.2, texto: 'Desde la punta del espigón se ve todo el puerto, con sus arcos de buganvilla.' },
       { nombre: TRAMO.lonja, x: 7.3, z: 2.05, texto: TRAMO.destinos.mogan, tramo: 'encargo' },
       { nombre: TRAMO.espigon, x: 25.48, z: 10.6, texto: TRAMO.espigon, tramo: 'espigon' },

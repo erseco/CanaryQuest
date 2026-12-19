@@ -57,6 +57,9 @@ dialog.vestidor[open] {
 .vestidor .prendas button { padding: 7px; border-radius: 12px; }
 .vestidor .prendas button:disabled { border-style: dashed; cursor: default; opacity: 1; }
 .vestidor .prendas small { display: block; margin-top: 3px; font-size: 12px; font-weight: normal; color: #ffe1a3; }
+.vestidor .compania { width: 100%; margin-top: 9px; border-radius: 12px; }
+.vestidor .compania:disabled { border-style: dashed; opacity: 1; cursor: default; font-size: 14px; }
+.vestidor .compania[aria-pressed="true"]::before { content: '✓'; margin-right: .25em; }
 .vestidor .principal { width: 100%; margin-top: 20px; }
 @media (max-aspect-ratio: 1/1), (max-width: 579px) {
   dialog.vestidor[open] {
@@ -73,4 +76,12 @@ dialog.vestidor[open] {
   .vestidor strong { margin-bottom: 6px; }
   .vestidor .camisas { margin-bottom: 12px; }
   .vestidor .principal { margin-top: 12px; }
+}
+@media (max-height: 520px) and (min-width: 580px) {
+  dialog.vestidor[open] { grid-template-columns: 1fr min(58%, 470px); padding: 6px 12px; }
+  .vestidor .prendas { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .vestidor .prendas button { font-size: 12px; padding: 4px; }
+  .vestidor .prendas small { font-size: 11px; }
+  .vestidor .compania, .vestidor .principal { display: inline-block; vertical-align: middle; width: 63%; font-size: 13px; }
+  .vestidor .principal { width: 34%; }
 }

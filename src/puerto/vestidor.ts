@@ -27,6 +27,7 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
       <div class="camisas"></div>
       <strong>${t.complementos}</strong>
       <div class="prendas"></div>
+      <button class="compania"></button>
       ${cumbre ? `<p>${t.enCumbre}</p>` : ''}
       <button class="principal">${t.guardar}</button>
     </section>`;
@@ -108,6 +109,15 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
     prendas.append(b);
   }
   actualizar();
+  const compania = panel.querySelector<HTMLButtonElement>('.compania')!;
+  let chispa = partida.chispa;
+  compania.disabled = chispa === undefined;
+  compania.textContent = chispa === undefined ? t.pistaPerro : t.chispa;
+  if (chispa !== undefined) compania.setAttribute('aria-pressed', String(chispa));
+  compania.onclick = () => {
+    chispa = !chispa;
+    compania.setAttribute('aria-pressed', String(chispa));
+  };
   const zona = panel.querySelector<HTMLElement>('.probador div')!;
   const volver = panel.querySelector<HTMLButtonElement>('.volver')!;
   const quitar = mostrarDiorama(root, panel, volver);
@@ -120,6 +130,7 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
   volver.onclick = cerrar;
   panel.querySelector<HTMLButtonElement>('.principal')!.onclick = () => {
     partida.atuendo = estilo;
+    if (chispa !== undefined) partida.chispa = chispa;
     guardar();
     cerrar();
   };

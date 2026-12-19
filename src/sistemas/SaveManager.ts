@@ -50,6 +50,8 @@ export interface Partida {
   visitas?: Pueblo[];
   atuendo?: Atuendo;
   mapaTeide?: 1 | 2;
+  /** Sin valor hasta encontrar a Chispa. Con false descansa en casa. */
+  chispa?: boolean;
   escala?: string;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
