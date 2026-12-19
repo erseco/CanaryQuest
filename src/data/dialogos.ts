@@ -2003,3 +2003,34 @@ export const MIREYA = {
   resumen: (n:number) => n===3?'¡Las tres con las caras igual de doradas!':n===1?'Una te quedó igual de dorada por las dos caras.':n===2?'Dos salieron igual de doradas por las dos caras.':'En la próxima tanda, intenta dorar las dos caras por igual.',
   premio: 'Mireya te da su receta.',
 };
+
+
+export const ESPIGON = {
+  cumbre: 'Roque de los Muchachos',
+  empezar: 'T · Ir al Espigón',
+  siguiente: 'T · Siguiente mirador',
+  volver: 'T · Volver a la cumbre',
+  entrada: 'Desde el aparcamiento sale el camino del Espigón. Busca el picón rojo y sigue los cuatro miradores de la Caldera.',
+  paradas: [
+    {
+      nombre: 'Espigón · Mirador de las islas',
+      texto: 'Sobre este picón rojo hay un dibujo de las islas. El pico que sobresale por el este es el Teide, en Tenerife.',
+      reverso: 'En un día despejado se distinguen también La Gomera y El Hierro. Fíjate en las siluetas por encima de las nubes.',
+    },
+    {
+      nombre: 'Espigón · Hacia Fuente Nueva',
+      texto: 'Las torres blancas se ven desde la otra punta del barranco. Los telescopios de Fuente Nueva se asoman al borde de la Caldera.',
+      reverso: 'Al bajar cambió el suelo. Atrás quedó el picón rojizo. Ahora las piedras grises suenan bajo las botas.',
+    },
+    {
+      nombre: 'Espigón · Mirador circular',
+      texto: 'Mira la pared de Los Cantos de Turugumay. Las vetas que cortan las capas de roca son diques. El magma se enfrió en las grietas.',
+      reverso: 'Hacia poniente, los filos de piedra se escalonan. Debajo del Roque Chico asoman los dientes de sierra de Los Agujeritos.',
+    },
+    {
+      nombre: 'Espigón del Roque',
+      texto: '¡Hasta aquí llega el sendero! Hemos recorrido en miniatura los seiscientos metros desde el aparcamiento. El mar de nubes se mueve bajo el risco.',
+      reverso: 'Mira hacia atrás. La pequeña subida del final esconde el collado. Más arriba, entre los roques, está el pretil de la cumbre.',
+    },
+  ],
+};

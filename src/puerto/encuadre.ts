@@ -144,6 +144,22 @@ export function seguirPaseo(
       0.691 + 0.403 * T.MathUtils.smoothstep(Math.abs(lado), 0.16, 0.546));
     inclinacion = T.MathUtils.lerp(sobreTejados, base, T.MathUtils.smoothstep(alcance, 26, 44));
   }
+  if (plano.sitio === 'roque') {
+    // Al girar desde las explanadas el ojo puede acabar dentro de una
+    // cúpula. Elevarlo gradualmente antes de cruzar el tambor.
+    const x = centro.x + lado * alcance, z = centro.z + frente * alcance;
+    const salvar = (a: number, b: number, r: number, cota: number) => {
+      const junto = 1 - T.MathUtils.smoothstep(Math.hypot(x - a, z - b), r, r + 5.61);
+      const alto = Math.max(0, cota + 0.91 - centro.y);
+      const largo = alcance * Math.sqrt(1 + base * base);
+      const sobre = alto / Math.sqrt(Math.max(1, largo * largo - alto * alto));
+      inclinacion = Math.max(inclinacion, T.MathUtils.lerp(base, sobre, junto));
+    };
+    salvar(19.5, -38, 7.01, 10.1);
+    salvar(34, 11, 4.46, 8.86);
+    salvar(26.5, 18.5, 3.13, 9.91);
+    salvar(5, 2.3, 3.7, 6.4);
+  }
   if (plano.sitio === 'betancuria') {
     // Salvar la torre a corta distancia y los tejados al cruzar el
     // barranco. A gran distancia, el valle se cierra a ambos lados.
@@ -199,6 +215,23 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'espigon-roque') {
+    // Ojo sobre el atril. Poder mirar a ambos lados del lomo estrecho
+    // sin que la cámara atraviese la pared de enfrente al arrastrar.
+    const cerca = x < -8, final = x < -14;
+    const zoom = Math.min(cerca ? 0.817 : 1.058, Math.max(0.567, camara.aspect * 1.137))
+      * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.743, 1.754);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const sur = Math.sin(angulo), oeste = Math.cos(angulo);
+    const picado = (cerca ? 0.219 : 0.108) + (final ? 0.092 * Math.max(0, sur) : 0);
+    const alto = y + (final ? 3.13 : cerca ? 2.533 : 2.746);
+    camara.position.set(x + 0.482 * sur, alto, z + 0.482 * oeste);
+    camara.lookAt(x - 15.518 * sur, alto - 16 * picado, z - 15.518 * oeste);
+    return;
+  }
   if (punto.tema === 'santa-maria' || punto.tema === 'campanario') {
     const torre = punto.tema === 'campanario';
     const u = torre ? T.MathUtils.smoothstep(-angulo, 0.293, -punto.segunda) : T.MathUtils.smoothstep(angulo, 0.016, punto.segunda);

@@ -305,6 +305,14 @@
   Se simularon los dos toques en siete tamaños de pantalla y el retorno
   a cada lado del muelle sin subir por el muro.
 
+- **El Espigón del Roque de los Muchachos**. Desde la cumbre
+  elige «Ir al Espigón» con T o con el botón. Sigue a pie el picón
+  y después el camino gris. Toca cada atril y avanza el relato para
+  mirar al otro lado. También puedes girar, acercarte y cambiar la luz.
+  Al terminar, T lleva de vuelta por el camino. Los cuatro miradores
+  figuran en Rincones. Al continuar una partida se vuelve al acceso
+  del Roque. El paseo no es necesario para entregar la lente.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

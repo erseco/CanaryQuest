@@ -1490,3 +1490,19 @@ Los tiempos y las señales de vapor se inventaron para el juego. La
 familia de Mireya, los pedidos y la receta son ficticios. El contexto
 del viaje de su abuela procede de la [historia de familias herreñas
 entre Venezuela y la isla](https://elpais.com/cultura/territorio-paradores/2026-06-19/la-isla-contenida-que-se-abre-a-todos.html).
+
+
+### El Espigón del Roque de los Muchachos
+
+El sendero, sus cuatro atriles, los perfiles de las tres islas, las
+rocas, el cielo y las nubes animadas son originales (GPL-3.0).
+El [Parque Nacional de la Caldera de Taburiente](https://www.gobiernodecanarias.org/parquesnacionales/caldera_de_taburiente/visita/senderos_pernocta_y_estado_de_senderos/senderos/sendero_4_espigon_del_roque_de_los_muchachos/index.html)
+describe qué se ve desde cada mirador.
+La [guía del MITECO](https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/taburiente/guia-visitante/ruta9.html)
+aporta la distancia, los cambios del terreno y la flora.
+El [punto del mirador final](https://mapcarta.com/es/N415252241)
+procede de © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright)
+(ODbL), consultado en Mapcarta. Se proyectó sobre los ejes de la
+maqueta desde las coordenadas del Roque. Las curvas intermedias,
+los colores del cielo y las alturas aparentes de las islas se han
+adaptado para jugar. La banda de estrellas es una ilustración.

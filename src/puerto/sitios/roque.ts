@@ -1,5 +1,7 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { marDeNubes } from './mar-de-nubes';
+import { espigon, cantos, diques } from './espigon';
+import { ESPOLON } from './espigon-plano';
 import { PUEBLOS } from '../../data/pueblos';
 import { alturaPaseo } from '../paseo';
 import type { Sitio, Taller } from '../maqueta';
@@ -8,8 +10,6 @@ import { losa, terreno } from './terreno';
 type Rect = [number, number, number, number];
 type Punto = [number, number];
 const LUGAR = 'roque-de-los-muchachos';
-/** Altura del mar de nubes: llena la Caldera hasta media pared y tapa la ladera lejana. */
-const NUBES = -13;
 
 /**
  * Borde norte de la Caldera de Taburiente, como la x a partir de la cual se pisa cumbre: al sur
@@ -47,7 +47,8 @@ function ladera(x: number, z: number) {
   if (d <= 0) return cumbre(x, z) + cresta;
   // Costillas de roca en la pared, más marcadas a media caída.
   const costillas = 3.5 * Math.sin(1.1 * z + 0.4 * x) * Math.sin(Math.PI * Math.min(1, d / 6));
-  return cumbre(x, z) + cresta - 44 * suave(0, 6, d) + costillas;
+  const fondo = cumbre(x, z) + cresta - 44 * suave(0, 6, d) + costillas;
+  return Math.max(fondo, cantos(x, z));
 }
 
 /**
@@ -93,32 +94,44 @@ export function trazarRoque(t: Taller): Sitio {
 
   // --- Ladera: tierra parda con manchas de almagre y codesar; en la pared, coladas a franjas ---
   const tierra = basalto.clone();
+  // Dejar que afloren los colores del almagre y la roca gris sin teñir
+  // todo el codesar con la textura oscura de los muros portuarios.
+  tierra.map = null;
   tierra.color.set('#ffffff');
   tierra.vertexColors = true;
-  const color = new T.Color();
+  diques(tierra);
+  const color = new T.Color(), rocaLejana = new T.Color('#8a93ad');
   const altura = terreno(
     t,
     LUGAR,
     [-60, -64, 62, 52],
     ladera,
     tierra,
-    1.5,
+    0.936,
     (x, y, z) => {
-      if (x < borde(z) && y < -2)
-        return color.set(['#7c5244', '#575049', '#8b7360', '#635750'][Math.abs(Math.floor(y / 2.4 + 0.4 * Math.sin(z * 0.4))) % 4]);
+      if (x < borde(z) && y < -1.32) {
+        const d = y + 1.569 * Math.sin(z * 0.488 + 0.14*x) + 1.796 * Math.cos(x * 0.419);
+        const capa = Math.abs(Math.floor(d / 1.391)) % 7;
+        const tono = ['#9e5942','#bb7151','#a25d44','#754d4d','#65535a','#bf8872','#80686a'][capa];
+        return color.set(tono).lerp(rocaLejana, suave(2, 17, -y) * 0.61);
+      }
+      if (x < 3.1 && z > 3 && z < 22) {
+        const grano = Math.cos(9.168*x + 5.736*z);
+        return color.set(z-x < 14.281 ? grano > 0 ? '#a84d35':'#ba6039' : grano > 0 ? '#716763':'#82746a');
+      }
       const mancha = Math.sin(x * 0.31 + z * 0.17) + Math.sin(x * 0.13 - z * 0.37);
       if (Math.hypot(x - 2, z) < 8) return color.set(mancha > 0 ? '#6f6560' : '#7b6c62'); // la cumbre, pedregosa
-      return color.set(mancha > 1.1 ? '#8e735f' : mancha < -1.1 ? '#7a7d5e' : '#877d6b');
+      return color.set(mancha > 1.1 ? '#a8603b' : mancha < -1.1 ? '#8c7d58' : '#936148');
     },
   );
 
   // --- Firmes: losas en el mirador, tierra en el sendero, asfalto y hormigón abajo ---
   const losas = adoquin.clone();
   losas.color.set('#9d968e');
-  superficie(caja, losas, -0.5, 1.41, 0, 5, 0.18, 6, 2.2);
+  superficie(caja, losas, -0.5, 1.41, 0, 5.041, 0.18, 6.054, 2.2);
   suelos.forEach((s, i) => {
-    if (i === 0) return;
-    losa(t, s, i === 1 ? '#8b6a54' : i === 4 || i === 6 ? '#c4c0b7' : '#4c4c52', 0.02);
+    if (i === 0 || ESPOLON.includes(s)) return;
+    losa(t, s, i === 1 ? '#8b6a54' : i === 4 || i === 6 ? '#c4c0b7' : '#4c4c52', 0.084);
   });
   // Raya discontinua de la carretera del oeste, que sube hacia el aparcamiento.
   const pendiente = -Math.atan2(1.2, 21);
@@ -126,8 +139,8 @@ export function trazarRoque(t: Taller): Sitio {
   // Balizas blancas con su reflectante en el arcén del lado de la Caldera.
   for (let z = -29; z < -9; z += 2.4) {
     const y = paseo(5.2, z);
-    pieza(caja, '#f2f1ec', 4.8, y + 0.3, z, 0.12, 0.6, 0.12);
-    pieza(caja, '#c8342c', 4.73, y + 0.5, z, 0.02, 0.1, 0.13);
+    pieza(caja, '#f2f1ec', 4.623, y + 0.3, z, 0.12, 0.6, 0.12);
+    pieza(caja, '#c8342c', 4.55, y + 0.5, z, 0.02, 0.1, 0.13);
   }
   for (const x of [8.65, 10.3]) pieza(caja, '#e8e6df', x, 0.01, -7.7, 0.08, 0.02, 2.2);
 
@@ -156,9 +169,9 @@ export function trazarRoque(t: Taller): Sitio {
     // Otros, más bajos, asomados al borde.
     [-4.4, -1.6, 3, 0.8],
     [-5.1, 0.4, 3.6, 0.9],
-    [-4.5, 2.4, 2.6, 0.75],
+    [-4.8, 2.24, 2.6, 0.75],
     [-5.4, -3.4, 2.4, 0.7],
-    [-1.8, 4.6, 2.2, 0.7],
+    [-3.116, 3.919, 1.586, 0.442],
   ])
     muchacho(x, z, alto, ancho);
 
@@ -173,10 +186,10 @@ export function trazarRoque(t: Taller): Sitio {
       pieza(caja, azar() > 0.5 ? '#5d524c' : '#6f625a', x, 1.5 + h / 2 - 0.05, z, 0.5, h, 0.58, 0, azar() * 0.3);
     }
   }
-  pretil(-3.15, -3.1, -3.15, 3.1);
-  pretil(-3.1, 3.15, 2, 3.15);
-  for (let x = 2.2; x < 5; x += 0.45)
-    for (const z of [-3.65, -1.35]) {
+  pretil(-3.611, -3.1, -3.611, 3.58);
+  pretil(-3.585, 3.598, -1.787, 3.598);
+  for (let x = 2.47; x < 4.63; x += 0.45)
+    for (const z of [-3.965, -1.035]) {
       const r = 0.12 + azar() * 0.1;
       pieza(esfera, azar() > 0.5 ? '#5b504a' : '#73655b', x, paseo(x, -2.5) + 0.06, z, r, r * 0.7, r);
     }
@@ -195,10 +208,10 @@ export function trazarRoque(t: Taller): Sitio {
     [11.2, -7.7, '#b8322c'],
     [8.6, -3.4, '#7d8a96'],
   ] as [number, number, string][]) {
-    pieza(caja, tinte, x, 0.42, z, 1.2, 0.48, 2.5);
-    pieza(caja, '#3a4754', x, 0.85, z + 0.1, 1.06, 0.4, 1.3);
-    pieza(caja, tinte, x, 1.07, z + 0.1, 1.08, 0.06, 1.2);
-    for (const dx of [-0.56, 0.56]) for (const dz of [-0.8, 0.8]) pieza(poste, '#25272b', x + dx, 0.24, z + dz, 0.46, 0.18, 0.46, 0, 0, Math.PI / 2);
+    pieza(caja, tinte, x, 0.42, z, 0.92, 0.48, 2.11);
+    pieza(caja, '#3a4754', x, 0.85, z + 0.1, 0.857, 0.4, 1.286);
+    pieza(caja, tinte, x, 1.07, z + 0.1, 0.863, 0.06, 1.182);
+    for (const dx of [-0.416, 0.416]) for (const dz of [-0.674, 0.674]) pieza(poste, '#25272b', x + dx, 0.24, z + dz, 0.442, 0.122, 0.442, 0, 0, Math.PI / 2);
   }
 
   // --- Cúpulas ---
@@ -232,12 +245,12 @@ export function trazarRoque(t: Taller): Sitio {
   // Gran Telescopio Canarias: la mayor cúpula, plateada, con el edificio de control al sur.
   const gy = -1.2;
   observatorio(19.5, -38, gy, 5.5, 4.6, ['#e3e1db', '#b5bcc4', '#cdd3da'], 'media', -1.1);
-  pieza(caja, '#ecebe6', 12.85, gy + 1, -38, 2.7, 5, 9);
-  pieza(caja, '#d6d4cd', 12.85, gy + 3.55, -38, 2.85, 0.12, 9.15);
-  for (const z of [-41, -38, -35]) pieza(caja, '#2b4677', 12.75, gy + 3.8, z, 1.7, 0.06, 2.6, 0, 0, 0.35);
-  for (const z of [-41.2, -39.8, -36.2, -34.8]) pieza(caja, '#3b4a5a', 11.48, gy + 1.5, z, 0.05, 0.8, 1.1);
-  pieza(caja, '#4a5560', 11.47, gy + 1, -38, 0.06, 2, 1.2);
-  ventanas.push([11.43, gy + 2.3, -38, 0.04, 0.16, 0.36]);
+  pieza(caja, '#ecebe6', 13.215, gy + 1, -38, 2.7, 5, 9);
+  pieza(caja, '#d6d4cd', 13.215, gy + 3.55, -38, 2.85, 0.12, 9.15);
+  for (const z of [-41, -38, -35]) pieza(caja, '#2b4677', 13.115, gy + 3.8, z, 1.7, 0.06, 2.6, 0, 0, 0.35);
+  for (const z of [-41.2, -39.8, -36.2, -34.8]) pieza(caja, '#3b4a5a', 11.845, gy + 1.5, z, 0.05, 0.8, 1.1);
+  pieza(caja, '#4a5560', 11.835, gy + 1, -38, 0.06, 2, 1.2);
+  ventanas.push([11.795, gy + 2.3, -38, 0.04, 0.16, 0.36]);
   // Telescopio Nazionale Galileo: tambor octogonal y, encima, la casa angulosa que gira entera.
   const ty = altura(12, -21) - 0.2;
   pieza(octogono, '#e6e4de', 12, ty, -21, 2.4, 4, 2.4, 0, Math.PI / 8);
@@ -410,33 +423,15 @@ export function trazarRoque(t: Taller): Sitio {
       pieza(esfera, ['#76805a', '#868a62', '#69734f', '#8d8b68'][i % 4], x, y + 0.12, z, r, r * 0.6, r * 0.9, 0, azar() * 3);
     }
   }
-  const nubes: T.BufferGeometry[] = [];
-  nubes.push(new T.CylinderGeometry(79.5, 79.5, 0.6, 72, 1).toNonIndexed().translate(0, NUBES - 0.3, 0));
-  for (let i = 0, puestas = 0; i < 900 && puestas < 170; i++) {
-    const a = azar() * Math.PI * 2,
-      r = 8 + azar() * 68;
-    const x = Math.sin(a) * r,
-      z = Math.cos(a) * r;
-    if (ladera(x, z) > NUBES - 3) continue;
-    puestas++;
-    const g = new T.IcosahedronGeometry(1, 2);
-    g.setAttribute('normal', g.attributes.position.clone()); // esfera suave: la normal es la posición
-    g.scale(2.5 + azar() * 6, 0.5 + azar() * 1.1, 2 + azar() * 5);
-    g.translate(x, NUBES + azar() * 0.8, z);
-    nubes.push(g);
-  }
-  const algodon = new T.MeshStandardMaterial({ color: '#f1f4f8', roughness: 1 });
-  const mar = mergeGeometries(nubes);
-  superficie(mar, algodon, 0, 0, 0, 1, 1, 1, 8).castShadow = false;
-  for (const g of [...nubes, mar, disco, octogono, tronco, media, cebolla, gajo, aro, via]) g.dispose();
-
-  // En la cumbre no hay barcos: los de la maqueta quedan lejos de la vista.
+  const nubes = marDeNubes(t, ladera);
+  const camino = espigon(t, altura);
+  for (const g of [disco, octogono, tronco, media, cebolla, gajo, aro, via]) g.dispose();
   return {
-    amarres: [
-      [0, 0, -400],
-      [1, 0, -400],
-      [2, 0, -400],
-    ],
-    enSeco: [],
+    amarres: [], enSeco: [],
+    hitos: camino.hitos,
+    recortables: [tierra, ...camino.recortables],
+    actualizar(_dt, instante, _pos, _charla, _npc, reducir) {
+      nubes(instante, reducir);
+    },
   };
 }
