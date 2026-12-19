@@ -1,3 +1,4 @@
+import { CHAPA, recuperarCanes, type HuellaCanes } from './ParejasSantaAna';
 import { leerTalon, PASAJE_TRIANA, type Talon } from './Tranvia';
 import { recuperarRafagas, TIRA, TIRADA } from './Rafagas';
 import { rayosGuardados } from './CorazonTeide';
@@ -74,6 +75,8 @@ export interface Partida {
   /** Última corriente que el cuervo atravesó por completo. */
   alisios?: Pasaje;
   tranvia?: Talon;
+  /** Últimas dos losas firmes de la ronda de Santa Ana. */
+  canes?: HuellaCanes;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
   disco?: HuellaSol;
   /** Luces que ya han atravesado el disco en el encuentro con Guayota. */
@@ -167,6 +170,11 @@ export const SaveManager = {
         const h = !dato.inventario.includes(SOL) && recuperarSol(dato.disco);
         if (h) dato.disco = h;
         else delete dato.disco;
+      }
+      if (dato.canes !== undefined) {
+        const pareja = !dato.inventario.includes(CHAPA) && recuperarCanes(dato.canes);
+        if (pareja) dato.canes = pareja;
+        else delete dato.canes;
       }
       const pasaje = leerTalon(dato.tranvia, dato.inventario.includes(PASAJE_TRIANA));
       if (pasaje) dato.tranvia = pasaje;

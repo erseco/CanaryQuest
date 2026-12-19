@@ -37,6 +37,14 @@
   vuelta desde Triana y la recarga en los dos barrios. En el giro con
   la catedral a la espalda, la vista se eleva y se recorta parte de
   la cubierta. Falta valorar el gesto y las transiciones en móvil real.
+- **La ronda de los canes**. En Vegueta pulsa J para llegar a los perros
+  y otra vez para soñar. Lumbre salta el agua y Sombra atraviesa el hierro.
+  Pisa los rombos para dar paso al otro perro y termina en los círculos.
+  Flechas, arrastre o toque para correr. E da el relevo. H muestra la ruta
+  y permite hacerla por tramos. R repite la plaza. Se conservan las últimas
+  losas firmes y una sola chapa. La simulación comprobó 13.292 posiciones
+  y turnos, nueve configuraciones táctiles, la recarga y la repetición.
+  Las pruebas incluyen el toque justo detrás de un perro sobre un pedestal.
 - **Maspalomas**. El pastor descubre el rastro. Se llama con E a la cabra más
   cercana. Se guarda el identificador de Tiled de cada una. Se mantienen los
   contadores v1 y el paso interno «derrotar» al dejar paso al cangrejo.
@@ -614,6 +622,6 @@
 
 ## Prioridades
 
-- Dar juego a los perros de Santa Ana y llevar el paseo a los balcones de Teror.
+- Dar uso a la chapa de Santa Ana y llevar el paseo a los balcones de Teror.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

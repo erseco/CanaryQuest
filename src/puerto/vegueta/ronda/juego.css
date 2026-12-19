@@ -1,0 +1,29 @@
+dialog.diorama.ronda {
+  background: linear-gradient(#101730be, transparent 19%, transparent 76%, #100e24c7);
+}
+.ronda .campo {
+  cursor: pointer;
+}
+.ronda.luna button.principal {
+  color: #0c303e;
+  background: #81eee8;
+  border-color: #dbffff;
+  box-shadow: 0 3px #37789a;
+}
+.ronda.luna button.principal:hover:not(:disabled) {
+  background: #bcfffa;
+}
+.ronda.pausado {
+  background: #130e27a8;
+}
+@media (max-width: 380px) {
+  .ronda header h2 {
+    font-size: 15px;
+  }
+  .ronda header small {
+    font-size: 11px;
+  }
+  .ronda .principal {
+    padding-inline: 0.5em;
+  }
+}

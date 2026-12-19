@@ -1914,3 +1914,8 @@ La pila circular y sus dos escalones se basan en el
 Para la portada de piedra verde de la Casa de Colón y el jardín del templete se consultó
 [Turismo de Gran Canaria](https://www.grancanaria.com/turismo/isla-de-gran-canaria/municipios-de-gran-canaria/las-palmas-de-gran-canaria/recorrervegueta/).
 La disposición de la vegetación y el caudal de las fuentes se han adaptado al paseo.
+
+La ronda de los canes es un sueño inventado para el juego. Lumbre,
+Sombra, sus movimientos, los cuatro patios de juguete y la chapa son
+diseños propios. Las acequias y los mecanismos son ficticios. El sonido
+se sintetiza a partir de ondas y ruido, sin grabaciones externas.
