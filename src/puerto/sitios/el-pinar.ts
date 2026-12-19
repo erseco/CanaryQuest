@@ -4,6 +4,7 @@ import { alturaPaseo } from '../paseo';
 import { terreno } from './terreno';
 import { obras } from './pinar-taller';
 import { calles, mirador } from './pinar-paseo';
+import { canarios } from './canarios';
 import { campo } from './pinar-campo';
 import { casas } from './pinar-casas';
 import { mentidero } from './mentidero';
@@ -31,12 +32,15 @@ export function trazarElPinar(t: Taller): Sitio {
   const campanas = sanAntonio(o);
   casas(o);
   campo(o, altura);
+  const aves = canarios(o);
   o.cerrar();
   let repique = 0;
   return {
     amarres: [], enSeco: [], hitos: o.hitos, recortables: o.recortables,
-    actualizar(dt, _tiempo, _pos, _hablar, _npc, reducir, _fase, _viajero, detalle) {
-      repique = detalle?.tema === 'campanas' && !reducir ? repique + dt : 0;
+    callar: aves.callar,
+    actualizar(dt, _tiempo, pos, _hablar, _npc, reducir, _fase, _viajero, detalle, _noche, reverso) {
+      aves.actualizar(dt, pos, reducir, detalle, reverso);
+      repique = detalle?.tema === 'campanas' && reverso && !reducir ? repique + dt : 0;
       campanas(repique);
     },
   };

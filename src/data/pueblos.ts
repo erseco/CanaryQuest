@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique'; segunda: number };
+    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3412,6 +3412,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     rincones: [
       { ...PINAR.plaza, x: 1.736, z: 7.59, vista: 2.931, cartel: true,
         detalle: { tema: 'mentidero', x: 0.6, z: 5.85, y: PINAR_FISICO.PLAZA, segunda: 0.216 } },
+      { ...PINAR.ave, x: 0.398, z: 10.112, vista: 3.217,
+        detalle: { tema: 'serin', x: 0.207, y: PINAR_FISICO.PLAZA + 1.762, z: 12.134, segunda: 3.582 } },
       { ...PINAR.libros, x: -3.73, z: 10.105, vista: 2.773,
         detalle: { tema: 'publiteca', ...PINAR_FISICO.LIBROS, y: PINAR_FISICO.PLAZA, segunda: 3.282 } },
       { ...PINAR.casino, x: -3.98, z: -3.239, vista: -0.164, cartel: true },

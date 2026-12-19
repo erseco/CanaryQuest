@@ -206,6 +206,16 @@ export function mirarDetalle(
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
   }
+  if (punto.tema === 'serin') {
+    // Dejar sitio a las primarias al abrir las alas y al segundo
+    // aleteo, cuando la mirada ya ha cruzado el canto del pretil.
+    const giro = T.MathUtils.smoothstep(angulo,3.217,3.582);
+    const viaje = T.MathUtils.smoothstep(-x,0.024,2.887);
+    const r = 0.831 + 0.865 * giro + 0.438 * viaje;
+    camara.position.set(x+r*Math.sin(angulo),y+0.359+0.09*giro,z+r*Math.cos(angulo));
+    camara.lookAt(x,y+0.142-0.499*viaje,z);
+    return;
+  }
   if (punto.tema === 'mentidero') {
     const giro = 1 - T.MathUtils.smoothstep(angulo, 0.216, 2.931);
     const r = 9.462 + 6.14 * giro;

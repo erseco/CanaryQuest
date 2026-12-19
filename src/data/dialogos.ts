@@ -1643,6 +1643,11 @@ export const PINAR = {
     texto: 'Desde esta curva se ven los tejados escalonados de Taibique. ¿Encuentras la cruz del campanario?',
     reverso: 'Al otro lado de las tierras de cultivo asoma el Atlántico. La carretera sigue hasta La Restinga.',
   },
+  ave: {
+    nombre: 'Serín canario',
+    texto: '¡Qué pico tan corto! Con él abre las semillas. Cuando levanta la cabeza y ahueca la garganta, empieza el trino.',
+    reverso: 'Sigue su vuelo hasta la Publiteca. Este primo silvestre del canario de casa, de espalda rayada, vive en Canarias, Madeira y Azores.',
+  },
   mentidero: 'El Mentidero', rotulo: 'CHACHI', cartel: 'PUBLITECA',
   informacion: 'i', guagua: 'GUAGUA', laPaz: 'Calle La Paz', geologia: 'Geología',
 };

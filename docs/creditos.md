@@ -1348,3 +1348,11 @@ Los desniveles, los patios y las casas secundarias son interpretaciones.
 - [Plan General de Ordenación de El Pinar, pp. 44 y 183](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/EH/Pina/PGO/TIP/pgo-epi-die-mi/pgo-epi-die-mi-01.pdf#page=183)
   y [Cabildo, ficha H-12](https://www.elhierro.es/sites/portalc18site/files/Territorio/Plan%20de%20ordenaci%C3%B3n%20del%20territorio/Tomo%201.pdf#page=226)
   para la ladera, las higueras, los muros y los cultivos de las medianías.
+
+
+El [serín canario](https://seo.org/ave/serin-canario/) frecuenta las
+medianías del municipio según el [plan general, p. 39](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/EH/Pina/PGO/TIP/pgo-epi-die-mi/pgo-epi-die-mi-01.pdf#page=39).
+El [Gobierno de Canarias](https://www.gobiernodecanarias.org/medioambiente/descargas/descargas/Biodiversidad/Life-programas/Inagua/Canario.pdf)
+describe la envergadura y los colores. Figuras, vuelo y trino sintetizado
+son creaciones propias (GPL-3.0). La frase de ocho sílabas es una
+interpretación musical de juego.

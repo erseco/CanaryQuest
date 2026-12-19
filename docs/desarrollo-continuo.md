@@ -188,6 +188,9 @@
   El arco se atraviesa por debajo de las dos campanas. El mirador enlaza
   con La Restinga. Se simularon las nueve paradas, el viaje de ida y vuelta,
   «Continuar», el regreso desde el mapa y 72 toques de objetos y edificios.
+  Toca uno de los dos serines o elige «Serín canario». Tras el trino, pasa
+  a la segunda página para seguirlo hasta la Publiteca. Si el viajero
+  ocupa la acera, el segundo pájaro se queda en el tejadillo.
 
 ## Navegación, costa y comprobaciones
 

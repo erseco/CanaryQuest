@@ -267,11 +267,12 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, mecer, actualizarSitio, puntoSitio } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, mecer, actualizarSitio, puntoSitio, callar } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
     trazar,
+    datosPartida?.salidaSilbo,
   );
   const conPanuelo = () => !!datosPartida?.partida.inventario.includes(PANUELO);
   tender?.(datosPartida?.partida.puntadas ?? [], conPanuelo());
@@ -1919,7 +1920,7 @@ export async function abrirPuerto(
       alLlegar = undefined;
       teclas.clear();
       avisar?.('npc-hablar', { npc });
-    }, reducir, faseCaminar, jugador, detalle, luz);
+    }, reducir, faseCaminar, jugador, detalle, luz, !!detalle && dialogo.length === 1);
     luz = T.MathUtils.damp(luz, casaActual ? 0 : destinoLuz, 2.8, dt);
     paisaje.color.copy(tinteDia).lerp(tinteNoche, luz);
     oceano.color.copy(paisaje.color);
@@ -2027,6 +2028,7 @@ export async function abrirPuerto(
       refrescar();
     },
     destruir() {
+      callar?.();
       carta?.close();
       maqueta?.cerrar();
       trabajo?.close();

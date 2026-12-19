@@ -3,12 +3,15 @@ import { barrancoMogan, playaMogan } from './sitios/mogan';
 import { despejarPaseo } from './visibilidad';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { SalidaSilbo } from './vozSilbo';
 import type { cargarRecursos } from './recursos';
 import { PUEBLOS, type Plano, type Pueblo, type Rincon } from '../data/pueblos';
 import { INICIO, PASTOR, alturaPaseo } from './paseo';
 
 /** Piezas del taller con las que se monta cualquier lugar: las usan los trazados de `sitios/`. */
 export interface Taller {
+  /** Salida del propio juego, disponible solo si se oye y está desbloqueada. */
+  audio?: () => SalidaSilbo | undefined;
   pieza: (
     forma: T.BufferGeometry,
     color: string,
@@ -66,6 +69,8 @@ export interface Sitio {
   falua?: { amarre: T.Group; descargar: (n: number) => void };
   /** Bordado que conserva la vecina al volver a los lavaderos. */
   tender?: (puntadas: number[], colgado: boolean) => void;
+  /** Interrumpe cualquier nota aún pendiente al abandonar la escena. */
+  callar?: () => void;
   /** Actualización por fotograma para actores propios del lugar (p. ej. Bizcocho en el Risco). */
   actualizar?: (
     dt: number,
@@ -78,6 +83,7 @@ export interface Sitio {
     viajero: T.Group,
     detalle?: Rincon['detalle'],
     noche?: number,
+    reverso?: boolean,
   ) => void;
   /** Posición actual de un interlocutor dinámico para colocar el bocadillo. */
   puntoHablante?: (npc: string) => T.Vector3 | undefined;
@@ -134,6 +140,7 @@ export function crearMaqueta(
   recursos: Awaited<ReturnType<typeof cargarRecursos>>,
   pueblo: Pueblo,
   trazar: Trazado | undefined,
+  audio?: Taller['audio'],
 ) {
   const mate = new T.MeshStandardMaterial({
     vertexColors: true,
@@ -511,6 +518,7 @@ export function crearMaqueta(
     for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
   let sitio: Sitio | undefined;
   const taller: Taller = {
+    audio,
     pieza,
     superficie,
     casa,
@@ -990,6 +998,7 @@ export function crearMaqueta(
     tender: sitio?.tender,
     mecer(dt: number) { brisa.value += dt; },
     actualizarSitio: sitio?.actualizar,
+    callar: sitio?.callar,
     puntoSitio: sitio?.puntoHablante,
   };
 }
