@@ -153,5 +153,5 @@ export function levantarTorre(t: Taller) {
   pieza(t.formas.piramide, hierro, x + 0.314, y + 12.737, z, 0.096, 0.162, 0.078, 0, 0, -PI / 2);
   const { farol, lente, girar } = optica();
   t.escena.add(farol, lente);
-  return { piedra, superficies: [basa, fuste, lente], girar };
+  return { superficies: [basa, fuste, lente], girar };
 }

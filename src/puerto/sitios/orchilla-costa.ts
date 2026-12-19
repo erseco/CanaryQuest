@@ -78,7 +78,7 @@ export function coladas(t: Taller) {
       pieza(esfera, color, x, y - 0.16, z, r, r * (0.32 + azar() * 0.55), r * 0.77, azar(), 3 * azar());
     }
   }
-  return altura;
+  return { altura, roca };
 }
 
 /** Tres líneas de cumbres a contraluz y jirones del alisio. A ambos

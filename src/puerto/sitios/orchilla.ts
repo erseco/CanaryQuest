@@ -73,7 +73,7 @@ function senal(t: Taller, x: number, y: number, z: number, texto: string, sentid
 }
 
 export function trazarOrchilla(t: Taller): Sitio {
-  const altura = coladas(t);
+  const { altura, roca } = coladas(t);
   pistas(t, altura);
   const lenguas = lenguasDeLava(t, altura);
   const pared = t.materiales.cal.clone();
@@ -85,17 +85,23 @@ export function trazarOrchilla(t: Taller): Sitio {
   const cartel = senal(t, -15.93, 5.121, -26.999, textos.cero, -1);
   const vuelta = senal(t, 31.50, 2.678, 3.426, textos.flecha, -1);
   const costa = senal(t, 22.51, 4.003, 3.468, textos.costa, 1);
+  const hitos = [
+    { nombre: textos.faro.nombre, superficies: [...torre.superficies, vuelta] },
+    { nombre: textos.casa.nombre, superficies: casa },
+    { nombre: textos.agua.nombre, superficies: agua },
+    { nombre: textos.meridiano.nombre, superficies: [...globo, cartel] },
+    { nombre: textos.colada.nombre, superficies: lenguas },
+    { nombre: textos.arucas.nombre, superficies: piedras },
+    { nombre: textos.muelle.nombre, superficies: [...muelle, costa] },
+  ];
+  // El puntero y el recorte de cámara deben usar las mismas superficies,
+  // desde la pila de sillares hasta los aros de hierro del monumento.
+  const recortables = [roca, pared];
+  for (const hito of hitos) for (const superficie of hito.superficies) {
+    if (superficie.material instanceof T.MeshStandardMaterial) recortables.push(superficie.material);
+  }
   return {
-    recortables: [pared, torre.piedra, globo.piedra],
-    hitos: [
-      { nombre: textos.faro.nombre, superficies: [...torre.superficies, vuelta] },
-      { nombre: textos.casa.nombre, superficies: casa },
-      { nombre: textos.agua.nombre, superficies: agua },
-      { nombre: textos.meridiano.nombre, superficies: [...globo.partes, cartel] },
-      { nombre: textos.colada.nombre, superficies: lenguas },
-      { nombre: textos.arucas.nombre, superficies: piedras },
-      { nombre: textos.muelle.nombre, superficies: [...muelle, costa] },
-    ],
+    recortables, hitos,
     amarres: [[1, -28, 12, 0.72], [0, 29, 22, -0.49], [2, 43.26, 13.93, 0.14]],
     enSeco: [[2, 44.33, 1.187, 1.682, -1.571]],
     actualizar(_dt, tiempo, _pos, _habla, _avisar, reducir, _fase, _viajero, _detalle, noche) {

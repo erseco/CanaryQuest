@@ -53,5 +53,5 @@ export function monumento(t: Taller) {
     t.pieza(cero, '#f4c27a', x + u * 0.248 + v * 0.25, y + 0.698, z + v * 0.248 - u * 0.25, 0.31, 0.31, 0.725, 0, giro);
     cero.dispose();
   }
-  return { piedra, partes };
+  return partes;
 }

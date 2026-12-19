@@ -223,6 +223,10 @@
   Se simularon 192 gestos con dos o tres dedos y capturas canceladas
   entre Orchilla, el hotel y La Maceta. El toque en la rampa del muelle
   de Orchilla vuelve a mover al viajero. El aro abre el relato.
+- En Orchilla se recortan también la ladera, los sillares y los demás
+  objetos de visita cuando tapan al viajero. Para repetir la comprobación,
+  cierra «Piedra de Arucas», gira siete veces a la izquierda y retrocede
+  hasta el sombrajo. El personaje debe seguir a la vista.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
