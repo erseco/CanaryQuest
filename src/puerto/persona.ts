@@ -7,7 +7,7 @@ import { tallerDePiezas } from './piezas';
 export type Apoyo = { posicion: T.Vector3; giro: T.Quaternion };
 export const SEMICADERA = 0.116;
 
-export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia' | 'vecina' | 'geologa' | 'cabrero' | 'cafetero' | 'cocinera') {
+export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia' | 'vecina' | 'geologa' | 'cabrero' | 'cafetero' | 'cocinera' | 'astronoma') {
   const { pieza, reunir, bola, cubo } = tallerDePiezas();
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 10);
   const redondo = new T.IcosahedronGeometry(0.5, 1);
@@ -21,12 +21,13 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   const viajero = !pastor && !oficio;
   const buzo = oficio === 'fotografa';
   const bordadora = oficio === 'bordadora';
+  const astronoma = oficio === 'astronoma';
   const geologa = oficio === 'geologa';
   const verano = oficio === 'veraneante';
   const cabrero = oficio === 'cabrero';
   const cafetero = oficio === 'cafetero';
   const cocina = oficio === 'cocinera';
-  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354', guia: '#ce5d29', vecina: '#47878f', geologa: '#356477', cabrero: '#4d7463', cafetero: '#f5e1c4', cocinera: '#ffcf73' }[oficio]
+  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354', guia: '#ce5d29', vecina: '#47878f', astronoma: '#24416c', geologa: '#356477', cabrero: '#4d7463', cafetero: '#f5e1c4', cocinera: '#ffcf73' }[oficio]
     : pastor ? '#c89860' : '#168897';
   const piel = '#e6a370', cuero = '#9e4c2b', hilo = '#ffae4b', pelo = cafetero ? '#726762' : cabrero ? '#6d4938' : oficio === 'vecina' ? '#aaa1a0' : bordadora ? '#575063' : verano ? '#c8b7a3' : pastor ? '#a68862' : '#4a2d23';
   const pelvis = articulacion(grupo, 0, CADERA);
@@ -103,6 +104,19 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
         pieza('#327679', l * 0.077, 0.206 - i * 0.118, 0.226, 0.074, 0.066, 0.01, undefined, 0, 0, 0.78);
     }
     pieza('#bd3750', 0, -0.106, 0.226, 0.327, 0.032, 0.013);
+  } else if (astronoma) {
+    // Anorak de cuadros acolchados, bufanda a rayas y pase de visitante.
+    for (let i = 0; i < 4; i++)
+      pieza(i%2 ? '#254a67' : '#2d5574', 0, i * .12 - .034, 0, .561, .158, .461, poste);
+    pieza('#203349', 0, .339, -.196, .61, .266, .425, redondo);
+    pieza('#91c6ce', 0, .139, .244, .024, .517, .019);
+    pieza('#cf3c45', 0, .414, 0, .597, .138, .524, poste);
+    pieza('#ffac50', 0, .402, .002, .602, .028, .528, poste);
+    pieza('#c53141', -.162, .278, .242, .139, .332, .081, cubo, .072, 0, -.302);
+    pieza('#ffb961', -.202, .164, .273, .14, .032, .029, cubo, .072, 0, -.302);
+    pieza('#f9efcb', .13, .179, .234, .15, .108, .033);
+    pieza('#28abbb', .13, .211, .256, .146, .029, .015);
+    pieza('#325a88', .101, .158, .253, .04, .037, .024);
   } else if (geologa) {
     // Chaleco de bolsillos y credencial colgada al cuello.
     for (const s of [-1, 1]) {
@@ -206,6 +220,20 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
     }
     pieza('#d2f3c9', 0, 0.344, 0.057, 0.072, 0.068, 0.077, bola);
     pieza('#22a494', 0, 0.205, -0.319, 0.219, 0.194, 0.219, redondo);
+  } else if (astronoma) {
+    const montura = new T.TorusGeometry(.081, .012, 5, 16);
+    for (const l of [-1, 1]) {
+      pieza('#462623', l*.217, .033, -.09, .189, .407, .402, redondo);
+      pieza('#613334', l*.215, .126, .12, .153, .233, .181, redondo, 0, 0, l*.577);
+      pieza('#152338', l*.106, .012, .253, 1, 1, 1, montura, 0, l*.19);
+      pieza('#f5b556', l*.278, -.083, .064, .052, .071, .052, bola);
+    }
+    pieza('#152338', 0, .023, .26, .075, .019, .026);
+    pieza('#335b80', 0, .222, -.018, .619, .374, .594, redondo);
+    pieza('#193b5c', 0, .175, -.015, .645, .113, .62, poste);
+    pieza('#51adbf', 0, .19, -.014, .65, .025, .631, poste);
+    pieza('#ffba47', 0, .416, -.027, .131, .131, .13, redondo);
+    pieza('#ffdd81', -.115, .169, .285, .077, .077, .024, cubo, 0, -.335, .786);
   } else if (geologa) {
     pieza('#5a3223', 0, 0.19, -0.04, 0.621, 0.389, 0.609, redondo);
     pieza('#6d3526', 0.142, 0.273, -0.275, 0.314, 0.307, 0.315, redondo);

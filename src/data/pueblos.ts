@@ -9,7 +9,7 @@ import { ESPOLON, GRAJA_DEL_ROQUE, MIRADORES as MIRADORES_ROQUE } from '../puert
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -140,7 +140,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'espigon-roque' | 'gran-telescopio' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'espigon-roque' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -1629,6 +1629,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     isla: 'la-palma',
     municipio: 'Garafía',
     poi: 'roque-de-los-muchachos',
+    personaje: {
+      npc: 'astronoma', nombre: SELENE.nombre, mision: 'lente-del-observatorio',
+      x: 8.06, z: -7.741, encargo: SELENE.titulo, buscar: SELENE.buscar,
+    },
     plano: {
       orillas: [],
       canales: [],
@@ -1650,6 +1654,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         ...ESPOLON,
       ],
       vallas: [
+        [7.438, -8.412, 8.65, -7.01], // Selene, junto al coche blanco
         [8.65, -9.05, 10.15, -6.35], // coches aparcados
         [10.45, -9.05, 11.95, -6.35],
         [7.85, -4.75, 9.35, -2.05],
@@ -1682,6 +1687,10 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         z: -21,
         vista: -1.57,
         texto: 'El telescopio nacional de Italia observa desde 1998. En vez de abrir una cúpula, su edificio anguloso gira entero con el telescopio.',
+      },
+      {
+        ...SELENE.maletin, x: 19.92, z: -6.234, vista: -1.213,
+        detalle: { tema: 'buscador', x: 21.925, y: -0.024, z: -5.686, segunda: -1.876 },
       },
       {
         nombre: 'Mirador de los telescopios',

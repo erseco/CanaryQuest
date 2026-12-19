@@ -1529,3 +1529,16 @@ y la [óptica de GRANTECAN](https://www.gtc.iac.es/observing/GTCoptics.php).
 Se ha interpretado el aspecto del edificio de control y se han
 simplificado las articulaciones, la apertura, el giro y la iluminación.
 La secuencia acelerada se inventó para el juego.
+
+### El buscador de Selene
+
+La astrónoma, el encargo del colegio, el maletín y el telescopio de
+viaje son ficción. Los modelos, el cielo procedural, el sonido y la
+carta son originales (GPL-3.0). La [carta de Orión de la UAI](https://www.astro4edu.org/media/diagrams/pdf/orion-constellation-map_en.pdf#page=1)
+sirvió de referencia para la orientación. Se aproximaron las posiciones
+a partir de [las coordenadas de las estrellas](https://en.wikipedia.org/wiki/List_of_stars_in_Orion)
+y la [ficha de M42](https://messier.lamost.org/seds/seds.org/messier/en/m/m042.html).
+La NASA describe [el cinturón](https://science.nasa.gov/image-article/apod-2009-february-10-orion-s-belt/)
+y [las estrellas y la nebulosa de Orión](https://science.nasa.gov/universe/stories/quick-reads/discovering-the-universe-through-the-constellation-orion/).
+Se han exagerado el brillo y el color y se ha inventado el fondo de
+estrellas débiles para facilitar la búsqueda.

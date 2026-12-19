@@ -228,6 +228,18 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'buscador') {
+    // Límite de giro hacia la cúpula del Nordic, detrás de la mesa.
+    const orientacion = T.MathUtils.clamp(Math.atan2(Math.cos(angulo), -Math.sin(angulo)), -1.168, 1.168);
+    const zoom = Math.min(.907, camara.aspect * .907) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .768, 1.237);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(x - 3.543 * Math.cos(orientacion), y + 1.768, z + 3.543 * Math.sin(orientacion));
+    camara.lookAt(x, y + .212, z);
+    return;
+  }
   if (punto.tema === 'gran-telescopio') {
     // De la base de hormigón a la ranura de observación. Tomar el
     // ángulo más corto para que al dar una vuelta no haya un salto.

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { maletin } from './buscador';
 import { grantecan } from './grantecan';
 import { grajas } from './grajas';
 import { marDeNubes } from './mar-de-nubes';
@@ -421,13 +422,15 @@ export function trazarRoque(t: Taller): Sitio {
   const nubes = marDeNubes(t, ladera);
   const camino = espigon(t, altura);
   const aves = grajas(t);
+  const equipo = maletin(t.escena);
   for (const g of [disco, octogono, tronco, media, cebolla, gajo, aro, via]) g.dispose();
   return {
     amarres: [], enSeco: [],
-    hitos: [...camino.hitos, aves.hito, gtc.hito],
+    hitos: [...camino.hitos, aves.hito, gtc.hito, equipo.hito],
     callar: aves.callar,
-    recortables: [tierra, aves.material, ...camino.recortables, ...gtc.recortables],
+    recortables: [tierra, aves.material, equipo.material, ...camino.recortables, ...gtc.recortables],
     actualizar(dt, instante, pos, _charla, _npc, reducir, _fase, _viajero, detalle, noche, segunda) {
+      equipo.actualizar(dt, detalle?.tema === 'buscador', reducir);
       gtc.actualizar(dt, noche ?? 0, reducir);
       aves.actualizar(dt, instante, pos, reducir, detalle, noche, segunda);
       nubes(instante, reducir);

@@ -37,6 +37,7 @@ import { FLETES, MANIFIESTO } from '../sistemas/Pescante';
 import { CALCO, ID_QUESO, PASOS_QUESO } from '../sistemas/Queso';
 import { PEDIDOS, RECETA } from '../sistemas/Arepas';
 import { DOMINO } from '../sistemas/Domino';
+import { ID_LENTE, LENTE } from '../sistemas/Buscador';
 import { CARGAS, turnoCarro } from '../sistemas/Reparto';
 import type { SalidaSilbo } from './vozSilbo';
 import { CLARO, ECO, ID_SILBO, MAESTRA, leccion, turnoSilbo } from '../sistemas/Silbo';
@@ -55,7 +56,7 @@ import {
   type PuntoPuerto,
 } from './paseo';
 import { siguienteMirador } from './sitios/espigon-plano';
-import { GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -105,7 +106,7 @@ export async function abrirPuerto(
   /** Mientras la misión del pastor pasa por aquí: lleva al mapa de tiles tras el rastro de las cabras. */
   seguirRastro?: () => void,
   /** Eventos de misión de los rincones: hablar con el personaje que espera en uno, o llegar a él. */
-  avisar?: (evento: 'npc-hablar' | 'llegar' | 'reparto-quesos', datos?: { npc: string } | { poi: string }) => void,
+  avisar?: (evento: 'npc-hablar' | 'llegar' | 'reparto-quesos' | 'objeto-conseguido', datos?: { npc: string } | { poi: string } | { item: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate: Panorama | false = false,
   datosPartida?: {
@@ -163,7 +164,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
@@ -312,13 +313,13 @@ export async function abrirPuerto(
   jugador.visible = !escaparate;
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
-  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
+  const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
   const pescaLista = () => pueblo === 'mogan' && datosPartida?.partida.misiones['pesca-de-mogan']?.estado === 'completada';
   let enFaena = pescaLista();
   pastor.visible = !!personaje && !enFaena;
   if (personaje) pastor.position.set(personaje.x, alturaPaseo(personaje.x, personaje.z, pueblo), personaje.z);
   if (gato) pastor.rotation.y = -1.8;
-  if (pueblo === 'betancuria') pastor.rotation.y = -0.927;
+  if (roque || pueblo === 'betancuria') pastor.rotation.y = -0.927;
   const faena = pueblo === 'mogan' && !enFaena && !escaparate ? prepararFaena(exterior, barcos[0], pastor) : undefined;
   const rebano = pueblo === 'dunas'
     ? reunirCabras(exterior, datosPartida?.partida.misiones['pastor-roque-nublo'])
@@ -573,6 +574,39 @@ export async function abrirPuerto(
   }
   iluminar(destinoLuz);
   let vistaAnterior: { angulo: number; distancia: number } | undefined;
+  const buscador = root.querySelector<HTMLButtonElement>('[data-accion="buscador"]')!;
+  const conLente = () => !!datosPartida?.partida.inventario.includes(LENTE);
+  const misionLente = () => datosPartida?.partida.misiones[ID_LENTE]?.estado;
+  function notaSelene() {
+    return misionLente() === 'completada' ? SELENE.otra : misionLente() === 'activa' ? SELENE.premio : SELENE.antes;
+  }
+  function mirarCielo() {
+    if (!datosPartida || trabajo?.open || buscador.hidden || !roque) return;
+    if (detalle?.tema !== 'buscador') {
+      cerrarDialogo();
+      accion.focus({ preventScroll: true });
+      visitar(lugares.findIndex(l => l.nombre === SELENE.maletin.nombre));
+      return;
+    }
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    giroRincon = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    buscador.focus({ preventScroll: true });
+    iniciar(() => import('./buscador/juego'), ({ abrirBuscador }) => abrirBuscador(root, partida.buscador, conLente(), s => {
+      if (conLente()) return;
+      if (s) partida.buscador = s;
+      else {
+        delete partida.buscador;
+        avisar?.('objeto-conseguido', { item: LENTE });
+        dialogo = [notaSelene()];
+      }
+      guardar();
+      refrescar();
+    }, sonido, salidaSilbo));
+  }
   const andarEspigon = root.querySelector<HTMLButtonElement>('[data-accion="espigon"]')!;
   const verGraja = root.querySelector<HTMLButtonElement>('[data-accion="graja"]')!;
   function irALaGraja() {
@@ -586,7 +620,8 @@ export async function abrirPuerto(
   function irPorElLomo() {
     if (!roque || andarEspigon.hidden || trabajo?.open) return;
     const nombre = siguienteMirador(quienHabla);
-    const i = lugares.findIndex(l => l.nombre === nombre);
+    const i = detalle?.tema === 'buscador' && misionLente() !== 'activa'
+      ? indicePersona : lugares.findIndex(l => l.nombre === nombre);
     if (i < 0) return;
     cerrarDialogo();
     accion.focus({ preventScroll: true });
@@ -1430,6 +1465,7 @@ export async function abrirPuerto(
     juntoAPilas = r.colada;
     quienHabla = r.nombre;
     dialogo = r.detalle?.tema === 'carro' ? [verCarro()] : r.reverso ? [r.texto, r.reverso] : [r.texto];
+    if (r.detalle?.tema === 'buscador' && conLente()) dialogo = [notaSelene()];
     finDialogo = luego;
     if (r.llegar) window.game.events.emit('llegar', { poi: r.llegar });
     if (r.detalle?.tema === 'santa-maria' && turnoCajas() === 'recuperar') dialogo.splice(1, 0, REPARTO.jiron);
@@ -1530,6 +1566,7 @@ export async function abrirPuerto(
   const relieves = [...aRincon.keys()];
   const casetas = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === PINAR.libros.nombre);
   const retalRosa = relieves.find(o => o.userData.retal);
+  const piezasMaletin = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === SELENE.maletin.nombre);
   const piezasCarro = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === BETANCURIA.carro.nombre);
   const sillares = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === TORREROS.arucas.nombre);
   const lenteFaro = relieves.find(o => o.userData.linterna);
@@ -1628,10 +1665,17 @@ export async function abrirPuerto(
     construir.hidden = !enGeologia() || !!dialogo.length;
     const alFinal = quienHabla === ESPIGON.paradas.at(-1)?.nombre;
     const conGraja = detalle?.tema === 'graja';
+    const conMaletin = detalle?.tema === 'buscador';
+    const irASelene = conMaletin && conLente() && misionLente() !== 'completada';
+    const irAlMaletin = roque && !dialogo.length && !conLente() && misionLente() === 'activa';
+    buscador.hidden = !datosPartida || (!irAlMaletin && !conMaletin);
+    if (!buscador.hidden) buscador.textContent = irAlMaletin ? SELENE.seguir : conLente() ? SELENE.repetir
+      : datosPartida?.partida.buscador ? SELENE.retomar : SELENE.mirar;
     verGraja.hidden = !roque || !dialogo.length || !alFinal;
-    andarEspigon.hidden = !roque || !dialogo.length || (!conGraja && quienHabla !== ESPIGON.cumbre && detalle?.tema !== 'espigon-roque');
+    andarEspigon.hidden = !roque || !dialogo.length || (!irASelene && !conGraja && quienHabla !== ESPIGON.cumbre && detalle?.tema !== 'espigon-roque');
     if (!andarEspigon.hidden) {
-      andarEspigon.textContent = quienHabla === ESPIGON.cumbre ? ESPIGON.empezar
+      andarEspigon.textContent = irASelene ? misionLente() === 'activa' ? SELENE.volver : SELENE.contar
+        : quienHabla === ESPIGON.cumbre ? ESPIGON.empezar
         : alFinal || conGraja ? ESPIGON.volver : ESPIGON.siguiente;
     }
     if (enGeologia()) {
@@ -1793,7 +1837,7 @@ export async function abrirPuerto(
     }
     if (dialogo.length) {
       dialogo.shift();
-      if (detalle && dialogo[0] !== REPARTO.jiron) {
+      if (detalle && dialogo[0] !== REPARTO.jiron && (detalle.tema !== 'gran-telescopio' || dialogo.length === 1)) {
         if (detalle.tema === 'linterna' || detalle.tema === 'gran-telescopio') {
           luzAntesDeLaVisita = destinoLuz;
           iluminar(1);
@@ -1846,6 +1890,9 @@ export async function abrirPuerto(
           break;
         case 'libro':
           leerLibro();
+          break;
+        case 'buscador':
+          mirarCielo();
           break;
         case 'reparto':
           jugarReparto();
@@ -2007,6 +2054,7 @@ export async function abrirPuerto(
     );
     if (dialogo.length) {
       if (!leer.hidden && ray.intersectObjects(casetas, false).length) return { gesto: 'usar', hacer: leerLibro };
+      if (!buscador.hidden && ray.intersectObjects(piezasMaletin, false).length) return { gesto: 'usar', hacer: mirarCielo };
       if (!repartir.hidden && (detalle?.tema === 'santa-maria'
         ? retalRosa && ray.intersectObject(retalRosa, false).length
         : ray.intersectObjects(piezasCarro, false).length)) return { gesto: 'usar', hacer: jugarReparto };
@@ -2177,6 +2225,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyJ' && !recoger.hidden && (enBar() || enChachi())) {
         e.preventDefault();
         recogerObjeto();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyJ' && !buscador.hidden) {
+        e.preventDefault();
+        mirarCielo();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !repartir.hidden) {
@@ -2423,7 +2476,7 @@ export async function abrirPuerto(
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
-    if (pueblo === 'betancuria' && pastor.visible) {
+    if ((roque || pueblo === 'betancuria') && pastor.visible) {
       const mira = Math.atan2(pos.x - pastor.position.x, pos.z - pastor.position.z);
       const giro = pos.distanceTo(pastor.position) < 3.674 ? T.MathUtils.clamp(mira, -1.631, 0.182) : -1.103;
       pastor.rotation.y = reducir ? -0.927 : T.MathUtils.damp(pastor.rotation.y, giro, 3.817, dt);
@@ -2536,6 +2589,12 @@ export async function abrirPuerto(
   animacion = requestAnimationFrame(frame);
   return {
     mostrar(lineas: string[], alTerminar?: () => void, npc?: string) {
+      // La recompensa llega dentro de contar(). Conservar el rincón y
+      // pasar primero la nota del cole, antes de abrir la cúpula.
+      if (roque && dialogo.length && lineas === DIALOGOS['lente-del-observatorio-fin']) {
+        dialogo.unshift(...lineas);
+        return;
+      }
       ruta = [];
       alLlegar = undefined;
       limpiarInterlocutor();

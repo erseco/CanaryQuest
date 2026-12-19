@@ -4,6 +4,24 @@
  * de la Academia Canaria de la Lengua); nada de muletillas inventadas ni tópicos.
  */
 export const DIALOGOS: Record<string, string[]> = {
+  'astronoma-encargo': [
+    'Soy Selene. En el cole de Garafía hicimos un telescopio. Con él vimos la Luna, pero cuando buscamos la nebulosa de Orión nos perdimos.',
+    'Un buscador es un anteojo pequeño que te ayuda a apuntar el grande. Dejé dos lentes en el maletín azul, junto al Mirador de los telescopios.',
+    'Prueba la que lleva un aro de latón. Si ves la nube de la espada de Orión, tráela a la cumbre. ¡Mañana lo intentamos otra vez en el cole!',
+  ],
+  'lente-del-observatorio-en-curso': [
+    'Baja al Mirador de los telescopios y abre el maletín azul. Mira por el buscador y sigue las tres estrellas en fila.',
+  ],
+  'astronoma-con-lente': [
+    '¡Has visto la nebulosa! Con esa lente podremos apuntar el telescopio del cole. Llévala a la cumbre o a la explanada del Gran Telescopio Canarias.',
+  ],
+  'lente-del-observatorio-fin': [
+    'En la caja del telescopio del cole hay una nota. «Guárdate la lente para la próxima salida. Mira debajo del paño».',
+    '¡El símbolo de La Palma! Tiene grabados tres puntitos en fila, como el cinturón de Orión.',
+  ],
+  'lente-del-observatorio-completada': [
+    'Anoche todos quisieron mirar por el buscador. Hasta la directora se quedó con la nariz helada. ¡Vuelve a probarlo cuando quieras!',
+  ],
   'pastor-encargo': [
     'Al volver del mirador me faltan tres cabras. ¿Me ayudas a reunirlas?',
     'Busca «Rastro de las cabras». Verás las pezuñas marcadas en la arena. Si un cangrejo corta el paso, deja sitio para que se aparte.',
@@ -414,6 +432,14 @@ export const BIZCOCHO = {
 };
 
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'lente-del-observatorio': {
+    pasos: [
+      'Habla con Selene en el aparcamiento del Roque de los Muchachos.',
+      'Abre «El buscador de Selene» junto al Mirador de los telescopios y busca Orión.',
+      'Lleva la lente a la cumbre del Roque o al Gran Telescopio Canarias.',
+    ],
+    completada: 'El buscador ya funciona. Acércate a la cumbre para recorrer el sendero del Espigón.',
+  },
   'bizcocho': {
     pasos: ['', BIZCOCHO.rastro[0]],
     completada: BIZCOCHO.juntos,
@@ -719,6 +745,7 @@ export const CUADERNO = {
   guardado: 'Guardado en el inventario',
   ver: 'Examinar',
   recuerdos: {
+    lente: 'Alnitak, Alnilam y Mintaka forman el cinturón de Orión. Al sur de esas tres estrellas, en la espada, viste la nebulosa. Puedes volver a observarla en el maletín azul de Selene en el Roque de los Muchachos.',
     'campana-del-correillo': 'Recuerdo de la maqueta de La Punta. El puente enviaba una orden por el telégrafo. Desde máquinas, otra aguja confirmaba que la habían recibido.',
     'postal-de-puntagrande': 'La postal del hotel de Las Puntas tiene los sellos de Arturo, la brújula y el telégrafo. En la colección naval puedes volver a mirar las tres piezas.',
     'camion-de-lata': 'Celia aprovechó una lata de sardinas para construirlo. Por San Juan, en El Tamaduste, el ruido de la bocina lo hacían los propios niños. Vuelve a su casa para jugar.',
@@ -772,7 +799,7 @@ export const CUADERNO = {
     'ficha-de-cira': 'Ficha de la balanza de Cira',
     'calco-de-pinta': 'Calco de la pinta de Rosa',
     espada: 'Espada',
-    lente: 'Lente',
+    lente: 'Lente del buscador',
     'agua-jameos': 'Agua de los Jameos',
     'fragmento-petroglifo': 'Fragmento de petroglifo',
   } as Record<string, string>,
@@ -2048,4 +2075,46 @@ export const GRANTECAN = {
   nombre: 'Gran Telescopio Canarias',
   texto: 'Treinta y seis espejos hexagonales forman un solo espejo de 10,4 metros. Avanza para ver la cúpula del GTC de noche.',
   reverso: 'Las dos compuertas ruedan por los arcos. Las ventanas dejan entrar aire de fuera. Con menos diferencia de temperatura, la imagen de la estrella tiembla menos.',
+};
+
+export const SELENE = {
+  nombre: 'Selene, la astrónoma',
+  titulo: 'La lente del observatorio',
+  buscar: 'Habla con Selene en el aparcamiento. Desde la cumbre también puedes caminar hasta el Espigón.',
+  maletin: {
+    nombre: 'El buscador de Selene',
+    texto: 'Un maletín azul y una carta de Orión. Alguien ha dejado dos lentes. La del aro de latón ya está montada en el buscador del telescopio del cole.',
+    reverso: 'Mira por el buscador para probar la lente. La carta tiene el norte arriba y el este a la izquierda.',
+  },
+  premio: 'La lente ya está en tu mochila. Llévala a la cumbre del Roque de los Muchachos o a la explanada del Gran Telescopio Canarias.',
+  antes: 'La lente ya está en tu mochila. Pregúntale a Selene en el aparcamiento para qué sirve.',
+  otra: '¿Recuerdas el camino de las tres estrellas a la nebulosa? Prueba otra vez con la lente del aro de latón.',
+  volver: 'T · Cumbre', contar: 'T · Selene', seguir: 'J · Ir al maletín',
+  mirar: 'J · Mirar', retomar: 'J · Continuar', repetir: 'J · Repetir',
+};
+export const ORIENTAR = {
+  titulo: 'El buscador de Selene',
+  pasos: ['Enfoca la lente', '1 / 4 · Alnilam', '2 / 4 · Betelgeuse', '3 / 4 · Rigel', '4 / 4 · Nebulosa de Orión', '¡Orión en tu cuaderno!'],
+  pistas: [
+    'Arrastra a la derecha o pulsa → hasta que veas puntos de luz. Confirma con E.',
+    'Toca la estrella central de las tres en fila. También puedes arrastrar el cielo o apuntar con las flechas.',
+    'Busca el hombro anaranjado, arriba a la izquierda del cinturón. La punta dorada te guía.',
+    'Sigue la diagonal hasta el pie de luz azul, abajo a la derecha. Si se pierde, sigue la punta dorada.',
+    'Vuelve hacia el cinturón. Hay una nube bajo las tres estrellas, en la espada de Orión.',
+  ],
+  logros: [
+    '¡Nítido! Fija el foco para mover el buscador.',
+    '¡Alnilam! A sus lados están Alnitak y Mintaka. Anota la del centro.',
+    '¡Betelgeuse! Esta supergigante roja es más fría en la superficie que las estrellas azules.',
+    '¡Rigel! Es una supergigante azul. En la carta está al otro extremo de Orión.',
+    '¡La nebulosa de Orión! En esta nube de gas y polvo nacen estrellas.',
+  ],
+  giro: (n:number)=>`Gira ${Math.abs(n)} ${Math.abs(n)===1?'muesca':'muescas'} hacia la ${n<0?'derecha':'izquierda'}. H ajusta el foco.`,
+  pasosGuia: (x:number,y:number)=>`Apunta ${[y>.32?'arriba':y<-.32?'abajo':'',x>.32?'a la derecha':x<-.32?'a la izquierda':''].filter(Boolean).join(' y ')}. H centra el buscador.`,
+  fin: 'Has localizado la nebulosa y tres estrellas. La lente del buscador va a tu mochila.',
+  repetido: 'Desde el cinturón hasta la nebulosa. ¿La encontrarás otra vez sin la guía?',
+  ayuda: 'H · Ayuda', fijar: 'E · Fijar foco', anotar: 'E · Anotar', deNuevo: 'E · Repetir', salir: 'Salir',
+  menos: 'Girar una muesca a la izquierda', mas: 'Girar una muesca a la derecha',
+  control: 'Arrastra el cielo o usa las flechas. También puedes tocar una estrella en el ocular o en la carta.',
+  enfoque: 'Arrastra en horizontal o usa ← →. H ajusta el foco.',
 };

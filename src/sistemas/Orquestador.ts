@@ -166,6 +166,10 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     }
     if (!qm.estaActiva(id)) qm.activar(id);
     const paso = qm.pasoActual(id);
+    if (npc === 'astronoma' && paso?.tipo === 'llegar') {
+      game.events.emit('dialogo', { clave: 'astronoma-con-lente', ...interlocutor });
+      return;
+    }
     if (paso?.tipo !== 'hablar' || paso.npc !== npc) {
       game.events.emit('dialogo', { clave: `${id}-en-curso`, ...interlocutor });
       return;
@@ -180,7 +184,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
     if (completada && id === 'bizcocho') delete partida().refugio;
     if (completada) darRecompensa(mision.recompensa);
     game.events.emit('dialogo', {
-      clave: paso.dialogo,
+      clave: npc === 'astronoma' && qm.pasoActual(id)?.tipo === 'llegar' ? 'astronoma-con-lente' : paso.dialogo,
       ...interlocutor,
       alTerminar: () => {
         game.events.emit('mision-cambiada');

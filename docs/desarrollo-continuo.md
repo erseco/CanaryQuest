@@ -324,6 +324,16 @@
   otra. Puedes invertir la maniobra en cualquier momento con el botón
   de luz. Con movimiento reducido se omite la animación.
 
+- **El buscador de Selene**. Habla con la astrónoma junto al coche
+  blanco del aparcamiento. Con J caminas hasta el maletín azul y con
+  otra pulsación miras por el buscador. También puedes tocar la caja.
+  Enfoca, sigue el cinturón de Orión y busca el hombro, el pie y la
+  nebulosa. Puedes arrastrar, tocar la carta si está a la vista o usar
+  las flechas. H ayuda a centrar y E anota. Al salir se conserva la
+  observación. T vuelve a la cumbre o busca a Selene si todavía no has
+  hablado con ella. El símbolo se recibe una vez en la cumbre o en la
+  explanada del Gran Telescopio Canarias.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

@@ -27,6 +27,21 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('solo conserva observaciones válidas mientras no se tenga la lente', () => {
+    const p = SaveManager.nueva();
+    p.buscador = { paso: 2, foco: 0, x: -3.64, y: 8.53 };
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.buscador).toEqual(p.buscador);
+    p.buscador.y = -31;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.buscador).toBeUndefined();
+    p.buscador.y = 3;
+    p.inventario.push('lente');
+    SaveManager.guardar(p);
+    const cargada = SaveManager.cargar();
+    expect(cargada?.buscador).toBeUndefined();
+    expect(cargada?.inventario).toEqual(['lente']);
+  });
   it('mantiene una copia independiente al agotarse el espacio y reintenta la última escritura', () => {
     const p = SaveManager.nueva();
     SaveManager.guardar(p);
