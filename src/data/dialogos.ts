@@ -2221,3 +2221,54 @@ export const CERNICALO = {
   pose: 'T · Otra postura',
   descanso: 'Ha vuelto al posadero. Mira cómo se recogen las alas y la cola antes del próximo vuelo.',
 };
+
+export const SEBO = {
+  nombre: 'Caleta de Sebo',
+  bienvenida:
+    'Sigue los peces de cerámica desde la lonja hasta el agua. También puedes tocar un pez o elegir un rincón en Lugares.',
+  lonja: 'LONJA',
+  cofradia: 'COFRADÍA',
+  titulo: 'LA GRACIOSA',
+  rio: 'EL RÍO',
+  empezar: 'T · Pasear',
+  seguir: 'T · Siguiente',
+  cerrar: 'T · A la lonja',
+  paradas: [
+    {
+      nombre: 'La lonja del puerto',
+      texto:
+        '¡Cuidado con esa caja, que aún gotea! Las nasas ya están en el muelle. En la lonja se pesa el pescado antes de venderlo.',
+      reverso:
+        'Desde aquí se distinguen los dos cascos del catamarán de Órzola. La gente que acaba de bajar deja un reguero de pisadas en la arena.',
+    },
+    {
+      nombre: 'El Río y el Risco de Famara',
+      texto:
+        'Desde la punta verde se ve otro pedazo de tierra. Es Lanzarote. Aquí llaman El Río al brazo de mar que separa las dos islas.',
+      reverso:
+        'Al pie del Risco desembarcaban las gracioseras. Subían la cuesta con el pescado sobre la cabeza para venderlo o cambiarlo por comida.',
+    },
+    {
+      nombre: 'La plaza del Carmen',
+      texto: 'En medio de las azoteas planas asoma el tejado de la iglesia. ¿Has visto dónde pusieron la campana?',
+      reverso: 'La torre está a un lado de la fachada. En julio, las barcas acompañan por mar a la Virgen del Carmen.',
+    },
+    {
+      nombre: 'Calle de jable',
+      texto: 'El viento borra las huellas de las ruedas. Al mirar la calle de cerca se ven puntitos blancos en la arena.',
+      reverso:
+        'Son trocitos de conchas y de otros restos marinos. En estas islas se llama jable a esta arena que el viento empuja tierra adentro.',
+    },
+    {
+      nombre: 'La Laja',
+      texto: 'Dos barquillas descansan en la arena, con los remos a bordo. Los diques del puerto protegen esta playa del oleaje.',
+      reverso:
+        'El remo tiene una lazada de cabo. Es el estrobo. Al engancharlo en el tolete de la borda, el remo puede girar sin escaparse.',
+    },
+    {
+      nombre: 'El pantalán',
+      texto: 'Suena la madera bajo los pies. Desde el final del pantalán se oye el golpeteo de los cabos contra los mástiles.',
+      reverso: 'Una gaviota se posa en el poste. Cuando te acercas, despega y da una vuelta por la dársena antes de regresar.',
+    },
+  ],
+};

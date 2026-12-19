@@ -369,6 +369,15 @@
   Con movimiento reducido, T cambia de postura. Se puede salir con E o
   con el botón de cerrar en cualquier momento de la pasada.
 
+- **Caleta de Sebo**. Embarca en Órzola o entra por el puerto de
+  La Graciosa en su mapa. Toca un azulejo con un pez o elige la lonja
+  en Rincones. E cambia la vista y T camina hasta la siguiente parada.
+  La vuelta pasa por la punta verde frente al Risco de Famara, la
+  iglesia del Carmen, una calle de jable, las barquillas de La Laja
+  y el pantalán de madera. Puedes interrumpirla y moverte a tu aire.
+  Para volver a Órzola elige «Embarcar hacia Lanzarote» o toca el
+  catamarán. Cancelar en el mapa de viaje te deja junto al barco.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón

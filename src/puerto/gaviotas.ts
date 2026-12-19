@@ -178,6 +178,18 @@ export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: numbe
       [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
     anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
       [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else if (pueblo === 'caleta-de-sebo') {
+    // De los norayes al abrigo del muelle. Las dos aproximaciones
+    // se mantienen al norte de la arboladura de los veleros.
+    const poste: Punto = [-5.719, .374, 12.284], noray: Punto = [3.942, .364, 2.543];
+    anadir([poste, [-5.291, 1.736, 11.467], [-3.675, 3.125, 9.345], [-4.668, 3.957, 5.268],
+      [-9.843, 2.564, 5.711], [-14.14, 1.288, 6.176], [-16.21, 2.712, 9.267],
+      [-11.517, 3.62, 11.393], [-7.982, 2.704, 12.263], [-6.43, 1.432, 12.241], poste], true, 4.322, 6.91, 1.928);
+    anadir([noray, [3.281, 1.677, 3.132], [1.777, 3.257, 5.379], [-1.813, 3.876, 8.052],
+      [-1.121, 3.152, 12.767], [3.62, 1.81, 13.492], [5.461, 3.716, 10.245],
+      [5.113, 3.381, 5.89], [4.464, 1.435, 3.696], noray], true, 4.051, 11.284);
+    anadir([[3.09, .604, 34.19], [-4.682, 3.529, 36.818], [-5.02, 6.643, 27.477],
+      [6.11, 5.43, 21.731], [14.01, 4.311, 27.51], [13.061, 1.578, 31.628]], false, 5.157, 2.49);
   } else if (pueblo === 'el-tamaduste') {
     // De la cuerda del trampolín a las gradas. Enfrente, otro vuelo
     // se inicia en el murete bajo las farolas del mirador.

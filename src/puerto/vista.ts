@@ -55,13 +55,14 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
+import { siguientePez } from './sitios/sebo-plano';
 import { proximoJulan } from './sitios/julan-plano';
 import { siguienteMirador } from './sitios/espigon-plano';
 import {
   ID_JULAN, DIBUJO, DIBUJOS, LAGARTO_JULAN, empezarTizon, recuperarTrazado,
   completadoTizon, paginaPendiente, origenDibujo,
 } from '../sistemas/Tizon';
-import { CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -129,9 +130,10 @@ export async function abrirPuerto(
   const litoral = pueblo === 'frontera';
   const guinea = pueblo === 'guinea';
   const villa = pueblo === 'valverde', pinar = pueblo === 'el-pinar';
+  const sebo = pueblo === 'caleta-de-sebo';
   const julan = pueblo === 'el-julan';
   const medianias = villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  const apertura = plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  const apertura = sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -143,6 +145,7 @@ export async function abrirPuerto(
     : orchilla ? async () => (await import('./sitios/orchilla-costa')).horizonteOrchilla()
     : pueblo === 'betancuria' ? async () => (await import('./sitios/cielo-betancuria')).cieloBetancuria()
     : roque ? async () => (await import('./sitios/cielo-roque')).cieloRoque()
+    : sebo ? async () => (await import('./sebo/risco')).panoramaChinijo()
     : julan ? async () => (await import('./sitios/julan-horizonte')).horizonteJulan()
     : pinar ? async () => (await import('./sitios/pinar-horizonte')).horizontePinar()
     : villa ? async () => (await import('./sitios/villa-horizonte')).horizonteVilla()
@@ -230,15 +233,15 @@ export async function abrirPuerto(
   const giroPintura = -0.82,
     haciaMar = plano.marAbierto ?? 0,
     // Medio arco de mar abierto, en radianes.
-    medioMar = plano.sinMar && !guinea ? 0 : SEMIARCO_MAR,
+    medioMar = sebo || (plano.sinMar && !guinea) ? 0 : SEMIARCO_MAR,
     arcoTierra = Math.PI * 2 - medioMar * 2;
   const horizonte = new T.Mesh(
     new T.CylinderGeometry(50, 50, 44, 96, 1, true, haciaMar + medioMar - giroPintura, arcoTierra),
     paisaje,
   );
   if (!pintar) recursos.horizonte.repeat.x = (4 * arcoTierra) / (Math.PI * 2);
-  horizonte.scale.setScalar(guinea ? 2.45 : medianias ? 2.17 : grande ? 1.6 : 1);
-  horizonte.position.y = guinea ? 31.317 : medianias ? 23.9 : (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
+  horizonte.scale.setScalar(sebo ? 1.95 : guinea ? 2.45 : medianias ? 2.17 : grande ? 1.6 : 1);
+  horizonte.position.y = sebo ? 17.55 : guinea ? 31.317 : medianias ? 23.9 : (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
   horizonte.rotation.y = giroPintura;
   if (medianias) {
     // Desde el pretil se mira hacia abajo. Extender el último color bajo
@@ -255,7 +258,7 @@ export async function abrirPuerto(
     horizonte.scale.set(2.58, 3.64, 2.58);
   }
   // En El Golfo se camina más allá del radio del cielo en los dos sentidos.
-  const fondo = litoral || orchilla || guinea || medianias || roque ? new T.Group() : exterior;
+  const fondo = sebo || litoral || orchilla || guinea || medianias || roque ? new T.Group() : exterior;
   if (fondo !== exterior) exterior.add(fondo);
   fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
@@ -298,7 +301,8 @@ export async function abrirPuerto(
   }
   const luces = (plano.sinFaroles ? [] : [-8.5, -3, pueblo === 'mogan' ? 2.03 : 3, 8.5]).map((x) => {
     const luz = new T.PointLight(0xffab52, 0, 6, 1.7);
-    luz.position.set(x, 1.96, 3.35);
+    if (sebo) luz.position.set(x === 8.5 ? 13.42 : x, 2.111, x === 8.5 ? 7.964 : -.386);
+    else luz.position.set(x, 1.96, 3.35);
     escena.add(luz);
     return luz;
   });
@@ -481,8 +485,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -725,10 +729,10 @@ export async function abrirPuerto(
     refrescar();
     if (!paso) siguiente.focus({ preventScroll: true });
   }
-  const andarJulan = root.querySelector<HTMLButtonElement>('[data-accion="julan"]')!;
-  function seguirElJulan() {
-    if (!julan || andarJulan.hidden || trabajo?.open) return;
-    const siguiente = proximoJulan(quienHabla);
+  const andarHastaParada = root.querySelector<HTMLButtonElement>('[data-accion="julan"]')!;
+  function seguirRecorrido() {
+    if ((!julan && !sebo) || andarHastaParada.hidden || trabajo?.open) return;
+    const siguiente = sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
     cerrarDialogo();
     if (dialogo.length) return; // Al entregar el cuaderno queda por leer la despedida.
     accion.focus({ preventScroll: true });
@@ -1795,11 +1799,11 @@ export async function abrirPuerto(
     recoger.hidden = !conMesa() || !!dialogo.length;
     recoger.setAttribute('aria-disabled', String(enGeologia() && pesando));
     construir.hidden = !enGeologia() || !!dialogo.length;
-    andarJulan.hidden = detalle?.tema !== 'julan' || !dialogo.length;
-    verCentro.hidden = andarJulan.hidden || quienHabla !== JULAN.paradas[1].nombre;
+    andarHastaParada.hidden = (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
+    verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
     const observando = detalle?.vuelo;
     const quieta = movimientoReducido.matches;
-    const alAtril = !andarJulan.hidden && quienHabla === JULAN.paradas.at(-1)?.nombre;
+    const alAtril = !andarHastaParada.hidden && quienHabla === JULAN.paradas.at(-1)?.nombre;
     pausaAve.hidden = !observando || dialogo.length !== 1;
     verCernicalo.hidden = !alAtril && (pausaAve.hidden || quieta);
     if (!verCernicalo.hidden) verCernicalo.textContent = alAtril ? CERNICALO.ir : observando?.lento ? CERNICALO.normal : CERNICALO.camara;
@@ -1826,8 +1830,11 @@ export async function abrirPuerto(
       escalera.textContent = museo.piso() ? JULAN.subir : JULAN.bajar;
       recoger.textContent = expositor.abrir;
     }
-    if (!andarJulan.hidden) andarJulan.textContent = quienHabla === JULAN.paradas[0].nombre ? JULAN.empezar
-      : quienHabla === JULAN.paradas.at(-1)?.nombre ? JULAN.volver : JULAN.seguir;
+    if (!andarHastaParada.hidden) {
+      const paseo = sebo ? SEBO : JULAN;
+      andarHastaParada.textContent = quienHabla === paseo.paradas[0].nombre ? paseo.empezar
+        : quienHabla === paseo.paradas.at(-1)?.nombre ? sebo ? SEBO.cerrar : JULAN.volver : paseo.seguir;
+    }
     const alFinal = quienHabla === ESPIGON.paradas.at(-1)?.nombre;
     const conGraja = detalle?.tema === 'graja';
     const conMaletin = detalle?.tema === 'buscador';
@@ -1919,6 +1926,7 @@ export async function abrirPuerto(
           : enBosque ? objetivo() || SILBO.buscar : enValle ? objetivo() || QUESERIA.buscar : rastroActivo && objetivo()
             ? objetivo()
             : julan ? listoJulan ? TIZON.entrega : dibujando ? TIZON.encargo : JULAN.bienvenida
+            : sebo ? SEBO.bienvenida
             : guinea ? GUINEA.bienvenida
             : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
               : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
@@ -2072,7 +2080,7 @@ export async function abrirPuerto(
           if (enVitrina) verMuestra(boton === 'anterior' ? -1 : 1);
           break;
         case 'julan':
-          seguirElJulan();
+          seguirRecorrido();
           break;
         case 'espigon':
           irPorElLomo();
@@ -2317,7 +2325,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
+      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(indiceBarco >= 0 && barcos[0]?.visible ? [barcos[0]] : []),
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
@@ -2430,9 +2438,9 @@ export async function abrirPuerto(
         cambiarPlanta();
         return;
       }
-      if (!e.repeat && e.code === 'KeyT' && !andarJulan.hidden) {
+      if (!e.repeat && e.code === 'KeyT' && !andarHastaParada.hidden) {
         e.preventDefault();
-        seguirElJulan();
+        seguirRecorrido();
         return;
       }
       if (!e.repeat && e.code === 'KeyT' && !andarEspigon.hidden) {
@@ -2569,7 +2577,7 @@ export async function abrirPuerto(
     // Conserva los dos lados de la habitación en vertical sin alejarla hasta la bruma.
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
-      : plano.sitio === 'tamaduste' || orchilla || pinar || julan || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
+      : plano.sitio === 'tamaduste' || orchilla || pinar || julan || sebo || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
   function tamano() {
@@ -2799,7 +2807,7 @@ export async function abrirPuerto(
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
     }
     if (roque) fondo.position.copy(camara.position);
-    if (guinea || medianias) {
+    if (guinea || medianias || sebo) {
       // El cielo se proyecta detrás del risco incluso al levantar la mirada.
       fondo.position.set(camara.position.x, 0, camara.position.z);
     }

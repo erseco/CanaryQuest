@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { SEBO } from '../../data/dialogos';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /** Cuña con la roda inclinada: proa de un casco que mira a +z. */
@@ -65,6 +66,7 @@ const LETRAS: Record<string, [number, number, number, number][]> = {
     [0, 0.5, 0.8, 0.5],
   ],
   I: [[0.5, 0, 0.5, 1]],
+  Í: [[0.5, 0, 0.5, 1], [0.41, 1.18, 0.84, 1.53]],
   L: [
     [0, 1, 0, 0],
     [0, 0, 1, 0],
@@ -112,12 +114,13 @@ const LETRAS: Record<string, [number, number, number, number][]> = {
 };
 
 /** Navieras con ferry propio en los puertos 3D. */
-export type Naviera = 'balearia' | 'fred-olsen';
+export type Naviera = 'balearia' | 'fred-olsen' | 'romero';
 
 /**
  * Ferry amarrado en un puerto 3D, con la librea de su naviera. Va en un grupo propio porque cabecea;
- * se monta a lo largo de +z, de popa (z = −8) a proa (z = 8), y la vista lo gira hacia `rumbo`.
+ * se monta a lo largo de +z, de popa a proa, y la vista lo gira hacia `rumbo`.
  *
+ * - `romero`: catamarán de pasaje de El Río, a escala del muelle de La Graciosa.
  * - `balearia`: el ro-ro Volcán de Tindaya que cruza de Playa Blanca a Corralejo, heredado de Naviera
  *   Armas, con la imagen de Baleària que ya lleva el Volcán de Tinamar: casco blanco, filetes y
  *   chimeneas verde azulado, el rótulo BALEÀRIA a toda la banda y la obra viva roja.
@@ -296,7 +299,58 @@ export function ferry(x: number, z: number, rumbo: number, naviera: Naviera): T.
     }
   }
 
-  if (naviera === 'fred-olsen') fredOlsen();
+  /** Dos cascos estrechos dejan ver el agua bajo el salón. En la
+   * cubierta de arriba, dos bandas de asientos al aire libre. */
+  function catamaran() {
+    const blanco = '#fffefa',
+      azul = '#125896',
+      cristal = '#174763',
+      franja = '#1da5c2';
+    for (const lado of [-1, 1]) {
+      const x = 1.187 * lado;
+      parte(caja, blanco, x, 0.346, -0.946, 0.836, 1.012, 8.19);
+      parte(cuna, blanco, x, 0.346, 3.142, 0.418, 0.506, 2.163);
+      parte(caja, azul, x, 0.281, -0.945, 0.858, 0.24, 8.211);
+      parte(cuna, azul, x, 0.283, 3.135, 0.43, 0.122, 1.755);
+      for (let i = 0; i < 7; i++) parte(caja, cristal, lado * 1.61, 0.597, -3.237 + i * 0.749, 0.022, 0.178, 0.486);
+      for (let i = 0; i < 8; i++) {
+        const pos = -3.633 + i * 0.923;
+        parte(caja, cristal, lado * 1.526, 1.487, pos, 0.026, 0.479, 0.852);
+        parte(caja, '#378698', lado * 1.543, 1.351, pos, 0.017, 0.14, 0.806);
+      }
+      parte(caja, franja, lado * 1.59, 1.044, -0.68, 0.067, 0.092, 8.65);
+      parte(caja, azul, lado * 1.619, 1.88, -0.596, 0.044, 0.122, 8.116);
+      // El pasamanos de popa se corta a la altura de la escala.
+      for (let i = 0; i < 9; i++) parte(poste, blanco, lado * 1.502, 2.266, -4.426 + i * 0.71, 0.05, 0.562, 0.05);
+      for (const y of [2.251, 2.532]) parte(caja, blanco, lado * 1.505, y, -1.636, 0.055, 0.061, 5.722);
+      for (let i = 0; i < 5; i++) {
+        const z = 0.593 - i * 0.93;
+        parte(caja, azul, lado * 0.806, 2.161, z, 0.971, 0.211, 0.423);
+        parte(caja, franja, lado * 0.806, 2.345, z - 0.236, 0.973, 0.401, 0.08, -0.189);
+      }
+      for (const z of [-4.103, 2.803]) {
+        parte(poste, '#233240', lado * 1.68, 0.935, z, 0.206, 0.771, 0.204);
+        parte(poste, '#809297', lado * 1.68, 0.763, z, 0.215, 0.069, 0.212);
+      }
+      parte(caja, cristal, lado * 1.342, 2.767, 2.287, 0.031, 0.5, 1.851);
+      parte(esfera, lado > 0 ? '#3db06f' : '#f64a25', lado * 1.32, 3.23, 2.852, 0.117, 0.092, 0.114);
+    }
+    parte(caja, blanco, 0, 0.899, -0.581, 3.219, 0.492, 9.034);
+    parte(cuna, blanco, 0, 0.938, 3.914, 1.604, 0.205, 1.281);
+    parte(caja, blanco, 0, 1.483, -0.428, 3.035, 0.797, 7.961);
+    parte(caja, cristal, 0, 1.504, 3.556, 2.764, 0.48, 0.047);
+    parte(caja, blanco, 0, 1.964, -0.426, 3.226, 0.21, 8.578);
+    parte(caja, blanco, 0, 2.563, 2.255, 2.674, 1.021, 2.14);
+    parte(caja, cristal, 0, 2.804, 3.364, 2.645, 0.494, 0.117, 0.187);
+    for (const x of [-0.724, 0, 0.724]) parte(caja, blanco, x, 2.821, 3.433, 0.048, 0.507, 0.05, 0.187);
+    parte(caja, azul, 0, 3.106, 2.36, 2.866, 0.132, 2.462);
+    parte(poste, blanco, 0, 3.725, 2.031, 0.094, 1.174, 0.094);
+    parte(caja, cristal, 0, 3.826, 2.041, 0.946, 0.074, 0.146);
+    parte(esfera, blanco, 0, 4.322, 2.044, 0.149, 0.151, 0.15);
+    rotulo(SEBO.rio, 1.345, 2.192, 2.145, 0.214, 0.244, 0.045, azul);
+  }
+  if (naviera === 'romero') catamaran();
+  else if (naviera === 'fred-olsen') fredOlsen();
   else balearia();
 
   const malla = new T.Mesh(
@@ -309,7 +363,7 @@ export function ferry(x: number, z: number, rumbo: number, naviera: Naviera): T.
   grupo.add(malla);
   grupo.position.set(x, -1.03, z);
   // Más alto que las casas del pueblo, como se ve desde el paseo.
-  grupo.scale.y = 1.25;
+  if (naviera !== 'romero') grupo.scale.y = 1.25;
   grupo.userData.rumbo = rumbo;
   return grupo;
 }

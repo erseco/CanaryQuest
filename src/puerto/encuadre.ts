@@ -243,6 +243,58 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'sebo') {
+    // Cada pez está en la calle. Desde él se mira el motivo sin pasar
+    // con la cámara por los paños de cal del otro lado del callejón.
+    const centrar = (unidades: number, horizontal: number) => {
+      const zoom = Math.min(unidades, horizontal * camara.aspect) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.875, 1.31);
+      if (camara.zoom !== zoom) {
+        camara.zoom = zoom;
+        camara.updateProjectionMatrix();
+      }
+    };
+    const a = Math.atan2(Math.sin(angulo), Math.cos(angulo));
+    if (punto.motivo === 'risco') {
+      // Situar el ojo al sur de la linterna, ya sobre el pretil.
+      centrar(0.88, 1.228);
+      camara.position.set(x, y + 0.617, z + 0.672);
+      camara.lookAt(x - 15 * Math.sin(a), y + 1.246, z + 0.672 - 15 * Math.cos(a));
+    } else if (punto.motivo === 'lonja') {
+      const paso = T.MathUtils.smoothstep(-a, -0.325, 1.88);
+      const lado = T.MathUtils.clamp(a, -2.23, 0.891);
+      centrar(0.843 - 0.253 * paso, 0.813 - 0.319 * paso);
+      camara.position.set(
+        x + 4.589 * Math.sin(0.416 + lado * 0.67) + 4.63 * paso,
+        y + 2.163 + 1.83 * paso,
+        z + 6.37 * Math.cos(0.55 * lado) + 3.914 * paso,
+      );
+      camara.lookAt(x - 7.886 * paso, y - 0.311 * paso, z - 0.47 + 1.427 * paso);
+    } else if (punto.motivo === 'carmen') {
+      const giro = T.MathUtils.clamp(a, -0.91, 0.83);
+      centrar(0.487, 0.427);
+      camara.position.set(x + 5.38 * Math.sin(giro), y + 1.286, z + 7.433);
+      camara.lookAt(x - 0.635, y + 1.275, z);
+    } else if (punto.motivo === 'jable' || punto.motivo === 'laja') {
+      const arena = punto.motivo === 'laja';
+      const giro = T.MathUtils.clamp(a, -1.21, 1.19);
+      const llegar = T.MathUtils.smoothstep(arena ? -giro : giro, -0.433, 0.417);
+      const radio = (arena ? 6.68 : 6.033) - (arena ? 3.482 : 2.381) * llegar;
+      centrar(0.816, 0.788);
+      camara.position.set(
+        x + radio * Math.sin(giro),
+        y + (arena ? 2.824 : 1.103) - llegar * (arena ? 1.393 : 0.67),
+        z + radio * Math.cos(giro),
+      );
+      camara.lookAt(x - (arena ? 0.74 : 0.974) * llegar, y - (arena ? 0 : 0.45 * llegar), z);
+    } else {
+      centrar(0.753, 0.821);
+      const k = T.MathUtils.smoothstep(a, -1.68, 0.557);
+      const radio = 9.314 - k * 5.596;
+      camara.position.set(x + radio * Math.sin(a), y + 3.459 - 2.994 * k, z + radio * Math.cos(a));
+      camara.lookAt(x, y - 0.412 + 0.715 * k, z);
+    }
+    return;
+  }
   if (punto.tema === 'julan') {
     const curva = x < -17, atril = x > 12, terraza = z < -5;
     const zoom = Math.min(1, camara.aspect * 1.17) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .877, 1.284);

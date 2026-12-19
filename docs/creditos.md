@@ -1597,3 +1597,29 @@ La [ficha de Parques Nacionales](https://www.miteco.gob.es/es/parques-nacionales
 describe la apertura de la cola durante el cernido. El vuelo, el punto de
 observación y el remate de piedra son una interpretación jugable.
 El reclamo es una frase sintética original. No se incluyen grabaciones.
+
+### Caleta de Sebo y El Río
+
+El puerto, la iglesia, las casas, el jable, las barquillas, los peces
+de cerámica, el catamarán y el horizonte se modelaron o dibujaron en
+código para CanaryQuest (GPL-3.0). Las distancias están comprimidas.
+Los rótulos del recorrido y la disposición de la lonja, los comercios
+y el varadero son interpretaciones para el juego. Se reutilizan las
+embarcaciones pequeñas del puerto, acreditadas arriba.
+
+- [Puertos Canarios](https://puertoscanarios.es/project/caleta-de-sebo/)
+  y la [carta del puerto](https://zaimov.eu/guides/ACG.pdf#page=173)
+  orientaron el trazado de los diques y los amarres. El catamarán
+  se inspira en la [descripción de Astilleros Gondán](https://gondan.com/es/gondan-entrega-un-nuevo-catamaran-de-grp-lineas-romero/).
+- El [estudio de alineaciones de Teguise](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/Vice_Politica_Territorial/SJAP_Urb_ORI/EAEO/25_2023_0613115810_Ordenanza_Caleta_de_Faballo_y_Caleta_del_Sebo_TELP_55/02Memoria_Informaci_n_OPM_AlineacionesyRasantes_7173_2022.pdf#page=112),
+  [Visit La Graciosa](https://www.visitlagraciosa.com/caleta-de-sebo/),
+  la [guía de Binter](https://www.bintercanarias.com/assets/documents/guides/es/canarias_es.pdf#page=27)
+  y la [playa de La Laja](https://www.visitlagraciosa.com/playas-la-graciosa/)
+  sirvieron de referencia para las manzanas, la plaza y las barquillas.
+- El [IGME](https://info.igme.es/cartografiadigital/datos/magna50/memorias/MMagna1080IV.pdf#page=32)
+  explica el origen de la arena. El Geoparque de Lanzarote describe
+  las [coladas de Famara](https://geoparquelanzarote.org/geositio/lz02-risco-de-famara/)
+  y los [depósitos al pie del acantilado](https://www.geoparquelanzarote.org/wp-content/uploads/rutas/Ruta-El-Jable-visual-v9-final.pdf#page=7).
+  Para el recuerdo de las vendedoras se consultaron el
+  [camino de los Gracioseros](https://turismolanzarote.com/excursiones/camino-de-los-gracioseros/)
+  y [Memoria de La Graciosa](https://memoriadelagraciosa.com/item/8332-vendedoras-de-pescado-de-la-graciosa-iv).
