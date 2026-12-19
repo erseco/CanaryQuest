@@ -51,7 +51,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
-import { BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -156,10 +156,10 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
-  const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla);
+  const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
   root.prepend(renderer.domElement);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', barrio.nombre);
@@ -564,6 +564,7 @@ export async function abrirPuerto(
   const tubo = root.querySelector<HTMLButtonElement>('[data-accion="tubo"]')!;
   const solana = root.querySelector<HTMLButtonElement>('[data-accion="solana"]')!;
   const alAgua = root.querySelector<HTMLButtonElement>('[data-accion="nadar"]')!;
+  const vapor = root.querySelector<HTMLButtonElement>('[data-accion="vapor"]')!;
   const conVapor = () => !!datosPartida?.partida.inventario.includes(VAPOR);
   const lola = root.querySelector<HTMLButtonElement>('[data-accion="colada"]')!;
   const hacerPalanca = root.querySelector<HTMLButtonElement>('[data-accion="bajamar"]')!;
@@ -886,6 +887,22 @@ export async function abrirPuerto(
       refrescar();
     }, sonido));
   }
+  function verVapor(libro?: HTMLDialogElement, boton = vapor) {
+    if (!datosPartida || trabajo?.open || !conVapor()) return;
+    if (libro ? !libro.open : !enColeccion() || dialogo.length) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    boton.focus({ preventScroll: true });
+    const salirAPie = (nombre: string) => {
+      const i = lugares.findIndex(l => l.nombre === nombre);
+      if (i < 0 || !enColeccion()) return;
+      volverCalle();
+      visitar(i);
+    };
+    iniciar(() => import('./musica/juego'), ({ abrirCaja }) =>
+      abrirCaja(root, boton, libro, libro ? undefined : salirAPie, datosPartida.salidaSilbo));
+  }
   function jugarCorreo() {
     if (!datosPartida || !enColeccion() || trabajo?.open || dialogo.length) return;
     teclas.clear();
@@ -1142,7 +1159,10 @@ export async function abrirPuerto(
       habitacion.mostrarPesada(estadoBalanza(ensayo, 0, false));
       habitacion.montarCasa(conCasa());
     }
-    if (enColeccion()) habitacion.matasellos(datosPartida?.partida.sellos ?? [], conCampana());
+    if (enColeccion()) {
+      habitacion.matasellos(datosPartida?.partida.sellos ?? [], conCampana());
+      habitacion.objeto.visible = conVapor();
+    }
     if (enMudada()) habitacion.mudarse(datosPartida?.partida.mudada ?? 0);
     if (enBuceo()) habitacion.exponer(datosPartida?.partida.fotosub ?? []);
     sol.shadow.needsUpdate = true;
@@ -1464,6 +1484,7 @@ export async function abrirPuerto(
     }
     vecina.hidden = !conVecina() || !!dialogo.length;
     irAMaquinas.hidden = !enColeccion() || !!dialogo.length;
+    vapor.hidden = irAMaquinas.hidden || !conVapor();
     if (enColeccion()) {
       recoger.textContent = conPostal() ? COLECCION.abrir : COLECCION.ver;
       irAMaquinas.textContent = conCampana() ? CORREO.otra : datosPartida?.partida.correo ? CORREO.continuar : CORREO.jugar;
@@ -1641,6 +1662,9 @@ export async function abrirPuerto(
         case 'construir':
           jugarCasa();
           break;
+        case 'vapor':
+          verVapor();
+          break;
         case 'correo':
           jugarCorreo();
           break;
@@ -1811,6 +1835,8 @@ export async function abrirPuerto(
     if (casaActual) {
       const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
       if (enColeccion()) {
+        if (habitacion.objeto.visible && ray.intersectObject(habitacion.objeto, true).length)
+          return { gesto: 'usar', hacer: () => verVapor() };
         if (habitacion.campana.visible && ray.intersectObject(habitacion.campana, true).length)
           return { gesto: 'usar', hacer: jugarCorreo };
         const vitrinas = habitacion.vitrinas.children;
@@ -1962,6 +1988,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyH' && !reloj.hidden) {
         e.preventDefault();
         jugarReloj();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyV' && !vapor.hidden) {
+        e.preventDefault();
+        verVapor();
         return;
       }
       if (!e.repeat && e.code === 'KeyV' && !tubo.hidden) {

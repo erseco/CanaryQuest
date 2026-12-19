@@ -723,7 +723,7 @@ export const CUADERNO = {
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
     'album-de-la-restinga': 'Un mero, un angelote y un pejeverde. En el centro de buceo de La Restinga puedes volver a ver tus fotos.',
     'manifiesto-de-la-punta': 'Recreación de una hoja de carga de Las Puntas. La falúa trajo legumbres, teja marsellesa y cemento. En 1934 la carretera de Valverde cambió el comercio del valle.',
-    'vapor-de-corcho': 'El correíllo de juguete de La Maceta. El vapor se quedaba fondeado frente a Las Puntas. Las falúas se ocupaban del último trecho de la carga.',
+    'vapor-de-corcho': 'El correíllo de juguete de La Maceta. El vapor se quedaba fondeado frente a Las Puntas y las falúas hacían el último trecho. Dale cuerda en el hotel para elegir un mirador del sendero.',
     'casa-de-dos-piedras': 'Levantaste la casa de Cira en El Pinar. Abajo, basalto. Arriba, la tosca labrada sigue las dos pendientes del tejado. El serín fue el primero en estrenarlo.',
     'ficha-de-cira': 'El Pinar. A igual volumen, la tosca porosa de Cira pesó menos que su basalto compacto. Al intercambiarlos, volvió a bajar el basalto.',
     'calco-de-pinta': 'El sol de ocho rayos de la pinta de madera de Rosa. En el canto quedan los rombos de la pleita.',
@@ -1812,7 +1812,7 @@ export const BRAZADAS = {
   meta:[
     'Bote amarrado. ¿Ves los dos remos cruzados? En el charco de al lado nos espera una carga.',
     '¡A buen puerto! En Las Puntas, las falúas llevaban las mercancías hasta el pescante.',
-    '¡Los tres a puerto! Guarda el vapor de corcho. En el Hotel Puntagrande puedes manejar el telégrafo del correíllo.',
+    '¡Los tres a puerto! El vapor de corcho es tuyo. Dale cuerda en el cuaderno o en la colección naval del Hotel Puntagrande.',
   ],
   salir:'Salir', seguir:'Seguir', pausa:'Pausa', calma:'Sin prisa', normal:'En marcha',
   parado:'La barca espera. Pulsa Seguir para volver al agua.',
@@ -1820,4 +1820,16 @@ export const BRAZADAS = {
   ayuda:'Nadar con las flechas · E Tirar del cabo · H Guía · P Pausa · Esc Salir',
   otra:'Siguiente charco', repetir:'Repetir', volver:'A la orilla', alHotel:'Ir al hotel',
   aclarar: 'Dar una brazada hacia la marca',
+};
+
+
+export const CAJA = {
+  titulo: 'La costa en diez notas', abrir: 'Caja de música', mirar: 'Dar cuerda',
+  cuaderno: 'Dar cuerda al vapor de corcho', volver: 'Volver', pausar: 'Parar',
+  anterior: 'Parada anterior', siguiente: 'Parada siguiente', menos: '←', mas: '→',
+  indicacion: 'Gira la costa con el dedo o toca el vapor.',
+  viajando: 'Toca el vapor para parar en un mirador.',
+  contador: (i: number, n: number) => `Parada ${i} de ${n}`,
+  paseo: 'Ir a pie', paseoHasta: (nombre: string) => `Ir a pie hasta ${nombre}`,
+  ayuda: '← → Elegir parada · E Dar cuerda o parar · Esc Volver',
 };

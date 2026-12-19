@@ -90,3 +90,9 @@ dialog.diorama {
 @media (forced-colors: active) {
   .diorama button[aria-pressed="true"] { outline: 3px solid Highlight; }
 }
+
+.cuaderno.cubierto, .cuaderno.cubierto::backdrop {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

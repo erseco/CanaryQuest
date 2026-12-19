@@ -144,6 +144,12 @@
   La flecha también se puede tocar. Se probaron 24.050 puntos sobre
   la señal y 5.636 tirones a la llegada. El nadador se centra en el aro
   al recoger el cabo y el modo por turnos espera la siguiente brazada.
+- **La costa en diez notas**. El vapor de corcho abre una caja de música
+  en el cuaderno y en la colección naval del hotel. Toca el barco, pulsa
+  V en la sala o usa «Caja de música». Se puede dar cuerda con E, girar
+  con el dedo o elegir con las flechas. Desde la sala, «Ir a pie» recorre
+  el camino a la parada elegida. Probadas las diez salidas y la vuelta a
+  la partida, el toque del estante y la manivela en seis configuraciones.
 - **Las dos coladas**. En los lavaderos, Lola sujeta el bordado que
   reproduce los tres charcos. Se mueve con el dedo o el teclado. E
   rodea los cordones por pasos y «Sin prisa» elimina la inercia. El

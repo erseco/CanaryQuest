@@ -470,6 +470,7 @@
 }
 .puerto.interior article [data-accion="construir"],
 .puerto.interior article [data-accion="correo"],
+.puerto.interior article [data-accion="vapor"],
 .puerto.interior article [data-accion="vecina"],
 .puerto.interior article [data-accion="accion"]:not(:first-of-type) {
   color: #fff3d4;

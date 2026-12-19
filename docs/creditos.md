@@ -966,6 +966,11 @@ El bote, la falúa, el correíllo de corcho, el nadador, las boyas, el cabo,
 las estelas, las voces de la campana y el chapoteo sintetizado son
 originales de CanaryQuest (GPL-3.0).
 
+La caja de música «La costa en diez notas», su melodía, la gaviota
+articulada y las diez miniaturas son originales de CanaryQuest (GPL-3.0).
+El juguete y su estante son de ficción. El cilindro sigue el orden de los
+miradores del juego y las piscinas conservan el contorno del paseo.
+
 Las tres plantas de los charcos, la Y que los separa, los escalones, los
 efectos de agua, el Roque del Dragón, el cañizo, la señal y los vehículos
 son diseños originales (GPL-3.0). La distribución se interpreta a escala

@@ -1,9 +1,10 @@
-import { BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
 import { estampa } from './tubo/lamina';
 import { MARCAPAGINAS } from '../sistemas/Libro';
+import { VAPOR } from '../sistemas/Remolque';
 import { CAMELLO } from '../sistemas/Hilera';
 import { FAROL } from '../sistemas/Linterna';
 import { RELOJ } from '../sistemas/Reloj';
@@ -16,8 +17,8 @@ export function nombreObjeto(id: string) {
     ?? id.replaceAll('-', ' ');
 }
 
-export function crearCuaderno(partida: Partida, reintentar: () => void,
-  verTalla?: (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void) {
+type VerRecuerdo = (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void;
+export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -86,14 +87,19 @@ export function crearCuaderno(partida: Partida, reintentar: () => void,
           if (marca) void import('./libro/marca').then(({ marcaDePapel }) => {
             if (dialogo.open && marca.isConnected) marcaDePapel(marca);
           }).catch(() => undefined);
-          const fila = objetos?.children[partida.inventario.indexOf(CAMELLO)];
-          if (fila && verTalla) {
+          for (const [id, abrir, nombre, detalle] of [
+            [CAMELLO, verTalla, CANTERIA.mirar, CANTERIA.jugarTalla],
+            [VAPOR, verVapor, CAJA.mirar, CAJA.cuaderno],
+          ] as const) {
+            const fila = objetos?.children[partida.inventario.indexOf(id)];
+            if (!fila || !abrir) continue;
             const boton = document.createElement('button');
             boton.className = 'ver-talla';
-            boton.textContent = CANTERIA.mirar;
-            boton.setAttribute('aria-label', CANTERIA.jugarTalla);
+            boton.textContent = nombre;
+            boton.dataset.recuerdo = id;
+            boton.setAttribute('aria-label', detalle);
             boton.onclick = () => {
-              if (dialogo.open && boton.isConnected) verTalla(dialogo, boton);
+              if (dialogo.open && boton.isConnected) abrir(dialogo, boton);
             };
             fila.append(boton);
           }

@@ -50,7 +50,7 @@ export function crearInterior() {
         materiales.forEach(mat => mat.dispose());
         grupo.children.forEach(g => g.clear());
         actual = casa;
-        marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana) : undefined;
+        marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana, objeto) : undefined;
         inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa, objeto) : undefined;
         cargar = marcar || inclinar ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'

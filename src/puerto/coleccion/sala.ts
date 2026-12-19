@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { PIEZAS, type PiezaNaval } from '../../sistemas/Postal';
 import { tallerDePiezas } from '../piezas';
+import { barquito } from '../brazadas/flota';
 import { instrumento } from './instrumentos';
 
 const { sin, cos, PI } = Math;
@@ -9,7 +10,7 @@ const hierro = '#21313f', cal = '#ffeac1', mar = '#238e98', rojo = '#ce4432';
 
 /** Sala imaginada a partir de la colección de Puntagrande. La pared de
  * matrículas, las lámparas y el pasamanos enmarcan las tres piezas. */
-export function salaNaval(sala: T.Group, mesa: T.Group, vitrinas: T.Group, campana: T.Group) {
+export function salaNaval(sala: T.Group, mesa: T.Group, vitrinas: T.Group, campana: T.Group, vapor: T.Group) {
   const { pieza, bola, reunir } = tallerDePiezas();
   const poste = new T.CylinderGeometry(0.5, 0.5, 1, 16);
   const aro = new T.TorusGeometry(0.448, 0.052, 6, 28);
@@ -156,6 +157,19 @@ export function salaNaval(sala: T.Group, mesa: T.Group, vitrinas: T.Group, campa
   pieza('#ffca68', -1.051, 1.288, -2.186, 0.589, 0.068, 0.589, poste);
   pieza(hierro, -1.051, 1.23, -2.186, 0.121, 0.141, 0.119, vidrio);
   reunir(campana);
+  // El vapor ganado en La Maceta tiene su propio estuche, bajo el
+  // ojo de buey de estribor. Es la llave de la caja de música.
+  pieza(nogal, 0.325, 1.131, -2.539, 1.511, 0.117, 0.563);
+  pieza(oro, 0.325, 1.188, -2.539, 1.498, 0.039, 0.545);
+  pieza(mar, 0.325, 1.225, -2.539, 1.436, 0.067, 0.516);
+  for (const l of [-1, 1]) pieza(oro, 0.325 + l * 0.071, 1.157, -2.217, 0.147, 0.143, 0.391, aro);
+  pieza(oro, 0.325, 1.157, -2.234, 0.052, 0.109, 0.051, poste, mitad);
+  reunir(vapor);
+  const barco = barquito(2);
+  barco.scale.setScalar(1.48);
+  barco.rotation.y = 1.443;
+  barco.position.set(0.305, 1.325, -2.523);
+  vapor.add(barco);
   cuerpo.dispose();
   poste.dispose();
   aro.dispose();
