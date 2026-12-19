@@ -13,6 +13,7 @@ import { PANUELO } from '../src/sistemas/Colada';
 import { CAMPANA, ORDENES } from '../src/sistemas/Correo';
 import { PIEZAS, POSTAL } from '../src/sistemas/Postal';
 import { FLETES, MANIFIESTO } from '../src/sistemas/Pescante';
+import { ID_JULAN, origenDibujo, empezarTizon, saltoTizon, moverLuz } from '../src/sistemas/Tizon';
 import { AjustesStore } from '../src/sistemas/Ajustes';
 
 // Stub mínimo de localStorage para entorno Node.
@@ -27,6 +28,25 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('conserva los saltos y la luz de El Julan aunque hubiese una marca adelantada', () => {
+    const p = SaveManager.nueva();
+    p.misiones[ID_JULAN] = { estado: 'activa', paso: 1, progreso: 1, origenes: [origenDibujo(1)] };
+    p.trazado = moverLuz(saltoTizon(empezarTizon(1), 1));
+    SaveManager.guardar(p);
+    const copia = SaveManager.cargar()!;
+    expect(copia.misiones[ID_JULAN].origenes).toEqual([origenDibujo(0)]);
+    expect(copia.trazado).toEqual(p.trazado);
+
+    p.trazado.viaje.push(0);
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.trazado).toBeUndefined();
+    expect(SaveManager.cargar()?.misiones[ID_JULAN].progreso).toBe(1);
+
+    p.misiones[ID_JULAN].progreso = 93;
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.misiones[ID_JULAN].progreso).toBe(2);
+  });
+
   it('solo conserva observaciones válidas mientras no se tenga la lente', () => {
     const p = SaveManager.nueva();
     p.buscador = { paso: 2, foco: 0, x: -3.64, y: 8.53 };

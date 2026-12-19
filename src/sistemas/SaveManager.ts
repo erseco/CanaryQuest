@@ -17,6 +17,7 @@ import { contarCestos } from './Camion';
 import { contarCallaos } from './Bajamar';
 import { ALBUM, ESPECIES, recuperarFotos, type Foto } from './Fotosub';
 import { contarFletes, FLETES, MANIFIESTO } from './Pescante';
+import { ID_JULAN, origenDibujo, paginaPendiente, recuperarTrazado, type Trazado } from './Tizon';
 import { recuperarObservacion, LENTE, type Observacion } from './Buscador';
 import { recuperarTurno, RECETA, PEDIDOS, type TurnoArepas } from './Arepas';
 import { avanceDomino, type DominoGuardado } from './Domino';
@@ -49,6 +50,8 @@ export interface Partida {
   domino?: DominoGuardado;
   arepas?: TurnoArepas;
   buscador?: Observacion;
+  /** Posición de la lámpara y secuencia de clavos de la hoja actual. */
+  trazado?: Trazado;
   /** Bultos ya depositados en el embarcadero de Las Puntas. */
   fletes?: number;
   /** Posición de la cámara e instante de cada toma, sin píxeles ni fotos externas. */
@@ -234,6 +237,17 @@ export const SaveManager = {
         }
         if (!Array.isArray(e.origenes) || !e.origenes.length) delete e.origenes;
       }
+      const julan = dato.misiones[ID_JULAN];
+      if (julan?.estado === 'activa' && julan.paso === 1) {
+        // Las hojas se completan en orden. Una marca adelantada o repetida
+        // en la copia antigua no debe bloquear el siguiente dibujo.
+        julan.progreso = paginaPendiente(julan);
+        if (julan.progreso) julan.origenes = Array.from({ length: julan.progreso }, (_, i) => origenDibujo(i));
+        else delete julan.origenes;
+      }
+      const trazado = recuperarTrazado(dato.trazado, julan);
+      if (trazado) dato.trazado = trazado;
+      else delete dato.trazado;
       const gato = dato.misiones.bizcocho;
       if (!refugioValido(dato.refugio) || gato?.estado !== 'activa' || gato.paso !== 1) delete dato.refugio;
       return dato;

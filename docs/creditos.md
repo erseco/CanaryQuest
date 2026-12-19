@@ -1575,3 +1575,14 @@ y [Caminos Naturales](https://caminosnaturales.es/es/red-de-caminos-naturales/ca
 sirvieron para los textos del conchero, el tagoror y el refugio.
 Las piezas del taller son ejercicios de iluminación inventados y no
 proponen una traducción de las inscripciones.
+
+
+Tizón, su retrato, la repisa y la mesa de luz se crearon para CanaryQuest
+(GPL-3.0). El juguete de cuerda usa el modelo articulado del lagarto de
+Guinea con un pañuelo de tela y una llave de latón. Los tres recorridos,
+los sonidos de madera y metal y las hojas del cuaderno son originales.
+La iluminación rasante se inspira en la demostración del
+[American Southwest Virtual Museum de Northern Arizona University](https://swvirtualmuseum.nau.edu/wp/index.php/national-parks/walnut-canyon-nm/walnut-canyon-rock-images/waca-209-the-twins-petroglyph/209-in-a-different-light/)
+y la explicación de [Yale](https://digitalcoffee.yale.edu/visible-light-imaging).
+En la maqueta, las cuatro posiciones de la lámpara permiten practicar
+con surcos horizontales y verticales. Los dibujos son ficticios.

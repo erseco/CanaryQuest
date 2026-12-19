@@ -1,0 +1,107 @@
+dialog.diorama.tizon {
+  grid-template-rows: auto minmax(84px, 1fr) auto;
+  background: linear-gradient(#1b3737c2, transparent 20%, transparent 68%, #112d30bb);
+}
+.tizon .piedra {
+  touch-action: none;
+  cursor: pointer;
+}
+.tizon header > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+}
+.tizon .reinicio {
+  padding: 0;
+  font:
+    24px/1 system-ui,
+    sans-serif;
+}
+.tizon header small b {
+  color: #ffdf91;
+}
+.tizon footer {
+  width: 100%;
+}
+.tizon .mandos button {
+  min-width: max(86px, 6em);
+}
+.tizon .mandos button:disabled {
+  background: #22393bf2;
+  color: #dbd1b3;
+}
+.tizon.hecha p {
+  background: #12483efd;
+  border: 1px solid #f6d48f;
+}
+.tizon.hecha .piedra {
+  cursor: default;
+}
+.tizon.hecha footer small {
+  visibility: hidden;
+}
+@media (max-width: 589px), (max-height: 468px) {
+  .tizon .mandos button {
+    min-width: 50px;
+    padding-inline: 0.6em;
+  }
+  .tizon header small b {
+    display: none;
+  }
+  .tizon header small {
+    font-size: 12px;
+  }
+  .tizon header > div:last-child {
+    gap: 0.29rem;
+  }
+  .tizon .mandos {
+    gap: 0.26rem;
+  }
+  .tizon .reinicio {
+    font-size: 21px;
+  }
+  .tizon .mandos button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 359px) {
+  .tizon .mandos button {
+    padding-inline: 0.39em;
+    font-size: 13px;
+  }
+  .tizon h2 {
+    font-size: 17px;
+  }
+}
+@media (max-height: 350px) {
+  dialog.diorama.tizon {
+    font-size: 13px;
+  }
+  .tizon h2 {
+    font-size: 16px;
+  }
+  .tizon p {
+    margin-block: 2px 4px;
+    line-height: 1.16;
+  }
+}
+
+/* El tablero se apoya en el espacio entre las dos bandas. Reservar dos
+   líneas de consejo evita moverlo entre saltos por un cambio de texto. */
+.tizon footer p {
+  box-sizing: content-box;
+  min-height: 2.52em;
+  display: grid;
+  place-items: center;
+  text-wrap: balance;
+}
+@media (max-width: 430px) and (min-height: 430px) {
+  .tizon footer p {
+    min-height: 3.78em;
+  }
+}
+@media (max-height: 350px) {
+  .tizon footer p {
+    min-height: 2.32em;
+  }
+}

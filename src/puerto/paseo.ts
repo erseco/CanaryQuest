@@ -399,7 +399,7 @@ export function plantaInterior(casa?: CasaPuerto) {
 export function sueloInterior(x: number, z: number, casa?: CasaPuerto) {
   const m = plantaInterior(casa);
   return (
-    Math.abs(x) <= 3.65 && z >= -2.05 && z <= 2.8 &&
+    Math.abs(x) <= 3.65 && z >= (casa?.interior === 'exposicion' ? -1.667 : -2.05) && z <= 2.8 &&
     !(x > m.x - m.ancho / 2 - 0.25 && Math.abs(z - m.z) < m.fondo / 2 + 0.25) &&
     !(x < m.lado && z < m.hasta)
   );

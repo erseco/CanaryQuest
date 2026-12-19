@@ -5,6 +5,7 @@ import type { CasaPuerto } from '../../data/pueblos';
 import { plantaInterior } from '../paseo';
 import { tallerDePiezas } from '../piezas';
 import { vitrina } from './vitrinas';
+import { repisaJulan } from './tizon';
 
 const ocre = '#bb6840',
   laton = '#e0aa53',
@@ -37,7 +38,6 @@ function planta(abajo: boolean) {
   const grupo = new T.Group(),
     escalera = new T.Group();
   const { pieza: p, reunir, bola, cubo } = tallerDePiezas();
-  const disco = new T.CylinderGeometry(0.5, 0.5, 1, 25);
   const piedra = abajo ? ['#554644', '#584848', '#514341', '#4e403f'] : ['#bcb09d', '#c8b49f', '#c6b7a5', '#c6ac8b'];
   const pared = abajo ? '#283735' : '#f1cc96';
   const tarima = abajo ? '#453e42' : '#a66c43';
@@ -98,17 +98,6 @@ function planta(abajo: boolean) {
       }
     }
     p('#ffe4a0', 2.021, 2.136, -2.274, 0.367, 0.393, 0.096, bola);
-    // Dos recipientes de barro sobre plintos.
-    for (const [x, h] of [
-      [-0.729, 0.323],
-      [0.307, 0.406],
-    ]) {
-      p('#6b4737', x, 0.477, -2.274, 0.587, 0.968, 0.51);
-      p(laton, x, 0.964, -2.229, 0.633, 0.052, 0.542);
-      p('#aa532d', x, 1.071, -2.26, 0.471, h, 0.449, bola);
-      p('#c67445', x, 1.102 + h * 0.255, -2.25, 0.354, 0.143, 0.345, disco);
-      p('#4e2a25', x, 1.179 + h * 0.255, -2.25, 0.283, 0.015, 0.281, disco);
-    }
   } else {
     // Lamas en la planta baja. Tres marcos de muestras y un banco de dibujo.
     for (let k = 0; k < 3; k++) {
@@ -147,7 +136,6 @@ function planta(abajo: boolean) {
   for (const l of [-1, 1])
     p('#ffe3a2', -2.805 + l * 0.131, 0.089, 1.075, 0.071, 0.031, 0.367, cubo, 0, l * (abajo ? -0.93 : 0.93));
   reunir(escalera);
-  disco.dispose();
   return { grupo, escalera };
 }
 
@@ -193,6 +181,9 @@ export function montarExposicion(casa: CasaPuerto, sala: T.Group, mesa: T.Group,
   brazo.add(lampara);
 
   const frente = new T.Vector3(m.x, 1.121, m.z + 0.69);
+  const repisa = repisaJulan();
+  repisa.grupo.position.z = -.369;
+  niveles[0].grupo.add(repisa.grupo);
   let piso: PlantaJulan = 0;
   function situar(destino: PlantaJulan) {
     piso = destino;
@@ -217,6 +208,7 @@ export function montarExposicion(casa: CasaPuerto, sala: T.Group, mesa: T.Group,
       niveles[piso].pasos += sentido;
       return ficha();
     },
+    tizon: (ray: T.Raycaster) => piso === 0 && ray.intersectObject(repisa.grupo, true).length > 0,
     escalera: (ray: T.Raycaster) => ray.intersectObject(niveles[piso].escalera, true).length > 0,
     actualizar(dt: number, t: number, reducir: boolean, mirando: boolean, giro: number) {
       const nivel = niveles[piso];
@@ -233,6 +225,7 @@ export function montarExposicion(casa: CasaPuerto, sala: T.Group, mesa: T.Group,
       }
       eje.rotation.y = !reducir && mirando ? 0.596 * sin(1.472 * t) : 0;
       niveles[0].espuma.position.z = !reducir ? 0.031 * sin(t * 2.8) : 0;
+      if (!piso) repisa.actualizar(t, reducir);
       return pendiente || girando;
     },
     acercar(camara: T.PerspectiveCamera, distancia: number, ancho: number, alto: number) {

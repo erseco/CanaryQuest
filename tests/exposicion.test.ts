@@ -21,7 +21,8 @@ describe('Salas de El Julan', () => {
     const mesa = plantaInterior(casa);
     expect(sueloInterior(mesa.x, mesa.z, casa)).toBe(false);
     expect(sueloInterior(-2.885, 0.025, casa)).toBe(false);
-    for (let z = -2; z < 2.8; z += 0.125) expect(sueloInterior(0, z, casa)).toBe(true);
+    expect(sueloInterior(0, -1.99, casa)).toBe(false); // repisa del lagarto
+    for (let z = -1.64; z < 2.8; z += 0.125) expect(sueloInterior(0, z, casa)).toBe(true);
     expect(sueloInterior(-1.414, 1.284, casa)).toBe(true);
   });
   it('al avanzar o retroceder deja la pieza rotulada en primer plano', () => {

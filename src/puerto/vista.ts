@@ -57,7 +57,11 @@ import {
 } from './paseo';
 import { proximoJulan } from './sitios/julan-plano';
 import { siguienteMirador } from './sitios/espigon-plano';
-import { JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import {
+  ID_JULAN, DIBUJO, DIBUJOS, LAGARTO_JULAN, empezarTizon, recuperarTrazado,
+  completadoTizon, paginaPendiente, origenDibujo,
+} from '../sistemas/Tizon';
+import { TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -107,7 +111,7 @@ export async function abrirPuerto(
   /** Mientras la misión del pastor pasa por aquí: lleva al mapa de tiles tras el rastro de las cabras. */
   seguirRastro?: () => void,
   /** Eventos de misión de los rincones: hablar con el personaje que espera en uno, o llegar a él. */
-  avisar?: (evento: 'npc-hablar' | 'llegar' | 'reparto-quesos' | 'objeto-conseguido', datos?: { npc: string } | { poi: string } | { item: string }) => void,
+  avisar?: (evento: 'npc-hablar' | 'llegar' | 'reparto-quesos' | 'objeto-conseguido' | 'recoger', datos?: { npc: string } | { poi: string } | { item: string; origen?: string }) => void,
   /** Fondo de la portada: sin interfaz ni viajero, la cámara gira despacio alrededor del lugar. */
   escaparate: Panorama | false = false,
   datosPartida?: {
@@ -168,7 +172,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="tizon" aria-keyshortcuts="V" hidden></button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
@@ -611,6 +615,48 @@ export async function abrirPuerto(
       refrescar();
     }, sonido, salidaSilbo));
   }
+  const tizon = root.querySelector<HTMLButtonElement>('[data-accion="tizon"]')!;
+  const pasosTizon = () => datosPartida?.partida.misiones[ID_JULAN];
+  function aLaTerraza() {
+    if (enMuseo()) volverCalle();
+    visitar(lugares.findIndex(l => l.nombre === JULAN.paradas[2].nombre));
+  }
+  function buscarTizon() {
+    if (!julan || !datosPartida || tizon.hidden || trabajo?.open || dialogo.length) return;
+    const mision = pasosTizon();
+    const practica = mision?.estado === 'completada';
+    const pagina = practica ? 0 : paginaPendiente(mision);
+    if (pagina === DIBUJOS.length) return aLaTerraza();
+    if (!enMuseo()) {
+      // La llegada forma parte de la ruta. Si se cambia de rumbo a pie,
+      // tampoco se abrirá la mesa al entrar más tarde por otra vía.
+      visitar(barrio.casas.findIndex(c => c.interior === 'exposicion'), buscarTizon);
+      return;
+    }
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    if (!practica && (mision?.estado !== 'activa' || mision.paso === 0)) {
+      hablar(LAGARTO_JULAN);
+      accion.focus({ preventScroll: true });
+      return;
+    }
+    const { partida, guardar, salidaSilbo } = datosPartida;
+    const inicio = recuperarTrazado(partida.trazado, mision) ?? empezarTizon(pagina);
+    tizon.focus({ preventScroll: true });
+    iniciar(() => import('./tizon/juego'), ({ abrirTizon }) => abrirTizon(root, inicio, practica, estado => {
+      if (practica) return;
+      if (completadoTizon(estado)) {
+        delete partida.trazado;
+        avisar?.('recoger', { item: DIBUJO, origen: origenDibujo(estado.pagina) });
+      } else {
+        partida.trazado = estado;
+        guardar();
+      }
+      refrescar();
+    }, aLaTerraza, salidaSilbo));
+  }
   const verCentro = root.querySelector<HTMLButtonElement>('[data-accion="centro"]')!;
   const escalera = root.querySelector<HTMLButtonElement>('[data-accion="escalera"]')!;
   const anterior = root.querySelector<HTMLButtonElement>('[data-accion="anterior"]')!;
@@ -663,6 +709,7 @@ export async function abrirPuerto(
     if (!julan || andarJulan.hidden || trabajo?.open) return;
     const siguiente = proximoJulan(quienHabla);
     cerrarDialogo();
+    if (dialogo.length) return; // Al entregar el cuaderno queda por leer la despedida.
     accion.focus({ preventScroll: true });
     visitar(lugares.findIndex(l => l.nombre === siguiente.nombre));
   }
@@ -1730,6 +1777,17 @@ export async function abrirPuerto(
     verCentro.hidden = andarJulan.hidden || quienHabla !== JULAN.paradas[1].nombre;
     const museo = enMuseo();
     const expositor = museo && JULAN.salas[museo.piso()];
+    const pasos = julan ? pasosTizon() : undefined;
+    const entregado = pasos?.estado === 'completada';
+    const listoJulan = paginaPendiente(pasos) === DIBUJOS.length && !entregado;
+    const dibujando = pasos?.estado === 'activa' && pasos.paso === 1;
+    tizon.hidden = !julan || !datosPartida || !!dialogo.length || (!museo && entregado);
+    if (!tizon.hidden) {
+      tizon.textContent = entregado ? TIZON.repetir : listoJulan ? TIZON.terraza
+        : !museo ? TIZON.buscar : !dibujando ? TIZON.hablar
+        : datosPartida?.partida.trazado || pasos.progreso ? TIZON.seguir : TIZON.dar;
+      tizon.title = entregado ? TIZON.titulo : listoJulan ? TIZON.entrega : dibujando ? TIZON.encargo : TIZON.entrada;
+    }
     escalera.hidden = !museo || !!dialogo.length;
     anterior.hidden = siguiente.hidden = !enVitrina;
     if (expositor) {
@@ -1815,7 +1873,7 @@ export async function abrirPuerto(
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
-        ? expositor ? expositor.pista
+        ? expositor ? listoJulan ? TIZON.entrega : dibujando ? TIZON.encargo : expositor.pista
           : casaActual.interior === 'colmo' ? id ? GUINEA.hogar : GUINEA.hogarVisto
           : enChachi() ? conReceta() ? MIREYA.hecho : MIREYA.bar
           : enBar() ? conDomino() ? TINO.listo : TINO.bar
@@ -1828,7 +1886,7 @@ export async function abrirPuerto(
           ? gato?.pista || objetivo() || personaje.buscar
           : enBosque ? objetivo() || SILBO.buscar : enValle ? objetivo() || QUESERIA.buscar : rastroActivo && objetivo()
             ? objetivo()
-            : julan ? JULAN.bienvenida
+            : julan ? listoJulan ? TIZON.entrega : dibujando ? TIZON.encargo : JULAN.bienvenida
             : guinea ? GUINEA.bienvenida
             : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
               : litoral ? zona === GOLFO.maceta ? GOLFO.vuelta : zona === GOLFO.hotel
@@ -1864,20 +1922,25 @@ export async function abrirPuerto(
     ruta = rutaPuerto(pos, p, pueblo);
     alLlegar = ruta.length ? luego : undefined;
   }
-  function visitar(i: number) {
+  function visitar(i: number, despues?: () => void) {
     if (dialogo.length || casaActual || !lugares[i] || !disponible(i)) return;
     if (gato && i === indiceGato && !gato.pista) {
       visitar(indicePersona);
       return;
     }
     const l = lugares[i];
+    const activar = () => {
+      if (!disponible(i)) return;
+      l.activar();
+      despues?.();
+    };
     if (cercano() === i) {
       // Si se interactúa durante el último paso, descartar también la
       // acción de llegada. De otro modo se repetía al cerrar el diálogo.
       ruta = [];
       alLlegar = undefined;
-      l.activar();
-    } else ir(l.punto, () => { if (disponible(i)) l.activar(); });
+      activar();
+    } else ir(l.punto, activar);
   }
   function limpiarInterlocutor() {
     hablante = undefined;
@@ -1956,6 +2019,9 @@ export async function abrirPuerto(
           break;
         case 'graja':
           irALaGraja();
+          break;
+        case 'tizon':
+          buscarTizon();
           break;
         case 'centro':
           irAlCentro();
@@ -2170,6 +2236,7 @@ export async function abrirPuerto(
     }
     if (casaActual) {
       const punto = ray.ray.intersectPlane(suelo, new T.Vector3());
+      if (!tizon.hidden && enMuseo()?.tizon(ray)) return { gesto: 'usar', hacer: buscarTizon };
       if (enMuseo()?.escalera(ray)) return { gesto: 'usar', hacer: cambiarPlanta };
       if (enColeccion()) {
         if (habitacion.objeto.visible && ray.intersectObject(habitacion.objeto, true).length)
@@ -2378,6 +2445,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyH' && !reloj.hidden) {
         e.preventDefault();
         jugarReloj();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyV' && !tizon.hidden) {
+        e.preventDefault();
+        buscarTizon();
         return;
       }
       if (!e.repeat && e.code === 'KeyV' && !verGraja.hidden) {
@@ -2729,7 +2801,7 @@ export async function abrirPuerto(
         const anfitrion = casaActual?.anfitrion;
         const rincon = npcRincon?.npc === npc ? npcRincon : undefined;
         const vecino = personaje?.npc === npc ? personaje : undefined;
-        quienHabla = (anfitrion?.npc === npc ? anfitrion.nombre : undefined) ?? rincon?.nombre ?? vecino?.nombre ?? (npc === 'bizcocho' ? BIZCOCHO.nombre : npc);
+        quienHabla = (anfitrion?.npc === npc ? anfitrion.nombre : undefined) ?? rincon?.nombre ?? vecino?.nombre ?? (npc === 'bizcocho' ? BIZCOCHO.nombre : npc === LAGARTO_JULAN ? TIZON.nombre : npc);
         if (!casaActual) {
           if (rincon) hablante = new T.Vector3(rincon.x, alturaPaseo(rincon.x, rincon.z, pueblo), rincon.z);
           else if (vecino && pastor.visible && pos.distanceTo(pastor.position) < 3) hablante = pastor.position.clone();

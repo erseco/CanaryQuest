@@ -216,7 +216,37 @@ function pintarGato(ctx: CanvasRenderingContext2D): void {
   rect(16, 22, 4, 1, CONTORNO);
 }
 
-function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string, gato = false): HTMLElement {
+function pintarTizon(c: CanvasRenderingContext2D) {
+  const r = (x: number, y: number, w: number, h: number, tono: string) => {
+    c.fillStyle = tono;
+    c.fillRect(x, y, w, h);
+  };
+  r(0, 0, 36, 36, '#eab562');
+  r(0, 17, 36, 19, '#b67743');
+  r(0, 23, 24, 13, CONTORNO);
+  r(0, 25, 19, 11, '#694a38');
+  r(5, 28, 4, 4, '#ffd44b');
+  r(11, 25, 3, 3, '#ffe488');
+  // Cabeza ancha y pañuelo del juguete del centro.
+  r(10, 12, 17, 16, CONTORNO);
+  r(15, 15, 17, 11, CONTORNO);
+  r(12, 13, 14, 11, '#735041');
+  r(18, 17, 13, 6, '#956a44');
+  r(16, 22, 15, 3, '#f4c789');
+  r(27, 18, 2, 1, CONTORNO);
+  r(16, 13, 6, 6, '#ffcb54');
+  r(18, 14, 3, 4, CONTORNO);
+  r(18, 14, 1, 1, '#fff3d4');
+  r(10, 22, 5, 5, '#14a5a2');
+  r(13, 25, 6, 4, '#2ebfc1');
+  r(16, 28, 6, 6, '#147b82');
+  r(4, 23, 7, 2, '#4ad8c4');
+  r(4, 18, 2, 5, CONTORNO);
+  r(1, 14, 8, 5, '#ffe477');
+  for (const x of [2, 6]) r(x, 15, 2, 3, '#a35c2b');
+}
+
+function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string, id = ''): HTMLElement {
   const figura = document.createElement('figure');
   const lienzo = document.createElement('canvas');
   lienzo.className = 'retrato-dialogo';
@@ -226,7 +256,8 @@ function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string, gato = f
   lienzo.setAttribute('aria-label', etiqueta);
   const contexto = lienzo.getContext('2d');
   if (contexto) {
-    if (gato) pintarGato(contexto);
+    if (id === 'bizcocho') pintarGato(contexto);
+    else if (id === 'lagarto-gigante') pintarTizon(contexto);
     else pintarRetrato(contexto, perfil);
   }
   const nombreVisible = document.createElement('figcaption');
@@ -241,7 +272,7 @@ export function crearRetratosDialogo(id: string, nombre: string): HTMLElement {
   const perfil = Object.hasOwn(PERFILES, id) ? PERFILES[id] : PERFILES.vecino;
   retratos.append(
     crearRetrato(PERFILES.viajero, 'Viajero', 'Retrato del viajero'),
-    crearRetrato(perfil, nombre, `Retrato de ${nombre}`, id === 'bizcocho'),
+    crearRetrato(perfil, nombre, `Retrato de ${nombre}`, id),
   );
   return retratos;
 }

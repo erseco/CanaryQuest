@@ -652,3 +652,23 @@
   }
   .puerto.interior.museo article h2 { font-size: 16px; }
 }
+
+
+/* Mismo acceso a la mesa desde la curva y las dos salas del centro. */
+.puerto article [data-accion="tizon"] {
+  margin: 0 5px 4px 0;
+  min-height: 44px;
+  background: #ffcd75;
+}
+.puerto.interior.museo article:has([data-accion="tizon"]:not([hidden])) {
+  max-width: min(94vw, 484px);
+}
+@media (max-width: 448px) {
+  .puerto.interior.museo article:has([data-accion="tizon"]:not([hidden])) button {
+    flex: 1 1 40%;
+  }
+}
+@media (max-height: 500px) and (min-width: 449px) {
+  .puerto.interior.museo article:has([data-accion="tizon"]:not([hidden])) { max-width: min(100vw - 32px, 392px); }
+  .puerto.interior.museo article:has([data-accion="tizon"]:not([hidden])) h2 { font-size: 15px; }
+}

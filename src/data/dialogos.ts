@@ -4,6 +4,17 @@
  * de la Academia Canaria de la Lengua); nada de muletillas inventadas ni tópicos.
  */
 export const DIALOGOS: Record<string, string[]> = {
+  'lagarto-encargo': [
+    '¡Eh, aquí abajo! Soy Tizón, el lagarto de cuerda del centro. Se han borrado tres dibujos de mi cuaderno. ¿Me ayudas a repasarlos?',
+    'En la maqueta puedo correr por los surcos. Gira la lámpara para ver cada línea de lado y llévame por todas sin pasar dos veces por la misma.',
+    'Dame cuerda con V. Cuando tengas las tres hojas, te espero en la terraza del Mar de las Calmas.',
+  ],
+  'petroglifos-julan-en-curso': ['Gira la lámpara para ver el siguiente surco. Si me quedo en un rincón, deshaz un paso o pide una pista.'],
+  'petroglifos-julan-fin': [
+    'Tizón abre el cuaderno al sol. ¡Han vuelto los tres dibujos! Al pie de la última hoja hay una silueta de la isla.',
+    'Has conseguido el símbolo de El Hierro. La luz ha hecho visibles los surcos de la maqueta y las rocas de la ladera siguen intactas.',
+  ],
+  'petroglifos-julan-completada': ['¡Me queda cuerda! Podemos volver a trazar los dibujos en la mesa del centro.'],
   'astronoma-encargo': [
     'Soy Selene. En el cole de Garafía hicimos un telescopio. Con él vimos la Luna, pero cuando buscamos la nebulosa de Orión nos perdimos.',
     'Un buscador es un anteojo pequeño que te ayuda a apuntar el grande. Dejé dos lentes en el maletín azul, junto al Mirador de los telescopios.',
@@ -436,6 +447,14 @@ export const BIZCOCHO = {
 };
 
 export const OBJETIVOS: Record<string, { pasos: string[]; completada: string }> = {
+  'petroglifos-julan': {
+    pasos: [
+      'Busca a Tizón en el centro de interpretación de El Julan.',
+      'Dale cuerda a Tizón y recorre las tres hojas con la lámpara de la maqueta.',
+      'Acércate a la terraza del Mar de las Calmas en El Julan y lee las dos vistas.',
+    ],
+    completada: 'El cuaderno de Tizón vuelve a tener sus tres dibujos.',
+  },
   'lente-del-observatorio': {
     pasos: [
       'Habla con Selene en el aparcamiento del Roque de los Muchachos.',
@@ -805,7 +824,7 @@ export const CUADERNO = {
     espada: 'Espada',
     lente: 'Lente del buscador',
     'agua-jameos': 'Agua de los Jameos',
-    'fragmento-petroglifo': 'Fragmento de petroglifo',
+    'fragmento-petroglifo': 'Dibujo de Tizón',
   } as Record<string, string>,
 };
 
@@ -2131,7 +2150,7 @@ export const JULAN = {
  salas: [
   {
    titulo: 'La vida en El Julan', abrir: 'J · Maqueta',
-   pista: 'Gira la maqueta de la derecha. Hay tres escenas de la vida bimbache. La escalera lleva a la sala de los grabados.',
+   pista: 'Gira la maqueta para ver tres escenas de la vida bimbache. En la repisa, el lagarto de cuerda guarda un cuaderno.',
    muestras: [
     ['El conchero', 'Las conchas cuentan qué recogían en la costa para comer. Arrastra la maqueta o usa Q y R para girarla.'],
     ['El tagoror', 'Fíjate en las piedras que rodean el claro. El tagoror era un lugar de reunión para los bimbaches.'],
@@ -2157,4 +2176,32 @@ export const JULAN = {
   { nombre:'El rellano de las ventanas',texto:'Dos líneas de piedra rojiza recorren la pared. Entre ellas, una puerta de madera. Sube por los escalones o prueba la rampa del otro lado.',reverso:'Al pie del pinar, el viento se oye hasta en el aparcamiento. El último atril está al otro lado de esta esquina.' },
   { nombre:'Los Letreros y Los Números',texto:'En El Julan, los pastores dieron estos nombres a dos conjuntos de grabados en la roca. Se distinguen motivos geométricos, figuras e inscripciones.',reverso:'Algunos signos pertenecen al alfabeto líbico-bereber. En el atril hay un dibujo de la ladera. ¿Ves cómo se abre el barranco hacia el mar?' },
  ],
+};
+
+export const TIZON = {
+ nombre:'Tizón', titulo:'Los pasos de Tizón', buscar:'V · Buscar a Tizón', hablar:'V · Tizón', dar:'V · Dar cuerda',
+ seguir:'V · Seguir', terraza:'V · A la terraza', repetir:'V · Otra vez',
+ entrada:'Tizón, el lagarto de cuerda, espera en la repisa del centro. Pulsa V o entra por el porche.',
+ encargo:'Dale cuerda a Tizón. Salta por todos los surcos de cada dibujo sin repetir ninguno.',
+ entrega:'Ya tienes los tres dibujos. Llévalos a la terraza del Mar de las Calmas y abre el cuaderno.',
+ hojas:['El quiebro','La ventana','Las tres cajas'],
+ hoja:(i:number,n:number,total:number)=>`Hoja ${i+1} de 3 · ${n} de ${total} surcos`,
+ luz:'Girar luz', girar:'Gira la lámpara con Q o R', deshacer:'Deshacer', pista:'Pista', salto:'Saltar', otra:'Otra hoja',
+ empezar:'Empezar de nuevo esta hoja', salir:'Salir', volver:'Volver al centro', llevar:'Ir a la terraza',
+ direcciones:{arriba:'arriba ↑',abajo:'abajo ↓',izquierda:'izquierda ←',derecha:'derecha →'},
+ hacia:(s:string)=>`Salta hacia ${s}. Usa la flecha o toca el botón de cobre.`,
+ iluminar:'Gira la lámpara un cuarto de vuelta. La luz de lado revela el camino.',
+ uno:'Toca el botón de cobre que señala la flecha o pulsa ↑. Recorre cada surco una sola vez.',
+ explicacion:'Toca un botón vecino o desliza en esa dirección. Las líneas doradas ya están hechas.',
+ varias:(s:string)=>`Elige un camino sin pasar dos veces por el mismo. Puedes ir ${s}.`,
+ enlace:' o ',
+ sinCamino:'Ya no hay salida. Deshaz el último salto para probar por otra parte.',
+ volverAtras:'Quedan surcos aislados. Deshaz un salto y vuelve a pedir una pista.',
+ lejos:'Elige un botón unido directamente al lagarto.',
+ usado:'Ese surco ya es de oro. Para volver, pulsa Deshacer.',
+ sombra:'El surco está en sombra. Gira la lámpara para iluminarlo de lado.',
+ inicio:'Tizón está en el primer botón de la hoja.',
+ logrado:['La primera hoja vuelve al cuaderno. Cuando la luz cruza el surco, su borde se distingue mejor.','¡Dos hojas! En la última hay tres cajas unidas. Prueba a cerrar una antes de pasar a la siguiente.','Los tres dibujos están completos. Llévalos a la terraza para ver la última página.'],
+ practica:'¡Tres dibujos otra vez! El cuaderno de Tizón está completo.',
+ instrucciones:'Flechas o deslizar para saltar · Q y R para la luz · Z deshace · H da una pista · E confirma',
 };

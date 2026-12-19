@@ -52,6 +52,7 @@ export const RECORRIDO: Rincon[] = [
   [13.878, -2.026, 0.24, -0.389, ATRIL.x, 0.846, ATRIL.z],
 ].map(([x, z, vista, segunda, a, y, b], i) => ({
   ...JULAN.paradas[i],
+  ...(i === 2 ? { poi: 'el-julan' } : {}),
   x,
   z,
   vista,

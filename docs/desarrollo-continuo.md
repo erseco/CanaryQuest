@@ -351,6 +351,16 @@
   el primer plano. La mesa recuerda el turno al cambiar de planta
   durante la visita. La salida da al porche.
 
+- **Los pasos de Tizón**. Pulsa V en El Julan o toca al lagarto
+  de cuerda en la repisa del centro. Tras hablar, V abre su cuaderno.
+  Gira la lámpara con Q o R o tocándola. Salta con las flechas, WASD,
+  un toque sobre el botón de cobre o un deslizamiento. Hay que recorrer
+  cada surco una sola vez. Z deshace, H busca una salida, E confirma y
+  Retroceso reinicia la hoja. Al salir se conservan los trazos y la luz.
+  Tras las tres hojas, ve a la terraza del Mar de las Calmas y termina
+  de leer para recibir el símbolo de El Hierro. La mesa se puede volver
+  a usar para practicar.
+
 ## Navegación, costa y comprobaciones
 
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón
