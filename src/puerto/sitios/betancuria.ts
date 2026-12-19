@@ -5,6 +5,7 @@ import { alturaPaseo } from '../paseo';
 import type { Sitio, Taller } from '../maqueta';
 import { losa } from './terreno';
 import { pasosDelBarranco } from './puentes-betancuria';
+import { santaMaria } from './santa-maria';
 import { alegria } from './alegria';
 import { BETANCURIA } from '../../data/dialogos';
 import { palmeraDelValle } from './palmeral';
@@ -40,8 +41,8 @@ interface Vivienda {
 /**
  * Betancuria (Fuerteventura), la villa que fundó Jean de Béthencourt en un valle escondido del macizo
  * occidental, trazada sobre la ortofoto PNOA y comprimida a escala de maqueta, con el norte hacia −z.
- * En el centro, la iglesia de Santa María: nave encalada con esquinas de cantería, torre al noroeste
- * junto a la portada de poniente y portada lateral sobre la plaza, que queda al sur. Al este corre el
+ * En el centro, la iglesia de Santa María: nave encalada con esquinas de cantería. La torre
+ * y la portada principal comparten el muro de la plaza, que queda al sur. Al este corre el
  * barranco, encajado entre muros de piedra, con palmeras y tarajales. Dos puentes dan acceso al
  * Museo Arqueológico. Valle arriba, al norte, las ruinas sin techo del convento de San Buenaventura
  * y la ermita de San Diego. Alrededor, lomas peladas pardas y ocres.
@@ -50,7 +51,7 @@ interface Vivienda {
  */
 export function trazarBetancuria(t: Taller): Sitio {
   const { pieza, superficie, azar, ventanas, madera } = t;
-  const { caja, esfera, poste, piramide } = t.formas;
+  const { caja, esfera, poste } = t.formas;
   const { cal, adoquin, teja } = t.materiales;
   const tenido = (base: T.MeshStandardMaterial, color: string) => {
     const m = base.clone();
@@ -348,108 +349,33 @@ export function trazarBetancuria(t: Taller): Sitio {
     pieza(caja, madera, x, 0.47, z, 1.5, 0.06, 0.45, 0, giro);
   }
 
-  // --- Iglesia de Santa María: nave encalada, cantería en esquinas y portadas, torre al noroeste ---
-  const nx0 = -6.6,
-    nx1 = 7,
-    nz0 = -5.1,
-    nz1 = 0.4,
-    ncx = (nx0 + nx1) / 2,
-    ncz = (nz0 + nz1) / 2,
-    alto = 6.2;
-  bloque(muros, ncx, (alto - 2) / 2, ncz, nx1 - nx0, alto + 2, nz1 - nz0);
-  esquinas(nx0, nz0, nx1, nz1, 0, alto);
-  pieza(caja, cornisa, ncx, alto + 0.06, ncz, nx1 - nx0 + 0.3, 0.16, nz1 - nz0 + 0.3);
-  tejado(ncx, alto + 0.12, ncz, nx1 - nx0 + 0.5, nz1 - nz0 + 0.6, 2.1, 2);
-  // Canecillos de madera bajo el alero: el exterior anuncia la techumbre de madera de dentro.
-  for (let x = nx0 + 0.5; x < nx1 - 0.3; x += 0.62)
-    for (const z of [nz0 - 0.12, nz1 + 0.12]) pieza(caja, '#6b4a30', x, alto - 0.12, z, 0.12, 0.14, 0.3);
-  // Capilla mayor, más baja, a levante.
-  bloque(muros, 8, 1.6, -2.35, 2, 7.2, 4);
-  esquinas(7, -4.35, 9, -0.35, 0, 5.2);
-  pieza(caja, cornisa, 8, 5.26, -2.35, 2.2, 0.14, 4.2);
-  tejado(8.05, 5.32, -2.35, 2.5, 4.5, 1.4);
-  // Sacristía adosada al norte.
-  bloque(muros, 2.5, 1.1, -6.05, 4.4, 6.2, 1.9);
-  esquinas(0.3, -7, 4.7, -5.1, 0, 4.1);
-  pieza(caja, cornisa, 2.5, 4.16, -6.05, 4.6, 0.12, 2.1);
-  tejado(2.5, 4.22, -6.05, 4.8, 2.3, 0.7);
-  // Ventanas altas de la nave, recercadas de cantería, y los ojos de buey de los hastiales.
-  for (const x of [-3.6, 1.6, 4.8]) {
-    pieza(caja, canteria, x, 4.4, nz1 + 0.03, 0.72, 1.3, 0.1);
-    ventanas.push([x, 4.4, nz1 + 0.07, 0.44, 1, 0.06]);
+  // --- Santa María. Tres naves paralelas con las cabeceras a la misma altura. ---
+  const alto = 6.2;
+  bloque(muros,1.05,2.1,-2.61,15.3,alto+2,6.02);
+  esquinas(-6.6,-5.62,8.7,0.4,0,alto);
+  pieza(caja,cornisa,1.05,alto+0.058,-2.61,15.551,0.158,6.217);
+  for (const i of [-1,0,1]) {
+    const z = -2.61 + i * 2.087;
+    const y = i === 0 ? 6.684 : 6.326;
+    pieza(caja, '#754028', 1.05, y-0.045, z, 15.737, 0.089, 2.177);
+    if (!i) bloque(muros,1.05,6.437,z,15.28,0.524,2.056);
+    tejado(1.05, y, z, 15.759, 2.179, i===0 ? 1.016 : 0.929, 2);
+    pieza(caja,'#a45131',1.05,y+(i===0?1.016:0.929),z,15.843,0.12,0.138);
   }
-  for (const x of [-3, 0.8, 5.6]) {
-    pieza(caja, canteria, x, 4.4, nz0 - 0.03, 0.72, 1.3, 0.1);
-    ventanas.push([x, 4.4, nz0 - 0.07, 0.44, 1, 0.06]);
+  // Sacristía adosada al norte y contrafuertes al sur.
+  bloque(muros,2.5,1.1,-6.289,4.4,6.2,1.422);
+  esquinas(0.3,-7,4.7,-5.62,0,4.1);
+  pieza(caja,cornisa,2.5,4.16,-6.289,4.6,0.12,1.542);
+  tejado(2.5,4.22,-6.289,4.8,1.826,0.74);
+  for (const x of [4,8.4]) {
+    bloque(muros,x,2.513,0.674,0.589,5.63,0.713);
+    pieza(caja,'#b0876d',x,5.362,0.691,0.67,0.14,0.759,0.557);
+    for(let i=0;i<15;i++) pieza(caja,i%2 ? '#a48672' : '#977058',x,0.173+i*0.34,1.022,
+      0.616,0.315,0.148);
   }
-  const ojo = new T.TorusGeometry(0.42, 0.1, 5, 12);
-  pieza(ojo, canteria, nx0 - 0.04, 5.1, -1.3, 1, 1, 1, 0, Math.PI / 2);
-  ventanas.push([nx0 - 0.05, 5.1, -1.3, 0.04, 0.6, 0.6]);
-  const arco = new T.TorusGeometry(1, 0.15, 5, 12, Math.PI);
-  /** Portada de cantería: pilastras, arco de medio punto, hojas de madera y entablamento. */
-  function portada(f: Fachada, u: number, ancho: number, altura: number, remate: boolean) {
-    for (const s of [-1, 1]) {
-      f.pieza(canteria, u + (s * (ancho / 2 + 0.3)), altura / 2 + 0.3, 0.05, 0.32, altura + 0.6, 0.16);
-      f.pieza(canteria, u + (s * (ancho / 2 + 0.3)), altura + 0.7, 0.08, 0.42, 0.14, 0.2);
-    }
-    f.pieza('#4a3122', u, altura / 2, 0.02, ancho, altura, 0.06);
-    f.pieza('#2e1f16', u, altura / 2, 0.06, 0.03, altura, 0.02);
-    const [x, z] = f.donde(u, 0.04);
-    pieza(arco, canteria, x, f.base + altura, z, ancho / 2, ancho / 2, 1, 0, f.giro);
-    pieza(poste, '#4a3122', x, f.base + altura, z, ancho * 0.9, 0.05, ancho * 0.9, f.giro ? 0 : Math.PI / 2, 0, f.giro);
-    f.pieza(canteria, u, altura + ancho / 2 + 0.35, 0.06, ancho + 1.3, 0.2, 0.22);
-    if (!remate) return;
-    // Hornacina sobre el entablamento, entre pináculos, como en las portadas barrocas de cantería.
-    f.pieza(canteria, u, altura + ancho / 2 + 1.05, 0.04, 0.9, 1.2, 0.14);
-    f.pieza('#3b302a', u, altura + ancho / 2 + 1.0, 0.08, 0.5, 0.8, 0.06);
-    f.pieza('#e8e1d2', u, altura + ancho / 2 + 0.95, 0.1, 0.18, 0.56, 0.06);
-    for (const s of [-1, 1]) {
-      const [px, pz] = f.donde(u + s * (ancho / 2 + 0.3), 0.08);
-      pieza(esfera, canteria, px, f.base + altura + ancho / 2 + 0.62, pz, 0.14, 0.2, 0.14);
-    }
-  }
-  portada(fachada(ncx, ncz, (nx1 - nx0) / 2, 0, 'o'), 1.1, 1.5, 2.3, true); // portada principal, a poniente
-  // Portada lateral sobre la plaza: el arco apuntado que recuerda la primera iglesia gótica.
-  const sur = fachada(ncx, ncz, (nz1 - nz0) / 2, 0, 's');
-  for (const s of [-1, 1]) sur.pieza(canteria, -1.25 + s * 0.78, 1.0, 0.05, 0.26, 2, 0.16);
-  sur.pieza('#4a3122', -1.25, 1.2, 0.02, 1.3, 2.4, 0.06);
-  ojiva(ncx - 1.25, 2, nz1 + 0.06, 1.56, 0.18, true);
-  sur.pieza('#4a3122', -1.25, 2.3, 0.02, 0.7, 0.6, 0.05);
-  sur.pieza('#b3a998', -1.25, 0.03, 0.35, 2.2, 0.08, 0.6); // umbral de piedra
-
-  // Torre: tres cuerpos con impostas de cantería, campanario con arcos y chapitel de piedra.
-  const tx = -5.2,
-    tz = -6.5,
-    lado = 2.8;
-  bloque(muros, tx, 3.5, tz, lado, 11, lado);
-  esquinas(tx - lado / 2, tz - lado / 2, tx + lado / 2, tz + lado / 2, 0, 9);
-  for (const y of [3.6, 6.8]) pieza(caja, canteria, tx, y, tz, lado + 0.14, 0.16, lado + 0.14);
-  pieza(caja, canteria, tx, 9.05, tz, lado + 0.24, 0.2, lado + 0.24);
-  for (const frente of ['o', 's', 'n', 'e'] as Frente[]) {
-    const cara = fachada(tx, tz, lado / 2, 0, frente);
-    // Saeteras en el fuste y, arriba, el hueco de la campana.
-    cara.pieza(canteria, 0, 5.2, 0.02, 0.36, 0.8, 0.08);
-    cara.luz(0, 5.2, 0.05, 0.16, 0.6, 0.04);
-    cara.pieza('#2a2522', 0, 10.15, 0.02, 0.9, 1.5, 0.06);
-    const [x, z] = cara.donde(0, 0.04);
-    pieza(arco, canteria, x, 10.9, z, 0.47, 0.47, 0.8, 0, cara.giro);
-    for (const s of [-1, 1]) cara.pieza(canteria, s * 0.55, 10.15, 0.04, 0.16, 1.5, 0.12);
-    const [bx, bz] = cara.donde(0, 0.06);
-    pieza(poste, '#8a6a33', bx, 10.2, bz, 0.34, 0.42, 0.1, 0, cara.giro);
-  }
-  bloque(muros, tx, 10.3, tz, lado, 2.3, lado);
-  pieza(caja, canteria, tx, 11.55, tz, lado + 0.3, 0.22, lado + 0.3);
-  for (const [sx, sz] of [
-    [-1, -1],
-    [1, -1],
-    [-1, 1],
-    [1, 1],
-  ])
-    pieza(esfera, canteria, tx + sx * 1.35, 11.85, tz + sz * 1.35, 0.16, 0.26, 0.16);
-  pieza(piramide, '#8b7e70', tx, 12.55, tz, lado * 0.62, 1.8, lado * 0.62, 0, Math.PI / 4);
-  pieza(caja, '#3b3430', tx, 13.75, tz, 0.07, 0.75, 0.07);
-  pieza(caja, '#3b3430', tx, 13.85, tz, 0.42, 0.07, 0.09);
-  ocupado.push([nx0 - 0.3, -7.9, 9.1, nz1 + 0.6]);
+  const templo = santaMaria(t);
+  const arco = new T.TorusGeometry(1,0.15,5,12,Math.PI);
+  ocupado.push([-6.93, -7.9, 9.1, 1.2]);
 
   // --- Casa Santa María: piedra vista, balcón de madera y macetas, frente a la iglesia ---
   const santa = vivienda({ x: -14.524, z: 5.9, w: 7.6, d: 4, h: 5, base: 0, frente: 'e', tinte: '#5b3a24', piedra: true, balcon: true });
@@ -724,7 +650,7 @@ export function trazarBetancuria(t: Taller): Sitio {
   cocer(muros, encalado, 2.6);
   cocer(piedra, mamposteria, 1.6);
   cocer(tejados, teja, 1.85);
-  for (const g of [arco, ojo]) g.dispose();
+  arco.dispose();
 
   const pajaro = alegria(t.audio);
   t.escena.add(pajaro.ave.raiz);
@@ -733,12 +659,17 @@ export function trazarBetancuria(t: Taller): Sitio {
   // Un pueblo de interior no tiene barcos: los de la maqueta quedan fondeados lejos de la vista.
   return {
     fachadas: [muro],
-    hitos: pasos.hitos,
-    callar: pajaro.callar,
+    hitos: [...pasos.hitos, ...templo.hitos],
+    repicar: templo.repicar,
+    callar() {
+      templo.callar();
+      pajaro.callar();
+    },
     actualizar(dt, _tiempo, pos, _hablar, _npc, reducir, _fase, _viajero, detalle, _noche, reverso) {
       pajaro.actualizar(dt, pos, reducir, detalle, reverso);
+      templo.actualizar(dt, detalle?.tema === 'campanario' && !!reverso, reducir);
     },
-    recortables: [encalado, mamposteria, ...pasos.recortables],
+    recortables: [encalado, mamposteria, ...pasos.recortables, ...templo.recortables],
     amarres: [
       [0, 0, -400],
       [1, 0, -400],

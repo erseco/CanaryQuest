@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'puentes' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
+    | 'puentes' | 'santa-maria' | 'campanario' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3154,7 +3154,9 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [19, 13.953, 22, 15.647], y: 0.248, y2: 0, eje: 'x' }, // puente de madera
       ],
       vallas: [
-        [-6.96, -8.294, -3.432, -4.705], // torre de Santa María, junto a la portada
+        [-6.933, -0.5, -3.347, 3.072], // torre de Santa María, junto a la portada
+        [-2.966, 0.377, -1.96, 1.083], [-0.04, 0.377, 0.966, 1.083], // jarrones de las jambas
+        [3.405, 0.3, 4.587, 1.331], [7.825, 0.3, 8.984, 1.331], // contrafuertes
         [-1.4, -50.3, 3.2, -49.7], // muro sur del convento, a los lados de la puerta
         [4.8, -50.3, 9.4, -49.7],
         [-5.819, 4.181, -4.181, 5.819], // laureles de la plaza
@@ -3183,19 +3185,12 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'Jean de Béthencourt fundó la villa hacia 1404, en un valle escondido lejos de la costa. Fue la capital de la isla hasta 1834.',
       },
       {
-        nombre: 'Iglesia de Santa María',
-        llegar: 'betancuria',
-        x: -1,
-        z: 1.6,
-        texto: 'Fue catedral de un obispado efímero en el siglo XV. Los piratas de Xabán Arráez la quemaron en 1593 y se rehízo en el siglo XVII.',
-        vista: 0,
+        ...BETANCURIA.puerta, llegar: 'betancuria', x: -1, z: 1.6, vista: 0.016,
+        detalle: { tema: 'santa-maria', x: -1, y: 2.644, z: 0.56, segunda: 1.231 },
       },
       {
-        nombre: 'Torre y portada',
-        x: -10,
-        z: -1.4,
-        texto: 'Torre de cal y cantería junto a la portada. Dentro, tres naves con techos de madera de tradición mudéjar y retablos barrocos.',
-        vista: -0.55,
+        ...BETANCURIA.torre, x: -10, z: -1.4, vista: -0.293,
+        detalle: { tema: 'campanario', x: -5.14, y: 5.85, z: 1.23, segunda: -1.082 },
       },
       {
         nombre: 'Casa Santa María',

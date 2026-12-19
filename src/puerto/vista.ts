@@ -51,7 +51,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
-import { CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -119,7 +119,7 @@ export async function abrirPuerto(
   const litoral = pueblo === 'frontera';
   const guinea = pueblo === 'guinea';
   const villa = pueblo === 'valverde', pinar = pueblo === 'el-pinar';
-  const medianias = villa || pinar || plano.sitio === 'risco';
+  const medianias = villa || pinar || plano.sitio === 'risco' || pueblo === 'betancuria';
   const apertura = plano.sitio === 'risco' ? 2.834 : 1;
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -129,6 +129,7 @@ export async function abrirPuerto(
     : pueblo === 'la-restinga' ? async () => (await import('./sitios/malpaisRestinga')).horizonteRestinga()
     : pueblo === 'el-tamaduste' ? async () => (await import('./sitios/tamaduste')).horizonteTamaduste()
     : orchilla ? async () => (await import('./sitios/orchilla-costa')).horizonteOrchilla()
+    : pueblo === 'betancuria' ? async () => (await import('./sitios/cielo-betancuria')).cieloBetancuria()
     : pinar ? async () => (await import('./sitios/pinar-horizonte')).horizontePinar()
     : villa ? async () => (await import('./sitios/villa-horizonte')).horizonteVilla()
     : litoral || guinea ? async () => (await import('./sitios/escarpe')).horizonteGolfo() : undefined;
@@ -156,7 +157,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor);
@@ -275,7 +276,7 @@ export async function abrirPuerto(
     escena.add(luz);
     return luz;
   });
-  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, corchos, mecer, actualizarSitio, puntoSitio, callar, gato } = crearMaqueta(
+  const { jugador, pastor, barcos, cristal, fachadas, hitos, despejar, descargar, tender, corchos, mecer, actualizarSitio, puntoSitio, callar, repicar, gato } = crearMaqueta(
     exterior,
     recursos,
     pueblo,
@@ -560,6 +561,8 @@ export async function abrirPuerto(
   const leer = root.querySelector<HTMLButtonElement>('[data-accion="libro"]')!;
   const hilera = root.querySelector<HTMLButtonElement>('[data-accion="hilera"]')!;
   const linterna = root.querySelector<HTMLButtonElement>('[data-accion="linterna"]')!;
+  const grave = root.querySelector<HTMLButtonElement>('[data-accion="grave"]')!;
+  const aguda = root.querySelector<HTMLButtonElement>('[data-accion="aguda"]')!;
   const reloj = root.querySelector<HTMLButtonElement>('[data-accion="reloj"]')!;
   const tubo = root.querySelector<HTMLButtonElement>('[data-accion="tubo"]')!;
   const solana = root.querySelector<HTMLButtonElement>('[data-accion="solana"]')!;
@@ -1391,6 +1394,7 @@ export async function abrirPuerto(
   const casetas = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === PINAR.libros.nombre);
   const sillares = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === TORREROS.arucas.nombre);
   const lenteFaro = relieves.find(o => o.userData.linterna);
+  const campanas = relieves.filter(o => o.userData.campana !== undefined);
   const esferaReloj = relieves.find(o => o.userData.esferaReloj);
   const cascos = relieves.filter(o => o.userData.casco);
   lugares.forEach((l, i) => selector.add(new Option(l.nombre, String(i))));
@@ -1454,6 +1458,7 @@ export async function abrirPuerto(
     linterna.hidden = detalle?.tema !== 'linterna' || !datosPartida || !dialogo.length;
     if (!linterna.hidden) linterna.textContent = conFarol() ? PRIMERA_LUZ.otra
       : datosPartida?.partida.linterna ? PRIMERA_LUZ.continuar : PRIMERA_LUZ.jugar;
+    grave.hidden = aguda.hidden = detalle?.tema !== 'campanario' || dialogo.length !== 1 || !repicar;
     reloj.hidden = detalle?.tema !== 'torre' || !datosPartida || !dialogo.length;
     if (!reloj.hidden) reloj.textContent = conReloj() ? HORARIO.otra
       : datosPartida?.partida.reloj ? HORARIO.continuar : HORARIO.jugar;
@@ -1677,6 +1682,10 @@ export async function abrirPuerto(
         case 'linterna':
           jugarLinterna();
           break;
+        case 'grave':
+        case 'aguda':
+          if (!grave.hidden) repicar?.(boton === 'grave' ? 0 : 1);
+          break;
         case 'reloj':
           jugarReloj();
           break;
@@ -1827,6 +1836,10 @@ export async function abrirPuerto(
       if (!hilera.hidden && ray.intersectObjects(sillares, false).length) return { gesto: 'usar', hacer: jugarHilera };
       if (!linterna.hidden && lenteFaro && ray.intersectObject(lenteFaro, false).length)
         return { gesto: 'usar', hacer: jugarLinterna };
+      if (!grave.hidden) {
+        const toque = ray.intersectObjects(campanas, false)[0];
+        if (toque) return { gesto: 'usar', hacer: () => repicar?.(toque.object.userData.campana) };
+      }
       if (!reloj.hidden && esferaReloj && ray.intersectObject(esferaReloj, false).length)
         return { gesto: 'usar', hacer: jugarReloj };
       if (!tubo.hidden && ray.intersectObjects(cascos, false).length) return { gesto: 'usar', hacer: jugarTubo };
@@ -1983,6 +1996,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyF' && !linterna.hidden) {
         e.preventDefault();
         jugarLinterna();
+        return;
+      }
+      if (!e.repeat && !grave.hidden && /^(Digit|Numpad)[12]$/.test(e.code)) {
+        e.preventDefault();
+        repicar?.(e.code.endsWith('1') ? 0 : 1);
         return;
       }
       if (!e.repeat && e.code === 'KeyH' && !reloj.hidden) {

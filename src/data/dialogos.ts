@@ -1835,6 +1835,17 @@ export const CAJA = {
 };
 
 export const BETANCURIA = {
+  puerta: {
+    nombre: 'Iglesia de Santa María',
+    texto: 'De cada jarrón de piedra brota una rama. Sigue los tallos hasta el arco y busca arriba, bajo las tejas, una cabeza de madera.',
+    reverso: 'La gárgola vierte la lluvia por la boca. Esta iglesia fue sede de un obispado en el siglo XV y se rehízo tras el ataque de 1593.',
+  },
+  torre: {
+    nombre: 'Torre y portada',
+    texto: 'La torre cuadrada y la puerta principal dan al mismo lado de la plaza. Mira la curva doble de la ventana bajo las campanas.',
+    reverso: 'Toca las campanas. Prueba a alternar dos golpes graves con uno agudo.',
+    grave: '1 · Grave', aguda: '2 · Aguda',
+  },
   alegria: {
     nombre: 'Herrerillo del barranco',
     texto: 'En Fuerteventura le dicen «alegría». Mira sus mejillas blancas y la raya oscura que cruza el ojo.',

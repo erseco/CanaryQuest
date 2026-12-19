@@ -1445,3 +1445,14 @@ del ave en los valles se consultó la [guía del macizo de Betancuria, p. 57](ht
 El plumaje y la distribución de *Cyanistes teneriffae degener* se basan
 en [SEO/BirdLife](https://seo.org/ave/herrerillo-canario/). El nombre
 popular «alegría» se recoge en [Visit Jandía](https://visitjandia.es/herrerillo-canario/).
+
+
+La plaza, las campanas, las tallas y el fondo de Betancuria se crearon
+para el juego (GPL-3.0). La colocación de la torre y de las portadas,
+la cubierta y los desagües siguen la [descripción de Santa María en el
+Boletín Oficial de Canarias](https://www.gobiernodecanarias.org/boc/2019/139/007.html)
+y la [ficha del Cabildo de Fuerteventura](https://www.cabildofuer.es/documentos/Patrimonio_cultural/recursos_documentales/betancuria_iglesia_santa_maria.pdf#page=2).
+Para los vanos y la piedra de la torre se consultaron las [fotografías
+del Cabildo](https://www.cabildofuer.es/documentos/Patrimonio_cultural/libros/Libro_Pena2021_sinmarcas.pdf#page=116).
+El perfil lejano, las medidas, la talla animal y el timbre de las
+dos campanas son interpretaciones para la maqueta.

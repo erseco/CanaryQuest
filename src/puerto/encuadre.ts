@@ -148,7 +148,7 @@ export function seguirPaseo(
     // Salvar la torre a corta distancia y los tejados al cruzar el
     // barranco. A gran distancia, el valle se cierra a ambos lados.
     const cerca = 1 - T.MathUtils.smoothstep(alcance, 15, 33);
-    const torreX = -5.2 - centro.x, torreZ = -6.5 - centro.z;
+    const torreX = -5.14 - centro.x, torreZ = 1.23 - centro.z;
     const enEje = 1 - T.MathUtils.smoothstep(Math.abs(torreX * frente - torreZ * lado), 2.72, 8.31);
     const haciaTorre = enEje * T.MathUtils.smoothstep(torreX * lado + torreZ * frente, 2.5, 6);
     const x = centro.x + lado * alcance;
@@ -199,6 +199,25 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'santa-maria' || punto.tema === 'campanario') {
+    const torre = punto.tema === 'campanario';
+    const u = torre ? T.MathUtils.smoothstep(-angulo, 0.293, -punto.segunda) : T.MathUtils.smoothstep(angulo, 0.016, punto.segunda);
+    const zoom = Math.min(torre ? 0.683 + 0.243 * u : 0.906, camara.aspect * (torre ? 0.918 : 1.114))
+      * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, 0.71, 1.46);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    if (torre) {
+      camara.position.set(x - 4.832 + 5.44 * u, 8.67 + 1.19 * u, z + 16.715 - 11.323 * u);
+      camara.lookAt(x + 2.53 * (1 - u), y + 0.603 + 3.182 * u, z + 1.312 * u);
+    } else {
+      const fx = x + 2.678 * u;
+      camara.position.set(fx + 0.31 - 1.617 * u, 3.527 + 1.776 * u, z + 9.315 - 6.739 * u);
+      camara.lookAt(fx, y + 3.611 * u, z + 0.228 * u);
+    }
+    return;
+  }
   if (punto.tema === 'puentes') {
     // El barranco es estrecho. Recorrerlo de una orilla a otra sin
     // cruzar el pretil ni los tablones al girar o ampliar en vertical.

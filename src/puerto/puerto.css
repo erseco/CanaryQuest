@@ -599,3 +599,29 @@
 @media (max-width: 540px) {
   .puerto.observando article:has([data-accion="nadar"]:not([hidden])) button { padding-inline: 5px; }
 }
+
+
+/* El texto de las campanas deja toda la fila inferior a los dos toques y la salida. */
+.puerto.observando article:has([data-accion="grave"]:not([hidden])) {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 5px;
+  max-width: min(94vw, 390px);
+  padding: 8px;
+  box-sizing: border-box;
+}
+.puerto.observando article:has([data-accion="grave"]:not([hidden])) :is(h2, p) {
+  grid-column: 1 / -1;
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+}
+.puerto.observando article:has([data-accion="grave"]:not([hidden])) button {
+  min-height: 44px;
+  min-width: 66px;
+  padding-inline: 8px;
+  margin: 0;
+}
+.puerto.observando article:has([data-accion="grave"]:not([hidden])) button:active {
+  background: #ffeeba;
+}

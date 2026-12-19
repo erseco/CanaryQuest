@@ -76,6 +76,8 @@ export interface Sitio {
   tender?: (puntadas: number[], colgado: boolean) => void;
   /** Interrumpe cualquier nota aún pendiente al abandonar la escena. */
   callar?: () => void;
+  /** Toque a mano en el campanario de Betancuria. */
+  repicar?: (indice: 0 | 1) => void;
   /** Actualización por fotograma para actores propios del lugar (p. ej. Bizcocho en el Risco). */
   actualizar?: (
     dt: number,
@@ -1007,6 +1009,7 @@ export function crearMaqueta(
     mecer(dt: number) { brisa.value += dt; },
     actualizarSitio: sitio?.actualizar,
     callar: sitio?.callar,
+    repicar: sitio?.repicar,
     puntoSitio: sitio?.puntoHablante,
     gato: sitio?.bizcocho,
   };

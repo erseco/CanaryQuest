@@ -13,7 +13,7 @@ describe('Betancuria', () => {
     expect(pisa(17, 5)).toBe(true); // puente
     expect(pisa(4, -53)).toBe(true); // nave sin techo del convento
     expect(pisa(0, -2)).toBe(false); // iglesia
-    expect(pisa(-5, -6.5)).toBe(false); // torre
+    expect(pisa(-5, 1.65)).toBe(false); // torre
     expect(pisa(17, 0)).toBe(false); // lecho del barranco
     expect(pisa(1, -50)).toBe(false); // muro sur del convento, fuera de la puerta
     expect(plano.sinMar).toBe(true);
@@ -85,6 +85,19 @@ describe('Betancuria', () => {
     expect(iglesia.llegar).toBe(poi);
     expect(rastroDe).toEqual({ mision: 'queso-majorero', mapa: 'betancuria' });
     expect(SITIOS.betancuria.isla).toBe('fuerteventura');
+  });
+
+  it('la portada principal y la torre se miran desde el mismo lado de la plaza', () => {
+    const puerta = rincones.find(r => r.llegar === poi)!;
+    const campanas = rincones.find(r => r.detalle?.tema === 'campanario')!;
+    expect(puerta.detalle?.tema).toBe('santa-maria');
+    expect(campanas.detalle!.x).toBeLessThan(puerta.x);
+    expect(campanas.detalle!.z).toBeGreaterThan(puerta.detalle!.z);
+    for (const x of [4, 8.4]) {
+      expect(pisa(x, 1.22)).toBe(false);
+      expect(pisa(x, 2.52)).toBe(true);
+    }
+    expect(pisa(-5.14, 3.54)).toBe(true);
   });
 
   it('los textos de los rincones son breves', () => {
