@@ -1689,3 +1689,10 @@ export const LIBRO = {
   teatro: 'El Pinar', firma: 'Publiteca · El Pinar',
   voltear: 'Dar la vuelta al marcapáginas', verPlumas: 'Ver las tres plumas',
 };
+
+
+export const MUELLE_CRUZ = {
+  nombre: 'El Muelle',
+  texto: 'El muelle pesquero, el puerto viejo del pueblo. Las barcas de colores se sacan a tierra cuando el mar del norte viene bravo.',
+  reverso: 'Fíjate en el barquillo azul. Los remos descansan en los bancos y hay un cabo enrollado junto a la proa. ¿Ves los dos calzos bajo el casco?',
+};

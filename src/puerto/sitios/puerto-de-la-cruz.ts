@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
+import { varada } from './barquillos';
 
 type Rect = [number, number, number, number];
 
@@ -482,8 +483,6 @@ export function trazarPuertoDeLaCruz(t: Taller): Sitio {
         r = 0.07 + azar() * 0.08;
       pieza(esfera, ['#5d5853', '#77716a', '#46413e'][i % 3], x, -0.28 * (z - 2.5) + r * 0.3, z, r * 1.2, r * 0.6, r);
     }
-    barquillo(-6.2, 3.3, 2.9, '#2f6db3', '#f4f1ea', -0.2);
-    barquillo(-1.8, 3.2, -2.9, '#c0392b', '#f4f1ea', -0.2);
     // Espigón viejo: piedra, bolardos y la baliza roja de la punta.
     pieza(caja, '#7a6f66', -7.5, -0.3, 8.5, 0.12, 1.1, 11);
     for (let z = 4; z < 14; z += 1.8) {
@@ -942,6 +941,7 @@ export function trazarPuertoDeLaCruz(t: Taller): Sitio {
 
   return {
     // Barcas de pesca en la dársena del muelle y una fondeada frente a la playa Jardín.
+    hitos: [varada(t)],
     amarres: [
       [0, -4.2, 8.5, 0.2],
       [2, -2.6, 10.6, -0.3],

@@ -203,6 +203,13 @@
   el recuerdo y 234 toques para resolver el libro en seis partidas.
   Los puentes más largos se pliegan en dos para dejar la rueda a la vista.
 
+- **El Muelle de Puerto de la Cruz**. Se baja a la playita desde la
+  calle del muelle entre los barquillos azul y rojo. Se han cerrado los
+  dos saltos laterales desde los cantiles. Toca cualquiera de las dos
+  barcas y pasa de la vista del varadero a los remos y la aduja de la azul.
+  Se simularon los dos toques en siete tamaños de pantalla y el retorno
+  a cada lado del muelle sin subir por el muro.
+
 ## Navegación, costa y comprobaciones
 
 - En el mapa, tocar un nombre o su marca traza una ruta de puntos por tierra.

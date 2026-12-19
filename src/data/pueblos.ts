@@ -7,7 +7,7 @@ import * as PUNTA from '../puerto/sitios/orchilla-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
+import { MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, TAMADUSTE, TRAMO } from './dialogos';
 import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -138,7 +138,7 @@ export interface Rincon {
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
   detalle?: { x: number; z: number; y: number; tema: 'aves' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
-    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin'; segunda: number };
+    | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada'; segunda: number };
   reverso?: string;
   /** Punto de misión que se alcanza al llegar aquí: se avisa con el evento `llegar`. */
   llegar?: string;
@@ -3310,6 +3310,9 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [-68.5, 2.5, -52, 20] }, // Lago Martiánez
       ],
       vallas: [
+        // La playita baja entre dos cantiles. Entrar por arriba entre los barquillos.
+        [-7.956, 2.47, -5.289, 4.977],
+        [-2.711, 2.47, -0.044, 4.977],
         [-16.5, 3, -11, 8.5], // Casa de la Aduana
         [43.8, 2.8, 49.2, 8.2], // castillo de San Felipe
         [-1, -13, 1, -11], // fuente de la plaza del Charco
@@ -3326,10 +3329,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     inicio: { x: -2, z: 1.2 },
     rincones: [
       {
-        nombre: 'El Muelle',
+        ...MUELLE_CRUZ,
         x: -4,
         z: 1.8,
-        texto: 'El muelle pesquero, el puerto viejo del pueblo. Las barcas de colores se sacan a tierra cuando el mar del norte viene bravo.',
+        vista: 0.114,
+        detalle: { tema: 'varada', x: -4, z: 3.891, y: -0.327, segunda: 2.324 },
       },
       {
         nombre: 'Casa de la Aduana',

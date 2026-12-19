@@ -1362,3 +1362,11 @@ El libro desplegable de la [Publiteca del Mentidero](https://www.aytoelpinar.org
 es una ficción inspirada en las casetas de intercambio. El texto, los
 mecanismos, las fachadas recortadas, el papel, la madera, las plumas y
 el marcapáginas son originales de CanaryQuest (GPL-3.0).
+
+
+## Barquillos del Puerto de la Cruz
+
+Los dos modelos sobre los callaos son originales de CanaryQuest (GPL-3.0).
+El casco se construye a partir de siete secciones y se coloca con la
+pendiente de la playa de la maqueta. Los colores, los remos y los
+calzos son interpretaciones del juego.

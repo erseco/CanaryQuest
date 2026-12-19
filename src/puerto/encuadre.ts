@@ -194,7 +194,8 @@ export function mirarDetalle(
   }
   const frenteIglesia = T.MathUtils.smoothstep(angulo, -1.939, -0.717);
   const campanario = 1 - T.MathUtils.smoothstep(angulo, -Math.PI, -2.936);
-  const escala = punto.tema === 'san-antonio' ? Math.min(0.437 + 0.305 * frenteIglesia, camara.aspect * (0.408 + 0.266 * frenteIglesia))
+  const escala = punto.tema === 'varada' ? Math.min(0.742, camara.aspect * (0.672 + 0.091 * T.MathUtils.smoothstep(angulo, 0.114, punto.segunda)))
+    : punto.tema === 'san-antonio' ? Math.min(0.437 + 0.305 * frenteIglesia, camara.aspect * (0.408 + 0.266 * frenteIglesia))
     : punto.tema === 'mentidero' ? Math.min(0.742, camara.aspect * (0.765 - 0.188 * T.MathUtils.smoothstep(angulo, 0.216, 2.931)))
     : punto.tema === 'campanas' ? Math.min(0.583 + 0.215 * campanario, camara.aspect * 1.089)
     : punto.tema === 'lagarto' ? Math.min(1.059, camara.aspect * 0.884)
@@ -205,6 +206,14 @@ export function mirarDetalle(
   if (camara.zoom !== zoom) {
     camara.zoom = zoom;
     camara.updateProjectionMatrix();
+  }
+  if (punto.tema === 'varada') {
+    // De los dos cantiles al cabo de proa del barquillo azul.
+    const k = T.MathUtils.smoothstep(angulo, 0.114, punto.segunda);
+    const centro = x - 2.146 * k, radio = 5.611 - 2.773 * k;
+    camara.position.set(centro + radio * Math.sin(angulo), y + 4.584 - 1.665 * k, z + radio * Math.cos(angulo));
+    camara.lookAt(centro, y - 0.349 + 0.33 * k, z);
+    return;
   }
   if (punto.tema === 'serin') {
     // Dejar sitio a las primarias al abrir las alas y al segundo
