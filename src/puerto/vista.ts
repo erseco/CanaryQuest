@@ -35,6 +35,7 @@ import { CAMION } from '../sistemas/Camion';
 import { ALBUM } from '../sistemas/Fotosub';
 import { FLETES, MANIFIESTO } from '../sistemas/Pescante';
 import { CALCO, ID_QUESO, PASOS_QUESO } from '../sistemas/Queso';
+import { DOMINO } from '../sistemas/Domino';
 import { CARGAS, turnoCarro } from '../sistemas/Reparto';
 import type { SalidaSilbo } from './vozSilbo';
 import { CLARO, ECO, ID_SILBO, MAESTRA, leccion, turnoSilbo } from '../sistemas/Silbo';
@@ -52,7 +53,7 @@ import {
   plantaInterior,
   type PuntoPuerto,
 } from './paseo';
-import { REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, LUGARES, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -584,6 +585,10 @@ export async function abrirPuerto(
     if (oficio) {
       quienHabla = OFICIOS[oficio].vecina;
       dialogo = [OFICIOS[oficio].consejo];
+    } else if (enBar()) {
+      quienHabla = TINO.nombre;
+      dialogo = conDomino() ? [TINO.deVuelta] : [...TINO.saludo, TINO.vecino];
+      if (conMarca()) dialogo.push(TINO.serin);
     } else if (enGeologia()) {
       quienHabla = BALANZA.persona;
       dialogo = conFicha() ? [...BALANZA.gracias] : [...BALANZA.consejo];
@@ -616,7 +621,9 @@ export async function abrirPuerto(
   const enGeologia = () => !!datosPartida && casaActual?.interior === 'geologia';
   const conCasa = () => !!datosPartida?.partida.inventario.includes(CASA);
   const conFicha = () => !!datosPartida?.partida.inventario.includes(MUESTRAS);
-  const conVecina = () => !!casaActual?.oficio || queseria() || enBuceo() || enMudada() || enGeologia();
+  const enBar = () => !!datosPartida && casaActual?.interior === 'mentidero';
+  const conDomino = () => !!datosPartida?.partida.inventario.includes(DOMINO);
+  const conVecina = () => !!casaActual?.oficio || enBar() || queseria() || enBuceo() || enMudada() || enGeologia();
   const queseria = () => !!datosPartida && casaActual?.interior === 'queseria';
   const conCalco = () => !!datosPartida?.partida.inventario.includes(CALCO);
   const conMesa = () => enColeccion() || (!!datosPartida && conVecina()) || !!objetoDisponible();
@@ -1134,8 +1141,28 @@ export async function abrirPuerto(
     if (!cambiando) return BALANZA.cambio;
     return BALANZA[ensayo];
   }
+  function jugarDomino() {
+    if (!datosPartida || !enBar() || trabajo?.open || dialogo.length) return;
+    teclas.clear();
+    ruta = [];
+    alLlegar = undefined;
+    velocidad = pesoCaminar = inclinacionGiro = 0;
+    const { partida, guardar, sonido, salidaSilbo } = datosPartida;
+    recoger.focus({ preventScroll: true });
+    iniciar(() => import('./domino/juego'), ({ abrirDomino }) => abrirDomino(root, partida.domino, conDomino(), (s, gana) => {
+      partida.domino = s;
+      if (gana && !conDomino()) {
+        partida.inventario.push(DOMINO);
+        habitacion.objeto.visible = true;
+        sol.shadow.needsUpdate = true;
+      }
+      guardar();
+      refrescar();
+    }, sonido, salidaSilbo));
+  }
   function recogerObjeto() {
     if (dialogo.length || trabajo?.open) return;
+    if (enBar()) return jugarDomino();
     if (enGeologia()) return probarBalanza();
     if (enColeccion()) return examinar();
     if (enMudada()) return jugarMudada();
@@ -1200,6 +1227,7 @@ export async function abrirPuerto(
       habitacion.matasellos(datosPartida?.partida.sellos ?? [], conCampana());
       habitacion.objeto.visible = conVapor();
     }
+    if (enBar()) habitacion.objeto.visible = conDomino();
     if (enMudada()) habitacion.mudarse(datosPartida?.partida.mudada ?? 0);
     if (enBuceo()) habitacion.exponer(datosPartida?.partida.fotosub ?? []);
     sol.shadow.needsUpdate = true;
@@ -1243,7 +1271,8 @@ export async function abrirPuerto(
   }
   barrio.casas.forEach((c) =>
     lugares.push({
-      nombre: c.interior === 'geologia' ? PINAR.casino.entrar : guia.entrar + ' ' + c.nombre,
+      nombre: c.interior === 'geologia' ? PINAR.casino.entrar
+        : c.interior === 'mentidero' ? PINAR.bar.entrar : guia.entrar + ' ' + c.nombre,
       punto: umbral(c), activar: () => entrar(c), gesto: c.anfitrion ? 'hablar' : 'usar',
     }),
   );
@@ -1537,6 +1566,10 @@ export async function abrirPuerto(
       recoger.textContent = conPostal() ? COLECCION.abrir : COLECCION.ver;
       irAMaquinas.textContent = conCampana() ? CORREO.otra : datosPartida?.partida.correo ? CORREO.continuar : CORREO.jugar;
     }
+    if (enBar()) {
+      vecina.textContent = TINO.hablar;
+      recoger.textContent = datosPartida?.partida.domino?.jugadas.length ? TINO.seguir : conDomino() ? TINO.otra : TINO.jugar;
+    }
     if (enMudada()) {
       vecina.textContent = MUDADA.hablar;
       recoger.textContent = conCamion() ? MUDADA.repetir : datosPartida?.partida.mudada ? MUDADA.continuar : MUDADA.abrir;
@@ -1577,6 +1610,7 @@ export async function abrirPuerto(
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual
         ? casaActual.interior === 'colmo' ? id ? GUINEA.hogar : GUINEA.hogarVisto
+          : enBar() ? conDomino() ? TINO.listo : TINO.bar
           : enGeologia() ? resultadoPesada()
           : enColeccion() ? conPostal() ? COLECCION.postal : COLECCION.buscar
           : enMudada() ? conCamion() ? MUDADA.hecho : MUDADA.mesa
@@ -1916,6 +1950,8 @@ export async function abrirPuerto(
       }
       if (conVecina() && ray.intersectObject(habitacion.vecino, true).length)
         return { gesto: 'hablar', hacer: pedirConsejo };
+      if (enBar() && habitacion.objeto.visible && ray.intersectObject(habitacion.objeto, true).length)
+        return { gesto: 'usar', hacer: jugarDomino };
       if (enGeologia() && ray.intersectObject(habitacion.objeto, true).some(({ object }) => object.parent?.visible))
         return { gesto: 'usar', hacer: jugarCasa };
       if (conMesa() && ray.intersectObject(habitacion.mesa, true).length)
@@ -2035,6 +2071,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyB' && !leer.hidden) {
         e.preventDefault();
         leerLibro();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyJ' && !recoger.hidden && enBar()) {
+        e.preventDefault();
+        jugarDomino();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !repartir.hidden) {

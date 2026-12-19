@@ -1471,3 +1471,10 @@ en los del paseo. La diferencia entre la huella de la empleita en el
 costado y la de la pinta en las caras sigue la [guía del queso de
 Fuerteventura](https://quesomajorero.es/wp-content/uploads/2022/12/GUIA_QUESOS_FUERTEV_digital-1.pdf#page=7).
 Los ocho rayos son la firma ficticia de Rosa en la historia.
+
+El salón, Tino, la cafetera, el dominó, sus fichas y sus sonidos de
+madera son creaciones propias (GPL-3.0). La referencia al café, las
+tapas y las partidas por la tarde procede de la [ficha de El Mentidero
+del Ayuntamiento de El Pinar](https://www.elpinardeelhierro.es/index.php/es/bares-restaurantes/el-pinar/item/199-el-mentidero).
+El interior, el personaje, el reparto de las fichas y el premio son
+invenciones para el juego.

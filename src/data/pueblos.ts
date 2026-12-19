@@ -99,7 +99,7 @@ export interface CasaPuerto {
   fondo: number;
   color: string;
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -3427,6 +3427,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     carretera: { x: -27.82, z: 42.07 },
     casas: [
       casa(PINAR.casino.nombre, -3.98, -5.834, 2.66, 5.94, 4.15, '#af4937', 'geologia'),
+      casa(PINAR.bar.nombre, 1.448, -5.748, 7.984, 5.94, 4.15, '#9d4b37', 'mentidero'),
     ],
     inicio: PINAR_FISICO.LLEGADA,
     rincones: [
@@ -3437,7 +3438,6 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...PINAR.libros, x: -3.73, z: 10.105, vista: 2.773,
         detalle: { tema: 'publiteca', ...PINAR_FISICO.LIBROS, y: PINAR_FISICO.PLAZA, segunda: 3.282 } },
       { ...PINAR.chachi, x: 12.35, z: -3.146, vista: -0.035 },
-      { ...PINAR.bar, x: 1.413, z: -3.153, vista: -0.22 },
       { ...PINAR.calle, x: 12.46, z: 13.362, vista: 3.052,
         detalle: { tema: 'la-paz', x: 12.35, z: 20.411, y: PINAR_FISICO.ESCALA, segunda: 3.381 } },
       { ...PINAR.templo, x: 15.47, z: 43.12, vista: -1.939, cartel: true,

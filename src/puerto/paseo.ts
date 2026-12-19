@@ -370,6 +370,7 @@ export function tocarPaseo(
 export function plantaInterior(casa?: CasaPuerto) {
   // Centro y dimensiones de la mesa, límite lateral y fondo del mueble de la izquierda.
   switch (casa?.interior) {
+    case 'mentidero': return { x: 2.276, z: 0.317, ancho: 2.282, fondo: 1.923, lado: -1.533, hasta: 1.327 };
     case 'geologia': return { x: 2.28, z: 0.187, ancho: 2.583, fondo: 1.923, lado: -1.61, hasta: 0.762 };
     case 'colmo': return { x: 2.39, z: 0.192, ancho: 2.33, fondo: 1.47, lado: -1.61, hasta: 0.883 };
     case 'coleccion': return { x: 2.45, z: 0, ancho: 1.82, fondo: 3.76, lado: -1.33, hasta: 0.874 };

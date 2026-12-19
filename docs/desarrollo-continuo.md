@@ -235,6 +235,18 @@
   Toca uno de los dos serines o elige «Serín canario». Tras el trino, pasa
   a la segunda página para seguirlo hasta la Publiteca. Si el viajero
   ocupa la acera, el segundo pájaro se queda en el tejadillo.
+- **Dominó con Tino**. Entra por cualquiera de las tres puertas del
+  Bar El Mentidero. Toca la mesa verde o pulsa J. Elige ficha con las
+  flechas y pulsa 1 para el sol o 2 para la luna. También puedes tocar
+  o arrastrar. Si no hay salida, pasa. Si se cierra la mesa, gana la
+  mano con menos puntos. H propone una jugada, E la hace, Z deshace.
+  Al salir con Esc se conserva la mano. Ganar deja una ficha en la
+  repisa y su gemela en la mochila.
+  Se recorrieron las 442 ramas finales de las nueve manos, 144 jugadas
+  por toque y 156 por arrastre en simulación. Se comprobó la entrada,
+  la charla con Tino, el acceso a la mesa y la salida por las puertas
+  y el letrero en seis configuraciones. Se reanudó una partida desde
+  la portada y se jugaron las nueve manos sin duplicar la ficha.
 - **La balanza de Cira**. Entra por la puerta de la izquierda del antiguo
   Casino. Habla con Cira, suelta la balanza y cambia los cubos de lado.
   Puedes tocar los objetos, usar los botones o pulsar E al acercarte.
@@ -366,5 +378,5 @@
 
 ## Prioridades
 
-- Abrir los bares de la plaza de El Mentidero en El Pinar.
+- En el Bar Chachi de El Pinar, dar la vuelta a las arepas.
 - Incluir el interior de Santa María. Continuar con el observatorio y La Graciosa.

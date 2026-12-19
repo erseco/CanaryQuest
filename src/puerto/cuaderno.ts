@@ -1,4 +1,4 @@
-import { CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
+import { TINO, CAJA, BIZCOCHO, LIBRO, CANTERIA, CUADERNO, GUARDADO, PESCANTE, OFICIOS, OBJETIVOS, PUERTO, TRAMO } from '../data/dialogos';
 import { MISIONES } from '../data/misiones';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { inicioOficio, reanudar, terminado } from '../sistemas/OficiosMogan';
@@ -115,6 +115,7 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
           if (pasos.length > inicioOficio(id).length)
             oficios.push(`${OFICIOS[id].titulo} · ${terminado(id, pasos) ? OFICIOS.hecho : OFICIOS.aMedias}`);
         }
+        if (partida.domino?.jugadas.length) oficios.push(TINO.guardada(partida.domino.mesa + 1));
         if (partida.lectura && !partida.inventario.includes(MARCAPAGINAS))
           oficios.push(`${LIBRO.titulo} · ${LIBRO.hoja(partida.lectura.pagina + 1)}`);
         if (partida.fletes && !partida.inventario.includes(MANIFIESTO))

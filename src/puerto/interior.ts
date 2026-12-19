@@ -4,6 +4,7 @@ import type { CasaPuerto } from '../data/pueblos';
 import { plantaInterior } from './paseo';
 import { persona } from './persona';
 import type { estadoBalanza } from '../sistemas/Balanza';
+import { barMentidero } from './domino/bar';
 import { salaEscolar } from './geologia/sala';
 import { casaDeColmo } from './guinea/casa';
 import { casaDeVerano, jugarEnLaMesa } from './mudada/casa';
@@ -24,6 +25,7 @@ export function crearInterior() {
   let actual: CasaPuerto | undefined;
   let marcar: ReturnType<typeof salaNaval> | undefined;
   let inclinar: ReturnType<typeof salaEscolar> | undefined;
+  let servir: ((t: number) => void) | undefined;
   let cargar: ((n: number) => void) | undefined;
   let artesana: ReturnType<typeof persona> | undefined;
   return {
@@ -52,8 +54,9 @@ export function crearInterior() {
         actual = casa;
         marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana, objeto) : undefined;
         inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa, objeto) : undefined;
-        cargar = marcar || inclinar ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
-        const ocupacion = inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
+        servir = casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
+        cargar = marcar || inclinar || servir ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
+        const ocupacion = servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
         artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;
         if (artesana) {
@@ -65,7 +68,12 @@ export function crearInterior() {
     },
     actualizar(t: number) {
       if (actual?.interior === 'reloj') pendulo.rotation.z = Math.sin(t * Math.PI) * 0.25;
+      servir?.(t);
       artesana?.caminar(t * 3, 0);
+      if (servir && artesana) {
+        const saludo = Math.max(0, Math.sin(t * 0.816)) ** 6;
+        artesana.senalar(1, saludo * (0.694 + 0.179 * Math.sin(t * 11.1)));
+      }
     },
   };
 }
