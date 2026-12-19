@@ -1998,3 +1998,12 @@ antigua en el patio. Para el paseo se han reunido los tres patios en un
 solo jardín y se ha inventado un atajo a Osorio. La numeración, la aguja
 de luz y la respuesta a los dos bronces son licencias del juego.
 Geometría, ornamentación y animación propias, bajo la licencia del proyecto.
+
+La jornada del [mercadillo dominical de Teror](https://teror.es/mercadillo-de-teror/)
+se inspira en los oficios y alimentos descritos por el Ayuntamiento en
+[Productos típicos](https://teror.es/productos-tipicos/) y el
+[Rincón del Agricultor](https://teror.es/2018-04-18-09-38-38/).
+Saro, Toño y Dori son personajes ficticios. El juego reúne en la Alameda
+tres puestos representativos del mercado que se extiende por el casco.
+Mesas, mercancías, rótulos y animaciones de creación propia, con la
+licencia del proyecto.

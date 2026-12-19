@@ -1,4 +1,5 @@
 import { TEROR } from '../../data/dialogos';
+import { delante, MESAS, MOSTRADORES } from '../teror/mercado-plano';
 import type { Rincon, Suelo } from '../../data/pueblos';
 
 export type Motivo = keyof typeof TEROR;
@@ -18,6 +19,11 @@ export const PARADAS: Rincon[] = [
   parada('pinoTallado', 17.704, -9.315, [17.704, 2.124, -12.427]),
   parada('alpispa', 19.921, -3.115, [17.704, 0.991, -3.019]),
   parada('alameda', 11.287, -17.453, [12.4, 1.4, -21.47]),
+  ...MESAS.map(id => {
+    const p = delante(id, 0, 2.347);
+    const foco = delante(id, 0, 0.617);
+    return parada(id, p.x, p.z, [foco.x, 1.286, foco.z]);
+  }),
   parada('episcopal', 14.353, -21.47, [17.552, 3.601, -21.47]),
   parada('cruzSiglo', 25.296, -26.112, [25.296, 2.798, -27.918]),
   parada('esfera', 28.622, -21.47, [30.724, 2.62, -21.47]),
@@ -69,8 +75,10 @@ export const ALAMEDA: Suelo[] = [
 ];
 
 export const BORDES: Suelo['r'][] = [
+  ...MOSTRADORES,
   [-4.267, -29.769, -3.68, -29.224], // remate de las dos albardillas
   [6.589, -24.666, 7.157, -24.16],
+  [6.589, -29.708, 7.157, -29.213],
   [16.849, -23.154, 17.598, -22.571], // jambas del portón
   [16.849, -20.369, 17.598, -19.786],
   [14.877, -24.171, 17.461, -23.112], // farolas y escalinata

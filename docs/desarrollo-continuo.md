@@ -23,7 +23,9 @@
   Por detrás de la basílica, la Alameda enlaza Osorio con el palacio.
   Cruza el portón, busca la cruz y toca la esfera del patio. J lleva
   al reloj si no hay golpes o reproduce el ritmo con aguja y luces.
-  Se simularon las 22 paradas, recargas, el paseo con Chispa y los toques
+  Busca la naranja, el pan y el panal en los toldos del mercadillo.
+  Se puede tocar cada producto, rótulo o vendedor para llegar a su mesa.
+  Se simularon las 25 paradas, recargas, el paseo con Chispa y los toques
   en ocho tamaños en la calle y en nueve en los relojes y las plazas.
   La importación del entorno no conectó con los servicios cartográficos.
   Queda cotejar las distancias de la maqueta con la cartografía.
@@ -670,6 +672,6 @@
 
 ## Prioridades
 
-- Llevar el paseo de Teror hasta los puestos del domingo y abrir un interior.
+- Dar a Saro un encargo jugable y conectar el mercado con un interior.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

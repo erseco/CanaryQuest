@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
+import { mercadillo } from '../teror/mercadillo';
 import { alameda } from '../teror/alameda';
 import { palacio } from '../teror/palacio';
 import { plazaTeresa } from '../teror/teresa';
@@ -482,6 +483,7 @@ export function trazarTeror(t: Taller): Sitio {
   const manzana = { frente, tejado, tenido, farolPared, hitos };
   const plazuela = plazaTeresa(t, manzana, frondoso);
   alameda(t, manzana);
+  const puestos = mercadillo(t.escena, hitos);
   const patio = palacio(t, manzana);
   const reloj = plazaDelPino(t, hitos, tenido(cal, blanco), tenido(cal, '#edbc62'));
   calleReal(t, manzana);
@@ -665,12 +667,13 @@ export function trazarTeror(t: Taller): Sitio {
     amarres: [],
     enSeco: [],
     hitos,
-    recortables: [...tintes.values(), ...reloj.materiales, ...patio.materiales],
+    recortables: [...tintes.values(), ...reloj.materiales, ...patio.materiales, ...puestos.materiales],
     repicar: reloj.repicar,
     callar: reloj.callar,
     actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, noche, reverso) {
       plazuela.actualizar(dt, tiempo, pos, detalle, reducir, noche, reverso);
       patio.actualizar(dt, detalle?.eco, reducir);
+      puestos.actualizar(dt, tiempo, pos, reducir, detalle, reverso);
       reloj.actualizar(dt, tiempo, (detalle?.motivo === 'bronce' || detalle?.motivo === 'esfera') && !!reverso, reducir);
     },
   };

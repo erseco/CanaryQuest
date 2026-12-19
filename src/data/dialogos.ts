@@ -3300,6 +3300,21 @@ export const TEROR = {
     texto: 'Por delante del templo está la plaza del Pino. A la vuelta, la Alameda. Aquí, los domingos, se instalan los puestos del mercado.',
     reverso: 'Desde el empedrado se ven las tejas de la iglesia y la cúpula. Para entrar en el palacio, busca las dos farolas de la escalinata.',
   },
+  huerta: {
+    nombre: 'La huerta de Saro',
+    texto: '«¡Buenos días! Soy Saro. Los domingos traigo la cosecha al Rincón del Agricultor. ¿Me ayudas a colocar la fruta?»',
+    reverso: '«Esa naranja aún lleva dos hojitas. ¿Ves la caja de listones? La hice con mi padre. Lleva aquí más domingos que yo».',
+  },
+  horno: {
+    nombre: 'El pan de Toño',
+    texto: '«Antes de que amaneciera ya tenía la leña en el horno. Acerca la nariz. ¿A qué huele el domingo en Teror?»',
+    reverso: '«A pan con chorizo. Mira cómo se unta. A mí me gusta el rojo, con pimentón. Mi hermana siempre me pide el blanco».',
+  },
+  miel: {
+    nombre: 'Los tarros de Dori',
+    texto: '«Saro y yo montamos los puestos juntas. Ella trae la fruta y yo pongo a su lado las ruedas de queso y los tarros de miel».',
+    reverso: '«Me guardo una cuña para el desayuno. Mira lo que le pongo encima. Con un hilo de miel basta».',
+  },
   episcopal: {
     nombre: 'Palacio Episcopal',
     texto: 'Teror regaló este palacio a los obispos que impulsaron la construcción de la basílica. Mira el escudo sobre el portón.',

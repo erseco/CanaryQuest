@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type { Rincon } from '../../data/pueblos';
+import { delante, PUESTOS } from './mercado-plano';
 
 const { smoothstep, lerp, clamp } = T.MathUtils;
 
@@ -169,6 +170,15 @@ export function mirarTeror(
         0.538 - 0.117 * f,
       );
       break;
+    case 'huerta':
+    case 'horno':
+    case 'miel': {
+      const lado = PUESTOS[motivo].muestra;
+      const ojo = delante(motivo, lado * (0.573 * f - 0.18) + 0.47 * u, 5.726 - 3.183 * f);
+      const centro = delante(motivo, lado * f, 0.423 + 0.382 * f);
+      vista(ojo.x, 1.798 + 0.249 * f, ojo.z, centro.x, 1.607 - 0.491 * f, centro.z, 0.776 + 0.209 * f, 0.592 + 0.185 * f);
+      break;
+    }
     case 'episcopal':
       vista(
         7.573 + 5.413 * f,
