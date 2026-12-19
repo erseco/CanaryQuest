@@ -39,7 +39,9 @@ export const Musica = {
 
   /** Una misma acción puede resolver un minijuego y su misión. */
   progreso(s: Phaser.Scene['sound'], fin: boolean) {
-    if (s.locked || s.mute || !s.volume || s.isPlaying('sfx-logro')) return;
+    // El mezclador sin audio de Phaser admite play, pero no consulta pistas.
+    // Una recompensa también debe completarse con ese gestor.
+    if (s.locked || s.mute || !s.volume || typeof s.isPlaying !== 'function' || s.isPlaying('sfx-logro')) return;
     if (s.isPlaying('sfx-avance')) {
       if (!fin) return;
       s.removeByKey('sfx-avance');
