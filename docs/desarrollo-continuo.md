@@ -217,6 +217,14 @@
 
 ## Navegación, costa y comprobaciones
 
+- Al pasear en 3D, cada pie toma la inclinación de la calle. El talón
+  y la punta se alternan sobre el mismo apoyo y las rodillas se flexionan
+  al frenar. La Restinga imprime la posición de cada suela en la arena.
+  En simulación se recorrieron 5.616 rutas, con 175.901 pisadas y cuatro
+  ritmos de pantalla. Se comprobó también la vuelta al hotel y a La Maceta
+  con una partida v1. Para repetir, corre por el dique, cambia de dirección
+  al bajar a la playa y para en la arena antes de que llegue la ola.
+
 - En el mapa, tocar un nombre o su marca traza una ruta de puntos por tierra.
   El aviso y E permiten parar y, al llegar, entrar. Se comprobaron los 502
   pares de marcas a cuatro ritmos y otras 7.408 salidas próximas a las marcas
@@ -294,6 +302,6 @@
 
 ## Prioridades
 
-- Abrir el Casino. Revisar la pisada en el paseo libre.
+- Completar la vuelta de Bizcocho a casa y abrir el Casino de El Pinar.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

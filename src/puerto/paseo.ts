@@ -1,4 +1,4 @@
-import { PUEBLOS, type Pueblo, type CasaPuerto } from '../data/pueblos';
+import { PUEBLOS, type Pueblo, type CasaPuerto, type Suelo } from '../data/pueblos';
 
 export const PASTOR = { x: 4.5, z: 1 };
 export const INICIO = { x: -5, z: 2.8 };
@@ -231,6 +231,15 @@ export function rutaPuerto(
   }
   return ruta;
 }
+function cotaLosa(s: Suelo, x: number, z: number, cota?: (x: number, z: number) => number) {
+  const [x0, z0, x1, z1] = s.r;
+  const px = Math.max(x0, Math.min(x1, x)), pz = Math.max(z0, Math.min(z1, z));
+  if (cota) return cota(px, pz);
+  if (s.y2 === undefined) return (s.y ?? 0) - (s.baja ?? 0) * Math.max(0, pz - 3.7);
+  const t = s.eje === 'x' ? (px - x0) / (x1 - x0) : (pz - z0) / (z1 - z0);
+  return (s.y ?? 0) + (s.y2 - (s.y ?? 0)) * t;
+}
+
 /** Altura del suelo: la joroba de cada puente, la arena que baja al agua, un pantalán flotante. */
 export function alturaPaseo(x: number, z: number, pueblo: Pueblo = 'mogan'): number {
   const { canales, playa, suelos, cota } = PUEBLOS[pueblo].plano;
@@ -241,18 +250,44 @@ export function alturaPaseo(x: number, z: number, pueblo: Pueblo = 'mogan'): num
     const s = suelos.find((s) => dentro(s.r, x, z, 1e-8))
       ?? suelos.find((s) => dentro(s.r, x, z, MARGEN_SUELO));
     if (!s) return cota?.(x, z) ?? 0;
-    const [x0, z0, x1, z1] = s.r;
-    const px = Math.max(x0, Math.min(x1, x)), pz = Math.max(z0, Math.min(z1, z));
-    if (cota) return cota(px, pz);
-    if (s.y2 === undefined) return (s.y ?? 0) - (s.baja ?? 0) * Math.max(0, pz - 3.7);
-    const t = s.eje === 'x' ? (px - x0) / (x1 - x0) : (pz - z0) / (z1 - z0);
-    return (s.y ?? 0) + (s.y2 - (s.y ?? 0)) * t;
+    return cotaLosa(s, x, z, cota);
   }
   if (cota) return cota(x, z);
   if (playa && x < -14.5) return z > 0 ? -0.16 * z : 0;
   if (Math.abs(z - 1) > 0.85) return 0;
   const canal = canales.find((c) => Math.abs(x - c) < 2.2);
   return canal === undefined ? 0 : 0.38 * Math.cos(((x - canal) * Math.PI) / 4.4);
+}
+
+/** Una bota puede asomar fuera de la franja transitable. La suela
+ * apoya en el borde de esa misma losa, incluso sobre un barranco.
+ * Solo se repasan las losas cercanas para los sondeos de ambos pies. */
+export function sueloParaBotas(pueblo: Pueblo) {
+  const { cota, suelos } = PUEBLOS[pueblo].plano;
+  if (cota) return cota;
+  if (!suelos?.length) return (x: number, z: number) => alturaPaseo(x, z, pueblo);
+  const cerca: Suelo[] = [];
+  let cx = Infinity, cz = Infinity;
+  return (x: number, z: number) => {
+    if (Math.abs(x - cx) > 0.96 || Math.abs(z - cz) > 0.96) {
+      cerca.length = 0;
+      for (const s of suelos) if (dentro(s.r, x, z, 1.72)) cerca.push(s);
+      cx = x;
+      cz = z;
+    }
+    let losa: Suelo | undefined, distancia = Infinity;
+    for (const s of cerca) {
+      const [x0, z0, x1, z1] = s.r;
+      const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1);
+      const d = dx * dx + dz * dz;
+      if (d < distancia) {
+        losa = s;
+        distancia = d;
+        if (d <= 1e-16) break;
+      }
+    }
+    return losa ? cotaLosa(losa, x, z) : alturaPaseo(x, z, pueblo);
+  };
 }
 
 type Vector = PuntoPuerto & { y: number };

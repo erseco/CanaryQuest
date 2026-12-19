@@ -207,10 +207,31 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   reunir(ojos);
   grupo.position.set(x, 0, z);
   const rodillaInversa = new T.Quaternion();
+  // El paseo libre coloca las piernas por separado sobre cada losa.
+  function bracear(fase: number, peso: number, giro: number, tiempo: number, carrera = T.MathUtils.clamp((peso - 1) / 0.42, 0, 1)) {
+    const amplitud = 0.48 * peso;
+    const paso = Math.sin(fase) * amplitud;
+    const reposo = Math.max(0, 1 - peso);
+    const aire = Math.sin(tiempo * 2.45) * reposo;
+    for (let i = 0; i < 2; i++) {
+      const { brazo, codo } = brazos[i];
+      const signo = i ? 1 : -1;
+      brazo.rotation.x = -signo * paso + 0.11;
+      brazo.rotation.z = signo * (0.085 + 0.085 * peso);
+      codo.rotation.set(-0.235 - 0.31 * peso - 0.45 * carrera, 0, 0);
+    }
+    tronco.rotation.set(0.083 * peso + 0.058 * carrera, paso * 0.23, -giro * 0.14 - paso * 0.05);
+    tronco.position.y = aire * 0.007;
+    mochila.rotation.x = 0.05 * Math.cos(2 * fase) * peso;
+    mochila.position.y = 0.235 + peso * 0.018 * Math.sin(2 * fase - 0.4);
+    cabeza.rotation.set(-0.06 * peso + aire * 0.038, giro * 0.38 - paso * 0.17 + reposo * Math.sin(1.31 * tiempo) * 0.13, giro * 0.05);
+    ojos.scale.y = 1 - 0.92 * Math.max(0, 1 - Math.abs((tiempo + 0.57 * x) % 4.65 - 2.35) * 10);
+  }
   const modelo = Object.assign(grupo, {
-    /** Corrige la postura de caminar en una senda con huellas conocidas.
+    /** Adapta las rodillas a las dos huellas sobre el relieve.
      * Bajamos la pelvis hasta que ambas piernas alcancen el apoyo real. */
-    apoyar(pies: readonly [Apoyo, Apoyo]) {
+    apoyar(pies: readonly [Apoyo, Apoyo], altura = pelvis.position.y) {
+      pelvis.position.y = altura;
       const radio = 2 * HUESO - 0.003;
       for (let i = 0; i < 2; i++) {
         const { posicion: p } = pies[i];
@@ -280,31 +301,19 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
       }
       brazos[0].codo.localToWorld(mano.set(0, -0.159, 0.012));
     },
+    bracear,
     caminar(fase: number, amplitud: number, giro = 0, tiempo = fase / 3) {
       const peso = amplitud / 0.48;
       const postura = apoyo(fase, peso);
-      const paso = Math.sin(fase) * amplitud;
-      const reposo = Math.max(0, 1 - peso);
-      const aire = Math.sin(tiempo * 2.45) * reposo;
       for (let i = 0; i < 2; i++) {
         const { muslo, rodilla, bota } = piernas[i];
         const apoyoPie = i ? postura.derecha : postura.izquierda;
         muslo.rotation.set(apoyoPie.cadera, 0, 0);
         rodilla.rotation.x = apoyoPie.rodilla;
         bota.rotation.set(apoyoPie.tobillo, 0, 0);
-        const { brazo, codo } = brazos[i];
-        const signo = i ? 1 : -1;
-        brazo.rotation.x = -signo * paso + 0.11;
-        brazo.rotation.z = signo * (0.085 + 0.085 * peso);
-        codo.rotation.set(-0.235 - 0.31 * peso - 0.45 * postura.carrera, 0, 0);
       }
       pelvis.position.y = CADERA + postura.altura;
-      tronco.rotation.set(0.083 * peso + 0.058 * postura.carrera, paso * 0.23, -giro * 0.14 - paso * 0.05);
-      tronco.position.y = aire * 0.007;
-      mochila.rotation.x = 0.05 * Math.cos(2 * fase) * peso;
-      mochila.position.y = 0.235 + peso * 0.018 * Math.sin(2 * fase - 0.4);
-      cabeza.rotation.set(-0.06 * peso + aire * 0.038, giro * 0.38 - paso * 0.17 + reposo * Math.sin(1.31 * tiempo) * 0.13, giro * 0.05);
-      ojos.scale.y = 1 - 0.92 * Math.max(0, 1 - Math.abs((tiempo + 0.57 * x) % 4.65 - 2.35) * 10);
+      bracear(fase, peso, giro, tiempo, postura.carrera);
     },
   });
   modelo.caminar(0, 0);

@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { RESTINGA } from '../../data/dialogos';
 import { NIVEL_MAR } from '../oleaje';
-import { nuevaPisada } from '../marcha';
+import { nuevaPisada, TOBILLO } from '../marcha';
 import type { Sitio, Taller } from '../maqueta';
 import { BAJADAS, COTA_ARENA, INCLINACION, LAVAPIES, MADERA, ORILLA, PIE, cotaArena } from './restinga-plano';
 
@@ -126,11 +126,14 @@ function huellas(t: Taller) {
         && viajero.position.x > 2.4 && viajero.position.x < 13.3) {
       const bota = viajero.getObjectByName(pie);
       if (bota) {
-        bota.getWorldPosition(posicion);
+        // La punta sigue la dirección del pie apoyado al frenar o cambiar de rumbo.
+        // La primera transformación actualiza también la matriz de toda la pierna.
+        bota.localToWorld(posicion.set(0, -TOBILLO, 0));
         const { x, z } = posicion;
         if (z > PIE + 0.09 && z < ORILLA + 0.067 && x > 2.95 && x < 12.62 &&
             (z > LAVAPIES.z + 0.62 || Math.abs(x - LAVAPIES.x) > 0.86)) {
-          pisadas.push({ x, z, giro: viajero.rotation.y, edad: 0 });
+          posicion.set(0, -TOBILLO, 0.194).applyMatrix4(bota.matrixWorld);
+          pisadas.push({ x, z, giro: Math.atan2(posicion.x - x, posicion.z - z), edad: 0 });
           if (pisadas.length > maximo) pisadas.shift();
         }
       }

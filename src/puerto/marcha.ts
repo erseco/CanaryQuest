@@ -6,11 +6,14 @@ export const CADERA = 0.515;
 export const HUESO = 0.23;
 export const TOBILLO = 0.09;
 
+/** Radianes de avance del paso por metro recorrido. */
+export const frecuencia = (peso: number) => 3.77 - 0.93 * Math.max(0, peso - 0.9);
+
 export function pasoViajero(fase: number, peso: number, distancia: number, dt: number) {
   const rapidez = dt > 0 ? Math.min(CORRER, distancia / dt) : 0;
   const meta = Math.min(1, rapidez / ANDAR) + Math.max(0, rapidez - ANDAR) / (CORRER - ANDAR) * 0.42;
   peso += (meta - peso) * (1 - Math.exp(-19 * dt));
-  return { fase: fase + Math.min(distancia, dt * CORRER) * (3.77 - 0.93 * Math.max(0, peso - 0.9)), peso };
+  return { fase: fase + Math.min(distancia, dt * CORRER) * frecuencia(peso), peso };
 }
 
 export function apoyo(fase: number, peso: number) {

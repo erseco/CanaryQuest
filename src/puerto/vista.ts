@@ -13,6 +13,7 @@ import { DISTANCIA_INICIAL, marcoPanorama, mirarDetalle, mirarPanorama, seguirPa
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
 import { ANCHO_COSTA, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
+import { pasosLibres } from './zancada';
 import { ANDAR, CORRER, girar, pasoViajero } from './marcha';
 import { prepararFaena } from './faena';
 import { cargarJuego, type Diorama } from './cargarJuego';
@@ -36,6 +37,7 @@ import { CLARO, ECO, ID_SILBO, MAESTRA, leccion, turnoSilbo } from '../sistemas/
 import { reunirCabras } from './rebano';
 import {
   alturaPaseo,
+  sueloParaBotas,
   tocarPaseo,
   enPuertaInterior, juntoALaMesa,
   camino,
@@ -499,6 +501,8 @@ export async function abrirPuerto(
   const nombre = root.querySelector('h1')!,
     selector = root.querySelector('select')!;
   const pos = jugador.position;
+  const relieve = sueloParaBotas(pueblo);
+  const apoyarBotas = pasosLibres(jugador, (x, z) => casaActual ? 0 : relieve(x, z));
   const sendero = root.querySelector<HTMLButtonElement>('[data-accion="sendero"]');
   const haciaPuntas = () => zona === GOLFO.maceta
     || (zona !== GOLFO.hotel && datosPartida?.partida.escala === ACCESO_MACETA);
@@ -1946,8 +1950,9 @@ export async function abrirPuerto(
     faseCaminar = paso.fase;
     pesoCaminar = paso.peso;
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
-    jugador.caminar(faseCaminar, 0.48 * pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
+    jugador.bracear(faseCaminar, pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
+    apoyarBotas(dt, faseCaminar, pesoCaminar, reducir);
     marca.position.y = pastor.position.y + 1.83 + (reducir ? 0 : Math.sin(tiempo * 2.4) * 0.07);
     marca.rotation.y = reducir ? 0 : tiempo;
     if (!casaActual) mecerBarcos(barcosVisibles, tiempo, reducir);
