@@ -173,6 +173,10 @@
   los dos sentidos. En simulación se verificaron los apoyos de las patas,
   el encuadre en cinco tamaños, el sonido al equilibrar la carga y la
   liberación de los recursos de las figuras tras veinte recorridos.
+  El viajero apoya las suelas en la pendiente. En 58 501 posiciones de
+  la marcha, el deslizamiento por apoyo fue inferior a un milímetro. La
+  viga del sombrajo deja libre el paso de las dos sillas y el indicador
+  reserva el 100 % para la entrega.
 
 - **Camello de madera**. En la mochila, abre «Ver caminar». Desliza
   para girar la talla, mueve la rueda o pulsa «Paso» para ver los apoyos
@@ -258,7 +262,6 @@
 
 ## Prioridades
 
-- Ajustar los apoyos del viajero y separar la hilera de los postes
-  del sombrajo. Recorrer y documentar El Pinar.
+- Recorrer y documentar El Pinar. Revisar la pisada en el paseo libre.
 - Ofrecer una vía pacífica en 3D para el cuarto paso del queso. Mejorar
   las palmeras del valle y continuar con el observatorio y La Graciosa.

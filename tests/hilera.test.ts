@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { Vector3 } from 'three';
+import { pasosDeGuia } from '../src/puerto/hilera/guia';
+import { persona } from '../src/puerto/persona';
 import { Hilera, PARADAS } from '../src/sistemas/Hilera';
 import { huella, RECORRIDO, suelo } from '../src/puerto/hilera/camino';
 import { pisada } from '../src/puerto/hilera/paso';
@@ -85,4 +88,46 @@ describe('la hilera de Orchilla', () => {
     expect(minimos).toBeGreaterThanOrEqual(2);
     expect(error).toBeLessThan(1e-8);
   });
+});
+
+it('fija las suelas de quien guía la hilera en curvas y rampas, y las reúne en las paradas', () => {
+  const modelo = persona(0, 0, false), andar = pasosDeGuia(modelo);
+  const j = new Hilera(RECORRIDO);
+  const pies = ['Bota izquierda', 'Bota derecha'].map(nombre => ({
+    bota: modelo.getObjectByName(nombre)!, marca: new Vector3(), apoyado: false,
+  }));
+  let arrastre = 0, minimo = 0, alAire = 0, altos = 0, pasos = 0;
+  const punto = new Vector3();
+  for (let k = 0; k < 3; k++) {
+    j.tramo = k;
+    for (let i = 0; i <= 700; i++) {
+      j.d = RECORRIDO * (PARADAS[k] + i / 700 * (PARADAS[k + 1] - PARADAS[k]));
+      j.enMarcha = i !== 0 && i !== 700;
+      j.velocidad = j.enMarcha ? 1.52 : 0;
+      andar(j, j.d * 0.65);
+      modelo.updateMatrixWorld(true);
+      let apoyos = 0;
+      for (const pie of pies) {
+        let separacion = Infinity;
+        for (const x of [-0.0925, 0.0925]) for (const z of [-0.09, 0.194]) {
+          punto.set(x, -0.09, z).applyMatrix4(pie.bota.matrixWorld);
+          separacion = Math.min(separacion, punto.y - suelo(punto.x, punto.z));
+        }
+        minimo = Math.min(minimo, separacion);
+        if (separacion > 1e-8) { pie.apoyado = false; continue; }
+        punto.set(0, -0.09, 0).applyMatrix4(pie.bota.matrixWorld);
+        if (pie.apoyado) arrastre = Math.max(arrastre, pie.marca.distanceTo(punto));
+        else { pie.marca.copy(punto); pasos++; }
+        pie.apoyado = true;
+        apoyos++;
+      }
+      if (!apoyos) alAire++;
+      if (!j.enMarcha && apoyos === 2) altos++;
+    }
+  }
+  expect(pasos).toBeGreaterThan(150);
+  expect(minimo).toBeGreaterThan(-0.0001);
+  expect(arrastre).toBeLessThan(0.001);
+  expect(alAire).toBe(0);
+  expect(altos).toBe(6);
 });

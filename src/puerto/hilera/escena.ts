@@ -1,6 +1,6 @@
 import * as T from 'three';
 import type { Hilera } from '../../sistemas/Hilera';
-import { ANDAR } from '../marcha';
+import { pasosDeGuia } from './guia';
 import type { persona } from '../persona';
 import { desmontarPiezas } from '../piezas';
 import { sombrasDePaso } from './sombras';
@@ -16,7 +16,7 @@ export type Pista = {
   animar: (dt: number, t: number, camara: T.PerspectiveCamera, quieto: boolean) => void;
 };
 
-const { sin, cos, atan2, max, min, PI } = Math;
+const { sin, cos, max, PI } = Math;
 const { smoothstep, lerp } = T.MathUtils;
 
 function encuadrar(camara: T.PerspectiveCamera, d: number, w: number, h: number, libre: Ventana) {
@@ -41,6 +41,7 @@ export function escenaHilera({ escena, sol, viajero, noche, animar }: Pista) {
   const camara = new T.PerspectiveCamera(36, 1, 0.16, 198);
   const inicial = viajero.position.clone(), giro = viajero.rotation.y;
   const figuras = new T.Group(), sombraDePaso = sombrasDePaso(figuras);
+  const caminar = pasosDeGuia(viajero);
   const guia = camello(true, sombraDePaso), segundo = camello(false, sombraDePaso);
   const luz = new T.HemisphereLight('#fff0c9', '#facbb1', 0.683 + noche * 1.184);
   figuras.add(guia.raiz, segundo.raiz, luz);
@@ -52,11 +53,8 @@ export function escenaHilera({ escena, sol, viajero, noche, animar }: Pista) {
     const d = j.d;
     guia.mover(d, t, j.inclinacion, j.peso, j.tranquilo);
     segundo.mover(d - 3.466, t, 0.782 * j.inclinacion, j.peso, j.tranquilo);
-    const p = huella(d + 2.564);
+    const p = caminar(j, t);
     sombraDePaso(p.x, p.z, 0, 0.941, 0.843);
-    viajero.position.set(p.x, p.y, p.z);
-    viajero.rotation.y = atan2(p.dx, p.dz);
-    viajero.caminar(d * 3.77, min(0.48, 0.48 * j.velocidad / ANDAR), 0, j.tranquilo ? 0 : t);
     encuadrar(camara, d, w, h, libre);
     if (quieto || t - sombra >= 0.066 || !j.enMarcha && sol.shadow.needsUpdate) {
       sol.shadow.needsUpdate = true;

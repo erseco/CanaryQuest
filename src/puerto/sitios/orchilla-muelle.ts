@@ -79,9 +79,12 @@ export function embarcadero(t: Taller) {
 export function carga(t: Taller) {
   const { pieza, formas: { caja, poste } } = t;
   const tablones = '#966949', liston = '#5c4336';
-  for (const u of [46.13, 48.5, 51.07]) for (const v of [-3.61, -1.64])
-    pieza(poste, liston, u, 2.439, v, 0.181, 2.58, 0.181);
-  for (const v of [-3.61, -1.64]) pieza(caja, liston, 48.6, 3.591, v, 5.55, 0.21, 0.17);
+  // La viga delantera deja libres el frente de carga y el paso de las sillas.
+  for (const v of [-3.61, -1.881]) {
+    const apoyos = v < -3 ? [46.13, 48.5, 51.07] : [46.13, 51.07];
+    for (const u of apoyos) pieza(poste, liston, u, 2.439, v, 0.181, 2.58, 0.181);
+    pieza(caja, liston, 48.6, 3.591, v, 5.55, 0.232, 0.181);
+  }
   for (let i = 0; i < 22; i++) pieza(caja, tablones, 45.949 + i * 0.25, 3.786, -2.626, 0.194, 0.163, 2.406);
   for (const z of [-3.29, -1.884]) pieza(caja, liston, 48.54, 1.253, z, 4.77, 0.144, 0.173);
   for (let i = 0; i < 14; i++) pieza(caja, tablones, 46.501 + i * 0.311, 1.368, -2.555, 0.291, 0.11, 1.78);

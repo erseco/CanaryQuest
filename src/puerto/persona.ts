@@ -3,6 +3,10 @@ import type { Oficio } from '../sistemas/OficiosMogan';
 import { apoyo, CADERA, HUESO, TOBILLO } from './marcha';
 import { tallerDePiezas } from './piezas';
 
+/** Centro del tobillo y orientación de la suela en el marco del personaje. */
+export type Apoyo = { posicion: T.Vector3; giro: T.Quaternion };
+export const SEMICADERA = 0.116;
+
 export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia') {
   const { pieza, reunir, bola } = tallerDePiezas();
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 10);
@@ -29,7 +33,7 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   const piernas: { muslo: T.Group; rodilla: T.Group; bota: T.Group }[] = [];
   const brazos: { brazo: T.Group; codo: T.Group }[] = [];
   for (const lado of [-1, 1]) {
-    const muslo = articulacion(pelvis, lado * 0.116, 0);
+    const muslo = articulacion(pelvis, lado * SEMICADERA, 0);
     const rodilla = articulacion(muslo, 0, -HUESO);
     const bota = articulacion(rodilla, 0, -HUESO);
     bota.name = lado < 0 ? 'Bota izquierda' : 'Bota derecha';
@@ -202,7 +206,32 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   }
   reunir(ojos);
   grupo.position.set(x, 0, z);
+  const rodillaInversa = new T.Quaternion();
   const modelo = Object.assign(grupo, {
+    /** Corrige la postura de caminar en una senda con huellas conocidas.
+     * Bajamos la pelvis hasta que ambas piernas alcancen el apoyo real. */
+    apoyar(pies: readonly [Apoyo, Apoyo]) {
+      const radio = 2 * HUESO - 0.003;
+      for (let i = 0; i < 2; i++) {
+        const { posicion: p } = pies[i];
+        const lateral = p.x - piernas[i].muslo.position.x;
+        const limite = p.y + Math.sqrt(Math.max(0, radio ** 2 - lateral ** 2 - p.z ** 2));
+        const margen = Math.max(0, 0.019 - Math.abs(pelvis.position.y - limite));
+        pelvis.position.y = Math.min(pelvis.position.y, limite) - margen * margen / 0.076;
+      }
+      for (let i = 0; i < 2; i++) {
+        const { muslo, rodilla, bota } = piernas[i];
+        const { posicion: p, giro } = pies[i];
+        const lateral = p.x - muslo.position.x;
+        const vertical = pelvis.position.y - p.y;
+        const alto = Math.hypot(lateral, vertical);
+        const flexion = Math.acos(Math.min(1, Math.hypot(alto, p.z) / (2 * HUESO)));
+        muslo.rotation.set(Math.atan2(-p.z, alto) - flexion, 0, Math.atan2(lateral, vertical), 'ZXY');
+        rodilla.rotation.x = 2 * flexion;
+        rodillaInversa.multiplyQuaternions(muslo.quaternion, rodilla.quaternion).invert();
+        bota.quaternion.multiplyQuaternions(rodillaInversa, giro);
+      }
+    },
     cabeza,
     senalar(lado: number, peso: number) {
       const { brazo, codo } = brazos[lado > 0 ? 1 : 0];
@@ -260,9 +289,9 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
       for (let i = 0; i < 2; i++) {
         const { muslo, rodilla, bota } = piernas[i];
         const apoyoPie = i ? postura.derecha : postura.izquierda;
-        muslo.rotation.x = apoyoPie.cadera;
+        muslo.rotation.set(apoyoPie.cadera, 0, 0);
         rodilla.rotation.x = apoyoPie.rodilla;
-        bota.rotation.x = apoyoPie.tobillo;
+        bota.rotation.set(apoyoPie.tobillo, 0, 0);
         const { brazo, codo } = brazos[i];
         const signo = i ? 1 : -1;
         brazo.rotation.x = -signo * paso + 0.11;
