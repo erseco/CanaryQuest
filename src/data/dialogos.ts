@@ -3255,3 +3255,44 @@ export const RONDA = {
   fin: 'Los ocho vuelven a quedarse quietos. Guarda la chapa. Pruébasela a Chispa en Menú → Mi viajero.',
   practica: 'Los dos perros vuelven a sus puestos. La chapa sigue en tu mochila.',
 };
+
+export const TEROR = {
+  plaza: { nombre: 'Plaza del Pino', texto: 'Cada 8 de septiembre, fiesta de la Virgen del Pino, patrona de Gran Canaria, esta plaza se llena de peregrinos llegados a pie.' },
+  basilica: { nombre: 'Basílica del Pino', texto: 'Se levantó entre 1760 y 1767. Se cuenta que la Virgen se apareció aquí, sobre un pino, en 1481.' },
+  amarilla: { nombre: 'Torre Amarilla', texto: 'La llaman así por el color de su piedra. Se inauguró en 1708 y es de lo poco que queda del templo anterior.' },
+  hoyo: { nombre: 'Fábrica de Donuts', texto: 'En Teror hay una fábrica de Donuts. Cada mañana salen de ella las furgonetas que los reparten por la isla.' },
+  agria: { nombre: 'Fuente Agria', texto: 'Un manantial de agua agria, con burbujas naturales. Abastece al pueblo desde hace siglos y aún hay quien viene a llenar garrafas.' },
+  aguas: { nombre: 'Aguas de Teror', texto: 'La planta embotelladora. Desde 1982, una empresa municipal envasa y vende el agua de la Fuente Agria.' },
+  finca: { nombre: 'Finca de Osorio', texto: 'Es del Cabildo desde 1981. Tiene una casona señorial rodeada de jardines y de bosque.' },
+  monte: { nombre: 'Laurisilva de Osorio', texto: 'Un resto de la laurisilva que cubría el norte de la isla: sobre todo laureles, con algún barbusano y brezos.' },
+  patronos: {
+    nombre: 'Casa de los Patronos',
+    texto: 'Este balcón mira a la plaza. Si fueras de visita, tendrías que doblar la esquina. ¿Ves por dónde se entra?',
+    reverso: 'Por la calle Herrería. En la casa se labraron dos escudos en piedra, el de la Virgen del Pino y el de los Manrique de Lara.',
+  },
+  calle: {
+    nombre: 'Calle Real de la Plaza',
+    texto: 'Sigue la curva del empedrado. A un lado, la teja protege los balcones de madera. ¿Qué cambia en la acera de enfrente?',
+    reverso: 'Aquí la piedra sostiene el balcón. La baranda es de hierro forjado. Fíjate en las curvas que dibuja el metal.',
+  },
+  henriquez: {
+    nombre: 'Casa de los Henríquez',
+    texto: 'El balcón del número 10 ocupa casi toda la fachada. Esta es la casa más antigua de la calle. Lleva aquí desde el siglo XVII.',
+    reverso: 'El portón daba paso al patio. Abajo se guardaba el grano y arriba dormía la familia. ¿Te imaginas el ruido al descargar los sacos?',
+  },
+  telegrafo: {
+    nombre: 'Casa Bethencourt López',
+    texto: 'En el número 7 vivió un comerciante a finales del siglo XIX. Para mandar un mensaje desde aquí había que subir la escalera.',
+    reverso: 'Arriba estaba el telégrafo. Los impulsos cortos y largos viajaban por un cable. En el otro extremo se convertían en palabras.',
+  },
+  barberia: {
+    nombre: 'La antigua barbería',
+    texto: 'Un sillón frente al espejo y unas tijeras. Así recordamos la barbería que abrieron el padre y el tío de José Quesada en 1914.',
+    reverso: 'José empezó aquí con catorce años. Hasta el cierre, en 2010, venían vecinos a cortarse el pelo y otros que solo querían conversar.',
+  },
+  chorizo: {
+    nombre: 'Fábrica de chorizo',
+    texto: '¿Ves los dos colores de la ristra? En Teror hay chorizo blanco y rojo. Al rojo le da ese color el pimentón.',
+    reverso: 'El de aquí es blando. Abres el pan por la mitad y lo untas. Los domingos se come en el mercadillo.',
+  },
+};

@@ -9,6 +9,13 @@
   a Agaete. Lidia enseña a lanzar y controlar la tensión del sedal, también
   por turnos. El catalejo se entrega una sola vez. Las gaviotas se posan en
   los norayes y levantan el vuelo al acercarse el viajero.
+- **Teror**. En la calle Real, toca la acera de madera y la de forja.
+  Abre las dos páginas de los Patronos, la casa del telégrafo, la de los
+  Henríquez, la barbería y la tienda. Gira junto al número 10. Se deben
+  ver el balcón y el viajero. En simulación se probaron las 14 paradas,
+  la recarga, el paseo con Chispa y los toques en ocho tamaños. La
+  importación del entorno no conectó con los servicios cartográficos.
+  Queda cotejar las distancias de la maqueta con la cartografía.
 - **Triana y Vegueta**. Desde Munguía, toca los números 76 a 82, la
   sombrerería, la rosa y el teatro. Al avanzar cambia el encuadre. El
   cartel de Vegueta lleva a Obispo Codina y permite volver. Cuatro vecinos
@@ -652,6 +659,6 @@
 
 ## Prioridades
 
-- Recorrer la calle Real de Teror y sus balcones hasta el mercadillo.
+- Llevar el paseo de Teror hasta los puestos del domingo y abrir un interior.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

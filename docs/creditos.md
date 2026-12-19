@@ -1944,3 +1944,21 @@ se sintetiza a partir de ondas y ruido, sin grabaciones externas.
 Las variantes de Chispa en los paseos y los mapas reutilizan las figuras
 y la postura de reposo propias del juego. Los ocho fotogramas de trote
 por aspecto, el pañuelo y la cola se dibujan en el lienzo de Phaser.
+
+### Teror, de la plaza a la calle Real
+
+Diseño y modelado propios, con la licencia del proyecto. El trazado
+es una maqueta girada y abreviada. Los bancales, la orientación de
+las casas, la secuencia de escaparates, los rótulos y el horizonte
+de medianías son interpretaciones. Se consultaron las descripciones
+del Ayuntamiento de Teror sobre [las calles y plazas](https://teror.es/calles-y-plazas/),
+[las casas históricas](https://teror.es/casas-historicas/),
+[la Casa de los Henríquez](https://teror.es/casa-de-los-henriquez/)
+y [la Casa de los Patronos](https://teror.es/casa-de-los-patronos/).
+Las dos tallas del portal son alusiones sencillas a los escudos.
+
+El sillón y las tijeras evocan la [antigua barbería de José Quesada](https://teror.es/2016-03-02-10-09-15/).
+El escaparate de embutidos combina las dos variedades descritas en
+[Productos típicos](https://teror.es/productos-tipicos/) y en la visita
+de [Turismo de Gran Canaria](https://www.grancanaria.com/blog/es/article/teror-tiene-un-sabor-especial/).
+La tienda es ficticia. No se han incorporado fotografías o grabaciones.

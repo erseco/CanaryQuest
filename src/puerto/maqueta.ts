@@ -1015,7 +1015,7 @@ export function crearMaqueta(
     cristal,
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])]),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'teror'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,
     iluminarBrujula: sitio?.iluminarBrujula,

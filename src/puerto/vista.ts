@@ -158,7 +158,8 @@ export async function abrirPuerto(
   const julan = pueblo === 'el-julan';
   const triana = pueblo === 'triana';
   const vegueta = plano.sitio === 'vegueta';
-  const medianias = vegueta || triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
+  const teror = pueblo === 'teror';
+  const medianias = teror || vegueta || triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
   let apertura = pueblo === 'dunas' ? 1.935 : vegueta ? 2.371 : triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
@@ -176,6 +177,7 @@ export async function abrirPuerto(
     : jameos ? async () => (await import('./sitios/jameos')).cieloMalpais()
     : sebo ? async () => (await import('./sebo/risco')).panoramaChinijo()
     : julan ? async () => (await import('./sitios/julan-horizonte')).horizonteJulan()
+    : teror ? async () => (await import('./teror/medianias')).horizonteTeror()
     : triana || vegueta ? async () => (await import('./triana/cielo')).cieloTriana()
     : pinar ? async () => (await import('./sitios/pinar-horizonte')).horizontePinar()
     : villa ? async () => (await import('./sitios/villa-horizonte')).horizonteVilla()
@@ -550,8 +552,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = vegueta ? -1.533 : triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = vegueta ? 17.358 : triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = teror ? -.063 : vegueta ? -1.533 : triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = teror ? 18.86 : vegueta ? 17.358 : triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -2946,7 +2948,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura) : undefined);
+      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura, teror) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(pardelas?.g.visible && !verPardelas.hidden ? [pardelas.g] : []),
         ...(chispa?.grupo.visible && datosPartida?.partida.chispa === undefined ? [chispa.grupo] : []),
@@ -2954,7 +2956,7 @@ export async function abrirPuerto(
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     ).find(hit => (hit.object !== retalRosa || hit.object.visible)
-      && ((!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object)) || !paredRecortada(camara, pos, hit.point, apertura)));
+      && ((!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object)) || !paredRecortada(camara, pos, hit.point, apertura, teror)));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
@@ -3278,7 +3280,7 @@ export async function abrirPuerto(
     // En El Río, que también quepan las gradas desde la punta del trampolín.
     camara.zoom = casaActual ? Math.min(0.86, camara.aspect * 0.78)
       : pueblo === 'dunas' ? T.MathUtils.clamp(camara.aspect * 1.86, .687, 1)
-      : rambleta || hilario || jameos || triana || vegueta ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
+      : rambleta || hilario || jameos || triana || vegueta || teror ? T.MathUtils.clamp(camara.aspect * 1.215, .483, 1)
       : plano.sitio === 'tamaduste' || orchilla || pinar || julan || sebo || roque ? T.MathUtils.clamp(camara.aspect * 1.49, 0.662, 1) : 1;
     camara.updateProjectionMatrix();
   }
@@ -3558,6 +3560,10 @@ export async function abrirPuerto(
     aula?.actualizar(dt, tiempo, camara, jugador.visible && !casaActual && !lance, reducir, ancho, alto);
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);
+    if (teror) {
+      const calle = T.MathUtils.smoothstep(pos.x, 9.17, 15.4) * (1 - T.MathUtils.smoothstep(pos.x, 41.84, 46.7));
+      apertura = 2.453 + (2.963 + 9.971 * calle) * T.MathUtils.smoothstep(pendiente ?? 0, .477, 1.036);
+    }
     if (vegueta) apertura = 2.371 + 2.942 * T.MathUtils.smoothstep(pendiente ?? 0, .633, 1.454);
     if (rambleta) apertura = 1.434 + 1.35 * T.MathUtils.smoothstep(-pos.z, 1, 3.2);
     despejar(escaparate || casaActual || lance || detalle ? undefined : pos, apertura);

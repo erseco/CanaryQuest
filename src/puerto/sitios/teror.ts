@@ -1,9 +1,11 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Sitio, Taller } from '../maqueta';
+import { huertas } from '../teror/medianias';
+import { calleReal } from '../teror/calle';
 
 type Rect = [number, number, number, number];
-/** Hacia dónde mira una fachada; el norte es −z. */
+/** Coordenadas locales del paseo. La basílica queda hacia −z. */
 type Lado = 'n' | 's' | 'e' | 'o';
 /** Giro de una fachada: 0 mira al sur (+z), π al norte, π/2 al este y −π/2 al oeste. */
 const GIRO: Record<Lado, number> = { s: 0, n: Math.PI, e: Math.PI / 2, o: -Math.PI / 2 };
@@ -13,7 +15,7 @@ const GIRO: Record<Lado, number> = { s: 0, n: Math.PI, e: Math.PI / 2, o: -Math.
  * Plaza al este con sus casas de balcones y, comprimidos en los bordes para que se lleguen andando,
  * la Fuente Agria y la planta embotelladora abajo en el barranco (oeste), la Finca de Osorio con su
  * casona, el jardín y la laurisilva arriba (norte) y la fábrica de Donuts en la carretera de El Hoyo
- * (este). La cámara mira al norte, a la fachada de la basílica. Las zonas pisables están en
+ * (este). Se entra mirando a la fachada de la basílica. Las zonas pisables están en
  * `PUEBLOS.teror.plano.suelos`: si se mueve una calle, hay que moverla también allí.
  */
 export function trazarTeror(t: Taller): Sitio {
@@ -83,7 +85,7 @@ export function trazarTeror(t: Taller): Sitio {
     } else tejados.push(triangulos([...faldon, ...testeros]));
   }
   function cocer(geos: T.BufferGeometry[], material: T.MeshStandardMaterial, escala: number) {
-    const planas = geos.map((g) => {
+    const planas = geos.map(g => {
       const n = g.index ? g.toNonIndexed() : g;
       if (n !== g) g.dispose();
       n.deleteAttribute('uv');
@@ -242,17 +244,66 @@ export function trazarTeror(t: Taller): Sitio {
     for (let i = 0; i < 6; i++) {
       const a = i * 2.4 + x,
         dd = i ? r * 0.55 : 0;
-      pieza(esfera, ['#2f5230', '#3a6136', '#466e3c', '#2a4a2c'][i % 4], x + Math.cos(a) * dd, y + h + (i % 3) * 0.35, z + Math.sin(a) * dd, r * 0.7, r * 0.55, r * 0.7);
+      pieza(
+        esfera,
+        ['#2f5230', '#3a6136', '#466e3c', '#2a4a2c'][i % 4],
+        x + Math.cos(a) * dd,
+        y + h + (i % 3) * 0.35,
+        z + Math.sin(a) * dd,
+        r * 0.7,
+        r * 0.55,
+        r * 0.7,
+      );
     }
   }
-  /** Árbol grande de la plaza, de copa ancha y oscura. */
+  /** Copas escalonadas. Un pasillo de luz entre los dos árboles
+   * permite ver los balcones desde el centro de la plaza. */
   function frondoso(x: number, z: number) {
-    pieza(poste, '#6e5c4a', x, 1.5, z, 0.55, 3.0, 0.55);
-    for (let i = 0; i < 9; i++) {
-      const a = i * 2.3,
-        dd = i ? 1.6 : 0;
-      pieza(esfera, ['#2f5a34', '#3b6a3c', '#46773f'][i % 3], x + Math.cos(a) * dd, 4.0 + (i % 3) * 0.5, z + Math.sin(a) * dd, 1.8, 1.2, 1.8);
+    pieza(poste, '#7b5f46', x, 1.65, z, 0.437, 3.352, 0.457);
+    // La copa junto al balcón se extiende hacia el campanario.
+    const copa = x > 0 && z === 4 ? z - 0.736 : z;
+    for (let i = 0; i < 5; i++) {
+      const a = i * Math.PI * 0.4 + x * 0.271;
+      const c = Math.cos(a),
+        s = Math.sin(a);
+      pieza(
+        poste,
+        '#876948',
+        x + 0.548 * c,
+        3.376 + (i % 2) * 0.338,
+        (copa + z) / 2 + 0.548 * s,
+        0.172,
+        1.885,
+        0.183,
+        0.761 * s,
+        0,
+        -0.766 * c,
+      );
+      pieza(
+        esfera,
+        ['#437447', '#507f3f', '#51783c'][i % 3],
+        x + 1.084 * c,
+        4.234 + (i % 2) * 0.554,
+        copa + 0.911 * s,
+        1.393,
+        1.174,
+        1.216,
+      );
+      for (let j = 0; j < 3; j++) {
+        const d = 1.542 + j * 0.219;
+        pieza(
+          esfera,
+          ['#78a544', '#669142', '#97ac49'][j],
+          x + d * c - 0.314 * j * s,
+          4.041 + 0.614 * Math.sin(i + j * 3) + j * 0.371,
+          copa + 0.912 * d * s + 0.314 * j * c,
+          0.813 - j * 0.103,
+          0.659,
+          0.733,
+        );
+      }
     }
+    pieza(esfera, '#779545', x, 5.183, copa, 1.816, 1.048, 1.872);
   }
   function banco(x: number, z: number, giro: number, y0 = 0) {
     const p = frente(x, z, giro, y0);
@@ -262,24 +313,37 @@ export function trazarTeror(t: Taller): Sitio {
   }
 
   // --- El terreno: el pueblo a cota 0, la bajada y el barranco al oeste, la finca arriba al norte ---
-  superficie(caja, tenido(adoquin, '#9a9083'), 29, -0.05, 5, 82, 0.1, 70, 1.5); // el casco
+  superficie(caja, tenido(adoquin, '#9a9083'), 31.91, -0.05, -4.281, 87.82, 0.1, 51.438, 1.5); // el casco
   const rampaX = (x0: number, x1: number, z0: number, z1: number, y: number, y2: number, color: string, alto = 0.1) => {
     const L = x1 - x0;
-    pieza(caja, color, (x0 + x1) / 2, (y + y2) / 2 - alto / 2, (z0 + z1) / 2, Math.hypot(L, y2 - y), alto, z1 - z0, 0, 0, Math.atan2(y2 - y, L));
+    pieza(
+      caja,
+      color,
+      (x0 + x1) / 2,
+      (y + y2) / 2 - alto / 2,
+      (z0 + z1) / 2,
+      Math.hypot(L, y2 - y),
+      alto,
+      z1 - z0,
+      0,
+      0,
+      Math.atan2(y2 - y, L),
+    );
   };
-  rampaX(-32, -12, -30, 40, -3, 0, '#6f7f4a', 0.2); // ladera del barranco
+  rampaX(-32, -12, -30, 21.467, -3, 0, '#6f7f4a', 0.2); // ladera del barranco
   rampaX(-32, -12, 9.5, 13, -3, 0, '#8d8478', 0.24); // la bajada, empedrada
-  pieza(caja, '#62763f', -56, -3.1, 5, 48, 0.2, 70); // fondo del barranco
+  pieza(caja, '#62763f', -56, -3.1, -4.28, 48, 0.2, 51.44); // fondo del barranco
   superficie(caja, tenido(adoquin, '#9d9486'), -39, -2.98, 9.5, 14, 0.06, 13, 1.5); // explanada de la fuente
   pieza(caja, '#4f6b3a', 0, 2.4, -60, 160, 0.2, 60); // suelo del monte, arriba
   // Muro de contención bajo la finca, de mampostería con musgo.
   pieza(caja, '#6d6a5e', 0, -0.3, -30.15, 160, 5.6, 0.3);
-  for (let i = 0; i < 60; i++) pieza(esfera, i % 2 ? '#56703f' : '#6b7f48', -78 + i * 2.6 + azar(), -1 + azar() * 3.2, -29.95, 0.5, 0.3, 0.12);
+  for (let i = 0; i < 60; i++)
+    pieza(esfera, i % 2 ? '#56703f' : '#6b7f48', -78 + i * 2.6 + azar(), -1 + azar() * 3.2, -29.95, 0.5, 0.3, 0.12);
   // Callejón empedrado que sube a Osorio entre muros.
   {
     const L = 30,
       a = Math.atan2(2.5, L);
-    pieza(caja, '#8d8478', -10.25, 1.25 - 0.12, -15, 3.5, 0.24, Math.hypot(L, 2.5), a);
+    pieza(caja, '#8d8478', -10.25, 1.25 - 0.12, -15, 3.614, 0.24, Math.hypot(L, 2.5) + 0.114, a);
     pieza(caja, '#d9cdb4', -8.35, 1.3, -15, 0.3, 2.2, 30, a); // tapia hacia la basílica
   }
   // Pretil de piedra en lo alto del muro, con la entrada de la finca.
@@ -318,10 +382,6 @@ export function trazarTeror(t: Taller): Sitio {
     [11.5, 13.4],
   ])
     farol(x, z);
-  // La calle Real, empedrada, con su cinta de losas por el medio.
-  superficie(caja, tenido(adoquin, '#8f8579'), 28, 0.0, 11.25, 32, 0.04, 3.5, 1.1);
-  pieza(caja, '#b5ab9b', 28, 0.035, 11.25, 32, 0.02, 0.9);
-
   // --- Basílica de Nuestra Señora del Pino: tres naves a dos aguas, fachada encalada con pilastras
   // de cantería azul, tres portadas, balaustrada con florones y el reloj entre las campanas ---
   const naves = '#f1ece0';
@@ -352,7 +412,8 @@ export function trazarTeror(t: Taller): Sitio {
     // Muro de la fachada: el cuerpo central, más alto, y los laterales.
     muro(blanco, 0, 5.1, 0.25, 6, 10.2, 0.5);
     for (const s of [-1, 1]) muro(blanco, s * 4.75, 3.6, 0.25, 3.5, 7.2, 0.5);
-    for (const u of [-6.4, -3.05, 3.05, 6.4]) f.d(caja, azul, u, Math.abs(u) > 4 ? 3.6 : 5.1, 0.55, 0.4, Math.abs(u) > 4 ? 7.2 : 10.2, 0.14);
+    for (const u of [-6.4, -3.05, 3.05, 6.4])
+      f.d(caja, azul, u, Math.abs(u) > 4 ? 3.6 : 5.1, 0.55, 0.4, Math.abs(u) > 4 ? 7.2 : 10.2, 0.14);
     f.d(caja, azul, 0, 0.3, 0.55, 13.1, 0.6, 0.14);
     f.d(caja, azul, 0, 7.2, 0.6, 13.2, 0.3, 0.24);
     // Portadas: la mayor, de medio punto con pilastras y frontón; las laterales, más sencillas.
@@ -478,9 +539,9 @@ export function trazarTeror(t: Taller): Sitio {
     }
   }
   // Al oeste, la manzana del callejón de Osorio, con las fachadas hacia él.
-  hilera(-30, 9.5, (a, b) => {
+  hilera(-29.498, 9.123, (a, b) => {
     const m = (a + b) / 2;
-    casa([-20, a, -12.4, b], 3.6 + azar() * 1.6, 'e', elige(paleta), true, m < 0 ? (-2.5 * m) / 30 : 0, 0);
+    casa([-20, a, -12.756, b], 3.6 + azar() * 1.6, 'e', elige(paleta), true, m < 0 ? (-2.5 * m) / 30 : 0, 0);
   });
   // Al sur, entre la plaza y la cámara, no hay casas: un pretil bajo y huertos, para no tapar al viajero.
   function pretil(x0: number, x1: number, z: number, y0 = 0) {
@@ -497,56 +558,19 @@ export function trazarTeror(t: Taller): Sitio {
   ])
     hilera(-29.5, z1, (a, b) => casa([x0 + 0.2, a, x1 - 0.2, b], 3 + azar() * 1.5, 'o', elige(paleta), false));
 
-  // --- Calle Real de la Plaza: la acera norte, de dos plantas y balcones, mira a la cámara ---
-  // Casa de los Patronos de la Virgen: casa solariega con portada de cantería y balcón corrido.
-  muro('#efe2bf', 15.75, 3.2, 6.25, 7.5, 6.4, 6.5);
-  tejado(15.75, 6.4, 6.25, 7.9, 6.9, 1.6);
-  {
-    const p = fachada([12, 3, 19.5, 9.5], 's');
-    pieza(caja, azul, 15.75, 0.25, 6.25, 7.54, 0.5, 6.54);
-    p.d(caja, '#3f2a1c', -1.6, 1.25, 0.03, 1.3, 2.5, 0.05);
-    for (const s of [-1, 1]) p.d(caja, azul, -1.6 + s * 0.85, 1.35, 0.07, 0.36, 2.7, 0.14);
-    p.d(caja, azul, -1.6, 2.85, 0.1, 2.3, 0.24, 0.24);
-    p.d(caja, azul, -1.6, 3.35, 0.06, 0.8, 0.7, 0.1);
-    p.d(caja, '#a39070', -1.6, 3.35, 0.12, 0.5, 0.45, 0.03);
-    for (const u of [0.9, 2.6]) ventana(p, u, 1.4, verdeMadera);
-    balcon(p, 0.4, 4.0, 6.2, verdeMadera);
-    for (const u of [-2.3, -0.2, 1.8]) puertaBalcon(p, u, 4.0, verdeMadera);
-    for (const s of [-1, 1])
-      for (let k = 0, y = 0.5; y < 6.1; k++, y += 0.36) p.d(caja, azul, s * (3.75 - (k % 2 ? 0.1 : 0.17)), y + 0.17, 0.02, k % 2 ? 0.2 : 0.34, 0.33, 0.06);
-    farolPared(p, -3.0, 2.9);
-  }
-  // Fábrica y tienda de chorizo: casa de dos plantas con el rótulo, el escaparate y las ristras.
-  muro('#f4ecd9', 36, 2.6, 6.25, 5, 5.2, 6.5);
-  tejado(36, 5.2, 6.25, 5.4, 6.9, 1.3);
-  {
-    const p = fachada([33.5, 3, 38.5, 9.5], 's');
-    pieza(caja, azul, 36, 0.2, 6.25, 5.04, 0.4, 6.54);
-    p.d(caja, '#7a2a1e', 0, 2.75, 0.08, 4.0, 0.55, 0.08); // rótulo
-    for (let k = 0; k < 7; k++) p.d(esfera, '#c0392b', -1.5 + k * 0.5, 2.75, 0.14, 0.16, 0.12, 0.04);
-    p.d(caja, '#8f3a22', 0, 2.38, 0.5, 4.4, 0.08, 1.0, 0.25); // toldo
-    p.d(caja, azul, -1.0, 1.15, 0.03, 2.0, 1.8, 0.05);
-    p.luz(-1.0, 1.2, 0.07, 1.7, 1.4);
-    for (let k = 0; k < 6; k++)
-      for (let j = 0; j < 3; j++) p.d(esfera, j % 2 ? '#b8442a' : '#9e3220', -1.7 + k * 0.28, 1.6 - j * 0.28, 0.12, 0.07, 0.13, 0.07);
-    puerta(p, 1.3, 2.1, '#5b3b27');
-    balcon(p, 0, 3.25, 3.6, '#5b3b27');
-    for (const u of [-1.2, 1.2]) puertaBalcon(p, u, 3.25, '#5b3b27');
-  }
-  hilera(19.5, 33.5, (a, b) => casa([a, 3, b, 9.5], elige([4.6, 5.0, 5.4]), 's', elige(paleta), true));
-  hilera(38.5, 44, (a, b) => casa([a, 3, b, 9.5], elige([4.6, 5.0]), 's', elige(paleta), true));
+  const hitos: NonNullable<Sitio['hitos']> = [];
+  calleReal(t, { frente, tejado, tenido, farolPared, hitos });
   // Detrás, hasta la torre y el caserón, tejados y patios.
   hilera(24, 44, (a, b) => casa([a, -6, b, 3], 3.2 + azar() * 1.2, 's', elige(paleta), false));
   // Más allá, el resto del casco: hileras de casas sencillas con su callejón entre una y otra.
   function relleno(x0: number, x1: number, z0: number, z1: number) {
-    for (let z = z0; z1 - z > 4; z += 7.5) hilera(x0, x1, (a, b) => casa([a, z, b, Math.min(z + 6, z1)], 3 + azar() * 1.6, 's', elige(paleta), false));
+    for (let z = z0; z1 - z > 4; z += 7.5)
+      hilera(x0, x1, (a, b) => casa([a, z, b, Math.min(z + 6, z1)], 3 + azar() * 1.6, 's', elige(paleta), false));
   }
   relleno(24.2, 44, -29.5, -6.5);
   relleno(44, 58, -29.5, -8.5);
   relleno(58.5, 76, -29.5, 7.5);
   relleno(-6.3, 6.3, -29.5, -24.5);
-  // La acera sur, del lado de la cámara, queda abierta con su pretil.
-  pretil(12, 44, 13.4);
 
   // --- Fábrica de Donuts, en la carretera de El Hoyo: nave con muelles de carga y furgonetas ---
   muro('#efe6d6', 51, 3, -0.25, 14, 6, 15.5);
@@ -603,7 +627,8 @@ export function trazarTeror(t: Taller): Sitio {
   }
   banco(-42, 14.5, Math.PI, yb);
   banco(-35, 14.5, Math.PI, yb);
-  farol(-46.4, 15.5);
+  farolPared(frente(-46.42, 15.5, 0, yb), 0, 2.084);
+  pieza(poste, hierro, -46.42, yb + 1.157, 15.5, 0.091, 2.314, 0.091);
   // Planta embotelladora de Aguas de Teror: nave blanca con franja azul, portones y palés.
   muro('#f4f3ef', -52, yb + 3, 8.5, 11, 6, 13);
   pieza(caja, '#d9dcdc', -52, yb + 6.08, 8.5, 11.2, 0.16, 13.2);
@@ -631,11 +656,11 @@ export function trazarTeror(t: Taller): Sitio {
   pieza(cupula, '#c9cdd0', -55, yb + 7, 0.5, 1.1, 0.5, 1.1);
   // Casas que bajan con la calle hacia el barranco: la acera norte mira a la cámara.
   const cotaBajada = (x: number) => -3 + (3 * (x + 32)) / 20;
-  hilera(-32, -20, (a, b) => casa([a, 4, b, 9.3], 4.4 + azar() * 0.8, 's', elige(paleta), true, cotaBajada((a + b) / 2), yb));
+  hilera(-31.61, -20, (a, b) => casa([a, 4, b, 9.103], 4.4 + azar() * 0.8, 's', elige(paleta), true, cotaBajada((a + b) / 2), yb));
 
   // --- Finca de Osorio, arriba: casona de dos plantas, jardín de parterres y la laurisilva ---
   const yf = 2.5;
-  superficie(caja, tenido(adoquin, '#b7a98c'), -9, yf + 0.03, -37, 42, 0.06, 14, 1.2); // paseos de tierra
+  superficie(caja, tenido(adoquin, '#b7a98c'), -9, yf + 0.03, -37, 42.07, 0.06, 14.08, 1.2); // paseos de tierra
   muro('#f6f1e4', 0, yf + 3.3, -48.75, 16, 6.6, 8.5);
   tejado(0, yf + 6.6, -48.75, 16.4, 8.9, 2.0);
   muro('#f6f1e4', -10.5, yf + 2.2, -50, 5, 4.4, 6);
@@ -644,7 +669,8 @@ export function trazarTeror(t: Taller): Sitio {
     const p = fachada([-8, -53, 8, -44.5], 's', yf);
     pieza(caja, '#c9a14e', 0, yf + 0.3, -48.75, 16.06, 0.6, 8.56);
     for (const s of [-1, 1])
-      for (let k = 0, y = 0.6; y < 6.4; k++, y += 0.36) p.d(caja, '#c9a14e', s * (8 - (k % 2 ? 0.1 : 0.17)), y + 0.17, 0.02, k % 2 ? 0.2 : 0.34, 0.33, 0.06);
+      for (let k = 0, y = 0.6; y < 6.4; k++, y += 0.36)
+        p.d(caja, '#c9a14e', s * (8 - (k % 2 ? 0.1 : 0.17)), y + 0.17, 0.02, k % 2 ? 0.2 : 0.34, 0.33, 0.06);
     puerta(p, 0, 2.6, verdeMadera);
     for (const u of [-6, -3.5, 3.5, 6]) ventana(p, u, 1.5, verdeMadera);
     // Galería de madera en la planta alta, de punta a punta del cuerpo central.
@@ -659,15 +685,26 @@ export function trazarTeror(t: Taller): Sitio {
     pieza(caja, '#3f6a35', x0 + 2.5, yf + 0.3, -38, 5, 0.6, 8);
     pieza(caja, '#5b8a45', x0 + 2.5, yf + 0.62, -38, 4.2, 0.06, 7.2);
     for (let i = 0; i < 12; i++)
-      pieza(esfera, ['#8fa8d8', '#d68fb8', '#b9a2d8', '#f0f0f4'][i % 4], x0 + 0.8 + (i % 3) * 1.7, yf + 0.85, -41 + Math.floor(i / 3) * 2, 0.42, 0.34, 0.42);
+      pieza(
+        esfera,
+        ['#8fa8d8', '#d68fb8', '#b9a2d8', '#f0f0f4'][i % 4],
+        x0 + 0.8 + (i % 3) * 1.7,
+        yf + 0.85,
+        -41 + Math.floor(i / 3) * 2,
+        0.42,
+        0.34,
+        0.42,
+      );
   }
   pieza(octogono, '#8a8279', 0, yf + 0.25, -32.5, 2.2, 0.5, 2.2);
   pieza(octogono, '#8fc5cc', 0, yf + 0.48, -32.5, 1.9, 0.04, 1.9);
   pieza(poste, '#8a8279', 0, yf + 0.9, -32.5, 0.25, 0.8, 0.25);
   banco(-8, -43.5, 0, yf);
   banco(8, -43.5, 0, yf);
-  farol(-14, -31);
-  farol(10, -31);
+  for (const x of [-14, 10]) {
+    farolPared(frente(x, -31, 0, yf), 0, 2.084);
+    pieza(poste, hierro, x, yf + 1.157, -31, 0.092, 2.314, 0.092);
+  }
   // La laurisilva: espesa alrededor de la finca, con laureles sueltos junto al sendero.
   laurel(-22.5, -36.5, yf, 3.4, 2.4);
   laurel(-27.5, -42.5, yf, 3.0, 2.2);
@@ -695,8 +732,9 @@ export function trazarTeror(t: Taller): Sitio {
   ])
     pieza(esfera, '#557a46', x, 0, z, w, h, 30);
 
+  huertas(t);
   cocer(tejados, teja, 1.85);
   for (const [color, geos] of muros) cocer(geos, tenido(cal, color), 2.6);
   for (const g of [arco, octogono, disco, aguja, cupula, rosca]) g.dispose();
-  return { amarres: [], enSeco: [] };
+  return { amarres: [], enSeco: [], hitos, recortables: [...tintes.values()] };
 }
