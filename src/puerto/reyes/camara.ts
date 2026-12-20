@@ -54,6 +54,16 @@ export function mirarReyes(c: T.PerspectiveCamera, p: NonNullable<Rincon['detall
   };
   const { x, y, z } = p;
   switch (p.motivo) {
+    case 'tabobo': {
+      const vuelo = p.vuelo?.amplitud ?? 0;
+      const r = 1.854 + 1.036 * vuelo;
+      const giroLateral = 0.395 * sin(giro) + 0.067;
+      lente(c, min(1.476 - 0.433 * vuelo, c.aspect * (1.164 - 0.119 * vuelo)) * clamp(ampliacion, 0.8, 1.116));
+      const centro = y - 0.066 * vuelo;
+      c.position.set(x + r * sin(giroLateral), centro + 0.496 + vuelo * 0.413, z - r * cos(giroLateral));
+      c.lookAt(x, centro, z);
+      return;
+    }
     case 'fachada':
       return ver(
         [-0.578, 4.563, 8.911, 0.271, 6.236, -0.516, 0.489, 0.51],
@@ -63,7 +73,7 @@ export function mirarReyes(c: T.PerspectiveCamera, p: NonNullable<Rincon['detall
     case 'bronces':
       return ver(
         [9.127, 7.138, 4.043, x, 8.398, z, 0.509, 0.576],
-        [7.363, 8.279, -0.969, 3.471, 8.414, -1.194, 0.978, 0.731],
+        [7.363, 8.362, -0.969, 3.471, 8.321, -1.194, 0.89, 0.728],
         0.49,
         0.491,
       );

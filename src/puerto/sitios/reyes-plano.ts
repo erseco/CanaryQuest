@@ -54,6 +54,9 @@ export const PARADAS = [
   visita('piedra', -1.677, -28.636, -3.527, 5.494, -29.205),
   visita('cancela', EJE, -36.835, EJE, 6.207, CANCELA),
 ];
+// El tabobo tiene sus propias pausas y se puede visitar desde las
+// campanas o las rosetas sin interrumpir la vuelta de ocho paradas.
+export const RINCONES = [...PARADAS, visita('tabobo', -4.374, 4.296, -3.608, 2.641, 7.084)];
 export function siguienteReyes(x: number, z: number, actual?: string) {
   const i = actual ? PARADAS.findIndex(r => r.nombre === actual) : paradaCercana(PARADAS, x, z);
   const paso =

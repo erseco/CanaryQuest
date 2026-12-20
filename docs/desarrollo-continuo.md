@@ -384,7 +384,11 @@
 - **Santuario de Los Reyes**. La pista desde El Sabinar cruza la cancela
   junto a la Piedra de los Regidores. Desde Orchilla se llega por el corral
   de la Cueva del Caracol. T enlaza ocho paradas y E cambia de lado.
-  En la segunda vista del campanario toca los bronces o pulsa 1 y 2.
+  En la segunda vista del campanario toca un bronce o pulsa 1 o 2.
+  El tabobo sale de la cornisa. Tócalo o pulsa J aquí o en las rosetas.
+  E sigue su vuelo a la azotea, J frena y T pausa o cambia de postura
+  con movimiento reducido. Se simularon los tres accesos, la recarga
+  y el espacio para las alas por encima del diálogo en catorce tamaños.
   Se probaron las 110 rutas, el paso en los dos sentidos, el regreso a
   cada desvío, la recarga y los encuadres con diálogo en catorce tamaños.
   Toca la puerta o pulsa J para entrar en la nave. Dentro, J visita
@@ -785,6 +789,5 @@
 
 ## Prioridades
 
-- Dar vida al patio y al sendero de Los Reyes con aves que reaccionen a los bronces.
 - Revisar el interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

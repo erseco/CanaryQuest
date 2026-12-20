@@ -2200,3 +2200,10 @@ El [Obispado de Tenerife](https://comunicacionobispadodetenerife.blogspot.com/20
 documenta la reposición del retablo y el aprovechamiento de piezas de tea.
 La luz a distintas horas, las tallas y el mobiliario son recreaciones
 originales del juego bajo la licencia del proyecto.
+
+Para el tabobo se consultaron la [ficha de Centinela para Canarias](https://www.biodiversidadcanarias.es/centinela/especie/V00015?lang=es),
+los [nombres locales en CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Abubilla)
+y la [descripción de la abubilla de SEO/BirdLife](https://seo.org/ave/abubilla-comun/).
+Se ha ampliado su tamaño para ver las franjas de las alas y la cresta.
+La visita a las campanas es una escena inventada. Modelo, animación y
+reclamo sintetizado originales bajo la licencia del proyecto.

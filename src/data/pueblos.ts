@@ -3634,7 +3634,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sitio: 'reyes', orillas: [], canales: [], palmeras: [], sinFaroles: true, sinMar: true,
       foco: [-4.6, -6.4], bruma: [40, 121], suelos: LOS_REYES.SUELOS,
     },
-    inicio: LOS_REYES.INICIO, rincones: LOS_REYES.PARADAS,
+    inicio: LOS_REYES.INICIO, rincones: LOS_REYES.RINCONES,
     casas: [{
       nombre: NAVE_REYES.nombre, x: 0, z: -8.461, ancho: 6.846, fondo: 16.612, alto: 4.24,
       color: '#fcf2d9', interior: 'santuario', acceso: UMBRAL_REYES,

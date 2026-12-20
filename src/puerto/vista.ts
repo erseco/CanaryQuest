@@ -94,7 +94,7 @@ import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { Repique, MAX_GOLPES, type Campana } from '../sistemas/Repique';
-import { NAVE_REYES, PASEO_REYES, SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { NAVE_REYES, REYES, PASEO_REYES, SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -876,10 +876,11 @@ export async function abrirPuerto(
       refrescar();
       return;
     }
-    if (!julan) return;
+    if (!julan && !reyes) return;
     cerrarDialogo();
     accion.focus({ preventScroll: true });
-    visitar(lugares.findIndex(l => l.nombre === CERNICALO.nombre));
+    const ave = reyes ? REYES.tabobo : CERNICALO;
+    visitar(lugares.findIndex(l => l.nombre === ave.nombre));
   }
   function detenerAve() {
     if (!detalle?.vuelo || pausaAve.hidden || trabajo?.open) return;
@@ -2242,6 +2243,7 @@ export async function abrirPuerto(
     accion.focus();
   }
   function entrar(c: CasaPuerto) {
+    if (reyes) callar?.();
     if (c.llegar && !c.oficio) avisar?.('llegar', { poi: c.llegar });
     giroRincon = undefined;
     centroCalle.copy(centro);
@@ -2449,7 +2451,7 @@ export async function abrirPuerto(
         if (detalle.reflejo === 'entrega') dialogo = [HILARIO.abrir, HILARIO.destello];
         else if (detalle.reflejo) dialogo[1] = HILARIO.recuerdo;
       }
-      if (detalle.tema === 'cernicalo' || detalle.tema === 'charca' || detalle.motivo === 'alpispa')
+      if (detalle.tema === 'cernicalo' || detalle.tema === 'charca' || detalle.motivo === 'alpispa' || detalle.motivo === 'tabobo')
         detalle.vuelo = { lento: false, pausa: false, pose: 0 };
       jugador.visible = detalle.tema === 'lavapies';
       if (jugador.visible) jugador.rotation.y = -1.67;
@@ -2556,6 +2558,7 @@ export async function abrirPuerto(
   const panelPolar = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === AZUL.polar.nombre);
   const mimbres = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === AZUL.varas.nombre);
   const brocal = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === BARBA.aljibe.nombre);
+  const tabobo = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === REYES.tabobo.nombre);
   const bisbita = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === SABINAR.ave.nombre);
   const arenaBrega = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === JOAPIRA.arena.nombre);
   const piezasCarro = relieves.filter(o => lugares[aRincon.get(o)!]?.nombre === BETANCURIA.carro.nombre);
@@ -2732,21 +2735,24 @@ export async function abrirPuerto(
     construir.hidden = !enGeologia() || !!dialogo.length;
     andarHastaParada.hidden = vega ? !!casaActual || (!!dialogo.length && detalle?.tema !== 'vega'
       && quienHabla !== VEGA.convento.nombre && quienHabla !== VEGA.plaza.nombre)
-      : reyes ? !!casaActual || (!!dialogo.length && detalle?.tema !== 'reyes')
+      : reyes ? !!casaActual || detalle?.motivo === 'tabobo' || (!!dialogo.length && detalle?.tema !== 'reyes')
       : sabinar || azul || barba || rambleta || hilario || jameos ? !!dialogo.length && !detalle
       : (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
     verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
     const observando = detalle?.vuelo;
     const quieta = movimientoReducido.matches;
     const alAtril = !andarHastaParada.hidden && quienHabla === JULAN.paradas.at(-1)?.nombre;
+    const alTabobo = reyes && dialogo.length === 1 && (detalle?.motivo === 'bronces' || detalle?.motivo === 'bejeques');
     pausaAve.hidden = !observando || dialogo.length !== 1;
-    verCernicalo.hidden = !alAtril && (pausaAve.hidden || quieta);
-    if (!verCernicalo.hidden) verCernicalo.textContent = alAtril ? CERNICALO.ir : observando?.lento ? CERNICALO.normal : CERNICALO.camara;
+    verCernicalo.hidden = !alTabobo && !alAtril && (pausaAve.hidden || quieta);
+    if (!verCernicalo.hidden) verCernicalo.textContent = alTabobo ? REYES.tabobo.atajo : alAtril ? CERNICALO.ir : observando?.lento ? CERNICALO.normal : CERNICALO.camara;
     if (observando && !pausaAve.hidden) {
       pausaAve.textContent = quieta ? CERNICALO.pose : observando.pausa ? CERNICALO.reanudar : CERNICALO.pausa;
       const charca = MASPALOMAS.charca;
       const alpispa = TEROR.alpispa;
-      dialogo[0] = detalle?.motivo === 'alpispa'
+      dialogo[0] = detalle?.motivo === 'tabobo'
+        ? quieta || observando.pausa ? REYES.tabobo.estados[observando.pose] : REYES.tabobo.reverso
+        : detalle?.motivo === 'alpispa'
         ? [alpispa.reverso, alpispa.salto, alpispa.caza, alpispa.orilla][observando.pose]
         : detalle?.tema === 'charca'
           ? [charca.reverso, charca.remover, charca.lance, charca.salto][observando.pose]
@@ -3452,6 +3458,8 @@ export async function abrirPuerto(
         return { gesto: 'usar', hacer: irANisa };
       if (!verAguada.hidden && ray.intersectObjects(brocal, false).length)
         return { gesto: 'usar', hacer: irAlAljibe };
+      if (reyes && !verCernicalo.hidden && detalle?.motivo !== 'tabobo' && ray.intersectObjects(tabobo, false).length)
+        return { gesto: 'mirar', hacer: observarAve };
       if (!verBisbita.hidden && detalle?.motivo === 'ave' && ray.intersectObjects(bisbita, false).length)
         return { gesto: 'usar', hacer: () => jugarCaminero() };
       if (!verBrega.hidden && dialogo.length === 1 && detalle?.motivo === 'arena' &&

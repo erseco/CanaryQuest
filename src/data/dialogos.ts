@@ -3879,6 +3879,17 @@ export const PASEO_REYES = {
   senal: 'El Sabinar', faro: 'Orchilla', ermita: 'Los Reyes', raya: 'Valverde', caracol: 'El Caracol',
 };
 export const REYES = {
+  tabobo: {
+    nombre: 'El tabobo de La Dehesa', atajo: 'J · Ver el tabobo',
+    texto: '¡Up, pu, pu, pu! Es una abubilla. En Canarias también la llaman tabobo. Hunde el pico curvo entre los bejeques en busca de larvas.',
+    reverso: 'Fíjate en las bandas blancas de las alas y la cola. Cuando se posa abre la cresta de puntas negras.',
+    estados: [
+      'El pico largo y curvo llega al alimento escondido en la tierra.',
+      'Las alas son anchas y redondeadas. Mira las bandas blancas y negras por encima de las plumas.',
+      'Al posarse, despliega la cresta en abanico. Las puntas son negras.',
+      'La banda blanca atraviesa la cola. En el vuelo alterna los aleteos con breves planeos.',
+    ],
+  },
   fachada: {
     nombre: 'Los Reyes de La Dehesa', atajo: 'Mirar la ermita',
     texto: '¿Ves los cuatro sillares oscuros de la esquina? El resto del muro desaparece bajo la cal. A la derecha asoma la cruz.',
@@ -3887,7 +3898,7 @@ export const REYES = {
   bronces: {
     nombre: 'El campanario de Los Reyes', atajo: 'A las campanas',
     texto: 'Desde el patio parece que hay una sola campana. Sigue la escalera por fuera de la ermita y mira de lado.',
-    reverso: '¡Una detrás de otra! Toca los bronces o pulsa 1 y 2 para escuchar cómo se mezclan las dos notas.',
+    reverso: '¡Una detrás de otra! Toca los bronces o pulsa 1 y 2. Mira al tabobo en la cornisa cuando suena el primer golpe.',
   },
   alero: {
     nombre: 'A la sombra del alero', atajo: 'Rodear la nave',
@@ -3897,7 +3908,7 @@ export const REYES = {
   bejeques: {
     nombre: 'Rosetas en la cal', atajo: 'A los bejeques',
     texto: 'De lejos parecen flores. Mira de cerca los bejeques del arco. Cada pétalo es en realidad una hoja gruesa.',
-    reverso: 'Las hojas carnosas guardan agua. Las viejas caen y dejan esas medias lunas que rodean el tallo.',
+    reverso: 'Las hojas carnosas guardan agua. Las que caen dejan medias lunas en el tallo. Entre estas rosetas busca comida un tabobo.',
   },
   arco: {
     nombre: 'El arco de entrada', atajo: 'Cruzar el arco',
