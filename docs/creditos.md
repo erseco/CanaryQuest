@@ -2263,3 +2263,12 @@ las dimensiones interiores, la barra de repostería y Dácil son una
 recreación para el juego. La [ficha de la quesadilla de El Hierro en CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Quesadilla_de_El_Hierro)
 describe sus ingredientes y su forma. Modelos y texturas originales
 bajo la licencia del proyecto.
+
+**Las flores de Dácil** sigue la ficha anterior y el testimonio de
+la familia de [Adrián Gutiérrez e Hijas en Cámaras de Comercio de Canarias](https://artsandculture.google.com/story/quesadillas-adri%C3%A1n-guti%C3%A9rrez-e-hijas-camaras-de-comercio-de-canarias/0wWRmfPc9EQwNA?hl=es).
+La [Universidad de La Laguna](https://periodismo.ull.es/quesadillas-herrenas-un-dulce-que-representa-la-gastronomia-de-la-isla/)
+describe también la producción en Guarazoca. Son licencias del juego
+las tres vueltas del molino, la bandeja giratoria, los tiempos, los
+avisos y la caja de regalo. No se pretende reproducir la receta de un
+obrador concreto. Utensilios, comida, dibujo del hotel y muestras de
+sonido originales bajo la licencia del proyecto.

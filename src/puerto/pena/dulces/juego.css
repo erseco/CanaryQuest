@@ -1,0 +1,83 @@
+dialog.diorama.quesadillas {
+  background: linear-gradient(#31190ef0, transparent 20%, transparent 76%, #231310ed);
+}
+.quesadillas header small {
+  color: #ffe2a1;
+}
+.quesadillas p {
+  background: #452416f7;
+  border-color: #eba255;
+}
+.quesadillas .campo {
+  cursor: grab;
+}
+.quesadillas .campo:active {
+  cursor: grabbing;
+}
+.quesadillas.listo p {
+  background: #12363ff5;
+  border-color: #76ffd5;
+}
+.quesadillas.prisa p {
+  background: #651c18fa;
+  border-color: #ffcd53;
+}
+.quesadillas .mandos .principal {
+  min-width: 6.9rem;
+}
+.quesadillas .mandos .principal[aria-disabled='true'] {
+  opacity: 0.79;
+}
+.quesadillas .mandos .guia {
+  min-width: 5.1rem;
+}
+@media (max-width: 390px) {
+  .quesadillas header h2 {
+    font-size: 15px;
+  }
+  .quesadillas header small {
+    font-size: 11px;
+  }
+  .quesadillas header > div:last-child {
+    gap: 0.21em;
+  }
+  .quesadillas .mandos button:not(.volver) {
+    padding-inline: 0.39em;
+  }
+  .quesadillas .mandos .principal {
+    min-width: 5.55rem;
+  }
+  .quesadillas .mandos .guia {
+    min-width: 4rem;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  .quesadillas header h2 {
+    font-size: 15px;
+  }
+  .quesadillas .mandos .guia,
+  .quesadillas .mandos .principal {
+    min-width: 0;
+  }
+  .quesadillas .mandos .guia {
+    font-size: 12px;
+    padding-inline: 0.1em;
+  }
+  .quesadillas .mandos:has(.otra:not([hidden])) .principal,
+  .quesadillas .mandos:has(.otra:not([hidden])) .otra {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 350px) {
+  .quesadillas p {
+    font-size: 11px;
+    min-height: 4.1em;
+  }
+  .quesadillas header small {
+    font-size: 11px;
+  }
+  .quesadillas .mandos button:not(.volver) {
+    padding-inline: 0.2em;
+  }
+}

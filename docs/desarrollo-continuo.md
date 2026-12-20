@@ -307,6 +307,11 @@
   mira el lagarto y asómate a la cristalera. J recorre seis paradas
   hasta Dácil y E cambia de plano. T enciende las lámparas y las
   ventanas de Puntagrande. La repostera reconoce el banderín de Joapira.
+  En «Las flores de Dácil», B o un toque en los moldes abre la cocina.
+  Gira con el dedo o mantén una flecha. Centra el molde bajo el cucharón
+  y pulsa E. En el horno, saca con E cada flor en cuanto tenga estrella.
+  H permite ir por pasos. Se guarda cada vuelta, molde y dulce retirado.
+  Gira la caja y lee la receta desde el inventario.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa
@@ -811,5 +816,5 @@
 
 ## Prioridades
 
-- Preparar quesadillas herreñas con Dácil en la barra de La Peña.
+- Seguir el vuelo del cernícalo junto al risco y llevar la caja al hotel.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

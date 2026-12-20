@@ -1,3 +1,4 @@
+import { CAJA_DACIL, marcaHornada } from './FloresDeDacil';
 import { VISOR, marcaReflejos } from './Reflejos';
 import { CAMINERO, marcaPicoteos } from './Picoteos';
 import { TRIO, recuperarAfinacion, recuperarCopla } from './VozBarro';
@@ -97,6 +98,8 @@ export interface Partida {
   picoteos?: number;
   /** Segmentos ajustados en el simulador del GTC. */
   reflejos?: number;
+  /** Trabajo de la primera tanda de quesadillas en La Peña. */
+  quesadillas?: number;
   /** Macetas ocupadas y última posición en la maqueta del aljibe. */
   aguada?: Surco;
   /** Observaciones terminadas en el mirador de Charco Azul. */
@@ -226,6 +229,11 @@ export const SaveManager = {
         const marca = !dato.inventario.includes(JARRILLO) && recuperarSurco(dato.aguada);
         if (marca) dato.aguada = marca;
         else delete dato.aguada;
+      }
+      if (dato.quesadillas !== undefined) {
+        const n = !dato.inventario.includes(CAJA_DACIL) && marcaHornada(dato.quesadillas);
+        if (n) dato.quesadillas = n;
+        else delete dato.quesadillas;
       }
       if (dato.reflejos !== undefined) {
         const n = !dato.inventario.includes(VISOR) && marcaReflejos(dato.reflejos);
