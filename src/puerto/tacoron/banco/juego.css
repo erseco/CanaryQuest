@@ -1,0 +1,20 @@
+dialog.diorama.sol-madera.gueldes {
+ background: linear-gradient(#071c32de, transparent 19%, transparent 76%, #02192ee6);
+}
+.sol-madera.gueldes .campo {cursor: ew-resize;}
+.sol-madera.gueldes.carillon .campo {cursor:pointer;}
+.sol-madera.gueldes p {
+  background: #0e3042f5;
+  border-color: #80d5cd;
+}
+.sol-madera.gueldes.cruzar p {
+  border-color: #fff0a5;
+}
+.sol-madera.gueldes.pausado {
+  background: #061629a6;
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.sol-madera.gueldes[open] {
+    background: linear-gradient(to right, transparent 42%, #061f340f 58%, #061b2cf0 81%);
+  }
+}

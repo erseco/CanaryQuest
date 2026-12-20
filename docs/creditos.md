@@ -2353,3 +2353,11 @@ de [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=
 El encuentro con los gueldes es ficticio. El ave articulada, el movimiento,
 la espuma y el sonido de la zambullida son originales de CanaryQuest
 y comparten la licencia del proyecto.
+
+**Dos cintas de plata**. La forma y el destello de los gueldes siguen
+la [ficha de Atherina presbyter](https://turismo.santander.es/inventario-litoral/Atherina-presbyter).
+La separación del banco se inspira en una [maniobra de evasión colectiva
+estudiada en otros peces](https://pmc.ncbi.nlm.nih.gov/articles/PMC11603345/).
+La disposición de los bajones y los encuentros bajo el guincho se inventaron
+para el juego. La ensenada, la luz animada, los peces, el carrillón y sus
+sonidos son originales de CanaryQuest, bajo la licencia del proyecto.
