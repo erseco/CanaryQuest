@@ -1,3 +1,4 @@
+import { paradaCercana } from '../alcance';
 import { BARBA, PASEO_BARBA } from '../../data/dialogos';
 import type { Rincon, Suelo } from '../../data/pueblos';
 
@@ -138,8 +139,8 @@ export const PARADAS: Parada[] = [
 ];
 /** Desde el camino se empieza por la siguiente cala. Desde Lugares,
  * por la playa. Otra vuelta vuelve a la casa de Los Ladrillos. */
-export function siguienteCala(x: number, nombre?: string) {
-  const i = PARADAS.findIndex(r => r.nombre === nombre);
+export function siguienteCala(x: number, nombre?: string, z?: number) {
+  const i = nombre || z === undefined ? PARADAS.findIndex(r => r.nombre === nombre) : paradaCercana(PARADAS, x, z);
   if (i >= 0) return PARADAS[(i + 1) % PARADAS.length];
   if (x < -17.51) return PARADAS.find(r => r.x >= x - 0.649) ?? PARADAS[4];
   return PARADAS[7];

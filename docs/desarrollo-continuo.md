@@ -751,6 +751,9 @@
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
   en los 20 originales, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
+- En El Sabinar, Charco Azul, Pedro Barba y Betancuria, E y T reconocen
+  la misma parada al cerrar una vista. Se probaron 341 puntos del borde
+  de alcance y la continuación de las 33 paradas sin volver a abrirlas.
 - Al soltar un pellizco se conserva el zoom sin activar el lugar.
   Se simularon 192 gestos con dos o tres dedos y capturas canceladas
   entre Orchilla, el hotel y La Maceta. El toque en la rampa del muelle

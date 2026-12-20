@@ -1,3 +1,4 @@
+import { paradaCercana } from '../alcance';
 import type { Rincon, Suelo } from '../../data/pueblos';
 import { VEGA as v } from '../../data/dialogos';
 
@@ -82,7 +83,7 @@ const pasos = [v.gavia, v.puente, v.olivo, v.ermita, v.convento, v.venera, v.est
 export function siguienteVega(x: number, z: number, actual?: string) {
   const i = actual
     ? pasos.findIndex(r => r.nombre === actual)
-    : VISITAS.findIndex(r => Math.hypot(x - r.x, z - r.z) < 1.041);
+    : paradaCercana(VISITAS, x, z);
   if (i >= 0) return pasos[(i + 1) % pasos.length];
   if (x <= OESTE) return z < -53 ? v.ermita : v.olivo;
   if (x > CRUCERO && z < -49.5) return v.venera;

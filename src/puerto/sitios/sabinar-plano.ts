@@ -1,3 +1,4 @@
+import { paradaCercana } from '../alcance';
 import type { Rincon, Suelo } from '../../data/pueblos';
 import { SABINAR } from '../../data/dialogos';
 
@@ -46,7 +47,7 @@ export const PARADAS = [
 export function siguienteSabina(x: number, z: number, actual?: string) {
   const i = actual
     ? PARADAS.findIndex(r => r.nombre === actual)
-    : PARADAS.findIndex(r => Math.hypot(x - r.x, z - r.z) < 1.07);
+    : paradaCercana(PARADAS, x, z);
   const j =
     i >= 0 ? (i + 1) % PARADAS.length : x < -8 ? 4 : x < -1 ? 3 : z < -5 ? 2 : x > 16 ? 6 : x > 10 ? 5 : z < 2 ? 1 : 0;
   return SABINAR[PARADAS[j].detalle!.motivo as Motivo];

@@ -61,6 +61,7 @@ import { SOL } from '../sistemas/Galerias';
 import { sieteLuces } from '../sistemas/AgujaTeide';
 import { ENTRADA_TEIDE, ESPIRITU, RAYOS, SOMBRA_TEIDE, turnoTeide } from '../sistemas/CorazonTeide';
 import { siguienteVega } from './betancuria/pasos';
+import { indiceCercano } from './alcance';
 import { siguienteSabina } from './sitios/sabinar-plano';
 import { siguienteAzul, TARIMAS } from './sitios/azul-plano';
 import { siguienteTeide } from './sitios/teide-plano';
@@ -1152,7 +1153,7 @@ export async function abrirPuerto(
       }, sonido, salidaSilbo,
     ));
   }
-  const proximaCala = () => siguienteCala(pos.x, detalle ? quienHabla : undefined);
+  const proximaCala = () => siguienteCala(pos.x, detalle ? quienHabla : undefined, pos.z);
   const verBrega = root.querySelector<HTMLButtonElement>('[data-accion="brega"]')!;
   function irAlTerrero() {
     if (!joapira || !datosPartida || verBrega.hidden || trabajo?.open) return;
@@ -2532,15 +2533,9 @@ export async function abrirPuerto(
     opts,
   );
   const disponible = (i: number) => (i !== indicePersona || !enFaena) && (i !== indiceRastro || rastroActivo);
-  const cercano = () =>
-    lugares.reduce((mejor, l, i) => {
-      if (!disponible(i) || (i === indiceGato && !gato?.enCasa)) return mejor;
-      const dist = Math.hypot(pos.x - l.punto.x, pos.z - l.punto.z);
-      return dist < 1.12 &&
-        (mejor < 0 || dist < Math.hypot(pos.x - lugares[mejor].punto.x, pos.z - lugares[mejor].punto.z))
-        ? i
-        : mejor;
-    }, -1);
+  const puntoDisponible = (l: (typeof lugares)[number], i: number) =>
+    !disponible(i) || (i === indiceGato && !gato?.enCasa) ? undefined : l.punto;
+  const cercano = () => indiceCercano(lugares, pos.x, pos.z, puntoDisponible);
   function refrescar() {
     if (!dialogo.length && !enFaena && pescaLista()) {
       enFaena = true;
