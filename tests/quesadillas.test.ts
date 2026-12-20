@@ -4,6 +4,7 @@ import { Quesadillas, VUELTA, SECTOR, calorMolde, diferencia, posicionMolde } fr
 import { CAJA_DACIL, marcaHornada } from '../src/sistemas/FloresDeDacil';
 import { SaveManager } from '../src/sistemas/SaveManager';
 import { cocina } from '../src/puerto/pena/dulces/maqueta';
+import { mandos } from '../src/puerto/pena/dulces/mandos';
 import { muestraCocina } from '../src/puerto/pena/dulces/sonido';
 
 function pasar(j: Quesadillas, s: number, fps = 60) {
@@ -29,6 +30,53 @@ describe('Las flores de Dácil', () => {
       expect(j.marca).toBe(3);
     }
     expect(diferencia(-VUELTA + 0.03)).toBeCloseTo(0.03);
+  });
+  it('guarda al soltar la tecla o el dedo aunque se salga antes del siguiente cuadro', () => {
+    const ventana = new EventTarget();
+    vi.stubGlobal('window', ventana);
+    const tecla = (tipo: string, code: string) => ventana.dispatchEvent(Object.assign(new Event(tipo), { code }));
+    const nada = () => {};
+    try {
+      for (const tactil of [false, true]) {
+        const panel = { open: true } as HTMLDialogElement;
+        const campo = { setPointerCapture: nada } as unknown as HTMLElement;
+        const control = new AbortController();
+        const j = new Quesadillas(2);
+        const guardadas: number[] = [];
+        const cerrar = () => control.abort();
+        const mesa = { apuntar: (x: number, y: number) => ({ x, y, a: x / 100, r: 0.7 }) };
+        mandos(
+          panel,
+          campo,
+          control.signal,
+          () => j,
+          () => mesa,
+          nada,
+          nada,
+          nada,
+          nada,
+          nada,
+          cerrar,
+          () => guardadas.push(j.hechos),
+        );
+        for (let n = 0; n < 6; n++) j.girar(1);
+        if (tactil) {
+          const dedo = (clientX: number) =>
+            ({ clientX, clientY: 1, pointerId: 7, button: 0, preventDefault: nada }) as PointerEvent;
+          campo.onpointerdown!(dedo(0));
+          campo.onpointerup!(dedo(35));
+        } else {
+          tecla('keydown', 'ArrowRight');
+          tecla('keyup', 'ArrowRight');
+        }
+        tecla('keydown', 'Escape');
+        expect(control.signal.aborted).toBe(true);
+        expect(guardadas).toEqual([3]);
+        expect(new Quesadillas(guardadas[0]).etapa).toBe(1);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
   it('acerca tres moldes en cualquier orden y no llena el mismo dos veces', () => {
     const j = new Quesadillas(3);
@@ -198,7 +246,17 @@ describe('Las flores de Dácil', () => {
         return { getChannelData: () => a };
       },
     } as unknown as AudioContext;
-    for (const k of ['trinquete', 'queso', 'centrado', 'golpe', 'verter', 'timbre', 'prisa', 'rescatar', 'caja'] as const) {
+    for (const k of [
+      'trinquete',
+      'queso',
+      'centrado',
+      'golpe',
+      'verter',
+      'timbre',
+      'prisa',
+      'rescatar',
+      'caja',
+    ] as const) {
       const datos = muestraCocina(c, k).getChannelData(0);
       const pico = datos.reduce((v, s) => Math.max(v, Math.abs(s)), 0);
       expect(pico).toBeGreaterThan(0.013);

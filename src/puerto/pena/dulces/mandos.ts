@@ -16,13 +16,14 @@ export function mandos(
   campo: HTMLElement,
   signal: AbortSignal,
   actual: () => Quesadillas,
-  mesa: () => ReturnType<typeof cocina>,
+  mesa: () => Pick<ReturnType<typeof cocina>, 'apuntar'>,
   girar: (x: number, y: number) => void,
   accion: () => void,
   pausar: () => void,
   ayudar: () => void,
   reintentar: () => void,
   cerrar: () => void,
+  recordar: () => void,
 ) {
   const pulsadas = new Set<string>();
   let dedo: { id: number; x: number; y: number; angulo: number; radio: number; distancia: number } | undefined;
@@ -35,6 +36,13 @@ export function mandos(
     pulsadas.clear();
     actual().soltar();
   }
+  // La última fracción de vuelta puede llegar en keyup o pointerup
+  // y el jugador puede salir antes de que se dibuje el siguiente cuadro.
+  function girarUtensilio(j: Quesadillas, delta: number) {
+    const antes = j.hechos;
+    j.girar(delta);
+    if (j.hechos > antes) recordar();
+  }
   function mover(e: PointerEvent) {
     const j = actual();
     if (!dedo || e.pointerId !== dedo.id || j.pausa) return;
@@ -43,7 +51,7 @@ export function mandos(
       dy = e.clientY - dedo.y;
     dedo.distancia += Math.hypot(dx, dy);
     if (j.fin) girar(dx * 0.013, dy * 0.007);
-    else if (dedo.radio > 0.113 && q.r > 0.113) j.girar(diferencia(q.a - dedo.angulo));
+    else if (dedo.radio > 0.113 && q.r > 0.113) girarUtensilio(j, diferencia(q.a - dedo.angulo));
     dedo.x = e.clientX;
     dedo.y = e.clientY;
     dedo.angulo = q.a;
@@ -115,7 +123,7 @@ export function mandos(
       j.dirigir(sentido());
       if (!pulsadas.size && breve && j.t - breve.tiempo < 0.07) {
         if (j.fin) girar(0.183 * breve.signo, 0);
-        else j.girar((j.etapa ? 0.145 : 0.324) * breve.signo);
+        else girarUtensilio(j, (j.etapa ? 0.145 : 0.324) * breve.signo);
       }
       breve = undefined;
     },

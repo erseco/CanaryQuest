@@ -192,6 +192,7 @@ export function abrirCocina(
     ayudar,
     volver,
     cerrar,
+    recordar,
   );
   vincular(cerrar, pausar, accion, ayudar, volver);
   otra.onclick = () => {
