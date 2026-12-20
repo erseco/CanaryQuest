@@ -107,7 +107,7 @@ export function crearGatito() {
     cuerpo.rotation.x = andar * 0.05 + 0.06 * Math.abs(amasar);
     cabeza.rotation.set(
       0.148 * mimos + 0.416 * siesta - 0.088 + Math.sin(tiempo * 2.6) * 0.041,
-      (1 - andar) * 0.15 * Math.sin(tiempo * 1.467),
+      0,
       0.123 * mimos - 0.225 * siesta,
     );
     cabeza.position.y = 0.158 - 0.112 * siesta;
