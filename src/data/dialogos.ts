@@ -4083,8 +4083,35 @@ export const COMEDOR = {
       reverso: '¡Quesadillas herreñas! Mira el borde. Al salir del horno parecen flores. El olor a anís se lo da la matalahúva. Toca la bandeja y te enseño.' },
   ],
 };
+export const FONDA = {
+  nombre: 'La fonda del viento', entrar: 'J · A la fonda', acceso: 'Entrar en la fonda del viento',
+  salir: 'Volver a la calle', ver: 'J · Ver el baúl', siguiente: 'J · Siguiente', otro: 'J · Otra vuelta',
+  luces: ['T · Atardecer', 'T · Noche', 'T · Mañana'],
+  inicio: 'Imagina una tarde en una fonda de Sabinosa. Sigue el pasillo hasta el patio o toca un objeto para acercarte.',
+  rotulo: 'FONDA', libreta: 'Sabinosa', pizarra: ['La brisa mueve la ropa,', 'la tinta se va a volar.'],
+  piezas: [
+    { nombre: 'El baúl de los huéspedes',
+      texto: 'Un sombrero de palma, una muda y un libro a medio leer. ¿Qué llevarías tú para pasar aquí el verano?',
+      reverso: 'En el fondo asoma un cuaderno. Alguien dibujó la costa desde lo alto y señaló el pozo con una estrella.' },
+    { nombre: 'Baraja sobre la mesa',
+      texto: 'Los viajeros se entretenían con juegos y lecturas. Aquí han dejado la partida a medias. Hasta las cartas se mueven con el aire.',
+      reverso: 'Una piedra sobre la baraja y otra sobre la hoja del libro. Por algo llaman a este lugar la fonda del viento.' },
+    { nombre: 'Los versos de la pared',
+      texto: 'Un viajero contó en 1907 que la gente dejaba coplas y fechas escritas en la fonda. Nosotros las guardamos en una pizarra.',
+      reverso: '«La brisa mueve la ropa, la tinta se va a volar». La segunda mitad de la copla la sabe Nela. Busca su tambor.' },
+    { nombre: 'El postigo que da al mar',
+      texto: 'La hoja verde del postigo se abre con el alisio. Abajo, junto a la espuma, asoma la casita blanca de la punta.',
+      reverso: 'Cambia la luz con T. Cuando cae la noche, el farol deja una raya dorada sobre el alféizar.' },
+    { nombre: 'Entre aro y aro',
+      texto: 'Fíjate en las cuerdas del tambor. Pasan de un lado al otro en zigzag y mantienen tensos los dos parches.',
+      reverso: 'En los bailes de casa, a la mujer que cantaba y tocaba el tambor se la conocía como «la danza». Lo sostenía al costado.' },
+    { nombre: 'Nela, la cantadora',
+      texto: '¿Leíste los versos de la pizarra? Escucha cómo siguen. «Pon tu mano en el cuaderno, que yo le pongo el compás».',
+      reverso: 'Mira la punta del palo. Primero un golpe solo, luego dos muy juntos. En el huequito que queda, me contestas tú.' },
+  ],
+};
 export const PASEO_POZO = {
-  bienvenida: 'Sigue las losetas rosas hasta los escalones del mar. Con T puedes recorrer la costa de Sabinosa.',
+  bienvenida: 'Sigue las losetas rosas hasta los escalones del mar. T recorre la costa y J te lleva a la fonda.',
   cartel: 'POZO DE LA SALUD', hotel: 'Hotel Balneario', rosa: 'CASA ROSA', cal: 'TASO',
   pueblo: 'Sabinosa', mar: 'Al pozo', volver: 'Charco Azul', costa: 'Los Palos',
 };

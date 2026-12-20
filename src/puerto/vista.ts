@@ -63,6 +63,7 @@ import { ENTRADA_TEIDE, ESPIRITU, RAYOS, SOMBRA_TEIDE, turnoTeide } from '../sis
 import { siguienteVega } from './betancuria/pasos';
 import { indiceCercano } from './alcance';
 import { MESAS, proyectarComedor, rutaComedor } from './pena/comedor-plano';
+import { RINCONES_FONDA, rutaFonda } from './pozo/fonda-plano';
 import { siguientePozo } from './sitios/pozo-plano';
 import { siguientePena } from './sitios/pena-plano';
 import { siguienteReyes } from './sitios/reyes-plano';
@@ -104,7 +105,7 @@ import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { Repique, MAX_GOLPES, type Campana } from '../sistemas/Repique';
-import { MERIENDA, CERNIDO, QUESADILLAS, COMEDOR, PASEO_PENA, PASEO_POZO, ESTRELLA, CUPULA, NAVE_REYES, REYES, PASEO_REYES, SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { MERIENDA, CERNIDO, QUESADILLAS, FONDA, COMEDOR, PASEO_PENA, PASEO_POZO, ESTRELLA, CUPULA, NAVE_REYES, REYES, PASEO_REYES, SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -224,6 +225,7 @@ export async function abrirPuerto(
     plano.sitio ? trazados[plano.sitio]() : undefined,
     julan ? import('./julan/exposicion') : undefined,
     roque ? import('./gtc/interior').then(m => m.montarGtc)
+      : pozo ? import('./pozo/fonda').then(m => (sala: T.Group) => m.montarFonda(sala, datosPartida?.salidaSilbo))
       : pena ? import('./pena/comedor').then(m => m.montarComedor)
       : reyes ? import('./reyes/nave').then(m => m.montarReyes)
       : sebo ? import('./sebo/carmen').then(m => m.montarCarmen) : undefined,
@@ -759,9 +761,9 @@ export async function abrirPuerto(
   }
   const verNave = root.querySelector<HTMLButtonElement>('[data-accion="carmen"]')!;
   const verLuz = root.querySelector<HTMLButtonElement>('[data-accion="sol-carmen"]')!;
-  const guiaNave = pena ? COMEDOR : roque ? CUPULA : reyes ? NAVE_REYES : CARMEN;
-  const paradasNave = pena ? MESAS : roque ? VISTAS_GTC : reyes ? PIEZAS_REYES : PIEZAS_CARMEN;
-  const rutaNave = pena ? rutaComedor : roque ? rutaGtc : reyes ? rutaReyes : rutaCarmen;
+  const guiaNave = pozo ? FONDA : pena ? COMEDOR : roque ? CUPULA : reyes ? NAVE_REYES : CARMEN;
+  const paradasNave = pozo ? RINCONES_FONDA : pena ? MESAS : roque ? VISTAS_GTC : reyes ? PIEZAS_REYES : PIEZAS_CARMEN;
+  const rutaNave = pozo ? rutaFonda : pena ? rutaComedor : roque ? rutaGtc : reyes ? rutaReyes : rutaCarmen;
   const enLaNave = () => casaActual ? habitacion.nave() : undefined;
   let talla = -1, siguienteTalla = 0, giroNave = 0;
   function visitarTalla(i: number) {
@@ -795,7 +797,7 @@ export async function abrirPuerto(
     if (enLaNave()) visitarTalla(siguienteTalla);
     else {
       cerrarDialogo();
-      visitar(barrio.casas.findIndex(c => c.interior === (pena ? 'comedor' : roque ? 'gtc' : reyes ? 'santuario' : 'carmen')));
+      visitar(barrio.casas.findIndex(c => c.interior === (pozo ? 'fonda' : pena ? 'comedor' : roque ? 'gtc' : reyes ? 'santuario' : 'carmen')));
     }
   }
   const verPupitre = root.querySelector<HTMLButtonElement>('[data-accion="pupitre"]')!;
@@ -2387,7 +2389,7 @@ export async function abrirPuerto(
     accion.focus();
   }
   function entrar(c: CasaPuerto) {
-    if (reyes) callar?.();
+    if (reyes || pozo) callar?.();
     if (c.llegar && !c.oficio) avisar?.('llegar', { poi: c.llegar });
     giroRincon = undefined;
     centroCalle.copy(centro);
@@ -2449,6 +2451,7 @@ export async function abrirPuerto(
     else (recoger.hidden ? accion : recoger).focus({ preventScroll: true });
   }
   function volverCalle() {
+    enLaNave()?.callar?.();
     angulo = anguloCalle;
     distancia = distanciaCalle;
     centro.copy(centroCalle);
@@ -2473,7 +2476,7 @@ export async function abrirPuerto(
   }
   barrio.casas.forEach((c) =>
     lugares.push({
-      nombre: c.interior === 'obrador' ? OBRADOR.acceso : c.interior === 'carmen' || c.interior === 'santuario' || c.interior === 'gtc' || c.interior === 'comedor' ? guiaNave.acceso : c.interior === 'geologia' ? PINAR.casino.entrar
+      nombre: c.interior === 'obrador' ? OBRADOR.acceso : c.interior === 'carmen' || c.interior === 'santuario' || c.interior === 'gtc' || c.interior === 'comedor' || c.interior === 'fonda' ? guiaNave.acceso : c.interior === 'geologia' ? PINAR.casino.entrar
         : c.interior === 'chachi' ? PINAR.chachi.entrar
         : c.interior === 'mentidero' ? PINAR.bar.entrar : guia.entrar + ' ' + c.nombre,
       punto: umbral(c), activar: () => entrar(c), gesto: c.anfitrion ? 'hablar' : 'usar',
@@ -2884,8 +2887,8 @@ export async function abrirPuerto(
     andarHastaParada.hidden = vega ? !!casaActual || (!!dialogo.length && detalle?.tema !== 'vega'
       && quienHabla !== VEGA.convento.nombre && quienHabla !== VEGA.plaza.nombre)
       : reyes ? !!casaActual || detalle?.motivo === 'tabobo' || (!!dialogo.length && detalle?.tema !== 'reyes')
-      : pena ? !!casaActual || (!!dialogo.length && !detalle)
-      : pozo || sabinar || azul || barba || rambleta || hilario || jameos ? !!dialogo.length && !detalle
+      : pozo || pena ? !!casaActual || (!!dialogo.length && !detalle)
+      : sabinar || azul || barba || rambleta || hilario || jameos ? !!dialogo.length && !detalle
       : (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
     verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
     const observando = detalle?.vuelo;
@@ -2911,6 +2914,7 @@ export async function abrirPuerto(
     const expositor = museo && JULAN.salas[museo.piso()];
     const nave = enLaNave();
     const enPlaza = roque ? detalle?.tema === 'gran-telescopio' && dialogo.length <= 2
+      : pozo ? !casaActual && (!dialogo.length || detalle?.motivo === 'rosa')
       : pena ? !casaActual && (!dialogo.length || detalle?.motivo === 'entrada')
       : reyes ? !casaActual && (!dialogo.length || detalle?.motivo === 'fachada')
       : detalle?.tema === 'sebo' && detalle.motivo === 'carmen';
@@ -3148,7 +3152,7 @@ export async function abrirPuerto(
       actualizarSendero();
     }
     if (enBocadillo) medirBocadillo();
-    medirToque = ((pena || reyes || roque) && !!casaActual) || detalle?.tema === 'pozo' || detalle?.tema === 'pena' || detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
+    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || detalle?.tema === 'pozo' || detalle?.tema === 'pena' || detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
     if (tramo) {
       pistaTramo.textContent = tramo.objetivo();
       botonTramo.hidden = pistaTramo.hidden = !!casaActual;
@@ -4135,6 +4139,9 @@ export async function abrirPuerto(
   );
   window.addEventListener('keyup', (e) => teclas.delete(e.code), opts);
   window.addEventListener('blur', () => teclas.clear(), opts);
+  if (pozo) document.addEventListener('visibilitychange', () => {
+    if (document.hidden) enLaNave()?.callar?.();
+  }, opts);
   let ancho = 0,
     alto = 0;
   let medirToque = false;
@@ -4163,7 +4170,7 @@ export async function abrirPuerto(
     renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
-    medirToque = ((pena || reyes || roque) && !!casaActual) || detalle?.tema === 'pozo' || detalle?.tema === 'pena' || detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
+    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || detalle?.tema === 'pozo' || detalle?.tema === 'pena' || detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
     encuadrar();
     if (!bocadillo.hidden) medirBocadillo();
   }
@@ -4416,7 +4423,11 @@ export async function abrirPuerto(
       const tarde = Math.min(1, tono), velas = Math.max(0, tono - 1);
       ambiente.intensity = 1.32 - tarde * .275 - velas * .747;
       sol.intensity = 1.819 - tarde * .783 - velas * .964;
-      if (pena) {
+      if (pozo) {
+        ambiente.intensity = 1.662 - tarde * .298 - velas * .889;
+        sol.intensity = 2.061 - tarde * .512 - velas * 1.262;
+        cielo.copy(dia).lerp(puesta, tarde).lerp(noche, velas);
+      } else if (pena) {
         luz = .318 * tarde + .682 * velas;
         ambiente.intensity = 1.714 - tarde * .57 - velas * .874;
         sol.intensity = 2.347 - tarde * .542 - velas * 1.538;
@@ -4614,6 +4625,7 @@ export async function abrirPuerto(
       refrescar();
     },
     destruir() {
+      enLaNave()?.callar?.();
       callar?.();
       botas.callar();
       menu.close();

@@ -30,7 +30,8 @@ import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
 import { PUERTA_PENA } from '../puerto/pena/comedor-plano';
-import { COMEDOR, OBRADOR, MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, NAVE_REYES, CUPULA, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { POSTIGO } from '../puerto/pozo/fonda-plano';
+import { FONDA, COMEDOR, OBRADOR, MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, NAVE_REYES, CUPULA, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { huecoCaleta, LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -130,7 +131,7 @@ export interface CasaPuerto {
   /** En los edificios con acceso lateral la puerta no da al frente. */
   acceso?: { x: number; z: number };
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion' | 'carmen' | 'santuario' | 'gtc' | 'comedor' | 'obrador';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion' | 'carmen' | 'santuario' | 'gtc' | 'comedor' | 'fonda' | 'obrador';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -3688,7 +3689,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       cuesta: { mirada: .461, picado: .58, desnivel: 0 },
       palmeras: [], suelos: POZO.SUELOS,
     },
-    inicio: POZO.INICIO, casas: [], rincones: POZO.PARADAS,
+    inicio: POZO.INICIO, rincones: POZO.PARADAS,
+    casas: [{
+      nombre: FONDA.nombre, x: 2.091, z: 14.19, ancho: 2.327, fondo: 5.436, alto: 2.624,
+      color: '#307054', interior: 'fonda', acceso: POSTIGO,
+    }],
     salidas: { tierra: 'charco-azul' }, carretera: POZO.SALIDA,
   },
   joapira: {

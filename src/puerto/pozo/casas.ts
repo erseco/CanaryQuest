@@ -1,7 +1,7 @@
 import type { Obras } from '../sitios/pinar-taller';
 import type { Muros } from '../pena/basaltos';
 import { CALLE, PUNTA } from '../sitios/pozo-plano';
-import { POZO, PASEO_POZO } from '../../data/dialogos';
+import { FONDA, POZO, PASEO_POZO } from '../../data/dialogos';
 const { PI, cos, sin } = Math;
 
 /** En la orilla este alternan la cal, las piedras a la vista y las
@@ -77,11 +77,24 @@ export function casas(o: Obras, m: Muros) {
   bloque('#352e2e', 2.769, y + 1.058, 14.841, 0.126, 2.117, 1.177);
   for (let i = 0; i < 4; i++)
     pieza(caja, '#8b745a', 2.686, y + 0.53 + i * 0.376, 14.854, 0.097, 0.192, 1.268, 0.091 * sin(i * 3.13 + 0.47));
-  m.muro([0.942, y, 11.746], [3.42, y, 11.746], 0.662, 0.284);
+  m.muro([0.942, y, 11.746], [1.451, y, 11.746], 0.662, 0.284);
+  m.muro([2.765, y, 11.746], [3.42, y, 11.746], 0.662, 0.284);
   m.muro([0.942, y, 11.746], [0.942, y, 18.614], 0.658, 0.277);
   for (let i = 0; i < 8; i++) bloque('#3e8973', 1.597 + 0.141 * i, y + 0.632, 11.481, 0.097, 1.256, 0.069);
   bloque('#438974', 2.089, y + 1.24, 11.47, 1.201, 0.067, 0.095);
-  bloque('#33684e', 2.089, y + 0.39, 11.47, 1.201, 0.781, 0.095);
+  o.tocar(FONDA.acceso, '#33684e', 2.089, y + .613, 11.487, 1.19, 1.217, .085);
+  bloque('#305747', 2.089,y+.199,11.418,1.193,.113,.079);
+  for (const a of [1.397,2.786]){
+    bloque('#bb663c',a,y+1.178,11.547,.18,2.396,.222);
+    bloque('#ffd694',a,y+2.033,11.551,.265,.123,.306);
+    bloque('#a75733',a,y+1.189,12.784,.143,2.367,2.391);
+  }
+  o.rotulo(FONDA.acceso,FONDA.rotulo,2.089,y+2.002,11.367,1.39,.355,'#fff6d6','#235a46',PI);
+  bloque('#775035',2.089,y+2.323,11.597,1.921,.113,.806);
+  for(let i=0;i<9;i++){
+    pieza(poste,i%2?'#b95636':'#d27338',1.25+.209*i,y+2.376,11.558,.188,.84,.194,PI/2-.138);
+  }
+  pieza(esfera,'#f1ae3b',2.53,y+.851,11.359,.085,.081,.099);
 
   // Primer frente de lava, seguido del arco de piedra en la cal.
   m.muro([18.542, y, 11.536], [22.981, y, 11.536], 3.249, 0.724);

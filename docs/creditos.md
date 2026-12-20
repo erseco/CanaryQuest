@@ -2302,3 +2302,16 @@ lavadero (pp. 108–109). Se recrean junto a la calle, sin indicar su estado
 o ubicación actual. Se acortaron las distancias para el paseo. La maqueta,
 las texturas de piedra, la animación y la postal son obras originales bajo
 la licencia del proyecto. Ninguna imagen de los mapas se incluye en el juego.
+
+
+**La fonda del viento**. El patio y sus huéspedes son imaginarios. La casa
+se abre junto a Casa Rosa y evoca el relato de las coplas del estudio
+citado arriba. [Rincones del Atlántico](https://www.rinconesdelatlantico.es/num6/lector.php?id=226)
+recoge la tradición musical de Sabinosa en el entorno del pozo.
+[Los instrumentos musicales tradicionales de El Hierro](https://www.bienmesabe.org/noticia/2013/Marzo/los-instrumentos-musicales-tradicionales-elemento-esencial-de-la-identidad-herrena-i)
+describe cómo se sujetaba y tocaba el tambor en los bailes de casa. El
+contraste entre un golpe y una pareja seguida se inspira en la descripción
+de la meda en [Cantos y bailes herreños](https://www.bienmesabe.org/noticia/2014/octubre/dona-valentina-la-de-sabinosa-cantos-y-bailes-herrenos-folklore-de-las-islas-canarias).
+Nela es un personaje de ficción. El modelo, los grabados, la copla,
+las animaciones y los sonidos sintetizados son originales de CanaryQuest
+y se publican bajo la licencia del proyecto.

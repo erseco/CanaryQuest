@@ -198,6 +198,10 @@
   E cambia de vista. Desde el asiento de callaos sigue los tres niveles
   de la escalinata y busca la polea. Para volver, sube junto a Casa Rosa
   y rodea la isleta. Las gaviotas despegan al acercarte a las dos puntas.
+  J abre una fonda imaginaria junto a Casa Rosa. Recorre las seis paradas
+  con J o a pie. E acerca el cuaderno y la pizarra. T cambia la luz. Desde
+  el postigo mira la caseta. Junto al banco, sigue el compás de Nela
+  mirando el parche incluso con el sonido apagado.
 - **Joapira**. En Guinea, toma el desvío de Candelaria. Toca los dos arcos,
   la fuente o la arena. Usa J y E en el recodo, la torre y el mirador
   para escuchar el repique y volver a la fuente. Se probaron las 72 rutas,
@@ -846,5 +850,6 @@
 
 ## Prioridades
 
-- Dar vida al recuerdo de las coplas de la fonda de Sabinosa en Casa Rosa.
+- Contestar a Nela en el patio con el tambor. Probar también en silencio.
+- Volver a La Restinga y contrastar el desvío de Tacorón.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

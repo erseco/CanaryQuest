@@ -15,7 +15,7 @@ export function grupo(padre: T.Group, x = 0, y = 0, z = 0) {
   padre.add(g);
   return g;
 }
-export function tallerSalon() {
+export function tallerSalon(conPiedra = true) {
   const { pieza: p, reunir, cubo, bola } = tallerDePiezas();
   const cilindro = new T.CylinderGeometry(0.5, 0.5, 1, 18);
   const maceta = new T.CylinderGeometry(0.5, 0.358, 1, 14);
@@ -24,7 +24,8 @@ export function tallerSalon() {
   const taza = new T.SphereGeometry(0.5, 11, 7);
   let semilla = 87388;
   const azar = () => (semilla = (Math.imul(1664525, semilla) + 1013904223) >>> 0) / 4294967296;
-  const piedra = new T.MeshStandardMaterial({ map: canteria(azar, true), roughness: 0.964 });
+  const sillar = () => new T.MeshStandardMaterial({ map: canteria(azar, true), roughness: 0.964 });
+  let piedra = conPiedra ? sillar() : undefined;
   function viga(c: string, a: number[], b: number[], d: number, f = d, forma: T.BufferGeometry = cubo) {
     const x = b[0] - a[0],
       y = b[1] - a[1],
@@ -44,7 +45,7 @@ export function tallerSalon() {
         (Math.abs(n.getY(i)) > 0.5 ? v.getZ(i) : v.getY(i)) / 1.976,
       );
     }
-    const a = new T.Mesh(geo, piedra);
+    const a = new T.Mesh(geo, piedra ??= sillar());
     a.position.set(x, y, z);
     a.receiveShadow = true;
     padre.add(a);
