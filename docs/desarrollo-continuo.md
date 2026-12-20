@@ -170,6 +170,14 @@
   que sube por los escalones. Movimiento reducido detiene viento y olas.
   La altura de los pies y los toques siguen la curva de la barandilla.
   Comprueba los enlaces con la cancha, la caseta y el paso de cebra.
+  J lleva a la pared de «La playa escondida». J de nuevo o un toque
+  en la roca abre «Luz entre los charcos». Anda con las flechas o
+  toca las lajas. Se salta un hueco. E orienta el espejo del aro.
+  Sal de la trayectoria para que la luz llegue al fósil. H indica
+  la ruta y el giro, R repite la poza y P pausa. Al iluminar cada
+  concha se guarda el avance en `relieves`. Desliza la luz sobre la
+  superficie. Al terminar, arrastra la barra de la Ventana de lava
+  o usa las flechas. Se puede volver a abrir desde la mochila.
   En «Aves de bajamar» se ven el andarríos y el vuelvepiedras. Toca
   «Ser el vuelvepiedras» o pulsa B para saltar entre las lajas. Cada
   piedra abre un paso y se guarda en `callaos`. Hay que volver a la
@@ -880,5 +888,5 @@
 
 ## Prioridades
 
-- Reconocer las conchas de La Caleta jugando con la luz sobre el relieve.
+- Conectar La Caleta con el puerto de La Estaca y comprobar el embarque.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

@@ -1,0 +1,29 @@
+dialog.diorama.sol-madera.espejos {
+  background: linear-gradient(#1a182ff0, transparent 19%, transparent 76%, #0e273bd6);
+}
+.sol-madera.espejos .campo {cursor:pointer;}
+.sol-madera.espejos.lectura .campo {cursor:ew-resize;}
+.sol-madera.espejos p {
+  background: #193444fa;
+  border-color: #fad578;
+}
+.sol-madera.espejos.cruzar p {
+  background: #512e25f5;
+}
+.sol-madera.espejos.ayudando p {
+  border-color: #84ffe3;
+}
+.sol-madera.espejos input[type=range] {
+  width: min(20rem, 90%);
+  min-height: 2rem;
+  margin: 0;
+  accent-color: #ffd471;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.sol-madera.espejos.pausado {background: #102535ab;}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.sol-madera.espejos[open] {
+    background: linear-gradient(to right, transparent 53%, #061b2cf0 81%);
+  }
+}

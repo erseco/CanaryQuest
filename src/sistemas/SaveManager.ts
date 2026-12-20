@@ -1,4 +1,5 @@
 import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
+import { VENTANA_DE_LAVA, leerRelieve } from './VentanaDeLava';
 import { MOVIL_CALMAS, tramoGueldes } from './EscamaTacoron';
 import { VELETA, marcaCernicalo } from './PlumaDelGolfo';
 import { PARDELA_PAPEL, marcaMerienda } from './PapelDeRegalo';
@@ -111,6 +112,8 @@ export interface Partida {
   cernicalo?: number;
   /** Tramos completados con el banco de gueldes de Tacorón. */
   gueldes?: number;
+  /** Relieves iluminados antes de abrir la ventana de lava de La Caleta. */
+  relieves?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
   quesadillas?: number;
   /** Tramos recorridos con la bandeja desde la curva de la ermita. */
@@ -255,6 +258,11 @@ export const SaveManager = {
         else delete dato.coplasPozo;
         if (compas) dato.compasPozo = compas;
         else delete dato.compasPozo;
+      }
+      if (dato.relieves !== undefined) {
+        const n = !dato.inventario.includes(VENTANA_DE_LAVA) && leerRelieve(dato.relieves);
+        if (n) dato.relieves = n;
+        else delete dato.relieves;
       }
       if (dato.gueldes !== undefined) {
         const tramo = !dato.inventario.includes(MOVIL_CALMAS) && tramoGueldes(dato.gueldes);

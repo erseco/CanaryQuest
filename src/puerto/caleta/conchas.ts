@@ -1,5 +1,6 @@
 import * as T from 'three';
-export type Restos = 'lapa' | 'burgado' | 'erizo';
+import type { Relieve } from '../../sistemas/VentanaDeLava';
+export type Restos = Relieve;
 const { cos, sin, PI, pow } = Math;
 type Punto = [number, number, number];
 const calcio = ['#e5af78', '#fff3cd', '#f7cc85', '#fff7e2', '#926246', '#cc8157', '#6a4330'];

@@ -2375,3 +2375,13 @@ y [la descripción del género Cidaris de Educarm](https://servicios.educarm.es/
 La roca, las conchas, el relieve, el paseo y el movimiento del agua son
 originales de CanaryQuest, bajo la licencia del proyecto. No se incluyen
 imágenes de los servicios consultados.
+
+
+**Luz entre los charcos y Ventana de lava**. Se representan tres momentos
+a partir del corte descrito por el [IGME en La Caleta](https://info.igme.es/ielig/LIGInfo.aspx?codigo=IC7018).
+La maqueta muestra el nivel relativo del mar. Las alturas y los intervalos
+se han comprimido. Las plataformas y los espejos del puzle son imaginarios.
+Los animales de la orilla se inspiran en la [descripción de La Caleta
+del Ayuntamiento de Valverde](https://aytovalverde.org/ayuntamiento/el-municipio/).
+Modelos, animaciones, sonidos, agua y lava originales de CanaryQuest,
+bajo la licencia del proyecto.
