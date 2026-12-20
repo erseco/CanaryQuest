@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { PIEZAS_CARMEN } from './carmen-plano';
-import { cal, vino, roble, miel, dorado, bronce, type TallerCarmen } from './carmen-obra';
+import { cal, vino, roble, miel, dorado, bronce } from './carmen-obra';
+import type { TallerIglesia } from '../taller-iglesia';
 
 const { PI, cos, sin } = Math;
 const hierro = '#3b4042',
@@ -8,7 +9,7 @@ const hierro = '#3b4042',
   cuerda = '#e0bc79',
   laton = '#c0822e';
 
-export function retablo(o: TallerCarmen, sala: T.Group) {
+export function retablo(o: TallerIglesia, sala: T.Group) {
   const { p, palo, reunir, aro, poste, vaso, elipse, cubo, bola } = o;
   const blancos = PIEZAS_CARMEN.map(() => {
     const parte = new T.Group();
@@ -243,7 +244,7 @@ export function retablo(o: TallerCarmen, sala: T.Group) {
 
 // El borde ondula al ritmo de las costillas. El exterior se cierra
 // bajo la copa y el interior baja hasta el agua.
-function concha(o: TallerCarmen, x: number, z: number) {
+function concha(o: TallerIglesia, x: number, z: number) {
   function curva(a: number, r: number, y: number, relieve: number) {
     const onda = cos(17 * a),
       amplitud = 0.746 * r * (1 + 0.044 * onda * r);

@@ -1,11 +1,12 @@
 import type * as T from 'three';
-import { nave, tallerCarmen } from './carmen-obra';
+import { nave } from './carmen-obra';
+import { tallerIglesia } from '../taller-iglesia';
 import { velas } from './carmen-luz';
 import { retablo } from './carmen-retablo';
 import { mirarCarmen } from './carmen-camara';
 
 export function montarCarmen(sala: T.Group) {
-  const o = tallerCarmen();
+  const o = tallerIglesia();
   nave(o, sala);
   const { blancos, mechas } = retablo(o, sala);
   const { cambiar, luz, encender } = velas(sala, mechas);

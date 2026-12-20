@@ -2191,3 +2191,12 @@ El recorrido conserva la orientación de la nave y acorta las distancias
 entre los desvíos. El relieve, la afinación de las campanas y la vegetación
 son interpretaciones. Modelos, sonidos sintetizados y postal originales
 bajo la licencia del proyecto. No se incorporan fotos ni teselas.
+
+En el interior se siguieron las proporciones, el desnivel y las cuatro
+hornacinas que describe el [inventario del paisaje cultural de la Virgen de los Reyes](https://www.gobiernodecanarias.org/boc/2022/112/007.html).
+Para los bancos, la cubierta y el color del retablo se consultó la
+[panorámica de Juan Luis Monsalve de septiembre de 2019](https://www.google.com/maps/@27.7299785,-18.1206591,3a,75y,52.4h,98.52t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgIC0ws7bNQ!2e10!3e11).
+El [Obispado de Tenerife](https://comunicacionobispadodetenerife.blogspot.com/2010/09/)
+documenta la reposición del retablo y el aprovechamiento de piezas de tea.
+La luz a distintas horas, las tallas y el mobiliario son recreaciones
+originales del juego bajo la licencia del proyecto.

@@ -11,11 +11,12 @@ export function trazarReyes(t: Taller): Sitio {
   relieve(o);
   losas(o);
   patio(o);
-  const { campanas } = portada(o);
+  const { campanas, puerta } = portada(o);
   const paso = caminos(o),
     viento = laderas(o);
   o.cerrar();
   return {
+    fachadas: [puerta],
     hitos: o.hitos,
     recortables: o.recortables,
     amarres: [],

@@ -2,7 +2,7 @@ import * as T from 'three';
 import type { CasaPuerto, Pueblo } from '../data/pueblos';
 import type { Partida } from '../sistemas/SaveManager';
 import { aspectoCan, paseoConChispa, type AspectoCan } from '../sistemas/Chispa';
-import { alturaPaseo, rutaPuerto, sueloInterior, sueloParaBotas, transitable } from './paseo';
+import { alturaInterior, alturaPaseo, rutaPuerto, sueloInterior, sueloParaBotas, transitable } from './paseo';
 import { canDeRonda } from './vegueta/lumbre';
 import { desmontarPiezas, tallerDePiezas } from './piezas';
 
@@ -145,14 +145,14 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
       grupo.rotation.y += Math.atan2(Math.sin(dif), Math.cos(dif)) * (reducir ? 1 : 1 - Math.exp(-dt * 11));
       pos.set(meta.x, 0, meta.z);
     }
-    pos.y = casa ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
+    pos.y = casa ? alturaInterior(pos.z, casa) : alturaPaseo(pos.x, pos.z, pueblo);
     // Orientar el eje de los hombros y el lomo sobre la pendiente.
     // Una muestra tras un pretil o en otro piso no cuenta como apoyo.
-    if (!casa && !espera) {
+    if ((!casa || casa.interior === 'santuario') && !espera) {
       const s = Math.sin(grupo.rotation.y),
         c = Math.cos(grupo.rotation.y);
       const desnivel = (dx: number, dz: number) => {
-        const h = suelo(pos.x + dx, pos.z + dz) - pos.y;
+        const h = (casa ? alturaInterior(pos.z + dz, casa) : suelo(pos.x + dx, pos.z + dz)) - pos.y;
         return Math.abs(h) > 0.255 ? 0 : h;
       };
       const largo = (desnivel(0.195 * s, 0.195 * c) - desnivel(-0.195 * s, -0.195 * c)) / 0.39;

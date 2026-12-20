@@ -144,7 +144,11 @@ export function portada(o: Obras) {
   arco.absarc(0, 2.297, 0.983, PI, 0, true);
   arco.lineTo(0.983, 0);
   const hueco = new T.ExtrudeGeometry(arco, { depth: 0.127, bevelEnabled: false, curveSegments: 16 });
-  const puerta = tocar(nombre, sombra, 0, PATIO + 0.133, -0.144, 1, 1, 1, hueco);
+  // El toque en el muro encuadra la fachada. En las hojas entra en la nave.
+  tocar(nombre, '#fff3d4', 0, 4.284, -0.253, 6.811, 4.108, 0.146);
+  const maderaOscura = new T.MeshStandardMaterial({ color: sombra, roughness: 0.89 });
+  o.recortables.push(maderaOscura);
+  const puerta = o.t.superficie(hueco, maderaOscura, 0, PATIO + 0.133, -0.144, 1, 1, 1, 1);
   hueco.dispose();
   for (let i = 0; i < 16; i++) {
     const x = (i - 7.5) * 0.11,

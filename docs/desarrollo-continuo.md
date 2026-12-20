@@ -387,6 +387,10 @@
   En la segunda vista del campanario toca los bronces o pulsa 1 y 2.
   Se probaron las 110 rutas, el paso en los dos sentidos, el regreso a
   cada desvío, la recarga y los encuadres con diálogo en catorce tamaños.
+  Toca la puerta o pulsa J para entrar en la nave. Dentro, J visita
+  seis motivos, E acerca otro detalle y T alterna mañana, tarde y velas.
+  Desde los bancos, busca a los tres Magos. Se probó la subida con Chispa,
+  los toques y el regreso al patio. Al continuar se llega por el arco.
 - **Faro de Orchilla**. Toca la torre y avanza el relato para ver la
   linterna en marcha al anochecer. El camino del norte permite encuadrar
   el faro en el globo del meridiano. El de levante baja hasta el muelle
@@ -781,6 +785,6 @@
 
 ## Prioridades
 
-- Entrar en la nave del santuario de Los Reyes y recorrer el presbiterio.
+- Dar vida al patio y al sendero de Los Reyes con aves que reaccionen a los bronces.
 - Revisar el interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

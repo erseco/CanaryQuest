@@ -1,3 +1,4 @@
+import { BANCOS as BANCOS_REYES, sueloReyes, peldaños } from './reyes/nave-plano';
 import { BANCOS, sueloCarmen } from './sebo/carmen-plano';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Suelo } from '../data/pueblos';
 
@@ -379,6 +380,7 @@ export function plantaInterior(casa?: CasaPuerto) {
   // Centro y dimensiones de la mesa, límite lateral y fondo del mueble de la izquierda.
   switch (casa?.interior) {
     case 'carmen': return BANCOS;
+    case 'santuario': return BANCOS_REYES;
     case 'obrador': return { x: 2.657, z: 0.006, ancho: 2.813, fondo: 2.086, lado: -1.403, hasta: 1.301 };
     case 'exposicion': return { x: 2.337, z: -.222, ancho: 2.67, fondo: 2.661, lado: -1.571, hasta: 1.064 };
     case 'chachi': return { x: 2.45, z: 0.21, ancho: 2.72, fondo: 1.879, lado: -1.52, hasta: 1.533 };
@@ -400,8 +402,13 @@ export function plantaInterior(casa?: CasaPuerto) {
   }
 }
 
+export function alturaInterior(z: number, casa: CasaPuerto) {
+  return casa.interior === 'santuario' ? peldaños(z) : 0;
+}
+
 export function sueloInterior(x: number, z: number, casa?: CasaPuerto) {
   if (casa?.interior === 'carmen') return sueloCarmen(x, z);
+  if (casa?.interior === 'santuario') return sueloReyes(x, z);
   const m = plantaInterior(casa);
   return (
     Math.abs(x) <= 3.65 && z >= (casa?.interior === 'exposicion' ? -1.667 : -2.05) && z <= 2.8 &&

@@ -28,7 +28,7 @@ export function crearInterior(museo?: typeof montarExposicion, templo?: typeof m
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
   let obrador: ReturnType<typeof montarObrador> | undefined;
-  let carmen: ReturnType<typeof montarCarmen> | undefined;
+  let nave: (ReturnType<typeof montarCarmen> & { marco?(arriba: number, pie: number): void }) | undefined;
   let exposicion: ReturnType<typeof montarExposicion> | undefined;
   let marcar: ReturnType<typeof salaNaval> | undefined;
   let inclinar: ReturnType<typeof salaEscolar> | undefined;
@@ -38,7 +38,7 @@ export function crearInterior(museo?: typeof montarExposicion, templo?: typeof m
   return {
     grupo, mesa, objeto, vecino, fotos, vitrinas, campana,
     salas: () => exposicion,
-    nave: () => carmen,
+    nave: () => nave,
     horno: () => obrador,
     matasellos(sellos: readonly PiezaNaval[], recibida: boolean) {
       marcar?.(sellos);
@@ -68,9 +68,9 @@ export function crearInterior(museo?: typeof montarExposicion, templo?: typeof m
         servir = casa.interior === 'chachi' ? cocinaChachi(sala, mesa, objeto)
           : casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
         exposicion = casa.interior === 'exposicion' ? museo?.(casa, sala, mesa, vitrinas) : undefined;
-        carmen = casa.interior === 'carmen' ? templo?.(sala) : undefined;
+        nave = casa.interior === 'carmen' || casa.interior === 'santuario' ? templo?.(sala) : undefined;
         obrador = casa.interior === 'obrador' ? tahona?.(sala) : undefined;
-        cargar = marcar || inclinar || servir || exposicion || carmen || obrador ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
+        cargar = marcar || inclinar || servir || exposicion || nave || obrador ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = casa.interior === 'chachi' ? 'cocinera' : servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'
           : casa.interior === 'queseria' ? 'quesera' : casa.oficio;
         artesana = ocupacion ? persona(-2.39, -0.15, false, ocupacion) : undefined;
