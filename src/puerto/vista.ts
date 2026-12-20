@@ -630,8 +630,11 @@ export async function abrirPuerto(
     botas.sonar(casaActual ? 'tabla' : arena ? 'jable' : 'muelle', (derecha ? 1.04 : 0.96) + carrera * 0.13);
   };
   const sendero = root.querySelector<HTMLButtonElement>('[data-accion="sendero"]');
-  const haciaPuntas = () => zona === GOLFO.maceta
-    || (zona !== GOLFO.hotel && datosPartida?.partida.escala === ACCESO_MACETA);
+  // El nombre del barrio cambia al empezar la rampa, varios metros antes
+  // de los charcos. Al parar ahí, la flecha permite terminar el paseo.
+  let destinoPaseo: string | undefined;
+  const haciaPuntas = () => destinoPaseo ? destinoPaseo === GOLFO.hotel
+    : zona === GOLFO.maceta || (zona !== GOLFO.hotel && datosPartida?.partida.escala === ACCESO_MACETA);
   function actualizarSendero() {
     if (!sendero) return;
     const haciaHotel = haciaPuntas();
@@ -2759,7 +2762,9 @@ export async function abrirPuerto(
       return;
     }
     const l = lugares[i];
+    if (sendero) destinoPaseo = l.nombre === GOLFO.hotel || l.nombre === GOLFO.maceta ? l.nombre : undefined;
     const activar = () => {
+      destinoPaseo = undefined;
       if (!disponible(i)) return;
       l.activar();
       despues?.();
@@ -3772,6 +3777,8 @@ export async function abrirPuerto(
       const frente = Math.atan2(pastor.position.x - pos.x, pastor.position.z - pos.z);
       jugador.rotation.y = reducir ? frente : girar(jugador.rotation.y, frente, dt);
     }
+    if (destinoPaseo && !ruta.length && (pos.x !== x0 || pos.z !== z0) && lugares[cercano()]?.nombre === destinoPaseo)
+      destinoPaseo = undefined;
     if (!casaActual) situarViajero();
     if (antes !== cercano() || (barba && !dialogo.length && andarHastaParada.textContent !== proximaCala().atajo)
       || (joapira && !dialogo.length && verSubida.textContent !== destinoJoapira().texto)) refrescar();

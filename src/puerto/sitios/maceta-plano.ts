@@ -1,11 +1,14 @@
 import type { Suelo } from '../../data/pueblos';
-import { franjas, type Punto } from './vasos-plano';
+import { franjas, huecosDeVasos, type Punto } from './vasos-plano';
 
 import { CHARCOS } from '../../data/charcos';
 
 export { CHARCOS };
 
 export const ORILLA = 0.4, DESCANSO = 0.92, PASEO = 2.58, TERRAZA = 2.94;
+
+export const BORDES = [ORILLA, ORILLA, ORILLA];
+export const huecoMaceta = huecosDeVasos(CHARCOS, BORDES);
 
 export const SOLARIUM: Punto[] = [
   [-89.84, 0.58], [-89.08, -1.39], [-87.4, -2.27], [-85.57, -3.29], [-83.99, -3.67],

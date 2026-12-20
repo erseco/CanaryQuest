@@ -3,6 +3,7 @@ import { SUELOS as SUELOS_SALMOR, VALLAS as VALLAS_SALMOR } from './salmor-plano
 import { SUELOS_SENDERO } from './sendero-plano';
 import { SUELOS_MACETA, VALLAS_MACETA } from './maceta-plano';
 
+export { huecoMaceta } from './maceta-plano';
 export { PARADAS } from './sendero-plano';
 
 /** Costa de El Golfo abatida sobre el eje X. Hacia la derecha se llega al

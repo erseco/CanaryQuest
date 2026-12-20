@@ -276,8 +276,8 @@
   en `escala` la entrada a los charcos. Al cruzar a pie hacia el hotel o
   las piscinas cambia el punto de regreso a la isla. Se probaron ambos
   sentidos, las entradas por el mapa y «Continuar» desde la portada.
-  Se verificaron 1.137 puntos de agua y 873 de suelo. Se puede iniciar
-  y detener la caminata en ambas direcciones. La partida cambia de extremo
+  Se probaron 23 pausas y reanudaciones. En la última rampa la flecha
+  conserva su destino hasta llegar al hotel o las piscinas. La partida cambia de extremo
   al entrar en la explanada, incluso por el desvío del mirador al pescante.
   Toca una mesa o su techo para subir a la terraza junto al arranque del
   sendero. La caseta queda al otro lado de la calzada. Se probaron 20
@@ -286,8 +286,9 @@
   el suelo recortado. Se simularon 71.400 posiciones de cámara.
   Desde el merendero se tocan las columnas curvas para verlas de perfil
   y desde arriba. El color de los seis vasos de la isla varía con el
-  calado y la distancia al borde. Se probaron los dos encuadres en cinco
-  tamaños y 2.018 muestras de agua entre La Maceta y La Caleta.
+  calado y la distancia al borde. Toca cada charco en La Maceta y La
+  Caleta. Su contorno deja el agua a la vista sin atravesar el borde.
+  Se simularon 30 toques y 5.080 rayos en seis tamaños de pantalla.
 - **A remolque**. Haz el sendero desde Puntagrande o llega a La Maceta
   por el mapa. Toca el agua o un barco de corcho. «Al agua» o N cambia
   la vista sobre los mismos tres charcos. Nada con las flechas, un toque

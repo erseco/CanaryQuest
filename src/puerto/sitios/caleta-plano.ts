@@ -1,5 +1,5 @@
 import type { Suelo } from '../../data/pueblos';
-import { franjas, type Punto } from './vasos-plano';
+import { franjas, huecosDeVasos, type Punto } from './vasos-plano';
 export type { Punto } from './vasos-plano';
 
 /**
@@ -25,6 +25,10 @@ export const VASOS: Punto[][] = [
 export const ALTA = 0.55,
   BAJA = 0.1,
   MIRADOR = 1.95;
+
+export const BORDES = [ALTA, BAJA, BAJA];
+export const huecoCaleta = huecosDeVasos(VASOS, BORDES);
+
 /** Jardineras redondas del solárium: x, z y radio. La última es de tierra; las otras, de picón. */
 export const JARDINERAS: [number, number, number][] = [
   [-8.6, 5.9, 0.9],

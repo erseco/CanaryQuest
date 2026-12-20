@@ -192,7 +192,7 @@ export function trazarCaleta(t: Taller): Sitio {
 
   const desbordar = pleamar(t.escena, plataformaBaja[5], plataformaBaja[6], BAJA);
   const reloj = { value: 0 };
-  piscinas(t, reloj);
+  const aguaPiscinas = piscinas(t, reloj);
   // Escalera al mar al pie del paseo del oeste, con pasamanos hasta el agua.
   const acero = '#d7e5e8', cotaEscalon = (k: number) => BAJA - 0.16 * (k + 1);
   pieza(caja, '#b9afa2', -6.9, BAJA - 0.413, 23.278, 1.821, 0.834, 0.256);
@@ -669,7 +669,11 @@ export function trazarCaleta(t: Taller): Sitio {
     ],
     enSeco: [],
     recortables: [salvia],
-    hitos: [{ nombre: CALETA.mirador.nombre, superficies: [caseta] }, bajamar.hito],
+    hitos: [
+      { nombre: CALETA.mirador.nombre, superficies: [caseta] },
+      { nombre: CALETA.agua.nombre, superficies: [aguaPiscinas] },
+      bajamar.hito,
+    ],
     actualizar(dt, _tiempo, pos, _dialogo, _hablar, reducir) {
       if (!reducir) reloj.value += dt;
       bajamar.actualizar(reloj.value, reducir, pos.x, pos.z);

@@ -1,10 +1,10 @@
 import type { Taller } from '../maqueta';
-import { ALTA, BAJA, VASOS } from './caleta-plano';
+import { ALTA, BAJA, BORDES, VASOS } from './caleta-plano';
 import { llenarVasos } from './vasos';
 
 export function piscinas(t: Taller, reloj: { value: number }) {
   const { pieza, formas: { caja, poste } } = t;
-  llenarVasos(t, reloj, VASOS, [ALTA, BAJA, BAJA], [0.76, 0.61, 0.33], {
+  const agua = llenarVasos(t, reloj, VASOS, BORDES, [0.76, 0.61, 0.33], {
     fondo: '#47c1e3', fondoLuz: '#105779', agua: '#70ddfb', borde: '#514d4d',
   });
   // Peldaños sumergidos paralelos al paño recto del vaso junto al mirador.
@@ -34,4 +34,5 @@ export function piscinas(t: Taller, reloj: { value: number }) {
     for (let k = 0; k < (i === 2 ? 2 : 3); k++)
       pieza(caja, '#738e96', x + fx * 0.36, y - 0.231 * k, z + fz * 0.36, 0.52, 0.062, 0.11, 0, giro);
   }
+  return agua;
 }

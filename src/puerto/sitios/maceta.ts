@@ -3,7 +3,7 @@ import type { Sitio, Taller } from '../maqueta';
 import { flotaDeCorcho } from '../brazadas/flota';
 import { GOLFO } from '../../data/dialogos';
 import { aparcar } from './coches';
-import { CHARCOS, DESCANSO, ORILLA, PASEO, SOLARIUM, SUELOS_MACETA } from './maceta-plano';
+import { BORDES, CHARCOS, DESCANSO, ORILLA, PASEO, SOLARIUM, SUELOS_MACETA } from './maceta-plano';
 import { llenarVasos, losaPlana } from './vasos';
 import { pleamar } from './pleamar';
 import { baranda, posteSendero } from './puntagrande';
@@ -15,7 +15,7 @@ import { terraza } from './quiosco';
 export function laMaceta(t: Taller, piedra: T.MeshStandardMaterial) {
   const { pieza, superficie, azar, formas: { caja, poste, esfera } } = t;
   const reloj = { value: 0 };
-  const espejo = llenarVasos(t, reloj, CHARCOS, [ORILLA, ORILLA, ORILLA], [0.83, 0.62, 0.44], {
+  const espejo = llenarVasos(t, reloj, CHARCOS, BORDES, [0.83, 0.62, 0.44], {
     entrada: [(SOLARIUM[4][0] + SOLARIUM[5][0]) / 2, SOLARIUM[4][1] + 0.94],
     fondo: '#227d81', fondoLuz: '#082a30', agua: '#4cc8c3', borde: '#b5a589', brillo: 0.41,
   });

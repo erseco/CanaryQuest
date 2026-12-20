@@ -3,6 +3,44 @@ type Rect = [number, number, number, number];
 
 export const nivelDelVaso = (borde: number, indice: number) => borde - (indice === 2 ? 0.055 : 0.13);
 
+/** Contorno desplazado hacia fuera: el bordillo de un vaso. */
+export function ensanchar(contorno: Punto[], d: number): Punto[] {
+  let area = 0;
+  contorno.forEach(([x0, z0], i) => {
+    const [x1, z1] = contorno[(i + 1) % contorno.length];
+    area += x0 * z1 - x1 * z0;
+  });
+  const s = area > 0 ? 1 : -1;
+  return contorno.map(([x, z], i) => {
+    const [ax, az] = contorno[(i + contorno.length - 1) % contorno.length],
+      [bx, bz] = contorno[(i + 1) % contorno.length];
+    const n1 = [z - az, ax - x].map((v) => (v * s) / Math.hypot(z - az, ax - x)),
+      n2 = [bz - z, x - bx].map((v) => (v * s) / Math.hypot(bz - z, x - bx));
+    const nx = n1[0] + n2[0],
+      nz = n1[1] + n2[1],
+      l = Math.hypot(nx, nz);
+    const largo = d / Math.max(0.5, (nx * n1[0] + nz * n1[1]) / l);
+    return [x + (nx / l) * largo, z + (nz / l) * largo];
+  });
+}
+
+export const interiorVaso = (v: Punto[]) => ensanchar(v, -0.053);
+
+/** La losa termina en el labio de la piscina. Las franjas que detienen al
+ * viajero son más anchas y no sirven para decidir si el dedo toca el agua. */
+export function huecosDeVasos(vasos: Punto[][], cotas: number[]) {
+  const contornos = vasos.map(interiorVaso);
+  return (x: number, y: number, z: number) => contornos.some((v, i) => {
+    if (Math.abs(y - cotas[i]) > 0.001) return false;
+    let dentro = false;
+    for (let j = 0; j < v.length; j++) {
+      const [a, b] = v[j], [u, w] = v[(j + 1) % v.length];
+      if (b > z !== w > z && x < a + (z - b) * (u - a) / (w - b)) dentro = !dentro;
+    }
+    return dentro;
+  });
+}
+
 /** Cada horizontal corta un solo tramo de agua en la envolvente de cada vaso.
  * Incluye los extremos de cada arista dentro de la franja, también en
  * los vértices. Tomar solo la sección central dejaba pisar las esquinas. */

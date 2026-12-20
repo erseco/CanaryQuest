@@ -305,16 +305,17 @@ export function tocarPaseo(
   origen: Vector, dir: Vector, pueblo: Pueblo, alcance: number,
   recortado?: (x: number, y: number, z: number) => boolean,
 ) {
-  const { suelos, cota } = PUEBLOS[pueblo].plano;
+  const { suelos, cota, hueco } = PUEBLOS[pueblo].plano;
   let distancia = alcance;
   let punto: (PuntoPuerto & { distancia: number }) | undefined;
   const probar = (t: number, r: Rect) => {
     if (!(t > 0 && t <= distancia)) return;
     const x = origen.x + t * dir.x, z = origen.z + t * dir.z;
     if (!dentro(r, x, z, MARGEN_SUELO)) return;
-    if (Math.abs(origen.y + t * dir.y - alturaPaseo(x, z, pueblo)) > 0.001) return;
+    const y = origen.y + t * dir.y;
+    if (Math.abs(y - alturaPaseo(x, z, pueblo)) > 0.001 || hueco?.(x, y, z)) return;
     // El peldaño que se ha recortado para ver al viajero tampoco recoge el toque.
-    if (recortado?.(x, origen.y + t * dir.y, z)) return;
+    if (recortado?.(x, y, z)) return;
     distancia = t;
     punto = { x, z, distancia };
   };

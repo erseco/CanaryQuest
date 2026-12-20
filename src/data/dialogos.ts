@@ -1241,6 +1241,10 @@ export const FOTOSUB = {
 };
 
 export const CALETA = {
+  agua: {
+    nombre: 'Piscinas de La Caleta',
+    texto: 'Tres vasos de agua de mar sobre la lava. Con la pleamar las olas saltan el muro y se forma una cascada.',
+  },
   aves: {
     nombre: 'Aves de bajamar',
     texto: 'Fíjate en las patas naranjas. El vuelvepiedras mete el pico bajo un callao y hace palanca. ¿Qué se esconde debajo?',

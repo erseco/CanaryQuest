@@ -1,28 +1,8 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Taller } from '../maqueta';
-import { nivelDelVaso, type Punto } from './vasos-plano';
+import { ensanchar, interiorVaso, nivelDelVaso, type Punto } from './vasos-plano';
 
-/** Contorno desplazado hacia fuera: el bordillo de un vaso. */
-function ensanchar(contorno: Punto[], d: number): Punto[] {
-  let area = 0;
-  contorno.forEach(([x0, z0], i) => {
-    const [x1, z1] = contorno[(i + 1) % contorno.length];
-    area += x0 * z1 - x1 * z0;
-  });
-  const s = area > 0 ? 1 : -1;
-  return contorno.map(([x, z], i) => {
-    const [ax, az] = contorno[(i + contorno.length - 1) % contorno.length],
-      [bx, bz] = contorno[(i + 1) % contorno.length];
-    const n1 = [z - az, ax - x].map((v) => (v * s) / Math.hypot(z - az, ax - x)),
-      n2 = [bz - z, x - bx].map((v) => (v * s) / Math.hypot(bz - z, x - bx));
-    const nx = n1[0] + n2[0],
-      nz = n1[1] + n2[1],
-      l = Math.hypot(nx, nz);
-    const largo = d / Math.max(0.5, (nx * n1[0] + nz * n1[1]) / l);
-    return [x + (nx / l) * largo, z + (nz / l) * largo];
-  });
-}
 /** Losa horizontal con la forma del contorno, de `arriba` a `abajo`, con huecos opcionales. */
 export function losaPlana(contorno: Punto[], arriba: number, abajo: number, huecos: Punto[][] = []) {
   const forma = new T.Shape(contorno.map(([x, z]) => new T.Vector2(x, -z)));
@@ -124,7 +104,7 @@ export function llenarVasos(t: Taller, reloj: { value: number }, vasos: Punto[][
     const nivel = nivelDelVaso(y, i);
     const hueco = ensanchar(v, -0.035);
     pisos.push(losaPlana(v, cota, cota - 0.13), losaPlana(v, y + 0.026, cota - 0.053, [hueco]));
-    labios.push(losaPlana(ensanchar(v, 0.196), y + 0.082, y - 0.085, [ensanchar(v, -0.053)]));
+    labios.push(losaPlana(ensanchar(v, 0.196), y + 0.082, y - 0.085, [interiorVaso(v)]));
     laminas.push(laminaDeAgua(v, nivel, nivel - cota, i === 0 ? tonos.entrada : undefined));
   });
   function juntar(lista: T.BufferGeometry[], mate: T.MeshStandardMaterial) {

@@ -22,7 +22,7 @@ import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
 import { OBRADOR, MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
-import { LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
+import { huecoCaleta, LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
   SUELOS as SUELOS_TERESITAS,
@@ -59,6 +59,8 @@ export interface Plano {
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
   suelos?: Suelo[];
+  /** Abertura real de la losa por la que se ven los objetos sumergidos. */
+  hueco?: (x: number, y: number, z: number) => boolean;
   /** Recintos cerrados dentro de esas zonas: naves, vallados. */
   vallas?: [number, number, number, number][];
   /** z de la orilla, donde el agua clarea; 3,7 (el borde del muelle) si se omite. */
@@ -565,6 +567,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         ...PALMAS_CALETA,
       ],
       suelos: SUELOS_CALETA,
+      hueco: huecoCaleta,
       vallas: VALLAS_CALETA,
     },
     salidas: { tierra: 'el-tamaduste' },
@@ -572,7 +575,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     casas: [],
     inicio: { x: 6.2, z: 10.5 },
     rincones: [
-      { nombre: 'Piscinas de La Caleta', x: 5.6, z: 15.6, texto: 'Tres vasos de agua de mar sobre la lava. Con la pleamar las olas saltan el muro y se forma una cascada.' },
+      { ...CALETA.agua, x: 5.6, z: 15.6 },
       { ...CALETA.mirador, x: 11.6, z: 4, vista: 2.164 },
       { ...CALETA.horno, x: -7.985, z: -0.98, vista: -2.4675 },
       { ...CALETA.solarium, x: -11.7, z: 9.4, vista: -0.555 },
@@ -601,6 +604,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sinFaroles: true,
       palmeras: [[40, 6.1, 4.4], [32, 5.7, 4.6], [60.2, 11.4, 4.7]],
       suelos: GOLFO_FISICO.SUELOS,
+      hueco: GOLFO_FISICO.huecoMaceta,
       vallas: GOLFO_FISICO.VALLAS,
     },
     salidas: { tierra: 'guinea' },
