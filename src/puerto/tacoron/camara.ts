@@ -137,6 +137,21 @@ export function mirarTacoron(
         -0.484,
         0.956,
       );
+    case 'guincho': {
+      const a = 2.267 + giro;
+      const alto = s(y, 0.291, 5.721);
+      const r = 2.883 + 0.851 * (1 - alto);
+      const acercar = 1 - 0.371 * (1 - (p.vuelo?.amplitud ?? 1));
+      lente(c, (min(0.878, c.aspect * 0.882) * clamp(ampliacion, 0.8, 1.116)) / acercar);
+      const cx = x + r * sin(a),
+        cz = z + r * cos(a);
+      // Al girar junto al agua, pasar por encima de la baranda de levante.
+      const borde = s(cx, 3.54, 5.305) * (1 - s(abs(cz - 18.059), 1.221, 3.714));
+      const paso = s(x, 1.687, 4.274) * (1 - s(abs(z - 18.25), 1.118, 3.71)) * s(cx, 3.213, 5.692);
+      c.position.set(cx, max(0.393, y + 2.063 - 2.329 * alto, 2.377 * borde, 3.194 * paso), cz);
+      c.lookAt(x, y + 0.128, z);
+      return;
+    }
     case 'punta':
       return ver(
         [0.329, 6.019, 4.762, -0.024, 1.87, 14.577, 0.744, 0.663],

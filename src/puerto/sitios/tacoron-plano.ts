@@ -90,7 +90,15 @@ export const SUELOS: Suelo[] = [
 export type Motivo = keyof typeof TACORON;
 function punto(motivo: Motivo, x: number, z: number, a: number, y: number, b: number): Rincon {
   const { nombre, texto, reverso } = TACORON[motivo];
-  return { nombre, texto, reverso, x, z, vista: 0, detalle: { tema: 'tacoron', motivo, x: a, y, z: b, segunda: PI } };
+  return {
+    nombre,
+    texto,
+    reverso,
+    x,
+    z,
+    vista: 0,
+    detalle: { tema: 'tacoron', motivo, x: a, y, z: b, segunda: motivo === 'guincho' ? -1.834 : PI },
+  };
 }
 export const PARADAS = [
   punto('mirador', 8.24, -30.218, 6.246, 13.223, -29.51),
@@ -101,34 +109,18 @@ export const PARADAS = [
   punto('calmas', -13.682, 17.392, -14.881, 1.511, 16.045),
   punto('paso', -9.252, 18.93, -7.912, 0.284, 19.047),
   punto('punta', 0.23, 6.147, 0.354, 2.332, 10.05),
+  punto('guincho', 1.994, 6.251, 1.217, 4.7, 18.746),
   punto('banco', 7.024, 18.068, 2.644, -1.178, 18.597),
   punto('lapillas', 13.325, 17.046, 16.277, 0.885, 19.039),
 ];
 export function siguienteTacoron(x: number, z: number, actual?: string) {
   const i = actual ? PARADAS.findIndex(r => r.nombre === actual) : paradaCercana(PARADAS, x, z);
-  const j =
-    i >= 0
-      ? (i + 1) % PARADAS.length
-      : z < -30
-        ? 0
-        : z < -16.3
-          ? 1
-          : z < -12.8
-            ? 2
-            : z < -4.38
-              ? 3
-              : x < -5
-                ? z < 13
-                  ? 4
-                  : z < 18
-                    ? 5
-                    : 6
-                : x > 5
-                  ? z > 14.9 && x > 11.5
-                    ? 9
-                    : 8
-                  : z < 3.86
-                    ? 3
-                    : 7;
-  return TACORON[PARADAS[j].detalle!.motivo as Motivo];
+  if (i >= 0) return TACORON[PARADAS[(i + 1) % PARADAS.length].detalle!.motivo as Motivo];
+  if (z < -30) return TACORON.mirador;
+  if (z < -16.3) return TACORON.quiosco;
+  if (z < -12.8) return TACORON.dos;
+  if (z < -4.38) return TACORON.sombra;
+  if (x < -5) return z < 13 ? TACORON.cuerda : z < 18 ? TACORON.calmas : TACORON.paso;
+  if (x > 5) return z > 14.9 && x > 11.5 ? TACORON.lapillas : TACORON.banco;
+  return z < 3.86 ? TACORON.sombra : TACORON.punta;
 }

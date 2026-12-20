@@ -4150,7 +4150,7 @@ export const FONDA = {
   ],
 };
 export const PASEO_TACORON = {
-  bienvenida: 'Sigue las losas de color teja. Con T puedes recorrer las dos orillas de la cala.',
+  bienvenida: 'T recorre las dos orillas por las losas de color teja. Con J te asomas a ver el guincho.',
   panel: 'TACORÓN', vuelta: 'HI-410', agua: 'MAR DE LAS CALMAS',
 };
 export const TACORON = {
@@ -4193,6 +4193,17 @@ export const TACORON = {
     nombre: 'El filo del malpaís', atajo: 'Volver al cruce',
     texto: 'Ahora se ve la cala de frente. Donde antes llegaba la colada, las olas han ido abriendo pequeñas entradas.',
     reverso: 'En la otra orilla se mueven destellos de plata. Sigue las curvas de la vereda hacia levante.',
+  },
+  guincho: {
+    nombre: 'El guincho de Tacorón', atajo: 'Ver el guincho',
+    texto: '¡Un guincho! El antifaz oscuro llega hasta la nuca. A veces sobrevuela este litoral. Sigue su mirada hacia el agua.',
+    reverso: 'Fíjate en las patas. Las adelanta en el picado y el banco de gueldes se abre en dos.',
+    estados: [
+      'En el planeo, las alas dibujan dos ángulos. Por debajo de cada muñeca se ve una mancha oscura.',
+      '¡Se está cerniendo! Las alas baten con fuerza mientras los ojos siguen fijos en el agua.',
+      'Primero acerca las alas al cuerpo. Después adelanta los dos pies y abre las garras.',
+      'El banco se ha dispersado. El guincho bate las alas para despegar del agua y vuelve a ganar altura.',
+    ],
   },
   banco: {
     nombre: 'Plata bajo el agua', atajo: 'Ver los peces',

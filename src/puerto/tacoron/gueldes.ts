@@ -2,6 +2,7 @@ import * as T from 'three';
 import type { Obras } from '../sitios/pinar-taller';
 import { TACORON } from '../../data/dialogos';
 import { NIVEL_MAR } from '../oleaje';
+import { ENTRADA } from '../../sistemas/Guincho';
 import { rompiente } from '../azul/eco';
 const { cos, sin, PI } = Math;
 
@@ -138,10 +139,18 @@ export function gueldes(o: Obras) {
   espuma.instanceMatrix.setUsage(T.DynamicDrawUsage);
   espuma.boundingSphere = new T.Sphere(new T.Vector3(3.43, 0, 20.179), 22.27);
   escena.add(espuma);
-  function actualizar(dt: number, t: number, x: number, z: number, reducir: boolean, noche: number) {
+  function actualizar(
+    dt: number,
+    t: number,
+    x: number,
+    z: number,
+    reducir: boolean,
+    noche: number,
+    paso: { tiempo: number; t: number },
+  ) {
     if (dt > 0) eco.actualizar(t, x, -z);
     else eco.callar();
-    reloj.value = reducir ? 0 : t;
+    reloj.value = reducir ? 0 : paso.tiempo;
     m.emissiveIntensity = 0.39 - 0.33 * noche;
     for (let i = 0; i < n; i++) {
       const { a, r, v, f } = grupo[i];
@@ -150,9 +159,34 @@ export function gueldes(o: Obras) {
         h = 0.82 + 0.729 * r * cos(a + 0.43);
       const cx = 2.31 + d * sin(u),
         cz = 18.558 + h * cos(u) + r * sin(a) * 0.292;
-      const giro = Math.atan2(d * cos(u), -h * sin(u));
+      let giro = Math.atan2(d * cos(u), -h * sin(u));
+      // El banco se abre a ambos lados de la sombra. La dirección se
+      // toma al llegar el ave para no cambiar de lado en plena huida.
+      const k = paso.t + 0.136 - 0.187 * f;
+      const suave = T.MathUtils.smoothstep;
+      const fuga = suave(k, 0, 0.489) * (1 - suave(k, 0.55, 2.351));
+      let dx = 0,
+        dz = 0;
+      if (fuga > 0) {
+        const fase = u - k * (0.767 + 0.026 * sin(a));
+        const ang = Math.atan2(
+          2.31 + d * sin(fase) - ENTRADA.x,
+          18.558 + h * cos(fase) + r * sin(a) * 0.292 - ENTRADA.z,
+        );
+        const salto = fuga * (0.637 + 0.943 * r);
+        dx = salto * sin(ang) * (1 - 0.746 * suave(cx, 3.737, 4.611));
+        dz = salto * cos(ang);
+        const impulso = suave(k, 0, 0.18) * (1 - suave(k, 0.266, 0.714));
+        const rumbo = Math.atan2(d * cos(fase), -h * sin(fase));
+        const viraje = Math.atan2(sin(ang - rumbo), cos(ang - rumbo));
+        giro += (viraje - Math.atan2(sin(giro - rumbo), cos(giro - rumbo))) * impulso;
+      }
       const cambio = 0.54 * sin(u + 0.74) + 0.212 * cos(3 * u + a);
-      p.position.set(cx, -1.21 - 0.352 * r * f + 0.128 * sin(a + 1.236 * u) + 0.044 * cos(u * 3.743), cz);
+      p.position.set(
+        cx + dx,
+        -1.21 - 0.437 * fuga - 0.352 * r * f + 0.128 * sin(a + 1.236 * u) + 0.044 * cos(u * 3.743),
+        cz + dz,
+      );
       p.rotation.set(0.062 * sin(u + a), giro, cambio, 'YXZ');
       p.scale.setScalar(v);
       p.updateMatrix();

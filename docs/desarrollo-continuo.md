@@ -281,10 +281,12 @@
   Se comprobó el zoom en cuatro formatos, la carga desde la portada, la
   repetición con el álbum previo y la liberación tras 20 reaperturas.
 - **Cala de Tacorón**. Desde La Restinga, el desvío al oeste termina en
-  el mirador de la HI-410. T recorre diez paradas por las dos veredas.
+  el mirador de la HI-410. T recorre las dos veredas.
   En poniente se ve el salvavidas y en levante giran los gueldes.
-  Se probaron las 132 rutas, la recarga en la punta, el regreso al puerto
-  y la posición de cada detalle en catorce tamaños de pantalla.
+  Toca el guincho o pulsa J para llegar al pretil. E sigue el picado.
+  J ralentiza el vuelo y T lo detiene o cambia de postura si se ha
+  reducido el movimiento. E vuelve a la vereda. Se probaron 156 rutas,
+  la recarga en la punta, el regreso y los giros en catorce tamaños.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar al pie de la
   escalera, la puerta azul para entrar o la señal para caminar a La Maceta.
@@ -862,5 +864,5 @@
 
 ## Prioridades
 
-- Seguir el vuelo del guincho junto a la cala de Tacorón.
+- Jugar desde la perspectiva de los gueldes en Tacorón.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

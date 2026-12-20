@@ -2341,3 +2341,15 @@ las especies del [Mar de las Calmas](https://www.miteco.gob.es/content/dam/mitec
 El paso del cardumen junto a la escalerilla es una escena imaginada.
 La maqueta, los materiales, las animaciones y la postal de la cala son
 obras propias de CanaryQuest bajo la licencia del proyecto.
+
+
+**El guincho de Tacorón**. El [plan de El Pinar, p. 42](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/EH/Pina/PGO/TIP/pgo-epi-die-mi/pgo-epi-die-mi-01.pdf#page=42)
+recoge el vuelo del águila pescadora sobre este tramo de costa.
+El adulto, las alas y las fases del picado se basan en las descripciones
+de [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Guincho),
+[Centinela](https://www.biodiversidadcanarias.es/centinela/especie/V00037),
+[SEO/BirdLife](https://seo.org/ave/aguila-pescadora/) y la
+[guía de identificación en vuelo](https://internatura.org/guias/rapaces/ph/ON_MIRAR-Aguila_pescadora.pdf).
+El encuentro con los gueldes es ficticio. El ave articulada, el movimiento,
+la espuma y el sonido de la zambullida son originales de CanaryQuest
+y comparten la licencia del proyecto.

@@ -68,9 +68,11 @@ export function laderas(o: Obras) {
   const ceniza = new T.Color('#57475b');
   function estratos(n: number, perfil: (f: number, j: number) => number[], oeste = false) {
     let anterior: number[][] = [];
+    let arranque: number[][] = [];
     for (let i = 0; i <= n; i++) {
       const u = i / n;
       const tira = tonos.map((_, j) => perfil(u, j));
+      if (!i) arranque = tira;
       if (i)
         for (let j = 1; j < tira.length; j++) {
           const a = tira[j - 1],
@@ -86,6 +88,35 @@ export function laderas(o: Obras) {
             colores.push(tono.r, tono.g, tono.b);
           }
         }
+      anterior = tira;
+    }
+    // Al mirar desde el mar se ve también el costado de El Julan.
+    // Prolongar sus estratos hacia la cabecera sin dejar un corte vertical.
+    if (!oeste) return;
+    anterior = arranque;
+    for (let i = 1; i <= 38; i++) {
+      const u = i / 38;
+      const tira = arranque.map(([x, y, z], j) => {
+        const v = j / 14;
+        const pliegue = sin(26 * u + v) + 0.457 * cos(86 * u - 2.638 * v);
+        return [
+          x + 29.77 * u * u + u * pliegue,
+          j === 0 ? -3 : y * (1 - 0.463 * u) + v * u * (pliegue + 1.827 * sin(u * 8.116)),
+          z - 52.96 * u,
+        ];
+      });
+      for (let j = 1; j < tira.length; j++) {
+        const a = tira[j - 1],
+          b = tira[j],
+          c = anterior[j],
+          d = anterior[j - 1];
+        const tono = new T.Color(tonos[j]).lerp(ceniza, 0.29 + 0.35 * u);
+        tono.multiplyScalar(0.883 + 0.143 * cos(14 * i + 21 * j));
+        for (const p of [d, c, b, d, b, a]) {
+          vertices.push(...p);
+          colores.push(tono.r, tono.g, tono.b);
+        }
+      }
       anterior = tira;
     }
   }

@@ -6,6 +6,7 @@ import { laderas } from '../tacoron/laderas';
 import { veredas } from '../tacoron/veredas';
 import { edificios } from '../tacoron/quiosco';
 import { lajas } from '../tacoron/lajas';
+import { picado } from '../tacoron/picado';
 import { gueldes } from '../tacoron/gueldes';
 
 export function trazarTacoron(t: Taller): Sitio {
@@ -17,6 +18,7 @@ export function trazarTacoron(t: Taller): Sitio {
   edificios(o, m);
   lajas(o);
   const mar = gueldes(o);
+  const vuelo = picado(o);
   m.cerrar();
   o.cerrar();
   return {
@@ -24,9 +26,13 @@ export function trazarTacoron(t: Taller): Sitio {
     recortables: o.recortables,
     amarres: [],
     enSeco: [],
-    callar: mar.callar,
-    actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, _detalle, noche = 0) {
-      mar.actualizar(dt, tiempo, pos.x, pos.z, reducir, noche);
+    callar() {
+      mar.callar();
+      vuelo.callar();
+    },
+    actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, noche = 0, reverso = false) {
+      const paso = vuelo.actualizar(dt, pos, reducir, detalle, noche, reverso);
+      mar.actualizar(dt, tiempo, pos.x, pos.z, reducir, noche, paso);
     },
   };
 }
