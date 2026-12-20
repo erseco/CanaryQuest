@@ -1456,13 +1456,24 @@ Las ventanas, el portón y la posición de las plantas se adaptan a la
 escala del juego. El tramo representado recuerda la antigua muralla.
 
 
-El palmeral, la mampostería, los dos puentes y la senda de Betancuria
+El palmeral, la mampostería, los dos puentes del centro y la senda de Betancuria
 se modelaron para el juego (GPL-3.0). La disposición de los pasos y el
 cauce se inspira en la [memoria municipal, p. 15](https://www.aytobetancuria.org/wp-content/uploads/2023/05/MEMORIA_compressed_compressed.pdf#page=15).
 Para la cara sur del puente de Roberto Roldán, el Muro de la Almena y
 el puente de madera se consultaron las [fichas 38 a 40 del mismo documento](https://www.aytobetancuria.org/wp-content/uploads/2023/05/MEMORIA_compressed_compressed.pdf#page=32).
 El arco, las pendientes y la distancia entre los pasos se adaptan al paseo.
 
+
+Valle arriba, la posición relativa de San Diego, sus dos naves,
+la sacristía y las portadas siguen la [ficha del Ayuntamiento](https://www.aytobetancuria.org/turismo/patrimonio-historico-artistico/iglesias-y-ermitas/).
+Se dejó el hueco del estribo porque el uso como campanario es incierto.
+El tercer puente, el lecho arenoso y el cañaveral se basan en el
+[plan especial de Betancuria, p. 15](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/Beta/PEPCH/TIP/pepch_bet_mo01.pdf#page=15).
+El empedrado y los olivos se inspiran en [el camino de la ermita](https://lospueblosmasbonitosdeespana.org/pueblos/betancuria/experiencias/betancuria-el-corazon-historico-de-fuerteventura).
+La animación de la gavia muestra el principio de la torna y la tronera
+descrito en la [guía de La Cilla del Cabildo](https://www.cabildofuer.es/documentos/Patrimonio_cultural/recursos_documentales/Guia_centro_la_cilla.pdf#page=4).
+El giro del cauce, la bóveda del puente, los jardines, la parcela y las
+distancias son interpretaciones. Modelos y animaciones originales (GPL-3.0).
 
 El herrerillo, su animación y su llamada sintetizada son originales
 (GPL-3.0). La llamada es una frase musical inventada. Para la presencia

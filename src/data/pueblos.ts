@@ -2,6 +2,7 @@ import type { IslaId } from './islas';
 import type { Oficio } from '../sistemas/OficiosMogan';
 import { BALIZA, CENTRO, DIQUE, EJE, FAROLAS, LAVAPIES, ORIENTE, PALMAS, PANCHO, PLAYA as PLAYA_RESTINGA, PLAZA as PLAZA_RESTINGA, PONIENTE, SENDA, TABLONES, VALLAS as VALLAS_RESTINGA } from '../puerto/sitios/restinga-plano';
 import { PARADAS as SALMOR } from '../puerto/sitios/salmor-plano';
+import * as VEGA from '../puerto/betancuria/pasos';
 import * as VILLA_PINO from '../puerto/sitios/teror-plano';
 import * as SANTA_ANA from '../puerto/sitios/vegueta-plano';
 import * as CALLE_MAYOR from '../puerto/sitios/triana-plano';
@@ -161,7 +162,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -169,7 +170,7 @@ export interface Rincon {
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
     /** Nota que suena en la esfera antigua del patio de Teror. */
     eco?: { indice: number; voz: 0 | 1 };
-    motivo?: AZUL.Motivo | COSTA_BARBA.Motivo | JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
+    motivo?: VEGA.Motivo | AZUL.Motivo | COSTA_BARBA.Motivo | JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
     /** Mandos de observación de aves en los rincones. */
@@ -3168,12 +3169,13 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [12, 4.316, 22, 6.184] }, // puente sobre el barranco
         { r: [22, -1, 28, 12] }, // explanada del Museo Arqueológico
         { r: [9, -40, 12, -10], y: 1.6, y2: 0 }, // camino del convento, valle arriba
-        { r: [-11, -50, 12, -40], y: 1.6 }, // explanada del convento
+        { r: [VEGA.ESTE, -50, 12, -40], y: VEGA.NIVEL }, // explanada del convento
         { r: [-1, -57, 9, -50], y: 1.6 }, // nave sin techo del convento
         { r: [22, 11.6, 25.3, 16.4] }, // senda de la orilla oriental
         { r: [12, 13.953, 15, 15.647], y: 0, y2: 0.248, eje: 'x' },
         { r: [15, 13.953, 19, 15.647], y: 0.248 },
         { r: [19, 13.953, 22, 15.647], y: 0.248, y2: 0, eje: 'x' }, // puente de madera
+        ...VEGA.VEREDAS,
       ],
       vallas: [
         [-6.933, -0.5, -3.347, 3.072], // torre de Santa María, junto a la portada
@@ -3242,27 +3244,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         texto: 'Cerámica, molinos de piedra e ídolos de los majos, los antiguos pobladores de Fuerteventura.',
         vista: -1.3,
       },
-      {
-        nombre: 'Montañas del macizo',
-        x: 10.5,
-        z: -26,
-        texto: 'Lomas peladas, pardas y ocres, cierran el valle. En este macizo afloran las rocas más antiguas de Canarias.',
-        vista: 0.9,
-      },
-      {
-        nombre: 'Ermita de San Diego',
-        x: -9.6,
-        z: -45,
-        texto: 'San Diego de Alcalá vivió en el convento. Se cuenta que rezaba en la cueva que guarda su ermita.',
-        vista: 1.4,
-      },
-      {
-        nombre: 'Convento de San Buenaventura',
-        x: 4,
-        z: -53,
-        texto: 'En 1416 se autorizó este convento franciscano. Los frailes vivieron aquí hasta el siglo XIX. Hoy la iglesia está a cielo abierto.',
-        vista: 0,
-      },
+      ...VEGA.VISITAS,
     ],
     // Mientras se busca el queso robado, el camino lleva al mapa de tiles del malpaís, donde andan la
     // quesera, el cabrero y los ladrones.

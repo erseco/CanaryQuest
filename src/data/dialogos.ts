@@ -2093,6 +2093,35 @@ export const CAJA = {
   ayuda: '← → Elegir parada · E Dar cuerda o parar · Esc Volver',
 };
 
+export const VEGA = {
+  viaje: 'Siguiente parada',
+  gavia: {
+    nombre: 'Montañas del macizo', atajo: 'Subir al valle',
+    texto: 'Entre las lomas del macizo hay cercados de tierra. El muro bajo retiene el agua en la gavia. Vamos a ver qué pasa cuando llueve.',
+    reverso: 'Por la torna entra el agua que baja de las laderas. La tierra se empapa y, cuando se llena la gavia, sobra agua. Sale por la tronera.',
+  },
+  puente: {
+    nombre: 'Puente de las cañas', atajo: 'Ir al puente',
+    texto: 'Qué estrecho es aquí el barranco. A tus pies, entre las cañas, se ve un hilo de arena clara.',
+    reverso: 'Por encima de la roca, las dos orillas tienen paredes de piedra. Cruza hacia el empedrado que sube entre los olivos.',
+  },
+  olivo: {
+    nombre: 'El olivo del camino', atajo: 'Subir al olivo',
+    texto: 'Parece que el árbol cambia de color. Fíjate en lo que hace el viento con las hojas.',
+    reverso: 'El envés es plateado. Cuando el viento le da la vuelta a la hoja, la rama entera destella. Detrás asoman dos techos de teja.',
+  },
+  ermita: {
+    nombre: 'Ermita de San Diego', atajo: 'Ir a la ermita',
+    texto: 'Una cubierta para cada nave y otra para la sacristía. Busca las dos puertas de este lado. ¿Ves en qué se diferencian?',
+    reverso: 'Un arco acaba en punta y el otro es redondo. Entre ellos sobresale un estribo. Se cuenta que San Diego rezaba en la cueva de la ermita.',
+  },
+  convento: {
+    nombre: 'Convento de San Buenaventura', atajo: 'Ver las ruinas',
+    texto: 'En 1416 se autorizó este convento franciscano. Los frailes vivieron aquí hasta el siglo XIX. Hoy la iglesia está a cielo abierto.',
+  },
+  plaza: {nombre: 'Plaza de Santa María', atajo: 'Volver a la plaza'},
+};
+
 export const BETANCURIA = {
   nestor: 'Néstor, el cabrero',
   carro: {

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { mirarVega } from './betancuria/camara';
 import { mirarBarba, seguirBarba } from './barba/camara';
 import { mirarAzul, seguirAzul } from './azul/camara';
 import { mirarJoapira, seguirJoapira } from './joapira/camara';
@@ -327,6 +328,7 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'vega') return mirarVega(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'azul') return mirarAzul(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'barba') return mirarBarba(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'joapira') return mirarJoapira(camara, punto, angulo, DISTANCIA_INICIAL / distancia);

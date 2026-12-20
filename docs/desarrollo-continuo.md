@@ -141,6 +141,12 @@
   Las tres entregas y el combate del Camino del malpaís permiten volver
   con Rosa. Solo ella entrega el símbolo, una sola vez.
   Se conserva el acceso al Camino del malpaís.
+  T desde la plaza sube por la gavia, el puente de las cañas y el olivo
+  hasta San Diego y las ruinas. E muestra la entrada y salida del agua,
+  el arco bajo el tablero, el envés de la hoja y las portadas. El recorrido
+  vuelve a la plaza. Se simularon 484 rutas y 45 toques en nueve tamaños.
+  Se acortaron las distancias. El importador siguió sin acceso a las capas
+  de cartografía. La orientación se tomó de las coordenadas municipales.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
   El paseo recorre el solárium entre palmeras, verodes, pretil y olas.
@@ -743,5 +749,5 @@
 
 ## Prioridades
 
-- Volver a Santa María de Betancuria y al interior del observatorio.
+- Revisar la nave y los arcos de San Buenaventura y el interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

@@ -60,6 +60,7 @@ import {
 import { SOL } from '../sistemas/Galerias';
 import { sieteLuces } from '../sistemas/AgujaTeide';
 import { ENTRADA_TEIDE, ESPIRITU, RAYOS, SOMBRA_TEIDE, turnoTeide } from '../sistemas/CorazonTeide';
+import { siguienteVega } from './betancuria/pasos';
 import { siguienteAzul, TARIMAS } from './sitios/azul-plano';
 import { siguienteTeide } from './sitios/teide-plano';
 import { POSTALES as POSTALES_TEIDE } from '../sistemas/Cabinas';
@@ -87,7 +88,7 @@ import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { Repique, MAX_GOLPES, type Campana } from '../sistemas/Repique';
-import { NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -160,6 +161,7 @@ export async function abrirPuerto(
   const litoral = pueblo === 'frontera';
   const joapira = pueblo === 'joapira';
   const guinea = pueblo === 'guinea';
+  const vega = pueblo === 'betancuria';
   const azul = pueblo === 'charco-azul';
   const golfoAlto = guinea || joapira || azul;
   const villa = pueblo === 'valverde', pinar = pueblo === 'el-pinar';
@@ -1057,6 +1059,7 @@ export async function abrirPuerto(
       }, sonido, salidaSilbo,
     ));
   }
+  const proximaVega = () => siguienteVega(pos.x, pos.z, dialogo.length ? quienHabla : undefined);
   const proximoCharco = () => siguienteAzul(pos.x, pos.z, detalle ? quienHabla : undefined);
   const irAlArco = root.querySelector<HTMLButtonElement>('[data-accion="azul"]')!;
   const volverAlPanel = () => destinoPaseo ? destinoPaseo === AZUL.polar.nombre : detalle?.motivo === 'arco' || pos.x < -15;
@@ -1318,12 +1321,12 @@ export async function abrirPuerto(
   const siguienteJameo = () => destinoJameos(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
   const proximaParada = () => destinoHilario(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
   function seguirRecorrido() {
-    if ((!azul && !julan && !chinijo && !jameos && !hilario && !rambleta) || andarHastaParada.hidden || trabajo?.open) return;
+    if ((!vega && !azul && !julan && !chinijo && !jameos && !hilario && !rambleta) || andarHastaParada.hidden || trabajo?.open) return;
     if (rambleta && detalle?.motivo === 'aguja') {
       jugarSol(true);
       return;
     }
-    const siguiente = azul ? proximoCharco() : barba ? proximaCala() : rambleta ? siguienteTeide(detalle ? quienHabla : undefined) : hilario ? proximaParada() : jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
+    const siguiente = vega ? proximaVega() : azul ? proximoCharco() : barba ? proximaCala() : rambleta ? siguienteTeide(detalle ? quienHabla : undefined) : hilario ? proximaParada() : jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
     if (dialogo.length) cerrarDialogo();
     if (dialogo.length) return; // Al entregar el cuaderno queda por leer la despedida.
     accion.focus({ preventScroll: true });
@@ -2645,7 +2648,9 @@ export async function abrirPuerto(
     recoger.hidden = !conMesa() || !!dialogo.length;
     recoger.setAttribute('aria-disabled', String(enGeologia() && pesando));
     construir.hidden = !enGeologia() || !!dialogo.length;
-    andarHastaParada.hidden = azul || barba || rambleta || hilario || jameos ? !!dialogo.length && !detalle
+    andarHastaParada.hidden = vega ? !!casaActual || (!!dialogo.length && detalle?.tema !== 'vega'
+      && quienHabla !== VEGA.convento.nombre && quienHabla !== VEGA.plaza.nombre)
+      : azul || barba || rambleta || hilario || jameos ? !!dialogo.length && !detalle
       : (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
     verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
     const observando = detalle?.vuelo;
@@ -2743,6 +2748,10 @@ export async function abrirPuerto(
       andarHastaParada.textContent = motivo === 'mirador' ? HILARIO.alFrasco
         : motivo === 'guagua' ? HILARIO.guiar : motivo === 'cuervo' ? HILARIO.veAlAve : !detalle ? HILARIO.empezar
         : motivo === 'vapor' ? HILARIO.volver : HILARIO.seguir;
+    } else if (vega) {
+      const paso = proximaVega();
+      andarHastaParada.textContent = paso.atajo;
+      andarHastaParada.title = VEGA.viaje + ' ' + paso.nombre;
     } else if (azul) {
       const paso = proximoCharco();
       andarHastaParada.textContent = paso.atajo;
@@ -3960,7 +3969,8 @@ export async function abrirPuerto(
     if (sendero && destinoPaseo && !ruta.length && (pos.x !== x0 || pos.z !== z0) && lugares[cercano()]?.nombre === destinoPaseo)
       destinoPaseo = undefined;
     if (!casaActual) situarViajero();
-    if (antes !== cercano() || (barba && !dialogo.length && andarHastaParada.textContent !== proximaCala().atajo)
+    if (antes !== cercano() || (vega && !dialogo.length && andarHastaParada.textContent !== proximaVega().atajo)
+      || (barba && !dialogo.length && andarHastaParada.textContent !== proximaCala().atajo)
       || (azul && !dialogo.length && (andarHastaParada.textContent !== proximoCharco().atajo
         || irAlArco.textContent !== (volverAlPanel() ? PASEO_AZUL.arriba : PASEO_AZUL.alArco)))
       || (joapira && !dialogo.length && verSubida.textContent !== destinoJoapira().texto)) refrescar();
