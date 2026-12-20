@@ -832,3 +832,74 @@
     font-size: 12px;
   }
 }
+
+/* Al parar en un móvil apaisado, el diario vuelve sin tapar las manos
+ * del viajero. Las pistas y los atajos comparten el lateral izquierdo. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 480px) {
+  .puerto.de-paseo {
+    --izquierda: max(12px, env(safe-area-inset-left));
+    --derecha: max(12px, env(safe-area-inset-right));
+    --arriba: max(6px, env(safe-area-inset-top));
+    --abajo: max(8px, env(safe-area-inset-bottom));
+  }
+  .puerto.de-paseo > :is(header, footer) {
+    left: var(--izquierda);
+    right: var(--derecha);
+  }
+  .puerto.de-paseo header { top: var(--arriba); }
+  .puerto.de-paseo .marca { visibility: hidden; }
+  .puerto.de-paseo header aside {
+    top: 0;
+    max-width: min(45vw, 100% - 216px);
+  }
+  .puerto.de-paseo header small { font-size: 10px; letter-spacing: .07em; }
+  .puerto.de-paseo h1 { margin-top: 3px; font-size: 22px; max-width: none; line-height: 1.03; }
+  .puerto.de-paseo header kbd { display: none; }
+  .puerto.de-paseo .orientacion { flex-direction: row-reverse; max-width: 56%; }
+  .puerto.de-paseo .orientacion button { flex-shrink: 0; }
+  .puerto.de-paseo .destinos { max-width: min(33vw, 218px); }
+  .puerto.de-paseo footer {
+    bottom: var(--abajo);
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .puerto.de-paseo:not(.andando) footer article {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 7px 8px;
+    width: min(380px, 50vw - var(--izquierda) - max(38px, 11dvh));
+    max-width: none;
+    max-height: max(114px, 100dvh - var(--arriba) - var(--abajo) - 77px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    font-size: 13px;
+    line-height: 1.24;
+  }
+  .puerto.de-paseo footer article > :is(small, h2.localidad) { display: none; }
+  .puerto.de-paseo footer article > :is(h2, p) { grid-column: 1 / -1; margin: 0; }
+  .puerto.de-paseo footer article h2 { font-size: 16px; }
+  .puerto.de-paseo footer .tramo-siguiente { font-size: 13px; color: #ffe2a5; }
+  .puerto.de-paseo:not(.andando) footer article button[data-accion] {
+    order: 1;
+    margin: 0;
+    min-height: 44px;
+    padding: 4px;
+    font-size: 13px;
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+  }
+  .puerto.de-paseo article button:nth-child(odd of button:not([hidden])):nth-last-child(1 of button:not([hidden])) {
+    grid-column: 1 / -1;
+  }
+  .puerto.de-paseo .camara button { min-width: 44px; min-height: 44px; }
+  .puerto.de-paseo .camara [data-accion="ritmo"] { order: 1; }
+}
+@media (max-height: 500px) and (min-width: 480px) and (max-width: 660px) and (orientation: landscape) {
+  .puerto.de-paseo .camara {
+    display: grid;
+    grid-template-columns: repeat(4, 44px);
+  }
+  .puerto.de-paseo .camara [data-accion="ritmo"] { grid-column: 1 / -1; justify-self: end; }
+}

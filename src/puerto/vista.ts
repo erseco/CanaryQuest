@@ -2781,6 +2781,7 @@ export async function abrirPuerto(
     root.classList.toggle('leyendo', dialogo.length > 0);
     root.classList.toggle('museo', !!museo);
     root.classList.toggle('observando', !!detalle || !lola.hidden);
+    root.classList.toggle('de-paseo', !escaparate && !casaActual && !dialogo.length && !detalle && lola.hidden);
     if (!dialogo.length) hablante = undefined;
     const enBocadillo = !!hablante;
     root.classList.toggle('dialogo-en-bocadillo', enBocadillo);
@@ -2800,6 +2801,7 @@ export async function abrirPuerto(
           : enBosque ? SILBO.titulo : enValle ? QUESERIA.titulo : plano.sitio
             ? zona
             : guia.muelle;
+    titulo.classList.toggle('localidad', titulo.textContent === nombre.textContent);
     parrafo.textContent =
       (enBocadillo ? undefined : dialogo[0]) ??
       (casaActual

@@ -648,6 +648,11 @@
 
 ## Navegación, costa y comprobaciones
 
+- En móvil apaisado, el diario y los atajos quedan a la izquierda al parar.
+  El título de lugar se muestra arriba y se conservan las pistas de misión.
+  Se estimó el espacio para 496 encuadres con cesto en 15 tamaños. Repetir
+  en dispositivo junto a Nisa, al llegar al hotel y en el puente de Mogán.
+
 - Al pasear en 3D, cada pie toma la inclinación de la calle. El talón
   y la punta se alternan sobre el mismo apoyo y las rodillas se flexionan
   al frenar. La Restinga imprime la posición de cada suela en la arena.

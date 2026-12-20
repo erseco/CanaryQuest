@@ -32,6 +32,8 @@
   visibility: hidden;
 }
 .puerto.andando .camara button:not([data-accion="ritmo"]) { display: none; }
+/* También sobre las rejillas de atajos de la marea y de Bizcocho. */
+.puerto.de-paseo.andando footer article,
 .puerto.andando footer article { display: none; }
 .puerto.andando .camara { margin-left: auto; }
 .puerto.andando::after { opacity: 0.45; }
