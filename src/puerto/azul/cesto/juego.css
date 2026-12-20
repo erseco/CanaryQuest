@@ -19,9 +19,6 @@ dialog.diorama.cesteria {
   color: #123046;
   border-color: #fffde2;
 }
-.cesteria .mandos .guia[aria-pressed='true'] {
-  color: #fff3c9;
-}
 .cesteria.cruzar .guia,
 .cesteria.cruzar .volver {
   font:
