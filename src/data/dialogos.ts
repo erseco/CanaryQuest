@@ -158,28 +158,19 @@ export const DIALOGOS: Record<string, string[]> = {
   ],
   'bizcocho-gracias': [
     '¡Miauu! Bizcocho te roza la pierna con la frente. Luego se vuelve y mira escaleras abajo.',
-    'Ya se fía de ti. Tienes un corazón más. Ahora, ¡a casa con doña Carmen!',
+    'Ya se fía de ti. Tienes un corazón más. Bizcocho se sienta a tus pies y te mira.',
   ],
-  'bizcocho-completada': ['¡Gracias, mi cielo! Si vieras lo bien que duerme en esa cesta… Hasta me ha dejado terminar la bufanda.'],
+  'bizcocho-completada': ['¡Gracias, mi cielo! Aquí siempre tendrá su cesta y un trocito de mi bufanda para dormir.'],
 };
 
-/** Pantalla de ayuda del menú de pausa (ESC). */
-export const AYUDA: string[] = [
-  'CONTROLES',
-  '',
-  'Mover ............ Flechas / WASD, o toca/clic donde ir',
-  'Atacar ........... ESPACIO (botón ⚔ en móvil)',
-  'Hablar / abrir ... E o ENTER (o toca al personaje)',
-  'Avanzar diálogo .. ESPACIO / ENTER',
-  'Menú ............. ESC (botón ☰)',
-  '',
-  'CONSEJOS',
-  '• Arriba a la izquierda verás tu misión y lo que te falta.',
-  '• Pulsa M o toca la miniatura para ver la isla entera. C abre la carta de Canarias.',
-  '• Las ★ del mapa de cada isla son zonas que puedes explorar.',
-  '• Viaja entre islas en barco (⚓) o en avión (✈).',
-  '• Los enemigos a veces sueltan corazones. ¡Reúne los 8 símbolos guanches!',
-];
+export const PAUSA = {
+  guardar: 'Guardar partida', reiniciar: 'Reiniciar partida', salir: 'Salir al título',
+  borrar: '¿Borrar la partida y empezar de cero?', confirmar: 'Sí, borrar y reiniciar', cancelar: 'Cancelar',
+  sinPostales: 'Visita un lugar para conseguir tu primera postal.',
+  sinVestidor: 'No se pudo abrir el vestidor en 3D. Puedes seguir jugando en el mapa.',
+  mapa: 'Toca un lugar para ir andando o usa las flechas o WASD. Pulsa E o Intro para entrar. Toca la miniatura o pulsa M para ver toda la isla. La carta de Canarias se abre con C. Puedes viajar en barco o en avión.',
+  detalle: 'Camina con las flechas, WASD o el mando táctil. Toca un personaje o pulsa E o Intro para hablar. Avanza con Espacio o Intro. Para atacar, usa Espacio o el botón de la espada. Algunos enemigos dejan corazones.',
+};
 
 export const PUERTO = {
   titulo: 'Puerto de Mogán', lugar: 'Gran Canaria', marca: 'CanaryQuest',
@@ -210,6 +201,8 @@ export const VIAJERO = {
   aspecto: { playa: 'Sin chapa', sol: 'Lumbre', luna: 'Sombra' },
   pistaChapa: 'Juega con los perros de Santa Ana en Vegueta para ganar la chapa.',
   chispa: 'Viajar con Chispa', pistaPerro: 'Busca a Chispa en la playa de Mogán.',
+  bizcocho: 'Viajar con Bizcocho', pistaGato: 'Rescata a Bizcocho en el Risco de San Nicolás.',
+  cesta: 'Visita la cesta de Bizcocho en el Risco para adoptarlo.',
   encuentro: '¡Has encontrado a Chispa!',
   amigo: 'El perrito de la playa se apunta al viaje. Seguirá tus pasos. En Menú → Mi viajero puedes dejarlo descansar o volver a llamarlo.',
 };
@@ -570,6 +563,12 @@ export const RISCO = {
 
 export const BIZCOCHO = {
   nombre: 'Bizcocho',
+  pregunta: '¿Quieres adoptar a Bizcocho?',
+  propuesta: 'Doña Carmen te lo confía. Bizcocho te seguirá por las islas. Si prefieres esperar, podrás volver a su cesta en el Risco.',
+  adoptar: 'Sí, adoptarlo', esperar: 'Ahora no',
+  contigo: 'Bizcocho te acompaña. En Menú → Mi viajero puedes dejarlo descansar o volver a llamarlo.',
+  viaje: 'De viaje con Bizcocho',
+  invitacion: 'Bizcocho te espera con doña Carmen. Acércate a la cesta para adoptarlo.',
   paso: 'Seguir a Bizcocho',
   buscar: 'Buscar a Bizcocho',
   volver: 'Volver con Bizcocho',

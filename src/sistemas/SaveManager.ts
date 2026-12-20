@@ -68,6 +68,8 @@ export interface Partida {
   mapaTeide?: 1 | 2;
   /** Sin valor hasta encontrar a Chispa. Con false descansa en casa. */
   chispa?: boolean;
+  /** Tras la adopción, false deja a Bizcocho descansando con doña Carmen. */
+  bizcocho?: boolean;
   /** Cara de la chapa elegida al probarla en el collar de Chispa. */
   chapa?: 'sol' | 'luna';
   escala?: string;
@@ -432,6 +434,7 @@ export const SaveManager = {
       else delete dato.trazado;
       const gato = dato.misiones.bizcocho;
       if (!refugioValido(dato.refugio) || gato?.estado !== 'activa' || gato.paso !== 1) delete dato.refugio;
+      if (typeof dato.bizcocho !== 'boolean' || gato?.estado !== 'completada') delete dato.bizcocho;
       recuperarViajero(dato);
       return dato;
     } catch {

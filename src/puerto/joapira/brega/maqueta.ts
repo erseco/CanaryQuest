@@ -11,6 +11,7 @@ export interface Terrero {
   sol: T.DirectionalLight;
   viajero: T.Group;
   perro?: T.Group;
+  gato?: T.Group;
   noche: number;
 }
 export interface Marco {
@@ -27,7 +28,7 @@ const ALTO = 0.043;
 /** Se juega en el terrero del paseo. La cámara mira desde la valla
  * hacia la media luna de gradas. El árbitro queda al fondo. */
 export function montarBrega(mundo: Terrero) {
-  const { escena, viajero, sol, perro } = mundo;
+  const { escena, viajero, sol, perro, gato } = mundo;
   const grupo = new T.Group();
   grupo.position.set(TERRERO.x, ALTO, TERRERO.z);
   grupo.rotation.y = RUMBO;
@@ -39,9 +40,11 @@ export function montarBrega(mundo: Terrero) {
   grupo.add(relleno, relleno.target, equipo.grupo, suelo.grupo);
   escena.add(grupo);
   const ver = viajero.visible,
-    conPerro = perro?.visible;
+    conPerro = perro?.visible,
+    conGato = gato?.visible;
   viajero.visible = false;
   if (perro) perro.visible = false;
+  if (gato) gato.visible = false;
   sol.shadow.needsUpdate = true;
   const camara = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 37);
   const centro = new T.Vector3(),
@@ -95,6 +98,7 @@ export function montarBrega(mundo: Terrero) {
     desmontarPiezas(grupo);
     viajero.visible = ver;
     if (perro) perro.visible = !!conPerro;
+    if (gato) gato.visible = !!conGato;
     sol.shadow.needsUpdate = true;
   }
   return { camara, presentar, tocar, reiniciar: suelo.reiniciar, cerrar };

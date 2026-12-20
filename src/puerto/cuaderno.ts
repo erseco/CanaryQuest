@@ -28,6 +28,7 @@ import { RELOJ } from '../sistemas/Reloj';
 import { LAMINA } from '../sistemas/TuboGuinea';
 import { MANIFIESTO } from '../sistemas/Pescante';
 import { PREMIOS_TRAMO, siguienteTramo } from '../sistemas/TramoCanario';
+import './tramo/tramo.css';
 
 export function nombreObjeto(id: string) {
   return CUADERNO.objetos[id] ?? Object.entries(TRAMO.objetos).find(([clave]) => clave === id)?.[1]

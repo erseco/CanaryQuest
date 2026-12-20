@@ -5,7 +5,7 @@ import { salidaAudio } from './Musica';
 import { atuendo } from './Viajero';
 import { vestirMapa } from './ropaMapa';
 import { aspectoCan } from './Chispa';
-import { perroMapa } from './chispaMapa';
+import { mascotaMapa } from './chispaMapa';
 import type { Partida } from './SaveManager';
 
 export const VELOCIDAD = 120;
@@ -31,7 +31,7 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
   private readonly botas = oirPuerto(() => salidaAudio(this.scene.sound));
   private distancia = 0;
   private derecha = false;
-  private chispa?: ReturnType<typeof perroMapa>;
+  private mascotas: ReturnType<typeof mascotaMapa>[] = [];
 
   constructor(
     escena: Phaser.Scene,
@@ -40,21 +40,36 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     puedeEstar?: (x: number, y: number) => boolean,
   ) {
     super(escena, x, y, 'viajero', 0);
-    const partida = escena.registry.get('partida') as Partida;
-    vestirMapa(escena.textures, atuendo(partida));
     escena.add.existing(this);
     escena.physics.add.existing(this);
     this.setOrigin(0.5, 1);
     this.body!.setSize(20, 14);
     (this.body as Phaser.Physics.Arcade.Body).setOffset(6, 50);
     this.puedeEstar = puedeEstar ?? (() => true);
-    if (partida.chispa) {
-      const lado = [-31, 31].find(d => this.puedeEstar(x + d, y) && this.puedeEstar(x + d / 2, y));
-      this.chispa = perroMapa(escena, x + (lado ?? 0), y, aspectoCan(partida));
-    }
+    this.actualizarAspecto();
+    escena.events.on('cambiar-atuendo', this.actualizarAspecto, this);
+    this.once('destroy', () => escena.events.off('cambiar-atuendo', this.actualizarAspecto, this));
     this.cursors = escena.input.keyboard!.createCursorKeys();
     this.teclas = escena.input.keyboard!.addKeys('W,A,S,D') as Jugador['teclas'];
     this.once('destroy', this.botas.callar);
+  }
+
+  private actualizarAspecto(): void {
+    const { scene, x, y } = this;
+    const partida = scene.registry.get('partida') as Partida;
+    vestirMapa(scene.textures, atuendo(partida));
+    for (const mascota of this.mascotas) mascota.figura.destroy();
+    this.mascotas.length = 0;
+    if (!partida.chispa && !partida.bizcocho) return;
+    // Junto a la costa a veces solo hay sitio detrás del viajero.
+    const sitios = [[-31, 0], [31, 0], [-24, -23], [24, -23], [0, 29], [0, -32]]
+      .filter(([a, b]) => this.puedeEstar(x + a, y + b) && this.puedeEstar(x + a / 2, y + b / 2));
+    const llamar = (aspecto: ReturnType<typeof aspectoCan> | 'bizcocho', distancia: number) => {
+      const [a, b] = sitios.shift() ?? [0, 0];
+      this.mascotas.push(mascotaMapa(scene, x + a, y + b, aspecto, distancia));
+    };
+    if (partida.chispa) llamar(aspectoCan(partida), 34);
+    if (partida.bizcocho) llamar('bizcocho', partida.chispa ? 65 : 32);
   }
 
   irA(x: number, y: number): void {
@@ -80,7 +95,7 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
   }
 
   actualizar(delta: number): void {
-    this.chispa?.(this.x, this.y, this.depth);
+    for (const mascota of this.mascotas) mascota.actualizar(this.x, this.y, this.depth);
     if (this.bloqueado) {
       this.setVelocity(0, 0);
       this.pararAnimacion();

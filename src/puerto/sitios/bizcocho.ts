@@ -7,8 +7,12 @@ import type { Sitio, Taller } from '../maqueta';
 import { cesta, patitas } from './cesta';
 import { crearGatito } from './gatito';
 import { vozDeGato } from './maullido';
+import { crearRetratosDialogo } from '../retratosDialogo';
+import { atuendo } from '../../sistemas/Viajero';
 
 export interface GuiaGato {
+  modelo: ReturnType<typeof crearGatito>;
+  readonly deViaje: boolean;
   preparar: (partida: Partida, guardar: () => void) => void;
   destino: () => PuntoGato;
   cama: typeof CESTA;
@@ -23,9 +27,33 @@ export interface GuiaGato {
 const entrada = [{ x: 30.72, z: -10.67 }, { x: 14.5, z: -10.67 }, REFUGIOS[0]];
 const calle = (p: PuntoGato) => alturaPaseo(p.x, p.z, 'risco-san-nicolas');
 
+export function ofrecerAdopcion(root: HTMLElement, partida: Partida, adoptar: () => void) {
+  const panel = document.createElement('dialog');
+  panel.className = 'menu-paseo adopcion';
+  panel.setAttribute('aria-labelledby', 'adoptar-bizcocho');
+  panel.setAttribute('aria-describedby', 'propuesta-bizcocho');
+  panel.innerHTML = `<h2 id="adoptar-bizcocho">${BIZCOCHO.pregunta}</h2>
+    <p id="propuesta-bizcocho">${BIZCOCHO.propuesta}</p>
+    <button class="seguir">${BIZCOCHO.adoptar}</button>
+    <button>${BIZCOCHO.esperar}</button>`;
+  panel.prepend(crearRetratosDialogo('bizcocho', BIZCOCHO.nombre, atuendo(partida)));
+  const [si, luego] = panel.querySelectorAll('button');
+  si.onclick = () => {
+    partida.bizcocho = true;
+    adoptar();
+    panel.close();
+  };
+  luego.onclick = () => panel.close();
+  panel.onclose = () => panel.remove();
+  root.append(panel);
+  panel.showModal();
+  return panel;
+}
+
 export function seguirABizcocho(t: Taller): Sitio {
   cesta(t);
-  const { gato, animar } = crearGatito();
+  const modelo = crearGatito();
+  const { gato, animar } = modelo;
   const rastro = patitas(t);
   const voz = vozDeGato(t.audio);
   t.escena.add(gato);
@@ -51,6 +79,8 @@ export function seguirABizcocho(t: Taller): Sitio {
     gato.position.set(pos.x, calle(pos) + salto, pos.z);
   }
   const guia: GuiaGato = {
+    modelo,
+    get deViaje() { return !!partida?.bizcocho; },
     pista: '',
     cerca: false,
     get enMarcha() { return camino.length > 0; },
@@ -98,6 +128,23 @@ export function seguirABizcocho(t: Taller): Sitio {
     hitos: [{ nombre: BIZCOCHO.nombre, superficies: [tocar] }],
     puntoHablante: npc => (npc === 'bizcocho' ? gato.position.clone() : undefined),
     actualizar(dt, tiempo, jugador, hablando, hablar, reducir, _fase, _viajero, detalle, _noche, reverso) {
+      if (guia.deViaje) {
+        if (!guia.enCasa) {
+          camino = [];
+          guia.vuelve = guia.cerca = false;
+          confianza = 0;
+          guia.enCasa = true;
+          pos.x = CESTA.x;
+          pos.z = CESTA.z;
+          rastro.mostrar(0);
+        }
+        tocar.layers.disable(0);
+        guia.pista = BIZCOCHO.contigo;
+        return;
+      }
+      tocar.layers.enable(0);
+      gato.visible = true;
+      gato.rotation.x = gato.rotation.z = 0;
       const paso = anterior.distanceTo(jugador);
       anterior.copy(jugador);
       const activo = buscando();
@@ -124,7 +171,7 @@ export function seguirABizcocho(t: Taller): Sitio {
         }
       }
       guia.pista = guia.enCasa
-        ? BIZCOCHO.juntos
+        ? partida?.bizcocho === undefined ? BIZCOCHO.invitacion : BIZCOCHO.juntos
         : guia.vuelve
           ? BIZCOCHO.llegada
           : !activo

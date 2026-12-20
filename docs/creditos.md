@@ -21,6 +21,7 @@
 | Enemigos (cangrejo, culebra, rata, murciélago, goblin, esqueleto, espectro), NPCs, cofre, espada y humo | `public/assets/sprites/bq/` (imágenes a escala 2 + JSON de animación) | [BrowserQuest](https://github.com/mozilla/BrowserQuest) (Mozilla / Little Workshop) | CC-BY-SA 3.0 |
 | Vestidor, prendas y complementos del viajero | `src/puerto/vestidor.ts`, `src/puerto/ropa.ts` y `src/sistemas/ropaMapa.ts` | Modelado y dibujo originales de CanaryQuest | GPL-3.0 |
 | Chispa, compañero de viaje | `src/puerto/chispa.ts` y `src/sistemas/chispaMapa.ts` | Modelo y sprite originales de CanaryQuest | GPL-3.0 |
+| Bizcocho, compañero de viaje | `src/puerto/sitios/gatito.ts` y `src/sistemas/chispaMapa.ts` | Modelo del Risco y sprite animado originales de CanaryQuest | GPL-3.0 |
 | Postales de viaje | `public/assets/postales/*.webp` | Vistas de los escenarios 3D de CanaryQuest, tomadas con la cámara de portada sin interfaz ni personajes del jugador | GPL-3.0, con las atribuciones de cada escenario indicadas en este documento |
 | Música (título, mapa, isla) | `public/assets/audio/*.ogg` | BrowserQuest | CC-BY-SA 3.0 |
 | Efectos de sonido | `public/assets/audio/` (achievement, chest, hit1, hurt, loot, npc, npctalk y teleport) | BrowserQuest | CC-BY-SA 3.0 |

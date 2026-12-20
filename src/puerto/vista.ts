@@ -8,7 +8,8 @@ import { horizonteMogan } from './sitios/mogan';
 import { ALTO_MAR, RADIO_MAR, SEMIARCO_MAR, SOLAPE_COSTA, perfilMarino, horizonteOceano } from './horizonte';
 import { crearMaqueta, trazados } from './maqueta';
 import { crearFauna } from './fauna';
-import { crearChispa } from './chispa';
+import { crearBizcocho, crearChispa } from './chispa';
+import { ofrecerAdopcion } from './sitios/bizcocho';
 import type { Panorama } from '../data/panoramas';
 import { DISTANCIA_INICIAL, dejarHuecoAlPie, encajarEnPantalla, marcoPanorama, mirarDetalle, mirarPanorama, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
@@ -436,6 +437,9 @@ export async function abrirPuerto(
   const chispa = datosPartida && (playaChispa || datosPartida.partida.chispa !== undefined)
     ? crearChispa(pueblo, datosPartida.partida, playaChispa) : undefined;
   if (chispa) escena.add(chispa.grupo);
+  const bizcocho = datosPartida && (gato || datosPartida.partida.bizcocho !== undefined)
+    ? crearBizcocho(pueblo, datosPartida.partida, gato?.modelo) : undefined;
+  if (bizcocho && !gato) escena.add(bizcocho.grupo);
   // El personaje del lugar, si tiene: el pescador de Mogán, el pastor de las dunas…
   const personaje = barrio.personaje;
   const hablarCon = personaje && `${t.hablar} ${pueblo === 'mogan' || gato || roque || sebo || jameos || pueblo === 'betancuria' ? personaje.nombre : personaje.nombre.toLowerCase()}`;
@@ -1313,7 +1317,7 @@ export async function abrirPuerto(
     velocidad = pesoCaminar = inclinacionGiro = 0;
     verBrega.focus({ preventScroll: true });
     iniciar(() => import('./joapira/brega/juego'), ({ abrirBrega }) => abrirBrega(
-      root, verBrega, { escena, sol, viajero: jugador, perro: chispa?.grupo, noche: luz },
+      root, verBrega, { escena, sol, viajero: jugador, perro: chispa?.grupo, gato: bizcocho?.grupo, noche: luz },
       partida.brega, partida.inventario.includes(BANDERIN), avance => {
         if (avance) partida.brega = avance;
         else {
@@ -1930,7 +1934,7 @@ export async function abrirPuerto(
     const practica = conPapel();
     iniciar(() => import('./merienda/juego'), ({ abrirMerienda }) => abrirMerienda(root, verMerienda, {
       escena, ropa: paraPasear(partida), can: partida.chispa ? aspectoCan(partida) : undefined,
-      viajero: jugador, perro: chispa?.grupo,
+      viajero: jugador, perro: chispa?.grupo, gato: partida.bizcocho ? bizcocho?.grupo : undefined,
       animar(dt, t, viajero, vista, reducir) {
         const instante = inicio + t;
         const punto = viajero.position;
@@ -2663,6 +2667,16 @@ export async function abrirPuerto(
       activar: () => hablar(),
       gesto: 'hablar',
     });
+  function preguntarPorBizcocho() {
+    if (!gato || !datosPartida || datosPartida.partida.bizcocho !== undefined ||
+        datosPartida.partida.misiones.bizcocho?.estado !== 'completada') return;
+    teclas.clear();
+    trabajo = ofrecerAdopcion(root, datosPartida.partida, () => {
+      datosPartida.guardar();
+      gato.ronronear();
+      sol.shadow.needsUpdate = true;
+    });
+  }
   const indiceGato = gato ? lugares.length : -1;
   if (gato) lugares.push({
     nombre: BIZCOCHO.nombre,
@@ -2675,7 +2689,7 @@ export async function abrirPuerto(
         ...gato.cama.espera, nombre: BIZCOCHO.casa, vista: -1.757,
         texto: BIZCOCHO.cesta, reverso: BIZCOCHO.ronroneo,
         detalle: { tema: 'bizcocho', x, y: 0, z, segunda: -1.02 },
-      });
+      }, preguntarPorBizcocho);
     },
     gesto: 'usar',
   });
@@ -2729,7 +2743,8 @@ export async function abrirPuerto(
     },
     opts,
   );
-  const disponible = (i: number) => (i !== indicePersona || !enFaena) && (i !== indiceRastro || rastroActivo);
+  const disponible = (i: number) => (i !== indicePersona || !enFaena) && (i !== indiceRastro || rastroActivo)
+    && (i !== indiceGato || !gato?.deViaje);
   const puntoDisponible = (l: (typeof lugares)[number], i: number) =>
     !disponible(i) || (i === indiceGato && !gato?.enCasa) ? undefined : l.punto;
   const cercano = () => indiceCercano(lugares, pos.x, pos.z, puntoDisponible);
@@ -2744,7 +2759,7 @@ export async function abrirPuerto(
       rastroActivo = datosPartida?.enRastro?.() ?? true;
       senales[carteles.findIndex(c => c.indice === indiceRastro)].visible = rastroActivo;
     }
-    for (const indice of [indicePersona, indiceRastro]) {
+    for (const indice of [indicePersona, indiceRastro, indiceGato]) {
       if (indice < 0) continue;
       const o = selector.options[indice + 1];
       o.hidden = o.disabled = !disponible(indice);
@@ -2753,7 +2768,7 @@ export async function abrirPuerto(
     const id = objetoDisponible();
     const oficio = datosPartida && casaActual?.oficio;
     const listo = oficio && terminado(oficio, reanudar(oficio, datosPartida?.partida.oficios?.[oficio]));
-    misi.hidden = !gato?.pista || !!dialogo.length || gato.cerca || (!!gato.enCasa && i === indiceGato);
+    misi.hidden = !gato?.pista || gato.deViaje || !!dialogo.length || gato.cerca || (gato.enCasa && i === indiceGato);
     if (gato) {
       misi.textContent = gato.enCasa ? BIZCOCHO.casa : gato.vuelve ? BIZCOCHO.volver
         : datosPartida?.partida.refugio ? BIZCOCHO.paso : BIZCOCHO.buscar;
@@ -3095,7 +3110,7 @@ export async function abrirPuerto(
       : casaActual
         ? expositor?.titulo ?? casaActual.nombre
         : personaje
-          ? gato?.enCasa || gato?.vuelve ? BIZCOCHO.aCasa : personaje.encargo
+          ? gato?.deViaje ? BIZCOCHO.viaje : gato?.enCasa || gato?.vuelve ? BIZCOCHO.aCasa : personaje.encargo
           : enBosque ? SILBO.titulo : enValle ? QUESERIA.titulo : plano.sitio
             ? zona
             : guia.muelle;
@@ -3524,12 +3539,6 @@ export async function abrirPuerto(
         case 'luz': {
           luzAntesDeLaVisita = undefined;
           iluminar(1 - destinoLuz);
-          break;
-        }
-        case 'pantalla': {
-          // Pantalla completa del navegador, además del interruptor que ya hay en el menú de pausa.
-          if (document.fullscreenElement) void document.exitFullscreen();
-          else void document.documentElement.requestFullscreen?.();
           break;
         }
         case 'ritmo':
@@ -4326,6 +4335,7 @@ export async function abrirPuerto(
     if (detalle?.tema === 'lavapies') jugador.cabeza.rotation.x += .347;
     pos.y = casaActual ? alturaInterior(pos.z, casaActual) : alturaPaseo(pos.x, pos.z, pueblo);
     chispa?.actualizar(jugador, casaActual, tiempo, dt, reducir);
+    bizcocho?.actualizar(jugador, casaActual, tiempo, dt, reducir, chispa?.grupo);
     apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, escaparate ? undefined : pisada);
     const enMano = !!datosPartida?.partida.cestoEnMano && !lance && !casaActual && !detalle;
     if (enMano && !cesto) {
@@ -4618,7 +4628,10 @@ export async function abrirPuerto(
       } else quienHabla = casaActual?.nombre ?? barrio.nombre;
       dialogo = [...lineas];
       const maestra = npc === MAESTRA ? npcRincon : undefined;
-      finDialogo = maestra ? () => {
+      finDialogo = npc === 'bizcocho' || npc === 'vecina-risco' ? () => {
+        alTerminar?.();
+        preguntarPorBizcocho();
+      } : maestra ? () => {
         alTerminar?.();
         cuadernoDeAda(maestra);
       } : alTerminar;

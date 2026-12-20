@@ -120,7 +120,11 @@ enlazan con el ferry (Fred. Olsen o Baleària, según la línea real).
 
 Los diálogos salen en un bocadillo sobre quien habla. Cada lugar muestra su
 municipio y su isla. Al caminar se apartan el diario y los controles secundarios.
-El menú del paseo permite ajustar la música y el volumen general o silenciar el juego.
+El mapa y los paseos comparten el menú. Pulsa **Esc** o toca **☰** para
+abrir los lugares, cambiar tu aspecto y tus compañeros, consultar el
+inventario, las misiones y las postales o ajustar el sonido. Desde el mapa
+también puedes guardar la partida, salir al título o reiniciar. El juego
+pide confirmación antes de borrar tus avances.
 
 En **Menú → Mi viajero** puedes girar el personaje, probar cinco colores de
 camisa y guardar tu aspecto. Al conocer dos lugares distintos ganas unas gafas
@@ -139,6 +143,12 @@ de las siete luces y el sol de madera sigue esperando en la cima.
 Elige **Playa de Mogán** en el selector del pueblo para encontrar a
 **Chispa**. El perrito sigue tus pasos por los paseos y los mapas. Puedes
 dejarlo descansar y volver a llamarlo desde **Menú → Mi viajero**.
+
+En el **Risco de San Nicolás**, habla con doña Carmen y sigue las huellas
+de **Bizcocho**. Cuando se fíe de ti, podrás adoptarlo. Si eliges **Ahora
+no** o ya lo rescataste en otra versión, vuelve a hablar con doña Carmen
+o visita su cesta. En **Mi viajero** puedes elegir si te acompaña Bizcocho,
+Chispa o los dos.
 
 ## Paseos en grupo para el aula
 

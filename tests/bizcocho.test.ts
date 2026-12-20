@@ -1,10 +1,74 @@
 import { describe, expect, it } from 'vitest';
+import { Group } from 'three';
+import { crearBizcocho, crearChispa } from '../src/puerto/chispa';
+import type { Taller } from '../src/puerto/maqueta';
+import { seguirABizcocho } from '../src/puerto/sitios/bizcocho';
+import { desmontarPiezas } from '../src/puerto/piezas';
+import { SaveManager } from '../src/sistemas/SaveManager';
 import { avanzarGato, caminoGato, CESTA, esperarAlGato, REFUGIOS, ULTIMO } from '../src/sistemas/Bizcocho';
-import { inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
+import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/paseo';
 
 const id = 'risco-san-nicolas';
 
 describe('El camino de Bizcocho', () => {
+  it('si lo adoptas de camino a casa te sigue sin duplicarse y descansa en su cesta', () => {
+    const partida = SaveManager.nueva(), viajero = new Group();
+    const escena = new Group();
+    const sitio = seguirABizcocho({ escena, formas: {}, pieza() {} } as unknown as Taller);
+    const guia = sitio.bizcocho!;
+    const companero = crearBizcocho(id, partida, guia.modelo);
+    const actualizar = () => {
+      sitio.actualizar!(0.05, 1, viajero.position, false, () => {}, true, 0, viajero);
+      companero.actualizar(viajero, undefined, 1, 0.05, true);
+    };
+    partida.misiones.bizcocho = { estado: 'activa', paso: 1, progreso: 0 };
+    partida.refugio = ULTIMO;
+    guia.preparar(partida, () => {});
+    partida.misiones.bizcocho.estado = 'completada';
+    actualizar();
+    expect(guia.vuelve).toBe(true);
+    partida.bizcocho = true;
+    viajero.position.set(5, 5, 40);
+    actualizar();
+    expect(companero.grupo).toBe(guia.modelo.gato);
+    expect(companero.grupo.position.distanceTo(viajero.position)).toBeLessThan(1.1);
+    partida.bizcocho = false;
+    actualizar();
+    expect(guia.enMarcha).toBe(false);
+    expect(companero.grupo.position).toMatchObject({ x: CESTA.x, z: CESTA.z });
+    desmontarPiezas(escena);
+  });
+
+  it('en otros pueblos sigue a Chispa o al viajero y pueden descansar por separado', () => {
+    const p = SaveManager.nueva(), viajero = new Group();
+    p.chispa = p.bizcocho = true;
+    const perro = crearChispa('frontera', p), gato = crearBizcocho('frontera', p);
+    function andar(i: number) {
+      const a = 7.25 - 0.105 * i;
+      viajero.position.set(a, alturaPaseo(a, 0.64, 'frontera'), 0.64);
+      perro.actualizar(viajero, undefined, i / 30, 1 / 30, false);
+      gato.actualizar(viajero, undefined, i / 30, 1 / 30, false, perro.grupo);
+      const { x, z } = gato.grupo.position;
+      expect(transitable(x, z, 'frontera')).toBe(true);
+      expect(gato.grupo.position.y).toBeCloseTo(alturaPaseo(x, z, 'frontera'));
+    }
+    for (let i = 0; i <= 23; i++) andar(i);
+    expect(gato.grupo.position.distanceTo(perro.grupo.position)).toBeGreaterThan(0.6);
+    expect(gato.grupo.position.x).toBeGreaterThan(perro.grupo.position.x);
+    p.chispa = false;
+    andar(24);
+    expect(perro.grupo.visible).toBe(false);
+    expect(gato.grupo.visible).toBe(true);
+    expect(gato.grupo.position.distanceTo(viajero.position)).toBeLessThan(1.2);
+    p.bizcocho = false;
+    p.chispa = true;
+    andar(25);
+    expect(gato.grupo.visible).toBe(false);
+    expect(perro.grupo.visible).toBe(true);
+    desmontarPiezas(perro.grupo);
+    desmontarPiezas(gato.grupo);
+  });
+
   it('solo se acerca cuando le das tiempo y puedes volver a intentarlo sin reiniciar', () => {
     for (const hz of [20, 60, 120]) {
       let confianza = 0;

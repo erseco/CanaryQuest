@@ -107,6 +107,14 @@ dialog.vestidor[open] {
   content: '✓';
   margin-right: 0.25em;
 }
+.vestidor .mascotas:not(:has(:disabled)) {
+  display: flex;
+  gap: 8px;
+}
+.vestidor .mascotas:not(:has(:disabled)) .compania {
+  padding-inline: 5px;
+  text-wrap: balance;
+}
 .vestidor .principal {
   width: 100%;
   margin-top: 20px;
@@ -144,6 +152,12 @@ dialog.vestidor[open] {
   dialog.vestidor[open] {
     grid-template-columns: 1fr min(58%, 470px);
     padding: 6px 12px;
+  }
+  .vestidor .camisas {
+    margin-bottom: 6px;
+  }
+  .vestidor .camisas button {
+    height: 44px;
   }
   .vestidor .prendas {
     grid-template-columns: repeat(4, 1fr);

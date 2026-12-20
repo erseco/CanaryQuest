@@ -236,6 +236,7 @@ describe('La merienda del muelle de Las Puntas', () => {
         for (const [u, v] of [
           [0, 0],
           [-0.799, -0.328],
+          [0.7, -0.328],
           [-0.664, 0.494],
           [0.664, 0.494],
           [-0.687, 0.743],
@@ -256,19 +257,22 @@ describe('La merienda del muelle de Las Puntas', () => {
     const escena = new T.Scene(),
       via = new T.Group(),
       perro = new T.Group();
-    escena.add(via, perro);
+    const gato = new T.Group();
+    escena.add(via, perro, gato);
     perro.visible = false;
     const volver = vi.fn();
     const d = escenaMerienda({
       escena,
       viajero: via,
       perro,
+      gato,
       can: 'sol',
       ropa: { camisa: 'mar', sombrero: true, gafas: true },
       animar: vi.fn(),
       volver,
     });
     expect(via.visible).toBe(false);
+    expect(gato.visible).toBe(false);
     const liberar = vi.fn();
     const m = d.mesa.caja.children[0] as T.Mesh;
     m.geometry.addEventListener('dispose', liberar);
@@ -280,6 +284,7 @@ describe('La merienda del muelle de Las Puntas', () => {
       for (const x of [-1, 0, 1]) {
         j.caja = x;
         d.presentar(j, 320, 568, { x: 160, y: 242, w: 306, h: 330 }, 1 / 60);
+        expect(d.gato!.position.distanceTo(d.perro!.position)).toBeGreaterThan(1.4);
         const p = d.mesa.caja.getWorldPosition(new T.Vector3()).project(d.camara);
         expect(p.x).toBeGreaterThan(antes);
         expect(p.x).toBeLessThan(0.86);
@@ -287,7 +292,8 @@ describe('La merienda del muelle de Las Puntas', () => {
       }
     }
     d.cerrar();
-    expect(escena.children).toEqual([via, perro]);
+    expect(escena.children).toEqual([via, perro, gato]);
+    expect(gato.visible).toBe(true);
     expect(via.visible).toBe(true);
     expect(perro.visible).toBe(false);
     expect(liberar).toHaveBeenCalledTimes(1);
