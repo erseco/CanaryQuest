@@ -355,6 +355,30 @@
   }
 }
 
+/* Con poca altura, la posición sobre la cabeza calculada en el paseo tapa a quien habla. */
+@media (min-width: 560px) and (max-height: 500px) {
+  .puerto.dialogo-en-bocadillo .orientacion { display: none; }
+  .puerto .bocadillo {
+    left: auto !important;
+    top: 50% !important;
+    right: max(12px, env(safe-area-inset-right));
+    transform: translateY(-50%);
+    max-width: min(320px, 40vw);
+    padding: 8px 12px;
+  }
+  .puerto .bocadillo > .retratos-dialogo {
+    grid-template-columns: max-content 1fr;
+    margin: 0 0 4px;
+  }
+  .puerto .bocadillo figure { padding-inline: 3px; gap: 3px; }
+  .puerto .bocadillo .retrato-dialogo { max-width: 6vw; max-height: 6vw; }
+  .puerto .bocadillo::after {
+    left: 0;
+    bottom: 50%;
+    transform: translate(-25%, 50%) rotate(90deg);
+  }
+}
+
 /* En formato estrecho la segunda fila determina la posición del selector. */
 @media (max-width: 910px) {
   .puerto header { gap: 6px; top: max(8px, env(safe-area-inset-top)); }

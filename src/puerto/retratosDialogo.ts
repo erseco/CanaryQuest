@@ -72,12 +72,12 @@ const PERFILES: Record<string, Perfil> = {
   },
   'vecina-risco': {
     fondo: ['#e2b488', '#a86f68'], piel: ['#f3bc88', '#d28f64', '#a85f48'],
-    pelo: ['#b7a39e', '#7e6b6b'], ropa: ['#c96d54', '#8f4739'], acento: '#f0cc75',
-    melena: true, tocado: 'pañuelo',
+    pelo: ['#4d4a59', '#201f2a'], ropa: ['#393d50', '#1d2131'], acento: '#ffe6c3',
+    melena: true, detalle: 'gafas',
   },
 };
 
-function pintarRetrato(ctx: CanvasRenderingContext2D, perfil: Perfil): void {
+function pintarRetrato(ctx: CanvasRenderingContext2D, perfil: Perfil, id: string): void {
   const rect = (x: number, y: number, ancho: number, alto: number, color: string) => {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, ancho, alto);
@@ -187,6 +187,31 @@ function pintarRetrato(ctx: CanvasRenderingContext2D, perfil: Perfil): void {
     rect(12, 28, 12, 3, perfil.acento);
     rect(19, 30, 4, 4, perfil.acento);
     rect(19, 33, 4, 1, '#824752');
+  }
+
+  if (id === 'vecina-risco') {
+    rect(8, 11, 3, 10, pelo);
+    rect(25, 12, 3, 11, pelo);
+    rect(7, 21, 4, 4, pelo);
+    rect(25, 20, 4, 5, pelo);
+    for (let i = 0; i < 4; i++) {
+      rect(16 - 2 * i, 7 + i, 3, 2, '#aba9b6');
+      rect(17 - 2 * i, 8 + i, 2, 1, '#f4efea');
+      rect(21 + i, 8 + i, 2, 2, '#aba9b6');
+    }
+    rect(10, 12, 1, 4, '#d6d3d9');
+    rect(25, 12, 1, 3, '#aba9b6');
+    rect(23, 16, 3, 1, CONTORNO);
+    rect(15, 22, 1, 1, '#8b4746');
+    rect(20, 22, 1, 1, '#8b4746');
+    rect(9, 27, 18, 3, '#94132f');
+    for (let fila = 0; fila < 4; fila++) {
+      rect(10 + 2 * fila, 27 + 2 * fila, 16 - 4 * fila, 2, '#d71940');
+      for (let x = 11 + 2 * fila; x < 26 - 2 * fila; x += 4) {
+        rect(x, 27 + 2 * fila, 1, 1, '#fff4df');
+        rect(x + 2, 28 + 2 * fila, 1, 1, '#fff4df');
+      }
+    }
   }
 }
 
@@ -305,7 +330,7 @@ function crearRetrato(perfil: Perfil, nombre: string, etiqueta: string, id = '')
     if (id === 'bizcocho') pintarGato(contexto);
     else if (id === 'lagarto-gigante') pintarTizon(contexto);
     else if (id === 'espiritu-teide') pintarTeide(contexto);
-    else pintarRetrato(contexto, perfil);
+    else pintarRetrato(contexto, perfil, id);
   }
   const nombreVisible = document.createElement('figcaption');
   nombreVisible.textContent = nombre;

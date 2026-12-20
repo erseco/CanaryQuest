@@ -1434,8 +1434,8 @@ de madera del castillo son modelos propios de CanaryQuest (GPL-3.0).
 El desnivel y el tamaño de las huellas se adaptan al paso del personaje.
 
 
-El gatito atigrado, las huellas, la figura de doña Carmen, su mercería y
-la cesta son creaciones propias (GPL-3.0). La mercería y su ubicación en
+El gatito atigrado, las huellas, el modelo y el retrato de doña Ana, su
+mercería y la cesta son creaciones propias (GPL-3.0). La mercería y su ubicación en
 la avenida forman parte de la historia del juego. El maullido y el
 ronroneo se sintetizan sin grabaciones externas.
 

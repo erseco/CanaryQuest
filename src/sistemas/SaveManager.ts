@@ -70,7 +70,7 @@ export interface Partida {
   mapaTeide?: 1 | 2;
   /** Sin valor hasta encontrar a Chispa. Con false descansa en casa. */
   chispa?: boolean;
-  /** Tras la adopción, false deja a Bizcocho descansando con doña Carmen. */
+  /** Tras la adopción, false deja a Bizcocho descansando con doña Ana. */
   bizcocho?: boolean;
   /** Cara de la chapa elegida al probarla en el collar de Chispa. */
   chapa?: 'sol' | 'luna';
