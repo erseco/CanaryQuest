@@ -3345,6 +3345,8 @@ export async function abrirPuerto(
       refrescar();
     }
     teclas.clear();
+    gestos.cancelar();
+    dedoVuelo = undefined;
     menu.showModal();
   }
   root.addEventListener(
@@ -3623,11 +3625,13 @@ export async function abrirPuerto(
   );
   const ray = new T.Raycaster(),
     suelo = new T.Plane(new T.Vector3(0, 1, 0), 0);
-  // En un toque de un cuarto de segundo el vencejo ya ha pasado.
+  // En lo que dura un toque, el guincho o el vencejo ya han pasado.
   // Se elige al posar el dedo y solo se visita al soltarlo sin arrastrar.
   const vuelo = villa ? barrio.rincones.find(r => r.detalle?.tema === 'vencejo') : undefined;
   const indiceVuelo = vuelo ? lugares.findIndex(l => l.punto === vuelo) : -1;
-  let dedoVuelo: number | undefined;
+  const aveMovil = tacoron ? TACORON.guincho : reyes ? REYES.tabobo : undefined;
+  const indiceAve = aveMovil ? lugares.findIndex(l => l.nombre === aveMovil.nombre) : indiceVuelo;
+  let dedoVuelo: { id: number; lineas: string[]; pagina: number; hacer: () => void } | undefined;
   const gestos = new GestosPaseo();
   /** Distancia de la cámara, dentro de lo que permite el lugar. */
   function acercar(nueva: number) {
@@ -3635,7 +3639,7 @@ export async function abrirPuerto(
   }
   function cancelarDedo(e: PointerEvent) {
     gestos.soltar(e, distancia);
-    if (e.pointerId === dedoVuelo) dedoVuelo = undefined;
+    if (e.pointerId === dedoVuelo?.id) dedoVuelo = undefined;
     canvas.style.cursor = CURSOR.andar;
   }
   canvas.addEventListener('pointercancel', cancelarDedo, opts);
@@ -3662,8 +3666,11 @@ export async function abrirPuerto(
       if (e.button !== 0) return;
       canvas.setPointerCapture(e.pointerId);
       const unico = gestos.tocar(e, distancia);
-      dedoVuelo = unico && indiceVuelo >= 0 && !dialogo.length && apuntar(e).indice === indiceVuelo
-        ? e.pointerId : undefined;
+      dedoVuelo = undefined;
+      if (!unico || indiceAve < 0) return;
+      const { indice, hacer } = apuntar(e);
+      if (hacer && (indice === indiceAve || hacer === observarAve))
+        dedoVuelo = { id: e.pointerId, lineas: dialogo, pagina: dialogo.length, hacer };
     },
     opts,
   );
@@ -3879,10 +3886,12 @@ export async function abrirPuerto(
   canvas.addEventListener(
     'pointerup',
     (e) => {
+      const vuelo = e.pointerId === dedoVuelo?.id ? dedoVuelo : undefined;
+      if (vuelo) dedoVuelo = undefined;
       if (!gestos.soltar(e, distancia) || !canvas.hasPointerCapture(e.pointerId)) return;
-      if (e.pointerId === dedoVuelo) {
-        dedoVuelo = undefined;
-        if (!dialogo.length && !trabajo?.open && !cuaderno?.dialogo.open) visitar(indiceVuelo);
+      if (menu.open || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
+      if (vuelo) {
+        if (vuelo.lineas === dialogo && vuelo.pagina === dialogo.length) vuelo.hacer();
         return;
       }
       apuntar(e).hacer?.();
@@ -4535,12 +4544,12 @@ export async function abrirPuerto(
       mar.position.y = T.MathUtils.lerp(NIVEL_MAR, MAREA_BAJA, nivel);
       aguaMaterial.uniforms.vaciante.value = nivel;
     }
-    if (detalle || enVitrina || talla >= 0 || obrador >= 0) {
+    if (!enMenu && (detalle || enVitrina || talla >= 0 || obrador >= 0)) {
       const giro = pulsada('KeyR', 'ArrowRight') - pulsada('KeyQ', 'ArrowLeft');
       if (giro) giroRincon = undefined;
       angulo += giro * dt * 1.77;
     }
-    if (giroRincon !== undefined) {
+    if (!enMenu && giroRincon !== undefined) {
       // El texto del mirador describe una vista concreta. Con movimiento
       // reducido se llega a esa vista por corte, sin barrido ni cabeceo.
       if (reducir) {

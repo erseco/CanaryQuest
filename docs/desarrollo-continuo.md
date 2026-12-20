@@ -287,6 +287,9 @@
   J ralentiza el vuelo y T lo detiene o cambia de postura si se ha
   reducido el movimiento. E vuelve a la vereda. Se probaron 156 rutas,
   la recarga en la punta, el regreso y los giros en catorce tamaños.
+  En la segunda vista de los peces, tocar al guincho mientras cae debe
+  llevar al pretil aunque el ave se mueva antes de levantar el dedo.
+  Al abrir el menú, el giro automático se detiene hasta volver al paseo.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar al pie de la
   escalera, la puerta azul para entrar o la señal para caminar a La Maceta.
