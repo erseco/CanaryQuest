@@ -2094,8 +2094,13 @@ cuenta con una lama dirigida hacia la Polar. La posición que se ve en
 el juego es aproximada. El resto del cielo es decorativo. Para la
 orientación se consultó la [guía de la NASA](https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/).
 La explicación de los prismas sigue al [IGME en El Hierro](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7021).
-La [cestería de mimbre y caña](https://cesteriacanariavadm.blogspot.com/2024/06/de-mimbre-y-cana-una-colaboracion-de-d_01025985382.html) inspira las varas del paseo.
-Nisa y sus diálogos son ficticios.
+El [cesto de mano de Andrés Chávez Cabrera](https://cesteriacanariavadm.blogspot.com/2024/06/de-mimbre-y-cana-una-colaboracion-de-d_01025985382.html)
+sirvió de referencia para el fondo cuadrado, la pared a dos con haces
+de mimbre y luego caña, las puntas hacia dentro y el asa forrada.
+La actividad reduce el número de varas y de vueltas para hacer
+visibles los cruces. Nisa, su banco y sus diálogos son ficticios.
+La cesta, la animación del tejido, el personaje y los sonidos se
+crearon para el juego y se distribuyen bajo la licencia del proyecto.
 
 Se consultaron visualmente el final de la [calle Charco Azul](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7610883,-18.0383296&heading=284)
 en Street View de junio de 2025 y la [vista desde la orilla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7619609,-18.0398441&heading=54)

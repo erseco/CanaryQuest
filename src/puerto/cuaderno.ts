@@ -1,4 +1,6 @@
 import { cuantasLuces } from '../sistemas/AgujaTeide';
+import { CESTO } from '../sistemas/Cesteria';
+import { CESTERIA } from '../data/dialogos';
 import { JARRILLO } from '../sistemas/Surcos';
 import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
@@ -119,6 +121,22 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
             const nota = CUADERNO.recuerdos[id];
             return nota ? `${nombreObjeto(id)} · ${nota}` : nombreObjeto(id);
           }));
+          const cesto = objetos?.children[partida.inventario.indexOf(CESTO)];
+          if (cesto) {
+            const boton = document.createElement('button');
+            boton.className = 'ver-talla';
+            boton.dataset.recuerdo = CESTO;
+            const texto = () => partida.cestoEnMano ? CESTERIA.quitar : CESTERIA.llevar;
+            boton.textContent = texto();
+            boton.onclick = () => {
+              if (!dialogo.open || !boton.isConnected) return;
+              if (partida.cestoEnMano) delete partida.cestoEnMano;
+              else partida.cestoEnMano = true;
+              boton.textContent = texto();
+              reintentar();
+            };
+            cesto.append(boton);
+          }
           const marca = objetos?.children[partida.inventario.indexOf(MARCAPAGINAS)];
           if (marca) void import('./libro/marca').then(({ marcaDePapel }) => {
             if (dialogo.open && marca.isConnected) marcaDePapel(marca);

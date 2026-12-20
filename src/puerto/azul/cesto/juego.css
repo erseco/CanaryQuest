@@ -1,0 +1,70 @@
+dialog.diorama.cesteria {
+  background: linear-gradient(#1b2635e6, transparent 19%, transparent 73%, #112238ec);
+}
+.cesteria .campo {
+  cursor: grab;
+}
+.cesteria .campo:active {
+  cursor: grabbing;
+}
+.cesteria p {
+  background: #143841fa;
+  border-color: #ffc36a;
+}
+.cesteria .mandos .principal {
+  min-width: 6.25rem;
+}
+.cesteria.dos-varas .mandos .otra {
+  background: #70f3de;
+  color: #123046;
+  border-color: #fffde2;
+}
+.cesteria .mandos .guia[aria-pressed='true'] {
+  color: #fff3c9;
+}
+.cesteria.cruzar .guia,
+.cesteria.cruzar .volver {
+  font:
+    23px/1 system-ui,
+    sans-serif;
+  padding: 0;
+}
+@media (max-width: 435px) {
+  .cesteria h2 {
+    font-size: 15px;
+  }
+  .cesteria .mandos {
+    gap: 0.21rem;
+  }
+  .cesteria .mandos button:not(.volver) {
+    min-width: 44px;
+    padding-inline: 0.37em;
+  }
+  .cesteria .mandos .principal {
+    min-width: 5rem;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  .cesteria header h2 {
+    font-size: 15px;
+  }
+  .cesteria header small {
+    font-size: 11px;
+  }
+  .cesteria .mandos .principal,
+  .cesteria .mandos .otra {
+    min-width: 0;
+    padding-inline: 0.11em;
+  }
+  .cesteria:not(.dos-varas, .cruzar) .mandos {
+    grid-template-columns: minmax(44px, 1fr) 2fr;
+  }
+}
+@media (max-height: 342px) and (min-aspect-ratio: 7/5) {
+  .cesteria header h2 {
+    font-size: 14px;
+  }
+  .cesteria .mandos button {
+    min-height: 39px;
+  }
+}

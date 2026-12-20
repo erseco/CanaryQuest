@@ -941,6 +941,7 @@ export const CUADERNO = {
     'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
+    'cesto-de-los-mimbres': 'Tejiste el fondo con Nisa en el Charco Azul. Al levantar las varas, sus puntas se convirtieron en los apoyos de la pared.',
     'jarrillo-del-jable': 'Recuerdo del aljibe de Pedro Barba. Vuelca el jarrillo para ver cómo los matos protegen la entrada del agua.',
     'banderin-de-joapira': 'Azul y grana. Dácil y Yaiza te lo dieron tras entrenar en el terrero Ramón Méndez de La Frontera.',
     'caja-de-saro': 'Una Alameda de madera. Al darle cuerda por la noche salen la luna, la naranja, el pan y el tarro de miel.',
@@ -980,6 +981,7 @@ export const CUADERNO = {
     'panuelo-de-las-dos-coladas': 'Pañuelo de las dos coladas',
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'chapa-de-los-canes': 'Chapa de los canes',
+    'cesto-de-los-mimbres': 'Cesto de Los Mimbres',
     'jarrillo-del-jable': 'Jarrillo del jable',
     'banderin-de-joapira': 'Banderín de Joapira',
     'caja-de-saro': 'Caja de Saro',
@@ -3721,7 +3723,7 @@ export const AZUL = {
   },
   varas: {
     nombre: 'Las varas de Nisa', atajo: 'Buscar las varas',
-    texto: '«¿Me guardas el haz? Si te asomas al otro lado vas a ver por qué dejé el cesto a medias».',
+    texto: '«¿Te apetece hacer un cesto? Soy Nisa. Traje las varas ya preparadas. Pon la mano aquí y verás cómo se doblan».',
     reverso: '«Primero cruzo las varas del fondo. La siguiente pasa por debajo de las que dejé arriba. Mira el dibujo que va saliendo».',
   },
   arco: {
@@ -3729,4 +3731,46 @@ export const AZUL = {
     texto: 'Un poco más al oeste de Los Mimbres cambia hasta el sonido. Una bóveda de lava cubre el Charco Azul.',
     reverso: 'Las olas abrieron un hueco en la colada. Por ese ventanal entra la luz y tiñe de azul el techo de la cueva.',
   },
+};
+
+
+export const CESTERIA = {
+  titulo: 'El cesto de Nisa',
+  buscar: 'V · Cestería',
+  abrir: 'Tejer',
+  seguir: 'Seguir tejiendo',
+  repetir: 'Practicar',
+  llevar: 'Llevar el cesto',
+  quitar: 'Guardar el cesto',
+  tejido: 'Una vara por encima, otra por debajo. Si cruzas al revés que en la fila anterior, se sujetan unas a otras.',
+  completo: '«Dale la vuelta al cesto. Esas puntas del fondo, ¿las ves subir por la pared? En el borde las doblaste hacia dentro».',
+  fases: ['El fondo', 'Las puntas', 'El mimbre', 'La caña', 'El borde', 'El asa', 'Tu cesto'],
+  pistas: [
+    'Pasa la vara clara por encima y por debajo de las oscuras. Toca o sigue la flecha grande.',
+    '¡Fondo cuadrado! Desliza hacia arriba para alzar los extremos de las ocho varas.',
+    'Rodea el cesto siguiendo las flechas. Cada pareja de haces se cruza entre los apoyos.',
+    'Ahora entrelaza las tiras de caña. Dales dos vueltas como hiciste con el mimbre.',
+    'Lleva cada lado hacia el centro. Dobla las puntas por encima del borde y mételas dentro.',
+    'Sigue la curva para forrar el asa con una tira de mimbre abierto.',
+    '¡Ya llevas el cesto! Arrastra para girarlo. Puedes guardarlo desde el inventario.',
+  ],
+  alternar: 'Mira la fila anterior. Si la vara clara queda encima, en esta fila va debajo. Y al revés.',
+  fallo: 'Se soltó la punta. Prueba en el lado de la flecha grande. Los demás cruces siguen sujetos.',
+  rectificar: 'Prueba en el sentido de la flecha, desde los puntos blancos hasta la punta.',
+  guiada: 'Sigue la flecha grande o pulsa E para hacer el cruce que indica Nisa.',
+  pausa: 'Taller en pausa. El último cruce queda sujeto.',
+  practica: '¡Otro cesto para Nisa! Arrastra para darle la vuelta. El tuyo sigue en el inventario.',
+  contar: (fase: number, parte: number, total: number) => fase === 6 ? 'Los Mimbres' :
+    fase === 0 ? `Fila ${1 + Math.floor(parte / 4)} · Cruce ${1 + parte % 4}/4` :
+    fase === 2 || fase === 3 ? `Vuelta ${1 + Math.floor(parte / 4)} · Lado ${1 + parte % 4}/4` :
+    fase === 1 ? 'Los Mimbres' : `Nisa · ${parte + 1}/${total}`,
+  teclas: '↑ Encima · ↓ Debajo · H Ayuda · R Repetir fila',
+  orientacion: 'Flechas o WASD · E Seguir la guía · R Repetir paso',
+  inspeccion: '← → Girar · E Volver al paseo',
+  girar: 'Toca las flechas, sigue el trazo o usa el teclado.',
+  sentido: ['↑', '→', '↓', '←'],
+  gesto: ['', 'Alzar', 'Rodear', 'Rodear', 'Doblar', 'Forrar'],
+  sobre: '↑ Encima', bajo: '↓ Debajo', ayuda: 'Ayuda', sinAyuda: 'Sin ayuda',
+  deNuevo: 'Repetir la fila o la parte actual', volver: 'Al paseo', otra: 'Otro cesto',
+  izquierda: 'Girar a la izquierda', derecha: 'Girar a la derecha',
 };

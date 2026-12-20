@@ -162,6 +162,12 @@
   los toques en nueve tamaños y la vuelta a La Maceta tras recargar.
   Se dibujó la colada a mano. OSM, Catastro e IGN no respondieron al
   importador. El relieve, la longitud y el desnivel están abreviados.
+  V lleva a Nisa. Toca el cesto para tejer con el dedo o las flechas.
+  H indica el cruce y E lo hace con la ayuda puesta. R repite la fila
+  o la parte actual. El último cruce queda guardado. El cesto terminado
+  se lleva en la mano y se puede guardar desde el inventario.
+  Pruebas simuladas de toques, trazos continuos, marcha por las dos
+  rampas de la costa, reanudación, práctica y viaje con el cesto.
 - **Joapira**. En Guinea, toma el desvío de Candelaria. Toca los dos arcos,
   la fuente o la arena. Usa J y E en el recodo, la torre y el mirador
   para escuchar el repique y volver a la fuente. Se probaron las 72 rutas,
@@ -723,7 +729,6 @@
 
 ## Prioridades
 
-- Dar forma a un cesto herreño con las varas ya preparadas de Nisa.
 - Buscar la Polar sin el poste desde el mirador del Charco Azul.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

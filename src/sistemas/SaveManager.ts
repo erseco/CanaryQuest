@@ -1,3 +1,4 @@
+import { CESTO, recuperarTejido } from './Cesteria';
 import { JARRILLO, recuperarSurco, type Surco } from './Surcos';
 import { BANDERIN, marcaDeBrega } from './Apoyos';
 import { CAJA_SARO, marcaDomingo, type MarcaDomingo } from './TablasDomingo';
@@ -90,6 +91,10 @@ export interface Partida {
   brega?: number;
   /** Macetas ocupadas y última posición en la maqueta del aljibe. */
   aguada?: Surco;
+  /** Último cruce sujeto en el cesto de Nisa. */
+  cesteria?: number;
+  /** Llevar el cesto en la mano es opcional, incluso después de ganarlo. */
+  cestoEnMano?: boolean;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
   disco?: HuellaSol;
   /** Luces que ya han atravesado el disco en el encuentro con Guayota. */
@@ -184,6 +189,12 @@ export const SaveManager = {
         if (h) dato.disco = h;
         else delete dato.disco;
       }
+      if (dato.cesteria !== undefined) {
+        const tejido = !dato.inventario.includes(CESTO) && recuperarTejido(dato.cesteria);
+        if (tejido) dato.cesteria = tejido;
+        else delete dato.cesteria;
+      }
+      if (dato.cestoEnMano !== true || !dato.inventario.includes(CESTO)) delete dato.cestoEnMano;
       if (dato.aguada !== undefined) {
         const marca = !dato.inventario.includes(JARRILLO) && recuperarSurco(dato.aguada);
         if (marca) dato.aguada = marca;

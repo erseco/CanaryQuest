@@ -4,7 +4,7 @@ import { ANCHO, CODO, ORILLA, PATINES, TARIMAS, TRAMOS } from '../sitios/azul-pl
 import type { Obras } from '../sitios/pinar-taller';
 import { LAVA, MOJADA, OCRE, type Colada } from './risco';
 
-const { ceil, abs, sin, cos, PI } = Math;
+const { ceil, abs, sin, cos } = Math;
 const { lerp } = T.MathUtils;
 
 export function escaleras(o: Obras, l: Colada) {
@@ -175,17 +175,7 @@ export function escaleras(o: Obras, l: Colada) {
 export function varas(o: Obras) {
   const n = AZUL.varas.nombre;
   o.tocar(n, '#624034', -12.48, 0.438, -3.721, 2.35, 0.221, 1.077);
-  const a = -11.984,
-    y = 0.55,
-    z = -3.535;
   const { poste } = o.t.formas;
-  // El cesto a medio hacer, con la urdimbre visible entre las pasadas.
-  for (let i = 0; i < 14; i++) {
-    const u = (i * PI) / 7;
-    o.barra('#a36336', [a + 0.28 * cos(u), y, z + 0.28 * sin(u)], [a + 0.363 * cos(u), y + 0.581, z + 0.363 * sin(u)], 0.037);
-  }
-  for (let i = 0; i < 6; i++)
-    o.tocar(n, i % 2 ? '#efa859' : '#c68b4c', a, y + 0.034 + i * 0.058, z, 0.607 + i * 0.017, 0.054, 0.607 + i * 0.017, poste);
   for (let i = 0; i < 17; i++) {
     const u = i * 2.39,
       b = 0.093 * (0.62 + 0.38 * cos(i * 0.414));
@@ -204,7 +194,4 @@ export function varas(o: Obras) {
     ).rotation.z = 0.101 + 0.121 * sin(u);
   }
   for (const h of [0.765, 1.473]) o.tocar(n, '#4e8d91', -12.917, h, -3.528, h > 1 ? 0.348 : 0.516, 0.074, 0.266, poste);
-  const asa = new T.TorusGeometry(0.343, 0.029, 5, 21, PI);
-  o.tocar(n, '#b67638', a, y + 0.285, z, 1, 1, 1, asa);
-  asa.dispose();
 }
