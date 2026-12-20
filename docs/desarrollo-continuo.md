@@ -290,6 +290,12 @@
   En la segunda vista de los peces, tocar al guincho mientras cae debe
   llevar al pretil aunque el ave se mueva antes de levantar el dedo.
   Al abrir el menú, el giro automático se detiene hasta volver al paseo.
+- **Dos cintas de plata**. B lleva a los gueldes de Tacorón. B de nuevo
+  abre el juego. Toca un aro o usa las flechas y pulsa E para separar
+  o juntar el banco. H cambia a turnos. Se guardan los dos descansos
+  en `gueldes`. Tras el tercer tramo se toca el carrillón en la mochila.
+  Probar los tres tramos, recargar entre ellos y tocar las cinco notas
+  en La Maceta. El primer pez y el último deben librar las rocas al girar.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar al pie de la
   escalera, la puerta azul para entrar o la señal para caminar a La Maceta.
@@ -867,5 +873,5 @@
 
 ## Prioridades
 
-- Jugar desde la perspectiva de los gueldes en Tacorón.
+- Explorar la playa antigua bajo las lavas de La Caleta.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

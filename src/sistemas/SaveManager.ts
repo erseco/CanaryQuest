@@ -1,4 +1,5 @@
 import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
+import { MOVIL_CALMAS, tramoGueldes } from './EscamaTacoron';
 import { VELETA, marcaCernicalo } from './PlumaDelGolfo';
 import { PARDELA_PAPEL, marcaMerienda } from './PapelDeRegalo';
 import { CAJA_DACIL, marcaHornada } from './FloresDeDacil';
@@ -108,6 +109,8 @@ export interface Partida {
   compasPozo?: Pulso[];
   /** Corrientes observadas al bajar desde La Peña. */
   cernicalo?: number;
+  /** Tramos completados con el banco de gueldes de Tacorón. */
+  gueldes?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
   quesadillas?: number;
   /** Tramos recorridos con la bandeja desde la curva de la ermita. */
@@ -252,6 +255,11 @@ export const SaveManager = {
         else delete dato.coplasPozo;
         if (compas) dato.compasPozo = compas;
         else delete dato.compasPozo;
+      }
+      if (dato.gueldes !== undefined) {
+        const tramo = !dato.inventario.includes(MOVIL_CALMAS) && tramoGueldes(dato.gueldes);
+        if (tramo) dato.gueldes = tramo;
+        else delete dato.gueldes;
       }
       if (dato.cernicalo !== undefined) {
         const n = !dato.inventario.includes(VELETA) && marcaCernicalo(dato.cernicalo);

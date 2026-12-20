@@ -8,7 +8,7 @@ const { cos, sin, PI } = Math;
 
 // Lomo verdoso, banda plateada a lo largo del costado y cola ahorquillada.
 // La cabeza mira a +z y el batido crece de la cintura a la aleta caudal.
-function guelde() {
+export function guelde() {
   const v: number[] = [],
     c: number[] = [];
   const color = new T.Color();
