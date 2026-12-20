@@ -12,7 +12,7 @@ export function trazarPena(t: Taller): Sitio {
   barandas(o, muros);
   const puerta = edificio(o, muros);
   plantar(o);
-  const valle = paisaje(o);
+  const valle = paisaje(t);
   muros.cerrar();
   o.cerrar();
   return {

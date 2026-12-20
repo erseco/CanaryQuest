@@ -61,6 +61,7 @@ export const PARADAS = [
   visita('revuelta', -24.315, -8.755, -24.691, 2.284, -11.416),
   visita('cristalera', -13.304, -13.802, -9.79, 1.94, -10.931),
   visita('puntas', -7.387, -17.282, -7.228, 1.136, -18.767),
+  visita('maceta', -10.748, -17.239, -10.742, 1.55, -18.751),
   visita('tejas', 0.759, 7.919, 0.845, 6.364, 3.366),
 ];
 export function siguientePena(x: number, z: number, actual?: string) {

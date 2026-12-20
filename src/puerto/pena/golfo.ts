@@ -1,41 +1,10 @@
 import * as T from 'three';
+import { perfiles, seccion, MAR, HOTEL, MACETA } from './litoral';
+import { completarCosta, type Obras } from './costa';
+export { MAR } from './litoral';
 import { tallerDePiezas } from '../piezas';
-import type { Obras } from '../sitios/pinar-taller';
 const { sin, cos, PI, hypot, min, max, floor } = Math;
 const { lerp, smoothstep: suave, clamp } = T.MathUtils;
-export const MAR = -25.571;
-
-// Curva de El Golfo vista desde La Peña, con la lejanía comprimida.
-// De la punta de La Dehesa a Salmor, cada sección da x, z, anchura
-// del llano antes de los escarpes y desnivel hasta la crestería.
-const perfiles = [
-  [-108, -95, 7, 9],
-  [-91, -95, 8, 13],
-  [-81, -93, 13, 16],
-  [-68, -91, 19, 23],
-  [-57, -89, 25, 26],
-  [-45, -86, 32, 28],
-  [-36, -82, 35, 30],
-  [-31, -76, 39, 33],
-  [-27.3, -68, 38, 34],
-  [-24.4, -59.47, 35, 34],
-  [-20.67, -55.97, 32, 32],
-  [-15.46, -49.814, 28, 30],
-  [-7.91, -45.14, 22, 28],
-  [0.95, -40.235, 15, 28],
-  [11.342, -35.463, 11, 26],
-  [22.87, -31.228, 7, 22],
-  [38.44, -28.443, 5, 21],
-  [49.678, -25.94, 4, 19],
-  [59.173, -22.39, 4, 19],
-  [76.481, -13.7, 3, 18],
-  [89.457, -8.63, 2, 16],
-  [109.183, -3.562, 2, 17],
-];
-function seccion(t: number) {
-  const i = clamp(floor(t), 0, perfiles.length - 2);
-  return perfiles[i].map((a, j) => lerp(a, perfiles[i + 1][j], t - i));
-}
 function orilla(t: number) {
   const [x, z] = seccion(t);
   const a = 0.742 * sin(6.165 * t) + 0.252 * sin(21.671 * t) + 0.167 * cos(33.718 * t);
@@ -147,6 +116,20 @@ function laderas(o: Obras) {
         }
       }
       cara(parcela(a, u, h), parcela(b, u, h), parcela(b, v, h), parcela(a, v, h), campo, 0.904 + azar() * 0.158);
+      if (a > 5.47 && a < 10.76 && j < 6 && (invernadero || (i + j) % 3 !== 0)) {
+        const color = invernadero ? '#fff5e0' : j % 3 ? '#7c9a43' : '#4c743b';
+        for (let k = 1; k <= 5; k++) {
+          const r = lerp(u, v, k / 6),
+            s = r + 0.0047;
+          cara(
+            parcela(a, r, h + 0.013),
+            parcela(b, r, h + 0.013),
+            parcela(b, s, h + 0.013),
+            parcela(a, s, h + 0.013),
+            color,
+          );
+        }
+      }
       if (lado > 0.07)
         cara(
           parcela(a, u, h + 0.031),
@@ -158,6 +141,8 @@ function laderas(o: Obras) {
     }
   // Carretera al pie del risco y dos enlaces hasta Las Puntas.
   const camino = carretera;
+  const secundaria = (t: number) =>
+    0.025 + 0.032 * suave(t, 9.174, 12.862) + 0.048 * suave(t, 4.981, 6.138) * (1 - suave(t, 8.448, 9.019));
   for (let i = 20; i < 86; i++) {
     const a = i / 6,
       b = a + 0.166667;
@@ -171,20 +156,28 @@ function laderas(o: Obras) {
         '#8c8d89',
       );
     }
-    const u = 0.025 + 0.032 * suave(a, 9.174, 12.862);
+    const u = secundaria(a),
+      v = secundaria(b);
     cara(
       parcela(a, u, 0.185),
-      parcela(b, u, 0.185),
-      parcela(b, u + 0.016, 0.185),
+      parcela(b, v, 0.185),
+      parcela(b, v + 0.016, 0.185),
       parcela(a, u + 0.016, 0.185),
       '#cbbaa5',
     );
+    if (a > 5.34 && a < 8.39 && Math.abs(a - 7.5) > 0.115) {
+      const tono = i % 2 ? '#473c37' : '#584943';
+      const A = parcela(a, u - 0.003, 0.223),
+        B = parcela(b, v - 0.003, 0.223);
+      cara(A, B, parcela(b, v - 0.003, -0.012), parcela(a, u - 0.003, -0.012), tono);
+      cara(A, B, parcela(b, v - 0.01, 0.223), parcela(a, u - 0.01, 0.223), tono);
+    }
   }
   for (const a of [7.483, 8.886, 9.783]) {
     const b = a + 0.057;
     cara(
-      parcela(a, 0.031, 0.173),
-      parcela(b, 0.031, 0.173),
+      parcela(a, secundaria(a), 0.173),
+      parcela(b, secundaria(b), 0.173),
       parcela(b, camino(a), 0.179),
       parcela(a, camino(a), 0.179),
       '#c4b393',
@@ -197,9 +190,11 @@ function laderas(o: Obras) {
     const d = i < 64 ? 0.492 + azar() * 0.336 : 0.066 + azar() * 0.201;
     if (Math.abs(camino(fila) - d) < 0.026) continue;
     const [x, y, z] = escala(fila, d);
+    const cerca = d < 0.32;
     const w = azar() * 0.411 + 0.327,
       f = azar() * 0.318 + 0.281,
       h = 0.227 + 0.412 * azar();
+    if (cerca && d < secundaria(fila) + 0.018) continue;
     const color = paredes[i % paredes.length];
     if (i % 3 !== 0) luces.push(x - w * 0.35, y + h * 0.716, z + f + 0.085);
     const a = [x - w, y + h, z],
@@ -207,8 +202,37 @@ function laderas(o: Obras) {
       c = [x, y + h, z + f],
       e = [x - w, y + h, z + f];
     cara(a, b, c, e, i % 3 ? '#eddfc7' : '#aa4933');
+    cara(e, a, [x - w, y - 0.251, z], [x - w, y - 0.251, z + f], color, 0.827);
+    cara(a, b, [x, y - 0.251, z], [x - w, y - 0.251, z], color, 0.862);
     cara(b, c, [x, y - 0.251, z + f], [x, y - 0.251, z], color);
     cara(c, e, [x - w, y - 0.251, z + f], [x, y - 0.251, z + f], color);
+    if (cerca) {
+      // Persianas y huecos azules en los frentes hacia el puerto.
+      const k = z + f + 0.006;
+      for (let j = 0; j < 2; j++) {
+        const a = x - w * (0.184 + 0.413 * j),
+          b = a - 0.219 * w;
+        const u = y + h * 0.753,
+          v = y + h * (j ? 0.397 : 0.151);
+        cara([a, u, k], [b, u, k], [b, v, k], [a, v, k], j ? '#31535a' : '#476a79');
+        const q = z + f * (0.311 + 0.441 * j);
+        cara(
+          [x + 0.005, u, q],
+          [x + 0.005, u, q - 0.227 * f],
+          [x + 0.005, v, q - 0.227 * f],
+          [x + 0.005, v, q],
+          '#484b4a',
+        );
+      }
+      if (i % 3 === 0) {
+        const a = [x - w * 0.5, y + h + 0.157, z - 0.027],
+          b = [x - w * 0.5, y + h + 0.157, z + f + 0.028];
+        for (const lado of [-1, 1]) {
+          const u = x - w * 0.5 + lado * (w * 0.5 + 0.031);
+          cara(a, b, [u, y + h, z + f + 0.028], [u, y + h, z - 0.027], '#b14b32');
+        }
+      }
+    }
   }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
@@ -225,7 +249,14 @@ function laderas(o: Obras) {
   alumbrado.setAttribute('position', new T.Float32BufferAttribute(luces, 3));
   const lamparas = new T.Points(
     alumbrado,
-    new T.PointsMaterial({ color: '#ffda80', size: 0.387, transparent: true, opacity: 0, depthWrite: false, fog: false }),
+    new T.PointsMaterial({
+      color: '#ffda80',
+      size: 0.387,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      fog: false,
+    }),
   );
   escena.add(lamparas);
   const coches: T.Mesh[] = [];
@@ -255,8 +286,7 @@ function laderas(o: Obras) {
 function puntagrande(o: Obras) {
   const ventanas = tallerDePiezas();
   const { t, bloque } = o;
-  const x = -23.319,
-    z = -63.262,
+  const { x, z } = HOTEL,
     y = MAR + 1.481;
   const { esfera } = t.formas;
   // Portal azul, ventanas con dintel blanco, petos de los hastiales.
@@ -276,7 +306,7 @@ function puntagrande(o: Obras) {
       0.198,
     );
   }
-  bloque('#675d58', x, MAR + 0.721, z - 0.381, 3.126, 1.552, 4.197);
+  bloque('#675d58', x, MAR + 0.721, z - 0.474, 3.126, 1.552, 4.011);
   bloque('#564b47', x, y + 0.521, z, 2.139, 1.313, 2.656);
   bloque('#594c4a', x, y + 1.526, z, 1.967, 0.978, 2.437);
   bloque('#3b3232', x, y + 1.989, z, 1.886, 0.086, 2.397);
@@ -298,19 +328,14 @@ function puntagrande(o: Obras) {
   ventanas.bola.dispose();
   ventanas.cubo.dispose();
   const vidrio = o.t.escena.children.at(-1) as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
+  vidrio.name = 'Ventanas de Puntagrande';
   vidrio.material.emissive.set('#ffbf56');
   vidrio.material.emissiveIntensity = 0;
   bloque('#f8dfc7', x, y + 0.482, z + 1.354, 0.878, 1.016, 0.138);
   bloque('#22637d', x, y + 0.45, z + 1.441, 0.719, 0.917, 0.056);
-  bloque('#b49162', x, y - 0.171, z + 3.517, 2.228, 0.409, 4.253);
-  bloque('#62544d', x, y - 0.396, z + 3.507, 2.31, 0.327, 4.369);
-  for (let i = 0; i < 3; i++) {
-    const u = -30.459 - (1.26 + i * 0.216) * i,
-      v = -76.392 - i * 1.67;
-    bloque('#524745', u, MAR + 0.468, v, 2.69, 0.713, 2.114);
-    bloque('#389eb1', u, MAR + 0.838, v, 2.335, 0.076, 1.764);
-    bloque('#f2db99', u, MAR + 0.891, v + 0.993, 2.879, 0.132, 0.188);
-  }
+  bloque('#b49162', x, y - 0.559, z + 3.517, 2.228, 0.203, 4.253);
+  bloque('#62544d', x, y - 0.757, z + 3.507, 2.31, 0.412, 4.369);
+  completarCosta(o);
   return (noche: number) => {
     vidrio.material.emissiveIntensity = suave(noche, 0.278, 0.837) * 2.281;
   };
@@ -324,7 +349,7 @@ function bruma(m: T.MeshStandardMaterial) {
   m.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace(
       '#include <opaque_fragment>',
-      ['diffuseColor.a *= 1. - smoothstep(85., 129., length(vViewPosition));', '#include <opaque_fragment>'].join('\n'),
+      ['diffuseColor.a *= 1. - smoothstep(64., 111., length(vViewPosition));', '#include <opaque_fragment>'].join('\n'),
     );
   };
   m.customProgramCacheKey = () => 'pena-mar';
@@ -334,7 +359,7 @@ function oleaje(o: Obras) {
   const { t } = o;
   const { azar, escena } = t;
   const { esfera } = t.formas;
-  const agua = new T.PlaneGeometry(279, 224, 42, 38);
+  const agua = new T.PlaneGeometry(361, 326, 52, 48);
   agua.rotateX(-PI * 0.5);
   agua.translate(0, MAR, -61.34);
   const a = agua.attributes.position;
@@ -346,7 +371,10 @@ function oleaje(o: Obras) {
     const x = a.getX(i),
       z = a.getZ(i);
     const f = clamp(
-      0.19 + 0.111 * cos(z * 0.667 + x * 0.56) + 0.142 * sin(z * 1.634 - x * 0.439) + 0.645 * suave(hypot(x, z), 54, 131),
+      0.19 +
+        0.111 * cos(z * 0.667 + x * 0.56) +
+        0.142 * sin(z * 1.634 - x * 0.439) +
+        0.645 * suave(hypot(x, z), 54, 131),
       0,
       1,
     );
@@ -354,7 +382,10 @@ function oleaje(o: Obras) {
     rgb.setXYZ(i, c.r, c.g, c.b);
   }
   agua.setAttribute('color', rgb);
-  const fondo = new T.Mesh(agua, bruma(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.864, fog: false })));
+  const fondo = new T.Mesh(
+    agua,
+    bruma(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.864, fog: false })),
+  );
   fondo.renderOrder = -2;
   fondo.name = 'Atlántico desde el risco';
   escena.add(fondo);
@@ -364,21 +395,40 @@ function oleaje(o: Obras) {
   const raya = (x: number, z: number, r: number, d: number, giro: number, color: string) => {
     const i = puntos.length / 3,
       h = azar() * 0.046;
-    const ax = r * cos(giro),
-      az = r * sin(giro),
-      bx = -d * sin(giro),
-      bz = d * cos(giro);
+    const alto = MAR + 0.087 + h;
     c.set(color);
-    for (const [u, v] of [
-      [ax, az],
-      [-bx, -bz],
-      [-ax, -az],
-      [bx, bz],
-    ]) {
-      puntos.push(x + u, MAR + 0.087 + h, z + v);
-      tintes.push(c.r, c.g, c.b);
+    if (d < 0.106) {
+      const ax = r * cos(giro),
+        az = r * sin(giro),
+        bx = -d * sin(giro),
+        bz = d * cos(giro);
+      for (const [u, v] of [
+        [ax, az],
+        [-bx, -bz],
+        [-ax, -az],
+        [bx, bz],
+      ]) {
+        puntos.push(x + u, alto, z + v);
+        tintes.push(c.r, c.g, c.b, 0.681);
+      }
+      caras.push(i, i + 1, i + 2, i, i + 2, i + 3);
+      return;
     }
-    caras.push(i, i + 1, i + 2, i, i + 2, i + 3);
+    // El agua pierde color hacia los bordes de cada cresta. Un
+    // abanico muy bajo evita cortes duros al cruzarse dos olas.
+    const cerca = color === '#efffff' || color === '#e0fffc';
+    const ancho = cerca ? r * 1.081 : r * 1.637;
+    const fondo = cerca ? d * 1.177 : d * 2.479;
+    puntos.push(x, alto + 0.012, z);
+    tintes.push(c.r, c.g, c.b, cerca ? 0.973 : 0.829);
+    for (let n = 0; n < 8; n++) {
+      const a = PI * 0.25 * n;
+      const u = ancho * cos(a),
+        v = fondo * (sin(a) + 0.246 * cos(2 * a));
+      puntos.push(x + u * cos(giro) - v * sin(giro), alto, z + u * sin(giro) + v * cos(giro));
+      tintes.push(c.r, c.g, c.b, 0);
+      caras.push(i, i + 1 + ((n + 1) % 8), i + 1 + n);
+    }
   };
   for (let k = 0; k < 1577; k++) {
     const x = azar() * 192 - 95,
@@ -426,7 +476,8 @@ function oleaje(o: Obras) {
       raya(p, q, 0.477 + azar() * 0.713, 0.19 + azar() * 0.193, a + PI * 0.5, '#efffff');
     }
   }
-  espuma(-23.314, -62.41, 3.176, 4.922, 72);
+  espuma(HOTEL.x, HOTEL.z + 0.811, 2.664, 4.387, 84);
+  espuma(MACETA.x + 0.337, MACETA.z - 0.397, 3.747, 4.131, 98);
   for (const [x, z, r, h] of [
     [67.334, -33.936, 3.145, 4.116],
     [61.472, -40.658, 1.781, 2.515],
@@ -486,17 +537,38 @@ function oleaje(o: Obras) {
   }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.Float32BufferAttribute(puntos, 3));
-  g.setAttribute('color', new T.Float32BufferAttribute(tintes, 3));
+  g.setAttribute('color', new T.Float32BufferAttribute(tintes, 4));
   g.setIndex(caras);
   g.computeVertexNormals();
   const espumaMar = new T.Mesh(
     g,
-    bruma(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.949, side: T.DoubleSide })),
+    bruma(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.949, depthWrite: false })),
   );
+  const curso = { value: 0 };
+  const desvanecer = espumaMar.material.onBeforeCompile;
+  espumaMar.material.onBeforeCompile = (shader, renderer) => {
+    desvanecer.call(espumaMar.material, shader, renderer);
+    shader.uniforms.curso = curso;
+    shader.vertexShader =
+      'uniform float curso;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        [
+          '#include <begin_vertex>',
+          'float ola=sin(position.x*.83+position.z*.65+curso*1.87);',
+          'transformed.xz+=vec2(.121,-.158)*ola;',
+          'vColor.a*=.834+.153*ola;',
+        ].join('\n'),
+      );
+  };
+  espumaMar.material.customProgramCacheKey = () => 'pena-espuma';
+  espumaMar.name = 'Rompientes de El Golfo';
   espumaMar.renderOrder = -1;
   escena.add(espumaMar);
-  return (tiempo: number) =>
-    espumaMar.position.set(0.194 * sin(tiempo * 0.853), 0.035 * cos(tiempo * 1.257), 0.329 * sin(tiempo * 0.964));
+  return (tiempo: number) => {
+    curso.value = tiempo;
+    espumaMar.position.set(0.163 * sin(tiempo * 0.853), 0.035 * cos(tiempo * 1.257), 0.213 * sin(tiempo * 0.964));
+  };
 }
 
 /** Las nubes del alisio rebasan la cresta del valle. Un solo grupo
@@ -530,15 +602,14 @@ function alisio(o: Obras) {
   return (t: number) => banco.position.set(1.134 * sin(t * 0.097), 0.331 * cos(t * 0.173), 1.656 * sin(t * 0.078));
 }
 
-export function paisaje(obras: Obras) {
+export function paisaje(taller: Pick<Obras['t'], 'azar' | 'formas'>) {
   // El salón y las terrazas ven el mismo océano. Mantener la costa
   // en un grupo aparte permite ocultar la casa al entrar sin duplicarla.
   const escena = new T.Group();
   const lote = tallerDePiezas();
   const o: Obras = {
-    ...obras,
     t: {
-      ...obras.t,
+      ...taller,
       escena,
       pieza: (forma, color, x, y, z, w, h, d, rx, ry, rz) => lote.pieza(color, x, y, z, w, h, d, forma, rx, ry, rz),
     },

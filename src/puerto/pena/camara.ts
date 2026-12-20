@@ -47,7 +47,9 @@ export function seguirPena(
   const vertical = clamp(c.aspect * 1.398, 0.656 + 0.243 * suave(alcance, 15.55, 33), 1);
   lente(
     c,
-    hypot(1, inclinacion) * vertical * (0.867 - 0.087 * alMar - (0.184 + 0.083 * suave(c.aspect, 0.628, 1.072)) * entrada),
+    hypot(1, inclinacion) *
+      vertical *
+      (0.867 - 0.087 * alMar - (0.184 + 0.083 * suave(c.aspect, 0.628, 1.072)) * entrada),
   );
   c.position.set(x, y, z);
   c.lookAt(p.x, mirar, p.z);
@@ -126,6 +128,14 @@ export function mirarPena(c: T.PerspectiveCamera, p: NonNullable<Rincon['detalle
         [-9.37, -3.839, -25.926, -23.141, -23.642, -63.153, 3.913, 3.022],
         -0.94,
         -2.631,
+      );
+    case 'maceta':
+      return ver(
+        [-14.742, -11.334, -64.727, -28.288, -23.816, -69.826, 0.693, 0.463],
+        [-25.623, -15.254, -77.513, -34.542, -23.726, -82.058, 0.964, 0.919],
+        1.714,
+        -2.327,
+        1.883,
       );
     case 'tejas':
       return ver(

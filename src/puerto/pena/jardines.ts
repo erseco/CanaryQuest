@@ -349,11 +349,22 @@ export function plantar(o: Obras) {
     [15.157, CASA, -9.991, 2.212, PENA.roques.nombre],
     [-24.375, CURVA, -11.535, 2.958, PENA.revuelta.nombre],
     [-7.611, TERRAZA, -18.865, 2.54, PENA.puntas.nombre],
+    [-10.742, TERRAZA, -18.865, 2.25, PENA.maceta.nombre],
   ] as const) {
     const altura = y + (nombre === PENA.revuelta.nombre ? 0.719 : 1.217);
     o.tocar(nombre, '#8e4c28', x, altura, z, w, 0.135, 0.205);
     const chapa = o.tocar(nombre, '#d4a557', x, altura + 0.104, z + 0.131, 0.837, 0.052, 0.319);
     chapa.rotation.x = 0.248;
+    if (nombre === PENA.maceta.nombre) {
+      for (const [u, v, r] of [
+        [-0.204, -0.038, 0.106],
+        [0.067, -0.051, 0.078],
+        [0.172, 0.076, 0.057],
+      ]) {
+        t.pieza(esfera, '#147782', x + u, altura + 0.138 - v * 0.248, z + 0.131 + v, r * 2.7, 0.057, r * 1.52, 0.248);
+      }
+      continue;
+    }
     for (let i = 0; i < 3; i++)
       o.bloque('#80502d', x, altura + 0.159 - 0.018 * i, z + 0.062 + i * 0.076, 0.585 - 0.063 * i, 0.017, 0.028);
   }

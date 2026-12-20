@@ -298,11 +298,13 @@
   las coladas hacia los roques. Comprueba el regreso a La Maceta con
   la flecha y la continuación de la partida en las dos entradas.
 - **Mirador de La Peña**. Llega desde el cartel de la parada de Las
-  Puntas o desde el mapa. T recorre diez paradas por los dos ramales.
+  Puntas o desde el mapa. T recorre once paradas por los dos ramales.
   Avanza el texto con E para cambiar de vista. Desde el banco se descubre
   el salón debajo del jardín. Busca los roques en el balcón superior
-  y el hotel al final de la cuesta. Al volver, el viajero aparece junto
-  a la marquesina. La visita concede su postal.
+  y el hotel al final de la cuesta. En «De mirador en mirador», sigue
+  las ocho plataformas del sendero. E acerca los tres vasos de La Maceta.
+  La vista abrevia la distancia y conserva los contornos de la visita a pie.
+  Se probaron los toques en nueve tamaños y la vuelta a la marquesina.
   J o la puerta de cristal abren el restaurante. Baja los 21 peldaños,
   mira el lagarto y asómate a la cristalera. J recorre seis paradas
   hasta Dácil y E cambia de plano. T enciende las lámparas y las

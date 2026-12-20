@@ -98,6 +98,10 @@ describe('Mirador de La Peña', () => {
         ['drago', 0, -10.13, 4.471, 4.58],
         ['puntas', 1, -23.32, -22.119, -63.326],
         ['puntas', 1, -23.32, -24.43, -61.748],
+        ['maceta', 0, -24.183, -23.774, -61.03],
+        ['maceta', 0, -32.32, -23.806, -77.887],
+        ['maceta', 1, -31.93, -23.7, -81.03],
+        ['maceta', 1, -36.714, -23.689, -83.428],
       ] as const) {
         const d = PARADAS.find(r => r.detalle?.motivo === motivo)!.detalle!;
         mirarDetalle(c, d, pagina * d.segunda, DISTANCIA_INICIAL);

@@ -4061,6 +4061,11 @@ export const PENA = {
     texto: 'Busca el muelle que se adentra en el mar. En la punta hay una casa de piedra con ventanas blancas.',
     reverso: '¡El Hotel Puntagrande! Desde el hotel puedes caminar hacia la izquierda por la costa hasta las piscinas de La Maceta.',
   },
+  maceta: {
+    nombre: 'De mirador en mirador', atajo: 'Seguir la costa',
+    texto: 'Desde el muelle, sigue la pasarela de madera por encima de la lava. Cuenta las dos pérgolas y busca el final del sendero.',
+    reverso: '¡La Maceta! Un charco largo frente al mar y dos pequeños detrás. ¿Ves al fondo las columnas de basalto?',
+  },
   tejas: {
     nombre: 'La cumbrera de La Peña', atajo: 'Volver por detrás',
     texto: 'Desde el camino alto, las palmeras asoman por encima de la teja. ¿Dónde quedaron la cristalera y el jardín?',
