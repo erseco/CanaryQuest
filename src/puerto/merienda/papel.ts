@@ -3,7 +3,12 @@ import * as T from 'three';
  * del pico se hacen con caras triangulares, sin una textura externa. */
 export function pardelaDePapel() {
   const raiz = new T.Group();
-  const papel = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 0.833 });
+  const papel = new T.MeshStandardMaterial({
+    vertexColors: true,
+    side: T.DoubleSide,
+    roughness: 0.833,
+    emissive: '#153138',
+  });
   type Punto = readonly [number, number, number];
   const color = new T.Color(),
     vertices: number[] = [],
@@ -27,22 +32,24 @@ export function pardelaDePapel() {
     copete: Punto = [0, 0.073, 0.131],
     fondo: Punto = [0, -0.076, 0.042],
     cola: Punto = [0, 0.029, -0.204];
-  const alas = [-1, 1].map(s => {
+  for (const s of [-1, 1]) {
     const lado: Punto = [s * 0.049, 0, 0.129],
       pico: Punto = [s * 0.034, 0.017, 0.19],
       base: Punto = [s * 0.043, -0.004, -0.091];
     pliegue('#ffb435', morro, copete, pico);
     pliegue('#f18b37', pico, morro, [0, -0.005, 0.149]);
     pliegue('#e7782d', morro, [0, -0.005, 0.149], [0, -0.014, 0.264]);
-    pliegue('#17748a', lado, pico, copete);
+    pliegue('#4bcecc', lado, pico, copete);
     pliegue('#fff2c2', lado, pico, fondo);
-    pliegue('#184863', copete, lado, cola);
-    pliegue('#2b92a2', lado, base, cola);
+    pliegue('#fff5c3', copete, lado, cola);
+    pliegue('#16768e', lado, base, cola);
     pliegue('#ffe8a6', lado, base, fondo);
     pliegue('#e48932', fondo, base, cola);
     pliegue('#114057', cola, base, [s * 0.095, 0.018, -0.226]);
-    pliegue('#3bb8c1', cola, [s * 0.095, 0.018, -0.226], [0, 0.033, -0.253]);
-    paño(raiz);
+    pliegue('#ffcb58', cola, [s * 0.095, 0.018, -0.226], [0, 0.033, -0.253]);
+  }
+  paño(raiz);
+  const alas = [-1, 1].map(s => {
     const ala = new T.Group();
     raiz.add(ala);
     ala.position.set(s * 0.025, 0.011, 0);
@@ -52,12 +59,16 @@ export function pardelaDePapel() {
       d: Punto = [s * 0.203, -0.023, -0.01];
     const e: Punto = [s * 0.441, 0.063, -0.076],
       f: Punto = [s * 0.309, 0.002, 0.033];
-    pliegue('#30778a', a, b, d);
-    pliegue('#139da0', a, c, d);
-    pliegue('#ffdb82', c, [s * 0.121, 0.018, 0.137], d);
-    pliegue('#f79b37', c, d, f);
+    const borde: Punto = [s * 0.121, 0.018, 0.137],
+      punta: Punto = [s * 0.338, 0.063, -0.004];
+    pliegue('#16738a', a, b, d);
+    pliegue('#3ee5e1', a, borde, d);
+    pliegue('#fff3b7', c, borde, d);
+    pliegue('#ffb336', c, d, f);
     pliegue('#0e4b66', d, e, f);
-    pliegue('#2cb5be', c, e, f);
+    pliegue('#fff1bd', c, punta, f);
+    pliegue('#36d2e0', c, e, punta);
+    pliegue('#ffbf48', punta, e, f);
     paño(ala);
     return { s, ala };
   });

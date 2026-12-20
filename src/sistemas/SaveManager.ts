@@ -106,6 +106,8 @@ export interface Partida {
   quesadillas?: number;
   /** Tramos recorridos con la bandeja desde la curva de la ermita. */
   merienda?: number;
+  /** El broche de Yaiza puede seguir el camino o quedarse dentro de la mochila. */
+  pardelaFuera?: boolean;
   /** Macetas ocupadas y última posición en la maqueta del aljibe. */
   aguada?: Surco;
   /** Observaciones terminadas en el mirador de Charco Azul. */
@@ -241,6 +243,7 @@ export const SaveManager = {
         if (n) dato.cernicalo = n;
         else delete dato.cernicalo;
       }
+      if (dato.pardelaFuera !== true || !dato.inventario.includes(PARDELA_PAPEL)) delete dato.pardelaFuera;
       if (dato.merienda !== undefined) {
         const n = dato.inventario.includes(CAJA_DACIL) && !dato.inventario.includes(PARDELA_PAPEL)
           && marcaMerienda(dato.merienda);

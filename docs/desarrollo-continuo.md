@@ -332,6 +332,11 @@
   «Ver hotel» selecciona el muelle incluso desde las piscinas. Al cambiar
   de pulgar manda el último contacto. Si se reduce el movimiento en el
   descanso, el siguiente tramo espera a recibir una orden por paso.
+- **Pardela de papel**. Tras la primera merienda, camina o elige las
+  piscinas en el desplegable. La pardela se adelanta en las curvas y
+  al parar vuelve al broche. En el inventario se puede guardar o sacar.
+  Con movimiento reducido se queda prendida. Se simularon 15 recorridos
+  y 1.440 despegues y regresos con distintas velocidades y atuendos.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa
@@ -836,5 +841,5 @@
 
 ## Prioridades
 
-- Hacer volar la pardela de papel y seguir la costa hasta el Pozo de la Salud.
+- Seguir la costa del Golfo hasta el Pozo de la Salud junto a Sabinosa.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

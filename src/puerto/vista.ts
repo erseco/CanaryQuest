@@ -90,6 +90,7 @@ import { TIRA, TIRADA } from '../sistemas/Rafagas';
 import { ACABADO, CESTO } from '../sistemas/Cesteria';
 import { TRIO, FIN_TRIO } from '../sistemas/VozBarro';
 import { CARTA_POLAR, FIN_NORTE } from '../sistemas/RumboNorte';
+import { orientarPardela } from './merienda/guia';
 import { cestoDeMano } from './azul/recuerdo';
 import { AGUADAS, JARRILLO } from '../sistemas/Surcos';
 import { CAMINERO } from '../sistemas/Picoteos';
@@ -414,6 +415,7 @@ export async function abrirPuerto(
   const conReflejo = () => !!datosPartida?.partida.inventario.includes(REFLEJO);
   if (abrirCofre && conReflejo()) abrirCofre(true);
   let cesto: T.Group | undefined;
+  let guiaPapel: ReturnType<typeof orientarPardela> | undefined;
   const conCesto = () => datosPartida?.partida.inventario.includes(CESTO);
   exponerCesto?.(!!conCesto());
   if (datosPartida) regarAljibe?.(datosPartida.partida.inventario.includes(JARRILLO)
@@ -1946,7 +1948,10 @@ export async function abrirPuerto(
       if (n) partida.merienda = n;
       else {
         delete partida.merienda;
-        if (!conPapel()) partida.inventario.push(PARDELA_PAPEL);
+        if (!conPapel()) {
+          partida.inventario.push(PARDELA_PAPEL);
+          partida.pardelaFuera = true;
+        }
       }
       guardar();
       refrescar();
@@ -4216,6 +4221,7 @@ export async function abrirPuerto(
     const x0 = pos.x,
       z0 = pos.z;
     const antesCasa = casaActual;
+    const enRuta = ruta.length > 0;
     let giroPaso = 0;
     const enMenu = menu.open || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open;
     if (!dialogo.length && !enMenu) {
@@ -4496,6 +4502,12 @@ export async function abrirPuerto(
       fondo.position.set(camara.position.x, 0, camara.position.z);
     }
     if (litoral || orchilla) situarCosta(centro.x);
+    const alAire = !!datosPartida?.partida.pardelaFuera && jugador.visible && !casaActual && !detalle && !lance;
+    if (alAire && !guiaPapel) guiaPapel = orientarPardela(jugador, pueblo, camara);
+    // El último paso de una ruta termina en el destino. Evitar que la
+    // pardela lo confunda con un paso libre y vuelva a salir por delante.
+    const avanceGuia = enRuta && !ruta.length ? 0 : desplazado;
+    if (guiaPapel?.actualizar(dt, avanceGuia, ruta, alAire, reducir)) sol.shadow.needsUpdate = true;
     aula?.actualizar(dt, tiempo, camara, jugador.visible && !casaActual && !lance, reducir, ancho, alto);
     lance?.actualizar(dt);
     if (!casaActual) fauna.actualizar(dt, tiempo, pos, movimientoReducido.matches, camara);

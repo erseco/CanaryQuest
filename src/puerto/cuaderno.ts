@@ -1,4 +1,5 @@
 import { VELETA } from '../sistemas/PlumaDelGolfo';
+import { PARDELA_PAPEL } from '../sistemas/PapelDeRegalo';
 import { CAJA_DACIL } from '../sistemas/FloresDeDacil';
 import { VISOR } from '../sistemas/Reflejos';
 import { CAMINERO } from '../sistemas/Picoteos';
@@ -6,7 +7,7 @@ import { cuantasLuces } from '../sistemas/AgujaTeide';
 import { CESTO } from '../sistemas/Cesteria';
 import { TRIO } from '../sistemas/VozBarro';
 import { CARTA_POLAR } from '../sistemas/RumboNorte';
-import { CESTERIA, NORTE, CORO, PICOTEO, ESTRELLA, QUESADILLAS, CERNIDO } from '../data/dialogos';
+import { CESTERIA, NORTE, CORO, PICOTEO, ESTRELLA, QUESADILLAS, CERNIDO, MERIENDA } from '../data/dialogos';
 import { JARRILLO } from '../sistemas/Surcos';
 import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
@@ -127,21 +128,25 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
             const nota = CUADERNO.recuerdos[id];
             return nota ? `${nombreObjeto(id)} · ${nota}` : nombreObjeto(id);
           }));
-          const cesto = objetos?.children[partida.inventario.indexOf(CESTO)];
-          if (cesto) {
+          for (const [id, campo, sacar, guardar] of [
+            [CESTO, 'cestoEnMano', CESTERIA.llevar, CESTERIA.quitar],
+            [PARDELA_PAPEL, 'pardelaFuera', MERIENDA.sacar, MERIENDA.guardar],
+          ] as const) {
+            const fila = objetos?.children[partida.inventario.indexOf(id)];
+            if (!fila) continue;
             const boton = document.createElement('button');
             boton.className = 'ver-talla';
-            boton.dataset.recuerdo = CESTO;
-            const texto = () => partida.cestoEnMano ? CESTERIA.quitar : CESTERIA.llevar;
+            boton.dataset.recuerdo = id;
+            const texto = () => partida[campo] ? guardar : sacar;
             boton.textContent = texto();
             boton.onclick = () => {
               if (!dialogo.open || !boton.isConnected) return;
-              if (partida.cestoEnMano) delete partida.cestoEnMano;
-              else partida.cestoEnMano = true;
+              if (partida[campo]) delete partida[campo];
+              else partida[campo] = true;
               boton.textContent = texto();
               reintentar();
             };
-            cesto.append(boton);
+            fila.append(boton);
           }
           const marca = objetos?.children[partida.inventario.indexOf(MARCAPAGINAS)];
           if (marca) void import('./libro/marca').then(({ marcaDePapel }) => {

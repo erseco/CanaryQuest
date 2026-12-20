@@ -2286,5 +2286,6 @@ juego. Maqueta y sonido originales bajo la licencia del proyecto.
 dos curvas de Las Puntas. El [restaurante de Puntagrande](https://hotelpuntagrande.com/es/dining/)
 menciona quesos artesanos en su cocina. El encargo, la amistad entre
 Dácil y Yaiza y el regalo de papel son una historia de ficción.
-La bandeja, las animaciones de reparto, el plegado y las muestras
-de sonido son originales de CanaryQuest, bajo la licencia del proyecto.
+La bandeja, las animaciones de reparto, el plegado, el broche animado,
+los reflejos de las alas y las muestras de sonido son originales de
+CanaryQuest, bajo la licencia del proyecto.

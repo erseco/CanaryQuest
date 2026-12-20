@@ -479,6 +479,7 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
       }
     },
     cabeza,
+    mochila,
     /** Acortar el balanceo del brazo y dejar que el peso tire del asa.
      * El cesto y la pelvis son hermanos, el giro de la muñeca no lo vuelca. */
     llevar(cesto: T.Group, fase: number, peso: number, giro: number, reducir: boolean) {

@@ -955,7 +955,7 @@ export const CUADERNO = {
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
     'veleta-de-la-pena': 'Volaste como un cernícalo desde La Peña hasta las piscinas. Gira la veleta y mira de cerca cómo abre la cola para quedarse en el aire.',
     'caja-de-quesadillas': 'Tres flores de queso. Dácil pintó el Hotel Puntagrande en la tapa. Toca la fachada del hotel para merendar con Yaiza o abre la caja para leer la receta.',
-    'pardela-de-papel': 'Yaiza dobló el papel de la merienda hasta darle alas de pardela. Si miras a lo largo del muelle de Las Puntas, verás planear a las de verdad.',
+    'pardela-de-papel': 'Yaiza la plegó con el papel de la merienda. Se adelanta en las curvas y vuelve a tu mochila al parar. Con movimiento reducido se queda en el broche.',
     'visor-de-garafia': 'Alineaste los reflejos en el simulador del GTC. Abre el visor para girar un cúmulo, una nebulosa y dos galaxias.',
     'caminero-de-cuerda': 'Encontraste orugas, grillos y saltamontes en La Dehesa. La llave mueve las patas y las alas de este bisbita de madera.',
     'trio-de-barro': 'Afinaste tres réplicas con arena en Betancuria. Tócalas aquí para guardar una melodía de hasta doce notas.',
@@ -3969,8 +3969,9 @@ export const MERIENDA = {
     'Mira el cartel de La Maceta. El sendero sale a la izquierda. Nosotros seguimos hacia la puerta azul.',
   ],
   avanzar: 'Seguir', otra: 'Otra vez', premio: 'Pardela de papel',
-  fin: '¡Tres flores para merendar! Yaiza reparte las quesadillas y te pliega una pardela con el envoltorio. Búscala en tu mochila.',
-  conocida: '¡Aún llevas nuestro banderín! Hoy te regalo una pardela. La hice con el papel de los dulces de Dácil.',
+  sacar: 'Sacar la pardela', guardar: 'Guardar la pardela',
+  fin: '¡Tres flores para merendar! Yaiza pliega una pardela con el papel de los dulces. ¡Mira el broche de tu mochila al caminar!',
+  conocida: '¡Aún llevas nuestro banderín! Te hice una pardela con el papel de los dulces de Dácil. Prueba a caminar con ella.',
   practica: '¡Otra merienda en el muelle! Yaiza ha doblado las alas de tu pardela para que planee mejor.',
 };
 export const CERNIDO = {
