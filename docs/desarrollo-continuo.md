@@ -231,7 +231,9 @@
   El velero deja libre la llegada. El paseo alto se recorre en ambos
   sentidos. Desde el vial inferior se ven los barquitos de papel.
   Tres pantalanes, nueve cabos a los cascos y tres bajadas a la orilla.
-  La arena recoge la pisada de cada bota y la rejilla activa el lavapiés.
+  Cada bota marca la arena. Tocar el pulsador del lavapiés o elegirlo
+  de cerca completa el último paso sobre la rejilla. Se ve el chorro a
+  los pies y se oye la válvula. Salir y volver a pisar abre otra descarga.
   En la avenida hay una travesía despejada entre las dos hileras de coches.
   El centro de buceo se distingue por su fachada azul. Se probaron las
   nueve puertas a cuatro tamaños y 160.417 apoyos del puerto.

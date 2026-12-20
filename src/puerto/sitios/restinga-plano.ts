@@ -64,6 +64,11 @@ export const COTA_ARENA = -0.46;
 export const ORILLA = 8.67;
 export const INCLINACION = 0.095;
 export const LAVAPIES = { x: 9.69, z: 6.24 };
+export const DESCARGA = 2.84;
+/** El pulsador y el último paso de la visita comparten la misma superficie útil. */
+export function sobreRejilla(x: number, z: number) {
+  return Math.abs(x - LAVAPIES.x) <= 0.57 && Math.abs(z - LAVAPIES.z) <= 0.44;
+}
 export const BAJADAS = [
   { x: 4.12, ancho: 1.65, escalones: 0 },
   { x: 7.43, ancho: 1.96, escalones: 5 },

@@ -672,7 +672,13 @@ export async function abrirPuerto(
     else delete datosPartida.partida.escala;
     datosPartida.guardar();
   }
-  const lugares: { nombre: string; punto: PuntoPuerto; activar: () => void; gesto: Gesto }[] = [];
+  const lugares: {
+    nombre: string;
+    punto: PuntoPuerto;
+    activar: () => void;
+    gesto: Gesto;
+    pisar?: boolean;
+  }[] = [];
   let anguloCalle = angulo,
     distanciaCalle = distancia;
   const centroCalle = new T.Vector3();
@@ -2338,7 +2344,8 @@ export async function abrirPuerto(
       }
       if (detalle.tema === 'cernicalo' || detalle.tema === 'charca' || detalle.motivo === 'alpispa')
         detalle.vuelo = { lento: false, pausa: false, pose: 0 };
-      jugador.visible = false;
+      jugador.visible = detalle.tema === 'lavapies';
+      if (jugador.visible) jugador.rotation.y = -1.67;
       sol.shadow.needsUpdate = true;
       giroRincon = undefined;
       angulo = r.vista ?? 0;
@@ -2365,6 +2372,7 @@ export async function abrirPuerto(
     lugares.push({
       nombre: r.nombre,
       punto: r,
+      pisar: r.pisar,
       activar: () => {
         if (r.chispa && datosPartida && datosPartida.partida.chispa === undefined) {
           datosPartida.partida.chispa = true;
@@ -2864,7 +2872,7 @@ export async function abrirPuerto(
       l.activar();
       despues?.();
     };
-    if (cercano() === i) {
+    if (cercano() === i && !l.pisar) {
       // Si se interactúa durante el último paso, descartar también la
       // acción de llegada. De otro modo se repetía al cerrar el diálogo.
       ruta = [];
@@ -3380,7 +3388,8 @@ export async function abrirPuerto(
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     ).find(hit => (hit.object !== retalRosa || hit.object.visible)
-      && ((!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object)) || !paredRecortada(camara, pos, hit.point, apertura, teror || joapira || barba || azul)));
+      && (hit.object.userData.sinRecorte || (!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object))
+        || !paredRecortada(camara, pos, hit.point, apertura, teror || joapira || barba || azul)));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
@@ -3916,6 +3925,7 @@ export async function abrirPuerto(
     pesoCaminar = paso.peso;
     inclinacionGiro = T.MathUtils.damp(inclinacionGiro, giroPaso, 11, dt);
     jugador.bracear(faseCaminar, pesoCaminar, reducir ? 0 : inclinacionGiro, reducir ? 0 : tiempo);
+    if (detalle?.tema === 'lavapies') jugador.cabeza.rotation.x += .347;
     pos.y = casaActual ? 0 : alturaPaseo(pos.x, pos.z, pueblo);
     chispa?.actualizar(jugador, casaActual, tiempo, dt, reducir);
     apoyarBotas(dt, faseCaminar, pesoCaminar, reducir, escaparate ? undefined : pisada);

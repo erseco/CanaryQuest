@@ -147,6 +147,7 @@ export function trazarRestinga(t: Taller): Sitio {
   const cabos = cabosDeLaRestinga(t);
   return {
     amarres: cabos.amarres,
+    callar: playa.callar,
     actualizar(dt, tiempo, pos, dialogo, hablar, reducir, fase, viajero) {
       cabos.actualizar(reducir);
       playa.actualizar(dt, tiempo, pos, dialogo, hablar, reducir, fase, viajero);

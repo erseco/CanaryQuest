@@ -1,9 +1,10 @@
 import * as T from 'three';
 import { RESTINGA } from '../../data/dialogos';
 import { NIVEL_MAR } from '../oleaje';
+import { efectosDeMaqueta } from '../muestras';
 import { nuevaPisada, TOBILLO } from '../marcha';
 import type { Sitio, Taller } from '../maqueta';
-import { BAJADAS, COTA_ARENA, INCLINACION, LAVAPIES, MADERA, ORILLA, PIE, cotaArena } from './restinga-plano';
+import { BAJADAS, COTA_ARENA, DESCARGA, INCLINACION, LAVAPIES, MADERA, ORILLA, PIE, cotaArena, sobreRejilla } from './restinga-plano';
 
 const claro = '#e5e1d5', metal = '#bac8c9', piedra = '#504b4f';
 
@@ -165,6 +166,36 @@ function huellas(t: Taller) {
   };
 }
 
+/** Golpe de la válvula, agua entre las ranuras y últimas gotas contra el metal. */
+function aguaEnLaRejilla(c: AudioContext) {
+  const hz = c.sampleRate;
+  const b = c.createBuffer(1, Math.ceil(hz * DESCARGA), hz);
+  const x = b.getChannelData(0);
+  const { exp, sin, min, PI } = Math;
+  const a = 1 - exp(-16290 / hz), g = 1 - exp(-2840 / hz);
+  let alto = 0, bajo = 0, semilla = 1995;
+  for (let i = 0; i < x.length; i++) {
+    const t = i / hz;
+    semilla = (Math.imul(1664525, semilla) + 1013904223) | 0;
+    const r = semilla / 2147483648;
+    alto += (r - alto) * a;
+    bajo += (r - bajo) * g;
+    const abrir = .12 * exp(-28 * t) * sin(2 * PI * t * 412);
+    const caudal = min(1, t * 5, (DESCARGA - t) * 2.42);
+    const agua = (alto - bajo) * (.141 + .021 * sin(21 * t) + .018 * sin(131 * t)) + bajo * .11;
+    x[i] = (abrir + caudal * agua) * min(1, t * 930, (DESCARGA - t) * 90);
+  }
+  for (let j = 0; j < 47; j++) {
+    const inicio = Math.round((.23 + j * .055 + .013 * sin(17 * j)) * hz);
+    const f = 810 + 448 * sin(j * 12.31);
+    for (let i = 0; i < hz * .067 && i + inicio < x.length; i++) {
+      const t = i / hz;
+      x[i + inicio] += .057 * exp(-98 * t) * sin(2 * PI * t * f * (1 + 8.6 * t)) * min(1, t * 572);
+    }
+  }
+  return b;
+}
+
 /** El pulsador de la rejilla abre una sola descarga hasta salir y volver
  * a pisar. La luz del pulsador da la misma respuesta sin movimiento. */
 function lavapies(t: Taller, muro: T.MeshStandardMaterial) {
@@ -181,6 +212,8 @@ function lavapies(t: Taller, muro: T.MeshStandardMaterial) {
   aro.dispose();
   const boton = new T.MeshStandardMaterial({ color: '#2499bf', emissive: '#318a8d' });
   const pulsador = superficie(poste, boton, x, 1.12, 5.61, 0.214, 0.11, 0.214, 1, Math.PI / 2);
+  // El pulsador tiene material propio. Permanece visible aunque se recorte el muro.
+  pulsador.userData.sinRecorte = true;
   const giro = Math.atan(INCLINACION);
   pieza(caja, '#414646', x, y - 0.006, z, 1.34, 0.044, 1, giro);
   for (let i = -5; i <= 5; i++)
@@ -192,32 +225,38 @@ function lavapies(t: Taller, muro: T.MeshStandardMaterial) {
   gotas.visible = false;
   t.escena.add(gotas);
   const m = new T.Matrix4(), pos = new T.Vector3(), q = new T.Quaternion(), escala = new T.Vector3();
+  const vertical = new T.Vector3(0, 1, 0), tangente = new T.Vector3();
+  const sonido = efectosDeMaqueta(aguaEnLaRejilla, t.audio);
   let pulsa = false, reloj = 0;
   function mojar(dt: number, px: number, pz: number, reducir: boolean) {
-    const dentro = Math.abs(px - x) <= 0.57 && Math.abs(pz - z) <= 0.44;
-    if (dentro && !pulsa) reloj = 2.84;
+    const dentro = sobreRejilla(px, pz);
+    if (dentro && !pulsa) {
+      reloj = DESCARGA;
+      sonido.sonar('agua');
+    }
     pulsa = dentro;
     reloj = Math.max(0, reloj - dt);
     boton.emissiveIntensity = reloj > 0 ? 2 : 0.16;
     gotas.visible = reloj > 0 && !reducir;
     if (!gotas.visible) return;
     for (let i = 0; i < gotas.count; i++) {
-      const u = (12 - reloj * 3.19 + i / gotas.count) % 1;
+      const u = ((DESCARGA - reloj) * 2.89 + i * .618034) % 1;
       const a = i * 2.4;
       if (i < 25) {
-        pos.set(x - 0.55 + 0.393 * u + (0.054 + 0.091 * u) * Math.sin(a),
-          0.226 - 0.688 * u * u, 5.72 + 0.58 * u + 0.046 * Math.cos(a));
-        escala.set(0.024, 0.038 + 0.031 * u, 0.024);
+        const vx = .364 + .097 * Math.sin(a), vz = .541 + .097 * Math.cos(a);
+        pos.set(x - .55 + vx * u, .226 - .688 * u * u, 5.72 + vz * u);
+        q.setFromUnitVectors(vertical, tangente.set(vx, -1.376 * u, vz).normalize());
+        escala.set(.019, .042 + .023 * u, .019);
       } else {
-        pos.set(x + 0.43 * u * Math.cos(a), y + 0.041 + u * (1 - u) * 0.4, z + 0.32 * u * Math.sin(a));
-        escala.setScalar(0.022);
+        pos.set(x - .18 + .38 * u * Math.cos(a), y + .048 + u * (1 - u) * .553, z + .34 * u * Math.sin(a));
+        escala.setScalar(.024 - .009 * u);
       }
       gotas.setMatrixAt(i, m.compose(pos, q, escala));
     }
     gotas.instanceMatrix.needsUpdate = true;
     gotas.computeBoundingSphere();
   }
-  return { hito: { nombre: RESTINGA.lavapies.nombre, superficies: [base, pulsador] }, mojar };
+  return { hito: { nombre: RESTINGA.lavapies.nombre, superficies: [base, pulsador] }, mojar, callar: sonido.callar };
 }
 
 /** Hacia levante, un toldo sobre ménsulas deja libre la arena. */
@@ -259,7 +298,7 @@ function boyas(t: Taller) {
 export function playaRestinga(t: Taller) {
   const arena = arenaNegra(t);
   const muro = paseo(t);
-  const { hito, mojar } = lavapies(t, muro);
+  const { hito, mojar, callar } = lavapies(t, muro);
   const dejar = huellas(t);
   sombra(t);
   const flotar = boyas(t);
@@ -268,5 +307,5 @@ export function playaRestinga(t: Taller) {
     dejar(dt, fase, viajero, reducir);
     mojar(dt, pos.x, pos.z, reducir);
   };
-  return { arena, muro, hito, actualizar };
+  return { arena, muro, hito, actualizar, callar };
 }

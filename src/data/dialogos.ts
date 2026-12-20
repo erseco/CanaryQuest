@@ -1165,7 +1165,7 @@ export const RESTINGA = {
   },
   lavapies: {
     nombre: 'Lavapiés',
-    texto: 'Al pisar la rejilla, un chorro de agua te quita la arena de los zapatos. ¿Puedes volver a la avenida por la rampa junto al muelle?',
+    texto: '¡Adiós, arena! Si sales de la rejilla y la pisas otra vez, vuelve a salir agua. ¿Encuentras la rampa del muelle para subir a la avenida?',
   },
   pantalan: {
     nombre: 'Pantalán',

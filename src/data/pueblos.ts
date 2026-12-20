@@ -144,6 +144,8 @@ function casa(
 export interface Rincon {
   nombre: string;
   chispa?: boolean;
+  /** El viajero debe terminar el paso sobre el pulsador antes de abrir el texto. */
+  pisar?: boolean;
   /** Lola juega junto a las pilas. Desde las piscinas y la terraza se llega a pie. */
   colada?: 'visitar' | 'jugar';
   /** Entrada alternativa en el mapa y la carta. Identificador estable en partidas v1. */
@@ -159,7 +161,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -459,7 +461,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...RESTINGA.pancho, x: PANCHO.x - 0.924, z: PANCHO.z - 1.539, vista: 2.733, detalle: { ...PANCHO, y: 1.788, tema: 'pancho', segunda: 0.656 } },
       { ...RESTINGA.vereda, ...SENDA, vista: -0.225 },
       { ...RESTINGA.orilla, x: 8, z: 6, vista: 0.18 },
-      { ...RESTINGA.lavapies, ...LAVAPIES, vista: 0.03 },
+      { ...RESTINGA.lavapies, ...LAVAPIES, vista: -1.02, pisar: true,
+        detalle: { tema: 'lavapies', ...LAVAPIES, y: 0.16, segunda: -1.02 } },
       { ...RESTINGA.pantalan, x: ORIENTE, z: 18.6, vista: 0.51 },
       { ...RESTINGA.centro, x: CENTRO, z: 20.23, vista: -0.24 },
       { ...RESTINGA.rampa, x: PONIENTE, z: 18.35, vista: -0.72 },

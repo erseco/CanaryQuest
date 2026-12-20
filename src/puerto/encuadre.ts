@@ -333,6 +333,20 @@ export function mirarDetalle(
   if (punto.tema === 'teror') return mirarTeror(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'vegueta') return mirarVegueta(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'triana') return mirarTriana(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
+  if (punto.tema === 'lavapies') {
+    // Dejar la rejilla por encima del pie del diálogo. Al girar hacia el
+    // paseo alto la cámara salva la baranda junto a las escaleras.
+    const zoom = Math.min(.869, camara.aspect * 1.29) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .79, 1.066);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    const radio = 3.93;
+    const alto = 1.09 + 2.26 * T.MathUtils.smoothstep(-Math.cos(angulo), .14, .87);
+    camara.position.set(x + radio * Math.sin(angulo), y + alto, z + radio * Math.cos(angulo));
+    camara.lookAt(x - .18, y - .18 / zoom, z - .17);
+    return;
+  }
   if (punto.tema === 'charca') {
     // De la barra de arena a la garceta en la orilla opuesta. El objetivo
     // queda entre el pecho y el punto en que el pico corta el agua.

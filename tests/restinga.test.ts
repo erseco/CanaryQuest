@@ -7,7 +7,7 @@ import { DISTANCIA_INICIAL, mirarDetalle, seguirPaseo } from '../src/puerto/encu
 import { alturaPaseo, inicio, rutaPuerto, tocarPaseo, transitable, umbral } from '../src/puerto/paseo';
 import {
   BAJADA, BAJADAS, BRAZOS, CANTIL, CODOS, CORONA, COTA_ARENA, EJE, FLOTANTE, LAVAPIES,
-  BAJIO, MADERA, MUELLE, ORIENTE, ORILLA, PANCHO, PIE, PUENTE, SENDA, VALLAS, bordeVereda, cotaArena,
+  BAJIO, MADERA, MUELLE, ORIENTE, ORILLA, PANCHO, PIE, PUENTE, SENDA, VALLAS, bordeVereda, cotaArena, sobreRejilla,
 } from '../src/puerto/sitios/restinga-plano';
 import { cotaRestinga } from '../src/puerto/sitios/malpaisRestinga';
 
@@ -137,6 +137,35 @@ describe('Orilla de arena negra de La Restinga', () => {
       expect(rutaPuerto(destino, partida, id)).toEqual([partida]);
     }
     for (const x of [5.6, LAVAPIES.x]) expect(transitable(x, 5.3, id)).toBe(false);
+  });
+
+  it('da el último paso hasta la rejilla incluso si ya aparece el botón', () => {
+    const destino = puerto.rincones.find(r => r.x === LAVAPIES.x && r.z === LAVAPIES.z)!;
+    expect(destino.pisar).toBe(true);
+    for (const desde of [{ x: 8.9664, z: 5.8241 }, { x: 10.27, z: 6.24 }, { x: 9.69, z: 6.72 }]) {
+      expect(Math.hypot(desde.x - destino.x, desde.z - destino.z)).toBeLessThan(1.12);
+      expect(sobreRejilla(desde.x, desde.z)).toBe(false);
+      expect(rutaPuerto(desde, destino, id)).toEqual([destino]);
+    }
+    expect(sobreRejilla(destino.x, destino.z)).toBe(true);
+    expect(sobreRejilla(destino.x - .56, destino.z + .43)).toBe(true);
+  });
+
+  it('encuadra el grifo, las botas y el pulsador al girar sin perder la descarga bajo el texto', () => {
+    const r = puerto.rincones.find(s => s.detalle?.tema === 'lavapies')!;
+    for (const [w, h] of [[320, 568], [390, 844], [844, 390], [1440, 900]]) {
+      const camara = new PerspectiveCamera(37, w / h, .5, 175);
+      for (let i = 0; i < 16; i++) {
+        mirarDetalle(camara, r.detalle!, r.vista! + i * Math.PI / 8, DISTANCIA_INICIAL);
+        camara.updateMatrixWorld();
+        for (const [x, y, z] of [[9.14, .23, 5.72], [9.56, -.45, 6.24], [9.69, 1.12, 5.61], [9.69, .99, 6.24]]) {
+          const p = new Vector3(x, y, z).project(camara);
+          expect(Math.abs(p.x)).toBeLessThan(.78);
+          expect(p.y).toBeGreaterThan(-.41);
+          expect(p.y).toBeLessThan(.84);
+        }
+      }
+    }
   });
 
   it('se recorre toda la playa y se puede regresar al lavapiés por la arena', () => {
