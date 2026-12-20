@@ -3,6 +3,7 @@ import * as T from 'three';
 import { VueloCernicalo, RUMBOS, margenAire, PROFUNDIDAD } from '../src/sistemas/VueloCernicalo';
 import { VELETA, marcaCernicalo, VISTAS_GOLFO } from '../src/sistemas/PlumaDelGolfo';
 import { SaveManager } from '../src/sistemas/SaveManager';
+import { dirigirAve } from '../src/puerto/pena/vuelo/mandos';
 import { bajar } from '../src/puerto/pena/vuelo/escena';
 import { ojo, mundo, indicar } from '../src/puerto/pena/vuelo/camara';
 import { muestraVuelo } from '../src/puerto/pena/vuelo/sonido';
@@ -39,6 +40,67 @@ describe('El ojo del cernícalo', () => {
     expect(j.s).toBe(a);
     expect(j.vistos).toBe(1);
     expect(j.fase).toBe('salida');
+  });
+  it('al abrir y cerrar la cola conserva la flecha pulsada o el arrastre y respeta su cancelación', () => {
+    const j = new VueloCernicalo();
+    const control = new AbortController();
+    const teclado = new EventTarget();
+    vi.stubGlobal('window', teclado);
+    try {
+      let captura: number | undefined;
+      const campo = {
+        setPointerCapture: (id: number) => {
+          captura = id;
+        },
+        hasPointerCapture: (id: number) => captura === id,
+        releasePointerCapture: () => {
+          captura = undefined;
+        },
+      } as unknown as HTMLElement;
+      const mandos = dirigirAve({ open: true } as HTMLDialogElement, campo, control.signal, j, {
+        accion: () => mandos.maniobrar(),
+        salir: vi.fn(),
+        ayuda: vi.fn(),
+        pausa: vi.fn(),
+        repetir: vi.fn(),
+        destino: () => j.meta,
+      });
+      const tecla = (code: string, tipo = 'keydown') =>
+        teclado.dispatchEvent(Object.assign(new Event(tipo), { code }));
+      tecla('ArrowLeft');
+      avanzar(j, 0.1);
+      tecla('KeyE');
+      avanzar(j, 0.42);
+      expect(j.fase).toBe('cernido');
+      expect(j.vx).toBeLessThan(-2);
+      tecla('KeyE');
+      avanzar(j, 0.19);
+      expect(j.vx).toBeLessThan(-3);
+      tecla('ArrowLeft', 'keyup');
+      avanzar(j, 1);
+      expect(Math.abs(j.vx)).toBeLessThan(0.34);
+      j.repetir();
+
+      const dedo = (clientX: number, clientY: number) =>
+        ({ pointerId: 8, button: 0, clientX, clientY, preventDefault: vi.fn() }) as unknown as PointerEvent;
+      campo.onpointerdown!(dedo(100, 100));
+      campo.onpointermove!(dedo(100, 32));
+      avanzar(j, 1);
+      mandos.maniobrar();
+      expect(captura).toBe(8);
+      avanzar(j, 0.36);
+      expect(j.vs).toBeGreaterThan(2);
+      campo.onpointermove!(dedo(44, 100));
+      avanzar(j, 0.45);
+      expect(j.vx).toBeLessThan(-2);
+      campo.onpointercancel!(dedo(44, 100));
+      expect(captura).toBeUndefined();
+      avanzar(j, 0.9);
+      expect(Math.abs(j.vx)).toBeLessThan(0.45);
+    } finally {
+      control.abort();
+      vi.unstubAllGlobals();
+    }
   });
   it('deja completar el descenso con flechas compensando el viento y recuperarse tras rebasar la meta', () => {
     expect(RUMBOS).toHaveLength(VISTAS_GOLFO);

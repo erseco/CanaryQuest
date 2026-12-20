@@ -40,6 +40,9 @@ export function dirigirAve(
     if (id !== undefined && campo.hasPointerCapture?.(id)) campo.releasePointerCapture?.(id);
     j.soltar();
   }
+  function arrastrar(d: { x: number; y: number; u: number; v: number }) {
+    j.dirigir((d.u - d.x) / 54, (d.y - d.v) / 54);
+  }
   function orientar() {
     x = s = 0;
     for (const k of teclas) {
@@ -104,9 +107,9 @@ export function dirigirAve(
     if (!d.movido && Math.hypot(dx, dy) < 7) return;
     d.movido = true;
     if (girar) girar((e.clientX - d.u) * 0.013, (e.clientY - d.v) * 0.008);
-    else j.dirigir(dx / 54, dy / 54);
     d.u = e.clientX;
     d.v = e.clientY;
+    if (!girar) arrastrar(d);
   }
   campo.onpointermove = mover;
   campo.onpointerup = e => {
@@ -126,6 +129,13 @@ export function dirigirAve(
   };
   return {
     soltar,
+    maniobrar() {
+      // La cola detiene el viaje a un punto. Las órdenes que se siguen
+      // manteniendo con el dedo o el teclado se aplican al nuevo régimen.
+      j.accion();
+      if (dedo?.movido) arrastrar(dedo);
+      else if (teclas.size) orientar();
+    },
     rotar(dt: number) {
       if (girar && !j.pausa && !j.reducido && (x || s)) girar(x * 2.174 * dt, -s * 1.294 * dt);
     },

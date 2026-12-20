@@ -128,12 +128,12 @@ export function abrirCernido(
   }
   function accion() {
     if (!abierto() || j.pausa) return;
-    soltar();
     if (libro) {
+      soltar();
       postura = (postura + 1) % 3;
       audio.sonar(postura === 2 ? 'freno' : 'salto');
     } else if (j.vista && j.fin) j.volarLibre();
-    else j.accion();
+    else maniobrar();
     pintar();
     principal.focus({ preventScroll: true });
   }
@@ -167,7 +167,7 @@ export function abrirCernido(
     juguete?.girar(x, y);
     cambio = true;
   }
-  const { soltar, rotar } = dirigirAve(panel, campo, control.signal, j, {
+  const { soltar, rotar, maniobrar } = dirigirAve(panel, campo, control.signal, j, {
     salir: cerrar,
     accion,
     pausa: pausar,

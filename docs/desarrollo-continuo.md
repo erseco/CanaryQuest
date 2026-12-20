@@ -321,7 +321,8 @@
   Se guarda cada una de las cuatro observaciones. Al final se puede
   recorrer la costa en vuelo libre, bajar al hotel o ir a las piscinas.
   Se probaron tres recargas, las dos llegadas, 16 recorridos con puntero
-  y el giro de la veleta desde el inventario.
+  y el giro de la veleta desde el inventario. Al frenar y volver a planear
+  se conserva la flecha pulsada o el arrastre con el otro dedo.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa
