@@ -151,8 +151,10 @@
   «Ser el vuelvepiedras» o pulsa B para saltar entre las lajas. Cada
   piedra abre un paso y se guarda en `callaos`. Hay que volver a la
   salida para recibir el cuaderno. «Sin prisa» deja las lajas secas y
-  espera el segundo toque. Probadas 4.860 vueltas, cinco tamaños,
-  reanudaciones con uno y tres hallazgos y 20 cierres.
+  espera el segundo toque. El destello se puede tocar directamente.
+  Al encadenar saltos se reserva tiempo para salir de las lajas bajas.
+  Se probaron las cuatro metas en 600 fases de ola a siete ritmos,
+  los toques en nueve tamaños y la vuelta tras recargar con dos hallazgos.
 - **Charco Azul**. En el paseo alto de La Maceta, usa el cartel
   del extremo oeste. J lleva hasta la cueva y vuelve al mirador. T
   avanza por las siete paradas. E en el panel de las estrellas muestra

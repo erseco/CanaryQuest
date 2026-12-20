@@ -14,6 +14,10 @@ type Estado = 'libre' | 'salto' | 'retirada' | 'pico' | 'vuelco' | 'hallazgo' | 
 type Aviso = 'camino' | 'ola' | 'seco' | 'hueco' | 'pronto' | 'tarde';
 export const VENTANA = [0.57, 0.896] as const;
 export const PERIODO = 7.84;
+const PASO_MAXIMO = 0.06;
+const SALTO = 0.367;
+const ANTICIPO = 0.126;
+const AL_PISAR = SALTO + PASO_MAXIMO;
 
 // Una roca por posición. Solo aparecen las de la fila de paso cuando
 // se vuelca su callao. El ramal interior se descubre antes que el exterior.
@@ -94,7 +98,7 @@ export class Bajamar {
       for (const giro of Object.values(giros)) {
         const j = i + giro;
         if (!contigua(i, j) || previo.has(j) || !rocaAbierta(j, this.cuenta)) continue;
-        if (evitarAgua && (this.cubierta(j) || this.cubierta(j, 0.43))) continue;
+        if (evitarAgua && (this.cubierta(j) || this.cubierta(j, AL_PISAR))) continue;
         previo.set(j, i);
         cola.push(j);
       }
@@ -116,7 +120,7 @@ export class Bajamar {
     if (this.ruta.length) return this.ruta[0];
     if (this.levantar || this.estado !== 'libre') return undefined;
     let marca = this.cuenta * relieve.length + this.apoyo;
-    for (const i of bajas) marca = marca * 2 + Number(this.cubierta(i) || this.cubierta(i, 0.43));
+    for (const i of bajas) marca = marca * 2 + Number(this.cubierta(i) || this.cubierta(i, AL_PISAR));
     if (marca !== this.marca) {
       this.marca = marca;
       this.flecha = this.pasos(this.meta)[0];
@@ -154,7 +158,10 @@ export class Bajamar {
   private siguiente() {
     const j = this.ruta[0];
     if (j === undefined) return;
-    if (this.cubierta(j) || this.cubierta(j, 0.43)) {
+    // Si hay más ruta, la laja debe seguir seca al comprobar la
+    // siguiente salida. Un salto suelto deja al jugador elegir cuándo salir.
+    const hasta = AL_PISAR + (this.ruta.length > 1 ? PASO_MAXIMO + ANTICIPO : 0);
+    if (this.cubierta(j) || this.cubierta(j, hasta)) {
       this.aviso = 'ola';
       return;
     }
@@ -203,10 +210,10 @@ export class Bajamar {
 
   avanzar(dt: number) {
     if (this.estado === 'fin' || this.estado === 'hallazgo') return;
-    const paso = Math.min(0.06, Math.max(0, dt));
+    const paso = Math.min(PASO_MAXIMO, Math.max(0, dt));
     this.tiempo += paso;
     if (this.volando) {
-      this.fase = Math.min(1, this.fase + paso / (this.estado === 'retirada' ? 0.518 : 0.367));
+      this.fase = Math.min(1, this.fase + paso / (this.estado === 'retirada' ? 0.518 : SALTO));
       if (this.fase < 1) return;
       this.apoyo = this.destino;
       if (!baja(this.apoyo)) this.seco = this.apoyo;
@@ -225,7 +232,7 @@ export class Bajamar {
     } else if (this.estado === 'pico') {
       const nueva = this.fase + paso * 0.777;
       this.fase = this.tranquila ? Math.min(nueva, 0.657) : nueva % 2;
-    } else if (this.cubierta(this.apoyo, 0.126)) {
+    } else if (this.cubierta(this.apoyo, ANTICIPO)) {
       this.ruta = [];
       this.aviso = 'seco';
       this.salir(this.seco, true);

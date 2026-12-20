@@ -16,11 +16,17 @@ const brillo = '#fff6a1';
 function guia(escena: T.Scene) {
   const marca = new T.MeshBasicMaterial({ color: brillo });
   const lucero = new T.Group();
-  const corte = new T.OctahedronGeometry(0.191);
-  for (const a of [0, PI / 2]) {
-    const m = new T.Mesh(corte, marca);
-    m.scale.set(0.284, 1, 0.283);
-    m.rotation.z = a;
+  lucero.name = 'Destello del callao';
+  const estrella = new T.Shape();
+  estrella.moveTo(0, 1);
+  for (const [x, y] of [[-.31, .29], [-.894, 0], [-.31, -.29], [0, -1], [.31, -.29], [.894, 0], [.31, .29]])
+    estrella.lineTo(x, y);
+  estrella.closePath();
+  const corte = new T.ShapeGeometry(estrella);
+  for (const [i, color] of ['#4f2c37', '#ffcd32', '#fffbc7'].entries()) {
+    const m = new T.Mesh(corte, new T.MeshBasicMaterial({ color }));
+    m.scale.setScalar([1, .789, .491][i]);
+    m.position.z = i * .022;
     lucero.add(m);
   }
   const circulo = new T.Mesh(new T.RingGeometry(0.535, 0.582, 32), marca);
@@ -34,15 +40,22 @@ function guia(escena: T.Scene) {
     rastro.add(m);
   }
   escena.add(lucero, circulo, rastro);
-  return (b: Bajamar, t: number) => {
+  function actualizar(b: Bajamar, t: number, camara: T.Camera, escala: number) {
     const meta = b.meta;
     const visible = b.estado === 'libre' || b.volando;
     const siguiente = b.siguientePaso ?? -1;
     const espera = b.aviso === 'ola' && b.ruta.length;
     lucero.visible = circulo.visible = visible && !b.levantar;
     circulo.position.set(xLaja(meta), altoLaja(meta) + 0.028, zLaja(meta));
-    lucero.position.set(xLaja(meta), altoLaja(meta) + 0.881 + 0.083 * cos(t * 3.8), zLaja(meta));
-    lucero.rotation.y = t * 1.4;
+    // En el extremo derecho hay una laja baja detrás del callao.
+    // Apartar el destello de ese apoyo y mantenerlo de cara al jugador.
+    const alBorde = baja(meta - 5);
+    const canto = b.cuenta < CALLAOS.length ? posicionCallao(b.cuenta, 0) : undefined;
+    lucero.position.set((canto?.x ?? xLaja(meta)) - (alBorde ? .461 : 0),
+      altoLaja(meta) + .791 + .054 * cos(t * 3.8), zLaja(meta) + (alBorde ? .349 : 0));
+    lucero.quaternion.copy(camara.quaternion);
+    lucero.rotateZ(.093 * sin(t * 2.178));
+    lucero.scale.setScalar(Math.max(.247, Math.min(.333, 8 / escala)) * (1 + .067 * sin(t * 4.12)));
     rastro.visible = b.estado === 'libre' && !b.levantar && siguiente >= 0;
     if (rastro.visible) {
       const a = orientacion(b.apoyo, siguiente);
@@ -52,7 +65,8 @@ function guia(escena: T.Scene) {
       rastro.scale.setScalar(espera ? 1.31 : 1 + sin(t * 3) * 0.094);
       if (siguiente === meta) rastro.visible = false;
     }
-  };
+  }
+  return { actualizar, lucero };
 }
 
 function puntoApoyo(i: number, punto: T.Vector3) {
@@ -80,7 +94,7 @@ export function bajio() {
   contra.position.set(1, 5, -8);
   escena.add(sol, contra, new T.HemisphereLight('#fff8e2', '#91adcd', 1.92));
   lajial(escena);
-  const agua = aguaDeBajamar(escena), guiar = guia(escena);
+  const agua = aguaDeBajamar(escena), { actualizar: guiar, lucero } = guia(escena);
   const piedras = CALLAOS.map(() => callao());
   const puentes = CALLAOS.map(() => escalon());
   const fauna = CALLAOS.map(c => refugio(c.animal));
@@ -134,7 +148,7 @@ export function bajio() {
     if (!reducir && nuevo && ultimo >= 0 && (baja(b.apoyo) || anterior === 'retirada'))
       onda.set(xLaja(b.apoyo), zLaja(b.apoyo), 1);
     onda.z = reducir ? 0 : Math.max(0, onda.z - dt * 1.24);
-    guiar(b, t);
+    guiar(b, t, camara, escala);
 
     const alzar = smoothstep(b.fase, 0.151, 0.778);
     if (volcar && b.fase > 0.596 && b.fase < 0.673 && !reducir) {
@@ -189,16 +203,23 @@ export function bajio() {
   function tocar(b: Bajamar, x: number, y: number, w: number, h: number) {
     let elegida = -1;
     let mejor = Math.max(22, 0.819 * escala);
-    function probar(i: number, punto: T.Vector3) {
+    function probar(i: number, punto: T.Vector3, radio = 0) {
       pantalla.copy(punto).project(camara);
       const dx = (pantalla.x + 1) * w / 2 - x, dy = (1 - pantalla.y) * h / 2 - y;
       const d = Math.hypot(dx, dy);
+      if (radio && d <= radio) { mejor = 0; elegida = i; return; }
       if (d < mejor) { mejor = d; elegida = i; }
     }
     for (const i of LAJAS) if (rocaAbierta(i, b.cuenta)) {
       probar(i, paso.set(xLaja(i), altoLaja(i), zLaja(i)));
     }
     if (b.cuenta < CALLAOS.length) probar(b.meta, piedras[b.cuenta].position);
+    if (lucero.visible && !b.levantar) {
+      // Dar prioridad a toda la estrella. En vistas pequeñas se amplía
+      // el blanco sin alcanzar el centro de la laja de detrás.
+      const radio = Math.min(.577 * escala, Math.max(12.5, lucero.scale.x * escala));
+      probar(b.meta, lucero.position, radio);
+    }
     probar(b.apoyo, ave.position);
     return elegida;
   }
