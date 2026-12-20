@@ -373,6 +373,10 @@ export const VISITAS = {
     nombre: 'Pedro Barba', zona: 'Teguise · La Graciosa',
     descripcion: 'Haz bajar la marea en el embarcadero. Sigue el camino de las caleras hasta el pozo que se esconde bajo el mar.',
   },
+  'los-reyes': {
+    nombre: 'Santuario de Los Reyes', zona: 'La Frontera · El Hierro',
+    descripcion: 'Cruza el arco del patio, haz sonar las dos campanas y busca la cancela en el camino de los pastores.',
+  },
   'el-sabinar': {
     nombre: 'El Sabinar', zona: 'La Frontera · El Hierro',
     descripcion: 'Bordea la sabina doblada por el viento y sigue a un bisbita entre las piedras de La Dehesa.',
@@ -3834,6 +3838,55 @@ export const PICOTEO = {
   silencio: 'El caminero espera. Pulsa Continuar para que siga corriendo.',
   vueltas: (n: number) => n === 1 ? 'Queda una vuelta' : n ? `Quedan ${n} vueltas` : 'Juguete de La Dehesa',
   mandosReloj: 'E da cuerda · H gira la base · P pausa · R detiene el juguete · Esc vuelve al inventario',
+};
+export const PASEO_REYES = {
+  bienvenida: 'T recorre el patio y la senda. Toca el campanario para escuchar los dos bronces.',
+  llegadaSabinar: 'Baja por la cancela hasta la Piedra de los Regidores. T te lleva hasta allí.',
+  llegadaOrchilla: 'Las cuevas del Caracol quedan al lado del corral. T te lleva hasta la entrada.',
+  primera: 'Delante · 1', segunda: 'Detrás · 2',
+  senal: 'El Sabinar', faro: 'Orchilla', ermita: 'Los Reyes', raya: 'Valverde', caracol: 'El Caracol',
+};
+export const REYES = {
+  fachada: {
+    nombre: 'Los Reyes de La Dehesa', atajo: 'Mirar la ermita',
+    texto: '¿Ves los cuatro sillares oscuros de la esquina? El resto del muro desaparece bajo la cal. A la derecha asoma la cruz.',
+    reverso: 'El día de la Bajada, la Virgen de los Reyes sale por esta puerta camino de Valverde. Ocurre cada cuatro años.',
+  },
+  bronces: {
+    nombre: 'El campanario de Los Reyes', atajo: 'A las campanas',
+    texto: 'Desde el patio parece que hay una sola campana. Sigue la escalera por fuera de la ermita y mira de lado.',
+    reverso: '¡Una detrás de otra! Toca los bronces o pulsa 1 y 2 para escuchar cómo se mezclan las dos notas.',
+  },
+  alero: {
+    nombre: 'A la sombra del alero', atajo: 'Rodear la nave',
+    texto: 'Sigue con la vista una fila de tejas. Las cóncavas llevan el agua hasta el alero. Las que están boca abajo tapan las juntas.',
+    reverso: 'Las dos pendientes se juntan en la cumbrera. Al fondo, tras el muro, vuelven a verse los pastos.',
+  },
+  bejeques: {
+    nombre: 'Rosetas en la cal', atajo: 'A los bejeques',
+    texto: 'De lejos parecen flores. Mira de cerca los bejeques del arco. Cada pétalo es en realidad una hoja gruesa.',
+    reverso: 'Las hojas carnosas guardan agua. Las viejas caen y dejan esas medias lunas que rodean el tallo.',
+  },
+  arco: {
+    nombre: 'El arco de entrada', atajo: 'Cruzar el arco',
+    texto: 'El hierro de la reja dibuja una sombra sobre las losas. Desde aquí el arco enmarca la puerta de la ermita.',
+    reverso: 'El empedrado baja a la carretera. Si sigues la tapia por fuera, llegarás a las cuevas y a la senda de El Sabinar.',
+  },
+  caracol: {
+    nombre: 'La Cueva del Caracol', atajo: 'A la cueva',
+    texto: 'Los pastores aprovecharon los huecos de la roca. Fíjate en cómo el muro del corral se apoya en la boca de la cueva.',
+    reverso: 'Según la tradición, unos marineros entregaron la imagen en Orchilla un día de Reyes. Los pastores la guardaron aquí antes de levantar la ermita.',
+  },
+  piedra: {
+    nombre: 'La Piedra de los Regidores', atajo: 'Buscar la piedra',
+    texto: 'Aquí, al empezar la Bajada, las autoridades dejan la imagen. Antaño a esos cargos se los llamaba regidores.',
+    reverso: 'Sabinosa es el primer pueblo en llevarla. A lo largo del camino se van dando el relevo hasta Valverde.',
+  },
+  cancela: {
+    nombre: 'La cancela de los pastos', atajo: 'Pasar la cancela',
+    texto: 'Al cruzar, mira atrás. La cancela vuelve a cerrarse para que el ganado se quede en los pastos de La Dehesa.',
+    reverso: 'Busca el blanco y el amarillo en el poste. Es la marca del sendero de pequeño recorrido. Entre dos muros sigue la pista a El Sabinar.',
+  },
 };
 export const PASEO_SABINAR = {
   bienvenida: 'Sigue la cuerda con T o toca la sabina. En el panel puedes correr y saltar como el caminero.',

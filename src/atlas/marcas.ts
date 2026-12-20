@@ -90,6 +90,17 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-10, 2, 20, 2, miel);
     for (const x of [-6, 2]) caja(x, 4, 3, 3, miel);
     ola();
+  } else if (id === 'los-reyes') {
+    // Una nave encalada y la espadaña a la derecha.
+    caja(-9, 0, 12, 8, papel);
+    g.fillStyle(papel).fillTriangle(-10, 0, -3, -5, 4, 0);
+    trazo(-10, 0, -3, -5, miel);
+    trazo(-3, -5, 3, 0, miel);
+    caja(3, -5, 6, 13, papel);
+    g.fillStyle(papel).fillTriangle(3, -5, 6, -10, 9, -5);
+    caja(5, -4, 2, 4, miel);
+    caja(-5, 3, 4, 5, agua);
+    trazo(-11, 8, 11, 8, miel);
   } else if (id === 'el-sabinar') {
     // Madera clara. El arco deformado por el viento llega al suelo.
     trazo(8, 6, 6, -3, papel, 3);

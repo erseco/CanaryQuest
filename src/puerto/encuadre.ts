@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { mirarReyes, seguirReyes } from './reyes/camara';
 import { mirarSabinar, seguirSabinar } from './sabinar/camara';
 import { mirarVega } from './betancuria/camara';
 import { mirarBarba, seguirBarba } from './barba/camara';
@@ -29,7 +30,7 @@ export function seguirPaseo(
   // Solo el seguimiento urbano cambia la lente a cada paso. Recuperar el
   // zoom recibido si se reutiliza esa cámara para otro paseo.
   const anterior = lenteDeEntrada.get(camara);
-  if (plano.sitio === 'sabinar' || plano.sitio === 'azul' || plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
+  if (plano.sitio === 'reyes' || plano.sitio === 'sabinar' || plano.sitio === 'azul' || plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
     if (anterior === undefined) lenteDeEntrada.set(camara, camara.zoom);
   } else if (anterior !== undefined) {
     lenteDeEntrada.delete(camara);
@@ -233,6 +234,7 @@ export function seguirPaseo(
     const norte = T.MathUtils.smoothstep(-centro.z - frente * alcance, 5, 10.74);
     inclinacion = base + Math.max(.379 * oeste, .208 * norte) * cerca;
   }
+  if (plano.sitio === 'reyes') return seguirReyes(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'sabinar') return seguirSabinar(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'azul') return seguirAzul(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'barba') return seguirBarba(camara, centro, pos, alcance, frente, lado);
@@ -367,6 +369,7 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'reyes') return mirarReyes(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'sabinar') return mirarSabinar(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'vega') return mirarVega(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'azul') return mirarAzul(camara, punto, angulo, DISTANCIA_INICIAL / distancia);

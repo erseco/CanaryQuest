@@ -381,6 +381,12 @@
   con E. Párate ante el grillo y adelántate al salto del saltamontes.
   H guía al ave de una presa a otra. Se probaron tres recargas, el giro
   del teléfono y el juguete de cuerda desde el Hotel Puntagrande.
+- **Santuario de Los Reyes**. La pista desde El Sabinar cruza la cancela
+  junto a la Piedra de los Regidores. Desde Orchilla se llega por el corral
+  de la Cueva del Caracol. T enlaza ocho paradas y E cambia de lado.
+  En la segunda vista del campanario toca los bronces o pulsa 1 y 2.
+  Se probaron las 110 rutas, el paso en los dos sentidos, el regreso a
+  cada desvío, la recarga y los encuadres con diálogo en catorce tamaños.
 - **Faro de Orchilla**. Toca la torre y avanza el relato para ver la
   linterna en marcha al anochecer. El camino del norte permite encuadrar
   el faro en el globo del meridiano. El de levante baja hasta el muelle
@@ -752,7 +758,7 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
-- La portada deja recorrer 22 paisajes y visitar el que está a la vista.
+- La portada deja recorrer 25 paisajes y visitar el que está a la vista.
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
   en los 20 originales, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
@@ -775,6 +781,6 @@
 
 ## Prioridades
 
-- Enlazar La Dehesa con el santuario de Los Reyes y recorrer la nave.
+- Entrar en la nave del santuario de Los Reyes y recorrer el presbiterio.
 - Revisar el interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

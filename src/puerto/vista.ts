@@ -62,6 +62,7 @@ import { sieteLuces } from '../sistemas/AgujaTeide';
 import { ENTRADA_TEIDE, ESPIRITU, RAYOS, SOMBRA_TEIDE, turnoTeide } from '../sistemas/CorazonTeide';
 import { siguienteVega } from './betancuria/pasos';
 import { indiceCercano } from './alcance';
+import { siguienteReyes } from './sitios/reyes-plano';
 import { siguienteSabina } from './sitios/sabinar-plano';
 import { siguienteAzul, TARIMAS } from './sitios/azul-plano';
 import { siguienteTeide } from './sitios/teide-plano';
@@ -92,7 +93,7 @@ import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { Repique, MAX_GOLPES, type Campana } from '../sistemas/Repique';
-import { SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { PASEO_REYES, SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -163,6 +164,7 @@ export async function abrirPuerto(
   const { plano, salidas } = barrio;
   /** Con playa o tercer barrio, la cámara, las sombras y el horizonte abarcan más. */
   const litoral = pueblo === 'frontera';
+  const reyes = pueblo === 'los-reyes';
   const sabinar = pueblo === 'el-sabinar';
   const joapira = pueblo === 'joapira';
   const guinea = pueblo === 'guinea';
@@ -180,8 +182,8 @@ export async function abrirPuerto(
   const triana = pueblo === 'triana';
   const vegueta = plano.sitio === 'vegueta';
   const teror = pueblo === 'teror';
-  const medianias = sabinar || teror || vegueta || triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  let apertura = sabinar ? 2.023 : azul ? 2.45 : barba ? 2.44 : joapira ? 2.378 : pueblo === 'dunas' ? 1.935 : vegueta ? 2.371 : triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  const medianias = reyes || sabinar || teror || vegueta || triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
+  let apertura = reyes ? 2.691 : sabinar ? 2.023 : azul ? 2.45 : barba ? 2.44 : joapira ? 2.378 : pueblo === 'dunas' ? 1.935 : vegueta ? 2.371 : triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -190,7 +192,7 @@ export async function abrirPuerto(
   const pintar = pueblo === 'mogan' ? horizonteMogan
     : pueblo === 'la-restinga' ? async () => (await import('./sitios/malpaisRestinga')).horizonteRestinga()
     : pueblo === 'el-tamaduste' ? async () => (await import('./sitios/tamaduste')).horizonteTamaduste()
-    : sabinar ? async () => (await import('./sabinar/dehesa')).cieloDehesa()
+    : reyes || sabinar ? async () => (await import('./sabinar/dehesa')).cieloDehesa()
     : orchilla ? async () => (await import('./sitios/orchilla-costa')).horizonteOrchilla()
     : pueblo === 'betancuria' ? async () => (await import('./sitios/cielo-betancuria')).cieloBetancuria()
     : roque ? async () => (await import('./sitios/cielo-roque')).cieloRoque()
@@ -583,8 +585,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = sabinar ? .847 : azul ? .854 : barba ? (llegada && llegada.x < -18 ? -.922 : .413) : joapira ? .803 : teror ? -.063 : vegueta ? -1.533 : triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = sabinar ? 16.581 : azul ? 17.91 : barba ? 17.91 : joapira ? 18.862 : teror ? 18.86 : vegueta ? 17.358 : triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = reyes ? (llegada && llegada.z < -25 ? -2.957 : -.121) : sabinar ? .847 : azul ? .854 : barba ? (llegada && llegada.x < -18 ? -.922 : .413) : joapira ? .803 : teror ? -.063 : vegueta ? -1.533 : triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = reyes ? 18.967 : sabinar ? 16.581 : azul ? 17.91 : barba ? 17.91 : joapira ? 18.862 : teror ? 18.86 : vegueta ? 17.358 : triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -643,7 +645,7 @@ export async function abrirPuerto(
   const botas = oirPuerto(datosPartida?.salidaSilbo);
   const pisada: Pisada = (x, z, rumbo, derecha, carrera, reducir) => {
     if (pisar && !casaActual) return pisar(x, z, rumbo, derecha, carrera, reducir);
-    const arena = sabinar || (plano.playa && x < -14.5) || pueblo === 'dunas' || pueblo === 'cofete'
+    const arena = (reyes && (x < -12 || z > 14.3)) || sabinar || (plano.playa && x < -14.5) || pueblo === 'dunas' || pueblo === 'cofete'
       || (pueblo === 'las-canteras' && relieve(x, z) <= 0)
       || (pueblo === 'las-teresitas' && relieve(x, z) < 0);
     const tablas = azul && TARIMAS.some(({ r: [a,b,c,d] }) => x >= a && x <= c && z >= b && z <= d);
@@ -1092,6 +1094,7 @@ export async function abrirPuerto(
       }, sonido, salidaSilbo,
     ));
   }
+  const proximaErmita = () => siguienteReyes(pos.x, pos.z, detalle ? quienHabla : undefined);
   const proximaSabina = () => siguienteSabina(pos.x, pos.z, detalle ? quienHabla : undefined);
   const proximaVega = () => siguienteVega(pos.x, pos.z, dialogo.length ? quienHabla : undefined);
   const proximoCharco = () => siguienteAzul(pos.x, pos.z, detalle ? quienHabla : undefined);
@@ -1388,12 +1391,12 @@ export async function abrirPuerto(
   const siguienteJameo = () => destinoJameos(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
   const proximaParada = () => destinoHilario(datosPartida?.partida.misiones[AGUA], detalle ? quienHabla : undefined);
   function seguirRecorrido() {
-    if ((!sabinar && !vega && !azul && !julan && !chinijo && !jameos && !hilario && !rambleta) || andarHastaParada.hidden || trabajo?.open) return;
+    if ((!reyes && !sabinar && !vega && !azul && !julan && !chinijo && !jameos && !hilario && !rambleta) || andarHastaParada.hidden || trabajo?.open) return;
     if (rambleta && detalle?.motivo === 'aguja') {
       jugarSol(true);
       return;
     }
-    const siguiente = sabinar ? proximaSabina() : vega ? proximaVega() : azul ? proximoCharco() : barba ? proximaCala() : rambleta ? siguienteTeide(detalle ? quienHabla : undefined) : hilario ? proximaParada() : jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
+    const siguiente = reyes ? proximaErmita() : sabinar ? proximaSabina() : vega ? proximaVega() : azul ? proximoCharco() : barba ? proximaCala() : rambleta ? siguienteTeide(detalle ? quienHabla : undefined) : hilario ? proximaParada() : jameos ? siguienteJameo() : sebo ? siguientePez(quienHabla) : proximoJulan(quienHabla);
     if (dialogo.length) cerrarDialogo();
     if (dialogo.length) return; // Al entregar el cuaderno queda por leer la despedida.
     accion.focus({ preventScroll: true });
@@ -1449,6 +1452,10 @@ export async function abrirPuerto(
   const aguda = root.querySelector<HTMLButtonElement>('[data-accion="aguda"]')!;
   const oirRepique = root.querySelector<HTMLButtonElement>('[data-accion="repique"]')!;
   const deshacer = root.querySelector<HTMLButtonElement>('[data-accion="deshacer"]')!;
+  if (reyes) {
+    grave.textContent = PASEO_REYES.primera;
+    aguda.textContent = PASEO_REYES.segunda;
+  }
   const ritmo = teror ? new Repique(datosPartida?.partida.repique) : undefined;
   if (ritmo) {
     grave.textContent = REPIQUE.horas;
@@ -2619,7 +2626,8 @@ export async function abrirPuerto(
     const motivoReloj = ritmo && detalle?.tema === 'teror' && dialogo.length === 1 && repicar ? detalle.motivo : undefined;
     const alReloj = motivoReloj === 'bronce';
     const enEsfera = motivoReloj === 'esfera';
-    grave.hidden = aguda.hidden = !alReloj && (detalle?.tema !== 'campanario' || dialogo.length !== 1 || !repicar);
+    const enTorre = detalle?.tema === 'campanario' || (reyes && detalle?.motivo === 'bronces');
+    grave.hidden = aguda.hidden = !alReloj && (!enTorre || dialogo.length !== 1 || !repicar);
     oirRepique.hidden = !alReloj && !enEsfera;
     deshacer.hidden = !alReloj;
     root.classList.toggle('repicando', alReloj);
@@ -2719,6 +2727,7 @@ export async function abrirPuerto(
     construir.hidden = !enGeologia() || !!dialogo.length;
     andarHastaParada.hidden = vega ? !!casaActual || (!!dialogo.length && detalle?.tema !== 'vega'
       && quienHabla !== VEGA.convento.nombre && quienHabla !== VEGA.plaza.nombre)
+      : reyes ? !!casaActual || (!!dialogo.length && detalle?.tema !== 'reyes')
       : sabinar || azul || barba || rambleta || hilario || jameos ? !!dialogo.length && !detalle
       : (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
     verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
@@ -2817,8 +2826,8 @@ export async function abrirPuerto(
       andarHastaParada.textContent = motivo === 'mirador' ? HILARIO.alFrasco
         : motivo === 'guagua' ? HILARIO.guiar : motivo === 'cuervo' ? HILARIO.veAlAve : !detalle ? HILARIO.empezar
         : motivo === 'vapor' ? HILARIO.volver : HILARIO.seguir;
-    } else if (sabinar) {
-      const paso = proximaSabina();
+    } else if (reyes || sabinar) {
+      const paso = reyes ? proximaErmita() : proximaSabina();
       andarHastaParada.textContent = paso.atajo;
       andarHastaParada.title = PASEO_SABINAR.siguiente + ' ' + paso.nombre;
     } else if (vega) {
@@ -2933,6 +2942,8 @@ export async function abrirPuerto(
             : julan ? listoJulan ? TIZON.entrega : dibujando ? TIZON.encargo : JULAN.bienvenida
             : barba ? pos.x < -67 ? PASEO_BARBA.venir : PASEO_BARBA.bienvenida
             : sebo ? SEBO.bienvenida
+            : reyes ? pos.z < -29.8 ? PASEO_REYES.llegadaSabinar
+              : pos.x < -24 && pos.z > 5 ? PASEO_REYES.llegadaOrchilla : PASEO_REYES.bienvenida
             : sabinar ? PASEO_SABINAR.bienvenida
             : azul ? PASEO_AZUL.bienvenida
             : joapira ? PASEO_JOAPIRA.bienvenida
@@ -2962,7 +2973,7 @@ export async function abrirPuerto(
       actualizarSendero();
     }
     if (enBocadillo) medirBocadillo();
-    medirToque = detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
+    medirToque = detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
     if (tramo) {
       pistaTramo.textContent = tramo.objetivo();
       botonTramo.hidden = pistaTramo.hidden = !!casaActual;
@@ -3449,10 +3460,10 @@ export async function abrirPuerto(
       if (!grave.hidden) {
         const toque = ray.intersectObjects(campanas, false)[0];
         if (toque) return { gesto: 'usar', hacer: () => pulsarCampana(toque.object.userData.campana) };
-        if (caratula && !oirRepique.hidden) {
-          if (ray.intersectObject(caratula, false).length) return { gesto: 'usar', hacer: tocarRepique };
+        if (reyes || (caratula && !oirRepique.hidden)) {
+          if (!reyes && caratula && ray.intersectObject(caratula, false).length) return { gesto: 'usar', hacer: tocarRepique };
           // Conserva una diana de 48 píxeles en los dos bronces aun con
-          // el reloj en vertical. Un toque al aire no cierra el teclado.
+          // el móvil en vertical. Un toque al aire no cierra el teclado.
           for (const cuerpo of campanas) {
             const punto = cuerpo.getWorldPosition(new T.Vector3());
             punto.y -= 0.354;
@@ -3518,7 +3529,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || roque || plano.sitio === 'restinga' || golfoAlto || plano.sitio === 'tamaduste' || chinijo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura, teror || joapira || barba || azul || sabinar || vega) : undefined);
+      litoral || orchilla || roque || plano.sitio === 'restinga' || golfoAlto || plano.sitio === 'tamaduste' || chinijo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura, teror || joapira || barba || azul || reyes || sabinar || vega) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(pardelas?.g.visible && !verPardelas.hidden ? [pardelas.g] : []),
         ...(chispa?.grupo.visible && datosPartida?.partida.chispa === undefined ? [chispa.grupo] : []),
@@ -3527,7 +3538,7 @@ export async function abrirPuerto(
       true,
     ).find(hit => (hit.object !== retalRosa || hit.object.visible)
       && (hit.object.userData.sinRecorte || (!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object))
-        || !paredRecortada(camara, pos, hit.point, apertura, teror || joapira || barba || azul || sabinar || vega)));
+        || !paredRecortada(camara, pos, hit.point, apertura, teror || joapira || barba || azul || reyes || sabinar || vega)));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
@@ -3933,7 +3944,7 @@ export async function abrirPuerto(
     renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
-    medirToque = detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
+    medirToque = detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
     encuadrar();
     if (!bocadillo.hidden) medirBocadillo();
   }
@@ -4068,6 +4079,7 @@ export async function abrirPuerto(
       destinoPaseo = undefined;
     if (!casaActual) situarViajero();
     if (antes !== cercano() || (vega && !dialogo.length && andarHastaParada.textContent !== proximaVega().atajo)
+      || (reyes && !casaActual && !dialogo.length && andarHastaParada.textContent !== proximaErmita().atajo)
       || (sabinar && !dialogo.length && andarHastaParada.textContent !== proximaSabina().atajo)
       || (barba && !dialogo.length && andarHastaParada.textContent !== proximaCala().atajo)
       || (azul && !dialogo.length && (andarHastaParada.textContent !== proximoCharco().atajo
@@ -4146,7 +4158,7 @@ export async function abrirPuerto(
       ritmo.avanzar(dt, repicar);
       if (anterior !== ritmo.indice) refrescar();
     }
-    if (!casaActual && !(gato && enMenu)) actualizarSitio?.((azul || sabinar) && enMenu ? 0 : dt, tiempo, pos, dialogo.length > 0, (npc) => {
+    if (!casaActual && !(gato && enMenu)) actualizarSitio?.((azul || sabinar || reyes) && enMenu ? 0 : dt, tiempo, pos, dialogo.length > 0, (npc) => {
       if (dialogo.length > 0) return;
       ruta = [];
       alLlegar = undefined;
@@ -4233,7 +4245,7 @@ export async function abrirPuerto(
       // una vez al regresar al paseo o tras un cambio de orientación.
       if (medirToque && !trabajo?.open) {
         const arriba = cabecera.offsetTop + cabecera.offsetHeight;
-        if (detalle.tema === 'sabinar') {
+        if (detalle.tema === 'reyes' || detalle.tema === 'sabinar') {
           const margen = Math.min(.38 * alto, .384 * ancho);
           encajarEnPantalla(camara, ancho, alto, arriba, pie.offsetTop, alto / 2 - margen, alto / 2 + margen);
         } else dejarHuecoAlPie(camara, !verCoro.hidden, ancho, alto, arriba, pie.offsetTop);
@@ -4267,6 +4279,7 @@ export async function abrirPuerto(
     if (vega) apertura = 1 + T.MathUtils.smoothstep(-pos.z, 39.5, 47)
       * (1.397 + 3.765 * T.MathUtils.smoothstep(pendiente ?? 0, .577, 1.128));
     if (barba) apertura = 2.44 + 3.232 * T.MathUtils.smoothstep(pendiente ?? 0, .51, 1.108);
+    if (reyes) apertura = 2.691 + 4.412 * T.MathUtils.smoothstep(pendiente ?? 0, .51, 1.196);
     if (sabinar) apertura = 2.023 + 1.921 * T.MathUtils.smoothstep(pendiente ?? 0, .51, 1.128);
     if (azul) apertura = 2.45 + 4.15 * T.MathUtils.smoothstep(pendiente ?? 0, .51, 1.128);
     if (joapira) apertura = 2.378 + 4.469 * T.MathUtils.smoothstep(pendiente ?? 0, .508, 1.178);

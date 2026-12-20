@@ -2171,3 +2171,23 @@ El tamaño, el color, la respuesta a las pisadas y los tiempos de salto
 de los insectos se han adaptado al juego. Los prados, las figuras
 articuladas, el mecanismo de cuerda y sus sonidos sintetizados son
 originales de CanaryQuest y se distribuyen con la licencia del proyecto.
+
+## Santuario de Los Reyes
+
+La descripción de la fachada, el campanario y la tradición de los pastores
+se contrastó con [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Santuario_Insular_de_Nuestra_Virgen_de_Los_Reyes)
+y [Turismo de La Frontera](https://lafronteraturismo.com/ermita-de-los-reyes).
+Para la Cueva del Caracol y el relevo de Sabinosa se consultaron la
+[etapa de Orchilla](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa4-gr)
+y el [Camino de la Virgen](https://elhierro.travel/senderismo/el-hierro/camino-de-la-virgen/).
+
+Se estudiaron el [recinto en Google Maps](https://www.google.com/maps/@27.73047,-18.12056,190m/data=!3m1!1e3),
+la [HI-506](https://www.google.com/maps/@27.7297937,-18.1210738,698a,75y,37.61h,95.94t/data=!3m7!1e1!3m5!1sJulkOsOVjFJLN6Iqh91I0w!2e0)
+y el [camino del corral](https://www.google.com/maps/@27.7303287,-18.1207718,707a,75y,86.79h,90t/data=!3m7!1e1!3m5!1s1a6D89jzPBoZWbk4mpXA1Q!2e0)
+en Street View y las fotos del [patio por Francisco J Pichardo](https://www.google.com/maps/@27.7300582,-18.1207631,3a,75y,57.16h,110.98t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgIC04te1qAE!2e10!3e11),
+la [cueva por Rita Hernández Monzón](https://www.google.com/maps/place/Cueva+del+Caracol/@27.7309089,-18.1210939,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIC-k4fCew!2e10!3e12)
+y la [piedra por DJ Santi Rubio](https://www.google.com/maps/place/Piedra+de+los+Regidores/@27.7313074,-18.1182062,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhAZPLXCF1mybwR-eco9EH1_!2e10!3e12).
+El recorrido conserva la orientación de la nave y acorta las distancias
+entre los desvíos. El relieve, la afinación de las campanas y la vegetación
+son interpretaciones. Modelos, sonidos sintetizados y postal originales
+bajo la licencia del proyecto. No se incorporan fotos ni teselas.

@@ -134,6 +134,28 @@ export function pastos(o: Obras) {
     formas: { esfera },
   } = t;
   o.tocar(SABINAR.pastos.nombre, '#99725c', -7.42, suelo(-7.42, -14.53) + 0.213, -14.53, 0.859, 0.532, 0.594, esfera);
+  return espigas(o, SABINAR.pastos.nombre, i => {
+    const grupo = i < 220;
+    const x = grupo ? -7.49 + azar() * 7.81 - 4 : azar() * 53.6 - 26.8;
+    const z = grupo ? -13.45 - azar() * 4.21 : azar() * 49.4 - 20.7;
+    const d = distanciaSendero(x, z);
+    if (
+      d < 0.376 ||
+      d > 6.05 ||
+      hypot(x - 12.31, z - 4.9) < 1.86 ||
+      hypot(x, z) < 4.191 ||
+      hypot(x - 18.5, z + 5.23) < 1.782
+    )
+      return;
+    const nivel = suelo(x, z) - 0.087;
+    return { x, z, grupo, nivel, d };
+  });
+}
+type Mata = { x: number; z: number; grupo: boolean; nivel: number; d: number };
+
+/** Un solo lote de tallos para cada paisaje de La Dehesa. */
+export function espigas(o: Obras, nombre: string, sembrar: (i: number) => Mata | undefined) {
+  const { t } = o, { azar } = t;
   const vertices: number[] = [],
     colores: number[] = [],
     indices: number[] = [],
@@ -150,19 +172,9 @@ export function pastos(o: Obras) {
     for (let i = 0; i < 2; i++) colores.push(tallo.r * brillo, tallo.g * brillo, tallo.b * brillo);
   }
   for (let i = 0; i < 1044; i++) {
-    const grupo = i < 220;
-    const x = grupo ? -7.49 + azar() * 7.81 - 4 : azar() * 53.6 - 26.8;
-    const z = grupo ? -13.45 - azar() * 4.21 : azar() * 49.4 - 20.7;
-    const d = distanciaSendero(x, z);
-    if (
-      d < 0.376 ||
-      d > 6.05 ||
-      hypot(x - 12.31, z - 4.9) < 1.86 ||
-      hypot(x, z) < 4.191 ||
-      hypot(x - 18.5, z + 5.23) < 1.782
-    )
-      continue;
-    const nivel = suelo(x, z) - 0.087;
+    const mata = sembrar(i);
+    if (!mata) continue;
+    const { x, z, grupo, nivel, d } = mata;
     const l = (0.248 + azar() * 0.495) * (grupo ? 1.42 : 1);
     const tam = min(1, d * 0.97);
     const tono = azar();
@@ -224,7 +236,7 @@ export function pastos(o: Obras) {
   };
   const matas = new T.Mesh(g, material);
   matas.receiveShadow = true;
-  matas.name = SABINAR.pastos.nombre;
+  matas.name = nombre;
   t.escena.add(matas);
   return (t: number, reducir: boolean) => {
     tiempo.value = reducir ? 0 : t;
