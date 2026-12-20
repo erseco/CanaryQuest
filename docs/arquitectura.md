@@ -42,6 +42,13 @@ activa, caja de diálogo, botón de mute y controles táctiles.
 | Detail | `scenes/DetailScene.ts` | Sitios jugables (pueblo, dunas, Las Palmas, Roque Nublo…): tilemaps, NPCs, puertas entre Details, salida al padre, al cartel del rastro 3D o a la isla |
 | TravelMap | `scenes/TravelMapScene.ts` | Mapa del archipiélago; destinos según `destinosDesde()`; animación de viaje |
 | UI | `scenes/UIScene.ts` | HUD (corazones/misión), DialogueBox, mute, pad táctil + botón de ataque |
+| Pausa | `scenes/PausaScene.ts` | Pausa Island o Detail y la UI. Abre el mismo menú HTML que los paseos 3D. |
+
+`src/puerto/menuPaseo.ts` comparte los controles de sonido y las entradas al
+vestidor, la carta, el cuaderno y las postales. Desde el mapa, el vestidor
+carga Three.js al abrirse y libera su lienzo al cerrar. Al guardar emite
+`cambiar-atuendo` en la escena pausada para que el jugador actualice su ropa
+y sus compañeros sin perder la posición ni la ruta.
 
 ## Sistemas (src/sistemas/)
 

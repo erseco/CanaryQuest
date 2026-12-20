@@ -12,7 +12,34 @@ import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { probarChapa } from './chispa';
 import { crearGatito } from './sitios/gatito';
 import { prepararRopa } from './ropa';
+import './diorama.css';
 import './vestidor.css';
+
+/** En el mapa no está cargada la maqueta del paseo. El lienzo solo vive mientras te pruebas la ropa. */
+export function vestidorMapa(root: HTMLElement, partida: Partida, guardar: () => void, signal: AbortSignal) {
+  const renderer = new T.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  root.append(renderer.domElement);
+  const probador = abrirVestidor(root, partida, guardar);
+  let anterior = performance.now(), ancho = 0, alto = 0;
+  renderer.setAnimationLoop(t => {
+    if (ancho !== root.clientWidth || alto !== root.clientHeight) {
+      ancho = root.clientWidth;
+      alto = root.clientHeight;
+      renderer.setSize(ancho, alto, false);
+    }
+    probador.actualizar(Math.min(0.1, Math.max(0, t - anterior) / 1000), renderer, ancho, alto);
+    anterior = t;
+  });
+  signal.addEventListener('abort', probador.cerrar, { once: true });
+  probador.panel.addEventListener('close', () => {
+    signal.removeEventListener('abort', probador.cerrar);
+    renderer.setAnimationLoop(null);
+    renderer.dispose();
+    renderer.forceContextLoss();
+    renderer.domElement.remove();
+  }, { once: true });
+}
 
 export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () => void): Diorama {
   const estilo = atuendo(partida);
@@ -32,8 +59,10 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
       <div class="camisas"></div>
       <strong>${t.complementos}</strong>
       <div class="prendas"></div>
-      <button class="compania" value="chispa"></button>
-      <button class="compania" value="bizcocho"></button>
+      <div class="mascotas">
+        <button class="compania" value="chispa"></button>
+        <button class="compania" value="bizcocho"></button>
+      </div>
       <div class="collar" hidden></div>
       ${cumbre ? `<p>${t.enCumbre}</p>` : ''}
       </div>

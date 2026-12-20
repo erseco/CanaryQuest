@@ -163,23 +163,14 @@ export const DIALOGOS: Record<string, string[]> = {
   'bizcocho-completada': ['¡Gracias, mi cielo! Aquí siempre tendrá su cesta y un trocito de mi bufanda para dormir.'],
 };
 
-/** Pantalla de ayuda del menú de pausa (ESC). */
-export const AYUDA: string[] = [
-  'CONTROLES',
-  '',
-  'Mover ............ Flechas / WASD, o toca/clic donde ir',
-  'Atacar ........... ESPACIO (botón ⚔ en móvil)',
-  'Hablar / abrir ... E o ENTER (o toca al personaje)',
-  'Avanzar diálogo .. ESPACIO / ENTER',
-  'Menú ............. ESC (botón ☰)',
-  '',
-  'CONSEJOS',
-  '• Arriba a la izquierda verás tu misión y lo que te falta.',
-  '• Pulsa M o toca la miniatura para ver la isla entera. C abre la carta de Canarias.',
-  '• Las ★ del mapa de cada isla son zonas que puedes explorar.',
-  '• Viaja entre islas en barco (⚓) o en avión (✈).',
-  '• Los enemigos a veces sueltan corazones. ¡Reúne los 8 símbolos guanches!',
-];
+export const PAUSA = {
+  guardar: 'Guardar partida', reiniciar: 'Reiniciar partida', salir: 'Salir al título',
+  borrar: '¿Borrar la partida y empezar de cero?', confirmar: 'Sí, borrar y reiniciar', cancelar: 'Cancelar',
+  sinPostales: 'Visita un lugar para conseguir tu primera postal.',
+  sinVestidor: 'No se pudo abrir el vestidor en 3D. Puedes seguir jugando en el mapa.',
+  mapa: 'Toca un lugar para ir andando o usa las flechas o WASD. Pulsa E o Intro para entrar. Toca la miniatura o pulsa M para ver toda la isla. La carta de Canarias se abre con C. Puedes viajar en barco o en avión.',
+  detalle: 'Camina con las flechas, WASD o el mando táctil. Toca un personaje o pulsa E o Intro para hablar. Avanza con Espacio o Intro. Para atacar, usa Espacio o el botón de la espada. Algunos enemigos dejan corazones.',
+};
 
 export const PUERTO = {
   titulo: 'Puerto de Mogán', lugar: 'Gran Canaria', marca: 'CanaryQuest',

@@ -47,12 +47,14 @@ export class Jugador extends Phaser.Physics.Arcade.Sprite {
     (this.body as Phaser.Physics.Arcade.Body).setOffset(6, 50);
     this.puedeEstar = puedeEstar ?? (() => true);
     this.actualizarAspecto();
+    escena.events.on('cambiar-atuendo', this.actualizarAspecto, this);
+    this.once('destroy', () => escena.events.off('cambiar-atuendo', this.actualizarAspecto, this));
     this.cursors = escena.input.keyboard!.createCursorKeys();
     this.teclas = escena.input.keyboard!.addKeys('W,A,S,D') as Jugador['teclas'];
     this.once('destroy', this.botas.callar);
   }
 
-  actualizarAspecto(): void {
+  private actualizarAspecto(): void {
     const { scene, x, y } = this;
     const partida = scene.registry.get('partida') as Partida;
     vestirMapa(scene.textures, atuendo(partida));

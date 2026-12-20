@@ -3533,12 +3533,6 @@ export async function abrirPuerto(
           iluminar(1 - destinoLuz);
           break;
         }
-        case 'pantalla': {
-          // Pantalla completa del navegador, además del interruptor que ya hay en el menú de pausa.
-          if (document.fullscreenElement) void document.exitFullscreen();
-          else void document.documentElement.requestFullscreen?.();
-          break;
-        }
         case 'ritmo':
           correr = !correr;
           root.querySelector('[data-accion="ritmo"]')!.setAttribute('aria-pressed', String(correr));

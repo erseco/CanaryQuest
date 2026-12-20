@@ -58,6 +58,27 @@
   .premio-paseo { top: max(168px, 26dvh); font-size: 13px; }
 }
 
+.puerto.pausa-mapa { background: transparent; }
+.pausa-mapa::after { display: none; }
+.pausa-mapa .estado-partida {
+  margin: 0 8px;
+  font-size: 14px;
+  color: #ffda92;
+  text-align: center;
+  text-wrap: balance;
+}
+.pausa-mapa .estado-partida:empty { display: none; }
+.salidas-partida { display: flex; clear: both; gap: 8px; }
+.puerto .salidas-partida button {
+  flex: 1;
+  background: transparent;
+  padding: 4px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.puerto .confirmar-partida { width: min(390px, 94vw); text-align: center; }
+.puerto .confirmar-partida h2 { font: 26px/1.1 Georgia, serif; margin: 8px 0 16px; }
+.puerto .confirmar-partida button { width: 100%; margin-top: 8px; }
 .menu-paseo {
   box-sizing: border-box;
   width: min(410px, 94vw);
@@ -90,6 +111,7 @@
   justify-content: space-between;
 }
 .cabecera-menu strong { font: 28px Georgia, serif; }
+.pausa-mapa .cabecera-menu > :is(strong, button) { flex-shrink: 0; }
 .cabecera-menu span { color: #ffda92; }
 .puerto .cabecera-menu button {
   width: 44px;
@@ -142,6 +164,7 @@
 .puerto .menu-paseo details p {
   position: static;
   box-sizing: border-box;
+  clear: both;
   width: 100%;
   font-size: 14px;
 }
@@ -152,16 +175,24 @@
   color: #12363d;
   font-weight: bold;
 }
+.pausa-mapa .menu-paseo > .seguir { margin-top: 10px; }
 @media (max-width: 370px) {
   .menu-paseo { padding: 10px 13px 15px; font-size: 14px; }
   .puerto .audio-paseo button { padding: 6px 10px; }
 }
-@media (max-height: 530px) and (min-width: 595px) {
+@media (max-height: 600px) and (min-width: 560px) {
   .menu-paseo { width: min(700px, 94vw); padding: 10px 16px 16px; }
-  .opciones-paseo { float: left; width: 46%; margin-right: 4%; border: 0; padding: 8px 0; }
+  .columnas-menu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 3%;
+    align-items: start;
+    padding: 6px 0;
+  }
+  .opciones-paseo { margin: 0; border: 0; padding: 0; }
   .menu-paseo label { grid-template-columns: 7em 1fr 3em; }
   .puerto .menu-paseo details { margin: 4px 0; }
-  .puerto .menu-paseo details p { clear: both; }
+  .puerto .audio-paseo button { padding: 6px 10px; }
   .puerto .menu-paseo .seguir { margin-top: 6px; }
 }
 .menu-paseo.postales[open] {

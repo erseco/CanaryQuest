@@ -120,7 +120,11 @@ enlazan con el ferry (Fred. Olsen o Baleària, según la línea real).
 
 Los diálogos salen en un bocadillo sobre quien habla. Cada lugar muestra su
 municipio y su isla. Al caminar se apartan el diario y los controles secundarios.
-El menú del paseo permite ajustar la música y el volumen general o silenciar el juego.
+El mapa y los paseos comparten el menú. Pulsa **Esc** o toca **☰** para
+abrir los lugares, cambiar tu aspecto y tus compañeros, consultar el
+inventario, las misiones y las postales o ajustar el sonido. Desde el mapa
+también puedes guardar la partida, salir al título o reiniciar. El juego
+pide confirmación antes de borrar tus avances.
 
 En **Menú → Mi viajero** puedes girar el personaje, probar cinco colores de
 camisa y guardar tu aspecto. Al conocer dos lugares distintos ganas unas gafas

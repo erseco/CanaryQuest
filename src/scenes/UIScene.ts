@@ -4,7 +4,6 @@ import { DialogueBox, type EventoDialogo } from '../sistemas/DialogueBox';
 import { CARTA, DIALOGOS, RASTRO } from '../data/dialogos';
 import { ESPECIES } from '../data/enemigos';
 import type { QuestManager } from '../sistemas/QuestManager';
-import type { PausaScene } from './PausaScene';
 import { MISIONES } from '../data/misiones';
 import type { Partida } from '../sistemas/SaveManager';
 import { Musica } from '../sistemas/Musica';
@@ -90,6 +89,7 @@ export class UIScene extends Phaser.Scene {
     eventos.on('escena-cambiada', alCambiar);
     eventos.on('simbolo-conseguido', alSimbolo);
     this.events.once('shutdown', () => {
+      this.registry.set('dialogo-abierto', false);
       eventos.off('dialogo', alDialogo);
       eventos.off('dano', alDano);
       eventos.off('curar', alCurar);
@@ -98,8 +98,9 @@ export class UIScene extends Phaser.Scene {
       eventos.off('simbolo-conseguido', alSimbolo);
     });
 
-    // ESC abre/cierra el menú de pausa (solo aquí, para no procesarlo dos veces)
-    this.input.keyboard?.on('keydown-ESC', () => this.alternarPausa());
+    this.input.keyboard?.on('keydown-ESC', (e: KeyboardEvent) => {
+      if (!e.repeat) this.abrirPausa();
+    });
 
     this.input.keyboard?.on('keydown-SPACE', () => {
       if (this.dialogo.enCurso) this.dialogo.avanzar();
@@ -202,17 +203,12 @@ export class UIScene extends Phaser.Scene {
     this.mision.setText(`Misión: ${MISIONES[activa[0]].titulo}${objetivo}`);
   }
 
-  private alternarPausa(): void {
-    if (this.scene.isActive('Pausa')) {
-      (this.scene.get('Pausa') as PausaScene).atras();
-      return;
-    }
-    // En el mapa de viaje ESC ya significa «volver»; ahí no se abre el menú
-    if (this.scene.isActive('TravelMap')) return;
-    const pausadas = ['Island', 'Detail'].filter((k) => this.scene.isActive(k));
-    if (pausadas.length === 0) return;
-    for (const k of pausadas) this.scene.pause(k);
-    this.scene.launch('Pausa', { pausadas });
+  private abrirPausa(): void {
+    const origen = ['Island', 'Detail'].find(k => this.scene.isActive(k));
+    if (!origen || this.scene.isActive('Pausa')) return;
+    this.scene.pause(origen);
+    this.scene.pause();
+    this.scene.launch('Pausa', { origen });
     this.scene.bringToTop('Pausa');
   }
 
@@ -228,7 +224,7 @@ export class UIScene extends Phaser.Scene {
   }
 
   private crearBotonMenu(): void {
-    const g = this.botonSuperior(80, () => this.alternarPausa());
+    const g = this.botonSuperior(80, () => this.abrirPausa());
     for (const y of [-6, 0, 6]) g.fillStyle(0xffefc9).fillRoundedRect(-9, y - 1.25, 18, 2.5, 1);
   }
 
@@ -250,7 +246,8 @@ export class UIScene extends Phaser.Scene {
     };
     pintar();
     this.events.on('wake', pintar);
-    this.events.once('shutdown', () => this.events.off('wake', pintar));
+    this.events.on('resume', pintar);
+    this.events.once('shutdown', () => this.events.off('wake', pintar).off('resume', pintar));
   }
 
   private pintarAccion() {
@@ -292,6 +289,8 @@ export class UIScene extends Phaser.Scene {
     });
     zona.on('pointerup', soltar);
     zona.on('pointerout', soltar);
+    this.events.on('pause', soltar);
+    this.events.once('shutdown', () => this.events.off('pause', soltar));
 
     const x = this.scale.width - 80, y = height - 96;
     const botonB = this.add.circle(x, y, 40, 0x9d3542, 0.84).setStrokeStyle(2.6, 0xf3cb81)
