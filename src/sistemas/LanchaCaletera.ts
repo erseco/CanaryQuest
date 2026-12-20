@@ -102,7 +102,22 @@ export class LanchaCaletera {
   get corriente() {
     return this.guia ? 0 : sin(this.s * 0.591 + this.t * 0.784) * (0.163 + 0.153 * this.tramo);
   }
+  /** Si se pide ayuda al otro lado de una baja, salir por ese lado y
+   * regresar al canal solo cuando la popa haya pasado. */
+  private rumboSeguro(s: number) {
+    for (const b of BAJAS) {
+      const lado = Math.sign(b.x);
+      const hasta = b.s - this.s;
+      // El mayor radio proyectado a lo largo del casco es 2,55 m.
+      // Al entrar hace falta además dejar sitio para virar.
+      if (hasta > 3.57 || hasta < -2.731 || (this.x - b.x) * lado <= 0) continue;
+      const libre = abs(b.x) + b.r + 0.965;
+      if (libre < ANCHO_CANAL) return libre * lado;
+    }
+    return guiaCaletera(s);
+  }
   get aconsejado() {
+    if (this.guia) return this.rumboSeguro(min(this.escala.s, this.s + 3.611));
     const baja = BAJAS.find(b => b.s > this.s - 1.719 && b.s < this.s + 5.293 && abs(this.x - b.x) < b.r + 1.219);
     return baja ? guiaCaletera(baja.s) : this.falta < 5.137 ? this.escala.x : guiaCaletera(this.s + 3.611);
   }
@@ -201,7 +216,7 @@ export class LanchaCaletera {
     this.sonidos.push('remo');
   }
   private orden() {
-    if (this.guia) return limitar((guiaCaletera(min(this.s + 1.275, this.escala.s)) - this.x) * 1.258, 1);
+    if (this.guia) return limitar((this.rumboSeguro(min(this.s + 1.275, this.escala.s)) - this.x) * 1.258, 1);
     if (this.meta !== undefined) return limitar((this.meta - this.x - 0.294 * this.vx) * 0.915, 1);
     return this.horizontal;
   }
@@ -231,8 +246,8 @@ export class LanchaCaletera {
     this.s = min(this.escala.s, this.s + this.avance * dt);
     if (this.guia) {
       // El timonel lleva el bote al centro del canal y frena en el noray.
-      const centro = guiaCaletera(this.s);
-      this.x = centro + (this.x - centro) * exp(-dt * (cerca ? 6.833 : 3.413));
+      const centro = this.rumboSeguro(this.s);
+      this.x += limitar((centro - this.x) * (1 - exp(-dt * (cerca ? 6.833 : 3.413))), 5.377 * dt);
     }
     for (const b of BAJAS) {
       if (despeje(this.x, this.s, b) >= 0) continue;

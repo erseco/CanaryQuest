@@ -127,6 +127,33 @@ describe('A remo al correíllo, en La Estaca', () => {
     pasar(j, 2);
     expect(j.x).toBeCloseTo(j.escala.x, 3);
   });
+  it('el timonel rodea la baja por fuera y deja de golpearla aunque se suelten los remos', () => {
+    for (const [tramo, lado] of [-1, 1, -1].entries())
+      for (const espera of [0, 20]) {
+        const j = new LanchaCaletera(tramo);
+        j.navegar(lado, false, false);
+        pasar(j, 2.5);
+        j.navegar(0, false, false);
+        j.ayudar();
+        j.sonidos.length = 0;
+        pasar(j, espera);
+        expect(j.sonidos).not.toContain('espuma');
+        let paladas = 0,
+          minimo = 10;
+        for (let f = 0; f < 60 * 10 && j.fase !== 'apuntar'; f++) {
+          if (f % 75 === 0) {
+            j.accion();
+            paladas++;
+          }
+          j.actualizar(1 / 60);
+          for (const b of BAJAS) minimo = Math.min(minimo, despeje(j.x, j.s, b));
+        }
+        expect(j.fase).toBe('apuntar');
+        expect(paladas).toBeLessThanOrEqual(7);
+        expect(minimo).toBeGreaterThan(0.1);
+        expect(j.sonidos).not.toContain('espuma');
+      }
+  });
   it('encuadra los dos remos y la gaza y convierte el toque con la misma cámara', () => {
     const ojo = seguirLancha();
     for (const [w, h, x, y, an, al] of [

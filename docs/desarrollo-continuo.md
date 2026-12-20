@@ -176,7 +176,8 @@
   Un toque a mitad de camino no debe cerrar el primer plano al llegar.
   B lleva a la maqueta y permite remar hasta dos barcas y el vapor. Sigue
   la flecha con el dedo o el teclado. Lanza el cabo con E y prueba un fallo.
-  H deja dirigir al timonel. El último amarre se guarda en `escalaEstaca`.
+  H deja dirigir al timonel. Si la baja queda entre la lancha y el canal,
+  debe rodearla por fuera. El último amarre se guarda en `escalaEstaca`.
   La mochila abre el correíllo. Gira a mano el volante, dale cuerda o mira
   la máquina con H. Repetir el viaje conserva un solo barco.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
