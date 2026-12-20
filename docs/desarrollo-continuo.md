@@ -172,7 +172,8 @@
   J abre la estación y recorre la cinta, los billetes y los prismáticos
   del puente. En la cafetería esperan las quesadillas, el baúl y la maqueta
   del Viera y Clavijo. E acerca la vista y T cambia la luz. Al probar los
-  dos pisos, comprobar la vuelta por la escalera y el toque en cada objeto.
+  dos pisos, comprobar la vuelta por la escalera con las dos mascotas.
+  Un toque a mitad de camino no debe cerrar el primer plano al llegar.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
   El paseo recorre el solárium entre palmeras, verodes, pretil y olas.

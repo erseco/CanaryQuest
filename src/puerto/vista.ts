@@ -3728,7 +3728,7 @@ export async function abrirPuerto(
   const indiceVuelo = vuelo ? lugares.findIndex(l => l.punto === vuelo) : -1;
   const aveMovil = tacoron ? TACORON.guincho : reyes ? REYES.tabobo : undefined;
   const indiceAve = aveMovil ? lugares.findIndex(l => l.nombre === aveMovil.nombre) : indiceVuelo;
-  let dedoVuelo: { id: number; lineas: string[]; pagina: number; hacer: () => void } | undefined;
+  let dedoVuelo: { id: number; hacer: () => void } | undefined;
   const gestos = new GestosPaseo();
   /** Distancia de la cámara, dentro de lo que permite el lugar. */
   function acercar(nueva: number) {
@@ -3762,12 +3762,12 @@ export async function abrirPuerto(
     (e) => {
       if (e.button !== 0) return;
       canvas.setPointerCapture(e.pointerId);
-      const unico = gestos.tocar(e, distancia);
+      const unico = gestos.tocar(e, distancia, dialogo, casaActual);
       dedoVuelo = undefined;
       if (!unico || indiceAve < 0) return;
       const { indice, hacer } = apuntar(e);
       if (hacer && (indice === indiceAve || hacer === observarAve))
-        dedoVuelo = { id: e.pointerId, lineas: dialogo, pagina: dialogo.length, hacer };
+        dedoVuelo = { id: e.pointerId, hacer };
     },
     opts,
   );
@@ -3990,13 +3990,10 @@ export async function abrirPuerto(
     (e) => {
       const vuelo = e.pointerId === dedoVuelo?.id ? dedoVuelo : undefined;
       if (vuelo) dedoVuelo = undefined;
-      if (!gestos.soltar(e, distancia) || !canvas.hasPointerCapture(e.pointerId)) return;
+      if (!gestos.soltar(e, distancia, dialogo, casaActual) || !canvas.hasPointerCapture(e.pointerId)) return;
       if (menu.open || carta?.open || trabajo?.open || tramo?.abierta || cuaderno?.dialogo.open) return;
-      if (vuelo) {
-        if (vuelo.lineas === dialogo && vuelo.pagina === dialogo.length) vuelo.hacer();
-        return;
-      }
-      apuntar(e).hacer?.();
+      if (vuelo) vuelo.hacer();
+      else apuntar(e).hacer?.();
     },
     opts,
   );
@@ -4694,6 +4691,7 @@ export async function abrirPuerto(
         nave.marco(cabecera.offsetTop + cabecera.offsetHeight, pie.offsetTop);
         medirToque = false;
       }
+      nave.mascotas?.(chispa?.grupo, bizcocho?.grupo);
       nave.mirar(camara, pos, angulo, distancia, talla, dialogo.length === 1, ancho, alto);
     }
     else if (enVitrina && museo) museo.acercar(camara, distancia, ancho, alto);

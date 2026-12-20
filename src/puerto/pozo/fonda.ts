@@ -94,6 +94,7 @@ export function montarFonda(sala: T.Group, salida?: () => SalidaSilbo | undefine
     elegir,
     mirar,
     marco: plano.marco,
+    mascotas: plano.mascotas,
     callar: sonido.callar,
   };
 }

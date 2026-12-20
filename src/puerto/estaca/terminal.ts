@@ -95,6 +95,7 @@ export function montarEstacion(sala: T.Group) {
     encender,
     mirar,
     marco: plano.marco,
+    mascotas: plano.mascotas,
     luz: () => modo,
     cambiar: () => {
       modo = (modo + 1) % 3;

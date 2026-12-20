@@ -28,7 +28,7 @@ export function crearInterior(museo?: typeof montarExposicion, montarNave?: type
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
   let obrador: ReturnType<typeof montarObrador> | undefined;
-  let nave: (ReturnType<typeof montarCarmen> & { marco?(arriba: number, pie: number): void; callar?(): void }) | undefined;
+  let nave: (ReturnType<typeof montarCarmen> & { marco?(arriba: number, pie: number): void; mascotas?(perro?: T.Group, gato?: T.Group): void; callar?(): void }) | undefined;
   let exposicion: ReturnType<typeof montarExposicion> | undefined;
   let marcar: ReturnType<typeof salaNaval> | undefined;
   let inclinar: ReturnType<typeof salaEscolar> | undefined;

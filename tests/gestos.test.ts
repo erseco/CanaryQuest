@@ -32,6 +32,20 @@ describe('toques en las visitas', () => {
     expect(g.mover(dedo(3, 270))).toEqual({ distancia: 25 });
   });
 
+  it('espera al siguiente toque al entrar en una sala o abrir una página durante el gesto', () => {
+    const g = new GestosPaseo(), a = dedo(1, 91);
+    const espera: string[] = [], sala = {}, maletas = ['la cinta', 'la etiqueta'];
+    g.tocar(a, 21, espera);
+    expect(g.soltar(a, 21, espera, sala)).toBe(false);
+    g.tocar(a, 21, espera, sala);
+    expect(g.soltar(a, 21, maletas, sala)).toBe(false);
+    g.tocar(a, 21, maletas, sala);
+    maletas.shift();
+    expect(g.soltar(a, 21, maletas, sala)).toBe(false);
+    g.tocar(a, 21, maletas, sala);
+    expect(g.soltar(a, 21, maletas, sala)).toBe(true);
+  });
+
   it('distingue el giro de un toque y descarta contactos antiguos al perder el foco', () => {
     const g = new GestosPaseo(), a = dedo(1, 72);
     g.tocar(a, 20);

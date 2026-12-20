@@ -6,6 +6,9 @@ export class GestosPaseo {
   private dedos = new Map<number, Contacto>();
   private inicial?: Contacto;
   private girando = false;
+  private lineas?: readonly string[];
+  private pagina?: number;
+  private sala?: object;
   private pinza?: { separacion: number; distancia: number };
 
   private separacion() {
@@ -13,7 +16,10 @@ export class GestosPaseo {
     return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1;
   }
 
-  tocar(e: Contacto & { isPrimary: boolean }, distancia: number) {
+  tocar(e: Contacto & { isPrimary: boolean }, distancia: number, lineas?: readonly string[], sala?: object) {
+    this.lineas = lineas;
+    this.pagina = lineas?.length;
+    this.sala = sala;
     this.dedos.set(e.pointerId, e);
     if (this.dedos.size === 2) this.pinza = { separacion: this.separacion(), distancia };
     this.inicial = this.dedos.size === 1 && e.isPrimary ? e : undefined;
@@ -36,9 +42,13 @@ export class GestosPaseo {
     if (this.girando) return { giro: e.clientX - antes.clientX };
   }
 
-  soltar(e: Contacto, distancia: number) {
+  soltar(e: Contacto, distancia: number, lineas?: readonly string[], sala?: object) {
     if (!this.dedos.delete(e.pointerId)) return false;
-    const toque = !this.girando && !this.desplazado(e);
+    // Si la ruta abrió una sala o un diálogo bajo el dedo, la nueva
+    // vista pertenece al siguiente toque. El pellizco conserva su escala.
+    const toque = !this.girando && !this.desplazado(e)
+      && this.lineas === lineas && this.pagina === lineas?.length && this.sala === sala;
+    this.lineas = this.pagina = this.sala = undefined;
     // Volver a un dedo no inicia un toque ni deja girar la cámara.
     // Si aún quedan dos, sus posiciones actuales fijan la nueva escala.
     this.inicial = undefined;
@@ -49,6 +59,7 @@ export class GestosPaseo {
   cancelar() {
     this.dedos.clear();
     this.inicial = this.pinza = undefined;
+    this.lineas = this.pagina = this.sala = undefined;
     this.girando = false;
   }
 }

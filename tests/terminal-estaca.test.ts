@@ -148,6 +148,39 @@ describe('La estación de La Estaca', () => {
         }
     }
   });
+  it('encuadra a Chispa y a Bizcocho dos metros más abajo al subir por la escalera', () => {
+    const sala = camaraEstacion(),
+      can = new Group(),
+      gato = new Group();
+    sala.mascotas(can, gato);
+    for (const [w, h, cab, pie] of [
+      [320, 568, 46, 390],
+      [780, 420, 48, 352],
+      [480, 320, 49, 134],
+    ]) {
+      const c = new PerspectiveCamera(37, w / h, 0.5, 175);
+      sala.marco(cab, pie);
+      for (const giro of [-0.297, 0, 0.297])
+        for (const z of [-3.45, -5, -6.59, -8.6]) {
+          const v = new Vector3(0, alturaInterior(z, casa), z);
+          can.position.set(0, alturaInterior(z + 1.02, casa), z + 1.02);
+          gato.position.set(0, alturaInterior(z + 2.04, casa), z + 2.04);
+          sala.mirar(c, v, giro, 21, -1, false, w, h);
+          c.updateMatrixWorld(true);
+          for (const p of [
+            v.clone().add(new Vector3(0, 1.66, 0)),
+            can.position,
+            gato.position.clone().add(new Vector3(0, 0, 0.413)),
+          ]) {
+            const q = p.clone().project(c),
+              fila = (h * (1 - q.y)) / 2;
+            expect(Math.abs(q.x)).toBeLessThan(1);
+            expect(fila).toBeGreaterThan(cab);
+            expect(fila).toBeLessThan(pie);
+          }
+        }
+    }
+  });
   it('lleva las seis maletas tangentes a la cinta, sin saltarse las curvas ni alcanzarse', () => {
     let minimo = Infinity;
     for (let i = 0; i < 200; i++) {
