@@ -6,22 +6,28 @@ const { cos, sin, PI } = Math;
 
 /** El tren de olas es el mismo que en el sombreador. Se rompe primero
  * sobre la roca adelantada. El agua fina vuelve al mar más tarde. */
-export function rociones(o: Obras) {
-  const frentes = [
+export function rociones(
+  o: Obras,
+  frentes = [
     [9.473, -5.45, 3.8],
     [13.31, -10.246, 3.31],
     [1.26, -12.357, 2.77],
     [-7.39, -8.248, 1.67],
     [-23.08, -8.16, 2.05],
-  ];
+  ],
+) {
   const cantidad = 54,
     n = frentes.length * cantidad;
   const g = new T.IcosahedronGeometry(1, 0);
   const m = new T.MeshStandardMaterial({ color: '#ebffff', roughness: 0.48, emissive: '#193545' });
   const gotas = new T.InstancedMesh(g, m, n);
   gotas.instanceMatrix.setUsage(T.DynamicDrawUsage);
-  // El borde más lejano está en el extremo occidental de la ensenada.
-  gotas.boundingSphere = new T.Sphere(new T.Vector3(-4.77, 1, -9), 25.7);
+  const zona = new T.Box3();
+  for (const [x, z, alto] of frentes) {
+    zona.expandByPoint(new T.Vector3(x - 2.82, NIVEL_MAR - 0.4, z - 1.64));
+    zona.expandByPoint(new T.Vector3(x + 2.82, NIVEL_MAR + alto + 0.4, z + 1.64));
+  }
+  gotas.boundingSphere = zona.getBoundingSphere(new T.Sphere());
   o.t.escena.add(gotas);
   const p = new T.Object3D();
   const bandas = frentes.map(([x, z, alto]) => ({
@@ -58,7 +64,11 @@ export function rociones(o: Obras) {
         if (f < 0 || f > 1) continue;
         const sube = f * (1 - f) * 4;
         const tam = radio * sin(f * PI) ** 0.54;
-        p.position.set(x + dx + 0.647 * f * cos(ang), NIVEL_MAR + sube * altura, z + dz + 0.98 * f * sin(ang) - f * 0.37);
+        p.position.set(
+          x + dx + 0.647 * f * cos(ang),
+          NIVEL_MAR + sube * altura,
+          z + dz + 0.98 * f * sin(ang) - f * 0.37,
+        );
         p.scale.set(tam, tam * (1 + 3.24 * Math.abs(f - 0.5)), tam);
         p.rotation.x = 0.45 * f;
         p.updateMatrix();

@@ -2290,3 +2290,29 @@ Dácil y Yaiza y el regalo de papel son una historia de ficción.
 La bandeja, las animaciones de reparto, el plegado, el broche animado,
 los reflejos de las alas y las muestras de sonido son originales de
 CanaryQuest, bajo la licencia del proyecto.
+
+
+**Pozo de la Salud**. Se consultaron [Google Maps](https://www.google.com/maps/@27.7564686,-18.1042245,95m/data=!3m1!1e3)
+y [Street View en Casa Rosa](https://www.google.com/maps/@27.7563176,-18.1040977,3a,75y,99.39h,90t/data=!3m1!1e1)
+para situar el balneario, las casas, la bajada al pozo y las puntas de lava.
+El [tramo 15 del Camino Natural de El Hierro](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa15-circular)
+describe el descenso de Sabinosa y el origen del pozo. El [estudio del
+litoral del Gobierno de Canarias](https://www.gobiernodecanarias.org/medioambiente/descargas/Biodiversidad/documentos-interes/olitora_pozodelasalud.pdf#page=93)
+recoge el relato de las coplas (pp. 93–94) y el inventario del horno y el
+lavadero (pp. 108–109). Se recrean junto a la calle, sin indicar su estado
+o ubicación actual. Se acortaron las distancias para el paseo. La maqueta,
+las texturas de piedra, la animación y la postal son obras originales bajo
+la licencia del proyecto. Ninguna imagen de los mapas se incluye en el juego.
+
+
+**La fonda del viento**. El patio y sus huéspedes son imaginarios. La casa
+se abre junto a Casa Rosa y evoca el relato de las coplas del estudio
+citado arriba. [Rincones del Atlántico](https://www.rinconesdelatlantico.es/num6/lector.php?id=226)
+recoge la tradición musical de Sabinosa en el entorno del pozo.
+[Los instrumentos musicales tradicionales de El Hierro](https://www.bienmesabe.org/noticia/2013/Marzo/los-instrumentos-musicales-tradicionales-elemento-esencial-de-la-identidad-herrena-i)
+describe cómo se sujetaba y tocaba el tambor en los bailes de casa. El
+contraste entre un golpe y una pareja seguida se inspira en la descripción
+de la meda en [Cantos y bailes herreños](https://www.bienmesabe.org/noticia/2014/octubre/dona-valentina-la-de-sabinosa-cantos-y-bailes-herrenos-folklore-de-las-islas-canarias).
+Nela es un personaje de ficción. El modelo, los grabados, la copla,
+las animaciones y los sonidos sintetizados son originales de CanaryQuest
+y se publican bajo la licencia del proyecto.

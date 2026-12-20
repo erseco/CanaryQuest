@@ -20,7 +20,7 @@ export function emplazar(puntos: Marca[], anchos: number[], anchoMapa: number) {
     const lado = lados[nombre] ?? (x < anchoMapa / 2 ? -1 : 1);
     const ancho = anchos[i] + 52;
     const altura = nombre === 'triana' ? -56 : nombre === 'el-tamaduste' ? -44 : nombre === 'isleta' ? -29 : -13;
-    const propuestas = [altura, -13, 30, -56, 73, -99];
+    const propuestas = [altura, -13, 30, -56, 73, -99, -114, 116];
     for (const dy of propuestas) {
       for (const s of [lado, -lado]) {
         const centro = x + s * (22 + ancho / 2);
@@ -117,6 +117,16 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     g.fillStyle(agua).fillTriangle(-1, -8, -9, 0, -4, 5);
     g.fillStyle(agua).fillTriangle(-9, -1, -10, 5, -4, 5);
     trazo(-11, 6, 10, 6, miel);
+  } else if (id === 'pozo-de-la-salud') {
+    // Madero de la polea y boca cuadrada de piedra roja.
+    trazo(-7, 5, -7, -8, miel, 3);
+    trazo(7, 5, 7, -8, miel, 3);
+    trazo(-9, -6, 8, -6, papel, 3);
+    trazo(8, -6, 10, -10, papel);
+    caja(-2, -5, 4, 4, miel);
+    caja(-8, 2, 16, 5, 0xd56138);
+    caja(-9, 1, 18, 2, papel);
+    ola();
   } else if (id === 'charco-azul') {
     // Colada sobre el agua y una estrella que señala el norte.
     trazo(-9, 3, -7, -4, miel, 3);

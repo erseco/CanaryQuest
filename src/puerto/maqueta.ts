@@ -122,6 +122,7 @@ export const trazados: Record<NonNullable<Plano['sitio']>, () => Promise<Trazado
   'el-julan': async () => (await import('./sitios/el-julan')).trazarElJulan,
   'el-pinar': async () => (await import('./sitios/el-pinar')).trazarElPinar,
   valverde: async () => (await import('./sitios/valverde')).trazarValverde,
+  pozo: async () => (await import('./sitios/pozo-de-la-salud')).trazarPozo,
   pena: async () => (await import('./sitios/la-pena')).trazarPena,
   reyes: async () => (await import('./sitios/los-reyes')).trazarReyes,
   sabinar: async () => (await import('./sitios/el-sabinar')).trazarSabinar,
@@ -544,7 +545,7 @@ export function crearMaqueta(
   }
   // Estos lugares construyen las fachadas de las casas visitables en su
   // propio trazado. Conservar el orden de las piezas y el azar de los demás.
-  if (!['betancuria', 'la-restinga', 'frontera', 'el-tamaduste', 'guinea', 'el-pinar', 'caleta-de-sebo', 'teror', 'los-reyes', 'la-pena'].includes(pueblo))
+  if (!['betancuria', 'la-restinga', 'frontera', 'el-tamaduste', 'guinea', 'el-pinar', 'caleta-de-sebo', 'teror', 'los-reyes', 'la-pena', 'pozo-de-la-salud'].includes(pueblo))
     for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
   let sitio: Sitio | undefined;
   const taller: Taller = {
@@ -1026,7 +1027,7 @@ export function crearMaqueta(
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
     paisajeExterior: sitio?.paisajeExterior,
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'pozo-de-la-salud' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,
     regarAljibe: sitio?.regarAljibe,

@@ -378,6 +378,10 @@ export const VISITAS = {
     nombre: 'El Sabinar', zona: 'La Frontera · El Hierro',
     descripcion: 'Bordea la sabina doblada por el viento y sigue a un bisbita entre las piedras de La Dehesa.',
   },
+  'pozo-de-la-salud': {
+    nombre: 'Pozo de la Salud', zona: 'La Frontera · El Hierro',
+    descripcion: 'Baja desde la plaza del balneario al brocal de Sabinosa. Busca la Casa Rosa y sigue la calle entre las casas de baño y la lava.',
+  },
   'charco-azul': {
     nombre: 'Charco Azul', zona: 'La Frontera · El Hierro',
     descripcion: 'Baja desde el mirador de las estrellas hasta Los Mimbres. Hay otro charco bajo la roca. ¿Lo ves?',
@@ -4077,6 +4081,90 @@ export const COMEDOR = {
       texto: '¡Te estaba esperando! Acabo de traer queso fresco. A ver si adivinas qué vamos a preparar con estos moldes.',
       reverso: '¡Quesadillas herreñas! Mira el borde. Al salir del horno parecen flores. El olor a anís se lo da la matalahúva. Toca la bandeja y te enseño.' },
   ],
+};
+export const FONDA = {
+  nombre: 'La fonda del viento', entrar: 'J · A la fonda', acceso: 'Entrar en la fonda del viento',
+  salir: 'Volver a la calle', ver: 'J · Ver el baúl', siguiente: 'J · Siguiente', otro: 'J · Otra vuelta',
+  luces: ['T · Atardecer', 'T · Noche', 'T · Mañana'],
+  inicio: 'Imagina una tarde en una fonda de Sabinosa. Sigue el pasillo hasta el patio o toca un objeto para acercarte.',
+  rotulo: 'FONDA', libreta: 'Sabinosa', pizarra: ['La brisa mueve la ropa,', 'la tinta se va a volar.'],
+  piezas: [
+    { nombre: 'El baúl de los huéspedes',
+      texto: 'Un sombrero de palma, una muda y un libro a medio leer. ¿Qué llevarías tú para pasar aquí el verano?',
+      reverso: 'En el fondo asoma un cuaderno. Alguien dibujó la costa desde lo alto y señaló el pozo con una estrella.' },
+    { nombre: 'Baraja sobre la mesa',
+      texto: 'Los viajeros se entretenían con juegos y lecturas. Aquí han dejado la partida a medias. Hasta las cartas se mueven con el aire.',
+      reverso: 'Una piedra sobre la baraja y otra sobre la hoja del libro. Por algo llaman a este lugar la fonda del viento.' },
+    { nombre: 'Los versos de la pared',
+      texto: 'Un viajero contó en 1907 que la gente dejaba coplas y fechas escritas en la fonda. Nosotros las guardamos en una pizarra.',
+      reverso: '«La brisa mueve la ropa, la tinta se va a volar». La segunda mitad de la copla la sabe Nela. Busca su tambor.' },
+    { nombre: 'El postigo que da al mar',
+      texto: 'La hoja verde del postigo se abre con el alisio. Abajo, junto a la espuma, asoma la casita blanca de la punta.',
+      reverso: 'Cambia la luz con T. Cuando cae la noche, el farol deja una raya dorada sobre el alféizar.' },
+    { nombre: 'Entre aro y aro',
+      texto: 'Fíjate en las cuerdas del tambor. Pasan de un lado al otro en zigzag y mantienen tensos los dos parches.',
+      reverso: 'En los bailes de casa, a la mujer que cantaba y tocaba el tambor se la conocía como «la danza». Lo sostenía al costado.' },
+    { nombre: 'Nela, la cantadora',
+      texto: '¿Leíste los versos de la pizarra? Escucha cómo siguen. «Pon tu mano en el cuaderno, que yo le pongo el compás».',
+      reverso: 'Mira la punta del palo. Primero un golpe solo, luego dos muy juntos. En el huequito que queda, me contestas tú.' },
+  ],
+};
+export const PASEO_POZO = {
+  bienvenida: 'Sigue las losetas rosas hasta los escalones del mar. T recorre la costa y J te lleva a la fonda.',
+  cartel: 'POZO DE LA SALUD', hotel: 'Hotel Balneario', rosa: 'CASA ROSA', cal: 'TASO',
+  pueblo: 'Sabinosa', mar: 'Al pozo', volver: 'Charco Azul', costa: 'Los Palos',
+};
+export const POZO = {
+  hotel: {
+    nombre: 'El balneario de Sabinosa', atajo: 'Al balneario',
+    texto: 'Los ventanales blancos del hotel miran a la plaza. Fíjate en las pirámides de cristal de los tejados.',
+    reverso: 'Tras la piscina se levanta la ladera de El Golfo. Por ahí baja el camino de Sabinosa.',
+  },
+  callaos: {
+    nombre: 'La plaza de callaos', atajo: 'Bajar al paseo',
+    texto: 'La calle ha quedado arriba. Mira las piedras redondas del suelo. A esos cantos los llamamos callaos.',
+    reverso: 'Desde el pretil se distinguen los dos tramos de la bajada. El pozo está aún más abajo, al pie de la roca.',
+  },
+  gorames: {
+    nombre: 'La punta de Los Gorames', atajo: 'A Los Gorames',
+    texto: 'Aquí la lava se adentra en el mar. Por debajo de la espuma blanca aparece una franja verde de agua.',
+    reverso: 'Mira al este por encima del muro. ¿Ves dos palos unidos por una rama? Ahí está el brocal.',
+  },
+  brocal: {
+    nombre: 'El brocal del pozo', atajo: 'Al brocal',
+    texto: 'Este es el Pozo de Sabinosa. Lo abrieron en el siglo XVIII buscando agua en la costa. La tapa está cerrada.',
+    reverso: 'La piedra roja rodea la boca del pozo. Para subir un cubo se pasaba la cuerda por la rueda que cuelga del madero.',
+  },
+  abrigo: {
+    nombre: 'Al abrigo de la lava', atajo: 'A la roca',
+    texto: 'Desde aquí se oye mejor el mar. Una ola sube y se cuela entre los bloques negros. Otra se deshace antes de llegar.',
+    reverso: 'Al otro lado de la ensenada hay una casa blanca. La verás de cerca al final de la calle.',
+  },
+  rosa: {
+    nombre: 'Casa Rosa', atajo: 'A Casa Rosa',
+    texto: 'El nombre está escrito en el costado, justo bajo las tejas. Aquí venían a pasar una temporada quienes tomaban los baños.',
+    reverso: 'Un visitante contó que en la fonda leían, cantaban y dejaban coplas escritas en las paredes. ¿Qué verso dejarías tú en un cuaderno?',
+  },
+  horno: {
+    nombre: 'El horno de pan', atajo: 'Al horno',
+    texto: 'En las cercanías del pozo hubo un horno como este. La base era cuadrada y la boca se hizo con una piedra llamada tosca.',
+    reverso: 'La cubierta forma una pequeña cúpula. Desde la calle casi se confunde con los montículos negros de la costa.',
+  },
+  pocetas: {
+    nombre: 'Seis pocetas de lavar', atajo: 'A las pocetas',
+    texto: 'En este recuerdo de los lavaderos hay seis pilas. Busca la piedra inclinada que asoma por el borde de cada una.',
+    reverso: 'Esa laja se llama batidera. Sobre ella se restregaba la ropa. Un muro de piedra seca rodeaba el lavadero.',
+  },
+  arco: {
+    nombre: 'La puerta en la cal', atajo: 'Al arco blanco',
+    texto: 'Las piedras oscuras asoman entre la cal. Alrededor de la puerta, las más pequeñas dibujan un arco.',
+    reverso: 'Sigue la hilera de fachadas. Después de la casa azul verás macetas al pie de una pared color salmón.',
+  },
+  palos: {
+    nombre: 'La vista de Los Palos', atajo: 'A Los Palos',
+    texto: 'En la curva se acaba la hilera de casas. El malpaís se extiende hacia Los Palos y el risco cae de golpe al océano.',
+    reverso: 'Desde la casita blanca se ve el camino de vuelta. Las chimeneas del balneario asoman al fondo.',
+  },
 };
 export const PASEO_PENA = {
   bienvenida: 'T recorre el jardín. Prueba el vuelo en el banco del risco. J te lleva al restaurante.',
