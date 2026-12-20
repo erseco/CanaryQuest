@@ -78,12 +78,16 @@ export function vencejo(laton = false) {
 /** Vuelta en ocho, ajustada por longitud de arco. En los cruces pasan
  * a dos alturas distintas. La inclinación sigue la curvatura del giro. */
 export function vueloDeLaVilla() {
-  const camino = new T.CatmullRomCurve3([
+  return vueloVencejos([
     [-2.96, 7.24, -0.82], [-5.91, 8.67, -8.19], [-1.22, 10.384, -14.78],
     [9.56, 12.73, -13.27], [13.66, 10.95, -2.54], [7.23, 8.53, 2.77],
     [-1.75, 6.809, 2.471], [-7.36, 8.483, 0.82], [-14.632, 10.477, 3.242],
     [-12.876, 11.36, 10.91], [-4.33, 12.26, 12.31], [-0.936, 10.61, 6.271],
-  ].map(([x,y,z]) => new T.Vector3(x,y,z)), true);
+  ]);
+}
+
+export function vueloVencejos(puntos: number[][]) {
+  const camino = new T.CatmullRomCurve3(puntos.map(([x,y,z]) => new T.Vector3(x,y,z)), true);
   const largo = camino.getLength();
   const anterior = new T.Vector3(), siguiente = new T.Vector3(), centro = new T.Vector3();
   function colocar(ave: ReturnType<typeof vencejo>, tiempo: number, i: number) {

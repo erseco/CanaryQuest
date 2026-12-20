@@ -62,7 +62,7 @@ export const ISLAS: Record<IslaId, Isla> = {
       { id: 'eh-aeropuerto', nombre: 'Aeropuerto de El Hierro', tipo: 'aeropuerto', mapa: proyectarLugar(geografia['el-hierro']['eh-aeropuerto']) },
     ],
     mapaMundo: puntoCarta(-18.015, 27.745),
-    zonas: [{ mapa:'la-restinga', etiqueta:'La Restinga' }, { mapa: 'orchilla', etiqueta:'Faro de Orchilla' }, { mapa: 'la-caleta', etiqueta: 'Piscinas de La Caleta' }, { mapa: 'valverde', etiqueta: 'Valverde' }, { mapa: 'el-pinar', etiqueta: 'El Pinar de El Hierro' }, { mapa: 'el-julan', etiqueta: 'El Julan' }, { mapa: 'frontera', etiqueta: 'Hotel Puntagrande' }, { mapa: 'la-maceta', etiqueta: 'Piscinas de La Maceta' }, { mapa: 'el-tamaduste', etiqueta: 'El Tamaduste' }, { mapa: 'guinea', etiqueta: 'Ecomuseo de Guinea' }],
+    zonas: [{ mapa:'la-restinga', etiqueta:'La Restinga' }, { mapa: 'orchilla', etiqueta:'Faro de Orchilla' }, { mapa: 'la-caleta', etiqueta: 'Piscinas de La Caleta' }, { mapa: 'valverde', etiqueta: 'Valverde' }, { mapa: 'el-pinar', etiqueta: 'El Pinar de El Hierro' }, { mapa: 'el-julan', etiqueta: 'El Julan' }, { mapa: 'frontera', etiqueta: 'Hotel Puntagrande' }, { mapa: 'la-maceta', etiqueta: 'Piscinas de La Maceta' }, { mapa: 'el-tamaduste', etiqueta: 'El Tamaduste' }, { mapa: 'guinea', etiqueta: 'Ecomuseo de Guinea' }, { mapa: 'joapira', etiqueta: 'Candelaria y Joapira' }],
   },
   'la-gomera': {
     id: 'la-gomera',

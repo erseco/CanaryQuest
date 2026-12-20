@@ -153,6 +153,14 @@
   salida para recibir el cuaderno. «Sin prisa» deja las lajas secas y
   espera el segundo toque. Probadas 4.860 vueltas, cinco tamaños,
   reanudaciones con uno y tres hallazgos y 20 cierres.
+- **Joapira**. En Guinea, toma el desvío de Candelaria. Toca los dos arcos,
+  la fuente o la arena. Usa J y E en el recodo, la torre y el mirador
+  para escuchar el repique y volver a la fuente. Se probaron las 72 rutas,
+  los toques en nueve tamaños y la vuelta a la costa tras recargar.
+  Cartografía municipal pendiente. El importador no conectó con Catastro,
+  IGN ni OpenStreetMap. Se contrastaron la plaza y las calles de acceso
+  con Maps y Street View. La cima se interpreta a partir de las fuentes
+  insulares. La nueva postal se obtuvo del renderizado por software.
 - **Guinea**. Enlace en ambos sentidos con Las Puntas. La recepción
   encuadra el Rodadero. El cristal acerca al lagarto gigante. En el
   poblado, los caminos enlazan la casa del peine, el aljibe, la era,
@@ -664,9 +672,9 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
-- La portada deja recorrer 20 paisajes y visitar el que está a la vista.
+- La portada deja recorrer 21 paisajes y visitar el que está a la vista.
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
-  en las 20, el encuadre en siete tamaños y el descarte de respuestas
+  en los 20 originales, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
 - Al soltar un pellizco se conserva el zoom sin activar el lugar.
   Se simularon 192 gestos con dos o tres dedos y capturas canceladas
@@ -684,6 +692,6 @@
 
 ## Prioridades
 
-- Subir desde la plaza de Candelaria a Joapira y orientarse sobre El Golfo.
+- Jugar en el terrero Ramón Méndez y descubrir el saludo y la ayuda al terminar la agarrada.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.

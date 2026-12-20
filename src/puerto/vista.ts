@@ -80,7 +80,7 @@ import { TIRA, TIRADA } from '../sistemas/Rafagas';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { Repique, MAX_GOLPES, type Campana } from '../sistemas/Repique';
-import { OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -151,7 +151,9 @@ export async function abrirPuerto(
   const { plano, salidas } = barrio;
   /** Con playa o tercer barrio, la cámara, las sombras y el horizonte abarcan más. */
   const litoral = pueblo === 'frontera';
+  const joapira = pueblo === 'joapira';
   const guinea = pueblo === 'guinea';
+  const golfoAlto = guinea || joapira;
   const villa = pueblo === 'valverde', pinar = pueblo === 'el-pinar';
   const rambleta = pueblo === 'teide';
   const hilario = pueblo === 'timanfaya';
@@ -162,7 +164,7 @@ export async function abrirPuerto(
   const vegueta = plano.sitio === 'vegueta';
   const teror = pueblo === 'teror';
   const medianias = teror || vegueta || triana || villa || pinar || julan || plano.sitio === 'risco' || pueblo === 'betancuria';
-  let apertura = pueblo === 'dunas' ? 1.935 : vegueta ? 2.371 : triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
+  let apertura = joapira ? 2.378 : pueblo === 'dunas' ? 1.935 : vegueta ? 2.371 : triana ? 1.764 : rambleta ? 1.434 : hilario ? 1.736 : jameos ? 1.425 : sebo ? 1.21 : plano.sitio === 'risco' ? 2.834 : julan ? 1.386 : 1;
   const roque = plano.sitio === 'roque';
   const orchilla = pueblo === 'orchilla';
   const grande = !!plano.playa || plano.orillas.length > 2 || !!plano.suelos;
@@ -183,7 +185,7 @@ export async function abrirPuerto(
     : triana || vegueta ? async () => (await import('./triana/cielo')).cieloTriana()
     : pinar ? async () => (await import('./sitios/pinar-horizonte')).horizontePinar()
     : villa ? async () => (await import('./sitios/villa-horizonte')).horizonteVilla()
-    : litoral || guinea ? async () => (await import('./sitios/escarpe')).horizonteGolfo() : undefined;
+    : litoral || golfoAlto ? async () => (await import('./sitios/escarpe')).horizonteGolfo() : undefined;
   const [recursos, trazar, exposicion, iglesia, panaderia] = await Promise.all([
     cargarRecursos(pintar, !plano.sinMar),
     plano.sitio ? trazados[plano.sitio]() : undefined,
@@ -216,7 +218,7 @@ export async function abrirPuerto(
     <aside><small>${barrio.municipio} · ${ISLAS[barrio.isla].nombre}</small><h1>${barrio.nombre}</h1></aside>
     <div class="orientacion"><select class="destinos" aria-label="${textoLugares}"><option value="">${textoLugares}</option></select>
     ${litoral ? '<button data-accion="sendero"></button>' : ''}</div></header>
-    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="sol" aria-keyshortcuts="B" hidden></button><button data-accion="aguja" aria-keyshortcuts="J" hidden></button><button data-accion="cabina" aria-keyshortcuts="V" hidden></button><button data-accion="domingo" aria-keyshortcuts="J" hidden></button><button data-accion="obrador" aria-keyshortcuts="J" hidden></button><button data-accion="hornada" aria-keyshortcuts="T" hidden></button><button data-accion="ronda" aria-keyshortcuts="J" hidden></button><button data-accion="tranvia" aria-keyshortcuts="J" hidden></button><button data-accion="alisios" aria-keyshortcuts="J" hidden></button><button data-accion="cuervo" aria-keyshortcuts="V" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="cernicalo" aria-keyshortcuts="J" hidden></button><button data-accion="pausa-ave" aria-keyshortcuts="T" hidden></button><button data-accion="carmen" aria-keyshortcuts="J" hidden></button><button data-accion="sol-carmen" aria-keyshortcuts="T" hidden></button><button data-accion="barquilla" aria-keyshortcuts="J" hidden></button><button data-accion="jameito" aria-keyshortcuts="J" hidden></button><button data-accion="tizon" aria-keyshortcuts="V" hidden></button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="rafagas" aria-keyshortcuts="J" hidden></button><button data-accion="pardelas" aria-keyshortcuts="J" hidden>${PARDELAS.boton}</button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="repique" aria-keyshortcuts="J" hidden></button><button data-accion="deshacer" aria-keyshortcuts="T" hidden>${REPIQUE.quitar}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
+    <footer><article aria-live="polite"><small>${t.jornada}</small><h2>${barrio.personaje?.encargo ?? ''}</h2><p></p><button data-accion="recoger" hidden></button><button data-accion="vecina" hidden></button><button data-accion="buscador" aria-keyshortcuts="J" hidden></button><button data-accion="sol" aria-keyshortcuts="B" hidden></button><button data-accion="aguja" aria-keyshortcuts="J" hidden></button><button data-accion="cabina" aria-keyshortcuts="V" hidden></button><button data-accion="joapira" aria-keyshortcuts="J" hidden></button><button data-accion="domingo" aria-keyshortcuts="J" hidden></button><button data-accion="obrador" aria-keyshortcuts="J" hidden></button><button data-accion="hornada" aria-keyshortcuts="T" hidden></button><button data-accion="ronda" aria-keyshortcuts="J" hidden></button><button data-accion="tranvia" aria-keyshortcuts="J" hidden></button><button data-accion="alisios" aria-keyshortcuts="J" hidden></button><button data-accion="cuervo" aria-keyshortcuts="V" hidden></button><button data-accion="graja" aria-keyshortcuts="V" hidden>${GRAJA.ver}</button><button data-accion="cernicalo" aria-keyshortcuts="J" hidden></button><button data-accion="pausa-ave" aria-keyshortcuts="T" hidden></button><button data-accion="carmen" aria-keyshortcuts="J" hidden></button><button data-accion="sol-carmen" aria-keyshortcuts="T" hidden></button><button data-accion="barquilla" aria-keyshortcuts="J" hidden></button><button data-accion="jameito" aria-keyshortcuts="J" hidden></button><button data-accion="tizon" aria-keyshortcuts="V" hidden></button><button data-accion="centro" aria-keyshortcuts="J" hidden>${JULAN.entrar}</button><button data-accion="escalera" aria-keyshortcuts="T" hidden></button><button data-accion="anterior" aria-keyshortcuts="ArrowLeft" hidden>${JULAN.antes}</button><button data-accion="siguiente" aria-keyshortcuts="ArrowRight" hidden>${JULAN.despues}</button><button data-accion="julan" aria-keyshortcuts="T" hidden></button><button data-accion="espigon" aria-keyshortcuts="T" hidden></button><button data-accion="construir" aria-keyshortcuts="T" hidden></button><button data-accion="correo" aria-keyshortcuts="T" hidden></button><button data-accion="rafagas" aria-keyshortcuts="J" hidden></button><button data-accion="pardelas" aria-keyshortcuts="J" hidden>${PARDELAS.boton}</button><button data-accion="vapor" aria-keyshortcuts="V" hidden>${CAJA.abrir}</button><button data-accion="misi" aria-keyshortcuts="B" hidden></button><button data-accion="libro" aria-keyshortcuts="B" hidden></button><button data-accion="reparto" aria-keyshortcuts="J" hidden></button><button data-accion="hilera" aria-keyshortcuts="J" hidden></button><button data-accion="linterna" aria-keyshortcuts="F" hidden></button><button data-accion="grave" aria-keyshortcuts="1" hidden>${BETANCURIA.torre.grave}</button><button data-accion="aguda" aria-keyshortcuts="2" hidden>${BETANCURIA.torre.aguda}</button><button data-accion="repique" aria-keyshortcuts="J" hidden></button><button data-accion="deshacer" aria-keyshortcuts="T" hidden>${REPIQUE.quitar}</button><button data-accion="reloj" aria-keyshortcuts="H" hidden></button><button data-accion="tubo" aria-keyshortcuts="V" hidden></button><button data-accion="solana" aria-keyshortcuts="G" hidden></button><button data-accion="nadar" aria-keyshortcuts="N" hidden></button><button data-accion="colada" aria-keyshortcuts="L" hidden></button><button data-accion="bajamar" aria-keyshortcuts="B" hidden></button><button data-accion="accion"></button></article>
     <div class="camara"><button data-accion="ritmo" aria-pressed="false">${t.correr}</button><button aria-label="${t.izquierda}" data-accion="izq">↶</button><button aria-label="${t.derecha}" data-accion="der">↷</button>
     <button aria-label="${t.lejos}" data-accion="menos">−</button><button aria-label="${t.cerca}" data-accion="mas">+</button></div></footer>`;
   const cuaderno = datosPartida && crearCuaderno(datosPartida.partida, datosPartida.guardar, verTalla, verVapor, () => sugerirLugar('teide'), fotosDeSalmor, subirAlTranvia, cajaDeSaro);
@@ -237,7 +239,7 @@ export async function abrirPuerto(
   const cielo = new T.Color(), fondoInterior = new T.Color('#568787');
   const brumaValle = new T.Color('#978886');
   const brumaBosque = new T.Color(julan ? '#81949c' : '#a1c9b9');
-  const cenit = new T.Color(rambleta ? '#2e6aaa' : roque ? '#4279bf' : litoral || orchilla || guinea || medianias ? '#4f9fd8' : pintar ? '#4993bc' : '#3f98ca');
+  const cenit = new T.Color(rambleta ? '#2e6aaa' : roque ? '#4279bf' : litoral || orchilla || golfoAlto || medianias ? '#4f9fd8' : pintar ? '#4993bc' : '#3f98ca');
   escena.background = cielo;
   escena.fog = new T.Fog(cielo, plano.bruma?.[0] ?? (grande ? 44 : 26), plano.bruma?.[1] ?? (grande ? 150 : 68));
   const ambiente = new T.HemisphereLight(cumbre ? 0xe2edff : 0xffedd4, 0x8199ae, 1.5);
@@ -277,15 +279,15 @@ export async function abrirPuerto(
   const giroPintura = -0.82,
     haciaMar = plano.marAbierto ?? 0,
     // Medio arco de mar abierto, en radianes.
-    medioMar = sebo || (plano.sinMar && !guinea) ? 0 : SEMIARCO_MAR,
+    medioMar = sebo || (plano.sinMar && !golfoAlto) ? 0 : SEMIARCO_MAR,
     arcoTierra = Math.PI * 2 - medioMar * 2;
   const horizonte = new T.Mesh(
     new T.CylinderGeometry(50, 50, 44, 96, 1, true, haciaMar + medioMar - giroPintura, arcoTierra),
     paisaje,
   );
   if (!pintar) recursos.horizonte.repeat.x = (4 * arcoTierra) / (Math.PI * 2);
-  horizonte.scale.setScalar(sebo ? 1.95 : guinea ? 2.45 : medianias ? 2.17 : grande ? 1.6 : 1);
-  horizonte.position.y = sebo ? 17.55 : guinea ? 31.317 : medianias ? 23.9 : (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
+  horizonte.scale.setScalar(sebo ? 1.95 : golfoAlto ? 2.45 : medianias ? 2.17 : grande ? 1.6 : 1);
+  horizonte.position.y = sebo ? 17.55 : joapira ? 27.1 : guinea ? 31.317 : medianias ? 23.9 : (grande ? 24 : 15) - (plano.cuesta?.desnivel ?? plano.horizonte ?? 0);
   horizonte.rotation.y = giroPintura;
   if (medianias) {
     // Desde el pretil se mira hacia abajo. Extender el último color bajo
@@ -311,7 +313,7 @@ export async function abrirPuerto(
     horizonte.position.y = -7.529;
     horizonte.scale.set(2.739, 4.128, 2.739);
   }
-  const fondo = rambleta || hilario || sebo || jameos || litoral || orchilla || guinea || medianias || roque ? new T.Group() : exterior;
+  const fondo = rambleta || hilario || sebo || jameos || litoral || orchilla || golfoAlto || medianias || roque ? new T.Group() : exterior;
   if (fondo !== exterior) exterior.add(fondo);
   fondo.add(horizonte);
   const oceano = new T.MeshBasicMaterial({ map: horizonteOceano(), side: T.BackSide, fog: false, transparent: true, depthWrite: false });
@@ -355,6 +357,7 @@ export async function abrirPuerto(
   const luces = (plano.sinFaroles ? [] : [-8.5, -3, pueblo === 'mogan' ? 2.03 : 3, 8.5]).map((x) => {
     const luz = new T.PointLight(0xffab52, 0, 6, 1.7);
     if (sebo) luz.position.set(x === 8.5 ? 13.42 : x, 2.111, x === 8.5 ? 7.964 : -.386);
+    else if (joapira) luz.position.set(x < 0 ? 12.919 : 0.289, 2.08, x === -3 || x === 3 ? 7.03 : -5.23);
     else luz.position.set(x, 1.96, 3.35);
     escena.add(luz);
     return luz;
@@ -555,8 +558,8 @@ export async function abrirPuerto(
     opts = { signal: abort.signal };
   const teclas = new Set<string>();
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let angulo = teror ? -.063 : vegueta ? -1.533 : triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
-    distancia = teror ? 18.86 : vegueta ? 17.358 : triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
+  let angulo = joapira ? .803 : teror ? -.063 : vegueta ? -1.533 : triana ? -.091 : rambleta ? .548 : hilario ? .718 : jameos ? .214 : sebo ? .367 : orchilla ? ORCHILLA.angulo : litoral ? 0.21 : pueblo === 'el-tamaduste' ? -0.714 : guinea ? 0.213 : villa ? -0.824 : pinar ? -0.329 : julan ? -2.02 : gato ? -0.254 : -0.36,
+    distancia = joapira ? 18.862 : teror ? 18.86 : vegueta ? 17.358 : triana ? 18.313 : rambleta ? 19.429 : hilario ? 17.174 : jameos ? 16.25 : sebo ? 18.215 : orchilla ? ORCHILLA.distancia : pueblo === 'garajonay' ? 19.5 : litoral ? 21 : guinea ? 18.614 : villa ? 21.458 : pinar ? 20.16 : julan ? 19.616 : roque ? 21.3 : gato ? 19.45 : DISTANCIA_INICIAL,
     luz = escaparate && escaparate.noche ? 1 : 0,
     destinoLuz = luz,
     animacion = 0,
@@ -973,6 +976,21 @@ export async function abrirPuerto(
       else c.pausa = !c.pausa;
       refrescar();
     }
+  }
+  const verSubida = root.querySelector<HTMLButtonElement>('[data-accion="joapira"]')!;
+  function destinoJoapira() {
+    if (detalle?.motivo === 'golfo' || pos.z < -34.13) return { hito: JOAPIRA.manantial, texto: PASEO_JOAPIRA.volver };
+    if (detalle?.motivo === 'esquinas' || pos.z < -25.9) return { hito: JOAPIRA.golfo, texto: PASEO_JOAPIRA.mirar };
+    if (detalle?.motivo === 'falda' || pos.x < -23.6) return { hito: JOAPIRA.esquinas, texto: PASEO_JOAPIRA.bronce };
+    return { hito: JOAPIRA.falda, texto: PASEO_JOAPIRA.subir };
+  }
+  function subirJoapira() {
+    if (!joapira || verSubida.hidden || trabajo?.open) return;
+    const { hito } = destinoJoapira();
+    if (dialogo.length) cerrarDialogo();
+    teclas.clear();
+    visitar(lugares.findIndex(l => l.nombre === hito.nombre));
+    accion.focus({ preventScroll: true });
   }
   const irObrador = root.querySelector<HTMLButtonElement>('[data-accion="obrador"]')!;
   const verPan = root.querySelector<HTMLButtonElement>('[data-accion="hornada"]')!;
@@ -2407,6 +2425,8 @@ export async function abrirPuerto(
     if (!solana.hidden) solana.textContent = conLagarto() ? SOLANA.practicar
       : datosPartida?.partida.solana ? SOLANA.continuar : SOLANA.jugar;
     const pan = tahona();
+    verSubida.hidden = !joapira || (!!dialogo.length && (detalle?.tema !== 'joapira' || dialogo.length > 1));
+    if (!verSubida.hidden) verSubida.textContent = destinoJoapira().texto;
     irObrador.hidden = !pan || (!!dialogo.length && obrador < 0);
     if (pan) irObrador.textContent = OBRADOR.pasos[siguientePan];
     verPan.hidden = !teror || !dialogo.length || (detalle?.motivo !== 'horno' && obrador !== 1 && obrador !== 2);
@@ -2643,6 +2663,7 @@ export async function abrirPuerto(
             ? objetivo()
             : julan ? listoJulan ? TIZON.entrega : dibujando ? TIZON.encargo : JULAN.bienvenida
             : sebo ? SEBO.bienvenida
+            : joapira ? PASEO_JOAPIRA.bienvenida
             : guinea ? GUINEA.bienvenida
             : pueblo === 'el-tamaduste' ? TAMADUSTE.bienvenida
               : litoral ? zona === GOLFO.salmor.nombre ? GOLFO.cruceSalmor
@@ -2857,6 +2878,9 @@ export async function abrirPuerto(
           break;
         case 'cabina':
           seguirCabina();
+          break;
+        case 'joapira':
+          subirJoapira();
           break;
         case 'obrador':
           irAlPan();
@@ -3175,7 +3199,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || roque || plano.sitio === 'restinga' || plano.sitio === 'guinea' || plano.sitio === 'tamaduste' || sebo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura, teror) : undefined);
+      litoral || orchilla || roque || plano.sitio === 'restinga' || golfoAlto || plano.sitio === 'tamaduste' || sebo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura, teror || joapira) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(pardelas?.g.visible && !verPardelas.hidden ? [pardelas.g] : []),
         ...(chispa?.grupo.visible && datosPartida?.partida.chispa === undefined ? [chispa.grupo] : []),
@@ -3183,7 +3207,7 @@ export async function abrirPuerto(
         ...senales.filter(s => s.visible && s.material.opacity > 0.35), ...(pastor.visible && !enFaena ? [pastor] : [])],
       true,
     ).find(hit => (hit.object !== retalRosa || hit.object.visible)
-      && ((!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object)) || !paredRecortada(camara, pos, hit.point, apertura, teror)));
+      && ((!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object)) || !paredRecortada(camara, pos, hit.point, apertura, teror || joapira)));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
@@ -3312,6 +3336,11 @@ export async function abrirPuerto(
       if (!e.repeat && e.code === 'KeyJ' && !verAguja.hidden) {
         e.preventDefault();
         girarAguja();
+        return;
+      }
+      if (!e.repeat && e.code === 'KeyJ' && !verSubida.hidden) {
+        e.preventDefault();
+        subirJoapira();
         return;
       }
       if (!e.repeat && e.code === 'KeyJ' && !irObrador.hidden) {
@@ -3674,7 +3703,7 @@ export async function abrirPuerto(
       jugador.rotation.y = reducir ? frente : girar(jugador.rotation.y, frente, dt);
     }
     if (!casaActual) situarViajero();
-    if (antes !== cercano()) refrescar();
+    if (antes !== cercano() || (joapira && !dialogo.length && verSubida.textContent !== destinoJoapira().texto)) refrescar();
     // Desplazamiento efectivo tras la colisión: solo cuenta lo que realmente se avanzó.
     const desplazado = antesCasa === casaActual ? Math.hypot(pos.x - x0, pos.z - z0) : 0;
     if (desplazado > 0) ultimoPaso = tiempo;
@@ -3779,7 +3808,7 @@ export async function abrirPuerto(
     if (pueblo === 'garajonay' || julan) (escena.fog as T.Fog).color.lerp(brumaBosque, (1 - luz) * (julan ? .93 : .79));
     // El reflejo bajo la cámara ve por encima del cilindro. Prolongar el azul
     // del cielo a esa altura sin cambiar el tono cálido de la bruma lejana.
-    if (!casaActual && (roque || rambleta || hilario || ((!plano.sinMar || guinea || medianias) && !cumbre))) cielo.copy(cenit).multiply(paisaje.color);
+    if (!casaActual && (roque || rambleta || hilario || ((!plano.sinMar || golfoAlto || medianias) && !cumbre))) cielo.copy(cenit).multiply(paisaje.color);
     aguaMaterial.uniforms.tiempo.value = reducir ? 0 : tiempo;
     aguaMaterial.uniforms.oscuridad.value = luz;
     if (detalle || enVitrina || talla >= 0 || obrador >= 0) {
@@ -3821,7 +3850,7 @@ export async function abrirPuerto(
       pendiente = seguirPaseo(camara, centro, pos, plano, angulo, distancia, alto, dt, pendiente);
     }
     if (roque || hilario || rambleta) fondo.position.copy(camara.position);
-    if (guinea || medianias || sebo || jameos) {
+    if (golfoAlto || medianias || sebo || jameos) {
       // El cielo se proyecta detrás del risco incluso al levantar la mirada.
       fondo.position.set(camara.position.x, 0, camara.position.z);
     }
@@ -3833,6 +3862,7 @@ export async function abrirPuerto(
       const calle = T.MathUtils.smoothstep(pos.x, 9.17, 15.4) * (1 - T.MathUtils.smoothstep(pos.x, 41.84, 46.7));
       apertura = 2.453 + (2.963 + 9.971 * calle) * T.MathUtils.smoothstep(pendiente ?? 0, .477, 1.036);
     }
+    if (joapira) apertura = 2.378 + 4.469 * T.MathUtils.smoothstep(pendiente ?? 0, .508, 1.178);
     if (vegueta) apertura = 2.371 + 2.942 * T.MathUtils.smoothstep(pendiente ?? 0, .633, 1.454);
     if (rambleta) apertura = 1.434 + 1.35 * T.MathUtils.smoothstep(-pos.z, 1, 3.2);
     despejar(escaparate || casaActual || lance || detalle ? undefined : pos, apertura);

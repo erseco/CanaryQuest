@@ -369,6 +369,10 @@ export const MASPALOMAS = {
   },
 };
 export const VISITAS = {
+  joapira: {
+    nombre: 'Candelaria y Joapira', zona: 'La Frontera · El Hierro',
+    descripcion: 'Rodea la iglesia y trepa por la montaña roja hasta el campanario. ¿A dónde llega su voz?',
+  },
   teide: {
     nombre: 'El Teide · La Rambleta', zona: 'La Orotava · Tenerife',
     descripcion: 'Sigue las cabinas del teleférico, mira el pilón del Teide y asómate a Pico Viejo desde lo alto.',
@@ -3449,4 +3453,49 @@ export const DOMINGO = {
   final: '¡Los nueve encargos! Saro te regala la caja. Abre la feria nocturna desde tu mochila.',
   practica: 'Las tres mesas están listas. La feria sigue en tu mochila.',
   noche: 'Naranja, pan y miel. ¡Ya puede empezar la fiesta en la Alameda!',
+};
+
+export const PASEO_JOAPIRA = {
+  bienvenida: 'Sigue a los vencejos por detrás de la iglesia. El camino de la torre sale entre dos muros de piedra.',
+  subir: 'A la escalera',
+  bronce: 'Subir al campanario',
+  mirar: 'Ver el valle',
+  volver: 'Bajar a la fuente',
+};
+export const JOAPIRA = {
+  portada: {
+    nombre: 'Iglesia de Candelaria',
+    texto: 'Tres curvas de piedra negra recortan el cielo. Cada una corona una nave. Los dos ojos redondos dejan pasar luz al coro.',
+    reverso: '1818. Aquí ya había una ermita mucho antes. Mira qué bien encajan los sillares oscuros alrededor de la puerta.',
+  },
+  manantial: {
+    nombre: 'La fuente de la plaza',
+    texto: 'Desde el muro de la plaza ves los riscos y el mar. Detrás de las palmeras asoma una torre blanca. ¿Cómo ha ido a parar tan arriba?',
+    reverso: 'El agua rebosa de una taza a otra. Las gotas caen al pilón y rompen en pedazos el reflejo del cielo.',
+  },
+  costado: {
+    nombre: 'Puerta del drago',
+    texto: 'La puerta que da a la plaza tiene medio círculo de piedra. La de la fachada principal lleva un arco más chato.',
+    reverso: 'Tras el drago asoma la esquina del templo. Entre la cal se ven los bloques que se traban en el ángulo de los dos muros.',
+  },
+  arena: {
+    nombre: 'Terrero Ramón Méndez',
+    texto: 'Aquí se lucha al aire libre. Busca el círculo al pie de las gradas. El público ve la montaña por encima de los luchadores.',
+    reverso: 'En la lucha canaria, cuando termina la agarrada, quien sigue en pie ayuda al compañero a levantarse.',
+  },
+  falda: {
+    nombre: 'Escalera de picón',
+    texto: 'Detrás de la iglesia la tierra se vuelve roja. Entre dos muros de piedra sube la escalera de Joapira.',
+    reverso: 'Desde el recodo se ven las tres cubiertas del templo. A esta altura el campanario aún queda por encima de tu cabeza.',
+  },
+  esquinas: {
+    nombre: 'Campanario de Joapira',
+    texto: 'Para levantar esta torre, los vecinos aportaron trabajo y animales de carga. También llegó una colecta desde Cuba.',
+    reverso: 'Mira cómo cambia la planta al subir. Primero una cruz, luego un cuadrado y, donde cuelga la campana, ocho lados.',
+  },
+  golfo: {
+    nombre: 'La voz de El Golfo',
+    texto: 'Vuelve la vista hacia la plaza. Allá abajo la iglesia parece pequeña. ¿Por qué habrán separado las campanas del templo?',
+    reverso: 'Desde lo alto de Joapira el repique llega más lejos por el valle. Fíjate en las fincas que bajan en escalones hasta la costa.',
+  },
 };

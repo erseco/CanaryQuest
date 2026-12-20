@@ -2020,3 +2020,26 @@ En el plato del mostrador hay [truchas de batata](https://www3.gobiernodecanaria
 El parentesco con Toño, la casa y el relato son inventados. La hornada
 se condensa en unos segundos. Decorado, personaje y animación de creación
 propia, con la licencia del proyecto.
+
+## Candelaria y Joapira
+
+La posición relativa de la [iglesia](https://mapcarta.com/es/W308728682),
+el [campanario](https://mapcarta.com/es/W150678315) y el
+[terrero](https://mapcarta.com/es/W135425351) se consultó en Mapcarta,
+[© colaboradores de OpenStreetMap (ODbL)](https://www.openstreetmap.org/copyright).
+Como referencia visual se usaron [Google Maps](https://www.google.com/maps/@27.7555,-18.0015,190m/data=!3m1!1e3)
+y Street View de junio de 2025 desde [El Congreso](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.75550,-18.00133&heading=248&pitch=7),
+[la HI-1](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.75512,-18.00145&heading=328&pitch=7)
+y [El Hoyo](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.75512,-18.00188&heading=350&pitch=7).
+Las imágenes consultadas no se incorporan al juego. La orientación sigue
+el eje de la iglesia. Las distancias, las gradas, los peldaños y las
+fincas del valle se han adaptado a la escala del paseo.
+
+Turismo de La Frontera describe las [tres naves de Candelaria](https://lafronteraturismo.com/iglesia-de-candelaria)
+y la [construcción del campanario](https://lafronteraturismo.com/campanario-de-jopira).
+Turismo insular documenta la [escalera de piedra](https://elhierro.travel/museos-y-visitas-de-interes/el-hierro/campanario-de-joapira/).
+Para la grada en media luna y los círculos de cal, véanse la
+[ficha del Ramón Méndez](https://www.meridianosau.es/ruta-de-la-serie-temporadas/terrero-de-lucha-ramon-mendez-la-frontera-t1-t2/)
+y las [reglas de la Federación de Lucha Canaria](https://fedluchacanaria.com/archivos/reglasDeporteLuchaCanaria.pdf#page=2).
+El vuelo, la maqueta, su postal y el repique sintetizado son de creación
+propia y se distribuyen con la licencia del proyecto. El ritmo es inventado.

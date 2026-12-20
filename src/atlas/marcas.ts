@@ -81,6 +81,14 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     for (const x of [-7, -2, 3, 8]) caja(x, -5, 2, 6);
     caja(-9, 0, 19, 3, miel);
     ola();
+  } else if (id === 'joapira') {
+    // Tres cuerpos blancos sobre la montaña de picón.
+    g.fillStyle(0xc36842).fillTriangle(-11, 8, 0, 0, 11, 8);
+    caja(-6, 0, 12, 4, papel);
+    caja(-4, -4, 8, 4, papel);
+    caja(-2, -8, 4, 4, papel);
+    caja(-1, -7, 2, 3, tinta);
+    g.fillStyle(miel).fillTriangle(-4, -8, 0, -11, 4, -8);
   } else if (id === 'guinea') {
     // Lagarto sobre el muro, con los ocelos en el costado.
     trazo(-7, 0, -10, -5, agua);

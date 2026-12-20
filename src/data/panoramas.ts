@@ -17,6 +17,7 @@ export const PANORAMAS: readonly Panorama[] = [
   { pueblo: 'mogan', foco: [-2.25, 3.325, 0.6], giro: -0.519, picado: 0.309, distancia: 28.45 },
   { pueblo: 'frontera', foco: [79.637, 2.46, 6.86], giro: 0.729, picado: 0.332, distancia: 24.753 },
   { pueblo: 'frontera', escala: 'la-maceta', foco: [-80.97, 0.4, 0.87], giro: -0.438, picado: 0.931, distancia: 30.7 },
+  { pueblo: 'joapira', foco: [-4.228, 6.316, 1.165], giro: .912, picado: .213, distancia: 34.25, arco: .133 },
   { pueblo: 'guinea', foco: [-20.823, 2.71, -2.145], giro: 0.435, picado: 0.344, distancia: 22.16 },
   { pueblo: 'valverde', foco: [1.01, 5.38, -2.633], giro: -0.927, picado: 0.342, distancia: 24.7, arco: 0.19 },
   { pueblo: 'el-tamaduste', foco: [0.049, 1.13, 6.594], giro: -0.689, picado: 0.317, distancia: 19.24 },

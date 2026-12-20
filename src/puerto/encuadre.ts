@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { mirarJoapira, seguirJoapira } from './joapira/camara';
 import { mirarTeror, seguirTeror } from './teror/camara';
 import { mirarVegueta, seguirVegueta } from './vegueta/camara';
 import { mirarTriana, seguirTriana } from './triana/camara';
@@ -24,7 +25,7 @@ export function seguirPaseo(
   // Solo el seguimiento urbano cambia la lente a cada paso. Recuperar el
   // zoom recibido si se reutiliza esa cámara para otro paseo.
   const anterior = lenteDeEntrada.get(camara);
-  if (plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
+  if (plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
     if (anterior === undefined) lenteDeEntrada.set(camara, camara.zoom);
   } else if (anterior !== undefined) {
     lenteDeEntrada.delete(camara);
@@ -228,6 +229,7 @@ export function seguirPaseo(
     const norte = T.MathUtils.smoothstep(-centro.z - frente * alcance, 5, 10.74);
     inclinacion = base + Math.max(.379 * oeste, .208 * norte) * cerca;
   }
+  if (plano.sitio === 'joapira') return seguirJoapira(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'teror') return seguirTeror(camara, centro, alcance, frente, lado);
   if (plano.sitio === 'vegueta') return seguirVegueta(camara, centro, alcance, frente, lado);
   if (plano.sitio === 'triana') return seguirTriana(camara, centro, alcance, frente, lado);
@@ -321,6 +323,7 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'joapira') return mirarJoapira(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'teror') return mirarTeror(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'vegueta') return mirarVegueta(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'triana') return mirarTriana(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
