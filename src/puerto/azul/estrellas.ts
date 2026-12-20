@@ -95,6 +95,7 @@ export function mirador(o: Obras, l: Colada) {
   estrella.rotation.x = -lat;
   estrella.material.side = T.DoubleSide;
   estrella.scale.setScalar(1.184);
+  estrella.name = 'polar-del-mirador';
   estrella.renderOrder = 3;
   escena.add(estrella);
   // Quitamiedos bajo de piedra. El acceso a pie se abre por el oeste.

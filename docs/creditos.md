@@ -2090,9 +2090,21 @@ sintetizados son originales y se publican con la licencia del proyecto.
 El nombre de Los Mimbres y la posición de las dos pozas proceden de
 [La Frontera](https://lafronteraturismo.com/el-charco-azul). La referencia para el arco, las tarimas y las
 escaleras es la [guía insular](https://elhierro.travel/piscinas-naturales/el-hierro/charco-azul/). El [mirador astronómico](https://lafronteraturismo.com/la-frontera-starlight/miradores-starlight/mirador-astronomico-charco-azul)
-cuenta con una lama dirigida hacia la Polar. La posición que se ve en
-el juego es aproximada. El resto del cielo es decorativo. Para la
+cuenta con una lama dirigida hacia la Polar. En el paseo la posición de la Polar
+es aproximada y las otras estrellas son decorativas. Para la
 orientación se consultó la [guía de la NASA](https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/).
+En la carta giratoria se proyectan 19 estrellas con coordenadas J2000
+y magnitudes visuales aproximadas del [catálogo de la UAI](https://iauarchive.eso.org/public/themes/naming_stars/)
+y de TheSkyLive para [ε](https://theskylive.com/sky/stars/epsilon-ursae-minoris-star),
+[ζ](https://theskylive.com/sky/stars/zeta-ursae-minoris-star) y [η de la Osa Menor](https://theskylive.com/sky/stars/eta-ursae-minoris-star)
+y [γ de Casiopea](https://theskylive.com/sky/stars/gamma-cassiopeiae-star).
+La regla sigue la [pista de las dos guías](https://earthsky.org/brightest-stars/polaris-the-present-day-north-star/).
+El giro sigue el [día sidéreo](https://aa.usno.navy.mil/data/siderealtime).
+La hora inicial se escogió para el juego. La carta omite la precesión
+y la refracción. Las motas del fondo, la costa, la embarcación, los
+instrumentos y los efectos de sonido son creaciones originales bajo la
+licencia del proyecto.
+
 La explicación de los prismas sigue al [IGME en El Hierro](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7021).
 El [cesto de mano de Andrés Chávez Cabrera](https://cesteriacanariavadm.blogspot.com/2024/06/de-mimbre-y-cana-una-colaboracion-de-d_01025985382.html)
 sirvió de referencia para el fondo cuadrado, la pared a dos con haces

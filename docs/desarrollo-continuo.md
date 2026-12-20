@@ -158,8 +158,13 @@
 - **Charco Azul**. En el paseo alto de La Maceta, usa el cartel
   del extremo oeste. J lleva hasta la cueva y vuelve al mirador. T
   avanza por las siete paradas. E en el panel de las estrellas muestra
-  la Polar y al cerrar se recupera la hora del paseo. Las dos pozas se
-  pueden tocar. Las tres aves se detienen con movimiento reducido.
+  la Polar. Toca la estrella dorada o pulsa B. Gira el Carro, lleva
+  la aguja a Dubhe, extiende cinco tramos, compara las estelas y marca
+  el norte sobre el mar. H coloca la pieza y E confirma cada paso.
+  La carta terminada gira desde el inventario. R permite volver a jugar.
+  En simulación se probó la salida tras dos y cuatro pasos, la carta
+  en La Maceta y 14 partidas con puntero. Al cerrar el mirador vuelve
+  la hora del paseo. Las dos pozas se pueden tocar. Las tres aves se detienen con movimiento reducido.
   Se probaron en simulación los 72 recorridos, 18 interrupciones,
   los toques en nueve tamaños y la vuelta a La Maceta tras recargar.
   Se dibujó la colada a mano. OSM, Catastro e IGN no respondieron al
@@ -738,6 +743,5 @@
 
 ## Prioridades
 
-- Buscar la Polar sin el poste desde el mirador del Charco Azul.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

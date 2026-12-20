@@ -903,3 +903,34 @@
   }
   .puerto.de-paseo .camara [data-accion="ritmo"] { grid-column: 1 / -1; justify-self: end; }
 }
+
+/* En el mirador se ven a la vez la carta, las dos salidas y el cierre. */
+.puerto.observando footer article:has(button[data-accion="norte"]:not([hidden])) {
+  box-sizing: border-box;
+  width: min(394px, 100%);
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 8px;
+}
+.puerto.observando footer article:has(button[data-accion="norte"]:not([hidden])) :is(h2, p) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.puerto.observando footer article:has(button[data-accion="norte"]:not([hidden])) button {
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 6px;
+  line-height: 1.15;
+}
+@media (max-height: 500px) and (min-width: 510px) {
+  .puerto.observando footer article:has(button[data-accion="norte"]:not([hidden])) {
+    width: min(538px, 100vw - 200px);
+    grid-template-columns: 1.19fr 1fr 1fr .8fr;
+  }
+  .puerto.observando footer article:has(button[data-accion="norte"]:not([hidden])) button {
+    overflow-wrap: anywhere;
+    padding-inline: 3px;
+  }
+}

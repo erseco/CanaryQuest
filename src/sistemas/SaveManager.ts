@@ -1,3 +1,4 @@
+import { CARTA_POLAR, recuperarRumbo } from './RumboNorte';
 import { CESTO, recuperarTejido } from './Cesteria';
 import { JARRILLO, recuperarSurco, type Surco } from './Surcos';
 import { BANDERIN, marcaDeBrega } from './Apoyos';
@@ -91,6 +92,8 @@ export interface Partida {
   brega?: number;
   /** Macetas ocupadas y última posición en la maqueta del aljibe. */
   aguada?: Surco;
+  /** Observaciones terminadas en el mirador de Charco Azul. */
+  norte?: number;
   /** Último cruce sujeto en el cesto de Nisa. */
   cesteria?: number;
   /** Llevar el cesto en la mano es opcional, incluso después de ganarlo. */
@@ -188,6 +191,11 @@ export const SaveManager = {
         const h = !dato.inventario.includes(SOL) && recuperarSol(dato.disco);
         if (h) dato.disco = h;
         else delete dato.disco;
+      }
+      if (dato.norte !== undefined) {
+        const paso = !dato.inventario.includes(CARTA_POLAR) && recuperarRumbo(dato.norte);
+        if (paso) dato.norte = paso;
+        else delete dato.norte;
       }
       if (dato.cesteria !== undefined) {
         const tejido = !dato.inventario.includes(CESTO) && recuperarTejido(dato.cesteria);

@@ -1,0 +1,111 @@
+dialog.diorama.polar {
+  background: linear-gradient(#0b173ac9, transparent 19%, transparent 73%, #081125da);
+}
+.polar .campo {
+  cursor: grab;
+}
+.polar .campo:active {
+  cursor: grabbing;
+}
+.polar header small {
+  font-variant-numeric: tabular-nums;
+  color: #ffdc91;
+}
+.polar header h2 {
+  text-wrap: balance;
+}
+.polar p {
+  background: #0d2148f5;
+  border-color: #ffc575;
+}
+.polar.ganada p {
+  background: #113849f5;
+}
+.polar .mandos .principal {
+  min-width: 7.6rem;
+}
+.polar .mandos :is(.atras, .adelante) {
+  padding: 0 12px;
+  font:
+    700 20px/1 system-ui,
+    sans-serif;
+  touch-action: none;
+}
+.polar .mandos {
+  flex-wrap: nowrap;
+}
+.polar .mandos button {
+  min-width: 44px;
+}
+.polar .mandos button:first-child {
+  margin-right: 0.17em;
+}
+.polar .mandos button[aria-disabled='true'] {
+  opacity: 0.78;
+}
+@media (max-width: 460px) {
+  .polar .mandos {
+    gap: 4px;
+  }
+  .polar .mandos button:not(.volver) {
+    padding-inline: 6px;
+  }
+  .polar .mandos .principal {
+    min-width: 5.25rem;
+  }
+  .polar header h2 {
+    font-size: 16px;
+  }
+  .polar header small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 335px) {
+  .polar .mandos button:not(.volver) {
+    padding-inline: 3px;
+  }
+  .polar .mandos {
+    gap: 3px;
+  }
+  .polar .mandos .principal {
+    min-width: 4.7rem;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.polar[open] {
+    grid-template-columns: minmax(0, 1fr) clamp(210px, 28vw, 250px);
+    background: linear-gradient(to right, transparent 48%, #10173c28 63%, #0b1337fa);
+  }
+  .polar .mandos {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 44px);
+    gap: 4px;
+  }
+  .polar .mandos button:not(.volver) {
+    padding-inline: 3px;
+  }
+  .polar .mandos .principal {
+    grid-column: 1 / -1;
+  }
+  .polar header h2 {
+    font-size: 16px;
+  }
+  .polar header small {
+    font-size: 12px;
+  }
+  .polar p {
+    line-height: 1.21;
+    min-height: 5.4em;
+  }
+}
+@media (max-height: 338px) and (min-aspect-ratio: 7/5) {
+  .polar header {
+    gap: 3px;
+  }
+  .polar .mandos button {
+    min-height: 44px;
+  }
+  .polar p {
+    font-size: 12px;
+    margin-block: 3px;
+  }
+}
