@@ -3432,7 +3432,7 @@ export async function abrirPuerto(
       };
     }
     const punto = tocarPaseo(ray.ray.origin, ray.ray.direction, pueblo, camara.far,
-      litoral || orchilla || roque || plano.sitio === 'restinga' || golfoAlto || plano.sitio === 'tamaduste' || chinijo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura, teror || joapira || barba || azul) : undefined);
+      litoral || orchilla || roque || plano.sitio === 'restinga' || golfoAlto || plano.sitio === 'tamaduste' || chinijo || jameos || hilario || rambleta || medianias ? (x, y, z) => paredRecortada(camara, pos, new T.Vector3(x, y, z), apertura, teror || joapira || barba || azul || vega) : undefined);
     const elegido = ray.intersectObjects(
       [...fachadas, ...relieves, ...(pardelas?.g.visible && !verPardelas.hidden ? [pardelas.g] : []),
         ...(chispa?.grupo.visible && datosPartida?.partida.chispa === undefined ? [chispa.grupo] : []),
@@ -3441,7 +3441,7 @@ export async function abrirPuerto(
       true,
     ).find(hit => (hit.object !== retalRosa || hit.object.visible)
       && (hit.object.userData.sinRecorte || (!fachadas.includes(hit.object as T.Mesh) && !aRincon.has(hit.object))
-        || !paredRecortada(camara, pos, hit.point, apertura, teror || joapira || barba || azul)));
+        || !paredRecortada(camara, pos, hit.point, apertura, teror || joapira || barba || azul || vega)));
     // Tocar al viajero no activa la puerta que hay justo a su espalda.
     const propio = ray.intersectObject(jugador, true).find(hit => hit.object.visible);
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
@@ -4153,6 +4153,8 @@ export async function abrirPuerto(
       const calle = T.MathUtils.smoothstep(pos.x, 9.17, 15.4) * (1 - T.MathUtils.smoothstep(pos.x, 41.84, 46.7));
       apertura = 2.453 + (2.963 + 9.971 * calle) * T.MathUtils.smoothstep(pendiente ?? 0, .477, 1.036);
     }
+    if (vega) apertura = 1 + T.MathUtils.smoothstep(-pos.z, 39.5, 47)
+      * (1.397 + 3.765 * T.MathUtils.smoothstep(pendiente ?? 0, .577, 1.128));
     if (barba) apertura = 2.44 + 3.232 * T.MathUtils.smoothstep(pendiente ?? 0, .51, 1.108);
     if (azul) apertura = 2.45 + 4.15 * T.MathUtils.smoothstep(pendiente ?? 0, .51, 1.128);
     if (joapira) apertura = 2.378 + 4.469 * T.MathUtils.smoothstep(pendiente ?? 0, .508, 1.178);

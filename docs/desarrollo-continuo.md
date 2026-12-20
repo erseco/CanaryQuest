@@ -144,7 +144,11 @@
   T desde la plaza sube por la gavia, el puente de las cañas y el olivo
   hasta San Diego y las ruinas. E muestra la entrada y salida del agua,
   el arco bajo el tablero, el envés de la hoja y las portadas. El recorrido
-  vuelve a la plaza. Se simularon 484 rutas y 45 toques en nueve tamaños.
+  cambia de altura al entrar en San Buenaventura. Se puede pasar por
+  la puerta de poniente o la del patio. T cruza de la concha del norte
+  a las columnas estriadas del sur y vuelve por la ventana y la vasija.
+  La última parada es la plaza. Se simularon 676 rutas y 99 toques en
+  nueve tamaños, con las dos caras de la ventana y ambos retablos.
   Se acortaron las distancias. El importador siguió sin acceso a las capas
   de cartografía. La orientación se tomó de las coordenadas municipales.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
@@ -749,5 +753,5 @@
 
 ## Prioridades
 
-- Revisar la nave y los arcos de San Buenaventura y el interior del observatorio.
+- Dar sonido a la vasija del coro y revisar el interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

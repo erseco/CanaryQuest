@@ -1475,6 +1475,14 @@ descrito en la [guía de La Cilla del Cabildo](https://www.cabildofuer.es/docume
 El giro del cauce, la bóveda del puente, los jardines, la parcela y las
 distancias son interpretaciones. Modelos y animaciones originales (GPL-3.0).
 
+Los arcos, la distribución de los brazos y los retablos del convento de
+San Buenaventura siguen la [descripción de Betancuria](https://www.aytobetancuria.org/turismo/patrimonio-historico-artistico/iglesias-y-ermitas/).
+La ventana conopial y la vasija se documentan en la [ficha 2a del catálogo de protección](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/Beta/PEPCH/TNP/pepch_bet_ctpt01.pdf#page=3).
+El patio ajardinado con algarrobos se inspira en la [memoria del Plan Especial](https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/Beta/PEPCH/TIP/pepch_bet_mo01.pdf#page=24).
+Alturas, proporciones, posición de los huecos y restos de cimientos se
+han adaptado al paseo. La geometría y los relieves se modelaron para el
+juego y se distribuyen bajo la licencia del proyecto.
+
 El herrerillo, su animación y su llamada sintetizada son originales
 (GPL-3.0). La llamada es una frase musical inventada. Para la presencia
 del ave en los valles se consultó la [guía del macizo de Betancuria, p. 57](https://www.cabildofuer.es/documentos/Patrimonio_cultural/libros/guia_campo_macizo_betancuria.pdf#page=57).

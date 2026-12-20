@@ -238,6 +238,7 @@ export function seguirPaseo(
   if (plano.sitio === 'teror') return seguirTeror(camara, centro, alcance, frente, lado);
   if (plano.sitio === 'vegueta') return seguirVegueta(camara, centro, alcance, frente, lado);
   if (plano.sitio === 'triana') return seguirTriana(camara, centro, alcance, frente, lado);
+  let nave = 0;
   if (plano.sitio === 'betancuria') {
     // Salvar la torre a corta distancia y los tejados al cruzar el
     // barranco. A gran distancia, el valle se cierra a ambos lados.
@@ -249,6 +250,12 @@ export function seguirPaseo(
     const monte = T.MathUtils.smoothstep(Math.max(-17 - x, x - 36) / alcance, 0.44, 0.97);
     inclinacion = Math.max(base, 0.463 + 0.325 * cerca, 0.46 + 0.428 * monte,
       0.46 + 1.147 * haciaTorre * cerca * cerca);
+    // En San Buenaventura se ve la distribución del crucero desde
+    // dentro, manteniendo la portada de frente al llegar por el patio.
+    const brazo = T.MathUtils.smoothstep(centro.x, 6.97, 10.851);
+    nave = T.MathUtils.smoothstep(centro.x, -4.355, 1.837)
+      * T.MathUtils.smoothstep(-centro.z + 4.49 * brazo, 46.923, 53.148);
+    inclinacion = T.MathUtils.lerp(inclinacion, 1.137 + 0.115 * cerca, nave);
   }
   if (plano.cota) {
     // Solo levantar la vista cuando una cresta cercana tapa la bajada.
@@ -294,6 +301,7 @@ export function seguirPaseo(
   // al mirar desde la parte alta del risco.
   const radio = alcance * escala * (plano.sitio === 'guinea' ? Math.min(1, escala)
     : plano.sitio === 'dunas' ? 1 - .244 * T.MathUtils.smoothstep(alcance, 19.8, 29.3) * T.MathUtils.smoothstep(inclinacion, .78, 1.33)
+    : plano.sitio === 'betancuria' ? 1 - .294 * nave
     : plano.sitio === 'teide' ? 1 - .146 * T.MathUtils.smoothstep(inclinacion, .861, 1.53)
     : plano.sitio === 'valverde' ? Math.min(1, Math.sqrt(escala)) : 1 + .199 * accesoGtc);
   const margen = alto < 660 ? 0.026 : 0.051;

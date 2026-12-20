@@ -2117,7 +2117,28 @@ export const VEGA = {
   },
   convento: {
     nombre: 'Convento de San Buenaventura', atajo: 'Ver las ruinas',
-    texto: 'En 1416 se autorizó este convento franciscano. Los frailes vivieron aquí hasta el siglo XIX. Hoy la iglesia está a cielo abierto.',
+    texto: 'En 1416 se autorizó este convento franciscano. Hoy la iglesia está a cielo abierto. Mira cómo se cruzan los dos brazos de la planta.',
+    reverso: 'Estamos en la nave. Al otro lado del arco hay dos conchas talladas en piedra. Busca la de la capilla del norte.',
+  },
+  venera: {
+    nombre: 'La concha del norte', atajo: 'Buscar la concha',
+    texto: 'Aquí queda un retablo de piedra rosada. Mira los surcos en abanico que cubren el hueco de la imagen.',
+    reverso: 'Es una venera. La llamamos así por su parecido con la concha de la vieira. Recuerda estas columnas para compararlas con las del sur.',
+  },
+  estrias: {
+    nombre: 'Las columnas del sur', atajo: 'Cruzar al sur',
+    texto: '¡Otra concha! La misma cruz, el mismo triángulo de piedra en lo alto. ¿Qué ha cambiado en las columnas?',
+    reverso: 'Sigue una estría con el dedo. Va dando vueltas mientras sube. En su día los dos retablos estuvieron pintados.',
+  },
+  ventana: {
+    nombre: 'La ventana del coro', atajo: 'Ver la ventana',
+    texto: 'La luz entra por lo alto. Casi todos los arcos de esta iglesia dibujan medio círculo. ¿Qué hace este al llegar arriba?',
+    reverso: 'Las dos curvas cambian de dirección y se juntan en punta. Es un arco conopial. Cerca del hueco asoma la boca de una vasija.',
+  },
+  vasija: {
+    nombre: 'La vasija del coro', atajo: 'Ver la vasija',
+    texto: 'Esa boca de barro, tan alta, está en la pared del coro. En Betancuria se usaba para afinar las voces.',
+    reverso: 'Para cambiar el tono se ajustaba la cantidad de arena que llevaba dentro. Imagina la primera nota de los cantores bajo el techo de madera.',
   },
   plaza: {nombre: 'Plaza de Santa María', atajo: 'Volver a la plaza'},
 };

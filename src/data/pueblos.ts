@@ -3176,13 +3176,13 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
         { r: [15, 13.953, 19, 15.647], y: 0.248 },
         { r: [19, 13.953, 22, 15.647], y: 0.248, y2: 0, eje: 'x' }, // puente de madera
         ...VEGA.VEREDAS,
+        ...VEGA.CAPILLAS,
       ],
       vallas: [
         [-6.933, -0.5, -3.347, 3.072], // torre de Santa María, junto a la portada
         [-2.966, 0.377, -1.96, 1.083], [-0.04, 0.377, 0.966, 1.083], // jarrones de las jambas
         [3.405, 0.3, 4.587, 1.331], [7.825, 0.3, 8.984, 1.331], // contrafuertes
-        [-1.4, -50.3, 3.2, -49.7], // muro sur del convento, a los lados de la puerta
-        [4.8, -50.3, 9.4, -49.7],
+        ...VEGA.MUROS,
         [-5.819, 4.181, -4.181, 5.819], // laureles de la plaza
         [2.181, 4.181, 3.819, 5.819],
         [-1.82, 8.18, -0.18, 9.82], // cruz de la plaza

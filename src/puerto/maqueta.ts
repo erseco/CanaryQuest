@@ -1020,7 +1020,7 @@ export function crearMaqueta(
     cristal,
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,
     regarAljibe: sitio?.regarAljibe,
