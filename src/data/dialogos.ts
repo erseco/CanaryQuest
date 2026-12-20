@@ -4737,3 +4737,33 @@ export const ESTACA = {
     reverso: 'En la otra orilla se distinguen los tres tramos del dique. Cada uno es más estrecho que el anterior. El último apenas parece un hilo.',
   },
 };
+
+export const ESTACION = {
+  nombre: 'Estación marítima de La Estaca', entrar: 'J · A la estación', acceso: 'Entrar en la estación marítima',
+  inicio: 'La pasarela atraviesa la terminal hasta la cafetería. Pulsa J para ir de una parada a otra o toca lo que quieras mirar.',
+  ver: 'J · Equipajes', siguiente: 'J · Siguiente', otro: 'J · Volver al vestíbulo',
+  salir: 'Salir a La Estaca', luces: ['T · Atardecer', 'T · Noche', 'T · Mañana'],
+  equipajes: 'Recogida de equipajes', pasarela: 'Cafetería', cafe: 'Café del muelle',
+  coches: 'Embarque', taquillas: 'Billetes', taquilla: 'La Estaca', destino: 'Los Cristianos',
+  etiqueta: 'El Pinar', precio: 'Quesadilla', bandera: 'Viera y Clavijo', puerto: 'La Estaca',
+  piezas: [
+    { nombre: 'La maleta del lagarto',
+      texto: 'De entre todas las maletas, busca la de color rojo. Le han puesto un lagarto amarillo para distinguirla desde lejos.',
+      reverso: 'Mira la etiqueta de esta otra. La dueña de la maleta azul aún tiene que subir desde el puerto hasta El Pinar.' },
+    { nombre: 'Una ventana a Tenerife',
+      texto: 'Un rato antes de salir se juntan frente a la taquilla los que embarcan a pie. Esperan con un ojo en el billete y otro en la fila de coches.',
+      reverso: 'Los Cristianos está en el sur de Tenerife. Al salir del puerto el barco deja a un lado los riscos de la costa de Valverde.' },
+    { nombre: 'Un puente en la estación',
+      texto: 'Por debajo de la pasarela pasan coches. Por arriba llega el olor a café. Ya estamos a medio camino del otro edificio.',
+      reverso: 'A través del cristal se ve el muelle donde esperan las barcas pequeñas. Prueba a mirar el agua al anochecer.' },
+    { nombre: 'La última hornada',
+      texto: '—¿Te apetece una quesadilla? Si te asomas al mostrador, verás las flores de queso y la harina que quedó al sacar la última bandeja.',
+      reverso: '—Tengo una amiga que las hace en Valverde. Les pone un poco de anís y ralladura de limón. A mí me gustan con los bordes bien tostados.' },
+    { nombre: 'La mesa de los cargadores',
+      texto: '—Mi abuelo me contaba que antes, cuando el vapor no podía atracar, había que llevar hasta él la carga a remo. Mira lo que guardaba en casa.',
+      reverso: 'En la caja de madera quedan dos remos a escala y un saco de papas. Unos higos pasados asoman por debajo de un paño.' },
+    { nombre: 'La bahía antes del dique',
+      texto: 'Sobre el agua de la maqueta, una lancha se separa de la orilla. ¿Ves al fondo el vapor de casco negro que espera fondeado?',
+      reverso: 'El 26 de marzo de 1912 fondeó aquí por primera vez el correíllo Viera y Clavijo. La maqueta imagina una de aquellas jornadas de trabajo en la bahía.' },
+  ],
+};

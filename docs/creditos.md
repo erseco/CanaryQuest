@@ -2405,3 +2405,15 @@ La placa se interpreta en la entrada. El ancla y el cartel de 1960
 son recursos del juego para recordar [el atraque del Ciudad de Mahón](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa2-gr).
 Se ha acortado el dique y el paso por [la calle García Escámez](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa8-circular).
 Los carteles de la subida permiten saltar los tramos de monte.
+
+**Estación marítima de La Estaca**. La distribución entre el vestíbulo
+y el pabellón de la cafetería procede de la [Autoridad Portuaria](https://www.puertosdetenerife.org/negocio/terminales-de-pasajeros/).
+Los [servicios de la terminal](https://www.fredolsen.es/es/terminal-valverde)
+y la [receta de quesadillas del Cabildo](https://elhierro.travel/gastronomia-herrena/)
+inspiran los detalles. La cinta, los prismáticos, la escalera y la exposición
+son recreaciones del juego. Se condensan los edificios y las vistas para
+que se puedan recorrer a pie. El baúl recuerda los [testimonios del puerto](https://www.eldiario.es/canariasahora/elhierroahora/isla/estaca-puerto-pasado-futuro_1_2151492.html).
+La maqueta combina esos recuerdos de distintas épocas con la [primera escala
+del Viera y Clavijo](https://www.trasmeships.es/los-buques/viera-y-clavijo/).
+Escenario, modelos, texturas y animaciones originales de CanaryQuest,
+bajo la licencia del proyecto.

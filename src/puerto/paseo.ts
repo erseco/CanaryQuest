@@ -1,3 +1,4 @@
+import { BILLETES, alturaEstacion, sueloEstacion } from './estaca/terminal-plano';
 import { NAIPES, sueloFonda } from './pozo/fonda-plano';
 import { BARRA, escalera, sueloComedor } from './pena/comedor-plano';
 import { MANDO_GTC, sueloGtc } from './gtc/pasarela';
@@ -390,6 +391,7 @@ export function tocarPaseo(
 export function plantaInterior(casa?: CasaPuerto) {
   // Centro y dimensiones de la mesa, límite lateral y fondo del mueble de la izquierda.
   switch (casa?.interior) {
+    case 'estacion': return BILLETES;
     case 'fonda': return NAIPES;
     case 'comedor': return BARRA;
     case 'gtc': return MANDO_GTC;
@@ -417,10 +419,12 @@ export function plantaInterior(casa?: CasaPuerto) {
 }
 
 export function alturaInterior(z: number, casa: CasaPuerto) {
+  if (casa.interior === 'estacion') return alturaEstacion(z);
   return casa.interior === 'comedor' ? escalera(z) : casa.interior === 'santuario' ? peldaños(z) : 0;
 }
 
 export function sueloInterior(x: number, z: number, casa?: CasaPuerto) {
+  if (casa?.interior === 'estacion') return sueloEstacion(x, z);
   if (casa?.interior === 'fonda') return sueloFonda(x, z);
   if (casa?.interior === 'comedor') return sueloComedor(x, z);
   if (casa?.interior === 'gtc') return sueloGtc(x, z);

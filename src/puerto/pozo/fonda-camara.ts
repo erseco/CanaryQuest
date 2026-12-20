@@ -1,9 +1,7 @@
-import * as T from 'three';
-const { min, max, sin, cos, tan, PI, hypot } = Math;
-const { clamp } = T.MathUtils;
+import { camaraGaleria, type Galeria } from '../camara-galeria';
 // Ojo, punto de interés, semiancho y semialto por encima del pie.
 // Dejar el cuaderno y la tiza enteros al girar la pantalla.
-const pares = [
+const pares: Galeria = [
   [
     [-1.159, 1.952, 1.496, -3.435, 0.673, 0.469, 1.21, 1.026],
     [-2.814, 1.743, 0.113, -3.381, 0.736, 0.094, 0.469, 0.358],
@@ -30,57 +28,5 @@ const pares = [
   ],
 ];
 export function camaraFonda() {
-  let arriba = 0,
-    abajo = 0;
-  function marco(cab: number, pie: number) {
-    arriba = cab;
-    abajo = pie;
-  }
-  function mirar(
-    c: T.PerspectiveCamera,
-    pos: T.Vector3,
-    angulo: number,
-    distancia: number,
-    i: number,
-    segunda: boolean,
-    w: number,
-    h: number,
-  ) {
-    const real = abajo > arriba + 24 && abajo <= h;
-    const cab = real ? arriba : h * 0.114,
-      pie = real ? abajo : h * (i >= 0 ? 0.644 : 0.786);
-    const hueco = max(21, pie - cab - 16);
-    const dy = (h - pie - cab) * 0.5;
-    const focal = tan((c.fov * PI) / 360);
-    let zoom: number;
-    if (i < 0) {
-      const radio = 6.273,
-        a = angulo * 0.49;
-      const x = pos.x * 0.72 + radio * sin(a),
-        z = pos.z + radio * cos(a),
-        y = 5.918;
-      c.position.set(x, y, z);
-      c.lookAt(pos.x, 0.909, pos.z - 0.299);
-      const d = hypot(x - pos.x, z - pos.z + 0.299, y - 0.909);
-      zoom = ((focal * d * min((0.94 * w) / 2.368, hueco / 1.981)) / h) * clamp(28.5 / distancia, 0.719, 1.264);
-    } else {
-      const [x, y, z, u, v, b, semi, alto] = pares[i][Number(segunda)];
-      const a = angulo * (i === 3 ? 0.129 : i === 2 ? 0.205 : 0.427);
-      c.position.set(u + (x - u) * cos(a) + (z - b) * sin(a), y, b + (z - b) * cos(a) - (x - u) * sin(a));
-      c.lookAt(u, v, b);
-      const d = hypot(x - u, y - v, z - b);
-      zoom = ((focal * d * min((0.91 * w) / semi, (0.907 * hueco) / alto)) / h) * clamp(28.5 / distancia, 0.82, 1.15);
-    }
-    if (
-      !c.view?.enabled ||
-      c.view.fullWidth !== w ||
-      c.view.fullHeight !== h ||
-      c.view.offsetY !== dy ||
-      c.zoom !== zoom
-    ) {
-      c.zoom = zoom;
-      c.setViewOffset(w, h, 0, dy, w, h);
-    }
-  }
-  return { mirar, marco };
+  return camaraGaleria(pares, [0.427, 0.427, 0.205, 0.129]);
 }

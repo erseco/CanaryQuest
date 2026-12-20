@@ -1,7 +1,7 @@
 import type { Obras } from '../sitios/pinar-taller';
 import type { Muros } from '../pena/basaltos';
 import { aparcar } from '../sitios/coches';
-import { ESTACA as t, PASEO_ESTACA as s } from '../../data/dialogos';
+import { ESTACA as t, PASEO_ESTACA as s, ESTACION } from '../../data/dialogos';
 import { barraMetal, farola, cinta } from './muelles';
 const { PI, cos, sin } = Math;
 const marfil = '#f4ecda',
@@ -49,12 +49,18 @@ export function estacion(o: Obras, m: Muros) {
     for (const a of [0, 1.182, 2.408, 3.64, 4.823]) bloque('#283b48', 17.944, a, z, 0.099, 0.063, 3.763);
     bloque('#b85d43', 17.911, 2.28, z, 0.054, 0.127, 3.724);
   }
+  // Las dos hojas se tocan por separado de la pérgola y las ventanas.
+  for(const z of [-16.504,-15.771]){
+    o.tocar(ESTACION.nombre,'#355363',17.869,1.04,z,.073,2.073,.711);
+    bloque('#557c8a',17.824,1.572,z,.035,.856,.646);
+    bloque(plata,17.832,.171,z,.045,.268,.654);
+  }
   for (const z of [-16.886, -15.384]) {
     bloque(plata, 17.911, 1.07, z, 0.066, 2.144, 0.071);
-    bloque(bronce, 17.875, 1.039, z + Math.sign(-16.138 - z) * 0.648, 0.093, 0.423, 0.04);
+    bloque(bronce, 17.791, 1.039, z + Math.sign(-16.138 - z) * 0.648, 0.093, 0.423, 0.04);
   }
   bloque(plata, 17.884, 2.132, -16.138, 0.108, 0.13, 1.581);
-  o.rotulo(nombre, s.puerta, 17.857, 2.491, -16.138, 3.325, 0.495, '#ffecb4', '#245069', -PI / 2);
+  o.rotulo(ESTACION.nombre, s.puerta, 17.857, 2.491, -16.138, 3.325, 0.495, '#ffecb4', '#245069', -PI / 2);
   // Alero beige, columnas cilíndricas y lamas que dan la sombra rayada.
   cal(20.31, 5.158, -19.492, 5.82, 0.637, 13.51, '#f3ead6');
   for (let i = 0; i <= 4; i++) {

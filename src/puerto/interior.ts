@@ -68,7 +68,7 @@ export function crearInterior(museo?: typeof montarExposicion, montarNave?: type
         servir = casa.interior === 'chachi' ? cocinaChachi(sala, mesa, objeto)
           : casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
         exposicion = casa.interior === 'exposicion' ? museo?.(casa, sala, mesa, vitrinas) : undefined;
-        nave = casa.interior === 'carmen' || casa.interior === 'santuario' || casa.interior === 'gtc' || casa.interior === 'comedor' || casa.interior === 'fonda' ? montarNave?.(sala) : undefined;
+        nave = casa.interior === 'carmen' || casa.interior === 'santuario' || casa.interior === 'gtc' || casa.interior === 'comedor' || casa.interior === 'fonda' || casa.interior === 'estacion' ? montarNave?.(sala) : undefined;
         obrador = casa.interior === 'obrador' ? tahona?.(sala) : undefined;
         cargar = marcar || inclinar || servir || exposicion || nave || obrador ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = casa.interior === 'chachi' ? 'cocinera' : servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'

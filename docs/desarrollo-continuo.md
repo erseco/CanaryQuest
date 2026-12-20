@@ -169,6 +169,10 @@
   cuatro controles de cámara van al lado. Se simularon los once rincones,
   el embarque y su cancelación, la vuelta al mapa, las dos carreteras y
   continuar desde la portada antes del regreso en ferry.
+  J abre la estación y recorre la cinta, los billetes y los prismáticos
+  del puente. En la cafetería esperan las quesadillas, el baúl y la maqueta
+  del Viera y Clavijo. E acerca la vista y T cambia la luz. Al probar los
+  dos pisos, comprobar la vuelta por la escalera y el toque en cada objeto.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
   El paseo recorre el solárium entre palmeras, verodes, pretil y olas.

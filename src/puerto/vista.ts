@@ -64,6 +64,7 @@ import { ENTRADA_TEIDE, ESPIRITU, RAYOS, SOMBRA_TEIDE, turnoTeide } from '../sis
 import { siguienteVega } from './betancuria/pasos';
 import { indiceCercano } from './alcance';
 import { MESAS, proyectarComedor, rutaComedor } from './pena/comedor-plano';
+import { MESAS_ESTACION, rutaEstacion, tocarEstacion } from './estaca/terminal-plano';
 import { RINCONES_FONDA, rutaFonda } from './pozo/fonda-plano';
 import { siguienteEstaca } from './sitios/estaca-plano';
 import { siguienteTacoron } from './sitios/tacoron-plano';
@@ -111,7 +112,7 @@ import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { Repique, MAX_GOLPES, type Campana } from '../sistemas/Repique';
-import { MERIENDA, CERNIDO, QUESADILLAS, RESPUESTA, FONDA, COMEDOR, PASEO_PENA, PASEO_POZO, GUELDES, RAYO_CALETA, PASEO_ESTACA, ESTACA, TACORON, PASEO_TACORON, ESTRELLA, CUPULA, NAVE_REYES, REYES, PASEO_REYES, SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
+import { MERIENDA, CERNIDO, QUESADILLAS, RESPUESTA, FONDA, COMEDOR, PASEO_PENA, PASEO_POZO, GUELDES, RAYO_CALETA, PASEO_ESTACA, ESTACA, ESTACION, TACORON, PASEO_TACORON, ESTRELLA, CUPULA, NAVE_REYES, REYES, PASEO_REYES, SABINAR, PICOTEO, PASEO_SABINAR, CORO, VEGA, NORTE, CESTERIA, AZUL, PASEO_AZUL, AGUADA, BARBA, PASEO_BARBA, BREGA, JOAPIRA, PASEO_JOAPIRA, OBRADOR, DOMINGO, REPIQUE, TEROR, MASPALOMAS, RONDA, VEGUETA, TRANVIA, TRIANA, RAFAGAS, PARDELAS, GUAYOTA, DISCO, AGUJA, TEIDE, ALISIOS, HILARIO, SOMBRAS, JAMEOS, CARMEN, FELO, SEBO, CERNICALO, TIZON, JULAN, SELENE, GRAJA, ESPIGON, MIREYA, TINO, REPARTO, BETANCURIA, CAJA, BRAZADAS, OBRA, BALANZA, BIZCOCHO, LIBRO, PINAR, CANTERIA, ORCHILLA as TORREROS, PRIMERA_LUZ, HORARIO, GUINEA, TUBO, SOLANA, COLADA, BAJAMAR, COLECCION, CORREO, MUDADA, TAMADUSTE, CALETA, FOTOSUB, GOLFO, PESCANTE, QUESERIA, SILBO, OFICIOS, DIALOGOS, CUADERNO, PUERTO as t, PASEO as guia, TRAMO } from '../data/dialogos';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Rincon } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { destinosDesde } from '../sistemas/viajes';
@@ -235,7 +236,8 @@ export async function abrirPuerto(
     cargarRecursos(pintar, !plano.sinMar && !plano.sinBarcos),
     plano.sitio ? trazados[plano.sitio]() : undefined,
     julan ? import('./julan/exposicion') : undefined,
-    roque ? import('./gtc/interior').then(m => m.montarGtc)
+    estaca ? import('./estaca/terminal').then(m => m.montarEstacion)
+      : roque ? import('./gtc/interior').then(m => m.montarGtc)
       : pozo ? import('./pozo/fonda').then(m => (sala: T.Group) => m.montarFonda(sala, datosPartida?.salidaSilbo))
       : pena ? import('./pena/comedor').then(m => m.montarComedor)
       : reyes ? import('./reyes/nave').then(m => m.montarReyes)
@@ -783,9 +785,9 @@ export async function abrirPuerto(
   }
   const verNave = root.querySelector<HTMLButtonElement>('[data-accion="carmen"]')!;
   const verLuz = root.querySelector<HTMLButtonElement>('[data-accion="sol-carmen"]')!;
-  const guiaNave = pozo ? FONDA : pena ? COMEDOR : roque ? CUPULA : reyes ? NAVE_REYES : CARMEN;
-  const paradasNave = pozo ? RINCONES_FONDA : pena ? MESAS : roque ? VISTAS_GTC : reyes ? PIEZAS_REYES : PIEZAS_CARMEN;
-  const rutaNave = pozo ? rutaFonda : pena ? rutaComedor : roque ? rutaGtc : reyes ? rutaReyes : rutaCarmen;
+  const guiaNave = estaca ? ESTACION : pozo ? FONDA : pena ? COMEDOR : roque ? CUPULA : reyes ? NAVE_REYES : CARMEN;
+  const paradasNave = estaca ? MESAS_ESTACION : pozo ? RINCONES_FONDA : pena ? MESAS : roque ? VISTAS_GTC : reyes ? PIEZAS_REYES : PIEZAS_CARMEN;
+  const rutaNave = estaca ? rutaEstacion : pozo ? rutaFonda : pena ? rutaComedor : roque ? rutaGtc : reyes ? rutaReyes : rutaCarmen;
   const enLaNave = () => casaActual ? habitacion.nave() : undefined;
   let talla = -1, siguienteTalla = 0, giroNave = 0;
   function visitarTalla(i: number) {
@@ -819,7 +821,7 @@ export async function abrirPuerto(
     if (enLaNave()) visitarTalla(siguienteTalla);
     else {
       cerrarDialogo();
-      visitar(barrio.casas.findIndex(c => c.interior === (pozo ? 'fonda' : pena ? 'comedor' : roque ? 'gtc' : reyes ? 'santuario' : 'carmen')));
+      visitar(barrio.casas.findIndex(c => c.interior === (estaca ? 'estacion' : pozo ? 'fonda' : pena ? 'comedor' : roque ? 'gtc' : reyes ? 'santuario' : 'carmen')));
     }
   }
   const verPupitre = root.querySelector<HTMLButtonElement>('[data-accion="pupitre"]')!;
@@ -2597,7 +2599,7 @@ export async function abrirPuerto(
   }
   barrio.casas.forEach((c) =>
     lugares.push({
-      nombre: c.interior === 'obrador' ? OBRADOR.acceso : c.interior === 'carmen' || c.interior === 'santuario' || c.interior === 'gtc' || c.interior === 'comedor' || c.interior === 'fonda' ? guiaNave.acceso : c.interior === 'geologia' ? PINAR.casino.entrar
+      nombre: c.interior === 'obrador' ? OBRADOR.acceso : c.interior === 'carmen' || c.interior === 'santuario' || c.interior === 'gtc' || c.interior === 'comedor' || c.interior === 'fonda' || c.interior === 'estacion' ? guiaNave.acceso : c.interior === 'geologia' ? PINAR.casino.entrar
         : c.interior === 'chachi' ? PINAR.chachi.entrar
         : c.interior === 'mentidero' ? PINAR.bar.entrar : guia.entrar + ' ' + c.nombre,
       punto: umbral(c), activar: () => entrar(c), gesto: c.anfitrion ? 'hablar' : 'usar',
@@ -2826,7 +2828,7 @@ export async function abrirPuerto(
     lugares[indice].gesto === 'salir' && indice !== indiceBarco ? [senales[i]] : []) : [];
   const aRincon = new Map<T.Object3D, number>();
   for (const { nombre, superficies } of hitos) {
-    const casa = pinar || julan || sebo ? barrio.casas.findIndex(c => c.nombre === nombre) : -1;
+    const casa = pinar || julan || sebo || estaca ? barrio.casas.findIndex(c => c.nombre === nombre) : -1;
     const indice = casa >= 0 ? casa : lugares.findIndex(l => l.nombre === nombre);
     if (indice >= 0) for (const m of superficies) aRincon.set(m, indice);
   }
@@ -3027,6 +3029,7 @@ export async function abrirPuerto(
       : reyes ? !!casaActual || detalle?.motivo === 'tabobo' || (!!dialogo.length && detalle?.tema !== 'reyes')
       : pozo || pena ? !!casaActual || (!!dialogo.length && !detalle)
       : tacoron && detalle?.motivo === 'guincho' ? true
+      : estaca && casaActual ? true
       : estaca || tacoron || sabinar || azul || barba || rambleta || hilario || jameos ? !!dialogo.length && !detalle
       : (detalle?.tema !== 'julan' && detalle?.tema !== 'sebo') || !dialogo.length;
     verCentro.hidden = andarHastaParada.hidden || quienHabla !== JULAN.paradas[1].nombre;
@@ -3059,7 +3062,8 @@ export async function abrirPuerto(
     const museo = enMuseo();
     const expositor = museo && JULAN.salas[museo.piso()];
     const nave = enLaNave();
-    const enPlaza = roque ? detalle?.tema === 'gran-telescopio' && dialogo.length <= 2
+    const enPlaza = estaca ? !casaActual && (!dialogo.length || detalle?.motivo === 'terminal')
+      : roque ? detalle?.tema === 'gran-telescopio' && dialogo.length <= 2
       : pozo ? !casaActual && (!dialogo.length || detalle?.motivo === 'rosa')
       : pena ? !casaActual && (!dialogo.length || detalle?.motivo === 'entrada')
       : reyes ? !casaActual && (!dialogo.length || detalle?.motivo === 'fachada')
@@ -3309,7 +3313,7 @@ export async function abrirPuerto(
       actualizarSendero();
     }
     if (enBocadillo) medirBocadillo();
-    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || ajustarDetalle() || !verCoro.hidden || !verNorte.hidden;
+    medirToque = ((estaca || pozo || pena || reyes || roque) && !!casaActual) || ajustarDetalle() || !verCoro.hidden || !verNorte.hidden;
     if (tramo) {
       pistaTramo.textContent = tramo.objetivo();
       botonTramo.hidden = pistaTramo.hidden = !!casaActual;
@@ -3853,7 +3857,8 @@ export async function abrirPuerto(
       return { gesto: 'andar', hacer: cerrarDialogo };
     }
     if (casaActual) {
-      const punto = pena ? proyectarComedor(ray.ray.origin, ray.ray.direction)
+      const punto = estaca ? tocarEstacion(ray.ray.origin, ray.ray.direction)
+        : pena ? proyectarComedor(ray.ray.origin, ray.ray.direction)
         : ray.ray.intersectPlane(suelo, new T.Vector3());
       if (punto instanceof T.Vector3 && reyes && ray.ray.direction.y < -.001) {
         // Tras el arco, corregir la proyección por la altura de los dos escalones.
@@ -4367,7 +4372,7 @@ export async function abrirPuerto(
     renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
-    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || ajustarDetalle() || !verCoro.hidden || !verNorte.hidden;
+    medirToque = ((estaca || pozo || pena || reyes || roque) && !!casaActual) || ajustarDetalle() || !verCoro.hidden || !verNorte.hidden;
     encuadrar();
     if (!bocadillo.hidden) medirBocadillo();
   }
@@ -4503,7 +4508,7 @@ export async function abrirPuerto(
       destinoPaseo = undefined;
     if (!casaActual) situarViajero();
     if (antes !== cercano() || (vega && !dialogo.length && andarHastaParada.textContent !== proximaVega().atajo)
-      || (estaca && !dialogo.length && andarHastaParada.textContent !== proximaEstaca().atajo)
+      || (estaca && !casaActual && !dialogo.length && andarHastaParada.textContent !== proximaEstaca().atajo)
       || (tacoron && !dialogo.length && andarHastaParada.textContent !== proximoTacoron().atajo)
       || (pozo && !dialogo.length && andarHastaParada.textContent !== proximoPozo().atajo)
       || (pena && !dialogo.length && andarHastaParada.textContent !== proximaPena().atajo)
@@ -4628,7 +4633,9 @@ export async function abrirPuerto(
       if (estaca || tacoron || pozo) {
         ambiente.intensity = 1.662 - tarde * .298 - velas * .889;
         sol.intensity = 2.061 - tarde * .512 - velas * 1.262;
-        cielo.copy(dia).lerp(puesta, tarde).lerp(noche, velas);
+        if (estaca) cielo.setHex(0x9fd9f4);
+        else cielo.copy(dia);
+        cielo.lerp(puesta, tarde).lerp(noche, velas);
       } else if (pena) {
         luz = .318 * tarde + .682 * velas;
         ambiente.intensity = 1.714 - tarde * .57 - velas * .874;

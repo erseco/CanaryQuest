@@ -1,3 +1,4 @@
+import { proyectarPasillo } from '../pasillos';
 /** Se entra desde el porche alto. El eje de la escalera apunta a
  * la cristalera, a la misma cota que la terraza del paseo. */
 type Punto = { x: number; z: number };
@@ -28,27 +29,8 @@ export function sueloComedor(x: number, z: number) {
 export function escalera(z: number) {
   return Math.max(0, Math.min(PORCHE, ((z - RELLANO) * ESCALERA.salto) / ESCALERA.huella));
 }
-/** Un toque en un peldaño y otro en la misma baldosa del salón deben
- * llegar al mismo sitio desde cualquier altura de cámara. */
 export function proyectarComedor(origen: Punto3, direccion: Punto3) {
-  let mejor = Infinity,
-    punto: Punto | undefined;
-  const plano = (pendiente: number, base: number, min: number, max: number) => {
-    const divisor = direccion.y - direccion.z * pendiente;
-    if (divisor >= -1e-8) return;
-    const t = (base + origen.z * pendiente - origen.y) / divisor;
-    if (t < 0 || t >= mejor) return;
-    const x = origen.x + direccion.x * t,
-      z = origen.z + direccion.z * t;
-    if (z < min - 1e-7 || z > max + 1e-7 || !sueloComedor(x, z)) return;
-    punto = { x, z };
-    mejor = t;
-  };
-  const inclinacion = ESCALERA.salto / ESCALERA.huella;
-  plano(0, 0, -13.311, RELLANO);
-  plano(inclinacion, -RELLANO * inclinacion, RELLANO, ESCALERA.inicio);
-  plano(0, PORCHE, ESCALERA.inicio, 2.8);
-  return punto;
+  return proyectarPasillo(origen, direccion, sueloComedor, RELLANO, ESCALERA.inicio, 0, PORCHE);
 }
 function recto(a: Punto, b: Punto) {
   if (a.z === b.z) return true;
