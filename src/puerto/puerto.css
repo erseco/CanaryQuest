@@ -924,13 +924,48 @@
   padding: 4px 6px;
   line-height: 1.15;
 }
-@media (max-height: 500px) and (min-width: 510px) {
+@media (max-height: 554px) {
+  .puerto.observando footer:has(:is(button[data-accion="norte"], button[data-accion="coro"]):not([hidden])) {
+    gap: 7px;
+    bottom: max(5px, env(safe-area-inset-bottom));
+    flex-wrap: nowrap;
+  }
   .puerto.observando footer article:has(:is(button[data-accion="norte"], button[data-accion="coro"]):not([hidden])) {
-    width: min(538px, 100vw - 200px);
-    grid-template-columns: 1.19fr 1fr 1fr .8fr;
+    width: min(558px, 100%);
+    max-height: 54dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 5px;
+    gap: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .puerto.observando footer article:has(button[data-accion="coro"]:not([hidden])) {
+    grid-template-columns: 1.15fr 1.15fr .8fr;
+  }
+  .puerto.observando footer article:has(:is(button[data-accion="norte"], button[data-accion="coro"]):not([hidden])) h2 {
+    display: none;
+  }
+  .puerto.observando footer article:has(:is(button[data-accion="norte"], button[data-accion="coro"]):not([hidden])) p {
+    font-size: 13px;
+    line-height: 1.21;
   }
   .puerto.observando footer article:has(:is(button[data-accion="norte"], button[data-accion="coro"]):not([hidden])) button {
     overflow-wrap: anywhere;
     padding-inline: 3px;
+  }
+}
+@media (max-height: 554px) and (max-width: 799px) {
+  .puerto.observando footer:has(:is(button[data-accion="norte"], button[data-accion="coro"]):not([hidden])) .camara {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+  }
+  .puerto.observando footer:has(:is(button[data-accion="norte"], button[data-accion="coro"]):not([hidden])) .camara button {
+    width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-height: 554px) and (max-width: 425px) {
+  .puerto.observando footer article:has(button[data-accion="norte"]:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

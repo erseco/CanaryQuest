@@ -154,7 +154,9 @@
   o pulsa G para oír la referencia. E sopla. Repite los dos ecos tocando
   las réplicas o con 1, 2 y 3. H da una pista y P pausa. Las tres piezas
   se pueden tocar desde el inventario. Se guarda cada paso en `afinacion`
-  y las doce últimas notas de tu melodía en `copla`.
+  y las doce últimas notas de tu melodía en `copla`. En la misma sesión
+  H recupera hasta doce notas desplazadas. En horizontal el encuadre
+  reserva el hueco del pie para poder tocar la vasija y la Polar.
   Se acortaron las distancias. El importador siguió sin acceso a las capas
   de cartografía. La orientación se tomó de las coordenadas municipales.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el

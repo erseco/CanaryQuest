@@ -98,6 +98,9 @@ export class VozBarro {
   pausa = false;
   guiada = false;
   copla: number[];
+  // Al tocar con las doce posiciones ocupadas, deshacer también debe
+  // recuperar la nota desplazada. Conservamos una vuelta en esta sesión.
+  private desplazadas: number[] = [];
   sonidos: Soplo[] = [];
   acertadas = 0;
   tiempo = 0;
@@ -221,7 +224,10 @@ export class VozBarro {
     this.sonar(i, false);
     if (this.fin) {
       this.copla.push(i);
-      if (this.copla.length > CAPACIDAD) this.copla.shift();
+      if (this.copla.length > CAPACIDAD) {
+        this.desplazadas.push(this.copla.shift()!);
+        if (this.desplazadas.length > CAPACIDAD) this.desplazadas.shift();
+      }
     } else if (i === this.sugerencia) {
       this.aviso = 0;
       if (++this.acertadas === this.serie.length) this.avanzar();
@@ -233,6 +239,8 @@ export class VozBarro {
     this.pulso = 0;
     if (this.fin) {
       this.copla.pop();
+      const anterior = this.desplazadas.pop();
+      if (anterior !== undefined) this.copla.unshift(anterior);
       return;
     }
     if (this.afinando) this.ajustar(this.meta);

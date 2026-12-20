@@ -330,6 +330,28 @@ export function seguirPaseo(
   return inclinacion;
 }
 
+/** Centra la zona que admite toques si el pie del diálogo llega a taparla.
+ * Mismo frustum para dibujar y para detectar el toque. En las pantallas
+ * más bajas también reducimos la escala para que quepa todo el borde. */
+export function dejarHuecoAlPie(
+  camara: T.PerspectiveCamera, vasija: boolean, ancho: number, alto: number, cabecera: number, pie: number,
+) {
+  const f = Math.min(1, ancho / alto * 0.84);
+  // Envolvente del relieve a máxima ampliación y de las puntas de la Polar.
+  const arriba = alto * (vasija ? 0.5 - 0.184 * f : 0.224);
+  const abajo = alto * (vasija ? 0.5 + 0.318 * f : 0.546);
+  const espacio = pie - cabecera - 16;
+  if (espacio < 1 || pie >= abajo + 8) {
+    if (camara.view?.enabled) camara.clearViewOffset();
+    return;
+  }
+  const escala = Math.min(1, espacio / (abajo - arriba));
+  camara.setViewOffset(
+    ancho, alto, (ancho - ancho / escala) / 2, abajo - (pie - 8) / escala,
+    ancho / escala, alto / escala,
+  );
+}
+
 /** Encuadres cercanos de la laja de La Caleta, del monolito de Pancho
  * y de las paradas de La Maceta. El giro conserva el motivo también en vertical. */
 export function mirarDetalle(

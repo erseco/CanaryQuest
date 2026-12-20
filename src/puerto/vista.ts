@@ -10,7 +10,7 @@ import { crearMaqueta, trazados } from './maqueta';
 import { crearFauna } from './fauna';
 import { crearChispa } from './chispa';
 import type { Panorama } from '../data/panoramas';
-import { DISTANCIA_INICIAL, marcoPanorama, mirarDetalle, mirarPanorama, seguirPaseo } from './encuadre';
+import { DISTANCIA_INICIAL, dejarHuecoAlPie, marcoPanorama, mirarDetalle, mirarPanorama, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
 import { crearCartel } from './carteles';
 import { ANCHO_COSTA, aguaEnCaleta, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
@@ -2920,6 +2920,7 @@ export async function abrirPuerto(
       actualizarSendero();
     }
     if (enBocadillo) medirBocadillo();
+    medirToque = !verCoro.hidden || !verNorte.hidden;
     if (tramo) {
       pistaTramo.textContent = tramo.objetivo();
       botonTramo.hidden = pistaTramo.hidden = !!casaActual;
@@ -2981,6 +2982,7 @@ export async function abrirPuerto(
       angulo = vistaAnterior.angulo;
       distancia = vistaAnterior.distancia;
       detalle = vistaAnterior = giroRincon = undefined;
+      if (camara.view?.enabled) camara.clearViewOffset();
       if (luzAntesDeLaVisita !== undefined) {
         iluminar(luzAntesDeLaVisita);
         luzAntesDeLaVisita = undefined;
@@ -3853,6 +3855,7 @@ export async function abrirPuerto(
   window.addEventListener('blur', () => teclas.clear(), opts);
   let ancho = 0,
     alto = 0;
+  let medirToque = false;
   function medirBocadillo() {
     semianchoBocadillo = bocadillo.offsetWidth / 2;
     altoBocadillo = bocadillo.offsetHeight;
@@ -3878,6 +3881,7 @@ export async function abrirPuerto(
     renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
+    medirToque = !verCoro.hidden || !verNorte.hidden;
     encuadrar();
     if (!bocadillo.hidden) medirBocadillo();
   }
@@ -4170,7 +4174,15 @@ export async function abrirPuerto(
       nave.mirar(camara, pos, angulo, distancia, talla, dialogo.length === 1, ancho, alto);
     }
     else if (enVitrina && museo) museo.acercar(camara, distancia, ancho, alto);
-    else if (detalle) mirarDetalle(camara, detalle, angulo, distancia);
+    else if (detalle) {
+      mirarDetalle(camara, detalle, angulo, distancia);
+      // El pie permanece oculto mientras se toca el instrumento. Medir
+      // una vez al regresar al paseo o tras un cambio de orientación.
+      if (medirToque && !trabajo?.open) {
+        dejarHuecoAlPie(camara, !verCoro.hidden, ancho, alto, cabecera.offsetTop + cabecera.offsetHeight, pie.offsetTop);
+        medirToque = false;
+      }
+    }
     else if (casaActual) {
       angulo = T.MathUtils.clamp(angulo, -0.72, 0.72);
       const radio = distancia * 0.39;

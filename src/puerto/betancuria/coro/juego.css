@@ -39,7 +39,7 @@ dialog.diorama.vasijas {
 .vasijas .mandos .principal[aria-disabled='true'] {
   opacity: 0.76;
 }
-.vasijas .notas {
+.vasijas .notas:not([hidden]) {
   position: absolute;
   bottom: 0;
   left: 50%;

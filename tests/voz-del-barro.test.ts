@@ -16,6 +16,8 @@ import {
   recuperarCopla,
 } from '../src/sistemas/VozBarro';
 import { SaveManager } from '../src/sistemas/SaveManager';
+import { dejarHuecoAlPie, DISTANCIA_INICIAL, mirarDetalle } from '../src/puerto/encuadre';
+import { VISITAS } from '../src/puerto/betancuria/pasos';
 import { mesa } from '../src/puerto/betancuria/coro/mesa';
 import { muestraBarro } from '../src/puerto/betancuria/coro/sonido';
 
@@ -114,6 +116,23 @@ describe('La voz del barro', () => {
     expect(j.copla.at(-1)).toBe(1);
     expect(j.cantando).toBe(false);
     expect(base).toEqual([1, 0, 2]);
+  });
+  it('deshacer una nota con la melodía llena recupera también la primera, incluso si era un cero', () => {
+    const base = [0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1, 2];
+    const j = new VozBarro(0, true, base);
+    for (let k = 0; k < CAPACIDAD; k++) j.tocar(1);
+    expect(j.copla).toEqual(Array(CAPACIDAD).fill(1));
+    for (let k = 0; k < CAPACIDAD; k++) j.ayudar();
+    expect(j.copla).toEqual(base);
+    j.tocar(1);
+    j.pausar();
+    j.ayudar();
+    expect(j.copla).toEqual([...base.slice(1), 1]);
+    j.pausar();
+    j.ayudar();
+    expect(j.copla).toEqual(base);
+    j.ayudar();
+    expect(j.copla).toEqual(base.slice(0, -1));
   });
   it('solo guarda las notas del instrumento ganado y recupera las dos partes del eco', () => {
     const datos = new Map<string, string>();
@@ -214,6 +233,28 @@ describe('La voz del barro', () => {
     } finally {
       m.cerrar();
     }
+  });
+  it('mantiene la boca del coro entre los controles al cambiar la altura del pie', () => {
+    const camara = new T.PerspectiveCamera(37, 480 / 320, 0.5, 175);
+    const vasija = VISITAS.find(r => r.detalle?.motivo === 'vasija')!.detalle!;
+    for (const pie of [134, 185, 218, 278]) {
+      for (const zoom of [0.79, 1, 1.173]) {
+        mirarDetalle(camara, vasija, 1, DISTANCIA_INICIAL / zoom);
+        dejarHuecoAlPie(camara, true, 480, 320, 49, pie);
+        camara.updateMatrixWorld(true);
+        for (const y of [-0.214, 0, 0.214]) {
+          const borde = new T.Vector3(-0.854, vasija.y + y, vasija.z);
+          const p = borde.clone().project(camara);
+          const fila = 160 * (1 - p.y);
+          expect(fila).toBeGreaterThan(49);
+          expect(fila).toBeLessThan(pie);
+          const rayo = new T.Raycaster();
+          rayo.setFromCamera(new T.Vector2(p.x, p.y), camara);
+          expect(rayo.ray.distanceToPoint(borde)).toBeLessThan(1e-5);
+        }
+      }
+    }
+    expect(camara.view?.enabled).toBe(false);
   });
   it('genera soplos con la fundamental prevista y sin saturación', () => {
     for (const sampleRate of [16000, 48000]) {
