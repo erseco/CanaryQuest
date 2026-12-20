@@ -520,6 +520,12 @@
   pantalán se oye el repique de los cabos. El silencio del juego también
   se aplica a los pasos y al ambiente del puerto.
 
+- **Pedro Barba**. Desde Caleta de Sebo se llega al sendero de Los
+  Ladrillos. Desde el mapa se llega al pueblo. T sigue las diez paradas,
+  E cambia la vista y J mueve la marea. Prueba el pozo del Aguardiente
+  y las dos escaleras. El agua deja la roca a la vista en la primera.
+  Se simularon ida y vuelta a pie y en ferry, recarga, nueve pantallas,
+  giro de cámara, respuesta de las aves y movimiento reducido.
 - **La barquilla de Felo**. En Caleta de Sebo, J lleva hasta Felo en
   La Laja. Tras hablar con él, toca la barca o pulsa J para salir. Toca
   el mar o arrastra desde el bote para medir el impulso y suelta para
@@ -679,7 +685,7 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
-- La portada deja recorrer 21 paisajes y visitar el que está a la vista.
+- La portada deja recorrer 22 paisajes y visitar el que está a la vista.
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
   en los 20 originales, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
@@ -699,6 +705,7 @@
 
 ## Prioridades
 
-- Recorrer la costa hasta Pedro Barba y encontrar las huellas de su pasado pesquero.
+- Llevar agua al aljibe de Pedro Barba sin que el viento tape los surcos.
+- Bajar de La Frontera a Los Mimbres y el Charco Azul.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

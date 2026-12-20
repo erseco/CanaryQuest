@@ -4,7 +4,7 @@ import { LAJA } from '../sitios/sebo-plano';
 
 /** Granos redondeados y esquirlas claras sobre un fondo de jable.
  * Una única muestra para todas las calles y la pendiente de La Laja. */
-function granos(azar: () => number) {
+export function granos(azar: () => number) {
   const papel = document.createElement('canvas');
   papel.width = 512;
   papel.height = 342;

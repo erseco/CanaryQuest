@@ -369,6 +369,10 @@ export const MASPALOMAS = {
   },
 };
 export const VISITAS = {
+  'pedro-barba': {
+    nombre: 'Pedro Barba', zona: 'Teguise · La Graciosa',
+    descripcion: 'Haz bajar la marea en el embarcadero. Sigue el camino de las caleras hasta el pozo que se esconde bajo el mar.',
+  },
   joapira: {
     nombre: 'Candelaria y Joapira', zona: 'La Frontera · El Hierro',
     descripcion: 'Rodea la iglesia y trepa por la montaña roja hasta el campanario. ¿A dónde llega su voz?',
@@ -3547,4 +3551,75 @@ export const BREGA = {
   darVuelta: 'Girar el banderín',
   anverso: 'En el picón de Joapira, la torre blanca se asoma al terrero.',
   reverso: 'Dos camisetas y un mismo gesto. Al acabar, las luchadoras se dan la mano.',
+};
+
+export const PASEO_BARBA = {
+  bienvenida: 'Busca la piscina detrás del dique. Puedes cambiar la marea y seguir las piedras del sendero hasta Caleta de Sebo.',
+  venir: 'El primer tramo de jable lleva a Los Ladrillos. Sigue las piedras hacia Pedro Barba y busca un pozo en la orilla.',
+  bajar: 'Bajar la marea',
+  subir: 'Subir la marea',
+  proxima: 'Ir a',
+  atajos: {
+    ladrillos: 'Los Ladrillos', pozo: 'El pozo', conejos: 'La cala', calera: 'La calera',
+    aljibe: 'Al aljibe', jardin: 'Jardines', escuela: 'La escuela', playa: 'A la playa',
+    gradas: 'Escaleras', dique: 'Piscina',
+  },
+  piscina: 'Piscina',
+  colegio: 'Escuela',
+  cal: 'Calera',
+  aljibe: 'Aljibe',
+  grafia: 'Pedro Barba',
+  rio: 'El Río', famara: 'Famara', isla: 'La Graciosa',
+};
+export const BARBA = {
+  ladrillos: {
+    nombre: 'Cala de Los Ladrillos',
+    texto: 'Una sola casa frente al agua. En el camino de Caleta de Sebo a Pedro Barba, durante un buen rato esta es la única puerta que se ve.',
+    reverso: 'Mira la curva de la orilla. Pasada Caleta de Arriba, las piedras del camino se apartan del agua y se internan en el jable.',
+  },
+  pozo: {
+    nombre: 'Caleta del Aguardiente',
+    texto: '¿Un pozo en el mar? Baja la marea y mira la roca llana. Hay un pequeño círculo en medio de las lapas.',
+    reverso: 'Por ese agujero brota agua. El pozo artesiano queda a la vista en bajamar y desaparece cuando vuelve a subir la marea.',
+  },
+  conejos: {
+    nombre: 'Barranco de los Conejos',
+    texto: 'La piedra negra corta el oleaje. A su abrigo, el barranco acaba en una playita de arena clara.',
+    reverso: 'Ese saliente es Morro Negro. Por arriba se estrecha el camino. Sigue la doble hilera de piedras sobre la ladera.',
+  },
+  calera: {
+    nombre: 'Calera de Pedro Barba',
+    texto: 'Mira dentro de la calera. Aquí cocían piedra caliza. El calor la convertía en cal viva.',
+    reverso: 'Desde el camino se distinguen otras dos caleras. Una queda junto a la Caleta del Aguardiente y la otra en el Barranco de los Conejos.',
+  },
+  aljibe: {
+    nombre: 'Aljibe de Pedro Barba',
+    texto: 'Busca los surcos de la ladera. Cuando llueve conducen el agua hacia el aljibe. Una vez dentro queda a resguardo del sol.',
+    reverso: 'En la orilla viste un pozo que mana. Aquí cada gota tiene que venir del cielo. ¿Qué pasará si el viento llena los surcos de arena?',
+  },
+  jardin: {
+    nombre: 'Jardines de Pedro Barba',
+    texto: 'Hace casi un siglo se instalaron aquí familias de pescadores. Los patios con parras y flores llegaron después.',
+    reverso: 'Ahora se viene sobre todo a pasar temporadas. Asómate entre los muros bajos. Cada casa tiene un pequeño jardín diferente.',
+  },
+  escuela: {
+    nombre: 'Antigua escuela',
+    texto: 'En este pequeño caserío hubo hasta una escuela. En la pared hemos dibujado una lección de geografía.',
+    reverso: 'Fíjate en las dos orillas del dibujo. El Río es el brazo de mar que separa La Graciosa de Lanzarote. Al otro lado se levantan los riscos de Famara.',
+  },
+  playa: {
+    nombre: 'Playa de Pedro Barba',
+    texto: 'Mueve la marea. Al retirarse, el agua deja una franja de grava y arena húmeda al pie de las casas.',
+    reverso: 'Camina por la arena cerca del agua y mira cuánto duran tus pisadas. En el jable seco tardan más en borrarse.',
+  },
+  gradas: {
+    nombre: 'Dos escaleras',
+    texto: 'El embarcadero tiene dos escaleras. En bajamar, la más cercana a las casas se queda con los últimos peldaños en seco.',
+    reverso: 'Prueba a subir la marea. El agua alcanza otra vez las dos escaleras. A este embarcadero se viene a subir y bajar del barco.',
+  },
+  dique: {
+    nombre: 'Piscina del dique',
+    texto: 'Esta lámina de agua está dentro del propio dique. Mira cómo cambia el color a uno y otro lado del muro.',
+    reverso: 'Fuera, las olas rompen contra las piedras. Dentro, la piscina queda protegida. A lo lejos se dibuja la costa de Lanzarote.',
+  },
 };

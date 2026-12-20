@@ -2053,3 +2053,22 @@ Las tres series y las huellas móviles se inventaron para el juego.
 Dácil y Yaiza son personajes ficticios. Modelos articulados, vestuario,
 banderín, animación y efectos sonoros de creación propia, distribuidos
 con la licencia del proyecto.
+
+## De Caleta de Sebo a Pedro Barba
+
+El orden de las calas, el pozo artesiano de la Caleta del Aguardiente,
+las tres caleras y el aljibe siguen la [ruta 4 del OAPN](https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/centros-fincas/graciosa/lgra_folleto_ruta_04_tcm30-281436.pdf#page=2).
+La [memoria del Parque Natural del Archipiélago Chinijo](https://www.idecanarias.es/resources/PLA_ENP_URB/LZ/AD/L-02_Arhipielago_Chinijo/1006/TIP/prug_pn_achi_mi.pdf#page=144)
+documenta las 17 construcciones y los jardines, las [dos escaleras,
+la bajamar y la piscina del dique](https://www.idecanarias.es/resources/PLA_ENP_URB/LZ/AD/L-02_Arhipielago_Chinijo/1006/TIP/prug_pn_achi_mi.pdf#page=147) y la
+[antigua escuela](https://www.idecanarias.es/resources/PLA_ENP_URB/LZ/AD/L-02_Arhipielago_Chinijo/1006/TIP/prug_pn_achi_mi.pdf#page=200). Para la evolución del caserío,
+[Universidad de La Laguna](https://riull.ull.es/xmlui/bitstream/handle/915/792/Apuntes%20para%20el%20debate%20en%20torno%20a%20la%20tragedia%20de%20los%20comunes.pdf?isAllowed=y&sequence=1#page=125) y
+[Turismo de Canarias](https://www.holaislascanarias.com/experiencias/lo-que-no-te-puedes-perder-de-la-graciosa/). Para el contraste entre
+los afloramientos y el jable, [memoria geológica del IGME](https://info.igme.es/cartografiadigital/datos/magna50/memorias/MMagna1080IV.pdf#page=31).
+
+El trazado es una interpretación a escala de juego con distancias
+acortadas. El importador no obtuvo huellas de Catastro, IGN ni OSM.
+La distribución de parcelas, el mural, las plantas, la forma del pozo
+y la evolución de la marea son recreaciones. La maqueta, su postal,
+las animaciones y los sonidos se distribuyen con la licencia del proyecto.
+El paseo no sirve de guía para recorrer el litoral real.

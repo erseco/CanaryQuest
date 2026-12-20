@@ -81,6 +81,15 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     for (const x of [-7, -2, 3, 8]) caja(x, -5, 2, 6);
     caja(-9, 0, 19, 3, miel);
     ola();
+  } else if (id === 'pedro-barba') {
+    // Casas de cubierta plana y el dique con dos escaleras.
+    caja(-10, -5, 11, 7, papel);
+    caja(0, -8, 8, 10, papel);
+    caja(-7, -3, 3, 5, agua);
+    caja(2, -6, 4, 3, agua);
+    caja(-10, 2, 20, 2, miel);
+    for (const x of [-6, 2]) caja(x, 4, 3, 3, miel);
+    ola();
   } else if (id === 'joapira') {
     // Tres cuerpos blancos sobre la montaña de picón.
     g.fillStyle(0xc36842).fillTriangle(-11, 8, 0, 0, 11, 8);

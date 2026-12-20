@@ -130,6 +130,7 @@ export const ISLAS: Record<IslaId, Isla> = {
     nombre: 'La Graciosa',
     terminales: [{ id: 'lgr-caleta-sebo', nombre: 'Puerto de Caleta de Sebo', tipo: 'puerto', mapa: proyectarLugar(geografia['la-graciosa']['lgr-caleta-sebo']) }],
     mapaMundo: puntoCarta(-13.51, 29.25),
+    zonas: [{ mapa: 'pedro-barba', etiqueta: 'Pedro Barba' }],
   },
 };
 

@@ -6,6 +6,7 @@ import * as VILLA_PINO from '../puerto/sitios/teror-plano';
 import * as SANTA_ANA from '../puerto/sitios/vegueta-plano';
 import * as CALLE_MAYOR from '../puerto/sitios/triana-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
+import * as COSTA_BARBA from '../puerto/sitios/barba-plano';
 import * as JOAPIRA from '../puerto/sitios/joapira-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
 import * as PUNTA from '../puerto/sitios/orchilla-plano';
@@ -35,7 +36,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'teide' | 'timanfaya' | 'jameos' | 'caleta-de-sebo' | 'el-julan' | 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'joapira' | 'guinea' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
+export type Pueblo = 'teide' | 'timanfaya' | 'jameos' | 'caleta-de-sebo' | 'pedro-barba' | 'el-julan' | 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'joapira' | 'guinea' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -53,7 +54,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'teide' | 'timanfaya' | 'jameos' | 'sebo' | 'el-julan' | 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'joapira' | 'guinea' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
+  sitio?: 'teide' | 'timanfaya' | 'jameos' | 'sebo' | 'barba' | 'el-julan' | 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'joapira' | 'guinea' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -155,7 +156,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -163,7 +164,7 @@ export interface Rincon {
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
     /** Nota que suena en la esfera antigua del patio de Teror. */
     eco?: { indice: number; voz: 0 | 1 };
-    motivo?: JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
+    motivo?: COSTA_BARBA.Motivo | JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
     /** Mandos de observación de aves en los rincones. */
@@ -3707,6 +3708,18 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     rastro: JAMEOS_FISICOS.ESCALERA,
     rastroDe: { mision: JAMEOS_FISICOS.MISION, mapa: 'jameos', siempre: true },
   },
+  'pedro-barba': {
+    nombre: 'Pedro Barba', isla: 'la-graciosa', municipio: 'Teguise', poi: 'pedro-barba',
+    plano: {
+      sitio: 'barba', orillas: [], canales: [],
+      palmeras: [[-12.148,-6.544,4.467],[-.747,-6.392,5.067],[10.113,-6.862,3.966],[22.957,-7.239,5.29],
+        [-9.848,-17.514,4.31],[9.768,-17.025,5.426],[18.032,-25.83,6.192],[-12.642,-25.68,5.72]],
+      costa: 4.86, marAbierto: -2.467,
+      bruma: [42, 116], foco: [0, -3], suelos: COSTA_BARBA.SUELOS, vallas: COSTA_BARBA.VALLAS,
+    },
+    inicio: COSTA_BARBA.INICIO, casas: [], rincones: COSTA_BARBA.PARADAS,
+    salidas: { tierra: 'caleta-de-sebo' }, carretera: COSTA_BARBA.SALIDA,
+  },
   'caleta-de-sebo': {
     nombre: SEBO.nombre,
     personaje: {
@@ -3722,7 +3735,7 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sitio: 'sebo', orillas: [], canales: [], palmeras: [], costa: 5.34, marAbierto: -1.768,
       bruma: [37, 122], foco: [0, 3], suelos: SEBO_FISICO.SUELOS, vallas: SEBO_FISICO.VALLAS,
     },
-    salidas: { mar: 'ferry' },
+    salidas: { mar: 'ferry', tierra: 'pedro-barba' }, carretera: { x: 21.901, z: -11.18 },
     embarcadero: SEBO_FISICO.EMBARQUE, inicio: SEBO_FISICO.INICIO,
     casas: [{
       nombre: CARMEN.nombre, x: 1.592, z: -24.367, ancho: 7.372, fondo: 11.09, alto: 4.024,

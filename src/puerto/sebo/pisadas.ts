@@ -32,7 +32,12 @@ export function pisoSebo(x: number, z: number) {
 
 const maximo = 32;
 const { sin, cos, min } = Math;
-export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>) {
+interface Costa {
+  piso: typeof pisoSebo;
+  altura: (x: number, z: number) => number;
+}
+
+export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>, costa?: Costa) {
   const bota = new T.InstancedMesh(
     suela(),
     new T.MeshBasicMaterial({
@@ -68,19 +73,22 @@ export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>) {
   let indice = 0,
     emitido = 0;
   const { sonar, cabos, callar } = oirPuerto(audio);
-  function cota(z: number) {
-    return z > 0 ? -z / 8 : 0;
-  }
+  const cota = costa?.altura ?? ((_x: number, z: number) => z > 0 ? -z / 8 : 0);
+  const piso = costa?.piso ?? pisoSebo;
+  const normal = new T.Vector3(), arriba = new T.Vector3(0,1,0), rotar = new T.Quaternion();
   const pisar: Pisada = (x, z, rumbo, derecha, carrera, reducir) => {
-    const donde = pisoSebo(x, z);
+    const donde = piso(x, z);
     sonar(donde, (derecha ? 0.969 : 1.027) + 0.061 * carrera);
     if (donde !== 'jable' || Math.abs(z) < 0.18) return;
     // Los azulejos no cogen huella.
-    if (RINCONES.some(p => Math.abs(p.x - x) < 0.686 && Math.abs(p.z - z) < 0.686)) return;
+    if (!costa && RINCONES.some(p => Math.abs(p.x - x) < 0.686 && Math.abs(p.z - z) < 0.686)) return;
     const i = indice;
     indice = (indice + 1) % maximo;
-    const h = cota(z);
-    matriz.makeRotationX(h < 0 ? Math.atan(0.125) : 0);
+    const h = cota(x, z);
+    if (costa) {
+      normal.set(cota(x-.09, z) - cota(x+.09, z), .18, cota(x, z-.09) - cota(x, z+.09)).normalize();
+      matriz.makeRotationFromQuaternion(rotar.setFromUnitVectors(arriba, normal));
+    } else matriz.makeRotationX(h < 0 ? Math.atan(0.125) : 0);
     giro.makeRotationY(rumbo + (derecha ? 0.067 : -0.067));
     matriz.multiply(giro).setPosition(x, h + 0.009, z);
     bota.setMatrixAt(i, matriz);
@@ -89,8 +97,9 @@ export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>) {
     bota.instanceMatrix.needsUpdate = true;
     bota.instanceColor!.needsUpdate = true;
     soplo[i].edad = 0;
-    soplo[i].duracion = z > 4.06 ? 3.12 : 10.182 + 1.642 * sin(x + z);
-    if (reducir || z > 4.06 || carrera < 0.068) return;
+    const mojado = costa ? h < -.432 : z > 4.06;
+    soplo[i].duracion = mojado ? 3.12 : 10.182 + 1.642 * sin(x + z);
+    if (reducir || mojado || carrera < 0.068) return;
     const v = vuelos[emitido];
     emitido = (emitido + 1) % vuelos.length;
     v.x = x;
@@ -101,7 +110,7 @@ export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>) {
     v.fuerza = 0.43 + 0.684 * carrera;
   };
   function actualizar(dt: number, x: number, z: number, reducir: boolean) {
-    cabos(dt, x > -18.13 && x < -4.432 && Math.abs(z - 13) < 2.06);
+    if (!costa) cabos(dt, x > -18.13 && x < -4.432 && Math.abs(z - 13) < 2.06);
     let visibles = 0;
     for (let i = 0; i < bota.count; i++) {
       const u = soplo[i];
@@ -130,7 +139,7 @@ export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>) {
         const a = v.x + lado * v.dz - fondo * v.dx,
           b = v.z - lado * v.dx - fondo * v.dz;
         const r = 0.023 * min(1, h / 0.033);
-        matriz.makeScale(r, r * 0.811, r).setPosition(a, cota(b) + h, b);
+        matriz.makeScale(r, r * 0.811, r).setPosition(a, cota(a, b) + h, b);
         granos.setMatrixAt(n++, matriz);
       }
     }

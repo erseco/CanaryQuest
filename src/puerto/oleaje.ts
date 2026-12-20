@@ -7,7 +7,7 @@ const ALCANCE = 4;
 
 /** Intersección de las caras con el nivel del agua. Las piezas ya están
  * combinadas en lotes, así que también se leen los salientes y las escolleras. */
-export function huellaCosta(exterior: T.Group, barcos: T.Group[], ancho = ANCHO_COSTA) {
+export function huellaCosta(exterior: T.Group, barcos: T.Group[], ancho = ANCHO_COSTA, bajamar?: number) {
   const pixel = ancho / LADO;
   exterior.updateMatrixWorld(true);
   const datos = new Uint8Array(LADO * LADO * 2);
@@ -22,10 +22,17 @@ export function huellaCosta(exterior: T.Group, barcos: T.Group[], ancho = ANCHO_
       if (x >= 0 && x < LADO && z >= 0 && z < LADO) datos[2 * (z * LADO + x) + canal] = 255;
     }
   }
-  function cortar(solo: T.Vector3, u: T.Vector3, v: T.Vector3, canal: number) {
-    p.lerpVectors(solo, u, (NIVEL_MAR - solo.y) / (u.y - solo.y));
-    q.lerpVectors(solo, v, (NIVEL_MAR - solo.y) / (v.y - solo.y));
+  function cortar(solo: T.Vector3, u: T.Vector3, v: T.Vector3, canal: number, nivel: number) {
+    p.lerpVectors(solo, u, (nivel - solo.y) / (u.y - solo.y));
+    q.lerpVectors(solo, v, (nivel - solo.y) / (v.y - solo.y));
     segmento(canal);
+  }
+  function seccion(canal: number, nivel: number) {
+    const va = a.y >= nivel, vb = b.y >= nivel, vc = c.y >= nivel;
+    if (va === vb && vb === vc) return;
+    if (va === vb) cortar(c, a, b, canal, nivel);
+    else if (vb === vc) cortar(a, b, c, canal, nivel);
+    else cortar(b, a, c, canal, nivel);
   }
   function malla(o: T.Object3D, canal: number) {
     if (!(o instanceof T.Mesh) || o.material instanceof T.MeshBasicMaterial) return;
@@ -41,11 +48,10 @@ export function huellaCosta(exterior: T.Group, barcos: T.Group[], ancho = ANCHO_
         a.fromBufferAttribute(xyz, indices ? indices.getX(i) : i).applyMatrix4(matriz);
         b.fromBufferAttribute(xyz, indices ? indices.getX(i + 1) : i + 1).applyMatrix4(matriz);
         c.fromBufferAttribute(xyz, indices ? indices.getX(i + 2) : i + 2).applyMatrix4(matriz);
-        const va = a.y >= NIVEL_MAR, vb = b.y >= NIVEL_MAR, vc = c.y >= NIVEL_MAR;
-        if (va === vb && vb === vc) continue;
-        if (va === vb) cortar(c, a, b, canal);
-        else if (vb === vc) cortar(a, b, c, canal);
-        else cortar(b, a, c, canal);
+        seccion(canal, NIVEL_MAR);
+        // En Pedro Barba no hay barcos amarrados. El segundo canal
+        // guarda la línea de bajamar sin recorrer la escena otra vez.
+        if (bajamar !== undefined && !barcos.length) seccion(1, bajamar);
       }
     }
   }
@@ -116,6 +122,9 @@ export const colorAgua = `
   uniform float tiempo, oscuridad, costaZ, anchoCosta;
   uniform vec2 orilla;
   uniform float centroCosta, radioMar;
+  #ifdef PEDRO_BARBA
+    uniform float vaciante;
+  #endif
   #ifdef BARQUILLA
     uniform vec4 cascoMovil;
   #endif
@@ -128,6 +137,15 @@ export const colorAgua = `
     float dentro = 1. - smoothstep(.44, .498, max(abs(uvCosta.x), abs(uvCosta.y)));
     vec2 cercania = texture2D(huella, uvCosta + .5).rg * dentro;
     float arena = cercania.r, casco = cercania.g;
+    #ifdef PEDRO_BARBA
+      // Desplazar la orla en la playa por su pendiente exacta.
+      arena = mix(arena, casco, vaciante);
+      casco = 0.;
+      float playa = (1. - smoothstep(6.875, 8.163, abs(p.x - .59))) * smoothstep(1., 3., p.y);
+      float curva = .296 * cos((p.x - .59) * .377) * smoothstep(.685, .903, -pos.y);
+      float margen = abs(p.y + pos.y / .132 - curva);
+      arena = mix(arena, max(0., 1. - margen * .25), playa);
+    #endif
     #ifdef BARQUILLA
       // La embarcación prestada sale de su amarre. La posición y el eje
       // de la elipse viajan con ella sin recalcular el mapa de la costa.
@@ -147,6 +165,11 @@ export const colorAgua = `
     float costa = exp(-max(0., p.y - costaZ) * .28) * smoothstep(orilla.x - 4., orilla.x, p.x)
       * (1. - smoothstep(orilla.y, orilla.y + 4., p.x));
     float bajo = .44 * costa + .3 * arena + .11 * sin(p.x * .4 + p.y * .32) + .045 * agua;
+    #ifdef PEDRO_BARBA
+      float poza = smoothstep(13.9,14.58,p.x) * (1.-smoothstep(23.05,23.76,p.x))
+        * smoothstep(1.7,2.38,p.y) * (1.-smoothstep(11.,11.62,p.y));
+      bajo += .254 * poza;
+    #endif
     vec3 c = mix(vec3(.012, .218, .324), vec3(.103, .658, .535), clamp(bajo + .09, 0., 1.));
     // Las bandas de sol quedan atrapadas en las zonas de poco fondo.
     // Filtra las facetas de sol que ya ocupan menos de un píxel.
@@ -174,6 +197,10 @@ export const colorAgua = `
     float cascoOla = smoothstep(.88, 1., cos((1. - casco) * 41. - tiempo * 2.4 + .44 * a));
     float espuma = labio * (.33 + rotura * .56) + resaca * .43 * rotura
       + cascoOla * smoothstep(.62, .92, casco) * (.13 + .45 * rotura);
+    #ifdef PEDRO_BARBA
+      espuma *= 1. - .87 * poza;
+      c += vec3(.018,.064,.03) * poza * (1. - oscuridad) * (1. + a * b);
+    #endif
     c = mix(c, mix(vec3(.87, .97, .87), vec3(.18, .35, .39), oscuridad), min(.88, espuma));
     float luz = exp(-abs(abs(p.x) - 3.) * 2.) * exp(-abs(p.y - 4.) * .48);
     c += vec3(.8, .38, .08) * luz * smoothstep(.45, 1., a) * oscuridad;

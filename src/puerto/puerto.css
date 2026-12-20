@@ -779,3 +779,40 @@
   .puerto.interior.tahona article h2 { display: none; }
   .puerto.interior.tahona article p { line-height: 1.24; }
 }
+
+/* El control de la marea y el atajo del sendero permanecen a la vista
+   en ambas páginas sin comprimir el texto en una columna lateral. */
+.puerto article:has([data-accion="marea"]:not([hidden])) {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  box-sizing: border-box;
+  width: min(390px, 55vw);
+}
+.puerto article:has([data-accion="marea"]:not([hidden])) :is(small, h2, p) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.puerto article:has([data-accion="marea"]:not([hidden])) button {
+  min-height: 40px;
+  margin: 0;
+  padding: 4px 5px;
+  font-size: 13px;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .puerto article:has([data-accion="marea"]:not([hidden])) {
+    width: min(360px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+}
+@media (max-height: 500px) and (min-width: 510px) {
+  .puerto.observando article:has([data-accion="marea"]:not([hidden])) {
+    width: min(580px, calc(100vw - 205px));
+    max-width: calc(100vw - 205px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .puerto article:has([data-accion="marea"]:not([hidden])) :is(small, h2) { display: none; }
+}
