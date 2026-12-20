@@ -846,6 +846,9 @@
   objetos de visita cuando tapan al viajero. Para repetir la comprobación,
   cierra «Piedra de Arucas», gira siete veces a la izquierda y retrocede
   hasta el sombrajo. El personaje debe seguir a la vista.
+- Con Chispa y Bizcocho, visitar las Columnas curvas y la Colección
+  Naval. Al volver, los tres deben caber desde el primer fotograma.
+  Los animales se apartan al dar media vuelta en el sendero.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos

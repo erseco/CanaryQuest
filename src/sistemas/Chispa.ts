@@ -60,6 +60,9 @@ const CRUCE = 0.975,
   RESGUARDO = 0.728,
   RASTRO = 1.02,
   ANCHO = 0.55;
+// Cuando viajan los dos, el gato sigue al perro pero deja libre
+// también el sitio del viajero, incluso si este viene de frente.
+const BOTAS = 0.706;
 const GIROS = Array.from({ length: 24 }, (_, i) => (i * Math.PI) / 12);
 
 /** Cuando el viajero da media vuelta, las huellas siguen por el centro
@@ -75,23 +78,52 @@ export function paseoConChispa(rodear?: (desde: Paso, hasta: Paso) => Paso[]) {
   const pos = { x: 0, z: 0 };
   let activo = false;
 
-  function empezar(v: Paso, libre: Cabe) {
+  const anterior = { x: 0, z: 0 };
+  function empezar(v: Paso, libre: Cabe, viajero?: Paso) {
+    anterior.x = viajero?.x ?? v.x;
+    anterior.z = viajero?.z ?? v.z;
     activo = true;
     ladoX = ladoZ = 0;
     rodeo = [];
     pos.x = ultimoX = v.x;
     pos.z = ultimoZ = v.z;
+    // Un último peldaño puede estar a más de un paso de altura
+    // del rellano. Comprobar la continuidad escalón por escalón.
+    const cabe = (x: number, z: number) => {
+      if (viajero && Math.hypot(v.x + x - viajero.x, v.z + z - viajero.z) < BOTAS) return false;
+      let previo = v;
+      for (let i = 1; i <= 5; i++) {
+        const a = v.x + (x * i) / 5,
+          b = v.z + (z * i) / 5;
+        if (!libre(a, b, previo)) return false;
+        previo = { x: a, z: b };
+      }
+      return true;
+    };
     for (const [x, z] of [
       [0.92, 0.34],
       [-0.92, 0.34],
-      [0, -0.91],
+      [0.576, 0.634],
+      [-0.576, 0.634],
       [0, 0.91],
+      [0, -0.91],
       [0.67, 0],
       [-0.67, 0],
       [0, 0.67],
       [0, -0.67],
     ]) {
-      if (libre(v.x + x, v.z + z, v) && libre(v.x + x / 2, v.z + z / 2, v)) {
+      if (cabe(x, z)) {
+        pos.x += x;
+        pos.z += z;
+        break;
+      }
+    }
+    // Una escalerilla o una esquina pueden dejar solo un hueco oblicuo.
+    if (pos.x === v.x && pos.z === v.z) {
+      for (const a of GIROS) {
+        const x = Math.cos(a) * 0.839,
+          z = Math.sin(a) * 0.839;
+        if (!cabe(x, z)) continue;
         pos.x += x;
         pos.z += z;
         break;
@@ -151,13 +183,44 @@ export function paseoConChispa(rodear?: (desde: Paso, hasta: Paso) => Paso[]) {
     return huella;
   }
 
-  function avanzar(v: Paso, ax: number, az: number, libre: Cabe, dt: number) {
+  const sinCruce = () => 1;
+  function lateralLibre(otro: Paso | undefined, ax: number, az: number, libre: Cabe) {
+    if (!otro) return sinCruce;
+    const paso = Math.hypot(ax, az);
+    if (paso < 0.0001) return sinCruce;
+    const x = pos.x - otro.x,
+      z = pos.z - otro.z;
+    const distancia = Math.hypot(x, z);
+    if (distancia > 1.312 || x * ax + z * az <= 0) return sinCruce;
+    // Si a la altura de la mascota el pretil cierra un lado del
+    // cruce, apartarse al otro mientras queda distancia para girar.
+    const u = -az / paso,
+      w = ax / paso;
+    const actual = x * u + z * w;
+    let signo = 0;
+    if (distancia > 0.695 && Math.abs(actual) < ANCHO) {
+      const px = pos.x - u * actual,
+        pz = pos.z - w * actual;
+      const s = actual >= 0 ? 1 : -1;
+      if (!libre(px + s * u * ANCHO, pz + s * w * ANCHO, pos) && libre(px - s * u * ANCHO, pz - s * w * ANCHO, pos))
+        signo = -s;
+    }
+    return (b: Paso) => {
+      const f = (b.x - otro.x) * u + (b.z - otro.z) * w;
+      return signo ? signo * f : Math.abs(f);
+    };
+  }
+
+  function avanzar(v: Paso, ax: number, az: number, libre: Cabe, dt: number, viajero?: Paso, ux = 0, uz = 0) {
     const huella = rastro.seguir(v.x, v.z),
       desde = pos;
     // Al recortar una esquina el perro puede quedar al otro lado de
     // una valla. Usa los mismos cruces que el viajero para reunirse.
     const lejos = Math.hypot(v.x - desde.x, v.z - desde.z);
-    if (Math.hypot(ax, az) < 0.000001 && lejos > 0.69 && lejos < 1.17) return desde;
+    const distancia = (b: Paso) => (viajero ? Math.hypot(b.x - viajero.x, b.z - viajero.z) : Infinity);
+    const margen = lateralLibre(viajero, ux, uz, libre);
+    const apartado = (b: Paso) => distancia(b) >= BOTAS && margen(b) >= ANCHO;
+    if (Math.hypot(ax, az) < 0.000001 && lejos > 0.69 && lejos < 1.17 && apartado(desde)) return desde;
     if (lejos < 1.17) rodeo.length = 0;
     if (!rodeo.length && lejos > 1.31 && rodear) {
       const ruta = rodear(desde, v);
@@ -173,39 +236,56 @@ export function paseoConChispa(rodear?: (desde: Paso, hasta: Paso) => Paso[]) {
     const cerca = (b: Paso) => Math.hypot(b.x - v.x, b.z - v.z);
     // Proyección sobre la perpendicular a la marcha. Si el viajero
     // viene de frente, dejarle sitio antes de tocarle las botas.
-    const r = Math.hypot(ax, az);
-    const deFrente = r > 0.0001 && (pos.x - v.x) * ax + (pos.z - v.z) * az > 0 && cerca(pos) < 1.07;
-    const lateral = (b: Paso) => (deFrente ? Math.abs((b.x - v.x) * az - (b.z - v.z) * ax) / r : 1);
-    if (d <= limite && cerca(fin) >= RESGUARDO && lateral(fin) >= ANCHO && libre(fin.x, fin.z, desde)) return fin;
+    const lateral = lateralLibre(v, ax, az, libre);
+    const deFrente = lateral !== sinCruce;
+    if (
+      d <= limite &&
+      cerca(fin) >= RESGUARDO &&
+      lateral(fin) >= ANCHO &&
+      apartado(fin) &&
+      libre(fin.x, fin.z, desde)
+    )
+      return fin;
     // Girar con la velocidad limitada. Un rodeo corto cuesta menos
     // que acercar el hocico a las botas.
     const puntuacion = (b: Paso) =>
       Math.hypot(b.x - fin.x, b.z - fin.z) +
       (deFrente ? 1 : 4) * Math.max(0, RESGUARDO - cerca(b)) +
       12 * Math.max(0, 0.53 - cerca(b)) +
-      3 * Math.max(0, ANCHO - lateral(b));
+      3 * Math.max(0, ANCHO - lateral(b)) +
+      (viajero
+        ? 4 * Math.max(0, BOTAS - distancia(b)) +
+          15 * Math.max(0, 0.531 - distancia(b)) +
+          3 * Math.max(0, ANCHO - margen(b))
+        : 0);
     let mejor = desde,
       min = puntuacion(desde);
     const angulo = Math.atan2(z, x);
-    const largo = Math.min(limite, Math.max(d, RESGUARDO - cerca(desde), ANCHO - lateral(desde)));
+    const largo = Math.min(
+      limite,
+      Math.max(d, RESGUARDO - cerca(desde), ANCHO - lateral(desde), BOTAS - distancia(desde), ANCHO - margen(desde)),
+    );
     for (const a of GIROS) {
       const b = { x: desde.x + largo * Math.cos(angulo + a), z: desde.z + largo * Math.sin(angulo + a) };
       const valor = puntuacion(b);
       if (valor < min && libre(b.x, b.z, desde) && libre((b.x + desde.x) / 2, (b.z + desde.z) / 2, desde)) {
         mejor = b;
         min = valor;
-        if (a === 0 && cerca(b) >= RESGUARDO && lateral(b) >= ANCHO) break;
+        if (a === 0 && cerca(b) >= RESGUARDO && lateral(b) >= ANCHO && apartado(b)) break;
       }
     }
     return mejor;
   }
-  function seguir(v: Paso, dt: number, libre: Cabe) {
-    if (!activo || Math.hypot(v.x - ultimoX, v.z - ultimoZ) > 2) empezar(v, libre);
+  function seguir(v: Paso, dt: number, libre: Cabe, viajero?: Paso) {
+    if (!activo || Math.hypot(v.x - ultimoX, v.z - ultimoZ) > 2) empezar(v, libre, viajero);
     const x = v.x - ultimoX,
       z = v.z - ultimoZ;
     // Limitar también la longitud de cada paso del viajero. Un giro
     // corriendo recorre más de 30 cm por fotograma a 20 imágenes/s.
-    const n = Math.max(1, Math.ceil(Math.hypot(x, z) / 0.093));
+    const u = viajero ? viajero.x - anterior.x : 0,
+      w = viajero ? viajero.z - anterior.z : 0;
+    const n = Math.max(1, Math.ceil(Math.max(Math.hypot(x, z), Math.hypot(u, w)) / 0.093));
+    const persona = viajero && { x: anterior.x, z: anterior.z };
     const tramo = { x: ultimoX, z: ultimoZ };
     for (let i = 1; i <= n; i++) {
       const ax = ultimoX + (x * i) / n,
@@ -214,12 +294,18 @@ export function paseoConChispa(rodear?: (desde: Paso, hasta: Paso) => Paso[]) {
         dz = az - tramo.z;
       tramo.x = ax;
       tramo.z = az;
-      const b = avanzar(tramo, dx, dz, libre, dt / n);
+      if (persona) {
+        persona.x = anterior.x + (u * i) / n;
+        persona.z = anterior.z + (w * i) / n;
+      }
+      const b = avanzar(tramo, dx, dz, libre, dt / n, persona, u / n, w / n);
       pos.x = b.x;
       pos.z = b.z;
     }
     ultimoX = v.x;
     ultimoZ = v.z;
+    anterior.x = viajero?.x ?? v.x;
+    anterior.z = viajero?.z ?? v.z;
     return pos;
   }
   return { empezar, seguir };

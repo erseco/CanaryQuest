@@ -122,7 +122,7 @@ export function crearBizcocho(pueblo: Pueblo, p: Partida, modelo = crearGatito()
     if (pueblo === 'risco-san-nicolas' && !p.bizcocho) return;
     grupo.visible = jugador.visible && !!p.bizcocho;
     const guia = p.chispa && perro?.visible ? perro : jugador;
-    const paso = seguir(guia, casa, dt, reducir);
+    const paso = seguir(guia, casa, dt, reducir, undefined, guia === jugador ? undefined : jugador.position);
     if (grupo.visible) animar(dt, t, paso, 0, false, false, reducir);
   }
   return { grupo, actualizar };
@@ -134,7 +134,8 @@ function paseoMascota(pueblo: Pueblo, grupo: T.Group) {
   const paseo = paseoConChispa((de, a) => (anterior ? [] : rutaPuerto(de, a, pueblo)));
   let anterior: CasaPuerto | undefined;
   let guia: T.Group | undefined;
-  return (jugador: T.Group, casa: CasaPuerto | undefined, dt: number, reducir: boolean, playa?: { x: number; z: number }) => {
+  return (jugador: T.Group, casa: CasaPuerto | undefined, dt: number, reducir: boolean,
+    playa?: { x: number; z: number }, viajero?: T.Vector3) => {
     const pos = grupo.position;
     if (!grupo.visible) {
       guia = undefined;
@@ -153,11 +154,11 @@ function paseoMascota(pueblo: Pueblo, grupo: T.Group) {
             Math.abs(alturaPaseo(a, b, pueblo) - alturaPaseo(huella.x, huella.z, pueblo)) < 0.38;
       const llegada = jugador !== guia || casa !== anterior;
       if (llegada) {
-        paseo.empezar(jugador.position, libre);
+        paseo.empezar(jugador.position, libre, viajero);
         anterior = casa;
         guia = jugador;
       }
-      const meta = paseo.seguir(jugador.position, dt, libre);
+      const meta = paseo.seguir(jugador.position, dt, libre, viajero);
       if (llegada || Math.hypot(pos.x - meta.x, pos.z - meta.z) > 2) {
         pos.set(meta.x, 0, meta.z);
         grupo.rotation.y = Math.atan2(x - pos.x, z - pos.z);
