@@ -76,6 +76,7 @@ export interface Sitio {
   corchos?: ReturnType<typeof import('./brazadas/flota').flotaDeCorcho>;
   /** El mismo cofre que en el mapa clásico. Al cargar se restituye la tapa sin animación. */
   abrirCofre?: (inmediato: boolean) => void;
+  regarAljibe?: (rondas: number) => void;
   iluminarBrujula?: (simbolos: readonly import('../data/islas').IslaId[]) => void;
   /** Bordado que conserva la vecina al volver a los lavaderos. */
   tender?: (puntadas: number[], colgado: boolean) => void;
@@ -1020,6 +1021,7 @@ export function crearMaqueta(
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'teror' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,
+    regarAljibe: sitio?.regarAljibe,
     iluminarBrujula: sitio?.iluminarBrujula,
     tender: sitio?.tender,
     pardelas: sitio?.pardelas,

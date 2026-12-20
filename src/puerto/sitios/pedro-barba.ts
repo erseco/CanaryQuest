@@ -15,12 +15,13 @@ export function trazarBarba(t: Taller): Sitio {
   embarcadero(o);
   caserio(o);
   caleras(o);
-  aljibe(o);
+  const regarAljibe = aljibe(o);
   const fuente = pozo(o);
   o.cerrar();
   const pasos = pisadasBarba(o);
   return {
     hitos: o.hitos,
+    regarAljibe,
     recortables: [...o.recortables, arena],
     amarres: [],
     enSeco: [],

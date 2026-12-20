@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { mato } from './mato';
+import { tallerDePiezas } from '../piezas';
 import type { Obras } from '../sitios/pinar-taller';
 import { BARBA, PASEO_BARBA } from '../../data/dialogos';
 import { BOCA, HORNO, POZO, perfilSenda } from '../sitios/barba-plano';
@@ -117,6 +119,23 @@ export function aljibe(o: Obras) {
   bloque('#be6b38', x + 0.942, 1.774, z - 0.265, 0.281, 0.076, 0.083);
   for (let i = 0; i < 3; i++)
     bloque('#a4825f', x, 0.099 + i * 0.116, z + 1.086 - 0.182 * i, 1.43, 0.2 + 0.094 * i, 0.184);
+  const t = tallerDePiezas(), modelo = new T.Group();
+  mato(t);
+  t.reunir(modelo);
+  const macetas = [[-1.482, -0.084], [1.476, -0.131], [-1.422, -1.32]].map(([u, v], i) => {
+    tocar(id, '#bf5f32', x + u, 0.79, z + v, 0.46, 0.291, 0.46, formas.poste);
+    pieza(formas.poste, '#ffcea1', x + u, 0.911, z + v, 0.503, 0.089, 0.503);
+    pieza(formas.poste, '#724232', x + u, 0.962, z + v, 0.387, 0.029, 0.387);
+    const brote = modelo.clone();
+    brote.position.set(x + u, 0.941, z + v);
+    brote.rotation.y = 2.393 * i;
+    brote.name = 'Mato del aljibe';
+    brote.scale.setScalar(0.657);
+    brote.visible = false;
+    o.t.escena.add(brote);
+    return brote;
+  });
+  return (n: number) => macetas.forEach((m, i) => { m.visible = i < n; });
 }
 
 export function pozo(o: Obras) {

@@ -527,6 +527,14 @@
   y las dos escaleras. El agua deja la roca a la vista en la primera.
   Se simularon ida y vuelta a pie y en ferry, recarga, nueve pantallas,
   giro de cámara, respuesta de las aves y movimiento reducido.
+- **El agua y el jable**. V lleva al aljibe de Pedro Barba. Toca el
+  brocal, «Jugar» o V otra vez. Frena las corrientes de arena plantando
+  en las macetas. Toca un mato para moverlo o usa flechas y E. H señala
+  un cruce, R reinicia el tablero, P pausa y Esc vuelve al brocal.
+  Se guarda cada movimiento de los matos en `aguada`. Las tres rondas
+  hacen florecer las macetas del paseo y dejan un jarrillo que se puede
+  volcar en el cuaderno. Se probaron las 690 posiciones incompletas,
+  doce partidas táctiles y la recarga desde el título.
 - **La barquilla de Felo**. En Caleta de Sebo, J lleva hasta Felo en
   La Laja. Tras hablar con él, toca la barca o pulsa J para salir. Toca
   el mar o arrastra desde el bote para medir el impulso y suelta para
@@ -706,7 +714,7 @@
 
 ## Prioridades
 
-- Llevar agua al aljibe de Pedro Barba sin que el viento tape los surcos.
 - Bajar de La Frontera a Los Mimbres y el Charco Azul.
+- Dar forma a un cesto herreño con las varas ya preparadas.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

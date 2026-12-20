@@ -1,0 +1,52 @@
+dialog.diorama.aguada {
+  background: linear-gradient(#193442db, transparent 19%, transparent 73%, #162938f2);
+}
+.aguada .campo {
+  cursor: pointer;
+}
+.aguada .posicion-aguada {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.aguada p {
+  background: #293540f5;
+  border-color: #ffe8b7;
+}
+.aguada .mandos .principal {
+  min-width: 8rem;
+}
+@media (max-width: 400px) {
+  .aguada .mandos .principal {
+    min-width: 6.71rem;
+  }
+  .aguada .mandos button:not(.volver) {
+    padding-inline: 0.38em;
+  }
+  .aguada h2 {
+    font-size: 15px;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  .aguada header h2 {
+    font-size: 15px;
+  }
+  .aguada header small {
+    font-size: 11px;
+  }
+  .aguada .mandos .guia {
+    font-size: 12px;
+    padding-inline: 0.15em;
+  }
+}
+@media (max-height: 340px) and (min-aspect-ratio: 7/5) {
+  .aguada header h2 {
+    font-size: 14px;
+  }
+  .aguada .mandos button {
+    min-height: 39px;
+  }
+}

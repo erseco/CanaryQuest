@@ -1,3 +1,4 @@
+import { JARRILLO, recuperarSurco, type Surco } from './Surcos';
 import { BANDERIN, marcaDeBrega } from './Apoyos';
 import { CAJA_SARO, marcaDomingo, type MarcaDomingo } from './TablasDomingo';
 import { leerRepique, type Golpe } from './Repique';
@@ -87,6 +88,8 @@ export interface Partida {
   domingo?: MarcaDomingo;
   /** Apoyos completos en las tres series de Joapira. */
   brega?: number;
+  /** Macetas ocupadas y última posición en la maqueta del aljibe. */
+  aguada?: Surco;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
   disco?: HuellaSol;
   /** Luces que ya han atravesado el disco en el encuentro con Guayota. */
@@ -180,6 +183,11 @@ export const SaveManager = {
         const h = !dato.inventario.includes(SOL) && recuperarSol(dato.disco);
         if (h) dato.disco = h;
         else delete dato.disco;
+      }
+      if (dato.aguada !== undefined) {
+        const marca = !dato.inventario.includes(JARRILLO) && recuperarSurco(dato.aguada);
+        if (marca) dato.aguada = marca;
+        else delete dato.aguada;
       }
       if (dato.brega !== undefined) {
         const marca = !dato.inventario.includes(BANDERIN) && marcaDeBrega(dato.brega);

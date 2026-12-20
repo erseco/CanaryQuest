@@ -2072,3 +2072,15 @@ La distribución de parcelas, el mural, las plantas, la forma del pozo
 y la evolución de la marea son recreaciones. La maqueta, su postal,
 las animaciones y los sonidos se distribuyen con la licencia del proyecto.
 El paseo no sirve de guía para recorrer el litoral real.
+
+
+## El agua y el jable
+
+La maqueta se juega junto al aljibe de Pedro Barba. Recrea de forma
+libre un episodio de las aguadas de **Caleta de Sebo**. Al quemar matos
+para producir cal, las arenas avanzaron sobre los canales que recogían
+agua de lluvia. Lo recoge la [investigación de la Universidad de La
+Laguna](https://riull.ull.es/xmlui/bitstream/handle/915/792/Apuntes%20para%20el%20debate%20en%20torno%20a%20la%20tragedia%20de%20los%20comunes.pdf?isAllowed=y&sequence=1#page=125).
+El trazado de los canales, las macetas y el jarrillo son invenciones del
+juego. Los modelos, el dibujo del cuaderno, la animación y los sonidos
+sintetizados son originales y se publican con la licencia del proyecto.

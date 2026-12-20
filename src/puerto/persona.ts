@@ -498,6 +498,22 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
         codo.localToWorld(manos[i].set(0, -0.159, 0.012));
       }
     },
+    plantar(peso: number) {
+      // La rodilla se adelanta y el talón permanece en tierra al agacharse.
+      const a = 0.864 * peso;
+      pelvis.position.y = CADERA - 2 * HUESO * (1 - Math.cos(a));
+      for (const { muslo, rodilla, bota } of piernas) {
+        muslo.rotation.x = -a;
+        rodilla.rotation.x = 2 * a;
+        bota.rotation.x = -a;
+      }
+      tronco.rotation.x += 0.841 * peso;
+      cabeza.rotation.x -= 0.369 * peso;
+      for (const { brazo, codo } of brazos) {
+        brazo.rotation.x -= 1.36 * peso;
+        codo.rotation.x -= 0.187 * peso;
+      }
+    },
     saltarConDisco(u: number) {
       // Un pie lleva el salto, el de atrás se recoge y llega después.
       const vuelo = Math.sin(Math.PI * u);

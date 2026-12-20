@@ -1,4 +1,5 @@
 import { cuantasLuces } from '../sistemas/AgujaTeide';
+import { JARRILLO } from '../sistemas/Surcos';
 import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { PASAJE_TRIANA } from '../sistemas/Tranvia';
@@ -71,6 +72,13 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
         contenido.append(aviso);
       }
       if (tipo === 'inventario') {
+        if (partida.inventario.includes(JARRILLO)) {
+          const figura = document.createElement('figure');
+          contenido.append(figura);
+          void import('./barba/alcogida').then(({ alcogida }) => {
+            if (dialogo.open && figura.isConnected) alcogida(figura);
+          }).catch(() => figura.remove());
+        }
         if (partida.inventario.includes(BANDERIN)) {
           const figura = document.createElement('figure');
           contenido.append(figura);

@@ -937,6 +937,7 @@ export const CUADERNO = {
     'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
+    'jarrillo-del-jable': 'Recuerdo del aljibe de Pedro Barba. Vuelca el jarrillo para ver cómo los matos protegen la entrada del agua.',
     'banderin-de-joapira': 'Azul y grana. Dácil y Yaiza te lo dieron tras entrenar en el terrero Ramón Méndez de La Frontera.',
     'caja-de-saro': 'Una Alameda de madera. Al darle cuerda por la noche salen la luna, la naranja, el pan y el tarro de miel.',
     'chapa-de-los-canes': 'Ponle la chapa a Chispa en Menú → Mi viajero. El sol le da el aspecto de Lumbre y la luna, el de Sombra.',
@@ -975,6 +976,7 @@ export const CUADERNO = {
     'panuelo-de-las-dos-coladas': 'Pañuelo de las dos coladas',
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'chapa-de-los-canes': 'Chapa de los canes',
+    'jarrillo-del-jable': 'Jarrillo del jable',
     'banderin-de-joapira': 'Banderín de Joapira',
     'caja-de-saro': 'Caja de Saro',
     'pasaje-de-triana': 'Pasaje de Triana',
@@ -3558,7 +3560,7 @@ export const BREGA = {
 };
 
 export const PASEO_BARBA = {
-  bienvenida: 'Busca la piscina detrás del dique. Puedes cambiar la marea y seguir las piedras del sendero hasta Caleta de Sebo.',
+  bienvenida: 'Busca la piscina tras el dique. En el aljibe te espera una maqueta. Elige «Aljibe de Pedro Barba» o pulsa V para llegar.',
   venir: 'El primer tramo de jable lleva a Los Ladrillos. Sigue las piedras hacia Pedro Barba y busca un pozo en la orilla.',
   bajar: 'Bajar la marea',
   subir: 'Subir la marea',
@@ -3599,7 +3601,7 @@ export const BARBA = {
   aljibe: {
     nombre: 'Aljibe de Pedro Barba',
     texto: 'Busca los surcos de la ladera. Cuando llueve conducen el agua hacia el aljibe. Una vez dentro queda a resguardo del sol.',
-    reverso: 'En la orilla viste un pozo que mana. Aquí cada gota tiene que venir del cielo. ¿Qué pasará si el viento llena los surcos de arena?',
+    reverso: 'En Caleta de Sebo, la arena llegó a taponar los canales de lluvia. Toca el brocal o pulsa V para probar la maqueta.',
   },
   jardin: {
     nombre: 'Jardines de Pedro Barba',
@@ -3626,4 +3628,53 @@ export const BARBA = {
     texto: 'Esta lámina de agua está dentro del propio dique. Mira cómo cambia el color a uno y otro lado del muro.',
     reverso: 'Fuera, las olas rompen contra las piedras. Dentro, la piscina queda protegida. A lo lejos se dibuja la costa de Lanzarote.',
   },
+};
+
+
+export const AGUADA = {
+  titulo: 'El agua y el jable',
+  abrir: 'Jugar',
+  seguir: 'Continuar',
+  repetir: 'Practicar',
+  volver: 'Reiniciar este tablero',
+  mandos: 'Toca una maceta o usa las flechas y E. H da una pista.',
+  fases: ['El cruce', 'Cinco canales', 'La lluvia'],
+  pistas: [
+    'Toca una maceta para plantar el mato. Busca el cruce donde frene las dos corrientes de arena.',
+    'La arena viene de las flechas rojas. Reparte tres matos para quitar las cinco cruces.',
+    'Cuatro matos para ocho canales. ¿Dónde puede cada uno frenar arena de dos lados?',
+  ],
+  finales: [
+    '¡Agua en el aljibe! Un solo mato ha protegido dos canales.',
+    'En Caleta de Sebo se quemaron matos para hacer cal. La arena avanzó y tapó los canales de lluvia.',
+    '¡Tienes el jarrillo del jable! Búscalo en el cuaderno. La arena se ha quedado entre los matos.',
+  ],
+  practica: 'Los ocho canales llevan agua. Tu jarrillo sigue en el cuaderno.',
+  guia: 'Pista', ocultar: 'Sin pista',
+  piedra: 'En la losa no hay tierra. Elige una maceta redonda con una cruz de madera.',
+  falta: 'Te has quedado sin matos. Toca uno que ya plantaste para recuperarlo.',
+  mover: 'Puedes mover un mato. Tócalo para recogerlo y busca un cruce libre.',
+  pausa: 'El viento se ha parado. Continúa cuando quieras.',
+  recogido: 'Mato recuperado. ¿Dónde quedaría a resguardo más de un canal?',
+  acierto: 'La flecha azul marca un canal limpio. ¿Qué cruces quedan por despejar?',
+  doblado: 'Este mato no frena más arena. Prueba otro cruce.',
+  izquierda: 'Desde la izquierda, filas',
+  arriba: 'Desde arriba, columnas',
+  protegidas: 'Todas a cubierto',
+  ocupadas: 'Matos colocados',
+  libre: 'Sin matos',
+  macetas: 'Macetas en las columnas',
+  guiaActiva: 'H quita la pista. E sigue el rombo.',
+  terreno: 'En la maqueta, las filas se cuentan de arriba abajo y las columnas de izquierda a derecha.',
+  espera: 'En camino', plantar: 'Plantar', recoger: 'Recoger', buscar: 'Ver pista',
+  resolver: 'Ir y plantar', levantar: 'Ir y recoger',
+  salir: 'Al paseo', otra: 'Otra vez', siguiente: 'Siguiente', fin: 'El jarrillo',
+  marca: (ronda: number, hechos: number, total: number) => `${ronda+1} de 3 · Agua ${hechos}/${total}`,
+  reserva: (n: number) => `${n} ${n===1?'mato':'matos'}`,
+  sugerencia: (celda: number, quitar: boolean) => `${quitar?'Recoge el mato':'Planta un mato'} en la fila ${1+Math.floor(celda/4)}, columna ${1+celda%4}. Toca el rombo o pulsa E.`,
+  donde: (n:number) => `Fila ${1+Math.floor(n/4)}, columna ${1+n%4}`,
+  regar: 'Volcar el jarrillo',
+  llenar: 'Volver a llenarlo',
+  cara: 'Los matos frenan el jable que arrastra el viento.',
+  reverso: 'El agua de lluvia corre por la ladera hasta el aljibe.',
 };
