@@ -90,6 +90,15 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-10, 2, 20, 2, miel);
     for (const x of [-6, 2]) caja(x, 4, 3, 3, miel);
     ola();
+  } else if (id === 'el-sabinar') {
+    // Madera clara. El arco deformado por el viento llega al suelo.
+    trazo(8, 6, 6, -3, papel, 3);
+    trazo(6, -3, 3, -6, papel, 3);
+    trazo(3, -6, -2, -4, papel, 3);
+    trazo(6, 0, -3, -3, papel);
+    g.fillStyle(agua).fillTriangle(-1, -8, -9, 0, -4, 5);
+    g.fillStyle(agua).fillTriangle(-9, -1, -10, 5, -4, 5);
+    trazo(-11, 6, 10, 6, miel);
   } else if (id === 'charco-azul') {
     // Colada sobre el agua y una estrella que señala el norte.
     trazo(-9, 3, -7, -4, miel, 3);

@@ -370,6 +370,12 @@
   La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
+- **El Sabinar**. Desde Orchilla, sigue la pista al norte. T enlaza siete
+  paradas y E cambia de vista. Rodea el cordón, busca el segundo tronco,
+  compara las copas con la vaguada y espera al caminero junto al panel.
+  Se probaron las 72 rutas, el regreso al faro, la recarga desde el mapa,
+  la postal y ambos planos con controles de 14 tamaños. El relieve está
+  modelado a mano. El importador no pudo conectar con Catastro, IGN ni OSM.
 - **Faro de Orchilla**. Toca la torre y avanza el relato para ver la
   linterna en marcha al anochecer. El camino del norte permite encuadrar
   el faro en el globo del meridiano. El de levante baja hasta el muelle
@@ -761,6 +767,6 @@
 
 ## Prioridades
 
-- Ampliar el oeste de El Hierro con El Sabinar y el santuario de Los Reyes.
+- Enlazar La Dehesa con el santuario de Los Reyes y recorrer la nave.
 - Revisar el interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

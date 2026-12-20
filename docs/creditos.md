@@ -2148,3 +2148,20 @@ y ensanchado los accesos para el paseo. Todo el relieve, el agua,
 la vegetación, la maqueta, los sonidos y la postal son creaciones del
 juego bajo la licencia del proyecto. No se incluyen imágenes, teselas,
 texturas ni modelos extraídos de esas páginas.
+
+## El Sabinar y La Dehesa
+
+Se tomó como referencia la [ficha de la sabina de El Hierro](https://valconmac2.eu/asmacs/asmac-052-la-sabina-de-el-hierro/)
+para la proporción del árbol, el tocón y el efecto del alisio. La
+[ruta de Los Reyes a El Sabinar](https://www3.gobiernodecanarias.org/medusa/ecoescuela/recursosdigitales/files/formidable/6/cd-04-0000015-recorrido-elhierro.pdf)
+describe los muros y las señales del sendero. La [ficha de SEO/BirdLife](https://seo.org/ave/bisbita-caminero/)
+orientó el plumaje, la búsqueda de insectos y el reclamo del caminero.
+
+Se consultaron el [claro en Google Maps](https://www.google.com/maps/@27.74886,-18.12698,190m/data=!3m1!1e3)
+y las vistas de Adrian Candela de julio de 2018 desde el
+[este](https://www.google.com/maps/@27.7489693,-18.127024,3a,75y,198.71h,65.18t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgID45OCx2gE!2e10!3e11)
+y el [norte del cordón](https://www.google.com/maps/@27.7490402,-18.1270766,3a,75y,190.24h,82.44t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgID45NCUYQ!2e10!3e11).
+La pista se ha acortado y el relieve, el mirador y el tamaño del ave
+se han adaptado al paseo. El modelo, la vegetación, la animación,
+los sonidos sintetizados y la postal son originales del juego bajo la
+licencia del proyecto. No se incorporan fotos, grabaciones ni teselas.

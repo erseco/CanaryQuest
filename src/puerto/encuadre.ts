@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { mirarSabinar, seguirSabinar } from './sabinar/camara';
 import { mirarVega } from './betancuria/camara';
 import { mirarBarba, seguirBarba } from './barba/camara';
 import { mirarAzul, seguirAzul } from './azul/camara';
@@ -28,7 +29,7 @@ export function seguirPaseo(
   // Solo el seguimiento urbano cambia la lente a cada paso. Recuperar el
   // zoom recibido si se reutiliza esa cámara para otro paseo.
   const anterior = lenteDeEntrada.get(camara);
-  if (plano.sitio === 'azul' || plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
+  if (plano.sitio === 'sabinar' || plano.sitio === 'azul' || plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
     if (anterior === undefined) lenteDeEntrada.set(camara, camara.zoom);
   } else if (anterior !== undefined) {
     lenteDeEntrada.delete(camara);
@@ -232,6 +233,7 @@ export function seguirPaseo(
     const norte = T.MathUtils.smoothstep(-centro.z - frente * alcance, 5, 10.74);
     inclinacion = base + Math.max(.379 * oeste, .208 * norte) * cerca;
   }
+  if (plano.sitio === 'sabinar') return seguirSabinar(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'azul') return seguirAzul(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'barba') return seguirBarba(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'joapira') return seguirJoapira(camara, centro, pos, alcance, frente, lado);
@@ -340,6 +342,13 @@ export function dejarHuecoAlPie(
   // Envolvente del relieve a máxima ampliación y de las puntas de la Polar.
   const arriba = alto * (vasija ? 0.5 - 0.184 * f : 0.224);
   const abajo = alto * (vasija ? 0.5 + 0.318 * f : 0.546);
+  encajarEnPantalla(camara, ancho, alto, cabecera, pie, arriba, abajo);
+}
+
+/** Proyecta el intervalo vertical del motivo en la parte libre del lienzo. */
+export function encajarEnPantalla(
+  camara: T.PerspectiveCamera, ancho: number, alto: number, cabecera: number, pie: number, arriba: number, abajo: number,
+) {
   const espacio = pie - cabecera - 16;
   if (espacio < 1 || pie >= abajo + 8) {
     if (camara.view?.enabled) camara.clearViewOffset();
@@ -358,6 +367,7 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'sabinar') return mirarSabinar(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'vega') return mirarVega(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'azul') return mirarAzul(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'barba') return mirarBarba(camara, punto, angulo, DISTANCIA_INICIAL / distancia);

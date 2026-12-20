@@ -8,6 +8,7 @@ import * as SANTA_ANA from '../puerto/sitios/vegueta-plano';
 import * as CALLE_MAYOR from '../puerto/sitios/triana-plano';
 import * as GOLFO_FISICO from '../puerto/sitios/frontera-plano';
 import * as COSTA_BARBA from '../puerto/sitios/barba-plano';
+import * as SABINAR from '../puerto/sitios/sabinar-plano';
 import * as AZUL from '../puerto/sitios/azul-plano';
 import * as JOAPIRA from '../puerto/sitios/joapira-plano';
 import * as GUINEA_FISICA from '../puerto/sitios/guinea-plano';
@@ -38,7 +39,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'teide' | 'timanfaya' | 'jameos' | 'caleta-de-sebo' | 'pedro-barba' | 'el-julan' | 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'charco-azul' | 'joapira' | 'guinea' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
+export type Pueblo = 'teide' | 'timanfaya' | 'jameos' | 'caleta-de-sebo' | 'pedro-barba' | 'el-julan' | 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'el-sabinar' | 'charco-azul' | 'joapira' | 'guinea' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -56,7 +57,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'teide' | 'timanfaya' | 'jameos' | 'sebo' | 'barba' | 'el-julan' | 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'azul' | 'joapira' | 'guinea' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
+  sitio?: 'teide' | 'timanfaya' | 'jameos' | 'sebo' | 'barba' | 'el-julan' | 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'sabinar' | 'azul' | 'joapira' | 'guinea' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -162,7 +163,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'sabinar' | 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -170,7 +171,7 @@ export interface Rincon {
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
     /** Nota que suena en la esfera antigua del patio de Teror. */
     eco?: { indice: number; voz: 0 | 1 };
-    motivo?: VEGA.Motivo | AZUL.Motivo | COSTA_BARBA.Motivo | JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
+    motivo?: SABINAR.Motivo | VEGA.Motivo | AZUL.Motivo | COSTA_BARBA.Motivo | JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
     /** Mandos de observación de aves en los rincones. */
@@ -487,7 +488,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       costa: 10, foco: [8, -9], bruma: [40, 121],
       suelos: PUNTA.SUELOS, vallas: PUNTA.VALLAS,
     },
-    salidas: {},
+    salidas: { tierra: 'el-sabinar' },
+    carretera: { x: 10.434, z: -16.84 },
     casas: [],
     inicio: PUNTA.LLEGADA,
     rincones: [
@@ -3612,6 +3614,16 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...TAMADUSTE.verano, x: -6.243, z: -10.08, vista: -0.272 },
       { ...TAMADUSTE.cueva, x: -24.24, z: 15.65, vista: -2.213 },
     ],
+  },
+  'el-sabinar': {
+    nombre: 'El Sabinar',
+    isla: 'el-hierro', municipio: 'La Frontera', poi: 'el-sabinar',
+    plano: {
+      sitio: 'sabinar', orillas: [], canales: [], palmeras: [], sinFaroles: true, sinMar: true,
+      foco: [1, 2], bruma: [33, 99], suelos: SABINAR.SUELOS,
+    },
+    inicio: SABINAR.INICIO, casas: [], rincones: SABINAR.PARADAS,
+    salidas: { tierra: 'orchilla' }, carretera: SABINAR.SALIDA,
   },
   'charco-azul': {
     nombre: 'Charco Azul',

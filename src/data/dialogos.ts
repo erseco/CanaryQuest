@@ -373,6 +373,10 @@ export const VISITAS = {
     nombre: 'Pedro Barba', zona: 'Teguise · La Graciosa',
     descripcion: 'Haz bajar la marea en el embarcadero. Sigue el camino de las caleras hasta el pozo que se esconde bajo el mar.',
   },
+  'el-sabinar': {
+    nombre: 'El Sabinar', zona: 'La Frontera · El Hierro',
+    descripcion: 'Bordea la sabina doblada por el viento y sigue a un bisbita entre las piedras de La Dehesa.',
+  },
   'charco-azul': {
     nombre: 'Charco Azul', zona: 'La Frontera · El Hierro',
     descripcion: 'Baja desde el mirador de las estrellas hasta Los Mimbres. Hay otro charco bajo la roca. ¿Lo ves?',
@@ -3789,6 +3793,47 @@ export const PASEO_AZUL = {
   letrero: 'CHARCO AZUL',
   norte: 'N',
   cielo: 'La Polar',
+};
+export const PASEO_SABINAR = {
+  bienvenida: 'Sigue el camino entre los muros. Toca la sabina para ver sus ramas desde fuera de la cuerda.',
+  siguiente: 'Caminar hasta',
+};
+export const SABINAR = {
+  sabina: {
+    nombre: 'La sabina de El Hierro', atajo: 'Bordear la sabina',
+    texto: '¡Parece que va a echar a correr! La copa toca el suelo y aún le queda un arco de luz bajo el tronco.',
+    reverso: 'Los alisios vienen del nordeste. Año tras año la sabina ha crecido a favor del viento. Mira cómo tiemblan las puntas.',
+  },
+  cuerda: {
+    nombre: 'El cordón de la sabina', atajo: 'Seguir la cuerda',
+    texto: 'El sendero gira junto a este muro. Desde aquí se ve una raíz que sale de la tierra como un cabo de barco.',
+    reverso: 'El cordón nos deja mirar sin pisar las raíces. Desde el otro lado podrás distinguir un segundo tronco.',
+  },
+  tocon: {
+    nombre: 'El segundo tronco', atajo: 'Buscar el tocón',
+    texto: '¿Ves ese tocón junto al pie? De aquí salían dos troncos. Solo uno sostiene hoy la copa.',
+    reverso: 'Sigue con la vista las vetas plateadas hasta las ramas. Las más bajas se hunden en la tierra.',
+  },
+  pastos: {
+    nombre: 'Los pastos de La Dehesa', atajo: 'Ver los pastos',
+    texto: 'Las espigas se agachan en oleadas. Antes de que llegue la ráfaga ya puedes verla avanzar por la loma.',
+    reverso: 'En estos pastos comunales de La Dehesa el ganado encuentra hierba entre las piedras. Los muros se levantaron sin mortero.',
+  },
+  mar: {
+    nombre: 'La loma de poniente', atajo: 'Asomarse al mar',
+    texto: 'La loma cae hacia el Atlántico. Aquí arriba, las copas más expuestas apenas se levantan del suelo.',
+    reverso: 'Ahora mira hacia el interior. En el resguardo de la vaguada las sabinas crecen más erguidas.',
+  },
+  ave: {
+    nombre: 'El bisbita caminero', atajo: 'Ver al caminero',
+    texto: '¡Ahí va, a pie! Da una carrerita, se estira y se queda quieto. Busca insectos junto a las piedras.',
+    reverso: 'Fíjate en los bordes blancos de la cola y en las patas anaranjadas. Si se acerca a picotear, espera sin moverte.',
+  },
+  abrigo: {
+    nombre: 'La sabina al abrigo', atajo: 'Ir a la vaguada',
+    texto: 'Aquí la loma le quita fuerza al viento. Mira hasta dónde ha podido subir esta copa.',
+    reverso: 'Es la misma especie que la del cordón. Compara los dos perfiles desde el camino al volver.',
+  },
 };
 export const AZUL = {
   polar: {
