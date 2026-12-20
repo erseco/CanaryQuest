@@ -36,14 +36,17 @@ export function visor() {
   }
   function colocar(c: Charco, w: number, h: number, m: Marco, foco: number) {
     const u = T.MathUtils.smootherstep(foco, 0, 0.92);
-    const a = T.MathUtils.lerp(1.131, 0.77, T.MathUtils.smoothstep(m.w / Math.max(1, m.h), 1.01, 2.1));
+    // Deja visible el centro de la roca justo detrás del filo incluso
+    // en horizontal. El sol ocupa más sitio relativo en vertical.
+    const horizontal = T.MathUtils.smoothstep(m.w / Math.max(1, m.h), 1.01, 2.1);
+    const a = T.MathUtils.lerp(1.131, 1.018, horizontal);
     const mezclar = (a: number, b: number) => a + (b - a) * u;
     mirar(
       w,
       h,
       m,
-      mezclar(2.799, c.concha),
-      mezclar(0.265, 0.833),
+      mezclar(2.711 - 0.078 * horizontal, c.concha),
+      mezclar(0.265 - 0.056 * horizontal, 0.833),
       mezclar(1.263, -1.014),
       mezclar(a, 0.565),
       mezclar(8.748, 2.264),
@@ -53,14 +56,19 @@ export function visor() {
   function punto(p: Celda, y = 0) {
     return { x: cx + escala * p.x, y: cy + escala * (p.z * vertical - y * frente) };
   }
-  function leer(c: Charco, x: number, y: number) {
-    // La lámina y el pie de cada espejo son un mismo destino. El resto
-    // de los toques se proyecta en la repisa, sin desplazar la cámara.
-    for (const p of c.espejos) {
-      const base = punto(p),
-        alto = punto(p, 0.797);
-      const d = Math.hypot((base.x - x) / escala, (T.MathUtils.clamp(y, alto.y, base.y) - y) / (vertical * escala));
-      if (d < 0.465 && base.y - y < 0.85 * vertical * escala) return p;
+  function leer(c: Charco, x: number, y: number, estado = c.inicial) {
+    // Al proyectar la placa a 45°, su canto avanza o retrocede una
+    // unidad por cada unidad horizontal. El grosor se amplía por √2.
+    const alto = frente / vertical;
+    for (const [i, p] of c.espejos.entries()) {
+      const base = punto(p);
+      const dx = (x - base.x) / escala;
+      if (Math.abs(dx) > 0.465) continue;
+      const dz = (y - base.y) / (vertical * escala);
+      const diagonal = estado & (1 << i) ? -dx : dx;
+      const cristal = dz - diagonal;
+      if (cristal >= -0.965 * alto - 0.166 && cristal <= 0.16 - 0.2 * alto) return p;
+      if (Math.hypot(dx, dz + 0.1 * alto) < 0.465) return p;
     }
     return {
       x: Math.floor(0.5 + (x - cx) / escala),

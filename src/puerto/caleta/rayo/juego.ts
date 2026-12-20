@@ -195,7 +195,7 @@ export function iluminar(
     guia: ayudar,
     volver,
     marco: () => marco,
-    leer: (x, y) => juego?.leer(j.charco, x, y),
+    leer: (x, y) => juego?.leer(j.charco, x, y, j.estado),
     actualizar,
   });
   observar(
@@ -218,7 +218,7 @@ export function iluminar(
     cerrar,
     actualizar(dt: number, renderer: WebGLRenderer, w: number, h: number) {
       if (!abierto()) return;
-      if (!medir && !sucio && w === ancho && h === alto && (j.pausa || (!j.jugando && j.reducido))) return;
+      if (!medir && !sucio && w === ancho && h === alto && j.enReposo) return;
       j.actualizar(dt);
       emitir();
       pintar();

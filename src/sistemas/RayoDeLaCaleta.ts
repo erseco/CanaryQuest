@@ -189,6 +189,17 @@ export class RayoDeLaCaleta {
   get ocupado() {
     return this.enMarcha || this.giro > 0;
   }
+  private get finDelRayo() {
+    return this.sombra < 0 ? this.luz.puntos.length - 1 : this.sombra;
+  }
+  get enReposo() {
+    if (this.pausa) return true;
+    if (!this.reducido) return false;
+    if (!this.jugando) return this.etapa === 'relieve' || this.fecha === this.destino;
+    if (this.ocupado || this.resuelto || this.aterrizaje > 0 || this.pulso !== this.finDelRayo) return false;
+    // Al detenernos, la última orden todavía puede orientar al viajero.
+    return Math.abs(Math.sin(this.angulo) - this.cara.x) + Math.abs(Math.cos(this.angulo) - this.cara.z) < 1e-5;
+  }
   get girando() {
     return this.turno;
   }
@@ -399,7 +410,7 @@ export class RayoDeLaCaleta {
     const sombra = distancia(p, b) < 0.31 && Math.sin(this.salto * Math.PI) < 0.58 ? sombraEn(b, this.luz) : -1;
     if (sombra >= 0 && this.sombra < 0 && this.luz.llega && !this.ruta.length) this.notas.push('sombra');
     this.sombra = sombra;
-    const fin = sombra < 0 ? this.luz.puntos.length - 1 : sombra;
+    const fin = this.finDelRayo;
     const anterior = this.pulso;
     this.pulso = Math.min(fin, this.pulso + dt * 13);
     if (this.luz.rebotes.some(p => anterior < p && this.pulso >= p)) this.notas.push('luz');

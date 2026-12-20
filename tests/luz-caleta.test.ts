@@ -29,6 +29,27 @@ describe('El espejo, la sombra y la ventana de lava', () => {
             expect(Math.abs(r - m.y)).toBeLessThan(al / 2);
             expect(ojo.leer(c, u, r)).toEqual({ x, z });
           }
+        // Cristal, cantos y remates proyectados en las dos diagonales.
+        for (const [i, p] of c.espejos.entries()) {
+          for (const s of [-1, 1]) {
+            const estado = s < 0 ? 0 : 1 << i;
+            for (const [l, y, d] of [
+              [-0.35, 0.77, 0.0715],
+              [0, 0.963, -0.0705],
+              [-0.469, 0.934, 0],
+              [0.469, 0.99, -0.034],
+              [0.52, 0.914, -0.0875],
+            ]) {
+              const v = new Vector3(l, y, d)
+                .applyAxisAngle(new Vector3(0, 1, 0), (s * Math.PI) / 4)
+                .add(new Vector3(p.x, 0, p.z))
+                .project(ojo.camara);
+              const u = Math.round(((1 + v.x) * w) / 2);
+              const r = Math.round(((1 - v.y) * h) / 2);
+              expect(ojo.leer(c, u, r, estado)).toEqual(p);
+            }
+          }
+        }
         for (const u of [0, 0.28, 0.61, 1]) {
           ojo.colocar(c, w, h, m, u);
           for (const s of [-1, 1]) {
@@ -38,6 +59,35 @@ describe('El espejo, la sombra y la ventana de lava', () => {
         }
       }
     }
+  });
+  it('descansa al estabilizar la luz y despierta hasta revelar cada concha con movimiento reducido', () => {
+    const j = new RayoDeLaCaleta(undefined, true);
+    function esperar() {
+      for (let i = 0; i < 180 && !j.enReposo; i++) j.actualizar(1 / 48);
+      expect(j.enReposo).toBe(true);
+    }
+    expect(j.enReposo).toBe(false);
+    esperar();
+    j.ayudar();
+    for (let n = 0; n < CHARCOS.length; n++) {
+      for (let i = 0; i <= CHARCOS[n].espejos.length && j.jugando; i++) {
+        j.accion();
+        expect(j.enReposo).toBe(false);
+        j.pausar();
+        expect(j.enReposo).toBe(true);
+        j.pausar();
+        esperar();
+      }
+      expect(j.etapa).toBe('relieve');
+      j.accion();
+      esperar();
+    }
+    expect(j.etapa).toBe('ventana');
+    j.cambiar(1);
+    expect(j.fecha).toBe(1);
+    expect(j.enReposo).toBe(true);
+    j.reducido = false;
+    expect(j.enReposo).toBe(false);
   });
   it('mantiene iluminado el tramo de entrada mientras se gira la placa', () => {
     const j = new RayoDeLaCaleta();

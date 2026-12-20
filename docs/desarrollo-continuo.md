@@ -173,6 +173,8 @@
   J lleva a la pared de «La playa escondida». J de nuevo o un toque
   en la roca abre «Luz entre los charcos». Anda con las flechas o
   toca las lajas. Se salta un hueco. E orienta el espejo del aro.
+  Prueba a tocar los dos extremos del cristal y la laja de detrás.
+  Con movimiento reducido se deja de dibujar al estabilizarse el haz.
   Sal de la trayectoria para que la luz llegue al fósil. H indica
   la ruta y el giro, R repite la poza y P pausa. Al iluminar cada
   concha se guarda el avance en `relieves`. Desliza la luz sobre la
