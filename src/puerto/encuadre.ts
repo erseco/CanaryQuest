@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { mirarBarba, seguirBarba } from './barba/camara';
+import { mirarAzul, seguirAzul } from './azul/camara';
 import { mirarJoapira, seguirJoapira } from './joapira/camara';
 import { mirarTeror, seguirTeror } from './teror/camara';
 import { mirarVegueta, seguirVegueta } from './vegueta/camara';
@@ -26,7 +27,7 @@ export function seguirPaseo(
   // Solo el seguimiento urbano cambia la lente a cada paso. Recuperar el
   // zoom recibido si se reutiliza esa cámara para otro paseo.
   const anterior = lenteDeEntrada.get(camara);
-  if (plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
+  if (plano.sitio === 'azul' || plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
     if (anterior === undefined) lenteDeEntrada.set(camara, camara.zoom);
   } else if (anterior !== undefined) {
     lenteDeEntrada.delete(camara);
@@ -230,6 +231,7 @@ export function seguirPaseo(
     const norte = T.MathUtils.smoothstep(-centro.z - frente * alcance, 5, 10.74);
     inclinacion = base + Math.max(.379 * oeste, .208 * norte) * cerca;
   }
+  if (plano.sitio === 'azul') return seguirAzul(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'barba') return seguirBarba(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'joapira') return seguirJoapira(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'teror') return seguirTeror(camara, centro, alcance, frente, lado);
@@ -325,6 +327,7 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'azul') return mirarAzul(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'barba') return mirarBarba(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'joapira') return mirarJoapira(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'teror') return mirarTeror(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
@@ -961,7 +964,9 @@ export function mirarPanorama(
   const { foco, giro, distancia, picado, arco = 0.242 } = plano;
   centro.set(...foco);
   const angulo = giro + arco * Math.sin(t * 0.129);
-  const d = distancia * (1 + 0.38 * (1 - T.MathUtils.smoothstep(camara.aspect, 0.45, 0.91)));
+  // En El Hierro el brazo alargado choca con la ladera detrás de la cueva.
+  const margen = plano.pueblo === 'charco-azul' ? .19 : .38;
+  const d = distancia * (1 + margen * (1 - T.MathUtils.smoothstep(camara.aspect, 0.45, 0.91)));
   const radio = d * Math.cos(picado);
   camara.position.set(
     centro.x + radio * Math.sin(angulo),

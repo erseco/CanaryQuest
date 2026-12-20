@@ -373,6 +373,10 @@ export const VISITAS = {
     nombre: 'Pedro Barba', zona: 'Teguise · La Graciosa',
     descripcion: 'Haz bajar la marea en el embarcadero. Sigue el camino de las caleras hasta el pozo que se esconde bajo el mar.',
   },
+  'charco-azul': {
+    nombre: 'Charco Azul', zona: 'La Frontera · El Hierro',
+    descripcion: 'Baja desde el mirador de las estrellas hasta Los Mimbres. Hay otro charco bajo la roca. ¿Lo ves?',
+  },
   joapira: {
     nombre: 'Candelaria y Joapira', zona: 'La Frontera · El Hierro',
     descripcion: 'Rodea la iglesia y trepa por la montaña roja hasta el campanario. ¿A dónde llega su voz?',
@@ -3677,4 +3681,52 @@ export const AGUADA = {
   llenar: 'Volver a llenarlo',
   cara: 'Los matos frenan el jable que arrastra el viento.',
   reverso: 'El agua de lluvia corre por la ladera hasta el aljibe.',
+};
+
+export const PASEO_AZUL = {
+  bienvenida: 'El sendero nace junto al panel de las estrellas. Sigue las curvas hasta los dos charcos.',
+  alArco: 'Ir a la cueva',
+  arriba: 'Al mirador',
+  volver: 'La Maceta',
+  siguiente: 'Caminar hasta',
+  letrero: 'CHARCO AZUL',
+  norte: 'N',
+  cielo: 'La Polar',
+};
+export const AZUL = {
+  polar: {
+    nombre: 'Mirador de las estrellas', atajo: 'Ver las estrellas',
+    texto: 'Esa flecha mira al norte. Sigue su inclinación con la mirada. Vamos a esperar a que caiga la noche.',
+    reverso: 'Ahí está la Polar. Cuando pasan las horas, las demás estrellas parecen girar en torno a un punto muy cerca de ella.',
+  },
+  vuelta: {
+    nombre: 'La primera vuelta', atajo: 'Bajar las escaleras',
+    texto: 'La escalera se dobla sobre sí misma. Busca dos manchas de madera junto al mar. Desde aquí parecen sellos de correos.',
+    reverso: '¿Ves los matos de color plata? Hasta en los huecos más pequeños de la lava se agarra una raíz.',
+  },
+  roque: {
+    nombre: 'El roque de las columnas', atajo: 'Ver las columnas',
+    texto: '¿Un órgano de piedra? Hay columnas apretadas unas contra otras. Sigue con la mirada el borde de una.',
+    reverso: 'La lava se encogió al enfriarse. Las grietas que se abrieron dibujan las caras de cada columna.',
+  },
+  tablas: {
+    nombre: 'Tarimas al sol', atajo: 'Ir a las tarimas',
+    texto: 'Desde el pasamanos de la tarima, la gaviota ve venir las olas. Alza el vuelo en cuanto te acercas.',
+    reverso: 'Fíjate en la espuma. De este lado, cada ola se deshace contra el risco. A tu izquierda el agua apenas se mueve.',
+  },
+  mimbres: {
+    nombre: 'Charco de Los Mimbres', atajo: 'A Los Mimbres',
+    texto: 'El agua de fuera salta por encima del borde de piedra. Dentro puedes distinguir cada peldaño bajo el agua.',
+    reverso: 'Aquí se sumergían las varas de mimbre. Después de ablandarse se podían doblar sin que se partiesen.',
+  },
+  varas: {
+    nombre: 'Las varas de Nisa', atajo: 'Buscar las varas',
+    texto: '«¿Me guardas el haz? Si te asomas al otro lado vas a ver por qué dejé el cesto a medias».',
+    reverso: '«Primero cruzo las varas del fondo. La siguiente pasa por debajo de las que dejé arriba. Mira el dibujo que va saliendo».',
+  },
+  arco: {
+    nombre: 'Bajo el arco', atajo: 'Ver el Charco Azul',
+    texto: 'Un poco más al oeste de Los Mimbres cambia hasta el sonido. Una bóveda de lava cubre el Charco Azul.',
+    reverso: 'Las olas abrieron un hueco en la colada. Por ese ventanal entra la luz y tiñe de azul el techo de la cueva.',
+  },
 };

@@ -153,6 +153,15 @@
   salida para recibir el cuaderno. «Sin prisa» deja las lajas secas y
   espera el segundo toque. Probadas 4.860 vueltas, cinco tamaños,
   reanudaciones con uno y tres hallazgos y 20 cierres.
+- **Charco Azul**. En el paseo alto de La Maceta, usa el cartel
+  del extremo oeste. J lleva hasta la cueva y vuelve al mirador. T
+  avanza por las siete paradas. E en el panel de las estrellas muestra
+  la Polar y al cerrar se recupera la hora del paseo. Las dos pozas se
+  pueden tocar. Las tres aves se detienen con movimiento reducido.
+  Se probaron en simulación los 72 recorridos, 18 interrupciones,
+  los toques en nueve tamaños y la vuelta a La Maceta tras recargar.
+  Se dibujó la colada a mano. OSM, Catastro e IGN no respondieron al
+  importador. El relieve, la longitud y el desnivel están abreviados.
 - **Joapira**. En Guinea, toma el desvío de Candelaria. Toca los dos arcos,
   la fuente o la arena. Usa J y E en el recodo, la torre y el mirador
   para escuchar el repique y volver a la fuente. Se probaron las 72 rutas,
@@ -714,7 +723,7 @@
 
 ## Prioridades
 
-- Bajar de La Frontera a Los Mimbres y el Charco Azul.
-- Dar forma a un cesto herreño con las varas ya preparadas.
+- Dar forma a un cesto herreño con las varas ya preparadas de Nisa.
+- Buscar la Polar sin el poste desde el mirador del Charco Azul.
 - Volver a Santa María de Betancuria y al interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

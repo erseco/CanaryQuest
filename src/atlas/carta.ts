@@ -10,6 +10,7 @@ export const SITIOS = {
   dunas:{isla:'gran-canaria',carta:proyectarLugar(geografia['gran-canaria'].dunas)},
   'la-restinga': { isla:'el-hierro', carta:proyectarLugar(geografia['el-hierro']['la-restinga']) },
   'orchilla': { isla:'el-hierro', carta:proyectarLugar(geografia['el-hierro']['orchilla']) },
+  'charco-azul': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['charco-azul']) },
   joapira: { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro'].joapira) },
   guinea: { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro'].guinea) },
   'el-tamaduste': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['el-tamaduste']) },

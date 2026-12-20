@@ -90,6 +90,15 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-10, 2, 20, 2, miel);
     for (const x of [-6, 2]) caja(x, 4, 3, 3, miel);
     ola();
+  } else if (id === 'charco-azul') {
+    // Colada sobre el agua y una estrella que señala el norte.
+    trazo(-9, 3, -7, -4, miel, 3);
+    trazo(-7, -4, -2, -6, miel, 3);
+    trazo(-2, -6, 4, -3, miel, 3);
+    trazo(4, -3, 8, 3, miel, 3);
+    trazo(5, -8, 11, -8);
+    trazo(8, -11, 8, -5);
+    ola();
   } else if (id === 'joapira') {
     // Tres cuerpos blancos sobre la montaña de picón.
     g.fillStyle(0xc36842).fillTriangle(-11, 8, 0, 0, 11, 8);

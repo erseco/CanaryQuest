@@ -2084,3 +2084,23 @@ Laguna](https://riull.ull.es/xmlui/bitstream/handle/915/792/Apuntes%20para%20el%
 El trazado de los canales, las macetas y el jarrillo son invenciones del
 juego. Los modelos, el dibujo del cuaderno, la animación y los sonidos
 sintetizados son originales y se publican con la licencia del proyecto.
+
+### Charco Azul y Los Mimbres · La Frontera
+
+El nombre de Los Mimbres y la posición de las dos pozas proceden de
+[La Frontera](https://lafronteraturismo.com/el-charco-azul). La referencia para el arco, las tarimas y las
+escaleras es la [guía insular](https://elhierro.travel/piscinas-naturales/el-hierro/charco-azul/). El [mirador astronómico](https://lafronteraturismo.com/la-frontera-starlight/miradores-starlight/mirador-astronomico-charco-azul)
+cuenta con una lama dirigida hacia la Polar. La posición que se ve en
+el juego es aproximada. El resto del cielo es decorativo. Para la
+orientación se consultó la [guía de la NASA](https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/).
+La explicación de los prismas sigue al [IGME en El Hierro](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7021).
+La [cestería de mimbre y caña](https://cesteriacanariavadm.blogspot.com/2024/06/de-mimbre-y-cana-una-colaboracion-de-d_01025985382.html) inspira las varas del paseo.
+Nisa y sus diálogos son ficticios.
+
+Se consultaron visualmente el final de la [calle Charco Azul](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7610883,-18.0383296&heading=284)
+en Street View de junio de 2025 y la [vista desde la orilla](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7619609,-18.0398441&heading=54)
+de Ronan Jameson en Google Maps de noviembre de 2016. Se han acortado
+y ensanchado los accesos para el paseo. Todo el relieve, el agua,
+la vegetación, la maqueta, los sonidos y la postal son creaciones del
+juego bajo la licencia del proyecto. No se incluyen imágenes, teselas,
+texturas ni modelos extraídos de esas páginas.

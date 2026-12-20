@@ -99,6 +99,23 @@ export function mecerBarcos(barcos: T.Group[], tiempo: number, quieto: boolean) 
   });
 }
 
+/** El oleaje solo necesita detalle en los últimos metros de la colada.
+ * Juntar vértices frente a las dos bocas y espaciarlos en mar abierto. */
+export function aguaEnCaleta() {
+  const geo = new T.PlaneGeometry(340, 340, 88, 76);
+  const a = geo.getAttribute('position');
+  const repartir = (t: number, centro: number, radio: number) => {
+    const abierto = Math.max(0, Math.abs(t) - .68) / .32;
+    return centro + t * radio + Math.sign(t) * abierto * abierto * (170 - radio - Math.sign(t) * centro);
+  };
+  for (let i = 0; i < a.count; i++) {
+    a.setXY(i, repartir(a.getX(i) / 170, -4, 38), repartir(a.getY(i) / 170, 8, 24));
+  }
+  geo.computeBoundingSphere();
+  geo.boundingSphere!.radius += .6;
+  return geo;
+}
+
 export const verticeAgua = `
   uniform mat4 textureMatrix;
   uniform float tiempo;
@@ -108,6 +125,12 @@ export const verticeAgua = `
     reflejado = textureMatrix * vec4(position, 1.);
     vec4 p = modelMatrix * vec4(position, 1.);
     p.y += .028 * sin(.30 * p.x + .26 * p.z - tiempo * 1.53) + .015 * sin(.48 * p.z - tiempo * .92);
+    #ifdef CHARCO_AZUL
+      float afuera = max(smoothstep(6.6, 10.1, -p.z), smoothstep(2.2, 8.1, p.x) * smoothstep(.1, 3.6, -p.z));
+      float frente = sin(.87 * p.z - 1.81 * tiempo + .71 * cos(p.x * .31 + tiempo * .22));
+      float tren = .5 + .5 * sin(.327 * p.z - tiempo * .654 + 1.13 * cos(p.x * .17));
+      p.y += afuera * ((.18 + .19 * tren) * frente + .083 * sin(1.71 * p.z - tiempo * 3.33 + .29 * p.x));
+    #endif
     #ifdef CHARCA
       // Las filas que cruzan el humedal no reciben el oleaje de la playa.
       if (p.x > -37. && p.x < -23. && p.z > 5. && p.z < 25.) p.y = modelMatrix[3].y;
@@ -200,6 +223,34 @@ export const colorAgua = `
     #ifdef PEDRO_BARBA
       espuma *= 1. - .87 * poza;
       c += vec3(.018,.064,.03) * poza * (1. - oscuridad) * (1. + a * b);
+    #endif
+    #ifdef CHARCO_AZUL
+      // Aguas resguardadas de Los Mimbres y de la bóveda occidental.
+      float barrera = 1. - smoothstep(6.45, 7.84, -p.y);
+      float calma = barrera * (1. - smoothstep(1.5, 3.16, p.x)) * smoothstep(-26.1, -24.4, p.x);
+      float cueva = 1. - smoothstep(-14.57, -13.1, p.x);
+      float veta = .5 + .5 * cos(4.3 * p.x + 1.63 * rizo + 2.67 * a + .46 * tiempo);
+      float caustica = smoothstep(.69, 1., a * b - .19 * rizo) + .36 * pow(veta, 8.);
+      float franja = smoothstep(.1, 3.9, p.y + 4.7 + .57 * rizo) * (1. - smoothstep(.67, 3., p.y));
+      vec3 sumergido = mix(vec3(.023, .288, .314), vec3(.008, .297, .567), cueva);
+      sumergido += vec3(.013, .361, .262) * franja * (.39 + .61 * cueva);
+      sumergido *= .77 + .274 * caustica + .19 * rafaga + .096 * rizo;
+      sumergido += vec3(.196,.346,.286) * pow(arena, 2.) + vec3(.138,.171,.194) * caustica;
+      // Últimas huellas bajo la lámina de agua con refracción muy leve.
+      vec2 pel = p + .035 * vec2(a+b,rizo+b);
+      if (abs(pel.x + 4.64) < 1.375 && pel.y > -.688 && pel.y < .631) {
+        float escalon = floor((pel.y + .688) * 2.42);
+        sumergido += (.046 + .063 * escalon) * vec3(1.,.79,.61);
+      }
+      sumergido *= mix(vec3(1.), vec3(.11,.247,.421), oscuridad);
+      c = mix(c, mix(sumergido, espejo, .18 - .14 * picado), .87 * calma);
+      espuma *= 1. - .86 * calma;
+      // Crestas que se arrollan al chocar, con una cola que se disgrega.
+      float fr = .87 * p.y - 1.81 * tiempo + .71 * cos(p.x * .31 + tiempo * .22);
+      float ala = sin(fr + .289 * b - .25 * a);
+      float frente = smoothstep(.746, 1., ala) * smoothstep(-.21, .94, .33 * rizo + .57 * b + .6 * agua);
+      float roto = smoothstep(.516, .983, arena + .11 * rizo + .124 * a - .04 * b) * smoothstep(-.77, .39, ala);
+      espuma += (frente * .77 + roto * .84) * (1. - calma) * (1. - smoothstep(14., 43., -p.y));
     #endif
     c = mix(c, mix(vec3(.87, .97, .87), vec3(.18, .35, .39), oscuridad), min(.88, espuma));
     float luz = exp(-abs(abs(p.x) - 3.) * 2.) * exp(-abs(p.y - 4.) * .48);
