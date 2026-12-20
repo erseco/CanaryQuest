@@ -241,7 +241,7 @@ export function rutaPuerto(
   }
   return ruta;
 }
-function cotaLosa(s: Suelo, x: number, z: number, cota?: (x: number, z: number) => number) {
+function cotaLosa(s: Suelo, x: number, z: number, cota = s.cota) {
   const [x0, z0, x1, z1] = s.r;
   const px = Math.max(x0, Math.min(x1, x)), pz = Math.max(z0, Math.min(z1, z));
   if (cota) return cota(px, pz);
@@ -323,8 +323,14 @@ export function tocarPaseo(
     punto = { x, z, distancia };
   };
 
+  const curvas: Suelo[] = [];
   if (suelos && !cota) {
-    for (const { r, y = 0, y2, eje, baja } of suelos) {
+    for (const s of suelos) {
+      if (s.cota) {
+        curvas.push(s);
+        continue;
+      }
+      const { r, y = 0, y2, eje, baja } = s;
       // Intersección exacta con una losa horizontal o con el plano de una rampa.
       if (y2 === undefined) {
         probar((y - origen.y) / dir.y, r);
@@ -336,19 +342,22 @@ export function tocarPaseo(
         probar((y - origen.y + pendiente * (origen[lado] - r[c])) / (dir.y - pendiente * dir[lado]), r);
       }
     }
-    return punto;
+    if (!curvas.length) return punto;
   }
 
   // Los puentes curvos y las dunas no son planos. Buscar solo en las franjas
   // que atraviesa el rayo y afinar el primer cruce con el relieve.
   const final = { x: origen.x + alcance * dir.x, z: origen.z + alcance * dir.z };
-  const diferencia = (t: number) => {
-    const x = origen.x + t * dir.x, z = origen.z + t * dir.z;
-    return origen.y + t * dir.y - (cota ? cota(x, z) : alturaPaseo(x, z, pueblo));
-  };
-  for (const { r } of suelos ?? [{ r: zonas[pueblo] }]) {
-    const tramoEnSuelo = tramo(origen, final, r);
+  const franjas: Suelo[] = curvas.length ? curvas : suelos ?? [{ r: zonas[pueblo] }];
+  for (const s of franjas) {
+    const { r } = s;
+    const tramoEnSuelo = tramo(origen, final, r, s.cota ? MARGEN_SUELO : 0);
     if (!tramoEnSuelo) continue;
+    const diferencia = (t: number) => {
+      const x = origen.x + t * dir.x, z = origen.z + t * dir.z;
+      const y = cota ? cota(x, z) : s.cota ? cotaLosa(s, x, z) : alturaPaseo(x, z, pueblo);
+      return origen.y + t * dir.y - y;
+    };
     const hasta = Math.min(distancia, tramoEnSuelo[1] * alcance);
     let antes = tramoEnSuelo[0] * alcance;
     if (antes > hasta) continue;

@@ -1,3 +1,4 @@
+import { rasante, unir } from '../caleta/rasante';
 import { PONIENTE } from '../caleta/poniente-plano';
 import type { Suelo } from '../../data/pueblos';
 import { franjas, huecosDeVasos, type Punto } from './vasos-plano';
@@ -107,8 +108,52 @@ export const SENDA: Paso[] = [
   [43, 4.9, 3.2],
 ];
 
-/** Rectángulos pisables a lo largo de un camino: rampas cortas que siguen su eje dominante. */
-function tira(camino: Paso[], ancho: number, paso = 1): Suelo[] {
+export const VUELTA: Paso[] = [...ORILLA, ...SENDA.slice(1)];
+const alturaBaranda = rasante(VUELTA);
+const alturaAcceso = rasante(ACCESO);
+const alturaHorno = rasante(DIAGONAL);
+const alturaRamal = rasante(RAMAL);
+const alturaCalle = rasante(CALLE_ESTE);
+
+function paseo(x: number, z: number) {
+  const suelo = unir(ALTA, alturaBaranda(x, z), x, 15.3, 16.3);
+  return unir(suelo, 3.25, x, 42, 42.89);
+}
+
+// El mismo descansillo une la senda y la caseta. Dos líneas de pasos
+// distintas pueden llegar al mismo borde, también al cortar una esquina.
+function mirador(x: number, z: number) {
+  const y = alturaAcceso(x, z);
+  if (x < 13) {
+    const pasarela = unir(MIRADOR, y, x, 12.07, 12.64);
+    return unir(y, pasarela, z, 0.41, 1.34);
+  }
+  const alto = unir(unir(y, 2.25, x, 13.42, 13.78), y, x, 15.22, 15.66);
+  const comienzo = unir(y, alto, z, 0.33, 0.8);
+  const peldaños = comienzo - 1.65 * Math.min(1, Math.max(0, (z - 0.8) / 7.8));
+  return unir(peldaños, ALTA, z, 8.11, 8.53);
+}
+
+function calle(x: number, z: number) {
+  if (x < 14 || z < -15) {
+    // Vado junto al paso de cebra. La acera desciende hasta el aparcamiento.
+    const carril = alturaHorno(x, z);
+    if (x < -15) return unir(carril, 1.9, z, 5.26, 7.2);
+    if (x < 14) return carril;
+    const ramal = unir(carril, alturaRamal(x, z), z, -19.56, -17.32);
+    return unir(carril, ramal, x, 14.16, 15.76);
+  }
+  if (x > 40) return unir(alturaCalle(x, z), 3.25, z, 3.17, 4);
+  if (z < -1.6 && x < 23) {
+    const ramal = unir(alturaRamal(x, z), 3.1, z, -3.88, -2.94);
+    return unir(ramal, unir(3.45, ramal, x, 15.5, 17.12), z, -8.67, -7.2);
+  }
+  const salida = unir(alturaAcceso(x, z), alturaCalle(x, z), x, 20.26, 21.48);
+  return x < 23 ? unir(3.1, salida, z, -1.6, -1.24) : salida;
+}
+
+/** Cada franja limita el paso. La altura sigue la cinta completa al pasar de una a otra. */
+function tira(camino: Paso[], ancho: number, paso: number, cota: NonNullable<Suelo['cota']>): Suelo[] {
   const suelos: Suelo[] = [];
   for (let k = 1; k < camino.length; k++) {
     const a = camino[k - 1],
@@ -118,12 +163,12 @@ function tira(camino: Paso[], ancho: number, paso = 1): Suelo[] {
     for (let i = 0; i < n; i++) {
       const p = a.map((v, j) => v + ((b[j] - v) * i) / n),
         q = a.map((v, j) => v + ((b[j] - v) * (i + 1)) / n);
-      // Ordenados a lo largo del eje: la rampa va de la altura del primero a la del segundo.
+      // Ordenar los extremos sobre el eje dominante de esta franja.
       const [m, M] = (porX ? p[0] < q[0] : p[1] < q[1]) ? [p, q] : [q, p];
       suelos.push(
         porX
-          ? { r: [m[0], Math.min(m[1], M[1]) - ancho, M[0], Math.max(m[1], M[1]) + ancho], y: m[2], y2: M[2], eje: 'x' }
-          : { r: [Math.min(m[0], M[0]) - ancho, m[1], Math.max(m[0], M[0]) + ancho, M[1]], y: m[2], y2: M[2], eje: 'z' },
+          ? { r: [m[0], Math.min(m[1], M[1]) - ancho, M[0], Math.max(m[1], M[1]) + ancho], cota }
+          : { r: [Math.min(m[0], M[0]) - ancho, m[1], Math.max(m[0], M[0]) + ancho, M[1]], cota },
       );
     }
   }
@@ -138,16 +183,16 @@ export const SUELOS: Suelo[] = [
   rampa([-4.4, 10.676, 9.8, 11.124], ALTA, BAJA), // gradas entre el vaso alto y los de abajo
   rampa([-12.56, 12.47, -8.2, 13.25], ALTA, BAJA), // y entre el solárium y el paseo del oeste
   llano(10.5, 2.6, 12.7, 5.3, MIRADOR), // azotea del mirador
-  llano(11.13, 0.79, 12.07, 2.7, MIRADOR), // pasarela a la senda
-  rampa([13.78, 0.8, 15.22, 8.6], 2.25, 0.6), // escalera del mirador a la plataforma
+  { r: [11.13, 0.79, 12.07, 2.7], cota: mirador }, // pasarela a la senda
+  { r: [13.78, 0.8, 15.22, 8.6], cota: mirador }, // escalera del mirador a la plataforma
   rampa([-16, 7.4, -12.6, 9.8], 1.9, ALTA, 'x'), // escalinata del aparcamiento al solárium
   llano(-21.5, 7.2, -16, 10, 1.9), // aparcamiento
   llano(9, -9.5, 15.5, -3.5, 3.45), // cancha
-  rampa([15.43, -7.2, 18.23, -5.8], 3.45, 3.393, 'x'), // su entrada desde el ramal
+  { r: [15.43, -7.2, 18.23, -5.8], cota: calle }, // su entrada desde el ramal
   // Plataforma alta: solárium al oeste y vaso alto al este.
-  llano(-8, 0.8, 7, 10.75, ALTA),
-  llano(7, 3, 9.4, 10.75, ALTA),
-  llano(-12.6, 3.4, -8, 12.483, ALTA),
+  llano(-8, 0.8, 7, 10.676, ALTA),
+  llano(7, 3, 9.4, 10.676, ALTA),
+  llano(-12.6, 3.4, -8, 12.47, ALTA),
   llano(9.4, 6.4, 13.41, 10.516, ALTA),
   llano(13.4, 8.53, 13.77, 10.332, ALTA),
   llano(13.6, 8.56, 15.297, 10.32, ALTA),
@@ -162,15 +207,15 @@ export const SUELOS: Suelo[] = [
   llano(-6.674, 21, -2.5, 22.518, BAJA),
   // Descansillo entre los coches y el primer peldaño. Une la calle
   // y el solárium sin obligar a dar la vuelta por la playa.
-  rampa([-18.62, 5.42, -16.38, 7.47], 2.035, 1.9),
-  ...tira(DIAGONAL, 0.87, 0.44),
-  ...tira(ACERA, 0.91, 0.43),
-  rampa([20.26, -1.757, 22.616, -0.314], 3.049, 3.103, 'x'),
-  ...tira(RAMAL, 0.84, 0.54),
-  ...tira(CALLE_ESTE, 0.884, 0.74),
-  ...tira(ACCESO, 0.661, 0.42),
-  ...tira(ORILLA, 0.617, 0.49),
-  ...tira(SENDA, 0.471, 0.231),
+  { r: [-18.62, 5.42, -16.38, 7.47], cota: calle },
+  ...tira(DIAGONAL, 0.87, 0.44, calle),
+  ...tira(ACERA, 0.91, 0.43, calle),
+  { r: [20.26, -1.757, 22.616, -0.314], cota: calle },
+  ...tira(RAMAL, 0.84, 0.54, calle),
+  ...tira(CALLE_ESTE, 0.884, 0.74, calle),
+  ...tira(ACCESO, 0.661, 0.42, (x, z) => x > 18 ? calle(x, z) : mirador(x, z)),
+  ...tira(ORILLA, 0.617, 0.49, paseo),
+  ...tira(SENDA, 0.471, 0.231, paseo),
   llano(42.89, 4, 43.56, 5.615, 3.25),
   llano(43.56, 4, 53, 6.044, 3.25), // plaza al final del camino de la barandilla
 ];
@@ -186,7 +231,7 @@ export const VALLAS: Rect[] = [
   [10.086, 7.285, 10.33, 7.52], [-11.466, 13.355, -10.931, 13.852],
   [-3.832, 22.33, -2.272, 22.67], [-2.856, 22.16, -2.317, 22.36],
   [8.822, 14.378, 9.168, 14.782], [5.554, 17.627, 6.126, 18.13], [1.124, 20.794, 1.643, 21.225],
-  [-12.66, 3.31, -11.811, 3.95], // muro de contención de la calle El Horno
+  [-12.73, 3.31, -11.46, 4.183], // muro de contención de la calle El Horno
   ...JARDINERAS.flatMap(([x, z, r]) => franjas(Array.from({ length: 16 }, (_, i): Punto =>
     [x + Math.cos(i * Math.PI / 8) * r, z + Math.sin(i * Math.PI / 8) * r]))),
   [11.214, -9.186, 13.287, -8.812], [11.214, -4.176, 13.287, -3.816], // porterías
@@ -202,7 +247,7 @@ export function vaciarVasos(x: number, z: number, y: number) {
   if (x >= -22.29 && x < -11.421 && z >= 18.052 && z <= 24.79) return Math.min(y, -1.392);
   // Bajo el paseo de poniente no debe asomar la retícula que sigue
   // la cota del pretil al cruzar el descansillo y las dos escaleras.
-  if(x >= -13.1 && x < -5.316 && z >= 11.112 && z < 22.234) return Math.min(y, -.486);
+  if (x >= -13.1 && x < -5.316 && z >= 11.112 && z < 22.234) return Math.min(y, -0.486);
   // Vaciado para los peldaños y los anclajes que se sumergen en el mar.
   if (x > -10.864 && x < -0.183 && z >= 21.84 && z <= 31.14)
     return Math.min(y, -1.279 - 0.291 * (z - 21.84));

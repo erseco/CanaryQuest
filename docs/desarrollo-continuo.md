@@ -168,6 +168,8 @@
   y pulsa E para acercar la lapa, el burgado y el erizo. La escalinata
   del salvavidas baja al arranque de la pasarela. Al fondo se ve la ola
   que sube por los escalones. Movimiento reducido detiene viento y olas.
+  La altura de los pies y los toques siguen la curva de la barandilla.
+  Comprueba los enlaces con la cancha, la caseta y el paso de cebra.
   En «Aves de bajamar» se ven el andarríos y el vuelvepiedras. Toca
   «Ser el vuelvepiedras» o pulsa B para saltar entre las lajas. Cada
   piedra abre un paso y se guarda en `callaos`. Hay que volver a la
@@ -878,6 +880,5 @@
 
 ## Prioridades
 
-- Suavizar las uniones entre la curva de la baranda y la senda de La Caleta.
 - Reconocer las conchas de La Caleta jugando con la luz sobre el relieve.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

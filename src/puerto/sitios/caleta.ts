@@ -7,6 +7,7 @@ import { paredDelSolarium } from './solarium';
 import { aparcar } from './coches';
 import { calleDelHorno, solarPedregoso } from './el-horno';
 import { resaca } from '../caleta/lengua';
+import { muestrear } from '../caleta/rasante';
 import { cantil } from '../caleta/risco';
 import { paseoAlto } from '../caleta/paseo';
 import { lajasDeCosta } from './lajas';
@@ -32,6 +33,7 @@ import {
   RAMAL,
   SENDA,
   VASOS,
+  VUELTA,
   vaciarVasos,
   type Paso,
   type Punto,
@@ -70,28 +72,6 @@ function cerca(x: number, z: number, camino: Paso[]): [number, number] {
     }
   }
   return [mejor, y];
-}
-/** Puntos de un camino cada `paso` unidades, con la dirección de avance en cada uno. */
-function muestrear(camino: Paso[], paso = 1) {
-  const puntos: { x: number; z: number; y: number; dx: number; dz: number }[] = [];
-  for (let i = 1; i < camino.length; i++) {
-    const [ax, az, ay] = camino[i - 1],
-      [bx, bz, by] = camino[i];
-    const largo = Math.hypot(bx - ax, bz - az),
-      n = Math.max(1, Math.ceil(largo / paso));
-    for (let k = i === 1 ? 0 : 1; k <= n; k++) {
-      const t = k / n;
-      puntos.push({ x: ax + (bx - ax) * t, z: az + (bz - az) * t, y: ay + (by - ay) * t, dx: (bx - ax) / largo, dz: (bz - az) / largo });
-    }
-  }
-  // En los vértices, la dirección media de los dos tramos para que la cinta no se pellizque.
-  return puntos.map((p, i) => {
-    const q = puntos[Math.min(i + 1, puntos.length - 1)];
-    const dx = p.dx + q.dx,
-      dz = p.dz + q.dz,
-      l = Math.hypot(dx, dz);
-    return { ...p, dx: dx / l, dz: dz / l };
-  });
 }
 /**
  * Piscinas naturales de La Caleta (Valverde, El Hierro), trazadas sobre la ortofoto PNOA.
@@ -466,12 +446,11 @@ export function trazarCaleta(t: Taller): Sitio {
   // --- Senda del mirador, paseo de la orilla y camino de la barandilla blanca ---
   pieza(caja, '#b4b8bd', 21.423, 3.023, -1.378, 2.452, 0.183, 2.306, 0, 0, 0.023);
   cinta(ACCESO, 0.822, losas, 0.029, 3);
-  const vuelta = [...ORILLA, ...SENDA.slice(1)];
-  cinta(vuelta, 1.045, losas, 0.011, 3);
+  cinta(VUELTA, 1.045, losas, 0.011, 3);
   pieza(caja, '#d8d2c6', 47.912, 3.22, 5.2, 10.221, 0.12, 2.43); // plaza
   // Al subir hacia el pueblo el mar queda a la derecha. Un único
   // pasamanos dobla la esquina y sube con la rampa hasta la plaza.
-  const camino = muestrear(vuelta, 0.88).filter(p => p.x > 15.36);
+  const camino = muestrear(VUELTA, 0.88).filter(p => p.x > 15.36);
   const giro = new T.Euler();
   const baranda = camino.map(p => ({ x: p.x - p.dz * 0.992, y: p.y, z: p.z + p.dx * 0.992 }));
   for (const [i, a] of baranda.entries()) {

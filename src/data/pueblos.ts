@@ -105,6 +105,8 @@ export interface Plano {
 }
 export interface Suelo {
   r: [number, number, number, number];
+  /** Firme curvo o cruce en pendiente. Si existe, se usa en lugar de la rampa recta. */
+  cota?: (x: number, z: number) => number;
   /** Altura del suelo; 0 si se omite. Con `y2`, la del borde norte u oeste de una rampa. */
   y?: number;
   /** Altura en el borde opuesto: el suelo sube o baja de uno a otro a lo largo de `eje`. */
