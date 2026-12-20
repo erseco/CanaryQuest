@@ -174,7 +174,48 @@ describe('La noche de las dos osas', () => {
   });
 });
 
-describe('El dedo en la carta', () => {
+describe('Las manos en la carta', () => {
+  it('solo deja pasar un clic de Intro o espacio al mantener la tecla sobre un botón', () => {
+    class Boton extends EventTarget {}
+    const foco = new Boton();
+    vi.stubGlobal('HTMLButtonElement', Boton);
+    vi.stubGlobal('window', foco);
+    const control = new AbortController();
+    const no = () => undefined;
+    const boton = () => ({}) as HTMLButtonElement;
+    const v = { escala: () => 100, alCielo: (x: number, y: number) => ({ x, y }) };
+    const j = new RumboNorte(0, true);
+    const confirmar = () => j.confirmar();
+    try {
+      orientar(
+        { open: true } as HTMLDialogElement,
+        {} as HTMLElement,
+        control.signal,
+        boton(),
+        boton(),
+        v,
+        j,
+        confirmar,
+        no,
+        no,
+        no,
+        no,
+        no,
+      );
+      for (const code of ['Enter', 'NumpadEnter', 'Space']) {
+        if (!j.guiar) j.ayuda();
+        const antes = j.fase;
+        for (let i = 0; i < 30; i++) {
+          const ev = Object.assign(new Event('keydown', { cancelable: true }), { code, repeat: i > 0 });
+          if (foco.dispatchEvent(ev)) confirmar();
+        }
+        expect(j.fase).toBe(antes + 1);
+      }
+    } finally {
+      control.abort();
+      vi.unstubAllGlobals();
+    }
+  });
   it('gira desde la corona, admite un arrastre horizontal con deriva y fija la estrella al tocarla', () => {
     vi.stubGlobal('window', new EventTarget());
     const control = new AbortController();
@@ -195,6 +236,14 @@ describe('El dedo en la carta', () => {
       }) as unknown as PointerEvent;
     try {
       orientar({ open: true } as HTMLDialogElement, campo, control.signal, boton(), boton(), v, j, no, no, no, no, no, no);
+      for (const y of [0.48, 0, -0.48]) {
+        j.ajustar(8, true);
+        const trazo = (n: number) => dedo({ x: 0.19 - (0.38 * n) / 30, y });
+        campo.onpointerdown!.call(campo, trazo(0));
+        for (let i = 1; i < 30; i++) campo.onpointermove!.call(campo, trazo(i));
+        campo.onpointerup!.call(campo, trazo(30));
+        expect(j.coincide).toBe(true);
+      }
       for (const reloj of [false, true]) {
         j.reiniciar();
         const posicion = (n: number) => (reloj ? proyectar(ALKAID, n / 4) : { x: 0.5 - n / 22, y: -0.564 + n / m.k });

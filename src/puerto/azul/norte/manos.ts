@@ -61,7 +61,8 @@ export function orientar(
     giro = 0,
     radio = 0,
     desvio = 0,
-    recorrido = 0;
+    recorrido = 0,
+    porElAro = false;
   let code = '',
     mandando: HTMLElement | undefined,
     signo = 0,
@@ -113,8 +114,16 @@ export function orientar(
   window.addEventListener(
     'keydown',
     e => {
-      if (!panel.open || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!panel.open) return;
       const k = e.code;
+      // Con el foco en el botón, Intro produce clics nativos incluso
+      // cuando cambia la fase. Una sola pulsación confirma un solo paso.
+      const activar = k === 'Enter' || k === 'NumpadEnter' || k === 'Space' || e.key === 'Enter' || e.key === ' ';
+      if (activar && e.repeat) {
+        e.preventDefault();
+        return;
+      }
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (k in teclas) {
         e.preventDefault();
         if (j.libre && !e.repeat && !code && dedo === undefined) {
@@ -129,7 +138,7 @@ export function orientar(
         k === 'KeyR' ||
         k === 'KeyP' ||
         k === 'KeyH' ||
-        ((k === 'Enter' || k === 'Space') && !(e.target instanceof HTMLButtonElement))
+        (activar && !(e.target instanceof HTMLButtonElement))
       ) {
         e.preventDefault();
         if (e.repeat) return;
@@ -161,6 +170,7 @@ export function orientar(
     anterior = atan2(inicio.y, inicio.x);
     radio = hypot(inicio.x, inicio.y);
     desvio = recorrido = 0;
+    porElAro = radio > 0.805 && radio < 1.09;
     elegida = j.fase === 3 ? buscar(j, inicio, v.escala()) : -1;
   };
   function deslizar(e: PointerEvent, fin = false) {
@@ -188,9 +198,16 @@ export function orientar(
         // Girar por el aro o arrastrar en horizontal. Cruzar el centro
         // en un arrastre nunca debe convertirse en media vuelta de golpe.
         desvio = max(desvio, abs(hypot(p.x, p.y) - radio));
-        const circular = radio > 0.46 && radio < 1.09 && desvio <= max(0.053, 3 / k);
-        const pasos = circular ? giro * (j.fin ? 48 / Math.PI : 4 / GIRO) : (inicio.x - p.x) * (j.fin ? 31 : 22);
-        const n = primero + pasos;
+        // Cerca del horizonte un tramo recto puede tener casi el
+        // mismo radio. Reservar el giro para la corona y para quien
+        // empiece a subir las estrellas del Carro con el dedo.
+        if (radio > 0.46 && radio <= 0.805 && abs(p.y - inicio.y) > max(4 / k, abs(p.x - inicio.x) * 0.822))
+          porElAro = true;
+        const limite = max(0.058, 3.5 / k);
+        const circular = porElAro ? min(1, max(0, ((limite - desvio) * 1.57) / limite)) : 0;
+        const vueltas = giro * (j.fin ? 48 / Math.PI : 4 / GIRO);
+        const recto = (inicio.x - p.x) * (j.fin ? 31 : 22);
+        const n = primero + recto + (vueltas - recto) * circular;
         j.ajustar(!j.fin && abs(n - j.meta) < 0.98 ? j.meta : n, true);
       }
     } else if (j.fase === 1) {

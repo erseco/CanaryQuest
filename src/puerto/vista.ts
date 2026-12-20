@@ -3334,7 +3334,8 @@ export async function abrirPuerto(
         const estrella = polar.getWorldPosition(new T.Vector3()).project(camara);
         const dx = (estrella.x + 1) * rect.width / 2 + rect.left - e.clientX;
         const dy = (1 - estrella.y) * rect.height / 2 + rect.top - e.clientY;
-        if ((Math.abs(estrella.z) < 1 && Math.hypot(dx, dy) <= 24) || ray.intersectObjects(panelPolar, false).length)
+        if ((Math.abs(estrella.z) < 1 && (Math.hypot(dx, dy) <= 24 || ray.intersectObject(polar, false).length))
+          || ray.intersectObjects(panelPolar, false).length)
           return { gesto: 'usar', hacer: () => verCartaDelNorte() };
       }
       if (!verCesto.hidden && detalle?.motivo === 'varas' && ray.intersectObjects(mimbres, false).length)
