@@ -255,6 +255,7 @@ export async function abrirPuerto(
   const medidor = crearMedidor(debug);
   const root = document.createElement('section');
   root.className = escaparate ? 'puerto escaparate' : 'puerto';
+  if (estaca) root.classList.add('estaca');
   root.innerHTML = `<header><div class="marca"><span class="rosa" aria-hidden="true">✥</span>${t.marca}</div>
     <div class="acciones">
       <button data-accion="mapa" aria-keyshortcuts="M" aria-label="${t.mapa}">

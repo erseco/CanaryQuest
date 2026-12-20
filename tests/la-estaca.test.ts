@@ -164,6 +164,9 @@ describe('Puerto de La Estaca', () => {
   it('mantiene las balizas, la fecha y las plataformas por encima del diálogo', () => {
     const panorama = PANORAMAS.find(p => p.pueblo === id)!;
     for (const [w, h, cab, pie] of [
+      [320, 240, 50, 126],
+      [360, 280, 50, 141],
+      [400, 280, 50, 141],
       [320, 568, 58, 292],
       [480, 320, 49, 134],
       [1280, 720, 75, 463],
