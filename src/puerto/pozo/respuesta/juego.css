@@ -1,0 +1,81 @@
+dialog.diorama.respuesta {
+  background: linear-gradient(#1b2332e8, transparent 19%, transparent 73%, #241b28e8);
+}
+.respuesta .campo {
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  gap:.28rem;
+  cursor:auto;
+}
+.respuesta .instrumento {touch-action:none;cursor:pointer;min-height:0}
+.respuesta header small {color:#ffe59c}
+.respuesta p {background:#302333f5;border-color:#eba953}
+.respuesta.tu-turno p {background:#114446f7;border-color:#8ce7d4}
+.respuesta.logro p {background:#61401df7;border-color:#f8cf69}
+.respuesta .compas {
+  display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  justify-self:center;
+  gap:clamp(2px,.66vw,7px);
+  width:min(100%,28rem);
+  margin:.16rem 0 .344rem;
+}
+.respuesta .compas button {
+  min-width:0;
+  padding:0;
+  font:700 clamp(18px,3vw,26px)/1 system-ui,sans-serif;
+  border-radius:28%;
+  background:#132b39f2;
+  color:#e4eed4;
+}
+.respuesta .compas .lleno:not([aria-pressed=true]){
+  background:#823e27;
+  color:#ffdda0;
+}
+.respuesta .compas button[aria-pressed=true] {
+  background:#ffcf69;
+  color:#392709;
+}
+.respuesta .mandos .guia {min-width:7rem}
+.respuesta .principal {min-width:8rem}
+.respuesta.pausado {background:#14162bbd}
+@media (max-width:640px),(max-height:510px) {
+  .respuesta .principal {min-width:5.7rem}
+  .respuesta .mandos .guia {min-width:5.6rem}
+  .respuesta .mandos .otra {min-width:4.7rem}
+  .respuesta .compas button:not(.volver) {padding:0;font-size:18px}
+  .respuesta p {min-height:calc(3.84em + .65rem)}
+  .respuesta header>div:last-child {gap:.22rem}
+}
+@media (max-width:361px) {
+  .respuesta button:not(.volver) {font-size:12px;padding-inline:.35em}
+  .respuesta .mandos .principal {min-width:4.73rem}
+  .respuesta .mandos .guia {min-width:4.8rem}
+  .respuesta .mandos .otra {min-width:4.1rem}
+  .respuesta .mandos {gap:.19rem}
+  .respuesta h2 {font-size:16px}
+}
+@media (min-aspect-ratio:7/5) and (max-height:580px){
+  dialog.diorama.respuesta[open] {
+    background:linear-gradient(to right,transparent 45%,#221e2a36 60%,#1d2131f5 100%);
+  }
+  .respuesta .mandos .guia,.respuesta .mandos .otra,.respuesta .mandos .volver {
+    grid-column:auto;min-width:0;padding-inline:.08rem;
+  }
+  .respuesta .mandos:has(.otra:not([hidden])) {
+    grid-template-columns:1.75fr .96fr 1.53fr;
+  }
+  .respuesta .mandos:has(.otra:not([hidden])) .principal {grid-column:span 3}
+  .respuesta .mandos .principal {grid-column:span 2;grid-row:1}
+  .respuesta .mandos .guia,.respuesta .mandos .otra {font-size:12px}
+  .respuesta header h2 {font-size:16px}
+  .respuesta p {min-height:calc(5em + .54rem)}
+}
+@media (max-height:350px) and (orientation:landscape) {
+  .respuesta header h2 {font-size:14px}
+  .respuesta p {font-size:11.5px;line-height:1.16;padding:.22rem .23rem;margin:.13rem auto .3rem}
+  .respuesta button:not(.volver) {font-size:12px}
+}
+@media (forced-colors:active){
+  .respuesta .compas button[aria-pressed=true] {outline:3px solid Highlight}
+}

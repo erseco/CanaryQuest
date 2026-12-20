@@ -9,7 +9,7 @@ export const nogal = '#663a27',
   junco = '#ffc77a',
   cal = '#fff5de',
   carbon = '#383034';
-export function grupo(padre: T.Group, x = 0, y = 0, z = 0) {
+export function grupo(padre: T.Object3D, x = 0, y = 0, z = 0) {
   const g = new T.Group();
   g.position.set(x, y, z);
   padre.add(g);

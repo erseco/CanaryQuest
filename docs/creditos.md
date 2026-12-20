@@ -2316,3 +2316,10 @@ de la meda en [Cantos y bailes herreños](https://www.bienmesabe.org/noticia/201
 Nela es un personaje de ficción. El modelo, los grabados, la copla,
 las animaciones y los sonidos sintetizados son originales de CanaryQuest
 y se publican bajo la licencia del proyecto.
+
+
+**La respuesta de la fonda**. La alternancia de canto y tambor de Sabinosa
+inspira el juego de pregunta y respuesta. Sus cuatro patrones, tempos y
+cadencias son composiciones para el juego. La tablilla, las fichas, el
+tambor de viaje, la copla y los sonidos se han creado para CanaryQuest
+y comparten la licencia del proyecto.
