@@ -3,6 +3,7 @@ import * as T from 'three';
 import { pasosLibres } from '../src/puerto/zancada';
 import { persona } from '../src/puerto/persona';
 import { pasoViajero } from '../src/puerto/marcha';
+import { muestra } from '../src/puerto/sebo/cabos';
 import { pisoSebo, rastros } from '../src/puerto/sebo/pisadas';
 import { RINCONES } from '../src/puerto/sitios/sebo-plano';
 
@@ -17,6 +18,25 @@ function playa() {
 }
 
 describe('Botas y jable', () => {
+  it.each([24000, 44100, 48000])('las pisadas entran suaves y quedan por debajo del remo y el cabo a %i Hz', sampleRate => {
+    const c = {
+      sampleRate,
+      createBuffer(_canales: number, n: number) {
+        const datos = new Float32Array(n);
+        return { getChannelData: () => datos };
+      },
+    } as unknown as AudioContext;
+    const pico = (onda: Float32Array) => onda.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
+    for (const suelo of ['tabla', 'jable', 'muelle'] as const) {
+      const onda = muestra(c, suelo).getChannelData(0);
+      expect(pico(onda.subarray(0, sampleRate * 0.002))).toBeLessThan(0.01);
+      expect(pico(onda)).toBeGreaterThan(0.01);
+      expect(pico(onda)).toBeLessThan(0.03);
+    }
+    expect(pico(muestra(c, 'remo').getChannelData(0))).toBeGreaterThan(0.09);
+    expect(pico(muestra(c, 'cabo').getChannelData(0))).toBeGreaterThan(0.04);
+  });
+
   it('cuenta los contactos al avanzar y los alterna sin repetir al parar o cambiar de sitio', () => {
     const v = persona(-11.1, -15, false);
     const ir = pasosLibres(v, () => 0);

@@ -16,9 +16,9 @@ export function oirBarca(salida?: () => SalidaSilbo | undefined) {
       t = m.transcurrido / m.duracion;
     const cruzar = (p: number) => antes < p && t >= p;
     const cobrar = m.tipo === 'cobrar';
-    if (cruzar(0.124)) muelle.sonar(cobrar ? 'cabo' : 'tabla', cobrar ? 0.89 : 1.168);
+    if (cruzar(0.124)) muelle.sonar(cobrar ? 'cabo' : 'remo', cobrar ? 0.89 : 1.168);
     if (cruzar(cobrar ? 0.518 : 0.322)) agua.brazada(++num * Math.PI, cobrar ? 0.671 : 1);
-    if (cobrar && cruzar(0.834)) muelle.sonar('tabla', 0.797);
+    if (cobrar && cruzar(0.834)) muelle.sonar('remo', 0.797);
   }
   function izar(n: number) {
     campana?.();

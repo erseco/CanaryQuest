@@ -1,17 +1,22 @@
 import type { Taller } from '../maqueta';
 
-type Timbre = 'tabla' | 'jable' | 'muelle' | 'cabo';
+type Timbre = 'tabla' | 'jable' | 'muelle' | 'cabo' | 'remo';
 
 /** Un golpe seco, arena fina rozando la bota o el pequeño eco
  * metálico del cabo. Cada muestra se sintetiza una vez al necesitarla. */
-function muestra(c: AudioContext, tipo: Timbre) {
-  const longitud = tipo === 'cabo' ? 0.658 : tipo === 'tabla' ? 0.296 : 0.174;
+export function muestra(c: AudioContext, tipo: Timbre) {
+  const madera = tipo === 'tabla' || tipo === 'remo';
+  const longitud = tipo === 'cabo' ? 0.658 : madera ? 0.296 : 0.174;
+  // La madera resuena más que el suelo. El remo conserva su golpe original.
+  const pisada = tipo !== 'cabo' && tipo !== 'remo';
+  const nivel = tipo === 'tabla' ? 0.2 : pisada ? 0.4 : 1;
+  const ataque = pisada ? 125 : 618;
   const b = c.createBuffer(1, Math.ceil(c.sampleRate * longitud), c.sampleRate);
   const onda = b.getChannelData(0);
   let semilla = 93,
     lento = 0,
     medio = 0;
-  const pasoRapido = 1 - Math.exp(-12108 / c.sampleRate),
+  const pasoRapido = 1 - Math.exp(-(pisada ? 7800 : 12108) / c.sampleRate),
     pasoLento = 1 - Math.exp(-2317 / c.sampleRate);
   const { PI, sin, min, exp } = Math;
   for (let i = 0; i < onda.length; i++) {
@@ -26,7 +31,7 @@ function muestra(c: AudioContext, tipo: Timbre) {
       y =
         (0.026 * sin(1142 * fase) + 0.019 * sin(1175 * fase) + 0.008 * sin(2549 * fase)) * exp(-10 * t) +
         0.06 * lento * exp(-152 * t);
-    } else if (tipo === 'tabla') {
+    } else if (madera) {
       y =
         (0.081 * sin(184 * fase) + 0.034 * sin(435 * fase) + 0.017 * sin(813 * fase)) * exp(-29 * t) +
         0.081 * medio * exp(-38 * t);
@@ -36,7 +41,7 @@ function muestra(c: AudioContext, tipo: Timbre) {
       y =
         (0.12 * lento + 0.038 * sin((jable ? 86 : 135) * fase)) * exp(-50 * t) + resbalar * fuerza * exp(-(jable ? 14 : 44) * t);
     }
-    onda[i] = y * min(1, t * 618, (longitud - t) * 215);
+    onda[i] = y * nivel * min(1, t * ataque, (longitud - t) * 215);
   }
   return b;
 }
