@@ -426,6 +426,7 @@ export function trazarRoque(t: Taller): Sitio {
   for (const g of [disco, octogono, tronco, media, cebolla, gajo, aro, via]) g.dispose();
   return {
     amarres: [], enSeco: [],
+    fachadas: [gtc.puerta],
     hitos: [...camino.hitos, aves.hito, gtc.hito, equipo.hito],
     callar: aves.callar,
     recortables: [tierra, aves.material, equipo.material, ...camino.recortables, ...gtc.recortables],

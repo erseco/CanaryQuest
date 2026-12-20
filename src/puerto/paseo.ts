@@ -1,3 +1,4 @@
+import { MANDO_GTC, sueloGtc } from './gtc/pasarela';
 import { BANCOS as BANCOS_REYES, sueloReyes, peldaños } from './reyes/nave-plano';
 import { BANCOS, sueloCarmen } from './sebo/carmen-plano';
 import { PUEBLOS, type Pueblo, type CasaPuerto, type Suelo } from '../data/pueblos';
@@ -379,6 +380,7 @@ export function tocarPaseo(
 export function plantaInterior(casa?: CasaPuerto) {
   // Centro y dimensiones de la mesa, límite lateral y fondo del mueble de la izquierda.
   switch (casa?.interior) {
+    case 'gtc': return MANDO_GTC;
     case 'carmen': return BANCOS;
     case 'santuario': return BANCOS_REYES;
     case 'obrador': return { x: 2.657, z: 0.006, ancho: 2.813, fondo: 2.086, lado: -1.403, hasta: 1.301 };
@@ -407,6 +409,7 @@ export function alturaInterior(z: number, casa: CasaPuerto) {
 }
 
 export function sueloInterior(x: number, z: number, casa?: CasaPuerto) {
+  if (casa?.interior === 'gtc') return sueloGtc(x, z);
   if (casa?.interior === 'carmen') return sueloCarmen(x, z);
   if (casa?.interior === 'santuario') return sueloReyes(x, z);
   const m = plantaInterior(casa);

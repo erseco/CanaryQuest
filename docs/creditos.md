@@ -1582,6 +1582,17 @@ Se ha interpretado el aspecto del edificio de control y se han
 simplificado las articulaciones, la apertura, el giro y la iluminación.
 La secuencia acelerada se inventó para el juego.
 
+La galería, los instrumentos, el pupitre y las animaciones del interior
+son originales (GPL-3.0). La [visita diurna](https://www.gtc.iac.es/gtc/presentation_es.php)
+inspira el recorrido. La [descripción de la óptica](https://www.gtc.iac.es/observing/GTCoptics.php)
+sirvió de referencia para las tres coronas de segmentos y los 14,7 m
+entre el primario y el secundario. Para la horquilla se consultaron
+[la descripción de la montura](https://www.iac.es/es/divulgacion/noticias/comienza-el-montaje-de-la-estructura-del-gran-telescopio-canarias-gtc)
+y la [fotografía de Miguel Briganti para el IAC](https://www.iac.es/es/blog/vialactea/2015/05/un-universo-reflejado).
+Se han ensanchado las juntas y simplificado los haces de luz y el
+movimiento. La pasarela, el simulador y la visita nocturna son licencias
+del juego. Las fotografías solo se usaron como referencia.
+
 ### El buscador de Selene
 
 La astrónoma, el encargo del colegio, el maletín y el telescopio de

@@ -2394,6 +2394,38 @@ export const GRAJA = {
 };
 
 
+export const CUPULA = {
+  nombre: 'Galería del GTC',
+  entrar: 'J · Entrar en la cúpula',
+  acceso: 'Entrar en la cúpula del GTC',
+  salir: 'Volver a la explanada',
+  ver: 'J · Ver la montura',
+  siguiente: 'J · Siguiente',
+  otro: 'J · Otra vuelta',
+  luces: ['T · Simular la noche', 'T · Elevar el tubo', 'T · Volver al día'],
+  inicio: 'La visita es de día. Desde la pasarela puedes tocar el telescopio y simular una noche de observación.',
+  piezas: [
+    { nombre: 'Dos giros para buscar una estrella',
+      texto: 'Mira la horquilla roja que sostiene el tubo. Al girar sobre la base cambia la dirección en la que mira el telescopio.',
+      reverso: 'Bajo la horquilla hay un anillo de acero de 16 metros de diámetro. Una fina película de aceite suaviza el giro.' },
+    { nombre: 'Un espejo de 36 piezas',
+      texto: 'Cuenta las tres coronas. Seis hexágonos junto al hueco, doce en medio y dieciocho por fuera. Juntos recogen la luz de una estrella.',
+      reverso: 'Cada segmento lleva una capa de aluminio. Entre todos captan tanta luz como un espejo circular de 10,4 metros de diámetro.' },
+    { nombre: 'La araña del telescopio',
+      texto: 'Esas barras finas sostienen un espejo mucho más pequeño. Se llama secundario y está frente al espejo grande.',
+      reverso: 'El primario concentra la luz sobre el secundario. Desde allí vuelve hacia el centro del tubo. Sigue las líneas doradas de la simulación.' },
+    { nombre: 'Una salida de lado',
+      texto: 'Un tercer espejo plano puede enviar la luz de lado a una cámara. Por eso también hay instrumentos fuera del tubo.',
+      reverso: 'Mira la plataforma y prueba a mover el telescopio. Aunque el tubo se incline, los instrumentos de este lado siguen horizontales.' },
+    { nombre: 'Una franja de cielo',
+      texto: 'Al simular la noche, las dos hojas de la cúpula se apartan. El hueco entre los carriles mide trece metros de ancho.',
+      reverso: 'Las ventanas ayudan a igualar la temperatura del aire de dentro y de fuera. Así la luz de la estrella tiembla menos.' },
+    { nombre: 'Una sola estrella',
+      texto: 'En este simulador de la galería cada mancha de luz viene de una parte del espejo. Todas miran a la misma estrella.',
+      reverso: 'Un pequeño cambio de inclinación mueve cada mancha. Cuando coinciden, se ve un solo punto brillante.' },
+  ],
+};
+
 export const GRANTECAN = {
   nombre: 'Gran Telescopio Canarias',
   texto: 'Treinta y seis espejos hexagonales forman un solo espejo de 10,4 metros. Avanza para ver la cúpula del GTC de noche.',

@@ -17,14 +17,14 @@ const zinc = '#a3afbf',
   aluminio = '#d0dbe5',
   claro = '#edeae6',
   indigo = '#283b56',
-  azul = '#4476af',
+  rojo = '#be3932',
   mostaza = '#eea238';
 const bandas = ['#ccd2db', '#c0cbd9', '#bfc9d0', '#afbfd0', '#d3dae0', '#b1bec8', '#e0e1e2'];
 
 /** Dividir el casquete por planos paralelos al eje de las compuertas.
  * En estas coordenadas, cada carril mantiene x constante y la ranura
  * mide siempre 13 m incluso al pasar por el cenit. */
-function cubierta() {
+export function cubierta() {
   const vertices: number[] = [],
     colores: number[] = [],
     normales: number[] = [];
@@ -74,7 +74,7 @@ function cubierta() {
 
 /** Dos hojas sobre guías concéntricas. La superior abarca 90° y
  * retrocede sobre la cubierta. La pequeña se recoge junto al raíl. */
-function hojas(cupula: T.Group) {
+export function hojas(cupula: T.Group) {
   const { pieza: p, reunir, cubo } = tallerDePiezas();
   const guias = new T.Group();
   function tramo(color: string, x: number, r: number, a: number, b: number, grosor: number, alto: number) {
@@ -112,7 +112,7 @@ function hojas(cupula: T.Group) {
   const arriba = hacer(union, remate, 20),
     abajo = hacer(arranque, union, 6);
   cupula.add(guias, arriba, abajo);
-  return { arriba, abajo };
+  return { arriba, abajo, guias };
 }
 
 /** Los huecos se apoyan tangentes a la chapa. Un par de anillos con
@@ -189,7 +189,7 @@ function telescopio(cupula: T.Group) {
       p(espejos[(i + 2 * j + 12) % 6], x, y, -1.685 + 0.016 * (x * x + y * y), 0.269, 0.269, 0.081, hexagono);
     }
   p('#18243c', 0, 0, -1.684, 0.288, 0.288, 0.102, hexagono);
-  for (const z of [-1.483, -0.86, 2.848, 3.257]) p(z > 0 ? '#99acb3' : '#52829d', 0, 0, z, 1.842, 1.842, 1.361, aro);
+  for (const z of [-1.483, -0.86, 2.848, 3.257]) p(z > 0 ? '#99acb3' : rojo, 0, 0, z, 1.842, 1.842, 1.361, aro);
   p('#929dae', 0, 0, 3.11, 0.309, 0.474, 0.309, disco, PI / 2);
   p('#162435', 0, 0, 3.357, 0.249, 0.029, 0.249, disco, PI / 2);
   const punto = (a: number, r: number, z: number) => new T.Vector3(sin(a) * r, cos(a) * r, z);
@@ -207,27 +207,27 @@ function telescopio(cupula: T.Group) {
     const a = (i * PI) / 4;
     if (i % 2) riostra(punto(a, 1.837, 3.182), punto(a, 0.201, 3.171), 0.038, '#a8bcd1');
     for (const s of [-1, 1]) {
-      riostra(punto(a, 1.82, -0.93), punto(a + (s * PI) / 8, 1.82, 2.91), 0.067, i % 2 ? azul : '#9cd5ed');
+      riostra(punto(a, 1.82, -0.93), punto(a + (s * PI) / 8, 1.82, 2.91), 0.067, i % 2 ? '#94aabd' : '#d4e5e9');
       riostra(punto(a, 1.84, 2.881), punto(a + (s * PI) / 8, 1.824, 3.244), 0.038, mostaza);
     }
     riostra(punto(a, 1.953, -2.116), punto(a, 1.891, -0.819), 0.149, acero);
   }
   for (const s of [-1, 1]) {
-    p('#346a9a', s * 2.176, 0, -0.649, 0.695, 1.521, 2.7, cubo);
+    p('#ebe6dd', s * 2.176, 0, -0.649, 0.695, 1.521, 2.7, cubo);
     p('#9ab7bf', s * 2.146, 0, -0.179, 0.726, 1.003, 0.726, disco, 0, 0, PI / 2);
   }
   reunir(cuerpo, false);
   // El eje de elevación descansa sobre el yugo, unido al plano de giro.
   const yugo = new T.Group();
   p('#253453', 0, -2.841, 0, 3.682, 0.318, 3.682, disco);
-  p('#386183', 0, -2.603, 0, 3.318, 0.201, 3.318, disco);
+  p('#873231', 0, -2.603, 0, 3.318, 0.201, 3.318, disco);
   for (const s of [-1, 1]) {
-    p('#354e69', s * 2.637, -1.364, 0, 0.546, 2.774, 1.576);
+    p(rojo, s * 2.637, -1.364, 0, 0.546, 2.774, 1.576);
     p('#8baebd', s * 2.539, -1.294, 0.763, 0.348, 2.51, 0.112);
-    p('#366682', s * 2.704, -0.012, 0, 0.874, 0.569, 0.874, disco, 0, 0, PI / 2);
+    p('#e1ded1', s * 2.704, -0.012, 0, 0.874, 0.569, 0.874, disco, 0, 0, PI / 2);
     p(mostaza, s * 2.608, -0.147, 0.859, 0.458, 0.183, 0.081);
     for (const z of [-1, 1]) {
-      riostra(new T.Vector3(s * 2.593, -0.352, z * 0.768), new T.Vector3(s * 2.593, -2.61, z * 1.931), 0.251, azul);
+      riostra(new T.Vector3(s * 2.593, -0.352, z * 0.768), new T.Vector3(s * 2.593, -2.61, z * 1.931), 0.251, rojo);
     }
     for (let i = 0; i < 5; i++) p(acero, s * 2.606, -1.131 - i * 0.24, 0.853, 0.563, 0.063, 0.078);
   }
@@ -356,6 +356,12 @@ export function grantecan(escena: T.Group) {
     superficies.push(o);
     if (o.material instanceof T.MeshStandardMaterial) materiales.add(o.material);
   });
+  // Solo las dos hojas de cristal abren la galería. Las siglas, las
+  // ventanas y el casquete conservan las dos vistas del exterior.
+  const puerta = new T.Mesh(new T.BoxGeometry(0.154, 2.132, 1.65), new T.MeshBasicMaterial({ visible: false }));
+  puerta.position.set(-7.676, 1.073, 0);
+  puerta.userData.sinRecorte = true;
+  base.add(puerta);
   const estructura = (instrumento.children[0] as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>).material;
   estructura.emissive.set('#234268');
   let avance = 0,
@@ -364,7 +370,7 @@ export function grantecan(escena: T.Group) {
     cupula.rotation.y = azimut - 0.496 * (1 - smoothstep(u, 0.036, 0.634));
     arriba.rotation.x = -grado * 80 * smoothstep(u, 0.099, 0.96);
     abajo.rotation.x = grado * 21 * smoothstep(u, 0.284, 0.735);
-    instrumento.rotation.x = -grado * (76 - 55 * smoothstep(u, 0.213, 1));
+    instrumento.rotation.x = -grado * (76 - 51 * smoothstep(u, 0.213, 1));
     abrir(smoothstep(u, 0, 0.54));
     estructura.emissiveIntensity = smoothstep(u, 0.1, 0.78) * 0.557;
   }
@@ -378,6 +384,7 @@ export function grantecan(escena: T.Group) {
     preparar(avance);
   }
   return {
+    puerta,
     hito: { nombre: RINCON_GTC.nombre, superficies },
     recortables: [...materiales],
     actualizar,

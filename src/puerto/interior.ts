@@ -20,7 +20,7 @@ import type { Foto } from '../sistemas/Fotosub';
 export { sueloInterior } from './paseo';
 
 // Solo se monta la habitación que se visita. La mesa y el recuerdo se tocan por separado.
-export function crearInterior(museo?: typeof montarExposicion, templo?: typeof montarCarmen, tahona?: typeof montarObrador) {
+export function crearInterior(museo?: typeof montarExposicion, montarNave?: typeof montarCarmen, tahona?: typeof montarObrador) {
   const grupo = new T.Group(), sala = new T.Group(), mesa = new T.Group(), objeto = new T.Group();
   const pendulo = new T.Group(), vecino = new T.Group();
   const fotos = new T.Group(), vitrinas = new T.Group(), campana = new T.Group();
@@ -68,7 +68,7 @@ export function crearInterior(museo?: typeof montarExposicion, templo?: typeof m
         servir = casa.interior === 'chachi' ? cocinaChachi(sala, mesa, objeto)
           : casa.interior === 'mentidero' ? barMentidero(sala, mesa, objeto) : undefined;
         exposicion = casa.interior === 'exposicion' ? museo?.(casa, sala, mesa, vitrinas) : undefined;
-        nave = casa.interior === 'carmen' || casa.interior === 'santuario' ? templo?.(sala) : undefined;
+        nave = casa.interior === 'carmen' || casa.interior === 'santuario' || casa.interior === 'gtc' ? montarNave?.(sala) : undefined;
         obrador = casa.interior === 'obrador' ? tahona?.(sala) : undefined;
         cargar = marcar || inclinar || servir || exposicion || nave || obrador ? undefined : amueblar(casa, sala, mesa, objeto, pendulo);
         const ocupacion = casa.interior === 'chachi' ? 'cocinera' : servir ? 'cafetero' : inclinar ? 'geologa' : casa.interior === 'mudada' ? 'veraneante' : casa.interior === 'buceo' ? 'fotografa'

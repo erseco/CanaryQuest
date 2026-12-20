@@ -527,6 +527,10 @@
   Al cerrarla se recupera la hora de llegada, salvo que se haya elegido
   otra. Puedes invertir la maniobra en cualquier momento con el botón
   de luz. Con movimiento reducido se omite la animación.
+  Toca la puerta o pulsa J desde la vista de la cúpula para entrar
+  en la galería. Dentro, J recorre seis paradas y E cambia de vista.
+  T simula la noche, eleva el tubo y recupera el día. Al dejar la sala
+  se vuelve a la explanada junto a la puerta.
 
 - **El buscador de Selene**. Habla con la astrónoma junto al coche
   blanco del aparcamiento. Con J caminas hasta el maletín azul y con
@@ -789,5 +793,5 @@
 
 ## Prioridades
 
-- Revisar el interior del observatorio.
+- Hacer jugable el simulador del GTC para reunir las tres manchas de luz.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.
