@@ -31,11 +31,10 @@ export function pasosBisbita(t: number, alerta: number) {
 
 /** Eje del cuerpo hacia +X. El talón recoge la pata por debajo
  * del ala y los dedos se quedan apoyados en la fase de carga. */
-export function caminero(o: Obras) {
+export function modeloBisbita() {
   const { pieza: p, reunir, bola, cubo } = tallerDePiezas();
   const ave = new T.Group();
   ave.name = SABINAR.ave.nombre;
-  o.t.escena.add(ave);
   function grupo(padre: T.Group, x: number, y: number, z = 0) {
     const g = new T.Group();
     g.position.set(x, y, z);
@@ -150,10 +149,10 @@ export function caminero(o: Obras) {
     };
     const arriba = tramo('#b5572a', 0.024),
       abajo = tramo(naranja, 0.019);
-    return (ritmo: number, vel: number, alto: number) => {
+    return (ritmo: number, vel: number, alto: number, vuelo: number) => {
       const f = (ritmo + (l > 0 ? 0.5 : 0)) % 1;
-      const x = vel * (f < 0.5 ? 0.09 - 0.36 * f : lerp(-0.09, 0.09, suave(f, 0.5, 1))) + l * 0.024;
-      const y = 0.013 + vel * 0.084 * max(0, -sin(f * 2 * PI));
+      const x = lerp(vel * (f < 0.5 ? 0.09 - 0.36 * f : lerp(-0.09, 0.09, suave(f, 0.5, 1))) + l * 0.024, -0.099, vuelo);
+      const y = lerp(0.013 + vel * 0.084 * max(0, -sin(f * 2 * PI)), 0.142, vuelo);
       const a = -0.06 + 0.468 * x - 0.126 * y,
         b = alto * 0.396 + 0.483 * y;
       pie.position.set(x, y - 0.013, 0.056 * l);
@@ -164,12 +163,6 @@ export function caminero(o: Obras) {
   ovalo.dispose();
   bola.dispose();
   cubo.dispose();
-  ave.traverse(n => {
-    if (n instanceof T.Mesh) {
-      n.castShadow = false;
-      o.marcar(ave.name, n);
-    }
-  });
   // La sombra direccional de la ladera se actualiza al caminar. Para
   // el ave diminuta importa que la sombra de contacto siga cada paso.
   const sombra = new T.CircleGeometry(1, 24);
@@ -182,6 +175,61 @@ export function caminero(o: Obras) {
   apoyo.position.set(-0.027, 0.007, 0);
   ave.add(apoyo);
 
+  function posar(
+    paso: ReturnType<typeof pasosBisbita>,
+    ritmo: number,
+    vel: number,
+    reloj: number,
+    reducir: boolean,
+    alerta: number,
+    suelo: number,
+    altura = 0,
+    apertura = 0,
+  ) {
+    const vuelo = min(1, altura * 5);
+    apoyo.position.y = 0.007 - altura;
+    apoyo.material.opacity = 1 - 0.638 * vuelo;
+    const latido = reducir ? 0 : sin(ritmo * PI * 4) * vel;
+    const alto = 0.321 + 0.011 * latido - 0.069 * paso.pico - 0.037 * vel + 0.024 * alerta;
+    ave.position.set(paso.x, suelo + altura, paso.z);
+    ave.rotation.y = paso.rumbo;
+    cuerpo.position.y = alto;
+    cuerpo.rotation.z = 0.019 - 0.706 * paso.pico - 0.11 * vel + 0.103 * alerta + 0.041 * paso.canto;
+    cola.rotation.z = -0.143 + 0.21 * paso.pico + 0.052 * sin(6.451 * reloj) + 0.067 * latido;
+    cabeza.position.y = 0.158 - 0.085 * paso.pico + 0.028 * alerta + 0.007 * sin(4.729 * reloj);
+    cabeza.rotation.z = -0.18 * paso.pico + 0.109 * paso.canto - 0.132 * alerta + 0.07 * sin(3.267 * reloj);
+    cabeza.rotation.y = (0.314 * sin(2.592 * reloj) - 0.3 * alerta) * (1 - paso.pico);
+    // Durante el picoteo el último giro lo fija la distancia del
+    // extremo de la mandíbula al suelo, también al mirar de lado.
+    if (paso.pico > 0) {
+      const a = cabeza.rotation.z;
+      const dx = 0.19 + 0.279 * cos(a) * cos(cabeza.rotation.y) + 0.024 * sin(a);
+      const dy = cabeza.position.y + 0.279 * sin(a) * cos(cabeza.rotation.y) - 0.024 * cos(a);
+      const limite = Math.asin((0.009 - alto) / hypot(dx, dy)) - Math.atan2(dy, dx);
+      cuerpo.rotation.z = max(cuerpo.rotation.z, limite);
+    }
+    pico.rotation.z = 0.307 * paso.canto;
+    alas.forEach((g, i) => {
+      const lado = i === 0 ? -1 : 1;
+      g.rotation.x = -lado * (0.064 + 0.084 * vel + 0.061 * latido + 0.635 * apertura);
+      g.rotation.y = lado * apertura * 1.257;
+      g.rotation.z = -0.109 * vuelo - 0.287 * apertura;
+      g.scale.x = 1 + 0.373 * apertura;
+    });
+    patas.forEach(mover => mover(ritmo, vel, alto, vuelo));
+  }
+  return { ave, posar, cuerpo };
+}
+
+export function caminero(o: Obras) {
+  const { ave, posar } = modeloBisbita();
+  o.t.escena.add(ave);
+  ave.traverse(n => {
+    if (n instanceof T.Mesh) {
+      n.castShadow = false;
+      o.marcar(ave.name, n);
+    }
+  });
   let reloj = 0,
     ritmo = 0,
     alerta = 0,
@@ -201,30 +249,7 @@ export function caminero(o: Obras) {
     anteriorZ = paso.z;
     ritmo += avance / 0.36;
     const vel = min(1, (avance / max(0.0001, dt)) * 1.5);
-    const latido = reducir ? 0 : sin(ritmo * PI * 4) * vel;
-    const alto = 0.321 + 0.011 * latido - 0.069 * paso.pico - 0.037 * vel + 0.024 * alerta;
-    ave.position.set(paso.x, ALTO, paso.z);
-    ave.rotation.y = paso.rumbo;
-    cuerpo.position.y = alto;
-    cuerpo.rotation.z = 0.019 - 0.706 * paso.pico - 0.11 * vel + 0.103 * alerta + 0.041 * paso.canto;
-    cola.rotation.z = -0.143 + 0.21 * paso.pico + 0.052 * sin(6.451 * reloj) + 0.067 * latido;
-    cabeza.position.y = 0.158 - 0.085 * paso.pico + 0.028 * alerta + 0.007 * sin(4.729 * reloj);
-    cabeza.rotation.z = -0.18 * paso.pico + 0.109 * paso.canto - 0.132 * alerta + 0.07 * sin(3.267 * reloj);
-    cabeza.rotation.y = (0.314 * sin(2.592 * reloj) - 0.3 * alerta) * (1 - paso.pico);
-    // Durante el picoteo el último giro lo fija la distancia del
-    // extremo de la mandíbula al suelo, también al mirar de lado.
-    if (paso.pico > 0) {
-      const a = cabeza.rotation.z;
-      const dx = 0.19 + 0.279 * cos(a) * cos(cabeza.rotation.y) + 0.024 * sin(a);
-      const dy = cabeza.position.y + 0.279 * sin(a) * cos(cabeza.rotation.y) - 0.024 * cos(a);
-      const limite = Math.asin((0.009 - alto) / hypot(dx, dy)) - Math.atan2(dy, dx);
-      cuerpo.rotation.z = max(cuerpo.rotation.z, limite);
-    }
-    pico.rotation.z = 0.307 * paso.canto;
-    alas.forEach((g, i) => {
-      g.rotation.x = (i === 0 ? 1 : -1) * (0.064 + 0.084 * vel + 0.061 * latido);
-    });
-    patas.forEach(mover => mover(ritmo, vel, alto));
+    posar(paso, ritmo, vel, reloj, reducir, alerta, ALTO);
     return { ...paso, reloj };
   }
   mover(0, 0, 0, false);

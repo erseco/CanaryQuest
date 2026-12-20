@@ -1,0 +1,65 @@
+dialog.diorama.caminero {
+  background: linear-gradient(#212c29e8, transparent 22%, transparent 76%, #2d211dea);
+}
+.caminero p {
+  background: #302326f2;
+  border-color: #ffcb74;
+}
+.caminero.listo p {
+  background: #103c3bf7;
+  border-color: #7dffdc;
+  color: #fffbe3;
+}
+.caminero .campo {
+  cursor: crosshair;
+}
+.caminero .mandos .principal {
+  min-width: 7rem;
+}
+.caminero .mandos .guia {
+  min-width: 5.3rem;
+}
+@media (max-width: 390px) {
+  .caminero header h2 {
+    font-size: 15px;
+  }
+  .caminero header small {
+    font-size: 11px;
+  }
+  .caminero header > div:last-child {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 9.1rem;
+  }
+  .caminero .mandos button:not(.volver) {
+    padding-inline: 0.33rem;
+  }
+  .caminero .mandos .principal {
+    min-width: 5.7rem;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  .caminero header h2 {
+    font-size: 15px;
+  }
+  .caminero header small {
+    font-size: 11px;
+  }
+  .caminero .mandos .guia {
+    min-width: 0;
+    font-size: 12px;
+    padding-inline: 0.15em;
+  }
+  .caminero .mandos .principal {
+    min-width: 0;
+  }
+}
+@media (max-height: 340px) and (min-aspect-ratio: 7/5) {
+  .caminero .mandos button {
+    min-height: 39px;
+  }
+  .caminero p {
+    font-size: 11px;
+    min-height: 4.1em;
+  }
+}

@@ -945,6 +945,7 @@ export const CUADERNO = {
     'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
+    'caminero-de-cuerda': 'Encontraste orugas, grillos y saltamontes en La Dehesa. La llave mueve las patas y las alas de este bisbita de madera.',
     'trio-de-barro': 'Afinaste tres réplicas con arena en Betancuria. Tócalas aquí para guardar una melodía de hasta doce notas.',
     'carta-del-norte': 'Desde el Carro localizaste la Polar en el mirador de Charco Azul. Gira la carta y verás qué estrellas se esconden bajo el horizonte.',
     'cesto-de-los-mimbres': 'Tejiste el fondo con Nisa en el Charco Azul. Al levantar las varas, sus puntas se convirtieron en los apoyos de la pared.',
@@ -987,6 +988,7 @@ export const CUADERNO = {
     'panuelo-de-las-dos-coladas': 'Pañuelo de las dos coladas',
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'chapa-de-los-canes': 'Chapa de los canes',
+    'caminero-de-cuerda': 'Caminero de cuerda',
     'trio-de-barro': 'Trío de barro',
     'carta-del-norte': 'Carta del norte',
     'cesto-de-los-mimbres': 'Cesto de Los Mimbres',
@@ -3794,8 +3796,47 @@ export const PASEO_AZUL = {
   norte: 'N',
   cielo: 'La Polar',
 };
+export const PICOTEO = {
+  ir: 'Al caminero',
+  titulo: 'A ras de hierba',
+  abrir: 'Ser el caminero',
+  seguir: 'Seguir de caza',
+  repetir: 'Jugar otra vez',
+  prados: ['Entre las flores', 'Junto al muro', 'La vaguada'],
+  especies: ['Orugas', 'Grillos', 'Saltamontes'],
+  marcador: (i: number, n: number) => `Prado ${i + 1} de 3 · ${n}/3`,
+  pista: [
+    'Eres el caminero. Toca la oruga o usa las flechas. Cuando el aro cambie, picotea.',
+    'El grillo se esconde al oír tus pasos. Acércate y párate para que vuelva a salir.',
+    'El saltamontes va a brincar. Busca el aro blanco y llega allí antes que él.',
+  ],
+  cerca: '¡A tiro! Toca el insecto, suelta el dedo o pulsa E para picotear.',
+  huida: '¡Se escondió! Suelta la dirección. En cuanto asome, picotea.',
+  salto: '¡Una piedra! Suelta el arrastre o pulsa E para saltarla.',
+  vuelo: 'Corre al aro blanco. Podrás picotear al tocar tierra.',
+  bien: '¡Ñam! Busca el siguiente.',
+  guiada: 'Pulsa E o toca el prado. El caminero seguirá los puntos hasta la presa.',
+  pausa: 'El prado está en pausa. Conservas cada insecto que has encontrado.',
+  terminado: [
+    '¡Tres orugas! El bisbita busca su comida a pie. El próximo insecto tiene buen oído.',
+    '¡Tres grillos! En el último prado tendrás que anticipar los saltos.',
+    '¡Nueve presas! Tienes un caminero de cuerda. Abre el inventario para verlo correr.',
+  ],
+  practica: '¡Otra vuelta completa! Prueba el caminero de cuerda en el inventario.',
+  mandos: 'Flechas o WASD para correr · E para saltar o picotear · H guía · P pausa · R reintentar · Esc salir',
+  guia: 'Guía', libre: 'Sin guía', paso: 'Seguir puntos', auto: 'En camino',
+  parar: 'Pararme', picar: 'Picotear', brincar: 'Saltar', saltando: 'En el aire',
+  siguiente: 'Otro prado', salir: 'Al paseo', volver: 'Volver a la última huella',
+  trofeo: 'Caminero de cuerda', cuaderno: 'Dar cuerda al caminero de La Dehesa',
+  cuerda: 'Dar cuerda', pararReloj: 'Parar el mecanismo', alOtro: 'Girar',
+  giro: 'Toca la llave de latón o pulsa E. Cada vuelta añade una carrera.',
+  marcha: '¡Mira las alas al saltar! Gira la base para ver las ruedas del mecanismo.',
+  silencio: 'El caminero espera. Pulsa Continuar para que siga corriendo.',
+  vueltas: (n: number) => n === 1 ? 'Queda una vuelta' : n ? `Quedan ${n} vueltas` : 'Juguete de La Dehesa',
+  mandosReloj: 'E da cuerda · H gira la base · P pausa · R detiene el juguete · Esc vuelve al inventario',
+};
 export const PASEO_SABINAR = {
-  bienvenida: 'Sigue el camino entre los muros. Toca la sabina para ver sus ramas desde fuera de la cuerda.',
+  bienvenida: 'Sigue la cuerda con T o toca la sabina. En el panel puedes correr y saltar como el caminero.',
   siguiente: 'Caminar hasta',
 };
 export const SABINAR = {
@@ -3827,7 +3868,7 @@ export const SABINAR = {
   ave: {
     nombre: 'El bisbita caminero', atajo: 'Ver al caminero',
     texto: '¡Ahí va, a pie! Da una carrerita, se estira y se queda quieto. Busca insectos junto a las piedras.',
-    reverso: 'Fíjate en los bordes blancos de la cola y en las patas anaranjadas. Si se acerca a picotear, espera sin moverte.',
+    reverso: 'Mira las patas anaranjadas y las plumas blancas de la cola. Toca al caminero o pulsa J para correr como él.',
   },
   abrigo: {
     nombre: 'La sabina al abrigo', atajo: 'Ir a la vaguada',

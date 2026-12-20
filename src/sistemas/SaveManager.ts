@@ -1,3 +1,4 @@
+import { CAMINERO, marcaPicoteos } from './Picoteos';
 import { TRIO, recuperarAfinacion, recuperarCopla } from './VozBarro';
 import { CARTA_POLAR, recuperarRumbo } from './RumboNorte';
 import { CESTO, recuperarTejido } from './Cesteria';
@@ -91,6 +92,8 @@ export interface Partida {
   domingo?: MarcaDomingo;
   /** Apoyos completos en las tres series de Joapira. */
   brega?: number;
+  /** Presas encontradas en los tres prados de La Dehesa. */
+  picoteos?: number;
   /** Macetas ocupadas y última posición en la maqueta del aljibe. */
   aguada?: Surco;
   /** Observaciones terminadas en el mirador de Charco Azul. */
@@ -220,6 +223,11 @@ export const SaveManager = {
         const marca = !dato.inventario.includes(JARRILLO) && recuperarSurco(dato.aguada);
         if (marca) dato.aguada = marca;
         else delete dato.aguada;
+      }
+      if (dato.picoteos !== undefined) {
+        const n = !dato.inventario.includes(CAMINERO) && marcaPicoteos(dato.picoteos);
+        if (n) dato.picoteos = n;
+        else delete dato.picoteos;
       }
       if (dato.brega !== undefined) {
         const marca = !dato.inventario.includes(BANDERIN) && marcaDeBrega(dato.brega);

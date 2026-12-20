@@ -2165,3 +2165,9 @@ La pista se ha acortado y el relieve, el mirador y el tamaño del ave
 se han adaptado al paseo. El modelo, la vegetación, la animación,
 los sonidos sintetizados y la postal son originales del juego bajo la
 licencia del proyecto. No se incorporan fotos, grabaciones ni teselas.
+
+En «A ras de hierba» el menú del caminero sigue la ficha de SEO/BirdLife.
+El tamaño, el color, la respuesta a las pisadas y los tiempos de salto
+de los insectos se han adaptado al juego. Los prados, las figuras
+articuladas, el mecanismo de cuerda y sus sonidos sintetizados son
+originales de CanaryQuest y se distribuyen con la licencia del proyecto.

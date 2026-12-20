@@ -376,6 +376,11 @@
   Se probaron las 72 rutas, el regreso al faro, la recarga desde el mapa,
   la postal y ambos planos con controles de 14 tamaños. El relieve está
   modelado a mano. El importador no pudo conectar con Catastro, IGN ni OSM.
+- **A ras de hierba**. En El Sabinar pulsa J o toca al caminero en el
+  panel. Corre con el dedo o las flechas, salta las piedras y picotea
+  con E. Párate ante el grillo y adelántate al salto del saltamontes.
+  H guía al ave de una presa a otra. Se probaron tres recargas, el giro
+  del teléfono y el juguete de cuerda desde el Hotel Puntagrande.
 - **Faro de Orchilla**. Toca la torre y avanza el relato para ver la
   linterna en marcha al anochecer. El camino del norte permite encuadrar
   el faro en el globo del meridiano. El de levante baja hasta el muelle
