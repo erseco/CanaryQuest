@@ -140,6 +140,41 @@ describe('El cesto de Nisa en Los Mimbres', () => {
       vi.unstubAllGlobals();
     }
   });
+  it('en una ventana baja distingue el sentido del arrastre aun cuando la punta pisa un botón', () => {
+    vi.stubGlobal('window', new EventTarget());
+    const control = new AbortController();
+    const v = taller();
+    try {
+      const campo = { setPointerCapture: () => undefined } as unknown as HTMLElement;
+      const no = () => undefined;
+      let j = new Cesteria();
+      manos({ open: true } as HTMLDialogElement, campo, control.signal, v.tiro, () => j, no, no, no, no, no, no);
+      const dedo = ({ x, y }: { x: number; y: number }) =>
+        ({ button: 0, pointerId: 5, clientX: x, clientY: y, preventDefault: no }) as unknown as PointerEvent;
+      v.presentar(j, 300, 353, { x: 146.5, y: 69, w: 277, h: 124 });
+      for (const paso of [0, 2, 12, 14]) {
+        const { a, b, otra, radio } = v.tiro(paso);
+        expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThan(radio);
+        for (const n of [0, 12]) {
+          j = new Cesteria(paso);
+          for (const fin of [otra!, b]) {
+            campo.onpointerdown!.call(campo, dedo(a));
+            for (let k = 1; k <= n; k++) {
+              const p = { x: a.x + ((fin.x - a.x) * k) / n, y: a.y + ((fin.y - a.y) * k) / n };
+              campo.onpointermove!.call(campo, dedo(p));
+            }
+            campo.onpointerup!.call(campo, dedo(fin));
+            expect(j.paso).toBe(paso + Number(fin === b));
+            expect(j.desliz > 0).toBe(fin === otra);
+          }
+        }
+      }
+    } finally {
+      control.abort();
+      v.cerrar();
+      vi.unstubAllGlobals();
+    }
+  });
   it('mantiene las dos opciones dentro del área libre y cada pasada usa una sola malla', () => {
     const v = taller();
     for (const [w, h, a, b] of [

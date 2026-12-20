@@ -98,7 +98,13 @@ export function manos(
     }
     if (!j.lista || (!levantar && !usado && distancia(comienzo, p) < 5)) return;
     const { a, b, otra, radio } = tiro(j.paso);
-    const cruzaMeta = cruza(ultimo, p, b, radio);
+    // Con poco alto, la punta de la vara entra en el botón de arriba
+    // o de abajo. Al tirar de ella cuenta el sentido del gesto. Un toque
+    // directo o una fila que enlaza varias flechas conserva todo el radio.
+    const desdeVara = otra && !usado && distancia(comienzo, a) < distancia(comienzo, b)
+      && distancia(comienzo, b) <= radio && distancia(comienzo, p) >= 5;
+    const haciaMeta = !desdeVara || (p.y - comienzo.y) * Math.sign(b.y - otra.y) >= Math.min(5, Math.abs(b.y - comienzo.y));
+    const cruzaMeta = haciaMeta && cruza(ultimo, p, b, radio);
     if (cruzaMeta && (!usado || distancia(contacto, p) > 0.29 * radio)) {
       // Un único movimiento puede empezar en una flecha y acabar en la
       // siguiente, incluso si el dispositivo omite los puntos intermedios.
