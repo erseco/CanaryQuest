@@ -221,12 +221,14 @@ describe('Dos en la arena', () => {
       sol: new T.DirectionalLight(),
       viajero: new T.Group(),
       perro: new T.Group(),
+      gato: new T.Group(),
       noche: 0,
     };
     mundo.viajero.visible = false;
     const m = montarBrega(mundo);
     const huella = mundo.escena.getObjectByName('huella')!;
     expect(mundo.perro.visible).toBe(false);
+    expect(mundo.gato.visible).toBe(false);
     for (const [w, h, ancho, alto] of [
       [320, 568, 294, 310],
       [844, 390, 578, 366],
@@ -246,5 +248,6 @@ describe('Dos en la arena', () => {
     expect(mundo.escena.children).toHaveLength(0);
     expect(mundo.viajero.visible).toBe(false);
     expect(mundo.perro.visible).toBe(true);
+    expect(mundo.gato.visible).toBe(true);
   });
 });

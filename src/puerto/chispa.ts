@@ -4,6 +4,7 @@ import type { Partida } from '../sistemas/SaveManager';
 import { aspectoCan, paseoConChispa, type AspectoCan } from '../sistemas/Chispa';
 import { alturaInterior, alturaPaseo, rutaPuerto, sueloInterior, sueloParaBotas, transitable } from './paseo';
 import { canDeRonda } from './vegueta/lumbre';
+import { crearGatito } from './sitios/gatito';
 import { desmontarPiezas, tallerDePiezas } from './piezas';
 
 /** Patas diagonales al trote, peto blanco, collar azul y cola con la punta clara. */
@@ -95,28 +96,53 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
   const { grupo, poner, animar } = probarChapa();
   let cara = aspectoCan(p);
   poner(cara);
-  const suelo = sueloParaBotas(pueblo);
-  grupo.rotation.order = 'YXZ';
-  const paseo = paseoConChispa((de, a) => (anterior ? [] : rutaPuerto(de, a, pueblo)));
-  let anterior: CasaPuerto | undefined;
-  let siguiendo = false,
-    fase = 0,
-    peso = 0;
+  const seguir = paseoMascota(pueblo, grupo);
+  let fase = 0, peso = 0;
   function actualizar(jugador: T.Group, casa: CasaPuerto | undefined, t: number, dt: number, reducir: boolean) {
-    const espera = p.chispa === undefined && playa && !casa;
+    const espera = p.chispa === undefined && !casa ? playa : undefined;
     grupo.visible = jugador.visible && (!!p.chispa || !!espera);
-    const pos = grupo.position;
-    if (!grupo.visible) {
-      siguiendo = false;
-      return;
-    }
     if (cara !== (p.chapa ?? 'playa')) {
       cara = aspectoCan(p);
       poner(cara);
     }
+    const paso = seguir(jugador, casa, dt, reducir, espera);
+    if (!grupo.visible) return;
+    fase += Math.min(paso * 5.4, dt * 30);
+    peso = T.MathUtils.damp(peso, paso > 0.001 ? 1 : 0, 26, dt);
+    animar(reducir ? 0 : t, fase, reducir ? 0 : peso);
+  }
+  return { grupo, actualizar };
+}
+
+/** En el Risco es el mismo gato que salta a la cesta al terminar el rescate. */
+export function crearBizcocho(pueblo: Pueblo, p: Partida, modelo = crearGatito()) {
+  const { gato: grupo, animar } = modelo;
+  const seguir = paseoMascota(pueblo, grupo);
+  function actualizar(jugador: T.Group, casa: CasaPuerto | undefined, t: number, dt: number, reducir: boolean, perro?: T.Group) {
+    if (pueblo === 'risco-san-nicolas' && !p.bizcocho) return;
+    grupo.visible = jugador.visible && !!p.bizcocho;
+    const guia = p.chispa && perro?.visible ? perro : jugador;
+    const paso = seguir(guia, casa, dt, reducir);
+    if (grupo.visible) animar(dt, t, paso, 0, false, false, reducir);
+  }
+  return { grupo, actualizar };
+}
+
+function paseoMascota(pueblo: Pueblo, grupo: T.Group) {
+  const suelo = sueloParaBotas(pueblo);
+  grupo.rotation.order = 'YXZ';
+  const paseo = paseoConChispa((de, a) => (anterior ? [] : rutaPuerto(de, a, pueblo)));
+  let anterior: CasaPuerto | undefined;
+  let guia: T.Group | undefined;
+  return (jugador: T.Group, casa: CasaPuerto | undefined, dt: number, reducir: boolean, playa?: { x: number; z: number }) => {
+    const pos = grupo.position;
+    if (!grupo.visible) {
+      guia = undefined;
+      return 0;
+    }
     const { x, z } = jugador.position;
     let paso = 0;
-    if (espera && playa) {
+    if (playa) {
       pos.set(playa.x + 0.92, 0, playa.z + 0.34);
       grupo.rotation.y = Math.hypot(x - pos.x, z - pos.z) < 3 ? Math.atan2(x - pos.x, z - pos.z) : -0.714;
     } else {
@@ -125,17 +151,16 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
           ? sueloInterior(a, b, casa)
           : transitable(a, b, pueblo) &&
             Math.abs(alturaPaseo(a, b, pueblo) - alturaPaseo(huella.x, huella.z, pueblo)) < 0.38;
-      const llegada = !siguiendo || casa !== anterior;
+      const llegada = jugador !== guia || casa !== anterior;
       if (llegada) {
         paseo.empezar(jugador.position, libre);
         anterior = casa;
-        siguiendo = true;
+        guia = jugador;
       }
       const meta = paseo.seguir(jugador.position, dt, libre);
       if (llegada || Math.hypot(pos.x - meta.x, pos.z - meta.z) > 2) {
         pos.set(meta.x, 0, meta.z);
         grupo.rotation.y = Math.atan2(x - pos.x, z - pos.z);
-        peso = fase = 0;
       }
       const dx = meta.x - pos.x,
         dz = meta.z - pos.z;
@@ -148,7 +173,7 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
     pos.y = casa ? alturaInterior(pos.z, casa) : alturaPaseo(pos.x, pos.z, pueblo);
     // Orientar el eje de los hombros y el lomo sobre la pendiente.
     // Una muestra tras un pretil o en otro piso no cuenta como apoyo.
-    if ((!casa || casa.interior === 'santuario' || casa.interior === 'comedor') && !espera) {
+    if ((!casa || casa.interior === 'santuario' || casa.interior === 'comedor') && !playa) {
       const s = Math.sin(grupo.rotation.y),
         c = Math.cos(grupo.rotation.y);
       const desnivel = (dx: number, dz: number) => {
@@ -160,9 +185,6 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
       grupo.rotation.x = -Math.atan(T.MathUtils.clamp(largo, -1, 1));
       grupo.rotation.z = Math.atan(T.MathUtils.clamp(ancho, -0.831, 0.831) * Math.cos(grupo.rotation.x));
     } else grupo.rotation.x = grupo.rotation.z = 0;
-    fase += Math.min(paso * 5.4, dt * 30);
-    peso = T.MathUtils.damp(peso, paso > 0.001 ? 1 : 0, 26, dt);
-    animar(reducir ? 0 : t, fase, reducir ? 0 : peso);
-  }
-  return { grupo, actualizar };
+    return paso;
+  };
 }

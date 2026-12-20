@@ -3,6 +3,7 @@ import type { Merienda } from '../../sistemas/Merienda';
 import type { Atuendo } from '../../sistemas/Viajero';
 import type { AspectoCan } from '../../sistemas/Chispa';
 import { probarChapa } from '../chispa';
+import { crearGatito } from '../sitios/gatito';
 import { persona, SEMICADERA, type Apoyo } from '../persona';
 import { CADERA, TOBILLO } from '../marcha';
 import { prepararRopa } from '../ropa';
@@ -22,6 +23,7 @@ export type Muelle = {
   can?: AspectoCan;
   viajero: T.Group;
   perro?: T.Group;
+  gato?: T.Group;
   animar(dt: number, t: number, v: T.Group, camara: T.PerspectiveCamera, reducir: boolean): void;
   volver(t: number): void;
 };
@@ -81,9 +83,11 @@ function recibir() {
 export function escenaMerienda(m: Muelle) {
   const raiz = new T.Group();
   const personaReal = m.viajero.visible,
-    canReal = m.perro?.visible;
+    canReal = m.perro?.visible,
+    gatoReal = m.gato?.visible;
   m.viajero.visible = false;
   if (m.perro) m.perro.visible = false;
+  if (m.gato) m.gato.visible = false;
   m.escena.add(raiz);
   const v = persona(0, 0, false);
   prepararRopa(v)(m.ropa);
@@ -101,10 +105,17 @@ export function escenaMerienda(m: Muelle) {
     perro.grupo.add(sombraCan);
     raiz.add(perro.grupo);
   }
+  const bizcocho = m.gato && crearGatito();
+  if (bizcocho) {
+    const apoyo = sombra(0.255);
+    apoyo.position.y = 0.027;
+    bizcocho.gato.add(apoyo);
+    raiz.add(bizcocho.gato);
+  }
   const mesa = bandeja(),
     amiga = recibir(),
     papel = pardelaDePapel();
-  const { camara, colocar } = camaraDePunta(!!perro);
+  const { camara, colocar } = camaraDePunta(!!perro || !!bizcocho);
   raiz.add(v, amiga.raiz, papel.raiz);
   let ultimo = 0;
   function presentar(j: Merienda, w: number, h: number, margen: Marco, dt: number) {
@@ -126,6 +137,12 @@ export function escenaMerienda(m: Muelle) {
       perro.grupo.position.set(x + a * cos(l) + b * sin(l), 0.418, z - a * sin(l) + b * cos(l));
       perro.grupo.rotation.y = l + 0.846 * Number(!peso);
       perro.animar(t, j.distancia * 6.37, peso, j.fin ? 1 : 0);
+    }
+    if (bizcocho) {
+      const lado = perro ? 0.7 : -0.799;
+      bizcocho.gato.position.set(x + lado * cos(rumbo) - 0.328 * sin(rumbo), 0.418, z - lado * sin(rumbo) - 0.328 * cos(rumbo));
+      bizcocho.gato.rotation.y = rumbo - Math.sign(lado) * 0.846 * (1 - peso);
+      bizcocho.animar(dt, t, j.ritmo * dt, 0, false, false, j.reducido);
     }
     amiga.saludar(j, t, compartir);
     papel.raiz.visible = j.fin;
@@ -149,6 +166,7 @@ export function escenaMerienda(m: Muelle) {
     viajero: v,
     amiga: amiga.raiz,
     perro: perro?.grupo,
+    gato: bizcocho?.gato,
     mesa,
     papel: papel.raiz,
     presentar,
@@ -157,6 +175,7 @@ export function escenaMerienda(m: Muelle) {
       desmontarPiezas(raiz);
       m.viajero.visible = personaReal;
       if (m.perro && canReal !== undefined) m.perro.visible = canReal;
+      if (m.gato && gatoReal !== undefined) m.gato.visible = gatoReal;
       m.volver(ultimo);
     },
   };

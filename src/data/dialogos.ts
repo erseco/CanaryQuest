@@ -158,9 +158,9 @@ export const DIALOGOS: Record<string, string[]> = {
   ],
   'bizcocho-gracias': [
     '¡Miauu! Bizcocho te roza la pierna con la frente. Luego se vuelve y mira escaleras abajo.',
-    'Ya se fía de ti. Tienes un corazón más. Ahora, ¡a casa con doña Carmen!',
+    'Ya se fía de ti. Tienes un corazón más. Bizcocho se sienta a tus pies y te mira.',
   ],
-  'bizcocho-completada': ['¡Gracias, mi cielo! Si vieras lo bien que duerme en esa cesta… Hasta me ha dejado terminar la bufanda.'],
+  'bizcocho-completada': ['¡Gracias, mi cielo! Aquí siempre tendrá su cesta y un trocito de mi bufanda para dormir.'],
 };
 
 /** Pantalla de ayuda del menú de pausa (ESC). */
@@ -210,6 +210,8 @@ export const VIAJERO = {
   aspecto: { playa: 'Sin chapa', sol: 'Lumbre', luna: 'Sombra' },
   pistaChapa: 'Juega con los perros de Santa Ana en Vegueta para ganar la chapa.',
   chispa: 'Viajar con Chispa', pistaPerro: 'Busca a Chispa en la playa de Mogán.',
+  bizcocho: 'Viajar con Bizcocho', pistaGato: 'Rescata a Bizcocho en el Risco de San Nicolás.',
+  cesta: 'Visita la cesta de Bizcocho en el Risco para adoptarlo.',
   encuentro: '¡Has encontrado a Chispa!',
   amigo: 'El perrito de la playa se apunta al viaje. Seguirá tus pasos. En Menú → Mi viajero puedes dejarlo descansar o volver a llamarlo.',
 };
@@ -566,6 +568,12 @@ export const RISCO = {
 
 export const BIZCOCHO = {
   nombre: 'Bizcocho',
+  pregunta: '¿Quieres adoptar a Bizcocho?',
+  propuesta: 'Doña Carmen te lo confía. Bizcocho te seguirá por las islas. Si prefieres esperar, podrás volver a su cesta en el Risco.',
+  adoptar: 'Sí, adoptarlo', esperar: 'Ahora no',
+  contigo: 'Bizcocho te acompaña. En Menú → Mi viajero puedes dejarlo descansar o volver a llamarlo.',
+  viaje: 'De viaje con Bizcocho',
+  invitacion: 'Bizcocho te espera con doña Carmen. Acércate a la cesta para adoptarlo.',
   paso: 'Seguir a Bizcocho',
   buscar: 'Buscar a Bizcocho',
   volver: 'Volver con Bizcocho',

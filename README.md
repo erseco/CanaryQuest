@@ -140,6 +140,12 @@ Elige **Playa de Mogán** en el selector del pueblo para encontrar a
 **Chispa**. El perrito sigue tus pasos por los paseos y los mapas. Puedes
 dejarlo descansar y volver a llamarlo desde **Menú → Mi viajero**.
 
+En el **Risco de San Nicolás**, habla con doña Carmen y sigue las huellas
+de **Bizcocho**. Cuando se fíe de ti, podrás adoptarlo. Si eliges **Ahora
+no** o ya lo rescataste en otra versión, vuelve a hablar con doña Carmen
+o visita su cesta. En **Mi viajero** puedes elegir si te acompaña Bizcocho,
+Chispa o los dos.
+
 ## Paseos en grupo para el aula
 
 En una [instalación de aula](docs/aula.md), hasta cuatro personas pueden

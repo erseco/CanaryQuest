@@ -490,6 +490,8 @@ it('retoma el libro y descarta combinaciones imposibles o una lectura ya premiad
 it('solo guarda una esquina válida mientras buscas a Bizcocho y conserva los corazones de partidas anteriores', () => {
   const p = SaveManager.nueva();
   p.misiones.bizcocho = { estado: 'activa', paso: 1, progreso: 0 };
+  SaveManager.guardar({ ...p, bizcocho: true });
+  expect(SaveManager.cargar()!.bizcocho).toBeUndefined();
   for (const refugio of [undefined, -1, 0, 1, 2, 3, 4, 5, 1.1]) {
     SaveManager.guardar({ ...p, refugio });
     const partida = SaveManager.cargar()!;
@@ -497,6 +499,10 @@ it('solo guarda una esquina válida mientras buscas a Bizcocho y conserva los co
     expect(partida.misiones).toEqual(p.misiones);
   }
   p.misiones.bizcocho = { estado: 'completada', paso: 2, progreso: 0 };
+  for (const bizcocho of [undefined, true, false, 'sí', 1]) {
+    SaveManager.guardar({ ...p, bizcocho } as typeof p);
+    expect(SaveManager.cargar()!.bizcocho).toBe(typeof bizcocho === 'boolean' ? bizcocho : undefined);
+  }
   p.corazones = 4;
   SaveManager.guardar({ ...p, refugio: 4 });
   expect(SaveManager.cargar()).toEqual(p);

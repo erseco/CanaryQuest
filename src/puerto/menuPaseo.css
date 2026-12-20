@@ -74,6 +74,16 @@
   background: #051d28a3;
   backdrop-filter: blur(4px);
 }
+.menu-paseo.adopcion {
+  width: min(420px, 94vw);
+  text-align: center;
+  text-wrap: balance;
+}
+.adopcion .retratos-dialogo { margin: 0 auto; }
+.adopcion .retratos-dialogo figure { background: #ffda92; color: #12363d; border-radius: 12px; }
+.adopcion .retratos-dialogo figcaption { font-size: 15px; }
+.puerto .adopcion h2 { font: 26px/1.1 Georgia, serif; margin: 16px 0 10px; }
+.puerto .adopcion button { width: 100%; margin-top: 6px; min-height: 44px; }
 .cabecera-menu {
   display: flex;
   align-items: center;

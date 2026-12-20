@@ -10,6 +10,7 @@ import { desmontarPiezas, tallerDePiezas } from './piezas';
 import { ASPECTOS, aspectoCan } from '../sistemas/Chispa';
 import { CHAPA } from '../sistemas/ParejasSantaAna';
 import { probarChapa } from './chispa';
+import { crearGatito } from './sitios/gatito';
 import { prepararRopa } from './ropa';
 import './vestidor.css';
 
@@ -31,7 +32,8 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
       <div class="camisas"></div>
       <strong>${t.complementos}</strong>
       <div class="prendas"></div>
-      <button class="compania"></button>
+      <button class="compania" value="chispa"></button>
+      <button class="compania" value="bizcocho"></button>
       <div class="collar" hidden></div>
       ${cumbre ? `<p>${t.enCumbre}</p>` : ''}
       </div>
@@ -119,8 +121,10 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
     prendas.append(b);
   }
   actualizar();
-  const compania = panel.querySelector<HTMLButtonElement>('.compania')!;
+  const [compania, felino] = panel.querySelectorAll<HTMLButtonElement>('.compania');
   let chispa = partida.chispa;
+  let bizcocho = partida.bizcocho;
+  const michi = bizcocho === undefined ? undefined : crearGatito();
   const perro = probarChapa();
   escena.add(perro.grupo);
   perro.grupo.position.set(0.56, 0.012, 0.135);
@@ -137,11 +141,20 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
   apoyo.scale.set(1.34, 1, 0.913);
   apoyo.position.set(0, 0.006, -0.03);
   escena.add(sombra, apoyo);
+  const sombraGato = sombra.clone();
+  if (michi) escena.add(michi.gato, sombraGato);
   function probar() {
     sombra.visible = perro.grupo.visible = !!chispa;
     if (chispa) perro.poner(aspecto);
-    plataforma.scale.x = chispa ? 1.586 : 1;
-    modelo.position.x = apoyo.position.x = chispa ? -0.456 : 0;
+    if (michi) {
+      sombraGato.visible = michi.gato.visible = !!bizcocho;
+      michi.gato.position.set(chispa ? -0.845 : 0.56, 0.012, 0.135);
+      sombraGato.position.x = michi.gato.position.x;
+      felino.setAttribute('aria-pressed', String(bizcocho));
+    }
+    perro.grupo.position.x = sombra.position.x = chispa && bizcocho ? 0.845 : 0.56;
+    plataforma.scale.x = chispa && bizcocho ? 1.89 : chispa || bizcocho ? 1.586 : 1;
+    modelo.position.x = apoyo.position.x = !!chispa !== !!bizcocho ? -0.456 : 0;
     collar.hidden = !chispa;
     if (chispa !== undefined) compania.setAttribute('aria-pressed', String(chispa));
     for (const b of collar.querySelectorAll('button')) b.setAttribute('aria-pressed', String(aspecto === b.value));
@@ -169,6 +182,12 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
   }
   compania.disabled = chispa === undefined;
   compania.textContent = chispa === undefined ? t.pistaPerro : t.chispa;
+  felino.disabled = bizcocho === undefined;
+  felino.textContent = michi ? t.bizcocho : partida.misiones.bizcocho?.estado === 'completada' ? t.cesta : t.pistaGato;
+  felino.onclick = () => {
+    bizcocho = !bizcocho;
+    probar();
+  };
   probar();
   compania.onclick = () => {
     chispa = !chispa;
@@ -190,6 +209,7 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
   panel.querySelector<HTMLButtonElement>('.principal')!.onclick = () => {
     partida.atuendo = estilo;
     if (chispa !== undefined) partida.chispa = chispa;
+    if (bizcocho !== undefined) partida.bizcocho = bizcocho;
     if (aspecto === 'playa') delete partida.chapa;
     else partida.chapa = aspecto;
     guardar();
@@ -217,7 +237,7 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
     actualizar(dt, renderer, w, h) {
       tiempo += dt;
       const r = ventanaDiorama(zona, w, h);
-      const escala = Math.min(r.h / 2.24, r.w / (chispa ? 2.585 : 1.8));
+      const escala = Math.min(r.h / 2.24, r.w / (chispa && bizcocho ? 3.12 : chispa || bizcocho ? 2.585 : 1.8));
       camara.left = -r.x / escala;
       camara.right = (w - r.x) / escala;
       camara.top = r.y / escala;
@@ -228,6 +248,10 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
       if (chispa) {
         perro.grupo.rotation.y = modelo.rotation.y - 0.139;
         perro.animar(reducir.matches ? 0 : tiempo, 0, 0);
+      }
+      if (michi && bizcocho) {
+        michi.gato.rotation.y = modelo.rotation.y + (chispa ? 0.58 : -0.14);
+        michi.animar(dt, tiempo, 0, 0, false, false, reducir.matches);
       }
       renderer.render(escena, camara);
     },
