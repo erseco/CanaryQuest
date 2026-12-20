@@ -201,7 +201,11 @@
   J abre una fonda imaginaria junto a Casa Rosa. Recorre las seis paradas
   con J o a pie. E acerca el cuaderno y la pizarra. T cambia la luz. Desde
   el postigo mira la caseta. Junto al banco, sigue el compás de Nela
-  mirando el parche incluso con el sonido apagado.
+  mirando el parche incluso con el sonido apagado. B en las dos últimas
+  vistas abre «La respuesta de la fonda». Toca cada punto y deja pasar
+  las rayas. H cambia a turnos con E para golpear y D para el silencio.
+  Al cerrar se conservan los versos completos. El tambor del Cuaderno
+  permite componer y editar ocho pulsos en cualquier pueblo.
 - **Joapira**. En Guinea, toma el desvío de Candelaria. Toca los dos arcos,
   la fuente o la arena. Usa J y E en el recodo, la torre y el mirador
   para escuchar el repique y volver a la fuente. Se probaron las 72 rutas,
@@ -850,6 +854,5 @@
 
 ## Prioridades
 
-- Contestar a Nela en el patio con el tambor. Probar también en silencio.
 - Volver a La Restinga y contrastar el desvío de Tacorón.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

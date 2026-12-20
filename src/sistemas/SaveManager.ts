@@ -1,3 +1,4 @@
+import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
 import { VELETA, marcaCernicalo } from './PlumaDelGolfo';
 import { PARDELA_PAPEL, marcaMerienda } from './PapelDeRegalo';
 import { CAJA_DACIL, marcaHornada } from './FloresDeDacil';
@@ -102,6 +103,9 @@ export interface Partida {
   picoteos?: number;
   /** Segmentos ajustados en el simulador del GTC. */
   reflejos?: number;
+  /** Versos respondidos en el Pozo y ritmo grabado en el tambor de viaje. */
+  coplasPozo?: number;
+  compasPozo?: Pulso[];
   /** Corrientes observadas al bajar desde La Peña. */
   cernicalo?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
@@ -239,6 +243,15 @@ export const SaveManager = {
         const marca = !dato.inventario.includes(JARRILLO) && recuperarSurco(dato.aguada);
         if (marca) dato.aguada = marca;
         else delete dato.aguada;
+      }
+      if (dato.coplasPozo !== undefined || dato.compasPozo !== undefined) {
+        const tambor = dato.inventario.includes(TAMBOR_POZO);
+        const verso = !tambor && marcaCoplas(dato.coplasPozo);
+        const compas = tambor && leerCompasPozo(dato.compasPozo);
+        if (verso) dato.coplasPozo = verso;
+        else delete dato.coplasPozo;
+        if (compas) dato.compasPozo = compas;
+        else delete dato.compasPozo;
       }
       if (dato.cernicalo !== undefined) {
         const n = !dato.inventario.includes(VELETA) && marcaCernicalo(dato.cernicalo);
