@@ -159,6 +159,14 @@
   reserva el hueco del pie para poder tocar la vasija y la Polar.
   Se acortaron las distancias. El importador siguió sin acceso a las capas
   de cartografía. La orientación se tomó de las coordenadas municipales.
+- **Puerto de La Estaca**. El ferry de Los Cristianos deja al viajero
+  junto al dique. T lleva del ancla al espaldón, las balizas, la estación,
+  la placa de Mundi, la subida a Valverde y La Caleta, el varadero de las
+  barcas, los pantalanes, el muelle pesquero y la playa con sus balsas.
+  En la segunda vista del pantalán, J sigue a la gaviota a cámara lenta
+  y P la detiene o cambia de postura. Se simularon los once rincones,
+  el embarque y su cancelación, la vuelta al mapa, las dos carreteras y
+  continuar desde la portada antes del regreso en ferry.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
   El paseo recorre el solárium entre palmeras, verodes, pretil y olas.
@@ -890,5 +898,5 @@
 
 ## Prioridades
 
-- Conectar La Caleta con el puerto de La Estaca y comprobar el embarque.
+- En La Estaca, reconstruir el transbordo a remo hasta el correíllo.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

@@ -4654,3 +4654,86 @@ export const NORTE = {
   posicion: (n: number) => n === 10 ? 'Norte' : `${Math.abs(n-10)} ${n<10?'al oeste':'al este'}`,
   cuenta: (n: number, estado: string) => n === 5 ? `El Hierro · ${estado}` : `${n+1}/5 · ${estado}`,
 };
+
+export const PASEO_ESTACA = {
+  bienvenida: 'Sigue la franja roja hasta la estación. Con T puedes recorrer el puerto y bajar al Varadero.',
+  letrero: 'PUERTO DE LA ESTACA',
+  puerta: 'Estación marítima',
+  llegadas: 'Llegadas',
+  cafeteria: 'Cafetería',
+  mar: 'Embarque',
+  salida: 'Valverde',
+  senda: 'La Caleta',
+  calle: 'García Escámez',
+  placa: 'A Mundi',
+  varar: 'Varadero',
+  caseta: 'Punta Estaca',
+  balsa: 'El Varadero',
+  historia: '22 · VI · 1960',
+  cota: 'Subida a Valverde',
+  ramal: 'Desvío a La Caleta',
+};
+export const ESTACA = {
+  dique: {
+    nombre: 'El barco de línea', atajo: 'Al ferry',
+    texto: '¡Qué cerca queda la borda! Desde aquí los pasajeros del ferry ven todo el barrio, casa por casa, colgado en el risco.',
+    reverso: 'El 22 de junio de 1960 atracó el Ciudad de Mahón. Fue el primer barco de línea regular que pudo arrimarse al muelle de La Estaca.',
+  },
+  muro: {
+    nombre: 'Espirales del dique', atajo: 'Al muro',
+    texto: 'Sigue la espiral con la vista. Cuando cae el sol, cada surco deja una sombra larga en el hormigón.',
+    reverso: 'Al otro lado del muro rompen las olas. Aquí dentro basta una anilla para oír el vaivén del agua.',
+  },
+  luces: {
+    nombre: 'Las dos bocanas', atajo: 'A las luces',
+    texto: 'Dos destellos y un descanso. Fíjate en las torres roja y verde del muelle pesquero. La pareja de guiños se repite cada siete segundos.',
+    reverso: 'Busca ahora la punta del dique largo. Junto a la entrada grande, una torre verde y una boya roja marcan otro compás.',
+  },
+  terminal: {
+    nombre: 'La sombra de la estación', atajo: 'A la estación',
+    texto: 'Las tablas de la pérgola le ponen rayas de sol al suelo. Detrás del cristal se cruzan los que se van con los que vienen a recibirlos.',
+    reverso: 'Sigue el puente que sale del edificio. Lleva a la cafetería. Desde arriba se ven los coches haciendo fila para embarcar.',
+  },
+  mundi: {
+    nombre: 'Una placa para Mundi', atajo: 'A la placa',
+    texto: 'Los vecinos pidieron que la estación guardara el nombre de Raimundo Sánchez. Aquí todos lo conocían por Mundi.',
+    reverso: 'Cuando los pescadores necesitaban una mano, Mundi estaba allí. Desde 2019 una placa en la estación lo recuerda.',
+  },
+  subida: {
+    nombre: 'Sobre los tejados', atajo: 'Al mirador',
+    texto: 'Desde García Escámez se entiende el puerto entero. Un brazo abraza los barcos pequeños. El otro se alarga mar adentro junto al ferry.',
+    reverso: 'El sendero gana altura hacia Valverde. En la bifurcación, otro ramal baja a La Caleta. Si eliges uno de los dos, saltaremos el tramo de monte.',
+  },
+  seco: {
+    nombre: 'La barca en seco', atajo: 'A la rampa',
+    texto: 'En tierra se le ven las costillas. El casco descansa sobre dos caballetes y en el suelo quedan virutas de la última reparación.',
+    reverso: 'Por esa rampa suben y bajan las barcas pequeñas. Mira la raya de verdín que deja el agua al retirarse.',
+  },
+  marina: {
+    nombre: 'El pantalán de madera', atajo: 'Al pantalán',
+    texto: 'Los mástiles cabecean a distinto ritmo. Si miras entre dos barcos, verás las defensas blancas que evitan que los cascos rocen el muelle.',
+    reverso: 'Sigue a la gaviota patiamarilla desde el poste. Estira las patas al llegar y recoge las alas por encima de la cola.',
+    pausa: 'P · Pausa', seguir: 'P · Seguir', postura: 'P · Otra postura',
+    estados: [
+      'Vigila desde el poste. Mira la punta del pico amarillo. ¿Ves la mancha roja?',
+      'En el despegue, con el pecho hacia arriba, bate las alas y recoge las patas bajo la cola.',
+      'Gira sobre el muelle. Las puntas negras dibujan un arco por encima del agua.',
+      'De vuelta al pantalán frena con las alas abiertas y baja las patas para agarrarse al poste.',
+    ],
+  },
+  abrigo: {
+    nombre: 'La punta del muelle pesquero', atajo: 'A la torre',
+    texto: 'Aquí cambia la voz del mar. Por fuera salta espuma entre los bloques. Por dentro crujen los cabos de las barcas.',
+    reverso: 'Mira hacia el oeste. Entre el risco y este muelle queda la playa del Varadero. Desde el paseo se ve entrar el ferry de frente.',
+  },
+  varadero: {
+    nombre: 'Los callaos del Varadero', atajo: 'A la playa',
+    texto: 'Los callaos de la orilla suenan bajo los pies. Las franjas grises se vuelven casi negras cada vez que las moja la ola.',
+    reverso: 'Al ampliar el puerto quedó este rincón al abrigo del mar. Entre las boyas asoman las escaleras de las plataformas de baño.',
+  },
+  balsas: {
+    nombre: 'El banco frente al mar', atajo: 'Al banco',
+    texto: 'Desde el banco se nota cómo suben las plataformas una detrás de otra. Unas cadenas las unen a bloques de hormigón en el fondo.',
+    reverso: 'En la otra orilla se distinguen los tres tramos del dique. Cada uno es más estrecho que el anterior. El último apenas parece un hilo.',
+  },
+};

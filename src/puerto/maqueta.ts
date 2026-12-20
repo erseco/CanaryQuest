@@ -122,6 +122,7 @@ export const trazados: Record<NonNullable<Plano['sitio']>, () => Promise<Trazado
   'el-julan': async () => (await import('./sitios/el-julan')).trazarElJulan,
   'el-pinar': async () => (await import('./sitios/el-pinar')).trazarElPinar,
   valverde: async () => (await import('./sitios/valverde')).trazarValverde,
+  'la-estaca': async () => (await import('./sitios/la-estaca')).trazarEstaca,
   tacoron: async () => (await import('./sitios/tacoron')).trazarTacoron,
   pozo: async () => (await import('./sitios/pozo-de-la-salud')).trazarPozo,
   pena: async () => (await import('./sitios/la-pena')).trazarPena,
@@ -1011,6 +1012,10 @@ export function crearMaqueta(
     }
     // El barco de línea va el primero, después de usar los modelos como plantilla.
     if (sitio.ferry) {
+      // En La Estaca el paseo pasa junto al casco por el lado de poniente.
+      if (pueblo === 'la-estaca') sitio.ferry.traverse(m => {
+        if (m instanceof T.Mesh && m.material instanceof T.MeshStandardMaterial) cascos.add(m.material);
+      });
       escena.add(sitio.ferry);
       barcos.unshift(sitio.ferry);
     }
@@ -1028,7 +1033,7 @@ export function crearMaqueta(
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
     paisajeExterior: sitio?.paisajeExterior,
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'tacoron' || pueblo === 'pozo-de-la-salud' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'la-estaca' || pueblo === 'tacoron' || pueblo === 'pozo-de-la-salud' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,
     regarAljibe: sitio?.regarAljibe,

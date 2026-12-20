@@ -136,3 +136,22 @@ export function crearCartel(texto: string, dibujo: Dibujo, punto: PuntoPuerto, b
   }
   return { cartel, colocar };
 }
+
+// En la bifurcación de García Escámez hay dos salidas contiguas. Si las
+// tablas se cruzan, mantener el nombre más próximo y reducir la otra a
+// su flecha. La zona de toque sigue el tamaño que queda en pantalla.
+const primero = new T.Vector3(), segundo = new T.Vector3();
+export function separarCarteles(camara: T.PerspectiveCamera, pos: T.Vector3, a: T.Sprite, b: T.Sprite) {
+  if (!a.material.opacity || !b.material.opacity) return;
+  primero.copy(a.position).applyMatrix4(camara.matrixWorldInverse);
+  segundo.copy(b.position).applyMatrix4(camara.matrixWorldInverse);
+  const k = primero.z / segundo.z;
+  if (Math.abs(primero.y - k * segundo.y) > (a.scale.y + k * b.scale.y) * .542) return;
+  const dx = Math.abs(primero.x - k * segundo.x);
+  if (dx > (a.scale.x + k * b.scale.x) * .514) return;
+  const d = (s: T.Sprite) => (s.position.x - pos.x) ** 2 + (s.position.z - pos.z) ** 2;
+  const lejos = d(a) < d(b) ? b : a;
+  if (lejos.material.map) lejos.material.map.repeat.x = .2;
+  lejos.scale.x = lejos.scale.y;
+  if (dx < (a.scale.x + k * b.scale.x) * .51) lejos.material.opacity = 0;
+}

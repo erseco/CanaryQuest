@@ -21,6 +21,7 @@ export const PANORAMAS: readonly Panorama[] = [
   { pueblo: 'la-pena', foco: [-4.78, 4.813, -9.73], giro: -2.482, picado: .27, distancia: 23.45, arco: .187 },
   { pueblo: 'los-reyes', foco: [.416, 5.729, -.574], giro: -.284, picado: .152, distancia: 16.8, arco: .187 },
   { pueblo: 'el-sabinar', foco: [-.206, 3.814, .194], giro: .958, picado: .138, distancia: 10.317, arco: .153 },
+  { pueblo: 'la-estaca', foco: [-.64, .541, -2.215], giro: .43, picado: .338, distancia: 21.234, arco: .18 },
   { pueblo: 'tacoron', foco: [-.851, 1.466, 15.841], giro: -.366, picado: .454, distancia: 22.76, arco: .153 },
   { pueblo: 'pozo-de-la-salud', foco: [10.612, 3.617, -2.272], giro: -.578, picado: .408, distancia: 7.478, arco: .115 },
   { pueblo: 'charco-azul', foco: [-20.683, 1.584, -3.641], giro: .521, picado: .178, distancia: 10.423, arco: .058 },

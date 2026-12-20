@@ -2385,3 +2385,23 @@ Los animales de la orilla se inspiran en la [descripción de La Caleta
 del Ayuntamiento de Valverde](https://aytovalverde.org/ayuntamiento/el-municipio/).
 Modelos, animaciones, sonidos, agua y lava originales de CanaryQuest,
 bajo la licencia del proyecto.
+
+**Puerto de La Estaca**. Se consultó la [vista aérea de Google Maps](https://www.google.com/maps/@27.785,-17.90175,760m/data=!3m1!1e3)
+para orientar las dársenas. En Google Street View se observaron
+[la marquesina de la estación](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.785959,-17.9007581&heading=103),
+[las casas del risco](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7856738,-17.9027875&heading=318),
+[las escaleras del Varadero](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7843657,-17.9043181&heading=74)
+y [los relieves del espaldón](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7844421,-17.9007608&heading=45).
+Visita de referencia del 20 de diciembre de 2026. La geometría, los rótulos,
+las animaciones y la postal son obra original de CanaryQuest, bajo la
+licencia del proyecto. No se distribuyen mapas ni imágenes de esos servicios.
+
+Para el trazado se usaron la [descripción de los muelles en el BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-7346),
+la [estación de pasajeros](https://www.puertosdetenerife.org/negocio/terminales-de-pasajeros/)
+y la [relación de balizas de la Autoridad Portuaria](https://www.puertosdetenerife.org/wp-content/uploads/2026/02/Puertos2024-.pdf#page=96).
+El Cabildo documenta [el homenaje a Mundi](https://www.elhierro.es/es/el-hierro-rinde-homenaje-raimundo-sanchez)
+y [las plataformas de baño](https://www.elhierro.es/es/finalizan-los-trabajos-de-mantenimiento-de-las-instalaciones-flotantes-del-puerto-de-la-estaca).
+La placa se interpreta en la entrada. El ancla y el cartel de 1960
+son recursos del juego para recordar [el atraque del Ciudad de Mahón](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa2-gr).
+Se ha acortado el dique y el paso por [la calle García Escámez](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa8-circular).
+Los carteles de la subida permiten saltar los tramos de monte.

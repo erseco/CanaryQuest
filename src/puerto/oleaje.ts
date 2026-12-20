@@ -187,6 +187,14 @@ export const colorAgua = `
     float b = sin(p.y * 8. + p.x * .4 + sin(p.x * 3. - tiempo * .33) - tiempo);
     float costa = exp(-max(0., p.y - costaZ) * .28) * smoothstep(orilla.x - 4., orilla.x, p.x)
       * (1. - smoothstep(orilla.y, orilla.y + 4., p.x));
+    #ifdef ESTACA
+      // Fondo somero del Varadero al oeste y agua profunda en la canal
+      // del ferry. El color de la dársena termina en el dique interior.
+      float playa = (1. - smoothstep(-16.1, -6.2, p.x)) * smoothstep(4., 9., p.y)
+         * (1. - smoothstep(26., 39., p.y));
+      float marina = (1. - smoothstep(5.2, 6.4, p.y)) * (1. - smoothstep(12., 13.6, p.x));
+      costa = 1.17 * playa + .58 * marina;
+    #endif
     float bajo = .44 * costa + .3 * arena + .11 * sin(p.x * .4 + p.y * .32) + .045 * agua;
     #ifdef PEDRO_BARBA
       float poza = smoothstep(13.9,14.58,p.x) * (1.-smoothstep(23.05,23.76,p.x))

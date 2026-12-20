@@ -1,5 +1,6 @@
 import * as T from 'three';
-import type { Pueblo } from '../data/pueblos';
+import { POSTE as PANTALAN } from './sitios/estaca-plano';
+import type { Pueblo, Rincon } from '../data/pueblos';
 import { MIRADORES } from './sitios/sendero-plano';
 import { tallerDePiezas } from './piezas';
 
@@ -106,12 +107,24 @@ function vuelo(
   const delante = new T.Vector3(), detras = new T.Vector3();
   let reloj = posadero ? -fase : fase;
   let rumbo = 0, primerFrame = true, reposo = 0;
+  let observado = false, instante = 0;
   cuerpo.rotation.order = 'YXZ';
-  return (dt: number, t: number, x: number, z: number, reducir: boolean, camara?: T.PerspectiveCamera) => {
+  return (dt: number, t: number, x: number, z: number, reducir: boolean, camara?: T.PerspectiveCamera, detalle?: Rincon['detalle']) => {
+    // Solo el ave del pantalán recibe el visor. Al seguirla, el objetivo y las
+    // plumas comparten el mismo reloj y la misma curva, también en pausa.
+    const mando = detalle?.vuelo;
+    if (mando && observado && !reducir && (mando.pausa || !dt)) return;
+    if (mando) {
+      if (!observado) instante = t - dt;
+      dt *= mando.pausa ? 0 : mando.lento ? .29 : 1;
+      instante += dt;
+      t = reducir ? [0, .33, .77, 1.126][mando.pose] : instante;
+    }
+    observado = !!mando;
     cuerpo.visible = posadero || !reducir;
     if (!cuerpo.visible) return;
-    if (reducir) reloj = -fase;
-    else if (reloj < 0 && Math.hypot(x - origen.x, z - origen.z) < distancia && reposo >= 1.4) reloj = 0;
+    if (reducir) reloj = mando?.pose ? duracion * [0, .12, .475, .932][mando.pose] : -fase;
+    else if (dt && reloj < 0 && Math.hypot(x - origen.x, z - origen.z) < distancia && reposo >= (mando ? 2.45 : 1.4)) reloj = 0;
     else reloj += dt;
     if (reloj >= duracion) {
       reloj = posadero ? -9 - fase : reloj % duracion;
@@ -127,7 +140,7 @@ function vuelo(
     // La envergadura ocupa una fracción mayor de la pantalla en vertical.
     // Fundir antes de que roce el objetivo. La trayectoria sigue corriendo.
     const cerca = camara ? Math.min(1.7, 1 / Math.min(1, camara.aspect)) : 1;
-    const opacidad = !camara || quieta ? 1
+    const opacidad = !camara || quieta || mando ? 1
       : T.MathUtils.smoothstep(cuerpo.position.distanceTo(camara.position) / cerca, 5.3, 10.2);
     cuerpo.visible = opacidad > 0;
     for (const m of materiales) {
@@ -147,8 +160,15 @@ function vuelo(
     const pulso = t * (14.2 + fase * 0.49) + fase;
     const batir = Math.sin(pulso) * fuerza;
     cuerpo.rotation.set(-delante.y * 0.75 * abierto, rumbo,
-      -T.MathUtils.clamp(giro * 2.3, -0.5, 0.5) * abierto);
+      reducir && mando ? 0 : -T.MathUtils.clamp(giro * 2.3, -0.5, 0.5) * abierto);
     cuerpo.position.y += (0.034 * Math.sin(t * 2.5 + fase) - 0.026 * batir) * abierto;
+    if (detalle && mando) {
+      detalle.x = cuerpo.position.x;
+      detalle.y = cuerpo.position.y;
+      detalle.z = cuerpo.position.z;
+      mando.amplitud = abierto;
+      if (!reducir) mando.pose = quieta ? 0 : u < .26 ? 1 : u < .793 ? 2 : 3;
+    }
     const plegar = 1 - abierto;
     cabeza.rotation.y = reducir ? 0 : plegar * Math.sin(t * 1.16 + fase) * 0.69;
     cabeza.rotation.x = reducir ? 0 : plegar * Math.pow(Math.max(0, Math.sin(t * 1.91)), 9) * 0.59;
@@ -178,6 +198,16 @@ export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: numbe
       [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
     anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
       [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else if (pueblo === 'la-estaca') {
+    // Deja el pantalán por la canal libre de mástiles y gana altura
+    // antes de cruzar el muelle de abrigo.
+    const poste: Punto = [PANTALAN.x, PANTALAN.y + .22, PANTALAN.z];
+    anadir([poste,[6.839,1.546,-2.631],[8.415,2.486,-1.207],[10.386,3.728,2.897],
+      [10.426,5.64,8.52],[7.124,4.282,13.914],[2.614,2.362,16.76],
+      [-1.738,2.713,11.655],[1.449,5.442,6.328],[5.75,4.223,2.838],
+      [6.551,2.463,-.653],[6.201,1.387,-1.87],poste],true,4.267,8.213,2.883);
+    anadir([[-8.824,2.921,12.531],[-15.825,2.761,20.631],[-12.56,1.339,28.156],[-3.211,.785,31.69],
+      [7.576,3.234,25.137],[4.627,6.718,13.343],[-4.163,5.478,8.217]],false,5.459,2.483);
   } else if (pueblo === 'tacoron') {
     // Despega al asomarnos al pretil y vuelve contra el mar.
     const pretil: Punto = [1.246, 4.999, 7.194];
@@ -304,7 +334,8 @@ export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: numbe
         [11, y + 0.6, z + 6], [-8, y - 1.4, z + 5]], false, 4.3 + i * 0.55, i * 5 + 0.7);
     }
   }
-  return (dt: number, t: number, x: number, z: number, reducir: boolean, camara?: T.PerspectiveCamera) => {
-    for (const mover of aves) mover(dt, t, x, z, reducir, camara);
+  return (dt: number, t: number, x: number, z: number, reducir: boolean, camara?: T.PerspectiveCamera, detalle?: Rincon['detalle']) => {
+    for (let i = 0; i < aves.length; i++)
+      aves[i](dt, t, x, z, reducir, camara, i === 0 && pueblo === 'la-estaca' ? detalle : undefined);
   };
 }

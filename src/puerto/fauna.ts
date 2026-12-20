@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { PUEBLOS, type Pueblo } from '../data/pueblos';
+import { PUEBLOS, type Pueblo, type Rincon } from '../data/pueblos';
 import { avesDelPuerto } from './gaviotas';
 
 /** Lagarto low-poly: cuerpo alargado, cabeza, cola y cuatro patas cortas. */
@@ -47,8 +47,8 @@ export function crearFauna(exterior: T.Object3D, pueblo: Pueblo) {
     reloj = 8 + Math.random() * 12;
 
   return {
-    actualizar(dt: number, tiempo: number, pos: T.Vector3, reducir: boolean, camara?: T.PerspectiveCamera) {
-      aves?.(dt, tiempo, pos.x, pos.z, reducir, camara);
+    actualizar(dt: number, tiempo: number, pos: T.Vector3, reducir: boolean, camara?: T.PerspectiveCamera, detalle?: Rincon['detalle']) {
+      aves?.(dt, tiempo, pos.x, pos.z, reducir, camara, detalle);
       if (!reptil || reducir) return;
       const { grupo: lagarto, cabeza, cola } = reptil;
       // Lagarto: la mayor parte del tiempo quieto, con un tic sutil de cabeza y
