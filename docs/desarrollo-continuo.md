@@ -531,6 +531,14 @@
   en la galería. Dentro, J recorre seis paradas y E cambia de vista.
   T simula la noche, eleva el tubo y recupera el día. Al dejar la sala
   se vuelve a la explanada junto a la puerta.
+- **Una sola estrella**. Toca el pupitre de la derecha y luego la
+  pantalla o pulsa B. Lleva el reflejo al aro con las flechas o con
+  el dedo. Deja que se cierre o fíjalo con E. H detiene la diana
+  y permite acercar y fijar por turnos. Cada acierto se conserva
+  en `reflejos`. Tras el noveno, el Visor de Garafía permite girar
+  los tres modelos desde el inventario. Se probaron las recargas tras
+  el primer y el cuarto reflejo, 14 tamaños, el regreso al hotel y
+  la repetición sin duplicar la recompensa.
 
 - **El buscador de Selene**. Habla con la astrónoma junto al coche
   blanco del aparcamiento. Con J caminas hasta el maletín azul y con
@@ -793,5 +801,5 @@
 
 ## Prioridades
 
-- Hacer jugable el simulador del GTC para reunir las tres manchas de luz.
+- Subir al Mirador de La Peña y reconocer Las Puntas y los Roques de Salmor desde el risco.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

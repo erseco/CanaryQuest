@@ -1,9 +1,10 @@
+import { VISOR } from '../sistemas/Reflejos';
 import { CAMINERO } from '../sistemas/Picoteos';
 import { cuantasLuces } from '../sistemas/AgujaTeide';
 import { CESTO } from '../sistemas/Cesteria';
 import { TRIO } from '../sistemas/VozBarro';
 import { CARTA_POLAR } from '../sistemas/RumboNorte';
-import { CESTERIA, NORTE, CORO, PICOTEO } from '../data/dialogos';
+import { CESTERIA, NORTE, CORO, PICOTEO, ESTRELLA } from '../data/dialogos';
 import { JARRILLO } from '../sistemas/Surcos';
 import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
@@ -31,7 +32,7 @@ export function nombreObjeto(id: string) {
 }
 
 type VerRecuerdo = (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void;
-export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void, verAves?: VerRecuerdo, verTranvia?: VerRecuerdo, verDomingo?: VerRecuerdo, verNorte?: VerRecuerdo, verTrio?: VerRecuerdo, verCaminero?: VerRecuerdo) {
+export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void, verAves?: VerRecuerdo, verTranvia?: VerRecuerdo, verDomingo?: VerRecuerdo, verNorte?: VerRecuerdo, verTrio?: VerRecuerdo, verCaminero?: VerRecuerdo, verVisor?: VerRecuerdo) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -152,6 +153,7 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
             [CAJA_SARO, verDomingo, DOMINGO.feria, DOMINGO.juguete],
             [TRIO, verTrio, CORO.tocar, CORO.cuaderno],
             [CAMINERO, verCaminero, PICOTEO.cuerda, PICOTEO.cuaderno],
+            [VISOR, verVisor, ESTRELLA.abrirVisor, ESTRELLA.cuaderno],
             [CARTA_POLAR, verNorte, NORTE.abrirCarta, NORTE.verCarta],
           ] as const) {
             const fila = objetos?.children[partida.inventario.indexOf(id)];

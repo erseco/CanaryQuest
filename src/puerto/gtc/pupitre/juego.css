@@ -1,0 +1,79 @@
+dialog.diorama.pupitre {
+  background: linear-gradient(#060d23ee, transparent 20%, transparent 76%, #100e24e0);
+}
+.pupitre header small {
+  color: #8ee9ff;
+}
+.pupitre p {
+  background: #0b233ff5;
+  border-color: #84b1d0;
+}
+.pupitre.visor .campo {
+  cursor: grab;
+}
+.pupitre.visor .campo:active {
+  cursor: grabbing;
+}
+.pupitre.listo p {
+  background: #12363ff5;
+  border-color: #76ffd5;
+}
+.pupitre .mandos .principal {
+  min-width: 6.9rem;
+}
+.pupitre .mandos .principal[aria-disabled='true'] {
+  opacity: 0.79;
+}
+.pupitre .mandos .guia {
+  min-width: 5.1rem;
+}
+@media (max-width: 390px) {
+  .pupitre header h2 {
+    font-size: 15px;
+  }
+  .pupitre header small {
+    font-size: 11px;
+  }
+  .pupitre header > div:last-child {
+    gap: 0.21em;
+  }
+  .pupitre .mandos button:not(.volver) {
+    padding-inline: 0.39em;
+  }
+  .pupitre .mandos .principal {
+    min-width: 5.55rem;
+  }
+  .pupitre .mandos .guia {
+    min-width: 4rem;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  .pupitre header h2 {
+    font-size: 15px;
+  }
+  .pupitre .mandos .guia,
+  .pupitre .mandos .principal {
+    min-width: 0;
+  }
+  .pupitre .mandos .guia {
+    font-size: 12px;
+    padding-inline: 0.1em;
+  }
+  .pupitre .mandos:has(.otra:not([hidden])) .principal,
+  .pupitre .mandos:has(.otra:not([hidden])) .otra {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 350px) {
+  .pupitre p {
+    font-size: 11px;
+    min-height: 4.1em;
+  }
+  .pupitre header small {
+    font-size: 11px;
+  }
+  .pupitre .mandos button:not(.volver) {
+    padding-inline: 0.2em;
+  }
+}

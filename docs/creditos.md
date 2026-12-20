@@ -1593,6 +1593,22 @@ Se han ensanchado las juntas y simplificado los haces de luz y el
 movimiento. La pasarela, el simulador y la visita nocturna son licencias
 del juego. Las fotografías solo se usaron como referencia.
 
+### Una sola estrella
+
+El pupitre, las coronas de espejos, la síntesis de sonido y los tres
+volúmenes de luz son originales (GPL-3.0). La [óptica del GTC](https://www.gtc.iac.es/observing/GTCoptics.php)
+explica cómo se superponen las imágenes de una estrella ajustando los
+segmentos antes de la puesta en fase. Se han escogido tres por corona
+para el juego. Los colores, el ajuste a mano, el recorrido del aro y las
+observaciones que aparecen al terminar son ficticios.
+
+El visor muestra interpretaciones de [M13](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/),
+[M57](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/)
+y [M51](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/).
+Se consultó el catálogo Messier del Hubble de la NASA para los colores
+y la distribución del gas y las estrellas. Las posiciones y proporciones
+se han inventado. No se distribuyen imágenes de los observatorios.
+
 ### El buscador de Selene
 
 La astrónoma, el encargo del colegio, el maletín y el telescopio de

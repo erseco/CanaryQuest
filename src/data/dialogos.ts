@@ -949,6 +949,7 @@ export const CUADERNO = {
     'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
+    'visor-de-garafia': 'Alineaste los reflejos en el simulador del GTC. Abre el visor para girar un cúmulo, una nebulosa y dos galaxias.',
     'caminero-de-cuerda': 'Encontraste orugas, grillos y saltamontes en La Dehesa. La llave mueve las patas y las alas de este bisbita de madera.',
     'trio-de-barro': 'Afinaste tres réplicas con arena en Betancuria. Tócalas aquí para guardar una melodía de hasta doce notas.',
     'carta-del-norte': 'Desde el Carro localizaste la Polar en el mirador de Charco Azul. Gira la carta y verás qué estrellas se esconden bajo el horizonte.',
@@ -992,6 +993,7 @@ export const CUADERNO = {
     'panuelo-de-las-dos-coladas': 'Pañuelo de las dos coladas',
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'chapa-de-los-canes': 'Chapa de los canes',
+    'visor-de-garafia': 'Visor de Garafía',
     'caminero-de-cuerda': 'Caminero de cuerda',
     'trio-de-barro': 'Trío de barro',
     'carta-del-norte': 'Carta del norte',
@@ -2394,6 +2396,38 @@ export const GRAJA = {
 };
 
 
+export const ESTRELLA = {
+  titulo: 'Una sola estrella',
+  abrir: 'B · Alinear', seguir: 'B · Seguir', repetir: 'B · Volver a jugar',
+  visor: 'Visor de Garafía', abrirVisor: 'Abrir visor', cuaderno: 'Girar los tres modelos del cielo',
+  visorPie: 'Arrastra o usa las flechas · H girar · E siguiente · R de frente · Esc salir',
+  ronda: (turno: number, fijas: number) => `Cielo ${turno + 1} de 3 · ${fijas}/3`,
+  rotulos: ['Primera corona', 'Segunda corona', 'Tercera corona'],
+  formas: ['el cuadrado', 'el hexágono', 'el triángulo'],
+  mover: (forma: string, turno: number) => turno === 0
+    ? `Lleva ${forma} al aro blanco. Toca el cristal o usa las flechas.`
+    : `Sigue el aro con ${forma}. Fíjalo dentro con E o mantenlo un instante.`,
+  guia: 'H · Guía', libre: 'H · Libre', fijar: 'Fijar', centrar: 'Acercar', girando: 'Acercando…',
+  ayuda: 'Con E, acerca el reflejo al aro quieto. Vuelve a pulsar E para fijarlo.',
+  pista: 'Sigue los puntos hacia el aro blanco. Puedes pulsar Guía para pararlo.',
+  dentro: '¡Dentro! Pulsa E o mantén el reflejo en el aro hasta que se cierre.',
+  dentroGuia: 'El reflejo ya está centrado. Pulsa E para fijarlo.',
+  acierto: '¡Fijo! Mira cómo cambia de color el hexágono del espejo.',
+  listo: '¡Una sola estrella! Mira ahora por el visor.',
+  pausa: 'El movimiento está en pausa. Cada reflejo fijo queda guardado.',
+  reposo: 'El visor está en pausa.', reintentar: 'Recolocar el reflejo suelto', mirar: 'Ver de frente',
+  giro: 'Girar', recorrer: 'Otro cielo', siguiente: 'Siguiente', cerrar: 'Al pupitre', otra: 'Otra vez',
+  fin: '¡Tienes el visor en el inventario! Gira el Remolino para ver la galaxia que pasa por detrás.',
+  mandos: 'Flechas o WASD para inclinar · E fijar · H guía · P pausa · R reintentar · Esc salir',
+  astros: ['M13 · Hércules', 'M57 · El Anillo', 'M51 · Remolino'],
+  nombres: ['Cúmulo globular', 'Nebulosa planetaria', 'Galaxia espiral'],
+  textos: [
+    'Arrastra para girar el cúmulo. Cientos de miles de estrellas se agrupan en esta esfera.',
+    'Gira el anillo de gas. En el centro brillan los restos de una estrella parecida al Sol.',
+    'Gira la espiral. En sus brazos nacen estrellas. Una galaxia más pequeña pasa por detrás.',
+  ],
+};
+
 export const CUPULA = {
   nombre: 'Galería del GTC',
   entrar: 'J · Entrar en la cúpula',
@@ -2421,8 +2455,8 @@ export const CUPULA = {
       texto: 'Al simular la noche, las dos hojas de la cúpula se apartan. El hueco entre los carriles mide trece metros de ancho.',
       reverso: 'Las ventanas ayudan a igualar la temperatura del aire de dentro y de fuera. Así la luz de la estrella tiembla menos.' },
     { nombre: 'Una sola estrella',
-      texto: 'En este simulador de la galería cada mancha de luz viene de una parte del espejo. Todas miran a la misma estrella.',
-      reverso: 'Un pequeño cambio de inclinación mueve cada mancha. Cuando coinciden, se ve un solo punto brillante.' },
+      texto: 'Los tres reflejos vienen de una sola estrella. Toca el pupitre o pulsa B para reunirlos en el simulador.',
+      reverso: 'Cada mancha se mueve al inclinar un segmento. En el GTC un ordenador calcula el ajuste de los 36.' },
   ],
 };
 

@@ -1,3 +1,4 @@
+import { VISOR, marcaReflejos } from './Reflejos';
 import { CAMINERO, marcaPicoteos } from './Picoteos';
 import { TRIO, recuperarAfinacion, recuperarCopla } from './VozBarro';
 import { CARTA_POLAR, recuperarRumbo } from './RumboNorte';
@@ -94,6 +95,8 @@ export interface Partida {
   brega?: number;
   /** Presas encontradas en los tres prados de La Dehesa. */
   picoteos?: number;
+  /** Segmentos ajustados en el simulador del GTC. */
+  reflejos?: number;
   /** Macetas ocupadas y última posición en la maqueta del aljibe. */
   aguada?: Surco;
   /** Observaciones terminadas en el mirador de Charco Azul. */
@@ -223,6 +226,11 @@ export const SaveManager = {
         const marca = !dato.inventario.includes(JARRILLO) && recuperarSurco(dato.aguada);
         if (marca) dato.aguada = marca;
         else delete dato.aguada;
+      }
+      if (dato.reflejos !== undefined) {
+        const n = !dato.inventario.includes(VISOR) && marcaReflejos(dato.reflejos);
+        if (n) dato.reflejos = n;
+        else delete dato.reflejos;
       }
       if (dato.picoteos !== undefined) {
         const n = !dato.inventario.includes(CAMINERO) && marcaPicoteos(dato.picoteos);
