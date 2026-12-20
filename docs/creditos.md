@@ -2415,5 +2415,9 @@ son recreaciones del juego. Se condensan los edificios y las vistas para
 que se puedan recorrer a pie. El baúl recuerda los [testimonios del puerto](https://www.eldiario.es/canariasahora/elhierroahora/isla/estaca-puerto-pasado-futuro_1_2151492.html).
 La maqueta combina esos recuerdos de distintas épocas con la [primera escala
 del Viera y Clavijo](https://www.trasmeships.es/los-buques/viera-y-clavijo/).
-Escenario, modelos, texturas y animaciones originales de CanaryQuest,
+En «A remo al correíllo» se inventaron el viaje, los bajos y las maniobras
+de carga. El recuerdo abre la máquina de triple expansión bajo el casco.
+El tamaño relativo de los cilindros se inspira en los diámetros de la
+ficha del buque (419, 686 y 1007 mm). La transmisión está simplificada.
+Escenario, modelos, texturas, animaciones y sonidos originales de CanaryQuest,
 bajo la licencia del proyecto.

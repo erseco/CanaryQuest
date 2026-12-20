@@ -1061,3 +1061,54 @@
 @media (max-width: 390px) {
   .puerto.estaca.observando footer article button[data-accion] { font-size: 12px; }
 }
+
+
+/* El viaje en lancha se puede empezar tanto en el muelle como en la vitrina. */
+.puerto.estaca article button[data-accion="flete"] {
+  background: #ffd785;
+  color: #173c40;
+  min-height: 44px;
+}
+.puerto.estaca article button[data-accion="flete"]:is(:hover, :focus-visible) {
+  background: #ffedb6;
+}
+.puerto.estaca article:has(button[data-accion="flete"]:not([hidden])) {
+  box-sizing: border-box;
+  width: min(458px, 100%);
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 9px;
+  gap: 5px;
+}
+.puerto.estaca article:has(button[data-accion="flete"]:not([hidden])) :is(small, h2, p) {
+  grid-column: 1 / -1;
+  width: auto;
+  margin: 0;
+}
+.puerto.estaca article:has(button[data-accion="flete"]:not([hidden])) button {
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 3px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+}
+@media (max-width: 510px) and (min-height: 481px) {
+  .puerto.estaca article:has(button[data-accion="flete"]:not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px;
+    gap: 4px;
+  }
+}
+@media (max-height: 480px) {
+  .puerto.estaca article:has(button[data-accion="flete"]:not([hidden])) {
+    padding: 5px;
+    gap: 3px;
+  }
+  .puerto.estaca article:has(button[data-accion="flete"]:not([hidden])) :is(small, h2) { display: none; }
+  .puerto.estaca article:has(button[data-accion="flete"]:not([hidden])) :is(button, p) {
+    font-size: 12px;
+    line-height: 1.16;
+  }
+}

@@ -174,6 +174,11 @@
   del Viera y Clavijo. E acerca la vista y T cambia la luz. Al probar los
   dos pisos, comprobar la vuelta por la escalera con las dos mascotas.
   Un toque a mitad de camino no debe cerrar el primer plano al llegar.
+  B lleva a la maqueta y permite remar hasta dos barcas y el vapor. Sigue
+  la flecha con el dedo o el teclado. Lanza el cabo con E y prueba un fallo.
+  H deja dirigir al timonel. El último amarre se guarda en `escalaEstaca`.
+  La mochila abre el correíllo. Gira a mano el volante, dale cuerda o mira
+  la máquina con H. Repetir el viaje conserva un solo barco.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
   El paseo recorre el solárium entre palmeras, verodes, pretil y olas.
@@ -905,5 +910,5 @@
 
 ## Prioridades
 
-- En La Estaca, reconstruir el transbordo a remo hasta el correíllo.
+- En El Hierro, explorar el Garoé y las albercas del monte.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

@@ -1,4 +1,5 @@
 import { VENTANA_DE_LAVA } from '../sistemas/VentanaDeLava';
+import { CORREILLO } from '../sistemas/Flete';
 import { MOVIL_CALMAS } from '../sistemas/EscamaTacoron';
 import { TAMBOR_POZO } from '../sistemas/Coplas';
 import { VELETA } from '../sistemas/PlumaDelGolfo';
@@ -10,7 +11,7 @@ import { cuantasLuces } from '../sistemas/AgujaTeide';
 import { CESTO } from '../sistemas/Cesteria';
 import { TRIO } from '../sistemas/VozBarro';
 import { CARTA_POLAR } from '../sistemas/RumboNorte';
-import { CESTERIA, NORTE, CORO, PICOTEO, ESTRELLA, QUESADILLAS, CERNIDO, MERIENDA, RESPUESTA, GUELDES, RAYO_CALETA } from '../data/dialogos';
+import { CESTERIA, NORTE, CORO, PICOTEO, ESTRELLA, QUESADILLAS, CERNIDO, MERIENDA, RESPUESTA, GUELDES, RAYO_CALETA, REMOS } from '../data/dialogos';
 import { JARRILLO } from '../sistemas/Surcos';
 import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
@@ -39,7 +40,7 @@ export function nombreObjeto(id: string) {
 }
 
 type VerRecuerdo = (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void;
-export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void, verAves?: VerRecuerdo, verTranvia?: VerRecuerdo, verDomingo?: VerRecuerdo, verNorte?: VerRecuerdo, verTrio?: VerRecuerdo, verCaminero?: VerRecuerdo, verVisor?: VerRecuerdo, verCajaDacil?: VerRecuerdo, verVeleta?: VerRecuerdo, verTambor?: VerRecuerdo, verGueldes?: VerRecuerdo, verLava?: VerRecuerdo) {
+export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void, verAves?: VerRecuerdo, verTranvia?: VerRecuerdo, verDomingo?: VerRecuerdo, verNorte?: VerRecuerdo, verTrio?: VerRecuerdo, verCaminero?: VerRecuerdo, verVisor?: VerRecuerdo, verCajaDacil?: VerRecuerdo, verVeleta?: VerRecuerdo, verTambor?: VerRecuerdo, verGueldes?: VerRecuerdo, verLava?: VerRecuerdo, verCorreillo?: VerRecuerdo) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -164,6 +165,7 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
             [CAJA_SARO, verDomingo, DOMINGO.feria, DOMINGO.juguete],
             [TRIO, verTrio, CORO.tocar, CORO.cuaderno],
             [CAMINERO, verCaminero, PICOTEO.cuerda, PICOTEO.cuaderno],
+            [CORREILLO, verCorreillo, REMOS.ver, REMOS.cuaderno],
             [MOVIL_CALMAS, verGueldes, GUELDES.ver, GUELDES.cuaderno],
             [VENTANA_DE_LAVA, verLava, RAYO_CALETA.ver, RAYO_CALETA.cuaderno],
             [TAMBOR_POZO, verTambor, RESPUESTA.tocar, RESPUESTA.cuaderno],
