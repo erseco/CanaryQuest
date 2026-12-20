@@ -162,9 +162,10 @@
   con Maps y Street View. La cima se interpreta a partir de las fuentes
   insulares. La nueva postal se obtuvo del renderizado por software.
 - **Dos en la arena**. T lleva al terrero y abre el entrenamiento.
-  Toca las huellas o arrastra. Con las flechas, suelta dentro del aro
-  o frena con E. H permite avanzar de apoyo en apoyo. R recoloca a la
-  pareja. Se conserva cada paso. Tras las tres series, gira el banderín
+  Toca la siguiente huella en cuanto aparezca o arrastra y suelta
+  dentro del aro. Con las flechas, frena con E. H activa la guía y R
+  recoloca a la pareja sin cambiar el modo. Se conserva cada paso.
+  Tras las tres series, gira el banderín
   en la mochila. Se simularon caídas, pausa, recarga, giro de pantalla,
   juego libre, movimiento reducido y regreso a Mogán sin duplicar el premio.
 - **Guinea**. Enlace en ambos sentidos con Las Puntas. La recepción

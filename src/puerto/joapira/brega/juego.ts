@@ -40,7 +40,7 @@ export function abrirBrega(
   const teclas = panel.querySelector('footer small')!;
   const audio = sonidosBrega(salida),
     maqueta = montarBrega(mundo);
-  let j = new Brega(practica ? 0 : inicio, false, reducido.matches);
+  let j = new Brega(practica ? 0 : inicio, undefined, reducido.matches);
   let guardados = j.hechos,
     premio = false,
     cambio = true,
@@ -95,7 +95,7 @@ export function abrirBrega(
         : j.saludo < SALUDO
           ? t.saludar
           : t.frenar;
-    const pendiente = !!(j.ayuda || j.apoyo || j.recobro || j.asistido);
+    const pendiente = !!(j.ayuda || j.apoyo || j.asistido);
     const id = [j.hechos, msg, s, j.guiada, j.serie, pendiente].join('-');
     if (previa === id) return;
     previa = id;
@@ -133,7 +133,7 @@ export function abrirBrega(
     if (!abierto() || j.pausa || j.ayuda || j.asistido) return;
     if (j.fin) return cerrar();
     if (j.completa) return montar(j.hechos);
-    if (j.recobro || j.apoyo) return;
+    if (j.apoyo) return;
     soltar();
     j.accion();
     indicar();

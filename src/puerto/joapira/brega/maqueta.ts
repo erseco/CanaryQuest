@@ -83,7 +83,7 @@ export function montarBrega(mundo: Terrero) {
     camara.updateMatrixWorld(true);
   }
   function tocar(j: Brega, x: number, y: number) {
-    if (!j.libre || !k) return;
+    if (!j.juega || j.apoyo || j.guiada || !k) return;
     const u = (x - px) / k;
     const v = ((y - py) / k - 0.707 * cos(0.865) + 0.019 * cos(0.865)) / sin(0.865);
     // Área táctil mínima de 44 px incluso en horizontal y pantallas bajas.

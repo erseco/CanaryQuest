@@ -15,7 +15,7 @@ export function mandosBrega(
   panel: HTMLDialogElement,
   campo: HTMLElement,
   signal: AbortSignal,
-  modelo: ReturnType<typeof montarBrega>,
+  modelo: Pick<ReturnType<typeof montarBrega>, 'tocar'>,
   actual: () => Brega,
   accion: () => void,
   pausar: () => void,
@@ -24,7 +24,7 @@ export function mandosBrega(
   cerrar: () => void,
 ) {
   const teclas = new Set<string>();
-  let dedo: number | undefined;
+  let dedo: { id: number; x: number; y: number; paso: number; arrastre: boolean } | undefined;
   let breve: { inicio: number; x: number; z: number } | undefined;
   function soltar() {
     dedo = breve = undefined;
@@ -92,18 +92,25 @@ export function mandosBrega(
       return;
     }
     soltar();
-    dedo = e.pointerId;
-    campo.setPointerCapture(dedo);
+    dedo = { id: e.pointerId, x: e.clientX, y: e.clientY, paso: j.paso, arrastre: false };
+    campo.setPointerCapture(dedo.id);
     modelo.tocar(j, e.clientX, e.clientY);
   };
   campo.onpointermove = e => {
-    if (e.pointerId === dedo) modelo.tocar(actual(), e.clientX, e.clientY);
+    if (!dedo || e.pointerId !== dedo.id || dedo.paso !== actual().paso) return;
+    // Un pequeño temblor al pulsar no convierte un toque en arrastre.
+    dedo.arrastre ||= Math.hypot(e.clientX - dedo.x, e.clientY - dedo.y) >= 6;
+    if (dedo.arrastre) modelo.tocar(actual(), e.clientX, e.clientY);
   };
   campo.onpointerup = e => {
-    if (dedo === e.pointerId) dedo = undefined;
+    if (!dedo || e.pointerId !== dedo.id) return;
+    const { paso, arrastre } = dedo;
+    dedo = undefined;
+    const j = actual();
+    if (paso === j.paso && j.libre && !j.guiada && (arrastre || j.cerca)) j.accion();
   };
   campo.onlostpointercapture = campo.onpointercancel = e => {
-    if (dedo !== e.pointerId) return;
+    if (dedo?.id !== e.pointerId) return;
     soltar();
   };
   return soltar;

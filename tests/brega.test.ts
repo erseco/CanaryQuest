@@ -3,6 +3,7 @@ import * as T from 'three';
 import { BANDERIN, TOTAL, marcaDeBrega } from '../src/sistemas/Apoyos';
 import { Brega, SALUDO } from '../src/sistemas/Brega';
 import { SaveManager } from '../src/sistemas/SaveManager';
+import { mandosBrega } from '../src/puerto/joapira/brega/mandos';
 import { montarBrega } from '../src/puerto/joapira/brega/maqueta';
 import { pareja } from '../src/puerto/joapira/brega/pareja';
 import { desmontarPiezas } from '../src/puerto/piezas';
@@ -44,6 +45,76 @@ describe('Dos en la arena', () => {
     expect(j.fuerza).toBeLessThan(0.001);
     expect(j.ayuda).toBe(0);
     expect(j.paso).toBe(0);
+  });
+  it('frena al soltar el arrastre en el aro e ignora el dedo secundario', () => {
+    const j = new Brega(),
+      control = new AbortController();
+    const campo = { setPointerCapture: vi.fn() } as unknown as HTMLElement;
+    const libre = vi.fn();
+    const dedo = (x: number, id = 1) =>
+      ({ pointerId: id, button: 0, clientX: x, clientY: 11, preventDefault: libre }) as unknown as PointerEvent;
+    vi.stubGlobal('window', new EventTarget());
+    try {
+      mandosBrega(
+        { open: true } as HTMLDialogElement,
+        campo,
+        control.signal,
+        { tocar: (p, x, z) => p.tocar(x / 100, z / 100) },
+        () => j,
+        () => j.accion(),
+        libre,
+        libre,
+        libre,
+        libre,
+      );
+      j.accion();
+      campo.onpointerdown!.call(campo, dedo(0));
+      campo.onpointermove!.call(campo, dedo(319));
+      pasar(j, 0.88);
+      expect(j.cerca).toBe(true);
+      campo.onpointerup!.call(campo, dedo(319, 2));
+      expect(j.fuerza).toBeGreaterThan(2);
+      campo.onpointerup!.call(campo, dedo(319));
+      expect(j.fuerza).toBe(0);
+      pasar(j, 2.4);
+      expect(j.paso).toBe(1);
+      expect(j.sonidos).not.toContain('caida');
+      // Al tocar sin arrastrar, se conserva el destino aunque el dedo tiemble.
+      campo.onpointerdown!.call(campo, dedo(190));
+      campo.onpointermove!.call(campo, dedo(188));
+      campo.onpointerup!.call(campo, dedo(188));
+      expect(j.objetivo?.x).toBeCloseTo(1.9);
+    } finally {
+      control.abort();
+      vi.unstubAllGlobals();
+    }
+  });
+  it('acepta la nueva huella durante el recobro en guía, toque o teclado', () => {
+    for (const modo of ['guía', 'toque', 'teclado']) {
+      const j = new Brega(0, modo === 'guía');
+      j.accion();
+      if (!j.guiada) j.tocar(j.huella.x, j.huella.z);
+      for (let f = 0; f < 180 && !j.hechos; f++) j.actualizar(1 / 60);
+      expect(j.recobro).toBeGreaterThan(0);
+      if (j.guiada) j.accion();
+      else if (modo === 'toque') j.tocar(j.huella.x, j.huella.z);
+      else j.caminar(-1, -1);
+      expect(j.recobro).toBe(0);
+      pasar(j, 0.08);
+      expect(j.fuerza).toBeGreaterThan(0.1);
+    }
+  });
+  it('recuerda la elección manual al reiniciar una serie con movimiento reducido', () => {
+    const j = new Brega(0, undefined, true);
+    expect(j.guiada).toBe(true);
+    j.cambiarGuia();
+    for (const n of [0, 4, 9]) {
+      const otra = new Brega(n, j.guiada, true);
+      expect(otra.guiada).toBe(false);
+      expect(otra.juega).toBe(true);
+      otra.accion();
+      expect(otra.hechos).toBe(n);
+    }
   });
   it('recupera todos los apoyos tras un tropiezo, incluido el último en el centro', () => {
     for (let n = 0; n < TOTAL; n++) {

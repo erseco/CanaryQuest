@@ -50,7 +50,7 @@ export class Brega {
   private orientacion = 0;
   private readonly caida = origen();
   private readonly fijada = origen();
-  constructor(n = 0, guiada = false, reducir = false) {
+  constructor(n = 0, guiada?: boolean, reducir = false) {
     this.hechos = marcaDeBrega(n) ?? 0;
     this.inicio = this.hechos;
     this.serie = 0;
@@ -60,7 +60,7 @@ export class Brega {
     }
     this.pasos = SERIES[this.serie];
     this.paso = this.inicio;
-    this.guiada = guiada || reducir;
+    this.guiada = guiada ?? reducir;
     this.reducir = reducir;
     if (this.paso) [this.pareja.x, this.pareja.z] = this.pasos[this.paso - 1];
     this.saludo = reducir ? SALUDO : 0;
@@ -118,9 +118,15 @@ export class Brega {
     this.soltar();
     this.velocidad.x = this.velocidad.z = 0;
   }
+  private plantar() {
+    Object.assign(this.fijada, this.pareja);
+    this.apoyo = 0.001;
+    this.parar();
+  }
   caminar(x: number, z: number) {
     if (!this.activa || this.guiada || !Number.isFinite(x + z)) return;
     if (x || z) {
+      this.recobro = 0;
       this.intencion = true;
       this.objetivo = undefined;
       const k = max(1, hypot(x, z));
@@ -129,8 +135,9 @@ export class Brega {
     } else this.eje.x = this.eje.z = 0;
   }
   tocar(x: number, z: number) {
-    if (!this.activa || this.guiada || this.ayuda || !Number.isFinite(x + z)) return;
+    if (!this.activa || this.guiada || this.ayuda || this.apoyo || !Number.isFinite(x + z)) return;
     this.soltar();
+    this.recobro = 0;
     this.intencion = true;
     const k = max(1, hypot(x, z) / 3.18);
     this.objetivo = { x: x / k, z: z / k };
@@ -148,7 +155,8 @@ export class Brega {
     if (!this.apoyo && !this.ayuda) this.marcar();
   }
   accion() {
-    if (!this.activa || this.ayuda || this.apoyo || this.recobro) return;
+    if (!this.activa || this.ayuda || this.apoyo) return;
+    this.recobro = 0;
     if (this.saludo < SALUDO) {
       this.saludo = SALUDO;
       this.sonidos.push('silbato');
@@ -162,7 +170,8 @@ export class Brega {
         Object.assign(this.pareja, this.huella);
         this.anotar();
       }
-    } else {
+    } else if (this.cerca) this.plantar();
+    else {
       this.soltar();
       this.freno = 0.368;
     }
@@ -308,10 +317,6 @@ export class Brega {
       return;
     }
     // La última huella cruza el centro. Volver de una caída no cuenta como apoyo.
-    if (this.intencion && this.cerca && r < 0.86 && (!a || this.freno || !!d)) {
-      Object.assign(this.fijada, p);
-      this.apoyo = 0.001;
-      this.parar();
-    }
+    if (this.intencion && this.cerca && r < 0.86 && (!a || this.freno || !!d)) this.plantar();
   }
 }
