@@ -314,6 +314,14 @@
   y pulsa E. En el horno, saca con E cada flor en cuanto tenga estrella.
   H permite ir por pasos. Se guarda cada vuelta, molde y dulce retirado.
   Gira la caja y lee la receta desde el inventario.
+  **El ojo del cernícalo** se abre con B desde el banco, el pretil del
+  hotel o la vista de La Maceta. Dirige al ave, abre la cola con E y
+  compensa el viento entre las hojas. Al tocar la corriente, el ave
+  se frena al llegar. H y E permiten hacer el descenso por pasos.
+  Se guarda cada una de las cuatro observaciones. Al final se puede
+  recorrer la costa en vuelo libre, bajar al hotel o ir a las piscinas.
+  Se probaron tres recargas, las dos llegadas, 16 recorridos con puntero
+  y el giro de la veleta desde el inventario.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa

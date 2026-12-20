@@ -1,3 +1,4 @@
+import { VELETA, marcaCernicalo } from './PlumaDelGolfo';
 import { CAJA_DACIL, marcaHornada } from './FloresDeDacil';
 import { VISOR, marcaReflejos } from './Reflejos';
 import { CAMINERO, marcaPicoteos } from './Picoteos';
@@ -98,6 +99,8 @@ export interface Partida {
   picoteos?: number;
   /** Segmentos ajustados en el simulador del GTC. */
   reflejos?: number;
+  /** Corrientes observadas al bajar desde La Peña. */
+  cernicalo?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
   quesadillas?: number;
   /** Macetas ocupadas y última posición en la maqueta del aljibe. */
@@ -229,6 +232,11 @@ export const SaveManager = {
         const marca = !dato.inventario.includes(JARRILLO) && recuperarSurco(dato.aguada);
         if (marca) dato.aguada = marca;
         else delete dato.aguada;
+      }
+      if (dato.cernicalo !== undefined) {
+        const n = !dato.inventario.includes(VELETA) && marcaCernicalo(dato.cernicalo);
+        if (n) dato.cernicalo = n;
+        else delete dato.cernicalo;
       }
       if (dato.quesadillas !== undefined) {
         const n = !dato.inventario.includes(CAJA_DACIL) && marcaHornada(dato.quesadillas);

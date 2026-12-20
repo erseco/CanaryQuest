@@ -953,6 +953,7 @@ export const CUADERNO = {
     'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
+    'veleta-de-la-pena': 'Volaste como un cernícalo desde La Peña hasta las piscinas. Gira la veleta y mira de cerca cómo abre la cola para quedarse en el aire.',
     'caja-de-quesadillas': 'Dácil te guardó tres quesadillas en una caja con el Hotel Puntagrande pintado en la tapa. Ábrela para recordar cómo las hiciste.',
     'visor-de-garafia': 'Alineaste los reflejos en el simulador del GTC. Abre el visor para girar un cúmulo, una nebulosa y dos galaxias.',
     'caminero-de-cuerda': 'Encontraste orugas, grillos y saltamontes en La Dehesa. La llave mueve las patas y las alas de este bisbita de madera.',
@@ -998,6 +999,7 @@ export const CUADERNO = {
     'panuelo-de-las-dos-coladas': 'Pañuelo de las dos coladas',
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'chapa-de-los-canes': 'Chapa de los canes',
+    'veleta-de-la-pena': 'Veleta de La Peña',
     'caja-de-quesadillas': 'Caja de quesadillas',
     'visor-de-garafia': 'Visor de Garafía',
     'caminero-de-cuerda': 'Caminero de cuerda',
@@ -3943,6 +3945,42 @@ export const NAVE_REYES = {
   ],
 };
 
+export const CERNIDO = {
+  titulo: 'El ojo del cernícalo', abrir: 'B · Volar', seguir: 'B · Seguir vuelo', repetir: 'B · Volver a volar',
+  regalo: 'Veleta de La Peña', ver: 'Girar la veleta', cuaderno: 'Observar las alas y la cola del cernícalo',
+  instrucciones: 'Flechas o WASD para dirigir · E frenar o planear · H guía · P pausa · R reintentar · Esc salir',
+  mandosFin: 'Flechas o WASD para dirigir · E frenar o planear · P pausa · Esc volver al mirador',
+  etapa: (n: number) => `Cernícalo · ${n + 1}/4`,
+  sitios: ['Las fincas', 'Mar abierto', 'Puntagrande', 'La Maceta'],
+  inicio: 'Vuela hacia las hojas doradas. Al llegar, abre la cola para quedarte en el aire. Puedes usar la guía.',
+  vuelo: 'Toca las hojas o usa las flechas. ↑ acelera, ↓ frena. Abre la cola cuando estés dentro.',
+  falta: 'Estás cerca. Toca el centro dorado o dirige al ave con las flechas.',
+  aTiempo: '¡Ahora! Abre la cola y mantén al cernícalo en el centro.',
+  vigila: '¡Eso es cernirse! Compensa el viento hasta que se cierre el círculo verde.',
+  lejos: 'Vuelve a planear o toca el remolino para acercarte.',
+  pausa: 'El aire se ha parado. Continúa cuando quieras.',
+  guia: 'Con la guía, el ave busca la corriente. Cuando se detenga, pulsa «Observar».',
+  observar: 'Las alas se mueven y la cabeza sigue quieta. Pulsa «Observar» para mirar abajo.',
+  volar: 'Volar', planear: 'Planear', frenar: 'Abrir la cola', mirar: 'Observar', siguiente: 'Seguir vuelo',
+  guiando: 'En vuelo', guiar: 'Guía', dirigir: 'Dirigir', volver: 'Repetir el tramo',
+  historias: [
+    'El cernícalo se queda en el aire frente al viento. Así busca movimientos entre las fincas de El Golfo.',
+    'Cuando el aire sube al chocar con la ladera, el ave puede sostenerse casi sin aletear. Mira el muelle a lo lejos.',
+    'Bajo tus alas está el Hotel Puntagrande. La pasarela de madera sale de Las Puntas y llega a La Maceta.',
+    '¡Tres charcos a la vista! Tienes la veleta en el inventario. Puedes seguir volando o bajar a la costa.',
+  ],
+  fin: '¡Hasta La Maceta!', libre: 'Vuelo libre', juegoLibre: 'Recorre el golfo a tu aire. Arrastra o usa las flechas para volver al risco, acercarte al hotel o salir al mar.',
+  hotel: 'Al hotel', piscinas: 'La Maceta',
+  juguete: 'E cambia de postura · Flechas para girar · P pausa · R centrar · Esc volver',
+  posturas: ['En la veleta', 'Planeo', 'Cernido'],
+  pies: [
+    'Un macho de cernícalo. Busca la cabeza gris, la bigotera oscura y las pintas negras del dorso.',
+    'Con las alas extendidas avanza sin batirlas. La cola, larga y estrecha, le ayuda a dirigir el vuelo.',
+    'La cola se abre en abanico. Las alas corrigen el empuje del aire mientras la mirada se fija en el suelo.',
+  ],
+  postura: 'Otra postura', girar: 'Girar', centrar: 'Centrar la veleta',
+};
+
 export const QUESADILLAS = {
   titulo: 'Las flores de Dácil',
   abrir: 'B · Cocinar', seguir: 'B · Seguir', repetir: 'B · Otra tanda',
@@ -4012,7 +4050,7 @@ export const COMEDOR = {
   ],
 };
 export const PASEO_PENA = {
-  bienvenida: 'T te lleva por los jardines. Toca la puerta o pulsa J para bajar al restaurante.',
+  bienvenida: 'T recorre el jardín. Prueba el vuelo en el banco del risco. J te lleva al restaurante.',
   rotulo: 'Mirador de La Peña', direccion: 'Las Puntas', jardin: 'Guarazoca',
 };
 export const PENA = {

@@ -2272,3 +2272,12 @@ las tres vueltas del molino, la bandeja giratoria, los tiempos, los
 avisos y la caja de regalo. No se pretende reproducir la receta de un
 obrador concreto. Utensilios, comida, dibujo del hotel y muestras de
 sonido originales bajo la licencia del proyecto.
+
+**El ojo del cernícalo** reutiliza el macho articulado de El Julan.
+El [inventario de fauna de Los Roquillos y Las Puntas](https://www.gobiernodecanarias.org/boc/2024/133/006.html)
+cita la subespecie canaria. Para el cernido se consultaron la
+[ficha de SEO/BirdLife](https://seo.org/ave/cernicalo-vulgar/) y las
+[observaciones de vuelo de Videler y Groenewold](https://research.rug.nl/en/publications/field-measurements-of-hanging-flight-aerodynamics-in-the-kestrel-/).
+La ruta de cuatro corrientes, la corona de hojas y la veleta son
+invenciones de CanaryQuest. Las rachas y las notas se sintetizan en el
+juego. Maqueta y sonido originales bajo la licencia del proyecto.

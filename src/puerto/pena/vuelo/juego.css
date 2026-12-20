@@ -1,0 +1,120 @@
+dialog.diorama.cernido {
+  background: linear-gradient(#143346e8, transparent 23%, transparent 73%, #103346e3);
+}
+.cernido header small {
+  color: #ffe28d;
+}
+.cernido .campo {
+  cursor: grab;
+}
+.cernido .campo:active {
+  cursor: grabbing;
+}
+.cernido .rumbo-ave {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #154953ef;
+  border: 2px solid #fff4d7;
+  box-shadow: 0 2px 6px #0e2429a8;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.cernido .rumbo-ave[hidden] {
+  display: none;
+}
+.cernido .rumbo-ave::before {
+  content: '';
+  background: #ffcf53;
+  width: 23px;
+  height: 21px;
+  clip-path: polygon(5% 0, 97% 50%, 5% 100%, 25% 50%);
+}
+.cernido p {
+  background: #143445f5;
+  border-color: #ffc15c;
+}
+.cernido.cerca p {
+  background: #562f12f5;
+  border-color: #ffe798;
+}
+.cernido.mirando p {
+  background: #0d4947f7;
+  border-color: #7ef5c2;
+}
+.cernido .principal {
+  min-width: 7.8rem;
+}
+.cernido.pausado {
+  background: #0a2335b7;
+}
+.cernido.recuerdo .campo {
+  cursor: grab;
+}
+@media (max-width: 640px), (max-height: 510px) {
+  .cernido .principal {
+    min-width: 6.43rem;
+  }
+  .cernido h2 {
+    font-size: 16px;
+  }
+  .cernido header small {
+    font-size: 12px;
+  }
+  .cernido header > div:last-child {
+    gap: 0.22rem;
+  }
+}
+@media (max-width: 385px) {
+  .cernido button:not(.volver) {
+    font-size: 12px;
+    padding-inline: 0.46em;
+  }
+  .cernido.completado .principal {
+    min-width: 5.63rem;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.cernido[open] {
+    background: linear-gradient(to right, transparent 50%, #11334520 66%, #0b3042ed 100%);
+  }
+  .cernido header h2 {
+    font-size: 16px;
+  }
+  .cernido .mandos .guia,
+  .cernido .mandos .otra {
+    min-width: 0;
+    padding-inline: 0.1rem;
+  }
+  .cernido .mandos .otra {
+    grid-column: auto;
+  }
+  .cernido p {
+    min-height: calc(5em + 0.56rem);
+  }
+}
+@media (max-height: 350px) and (orientation: landscape) {
+  .cernido header h2 {
+    font-size: 14px;
+  }
+  .cernido p {
+    font-size: 11.5px;
+    line-height: 1.16;
+    padding: 0.22rem 0.23rem;
+    margin: 0.13rem auto 0.3rem;
+  }
+  .cernido button:not(.volver) {
+    font-size: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .cernido .rumbo-ave::before {
+    background: CanvasText;
+  }
+}

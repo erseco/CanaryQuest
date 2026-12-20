@@ -117,13 +117,16 @@ export class PuertoScene extends Phaser.Scene {
         alMapa,
         objetivo,
         pueblo,
-        (destino, porMar = false) => {
+        (destino, porMar = false, entrada) => {
           if (destino === 'ferry') {
             iniciarUI();
             this.scene.start('TravelMap', { origen: islaId, terminal: poi, desdePueblo: true });
             return;
           }
-          this.scene.restart({ pueblo: destino, llegada: porMar ? muelle(destino) : camino(destino, pueblo) });
+          // Desde el vuelo se elige el acceso del mapa, que puede quedar
+          // al otro extremo del sendero respecto a la llegada por carretera.
+          if (entrada) this.scene.restart({ pueblo: destino, escala: entrada.escala });
+          else this.scene.restart({ pueblo: destino, llegada: porMar ? muelle(destino) : camino(destino, pueblo) });
         },
         llegada,
         seguirRastro,
