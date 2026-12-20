@@ -870,7 +870,7 @@ export async function abrirPuerto(
         }
         guardar();
         refrescar();
-      }, sonido, salidaSilbo, libro, () => sugerirLugar('frontera'),
+      }, sonido, salidaSilbo, libro, () => sugerirLugar('frontera', null),
     ));
   }
   function cambiarLuzNave() {
@@ -2480,11 +2480,11 @@ export async function abrirPuerto(
   let indiceTramo = -1;
   let indiceEspigon = -1;
   let carta: HTMLDialogElement | undefined;
-  function sugerirLugar(destino: Pueblo) {
+  function sugerirLugar(destino: Pueblo, escala?: string | null) {
     teclas.clear();
     ruta = [];
     alLlegar = undefined;
-    carta = abrirLugares({ pueblo: destino });
+    carta = abrirLugares({ pueblo: destino, escala });
   }
   let lance: ReturnType<typeof abrirLance> | undefined;
   const tramo = datosPartida && esLugarTramo(pueblo) ? crearVistaTramo(

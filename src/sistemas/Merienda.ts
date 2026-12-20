@@ -110,7 +110,7 @@ export class Merienda {
   reducir(v: boolean) {
     this.reducido = v;
     this.soltar();
-    if (v && !this.guia && !this.enMeta) this.ponerGuia(true);
+    if (v && !this.guia) this.ponerGuia(true);
   }
   private ponerGuia(g: boolean) {
     this.soltar();

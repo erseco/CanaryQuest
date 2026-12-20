@@ -11,14 +11,10 @@ type Mandos = {
 
 /** En el tramo rápido se puede deslizar el dedo de un lado al otro.
  * Por pasos solo la presión inicial da una orden, incluso al arrastrar. */
-export function equilibrar(
-  panel: HTMLDialogElement,
-  campo: HTMLElement,
-  signal: AbortSignal,
-  j: Merienda,
-  m: Mandos,
-) {
+export function equilibrar(panel: HTMLDialogElement, campo: HTMLElement, signal: AbortSignal, j: Merienda, m: Mandos) {
   let dedo: number | undefined;
+  // En tiempo real manda el último pulgar que tocó el campo.
+  const apoyos = new Map<number, number>();
   let caja: DOMRect;
   const teclas = new Map<string, number>();
   const lados = [-1, 1].map(s => {
@@ -38,11 +34,11 @@ export function equilibrar(
     return b;
   });
   function soltar() {
-    const id = dedo;
     dedo = undefined;
     teclas.clear();
     j.soltar();
-    if (id !== undefined && campo.hasPointerCapture?.(id)) campo.releasePointerCapture?.(id);
+    for (const id of apoyos.keys()) if (campo.hasPointerCapture?.(id)) campo.releasePointerCapture(id);
+    apoyos.clear();
   }
   function mostrar() {
     const lado = j.andando || (j.guia && j.fase === 'listo') ? j.corregir : 0;
@@ -52,41 +48,47 @@ export function equilibrar(
       b.classList.toggle('baja', Math.sign(j.ladoActivo) === (i ? 1 : -1));
     }
   }
-  function empujar(x: number) {
+  function fuerza(x: number) {
     const f = (x - caja.left) / Math.max(1, caja.width) - 0.5;
-    j.apoyar(Math.sign(f) * Math.min(1, Math.max(0, (Math.abs(f) - 0.025) * 4.56)));
+    return Math.sign(f) * Math.min(1, Math.max(0, (Math.abs(f) - 0.025) * 4.56));
   }
   campo.onpointerdown = e => {
-    if (!panel.open || dedo !== undefined || j.pausa || e.button !== 0 || j.enMeta) return;
+    if (!panel.open || j.pausa || e.button !== 0 || j.enMeta || (j.guia && dedo !== undefined)) return;
     e.preventDefault();
-    soltar();
+    if (dedo === undefined) soltar();
     dedo = e.pointerId;
     caja = campo.getBoundingClientRect();
     campo.setPointerCapture(dedo);
-    if (j.guia || e.target === lados[0] || e.target === lados[1])
-      j.apoyar(e.clientX < caja.left + caja.width * 0.5 ? -1 : 1);
-    else empujar(e.clientX);
+    const valor =
+      j.guia || e.target === lados[0] || e.target === lados[1]
+        ? e.clientX < caja.left + caja.width * 0.5
+          ? -1
+          : 1
+        : fuerza(e.clientX);
+    apoyos.set(dedo, valor);
+    j.apoyar(valor);
     m.actualizar();
   };
   campo.onpointermove = e => {
-    if (e.pointerId === dedo && !j.guia && !j.pausa && !j.enMeta) {
-      empujar(e.clientX);
-      m.actualizar();
-    }
-  };
-  campo.onpointerup = e => {
-    if (e.pointerId !== dedo) return;
-    dedo = undefined;
-    if (campo.hasPointerCapture?.(e.pointerId)) campo.releasePointerCapture?.(e.pointerId);
-    j.apoyar(0);
-    m.actualizar();
-  };
-  campo.onlostpointercapture = campo.onpointercancel = e => {
+    if (!apoyos.has(e.pointerId) || j.guia || j.pausa || j.enMeta) return;
+    const valor = fuerza(e.clientX);
+    apoyos.set(e.pointerId, valor);
     if (e.pointerId === dedo) {
-      soltar();
+      j.apoyar(valor);
       m.actualizar();
     }
   };
+  function levantar(id: number, cancelado = false) {
+    if (!apoyos.delete(id)) return;
+    if (campo.hasPointerCapture?.(id)) campo.releasePointerCapture(id);
+    if (id !== dedo) return;
+    dedo = [...apoyos.keys()].at(-1);
+    if (cancelado) j.soltar();
+    j.apoyar(dedo === undefined ? 0 : apoyos.get(dedo)!);
+    m.actualizar();
+  }
+  campo.onpointerup = e => levantar(e.pointerId);
+  campo.onlostpointercapture = campo.onpointercancel = e => levantar(e.pointerId, true);
   const direccion = (c: string) =>
     c === 'ArrowLeft' || c === 'KeyA' ? -1 : c === 'ArrowRight' || c === 'KeyD' ? 1 : 0;
   window.addEventListener(

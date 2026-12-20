@@ -10,7 +10,8 @@ import './lugares.css';
 interface Opciones {
   isla?: IslaId;
   pueblo?: Pueblo;
-  escala?: string;
+  /** null centra la entrada principal incluso si seguimos dentro de una escala del mismo pueblo. */
+  escala?: string | null;
   visitar?: (destino: DestinoCarta) => void;
   volver?: () => void;
 }
@@ -26,7 +27,8 @@ export function abrirLugares(opciones: Opciones = {}): HTMLDialogElement {
   const origen = opciones.isla ?? (opciones.pueblo && PUEBLOS[opciones.pueblo].isla)
     ?? partida?.islaActual ?? 'gran-canaria';
   const elegido = opciones.pueblo ?? actual;
-  const escala = opciones.escala ?? (elegido === actual ? partida?.escala : undefined);
+  const escala = opciones.escala === null ? undefined
+    : opciones.escala ?? (elegido === actual ? partida?.escala : undefined);
   const aqui = (d: DestinoCarta) => d.pueblo === actual && d.escala === partida?.escala;
   const ventana = document.createElement('dialog');
   ventana.className = 'lugares';

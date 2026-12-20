@@ -4,6 +4,7 @@ import { Merienda, CALLES } from '../src/sistemas/Merienda';
 import { marcaMerienda, PARDELA_PAPEL } from '../src/sistemas/PapelDeRegalo';
 import { CAJA_DACIL } from '../src/sistemas/FloresDeDacil';
 import { SaveManager } from '../src/sistemas/SaveManager';
+import { equilibrar } from '../src/puerto/merienda/mandos';
 import { posicionReparto } from '../src/puerto/merienda/camino';
 import { escenaMerienda } from '../src/puerto/merienda/escena';
 import { muestraMerienda } from '../src/puerto/merienda/sonido';
@@ -69,6 +70,88 @@ describe('La merienda del muelle de Las Puntas', () => {
       j.repetir();
       expect(j.hechos).toBe(0);
       expect(j.fin).toBe(false);
+    }
+  });
+  it('aplica la preferencia de movimiento en los descansos, incluso durante la pausa', () => {
+    for (const pausa of [false, true]) {
+      const j = new Merienda();
+      j.accion();
+      for (let i = 0; i < 80 && !j.enMeta; i++) {
+        j.apoyar(j.corregir);
+        avanzar(j, 0.18);
+      }
+      expect(j.hechos).toBe(1);
+      if (pausa) j.pausar();
+      j.reducir(true);
+      expect(j.pausa).toBe(pausa);
+      expect(j.enMeta).toBe(true);
+      if (pausa) j.pausar();
+      j.accion();
+      avanzar(j, 20);
+      expect(j.guia).toBe(true);
+      expect(j.tramo).toBe(1);
+      expect(j.avance).toBe(0);
+      j.apoyar(j.corregir);
+      expect(j.turno).toBe(2);
+    }
+  });
+  it('entrega el mando al segundo pulgar y permite levantar cualquiera de los dos primero', () => {
+    const j = new Merienda();
+    const captura = new Set<number>();
+    const campo = {
+      append: vi.fn(),
+      hasPointerCapture: (id: number) => captura.has(id),
+      setPointerCapture: (id: number) => captura.add(id),
+      releasePointerCapture: (id: number) => captura.delete(id),
+      getBoundingClientRect: () => ({ left: 0, width: 400 }),
+    } as unknown as HTMLElement;
+    vi.stubGlobal('window', { addEventListener: vi.fn() });
+    vi.stubGlobal('document', { createElement: () => ({ setAttribute: vi.fn() }) });
+    try {
+      const nada = vi.fn();
+      const { soltar } = equilibrar({ open: true } as HTMLDialogElement, campo, new AbortController().signal, j, {
+        accion: nada,
+        guia: nada,
+        repetir: nada,
+        salir: nada,
+        pausa: nada,
+        actualizar: nada,
+      });
+      const dedo = (pointerId: number, clientX: number) =>
+        ({ pointerId, clientX, button: 0, preventDefault: nada }) as unknown as PointerEvent;
+      const izq = dedo(1, 40),
+        der = dedo(2, 360);
+      campo.onpointerdown!(izq);
+      avanzar(j, 1.25);
+      expect(j.parada).toBe(true);
+      const desde = j.distancia;
+      campo.onpointerdown!(der);
+      avanzar(j, 2 / 60);
+      campo.onpointerup!(izq);
+      campo.onlostpointercapture!(izq);
+      expect(j.ladoActivo).toBe(1);
+      avanzar(j, 0.52);
+      expect(j.distancia).toBeGreaterThan(desde);
+      expect(j.parada).toBe(false);
+      campo.onpointerdown!(izq);
+      expect(j.ladoActivo).toBe(-1);
+      campo.onpointercancel!(izq);
+      expect(j.ladoActivo).toBe(1);
+      soltar();
+      expect(captura.size).toBe(0);
+      expect(j.ladoActivo).toBe(0);
+      j.repetir();
+      j.alternar();
+      campo.onpointerdown!(izq);
+      const antes = j.avance;
+      campo.onpointerdown!(der);
+      campo.onpointermove!(der);
+      campo.onpointerup!(izq);
+      expect(j.avance).toBe(antes);
+      expect(antes).toBeGreaterThan(0);
+      expect(captura.size).toBe(0);
+    } finally {
+      vi.unstubAllGlobals();
     }
   });
   it('ofrece una sujeción por tramo y respeta el lado que se sigue manteniendo al soltar la caja', () => {

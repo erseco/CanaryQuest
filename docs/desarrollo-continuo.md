@@ -329,6 +329,9 @@
   vez por tramo, H permite dar pasos sin reloj. Yaiza entrega la pardela
   de papel. Se probaron ambos descansos tras recargar, la repetición
   sin duplicados y los tres encuadres con Chispa y sin ella.
+  «Ver hotel» selecciona el muelle incluso desde las piscinas. Al cambiar
+  de pulgar manda el último contacto. Si se reduce el movimiento en el
+  descanso, el siguiente tramo espera a recibir una orden por paso.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa
