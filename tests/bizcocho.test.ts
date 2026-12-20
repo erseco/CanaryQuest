@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Group } from 'three';
 import { crearBizcocho, crearChispa } from '../src/puerto/chispa';
-import { crearGatito } from '../src/puerto/sitios/gatito';
+import type { Taller } from '../src/puerto/maqueta';
+import { seguirABizcocho } from '../src/puerto/sitios/bizcocho';
 import { desmontarPiezas } from '../src/puerto/piezas';
 import { SaveManager } from '../src/sistemas/SaveManager';
 import { avanzarGato, caminoGato, CESTA, esperarAlGato, REFUGIOS, ULTIMO } from '../src/sistemas/Bizcocho';
@@ -10,19 +11,32 @@ import { alturaPaseo, inicio, rutaPuerto, transitable } from '../src/puerto/pase
 const id = 'risco-san-nicolas';
 
 describe('El camino de Bizcocho', () => {
-  it('el gatito del Risco pasa de la cesta al camino sin duplicarse', () => {
+  it('si lo adoptas de camino a casa te sigue sin duplicarse y descansa en su cesta', () => {
     const partida = SaveManager.nueva(), viajero = new Group();
-    const modelo = crearGatito();
-    modelo.gato.position.set(CESTA.x, 0.235, CESTA.z);
-    const companero = crearBizcocho(id, partida, modelo);
-    companero.actualizar(viajero, undefined, 0, 0.05, false);
-    expect(companero.grupo).toBe(modelo.gato);
-    expect(companero.grupo.position.x).toBe(CESTA.x);
+    const escena = new Group();
+    const sitio = seguirABizcocho({ escena, formas: {}, pieza() {} } as unknown as Taller);
+    const guia = sitio.bizcocho!;
+    const companero = crearBizcocho(id, partida, guia.modelo);
+    const actualizar = () => {
+      sitio.actualizar!(0.05, 1, viajero.position, false, () => {}, true, 0, viajero);
+      companero.actualizar(viajero, undefined, 1, 0.05, true);
+    };
+    partida.misiones.bizcocho = { estado: 'activa', paso: 1, progreso: 0 };
+    partida.refugio = ULTIMO;
+    guia.preparar(partida, () => {});
+    partida.misiones.bizcocho.estado = 'completada';
+    actualizar();
+    expect(guia.vuelve).toBe(true);
     partida.bizcocho = true;
     viajero.position.set(5, 5, 40);
-    companero.actualizar(viajero, undefined, 1, 0.05, true);
+    actualizar();
+    expect(companero.grupo).toBe(guia.modelo.gato);
     expect(companero.grupo.position.distanceTo(viajero.position)).toBeLessThan(1.1);
-    desmontarPiezas(companero.grupo);
+    partida.bizcocho = false;
+    actualizar();
+    expect(guia.enMarcha).toBe(false);
+    expect(companero.grupo.position).toMatchObject({ x: CESTA.x, z: CESTA.z });
+    desmontarPiezas(escena);
   });
 
   it('en otros pueblos sigue a Chispa o al viajero y pueden descansar por separado', () => {

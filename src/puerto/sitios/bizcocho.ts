@@ -130,6 +130,9 @@ export function seguirABizcocho(t: Taller): Sitio {
     actualizar(dt, tiempo, jugador, hablando, hablar, reducir, _fase, _viajero, detalle, _noche, reverso) {
       if (guia.deViaje) {
         if (!guia.enCasa) {
+          camino = [];
+          guia.vuelve = guia.cerca = false;
+          confianza = 0;
           guia.enCasa = true;
           pos.x = CESTA.x;
           pos.z = CESTA.z;
