@@ -2289,3 +2289,16 @@ Dácil y Yaiza y el regalo de papel son una historia de ficción.
 La bandeja, las animaciones de reparto, el plegado, el broche animado,
 los reflejos de las alas y las muestras de sonido son originales de
 CanaryQuest, bajo la licencia del proyecto.
+
+
+**Pozo de la Salud**. Se consultaron [Google Maps](https://www.google.com/maps/@27.7564686,-18.1042245,95m/data=!3m1!1e3)
+y [Street View en Casa Rosa](https://www.google.com/maps/@27.7563176,-18.1040977,3a,75y,99.39h,90t/data=!3m1!1e1)
+para situar el balneario, las casas, la bajada al pozo y las puntas de lava.
+El [tramo 15 del Camino Natural de El Hierro](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa15-circular)
+describe el descenso de Sabinosa y el origen del pozo. El [estudio del
+litoral del Gobierno de Canarias](https://www.gobiernodecanarias.org/medioambiente/descargas/Biodiversidad/documentos-interes/olitora_pozodelasalud.pdf#page=93)
+recoge el relato de las coplas (pp. 93–94) y el inventario del horno y el
+lavadero (pp. 108–109). Se recrean junto a la calle, sin indicar su estado
+o ubicación actual. Se acortaron las distancias para el paseo. La maqueta,
+las texturas de piedra, la animación y la postal son obras originales bajo
+la licencia del proyecto. Ninguna imagen de los mapas se incluye en el juego.

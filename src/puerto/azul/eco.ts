@@ -27,7 +27,12 @@ export function ola(c: AudioContext, cueva: boolean) {
   return buffer;
 }
 
-export function rompiente(audio: Taller['audio']) {
+export function rompiente(
+  audio: Taller['audio'],
+  [origenX, origenZ] = [9.473, -5.45],
+  enCueva = (x: number, _z: number) => x < -13,
+) {
+  const fase = 0.87 * origenZ + 0.71 * Math.cos(0.31 * origenX);
   let anterior = -1;
   let activa: AudioBufferSourceNode | undefined;
   const muestras: AudioBuffer[] = [];
@@ -40,7 +45,6 @@ export function rompiente(audio: Taller['audio']) {
   }
   function actualizar(t: number, x: number, z: number) {
     // Sincronizado con la primera cortina de espuma del roque.
-    const fase = 0.87 * -5.45 + 0.71 * Math.cos(0.31 * 9.473);
     const j = Math.floor((t * 1.81 - fase + 1.57) / (Math.PI * 2));
     if (z > 12 || (typeof document !== 'undefined' && document.hidden)) {
       anterior = j;
@@ -52,7 +56,7 @@ export function rompiente(audio: Taller['audio']) {
     const salida = audio?.();
     if (!salida || salida.context.state !== 'running') return;
     const { context, destination } = salida;
-    const cueva = x < -13,
+    const cueva = enCueva(x, z),
       i = Number(cueva);
     callar();
     const voz = context.createBufferSource();

@@ -385,6 +385,10 @@ export const VISITAS = {
     nombre: 'El Sabinar', zona: 'La Frontera · El Hierro',
     descripcion: 'Bordea la sabina doblada por el viento y sigue a un bisbita entre las piedras de La Dehesa.',
   },
+  'pozo-de-la-salud': {
+    nombre: 'Pozo de la Salud', zona: 'La Frontera · El Hierro',
+    descripcion: 'Baja desde la plaza del balneario al brocal de Sabinosa. Busca la Casa Rosa y sigue la calle entre las casas de baño y la lava.',
+  },
   'charco-azul': {
     nombre: 'Charco Azul', zona: 'La Frontera · El Hierro',
     descripcion: 'Baja desde el mirador de las estrellas hasta Los Mimbres. Hay otro charco bajo la roca. ¿Lo ves?',
@@ -4078,6 +4082,63 @@ export const COMEDOR = {
       texto: '¡Te estaba esperando! Acabo de traer queso fresco. A ver si adivinas qué vamos a preparar con estos moldes.',
       reverso: '¡Quesadillas herreñas! Mira el borde. Al salir del horno parecen flores. El olor a anís se lo da la matalahúva. Toca la bandeja y te enseño.' },
   ],
+};
+export const PASEO_POZO = {
+  bienvenida: 'Sigue las losetas rosas hasta los escalones del mar. Con T puedes recorrer la costa de Sabinosa.',
+  cartel: 'POZO DE LA SALUD', hotel: 'Hotel Balneario', rosa: 'CASA ROSA', cal: 'TASO',
+  pueblo: 'Sabinosa', mar: 'Al pozo', volver: 'Charco Azul', costa: 'Los Palos',
+};
+export const POZO = {
+  hotel: {
+    nombre: 'El balneario de Sabinosa', atajo: 'Al balneario',
+    texto: 'Los ventanales blancos del hotel miran a la plaza. Fíjate en las pirámides de cristal de los tejados.',
+    reverso: 'Tras la piscina se levanta la ladera de El Golfo. Por ahí baja el camino de Sabinosa.',
+  },
+  callaos: {
+    nombre: 'La plaza de callaos', atajo: 'Bajar al paseo',
+    texto: 'La calle ha quedado arriba. Mira las piedras redondas del suelo. A esos cantos los llamamos callaos.',
+    reverso: 'Desde el pretil se distinguen los dos tramos de la bajada. El pozo está aún más abajo, al pie de la roca.',
+  },
+  gorames: {
+    nombre: 'La punta de Los Gorames', atajo: 'A Los Gorames',
+    texto: 'Aquí la lava se adentra en el mar. Por debajo de la espuma blanca aparece una franja verde de agua.',
+    reverso: 'Mira al este por encima del muro. ¿Ves dos palos unidos por una rama? Ahí está el brocal.',
+  },
+  brocal: {
+    nombre: 'El brocal del pozo', atajo: 'Al brocal',
+    texto: 'Este es el Pozo de Sabinosa. Lo abrieron en el siglo XVIII buscando agua en la costa. La tapa está cerrada.',
+    reverso: 'La piedra roja rodea la boca del pozo. Para subir un cubo se pasaba la cuerda por la rueda que cuelga del madero.',
+  },
+  abrigo: {
+    nombre: 'Al abrigo de la lava', atajo: 'A la roca',
+    texto: 'Desde aquí se oye mejor el mar. Una ola sube y se cuela entre los bloques negros. Otra se deshace antes de llegar.',
+    reverso: 'Al otro lado de la ensenada hay una casa blanca. La verás de cerca al final de la calle.',
+  },
+  rosa: {
+    nombre: 'Casa Rosa', atajo: 'A Casa Rosa',
+    texto: 'El nombre está escrito en el costado, justo bajo las tejas. Aquí venían a pasar una temporada quienes tomaban los baños.',
+    reverso: 'Un visitante contó que en la fonda leían, cantaban y dejaban coplas escritas en las paredes. ¿Qué verso dejarías tú en un cuaderno?',
+  },
+  horno: {
+    nombre: 'El horno de pan', atajo: 'Al horno',
+    texto: 'En las cercanías del pozo hubo un horno como este. La base era cuadrada y la boca se hizo con una piedra llamada tosca.',
+    reverso: 'La cubierta forma una pequeña cúpula. Desde la calle casi se confunde con los montículos negros de la costa.',
+  },
+  pocetas: {
+    nombre: 'Seis pocetas de lavar', atajo: 'A las pocetas',
+    texto: 'En este recuerdo de los lavaderos hay seis pilas. Busca la piedra inclinada que asoma por el borde de cada una.',
+    reverso: 'Esa laja se llama batidera. Sobre ella se restregaba la ropa. Un muro de piedra seca rodeaba el lavadero.',
+  },
+  arco: {
+    nombre: 'La puerta en la cal', atajo: 'Al arco blanco',
+    texto: 'Las piedras oscuras asoman entre la cal. Alrededor de la puerta, las más pequeñas dibujan un arco.',
+    reverso: 'Sigue la hilera de fachadas. Después de la casa azul verás macetas al pie de una pared color salmón.',
+  },
+  palos: {
+    nombre: 'La vista de Los Palos', atajo: 'A Los Palos',
+    texto: 'En la curva se acaba la hilera de casas. El malpaís se extiende hacia Los Palos y el risco cae de golpe al océano.',
+    reverso: 'Desde la casita blanca se ve el camino de vuelta. Las chimeneas del balneario asoman al fondo.',
+  },
 };
 export const PASEO_PENA = {
   bienvenida: 'T recorre el jardín. Prueba el vuelo en el banco del risco. J te lleva al restaurante.',
