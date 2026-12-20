@@ -149,6 +149,12 @@
   a las columnas estriadas del sur y vuelve por la ventana y la vasija.
   La última parada es la plaza. Se simularon 676 rutas y 99 toques en
   nueve tamaños, con las dos caras de la ventana y ambos retablos.
+  En la segunda vista de la vasija toca la boca o pulsa B. Sube y baja
+  la arena hasta que los pájaros estén a la misma altura. Toca el dorado
+  o pulsa G para oír la referencia. E sopla. Repite los dos ecos tocando
+  las réplicas o con 1, 2 y 3. H da una pista y P pausa. Las tres piezas
+  se pueden tocar desde el inventario. Se guarda cada paso en `afinacion`
+  y las doce últimas notas de tu melodía en `copla`.
   Se acortaron las distancias. El importador siguió sin acceso a las capas
   de cartografía. La orientación se tomó de las coordenadas municipales.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
@@ -753,5 +759,6 @@
 
 ## Prioridades
 
-- Dar sonido a la vasija del coro y revisar el interior del observatorio.
+- Ampliar el oeste de El Hierro con El Sabinar y el santuario de Los Reyes.
+- Revisar el interior del observatorio.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

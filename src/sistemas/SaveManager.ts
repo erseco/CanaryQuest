@@ -1,3 +1,4 @@
+import { TRIO, recuperarAfinacion, recuperarCopla } from './VozBarro';
 import { CARTA_POLAR, recuperarRumbo } from './RumboNorte';
 import { CESTO, recuperarTejido } from './Cesteria';
 import { JARRILLO, recuperarSurco, type Surco } from './Surcos';
@@ -94,6 +95,9 @@ export interface Partida {
   aguada?: Surco;
   /** Observaciones terminadas en el mirador de Charco Azul. */
   norte?: number;
+  /** Pasos completados en el coro y melodía del trío portátil. */
+  afinacion?: number;
+  copla?: number[];
   /** Último cruce sujeto en el cesto de Nisa. */
   cesteria?: number;
   /** Llevar el cesto en la mano es opcional, incluso después de ganarlo. */
@@ -191,6 +195,15 @@ export const SaveManager = {
         const h = !dato.inventario.includes(SOL) && recuperarSol(dato.disco);
         if (h) dato.disco = h;
         else delete dato.disco;
+      }
+      if (dato.afinacion !== undefined || dato.copla !== undefined) {
+        const trio = dato.inventario.includes(TRIO);
+        const nivel = !trio && recuperarAfinacion(dato.afinacion);
+        const copla = trio && recuperarCopla(dato.copla);
+        if (nivel) dato.afinacion = nivel;
+        else delete dato.afinacion;
+        if (copla && copla.length) dato.copla = copla;
+        else delete dato.copla;
       }
       if (dato.norte !== undefined) {
         const paso = !dato.inventario.includes(CARTA_POLAR) && recuperarRumbo(dato.norte);

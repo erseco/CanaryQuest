@@ -941,6 +941,7 @@ export const CUADERNO = {
     'peine-de-colmo': 'Recuerdo del poblado de Guinea. Las púas arrastran las hojas y dejan limpios y rectos los tallos del centeno. Con ellos se forma un haz, el colmero. El tendedor y su ayudante lo sujetaban entre las varas del techo.',
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
+    'trio-de-barro': 'Afinaste tres réplicas con arena en Betancuria. Tócalas aquí para guardar una melodía de hasta doce notas.',
     'carta-del-norte': 'Desde el Carro localizaste la Polar en el mirador de Charco Azul. Gira la carta y verás qué estrellas se esconden bajo el horizonte.',
     'cesto-de-los-mimbres': 'Tejiste el fondo con Nisa en el Charco Azul. Al levantar las varas, sus puntas se convirtieron en los apoyos de la pared.',
     'jarrillo-del-jable': 'Recuerdo del aljibe de Pedro Barba. Vuelca el jarrillo para ver cómo los matos protegen la entrada del agua.',
@@ -982,6 +983,7 @@ export const CUADERNO = {
     'panuelo-de-las-dos-coladas': 'Pañuelo de las dos coladas',
     'cuaderno-de-bajamar': 'Cuaderno de bajamar',
     'chapa-de-los-canes': 'Chapa de los canes',
+    'trio-de-barro': 'Trío de barro',
     'carta-del-norte': 'Carta del norte',
     'cesto-de-los-mimbres': 'Cesto de Los Mimbres',
     'jarrillo-del-jable': 'Jarrillo del jable',
@@ -2093,6 +2095,47 @@ export const CAJA = {
   ayuda: '← → Elegir parada · E Dar cuerda o parar · Esc Volver',
 };
 
+export const CORO = {
+  titulo: 'La voz del barro', empezar: 'Afinar réplicas', seguir: 'Seguir afinando',
+  tocar: 'Tocar el trío', cuaderno: 'Tocar las vasijas de Betancuria y grabar una melodía',
+  premio: 'Las tres vasijas ya están en tu inventario. Puedes tocar tu melodía aquí o en cualquier pueblo.',
+  fases: ['La primera vasija', 'Aligera la segunda', 'El cuello estrecho', 'El primer eco', 'El segundo eco', 'Trío de barro'],
+  arriba: 'Añadir arena para subir la nota', abajo: 'Quitar arena para bajar la nota',
+  ajustar: 'Ajustar', guia: 'Pistas', quitar: 'Sin pistas', borrar: 'Deshacer',
+  repetir: 'Reiniciar esta parte', otra: 'Volver a afinar las tres vasijas',
+  pausa: 'El trío está en pausa. Pulsa Continuar cuando quieras seguir.',
+  pistas: [
+    'Desliza hacia arriba para añadir arena. Sube el pájaro azul a la altura del dorado. Toca el dorado para oír la nota.',
+    'Esta réplica tiene arena de sobra. Desliza hacia abajo para quitar un poco y baja el pájaro azul.',
+    'Ahora iguala las dos notas en la vasija estrecha. Puedes afinar el último tramo con − y +.',
+  ],
+  bajo: 'El azul queda por debajo. Añade arena con + para que la nota sea más aguda.',
+  alto: 'El azul queda por encima. Quita arena con − para que la nota sea más grave.',
+  bien: '¡Los dos pájaros están a la misma altura! Sopla para probar la nota.',
+  oir: 'Fíjate en el orden de las vasijas que se iluminan. Después te toca a ti.',
+  eco: 'Repite la frase tocando las vasijas. Puedes oírla de nuevo cuando quieras.',
+  no: 'Esa nota no coincide. Prueba otra vez desde la última que acertaste.',
+  triunfo: '¡El trío es tuyo! Toca las vasijas para inventar una melodía. Se guardan tus últimas doce notas.',
+  libre: (copla: number[], suena: number) => {
+    const notas = copla.map((n, i) => i === suena ? `[${n + 1}]` : n + 1).join(' · ');
+    return suena >= 0 ? `Suena la vasija ${copla[suena] + 1}. ${notas}` : `Tu melodía · ${notas}`;
+  },
+  vacia: 'Toca una vasija para empezar. Escuchar reproduce tu composición.',
+  detener: 'Detener', escuchar: 'Escuchar', soplar: 'Soplar', saltar: 'Mi turno',
+  teclas: '↑ ↓ Arena · G Nota · E Soplar · H Ajustar · P Pausa · R Repetir',
+  teclado: '1 2 3 Tocar · E Escuchar · H Pistas · P Pausa · R Repetir',
+  grabar: '1 2 3 Tocar · E Escuchar · H Deshacer · P Pausa · R Afinar',
+  campo: 'Vasija en corte. Desliza hacia arriba o abajo. Toca el pájaro dorado o pulsa G para oír el modelo.',
+  trio: 'Tres vasijas que suenan con las teclas 1, 2 y 3',
+  notas: ['La', 'Do ♯', 'Mi'],
+  nota: (i: number) => `Toca la vasija ${i + 1}`,
+  guiaNota: (i: number) => `Ahora te toca la vasija ${i + 1}. Tócala o pulsa E para seguir la pista.`,
+  afinacion: (i: number, tono: number, meta: number) => `${i + 1}/5 · ${tono} Hz → ${meta} Hz`,
+  frase: (i: number, n: number, m: number) => `${i + 1}/5 · ${n} de ${m}`,
+  memoria: (n: number) => `${n} de 12 notas`,
+  llamada: (i: number) => `Suena la vasija ${i + 1}`,
+};
+
 export const VEGA = {
   viaje: 'Siguiente parada',
   gavia: {
@@ -2138,7 +2181,7 @@ export const VEGA = {
   vasija: {
     nombre: 'La vasija del coro', atajo: 'Ver la vasija',
     texto: 'Esa boca de barro, tan alta, está en la pared del coro. En Betancuria se usaba para afinar las voces.',
-    reverso: 'Para cambiar el tono se ajustaba la cantidad de arena que llevaba dentro. Imagina la primera nota de los cantores bajo el techo de madera.',
+    reverso: 'Se afinaba con arena. Toca la boca de barro para probar con tres réplicas. Cuanto menos aire queda dentro, más aguda suena la nota.',
   },
   plaza: {nombre: 'Plaza de Santa María', atajo: 'Volver a la plaza'},
 };

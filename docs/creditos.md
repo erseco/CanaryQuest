@@ -1483,6 +1483,14 @@ Alturas, proporciones, posición de los huecos y restos de cimientos se
 han adaptado al paseo. La geometría y los relieves se modelaron para el
 juego y se distribuyen bajo la licencia del proyecto.
 
+Las tres réplicas de la mesa de afinación se inspiran en la vasija del
+coro documentada en el catálogo. Las medidas, las notas, el taller,
+los pájaros y las dos melodías son invenciones del juego. La afinación
+aproxima la [resonancia de Helmholtz](https://www.phys.unsw.edu.au/jw/Helmholtz.html)
+según el [modelo de una botella](https://www.jyu.fi/sites/default/files/2023-06/How_to_model_a_bottle_Student.pdf#page=2).
+Se ignora el aire entre los granos. Modelos y sonidos originales,
+distribuidos bajo la licencia del proyecto.
+
 El herrerillo, su animación y su llamada sintetizada son originales
 (GPL-3.0). La llamada es una frase musical inventada. Para la presencia
 del ave en los valles se consultó la [guía del macizo de Betancuria, p. 57](https://www.cabildofuer.es/documentos/Patrimonio_cultural/libros/guia_campo_macizo_betancuria.pdf#page=57).

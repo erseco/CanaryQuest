@@ -1,7 +1,8 @@
 import { cuantasLuces } from '../sistemas/AgujaTeide';
 import { CESTO } from '../sistemas/Cesteria';
+import { TRIO } from '../sistemas/VozBarro';
 import { CARTA_POLAR } from '../sistemas/RumboNorte';
-import { CESTERIA, NORTE } from '../data/dialogos';
+import { CESTERIA, NORTE, CORO } from '../data/dialogos';
 import { JARRILLO } from '../sistemas/Surcos';
 import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
@@ -29,7 +30,7 @@ export function nombreObjeto(id: string) {
 }
 
 type VerRecuerdo = (cuaderno: HTMLDialogElement, boton: HTMLButtonElement) => void;
-export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void, verAves?: VerRecuerdo, verTranvia?: VerRecuerdo, verDomingo?: VerRecuerdo, verNorte?: VerRecuerdo) {
+export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla?: VerRecuerdo, verVapor?: VerRecuerdo, rumboTeide?: () => void, verAves?: VerRecuerdo, verTranvia?: VerRecuerdo, verDomingo?: VerRecuerdo, verNorte?: VerRecuerdo, verTrio?: VerRecuerdo) {
   const dialogo = document.createElement('dialog');
   dialogo.className = 'tramo cuaderno';
   dialogo.setAttribute('aria-labelledby', 'titulo-cuaderno');
@@ -148,6 +149,7 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
             [TIRA, verAves, RAFAGAS.lamina, RAFAGAS.cuaderno],
             [PASAJE_TRIANA, verTranvia, TRANVIA.pasaje, TRANVIA.abrir],
             [CAJA_SARO, verDomingo, DOMINGO.feria, DOMINGO.juguete],
+            [TRIO, verTrio, CORO.tocar, CORO.cuaderno],
             [CARTA_POLAR, verNorte, NORTE.abrirCarta, NORTE.verCarta],
           ] as const) {
             const fila = objetos?.children[partida.inventario.indexOf(id)];

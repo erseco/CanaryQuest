@@ -1,0 +1,166 @@
+dialog.diorama.vasijas {
+  background: linear-gradient(#341f27d9, transparent 23%, transparent 68%, #291423ed);
+}
+.vasijas .campo {
+  position: relative;
+  cursor: pointer;
+}
+.vasijas.afinando .campo {
+  cursor: ns-resize;
+}
+.vasijas.pausado .campo,
+.vasijas.eco .campo {
+  cursor: default;
+}
+.vasijas header small {
+  color: #ffe7b0;
+  font-variant-numeric: tabular-nums;
+}
+.vasijas p {
+  background: #123739fa;
+  border-color: #ffc780;
+}
+.vasijas .mandos {
+  flex-wrap: nowrap;
+}
+.vasijas .mandos button {
+  min-width: 44px;
+}
+.vasijas .mandos .arena {
+  font:
+    700 20px/1 system-ui,
+    sans-serif;
+  touch-action: none;
+  padding: 0 12px;
+}
+.vasijas .mandos .principal {
+  min-width: 6.42rem;
+}
+.vasijas .mandos .principal[aria-disabled='true'] {
+  opacity: 0.76;
+}
+.vasijas .notas {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  max-width: 100%;
+  touch-action: manipulation;
+}
+.vasijas .notas button {
+  min-width: 44px;
+  max-width: 100%;
+  font-size: clamp(12px, 2.1vw, 17px);
+  text-align: center;
+  line-height: 1;
+  background: #753324;
+  padding-inline: clamp(1px, 1vw, 15px);
+}
+.vasijas .notas button:nth-child(2) {
+  background: #115756;
+}
+.vasijas .notas button:nth-child(3) {
+  background: #502c68;
+}
+.vasijas .notas button.pista {
+  border: 3px solid #87ffe3;
+  box-shadow: 0 0 0 3px #145a52;
+}
+.vasijas .notas button.suena {
+  color: #302317;
+  background: #ffdd6b;
+  outline: 3px solid #ffe4a3;
+  outline-offset: 1px;
+}
+.vasijas .notas button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.vasijas .notas button[aria-disabled='true'] {
+  cursor: default;
+}
+@media (max-width: 480px) {
+  .vasijas header {
+    gap: 4px;
+  }
+  .vasijas h2 {
+    font-size: 16px;
+  }
+  .vasijas header small {
+    font-size: 11px;
+  }
+  .vasijas .mandos {
+    gap: 4px;
+  }
+  .vasijas .mandos button:not(.volver) {
+    padding-inline: 6px;
+  }
+  .vasijas .mandos .principal {
+    min-width: 4.6rem;
+  }
+}
+@media (max-width: 345px) {
+  .vasijas .mandos button:not(.volver) {
+    padding-inline: 3px;
+  }
+  .vasijas .mandos {
+    gap: 3px;
+  }
+  .vasijas .mandos .principal {
+    min-width: 3.85rem;
+  }
+}
+@media (max-height: 580px) and (min-aspect-ratio: 7/5) {
+  dialog.diorama.vasijas[open] {
+    grid-template-columns: minmax(0, 1fr) clamp(193px, 28vw, 250px);
+    background: linear-gradient(to right, transparent 46%, #311f2454 62%, #2f2028f4);
+  }
+  .vasijas .mandos {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 44px);
+    gap: 4px;
+  }
+  .vasijas:not(.afinando) .mandos {
+    grid-template-columns: 1fr 44px;
+  }
+  .vasijas .mandos .principal {
+    grid-column: 1 / -1;
+  }
+  .vasijas .mandos button:not(.volver) {
+    padding-inline: 3px;
+  }
+  .vasijas header h2 {
+    font-size: 16px;
+  }
+  .vasijas p {
+    line-height: 1.16;
+    min-height: 5.25em;
+  }
+  .vasijas .notas button {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+}
+@media (max-height: 344px) and (min-aspect-ratio: 7/5) {
+  .vasijas header {
+    gap: 2px;
+  }
+  .vasijas p {
+    font-size: 12px;
+    margin-block: 3px;
+    min-height: 4.38em;
+  }
+  .vasijas .mandos button {
+    min-height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .vasijas .notas button.suena {
+    outline: 3px double Highlight;
+  }
+  .vasijas .notas button.pista {
+    border: 3px dashed Highlight;
+  }
+}
