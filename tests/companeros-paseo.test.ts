@@ -75,6 +75,25 @@ describe('De paseo con Chispa y Bizcocho', () => {
       }
     }
   });
+  it('da sitio al gato aunque el perro ocupe la punta de la pasarela', () => {
+    for (const fps of [18, 30, 60, 144]) {
+      const s = juntos('la-caleta', fps);
+      try {
+        let minima = 1;
+        for (const z of [25.86, 26.15, 26.426, 26.91, 27.1]) {
+          for (const x of [-6.47, -6.37, -6.047, -5.9, -5.65]) {
+            if (!transitable(x, z, 'la-caleta')) continue;
+            const p = { x, z };
+            s.andar(p, undefined, 1, false);
+            for (let i = 0; i < fps; i++) minima = Math.min(minima, s.andar(p));
+          }
+        }
+        expect(minima).toBeGreaterThan(0.61);
+      } finally {
+        s.cerrar();
+      }
+    }
+  });
   it('se cruza con los dos en el paso estrecho de las piscinas sin pararlos ni lanzarlos al agua', () => {
     const p = PUEBLOS.frontera.rincones;
     const merendero = p.find(r => r.nombre === GOLFO.merendero)!;

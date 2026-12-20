@@ -3259,7 +3259,7 @@ export async function abrirPuerto(
       actualizarSendero();
     }
     if (enBocadillo) medirBocadillo();
-    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || detalle?.tema === 'tacoron' || detalle?.tema === 'pozo' || detalle?.tema === 'pena' || detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
+    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || ajustarDetalle() || !verCoro.hidden || !verNorte.hidden;
     if (tramo) {
       pistaTramo.textContent = tramo.objetivo();
       botonTramo.hidden = pistaTramo.hidden = !!casaActual;
@@ -4276,6 +4276,11 @@ export async function abrirPuerto(
   }, opts);
   let ancho = 0,
     alto = 0;
+  function ajustarDetalle() {
+    const tema = detalle?.tema;
+    return tema === 'cantil' || tema === 'pasarela-caleta' || tema === 'tacoron' || tema === 'pozo'
+      || tema === 'pena' || tema === 'reyes' || tema === 'sabinar';
+  }
   let medirToque = false;
   function medirBocadillo() {
     semianchoBocadillo = bocadillo.offsetWidth / 2;
@@ -4302,7 +4307,7 @@ export async function abrirPuerto(
     renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
-    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || detalle?.tema === 'tacoron' || detalle?.tema === 'pozo' || detalle?.tema === 'pena' || detalle?.tema === 'reyes' || detalle?.tema === 'sabinar' || !verCoro.hidden || !verNorte.hidden;
+    medirToque = ((pozo || pena || reyes || roque) && !!casaActual) || ajustarDetalle() || !verCoro.hidden || !verNorte.hidden;
     encuadrar();
     if (!bocadillo.hidden) medirBocadillo();
   }
@@ -4628,7 +4633,7 @@ export async function abrirPuerto(
       // una vez al regresar al paseo o tras un cambio de orientación.
       if (medirToque && !trabajo?.open) {
         const arriba = cabecera.offsetTop + cabecera.offsetHeight;
-        if (detalle.tema === 'tacoron' || detalle.tema === 'pozo' || detalle.tema === 'pena' || detalle.tema === 'reyes' || detalle.tema === 'sabinar') {
+        if (ajustarDetalle()) {
           const margen = Math.min(.38 * alto, .384 * ancho);
           encajarEnPantalla(camara, ancho, alto, arriba, pie.offsetTop, alto / 2 - margen, alto / 2 + margen);
         } else dejarHuecoAlPie(camara, !verCoro.hidden, ancho, alto, arriba, pie.offsetTop);

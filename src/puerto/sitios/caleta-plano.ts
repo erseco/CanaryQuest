@@ -1,3 +1,4 @@
+import { PONIENTE } from '../caleta/poniente-plano';
 import type { Suelo } from '../../data/pueblos';
 import { franjas, huecosDeVasos, type Punto } from './vasos-plano';
 export type { Punto } from './vasos-plano';
@@ -46,7 +47,7 @@ export const PALMAS: [number, number, number][] = [3.98, 3.41, 0, 3.92].flatMap(
 export const PARTERRES: Rect[] = [
   [-7.2, 2.6, -4.6, 6.8],
   [-8.2, 11.4, -4.4, 15],
-  [-8.2, 16.2, -6.6, 20.2],
+  [-7.55, 16.2, -6.6, 20.2],
   [-2.6, 1, -0.6, 7.5], // jardín dentro de la rampa en curva
 ];
 /** Coches del aparcamiento, de morro al norte: x y z. */
@@ -133,6 +134,7 @@ const rampa = (r: Rect, y: number, y2: number, eje: 'x' | 'z' = 'z'): Suelo => (
 
 /** Zonas pisables. Las primeras mandan donde se solapan: escalones, mirador y escaleras. */
 export const SUELOS: Suelo[] = [
+  ...PONIENTE,
   rampa([-4.4, 10.676, 9.8, 11.124], ALTA, BAJA), // gradas entre el vaso alto y los de abajo
   rampa([-12.56, 12.47, -8.2, 13.25], ALTA, BAJA), // y entre el solárium y el paseo del oeste
   llano(10.5, 2.6, 12.7, 5.3, MIRADOR), // azotea del mirador
@@ -151,10 +153,13 @@ export const SUELOS: Suelo[] = [
   llano(13.6, 8.56, 15.297, 10.32, ALTA),
   // Plataforma baja, cerrada por el muro de la rompiente, y el paseo que baja por el oeste.
   llano(-4.4, 11.1, 9, 14.6, BAJA),
-  llano(-12, 13, -8.2, 14.6, BAJA),
-  llano(-10.5, 14.6, 6, 18, BAJA),
-  llano(-9.4, 18, 1.5, 21, BAJA),
-  llano(-8.47, 21, -2.5, 22.518, BAJA),
+  llano(-11.767, 13, -8.2, 13.41, BAJA),
+  // El pretil impide atajar en diagonal desde arriba hasta el salvavidas.
+  llano(-7.811, 14.6, 6, 16.152, BAJA),
+  llano(-7.12, 16.152, 6, 18, BAJA),
+  llano(-7.12, 18, 1.5, 20.21, BAJA),
+  llano(-6.692, 20.21, 1.5, 21, BAJA),
+  llano(-6.674, 21, -2.5, 22.518, BAJA),
   // Descansillo entre los coches y el primer peldaño. Une la calle
   // y el solárium sin obligar a dar la vuelta por la playa.
   rampa([-18.62, 5.42, -16.38, 7.47], 2.035, 1.9),
@@ -173,10 +178,12 @@ export const SUELOS: Suelo[] = [
 export const VALLAS: Rect[] = [
   ...VASOS.flatMap((v) => franjas(v)),
   ...PARTERRES.map(([a, b, c, d]): Rect => [a - 0.092, b - 0.092, c + 0.082, d + 0.089]),
+  [-8.615, 13.078, -8.134, 13.59], [-12.324, 13.063, -11.736, 13.605],
+  [-7.532, 21.509, -6.859, 21.966], [-8.624, 22.368, -7.739, 22.83],
   // Peldaños metálicos, postes de las duchas y el lado interior del pretil.
   [0.809, 3.298, 1.174, 4.113], [8.12, 7.319, 8.917, 8.263],
   [-3.982, 17.322, -3.482, 18.166], [4.821, 11.962, 5.381, 12.827],
-  [10.086, 7.285, 10.33, 7.52], [-11.312, 13.484, -11.079, 13.721],
+  [10.086, 7.285, 10.33, 7.52], [-11.466, 13.355, -10.931, 13.852],
   [-3.832, 22.33, -2.272, 22.67], [-2.856, 22.16, -2.317, 22.36],
   [8.822, 14.378, 9.168, 14.782], [5.554, 17.627, 6.126, 18.13], [1.124, 20.794, 1.643, 21.225],
   [-12.66, 3.31, -11.811, 3.95], // muro de contención de la calle El Horno
@@ -191,9 +198,14 @@ export const VALLAS: Rect[] = [
 export function vaciarVasos(x: number, z: number, y: number) {
   // Bajo la laja de las limícolas, al otro lado de la baranda.
   if (Math.abs(x - LAJA.x) < 3.64 && z >= 12.21 && z < 16.81) return Math.min(y, LAJA.y - 0.522);
+  // La paleoplaya tiene relieve propio entre la plataforma y el risco.
+  if (x >= -22.29 && x < -11.421 && z >= 18.052 && z <= 24.79) return Math.min(y, -1.392);
+  // Bajo el paseo de poniente no debe asomar la retícula que sigue
+  // la cota del pretil al cruzar el descansillo y las dos escaleras.
+  if(x >= -13.1 && x < -5.316 && z >= 11.112 && z < 22.234) return Math.min(y, -.486);
   // Vaciado para los peldaños y los anclajes que se sumergen en el mar.
-  if (Math.abs(x + 6.9) < 2.41 && z >= 21.84 && z <= 27.1)
-    return Math.min(y, -0.44 - 0.47 * (z - 23.23));
+  if (x > -10.864 && x < -0.183 && z >= 21.84 && z <= 31.14)
+    return Math.min(y, -1.279 - 0.291 * (z - 21.84));
   // En el codo la plataforma de la carretera domina la senda.
   // El talud queda justo bajo su borde, también entre dos vértices.
   if (x >= 29 && x <= 42.88 && z > 3.72 && z < 12.6) {

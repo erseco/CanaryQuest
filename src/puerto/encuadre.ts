@@ -375,6 +375,25 @@ export function mirarDetalle(
   camara: T.PerspectiveCamera, punto: NonNullable<Rincon['detalle']>, angulo: number, distancia: number,
 ) {
   const { x, y, z } = punto;
+  if (punto.tema === 'cantil' || punto.tema === 'pasarela-caleta') {
+    const roca = punto.tema === 'cantil';
+    const u = (1 - Math.cos(angulo)) / 2, arco = Math.sin(angulo);
+    const v = (a: number, b: number) => T.MathUtils.lerp(a, b, u);
+    const zoom = Math.min(roca ? v(.788, 1.032) : v(.705, .685), camara.aspect * (roca ? .84 : .674))
+      * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .79, 1.158);
+    if (camara.zoom !== zoom) {
+      camara.zoom = zoom;
+      camara.updateProjectionMatrix();
+    }
+    if (roca) {
+      camara.position.set(v(-8.613, -13.447) + .61 * arco, v(3.022, .539) + .427 * Math.abs(arco), v(23.873, 22.56) + 1.32 * arco);
+      camara.lookAt(v(x, -14.719), v(.316, y), z);
+    } else {
+      camara.position.set(v(.279, -2.803) + 1.36 * arco, v(2.139, 4.504) + .96 * Math.abs(arco), v(30.203, 29.324) - .76 * arco);
+      camara.lookAt(v(x, -8.59), v(y, .697), v(z, 19.236));
+    }
+    return;
+  }
   if (punto.tema === 'tacoron') return mirarTacoron(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'pozo') return mirarPozo(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'pena') return mirarPena(camara, punto, angulo, DISTANCIA_INICIAL / distancia);

@@ -6,6 +6,9 @@ import { terreno } from './terreno';
 import { paredDelSolarium } from './solarium';
 import { aparcar } from './coches';
 import { calleDelHorno, solarPedregoso } from './el-horno';
+import { resaca } from '../caleta/lengua';
+import { cantil } from '../caleta/risco';
+import { paseoAlto } from '../caleta/paseo';
 import { lajasDeCosta } from './lajas';
 import { piscinas } from './piscinas';
 import { losaPlana } from './vasos';
@@ -153,15 +156,15 @@ export function trazarCaleta(t: Taller): Sitio {
   const fondo = -1.7;
   const solarium: Punto[] = [
     [-12.6, 3.2], [-10.5, 1.6], [-8, 0.4], [-5.5, -0.3], [-1.2, -0.7], [-1.2, 10.75], [-4.4, 10.75], [-7, 12.6],
-    [-12.6, 12.6],
+    [-12.695, 12.6],
   ];
   const vasoAlto: Punto[] = [
     [-1.2, -0.7], [1, -0.8], [4.6, -1], [6.8, 0], [8.3, 1.6], [9.54, 2.972], [9.54, 6.182], [13.6, 6.2], [15.4, 6.6],
     [15.4, 10.3], [11.6, 10.75], [-1.2, 10.75],
   ];
   const paseoOeste: Punto[] = [
-    [-12.6, 12.6], [-8.2, 12.6], [-8.2, 15], [-7.2, 20.4], [-5.8, 23.2], [-8, 23.4], [-9.4, 21.4], [-10.6, 17.5],
-    [-12, 14],
+    [-12.67, 12.6], [-8.2, 12.6], [-8.2, 15], [-7.2, 20.4], [-5.8, 23.2], [-8, 23.4], [-9.4, 21.4], [-10.6, 17.5],
+    [-12.233, 14], [-12.67, 13.523],
   ];
   const plataformaBaja: Punto[] = [
     [-7, 12.6], [-4.4, 10.75], [9.8, 10.75], [10.3, 12.4], [8.8, 15.2], [5.2, 18.8], [1.2, 21.2], [-3, 22.6],
@@ -193,22 +196,9 @@ export function trazarCaleta(t: Taller): Sitio {
   const desbordar = pleamar(t.escena, plataformaBaja[5], plataformaBaja[6], BAJA);
   const reloj = { value: 0 };
   const aguaPiscinas = piscinas(t, reloj);
-  // Escalera al mar al pie del paseo del oeste, con pasamanos hasta el agua.
-  const acero = '#d7e5e8', cotaEscalon = (k: number) => BAJA - 0.16 * (k + 1);
-  pieza(caja, '#b9afa2', -6.9, BAJA - 0.413, 23.278, 1.821, 0.834, 0.256);
-  for (let k = 0; k < 7; k++) {
-    const y = cotaEscalon(k), z = 23.574 + 0.34 * k;
-    pieza(caja, k < 4 ? '#aea59a' : '#69716b', -6.9, y - 0.438, z, 1.805, 0.876, 0.352);
-    pieza(caja, k < 4 ? '#d9d3bb' : '#8c9887', -6.9, y - 0.011, z + 0.135, 1.785, 0.035, 0.046);
-    if (k % 3 === 0) for (const x of [-7.65, -6.15]) {
-      pieza(poste, acero, x, y + 0.463, z, 0.064, 0.94, 0.064);
-      pieza(poste, '#6d7f87', x, y + 0.024, z, 0.152, 0.052, 0.152);
-      pieza(esfera, acero, x, y + 0.935, z, 0.043, 0.043, 0.043);
-    }
-  }
-  for (const x of [-7.65, -6.15])
-    pieza(poste, acero, x, cotaEscalon(3) + 0.935, 24.594, 0.072, Math.hypot(2.04, 0.96), 0.072,
-      Math.PI / 2 + Math.atan2(0.16, 0.34));
+  const poniente = paseoAlto(t, lajas);
+  const paleoplaya = cantil(t);
+  const espumaSur = resaca(t.escena);
   // Toallas de los bañistas sobre la plataforma.
   for (const [x, z, color, giro] of [
     [0.2, 9.6, '#d8453b', 0.3],
@@ -279,7 +269,7 @@ export function trazarCaleta(t: Taller): Sitio {
     // Contorno redondeado y algo irregular, de piedra de lava con picón dentro.
     const cx = (x0 + x1) / 2,
       cz = (z0 + z1) / 2,
-      rx = (x1 - x0) / 2,
+      rx = i === 2 ? .372 : (x1 - x0) / 2,
       rz = (z1 - z0) / 2;
     const contorno: Punto[] = Array.from({ length: 14 }, (_, k) => {
       const a = (k / 14) * Math.PI * 2,
@@ -291,7 +281,9 @@ export function trazarCaleta(t: Taller): Sitio {
     superficie(geo, lava, 0, 0, 0, 1, 1, 1, 2);
     geo.dispose();
     pieza(esfera, '#2e2a28', cx, y + 0.3, cz, rx * 0.95, 0.06, rz * 0.95);
-    for (let k = 0; k < rx * rz * 3; k++) {
+    // Conservar la secuencia del paisaje al estrechar esta jardinera.
+    const brotes = i === 2 ? 5 : rx * rz * 3;
+    for (let k = 0; k < brotes; k++) {
       const px = cx + (azar() - 0.5) * rx * 1.4,
         pz = cz + (azar() - 0.5) * rz * 1.4;
       const tipo = k % 5;
@@ -597,6 +589,11 @@ export function trazarCaleta(t: Taller): Sitio {
     const reserva = x > 10 && x < 34;
     const libre = reserva && z < 12.93 ? Math.max(z, 12.123 + r) : z;
     const laja = Math.abs(x - LAJA.x) < 1.86 + r && Math.abs(libre - LAJA.z) < 0.931 + r;
+    // Estos callaos se dibujan por capas con el corte de poniente.
+    if (x > -22.61 && x < -9.93 && libre > 16.832) {
+      azar(); azar(); azar();
+      continue;
+    }
     roca(x, laja ? -1.16 : Math.max(-1.1, altura(x, libre)) + 0.05, libre, r);
   }
   // Punta de lava que entra en el mar al este del paseo, y el roque del oeste.
@@ -668,15 +665,18 @@ export function trazarCaleta(t: Taller): Sitio {
       [2, 38, 27],
     ],
     enSeco: [],
-    recortables: [salvia],
+    recortables: [salvia, poniente.pared],
     hitos: [
       { nombre: CALETA.mirador.nombre, superficies: [caseta] },
       { nombre: CALETA.agua.nombre, superficies: [aguaPiscinas] },
+      { nombre: CALETA.poniente.nombre, superficies: [paleoplaya.frente] },
+      { nombre: CALETA.pasarela.nombre, superficies: [poniente.pasarela, paleoplaya.pozas] },
       bajamar.hito,
     ],
     actualizar(dt, _tiempo, pos, _dialogo, _hablar, reducir) {
       if (!reducir) reloj.value += dt;
       bajamar.actualizar(reloj.value, reducir, pos.x, pos.z);
+      espumaSur(reloj.value, reducir, Math.hypot(pos.x + 5.779, pos.z - 27.996));
       desbordar(reloj.value, reducir, Math.hypot(pos.x - 7, pos.z - 17));
     },
   };

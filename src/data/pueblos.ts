@@ -175,7 +175,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'tacoron' | 'pozo' | 'pena' | 'reyes' | 'sabinar' | 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'cantil' | 'pasarela-caleta' | 'tacoron' | 'pozo' | 'pena' | 'reyes' | 'sabinar' | 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -598,7 +598,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...CALETA.mirador, x: 11.6, z: 4, vista: 2.164 },
       { ...CALETA.horno, x: -7.985, z: -0.98, vista: -2.4675 },
       { ...CALETA.solarium, x: -11.7, z: 9.4, vista: -0.555 },
-      { ...CALETA.mar, x: -6.6, z: 22.2, vista: -0.911 },
+      { ...CALETA.mar, x: -6.6, z: 22.2, vista: 0.924 },
+      { ...CALETA.poniente, x: -9.243, z: 18.707, vista: 0.528,
+        detalle: { tema: 'cantil', x: -14.935, y: 0.063, z: 20.598, segunda: Math.PI } },
+      { ...CALETA.pasarela, x: -6.047, z: 26.426, vista: -1.02,
+        detalle: { tema: 'pasarela-caleta', x: -5.558, y: -0.317, z: 27.994, segunda: Math.PI } },
       { ...CALETA.aves, x: LAJA.x, z: 9.847, vista: Math.PI - 0.281, detalle: { ...LAJA, tema: 'aves', segunda: Math.PI + 0.374 }, cartel: true },
       { ...CALETA.curva, x: 30.32, z: 11.11, vista: 1.305 },
       { ...CALETA.grabados, x: 38, z: 5.2 },

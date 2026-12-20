@@ -2361,3 +2361,17 @@ estudiada en otros peces](https://pmc.ncbi.nlm.nih.gov/articles/PMC11603345/).
 La disposición de los bajones y los encuentros bajo el guincho se inventaron
 para el juego. La ensenada, la luz animada, los peces, el carrillón y sus
 sonidos son originales de CanaryQuest, bajo la licencia del proyecto.
+
+**La Caleta, paseo de poniente**. Además del trazado PNOA se consultaron
+la [vista aérea de las piscinas](https://www.google.com/maps/@27.80061,-17.8874952,95m/data=!3m1!1e3)
+y la [panorámica de Adrian Candela de 2018 en Street View](https://www.google.com/maps/@27.8003667,-17.887815,3a,75y,156.78h,67.09t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgID45NCUEQ!2e10!3e11).
+La escalinata, los pretiles y la pasarela se adaptaron al tamaño del viajero.
+El corte de la playa es una recreación ampliada de los materiales y restos
+que describe el [IGME, ficha IC7018](https://info.igme.es/ielig/LIGInfo.aspx?codigo=IC7018).
+No indica dónde se encuentran los fósiles. Para las formas de los modelos
+se consultaron [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Lapa_negra),
+[el manual de especies del Cabildo de Gran Canaria](https://descargas.grancanaria.com/sectorprimario/pesca/gcmegusta2021/manuales/aplica-peces.pdf#page=47)
+y [la descripción del género Cidaris de Educarm](https://servicios.educarm.es/paleontologia/cidaris.htm).
+La roca, las conchas, el relieve, el paseo y el movimiento del agua son
+originales de CanaryQuest, bajo la licencia del proyecto. No se incluyen
+imágenes de los servicios consultados.

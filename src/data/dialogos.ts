@@ -1313,7 +1313,17 @@ export const CALETA = {
   },
   mar: {
     nombre: 'Escalera al mar',
-    texto: 'El pasamanos se pierde en el Atlántico. ¿Ves cómo la espuma rodea el último escalón?',
+    texto: 'Mira el aro naranja de la pared. Justo encima pasa el paseo alto. Si sigues la baranda blanca en dirección al mar, saldrás a la punta.',
+  },
+  poniente: {
+    nombre: 'La playa escondida',
+    texto: '¿Ves la franja clara entre las piedras? Aquí hubo una playa mucho antes de que se construyeran las piscinas.',
+    reverso: 'Bajo los bultos de lava hay arena, callaos y restos de lapas, burgados y erizos. La piedra cuenta qué había antes de la erupción.',
+  },
+  pasarela: {
+    nombre: 'La punta de la pasarela',
+    texto: 'Aquí la baranda blanca se dobla sobre el mar. Por debajo de los peldaños se cuela la espuma.',
+    reverso: 'Mira hacia tierra. La escalinata que pasa junto al salvavidas sube al paseo de poniente. Desde arriba se ve la playa escondida.',
   },
   horno: {
     nombre: 'Calle El Horno',

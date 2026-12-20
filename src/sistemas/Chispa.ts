@@ -89,12 +89,12 @@ export function paseoConChispa(rodear?: (desde: Paso, hasta: Paso) => Paso[]) {
     pos.z = ultimoZ = v.z;
     // Un último peldaño puede estar a más de un paso de altura
     // del rellano. Comprobar la continuidad escalón por escalón.
-    const cabe = (x: number, z: number) => {
-      if (viajero && Math.hypot(v.x + x - viajero.x, v.z + z - viajero.z) < BOTAS) return false;
-      let previo = v;
+    const cabe = (x: number, z: number, desde = v) => {
+      if (viajero && Math.hypot(desde.x + x - viajero.x, desde.z + z - viajero.z) < BOTAS) return false;
+      let previo = desde;
       for (let i = 1; i <= 5; i++) {
-        const a = v.x + (x * i) / 5,
-          b = v.z + (z * i) / 5;
+        const a = desde.x + (x * i) / 5,
+          b = desde.z + (z * i) / 5;
         if (!libre(a, b, previo)) return false;
         previo = { x: a, z: b };
       }
@@ -126,6 +126,18 @@ export function paseoConChispa(rodear?: (desde: Paso, hasta: Paso) => Paso[]) {
         if (!cabe(x, z)) continue;
         pos.x += x;
         pos.z += z;
+        break;
+      }
+    }
+    // Al fondo de una pasarela, el perro puede ocupar el último hueco.
+    // En ese caso el gato llega por el lado libre del viajero.
+    if (viajero && pos.x === v.x && pos.z === v.z) {
+      for (const a of GIROS) {
+        const x = Math.cos(a) * RESGUARDO,
+          z = Math.sin(a) * RESGUARDO;
+        if (Math.hypot(viajero.x + x - v.x, viajero.z + z - v.z) < RESGUARDO || !cabe(x, z, viajero)) continue;
+        pos.x = viajero.x + x;
+        pos.z = viajero.z + z;
         break;
       }
     }

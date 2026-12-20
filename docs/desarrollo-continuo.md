@@ -163,8 +163,11 @@
   aparcamiento. La curva de la baranda y las rampas conducen a la plaza.
   El paseo recorre el solárium entre palmeras, verodes, pretil y olas.
   Se puede tocar la caseta para mirar hacia los tres vasos y observar
-  los siete peldaños del oeste de perfil. Se revisaron 538.767 puntos
-  de paso y 396 recorridos. Movimiento reducido detiene viento y olas.
+  los peldaños del oeste de perfil. Desde las jardineras, sube tras la
+  ducha al paseo de poniente. Toca la roca para ver «La playa escondida»
+  y pulsa E para acercar la lapa, el burgado y el erizo. La escalinata
+  del salvavidas baja al arranque de la pasarela. Al fondo se ve la ola
+  que sube por los escalones. Movimiento reducido detiene viento y olas.
   En «Aves de bajamar» se ven el andarríos y el vuelvepiedras. Toca
   «Ser el vuelvepiedras» o pulsa B para saltar entre las lajas. Cada
   piedra abre un paso y se guarda en `callaos`. Hay que volver a la
@@ -864,7 +867,9 @@
   hasta el sombrajo. El personaje debe seguir a la vista.
 - Con Chispa y Bizcocho, visitar las Columnas curvas y la Colección
   Naval. Al volver, los tres deben caber desde el primer fotograma.
-  Los animales se apartan al dar media vuelta en el sendero.
+  Los animales se apartan al dar media vuelta en el sendero. En la punta de
+  la pasarela de La Caleta, si Chispa ocupa el último peldaño, Bizcocho
+  debe quedar al otro lado del viajero al volver de la vista.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
@@ -873,5 +878,6 @@
 
 ## Prioridades
 
-- Explorar la playa antigua bajo las lavas de La Caleta.
+- Suavizar las uniones entre la curva de la baranda y la senda de La Caleta.
+- Reconocer las conchas de La Caleta jugando con la luz sobre el relieve.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.
