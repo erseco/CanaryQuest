@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { tallerDePiezas } from '../piezas';
 import type { Obras } from '../sitios/pinar-taller';
 const { sin, cos, PI, hypot, min, max, floor } = Math;
 const { lerp, smoothstep: suave, clamp } = T.MathUtils;
@@ -189,6 +190,7 @@ function laderas(o: Obras) {
       '#c4b393',
     );
   }
+  const luces: number[] = [];
   const paredes = ['#fff8e6', '#e8d9bf', '#ecb887', '#edeadd', '#d6e0d9'];
   for (let i = 0; i < 193; i++) {
     const fila = i < 64 ? 6.662 + azar() * 3.84 : 8.427 + azar() * 1.97;
@@ -199,6 +201,7 @@ function laderas(o: Obras) {
       f = azar() * 0.318 + 0.281,
       h = 0.227 + 0.412 * azar();
     const color = paredes[i % paredes.length];
+    if (i % 3 !== 0) luces.push(x - w * 0.35, y + h * 0.716, z + f + 0.085);
     const a = [x - w, y + h, z],
       b = [x, y + h, z],
       c = [x, y + h, z + f],
@@ -218,6 +221,13 @@ function laderas(o: Obras) {
   );
   camposAltos.name = 'Fincas y escarpes de El Golfo';
   escena.add(camposAltos);
+  const alumbrado = new T.BufferGeometry();
+  alumbrado.setAttribute('position', new T.Float32BufferAttribute(luces, 3));
+  const lamparas = new T.Points(
+    alumbrado,
+    new T.PointsMaterial({ color: '#ffda80', size: 0.387, transparent: true, opacity: 0, depthWrite: false, fog: false }),
+  );
+  escena.add(lamparas);
   const coches: T.Mesh[] = [];
   for (const tono of ['#fff8df', '#ed8434', '#c4d2e7']) {
     const coche = new T.Mesh(
@@ -227,7 +237,9 @@ function laderas(o: Obras) {
     escena.add(coche);
     coches.push(coche);
   }
-  return (tiempo: number) => {
+  return (tiempo: number, noche: number) => {
+    lamparas.material.opacity = suave(noche, 0.23, 0.862);
+    lamparas.visible = lamparas.material.opacity > 0;
     for (let i = 0; i < coches.length; i++) {
       const t = 8.939 + 4.141 * sin(i * 2.12 + tiempo * 0.046);
       const u = camino(t) + (cos(i * 2.12 + tiempo * 0.046) > 0 ? 0.006 : -0.006);
@@ -241,6 +253,7 @@ function laderas(o: Obras) {
 }
 
 function puntagrande(o: Obras) {
+  const ventanas = tallerDePiezas();
   const { t, bloque } = o;
   const x = -23.319,
     z = -63.262,
@@ -272,13 +285,21 @@ function puntagrande(o: Obras) {
     for (const b of [-1, 1]) bloque('#655654', x + a * 0.917, y + 2.12, z + b * 1.117, 0.19, 0.276, 0.239);
     for (let i = -2; i <= 2; i++) {
       bloque('#fff4d8', x + a * 1.007, y + 1.506, z + i * 0.451, 0.064, 0.54, 0.343);
-      bloque('#223d48', x + a * 1.046, y + 1.479, z + i * 0.451, 0.062, 0.374, 0.207);
+      ventanas.pieza('#223d48', x + a * 1.046, y + 1.479, z + i * 0.451, 0.062, 0.374, 0.207);
       t.pieza(esfera, '#e1bf73', x + a * 1.078, y + 0.619, z + i * 0.494, 0.084, 0.145, 0.145);
     }
     bloque('#fff7e2', x + a * 0.463, y + 1.53, z + 1.243, 0.432, 0.509, 0.063);
-    bloque('#2b4654', x + a * 0.463, y + 1.504, z + 1.293, 0.286, 0.323, 0.063);
+    ventanas.pieza('#2b4654', x + a * 0.463, y + 1.504, z + 1.293, 0.286, 0.323, 0.063);
     bloque('#51433b', x + a * 0.902, y + 1.063, z + 1.285, 0.323, 2.313, 0.215);
   }
+  // Las ventanas son pequeñas desde el pretil y ocupan todo el
+  // primer plano al asomarse con el zoom del comedor.
+  ventanas.reunir(o.t.escena, false);
+  ventanas.bola.dispose();
+  ventanas.cubo.dispose();
+  const vidrio = o.t.escena.children.at(-1) as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
+  vidrio.material.emissive.set('#ffbf56');
+  vidrio.material.emissiveIntensity = 0;
   bloque('#f8dfc7', x, y + 0.482, z + 1.354, 0.878, 1.016, 0.138);
   bloque('#22637d', x, y + 0.45, z + 1.441, 0.719, 0.917, 0.056);
   bloque('#b49162', x, y - 0.171, z + 3.517, 2.228, 0.409, 4.253);
@@ -290,6 +311,9 @@ function puntagrande(o: Obras) {
     bloque('#389eb1', u, MAR + 0.838, v, 2.335, 0.076, 1.764);
     bloque('#f2db99', u, MAR + 0.891, v + 0.993, 2.879, 0.132, 0.188);
   }
+  return (noche: number) => {
+    vidrio.material.emissiveIntensity = suave(noche, 0.278, 0.837) * 2.281;
+  };
 }
 
 /** Hacer que la lámina local se pierda en el mar del horizonte,
@@ -506,15 +530,35 @@ function alisio(o: Obras) {
   return (t: number) => banco.position.set(1.134 * sin(t * 0.097), 0.331 * cos(t * 0.173), 1.656 * sin(t * 0.078));
 }
 
-export function paisaje(o: Obras) {
+export function paisaje(obras: Obras) {
+  // El salón y las terrazas ven el mismo océano. Mantener la costa
+  // en un grupo aparte permite ocultar la casa al entrar sin duplicarla.
+  const escena = new T.Group();
+  const lote = tallerDePiezas();
+  const o: Obras = {
+    ...obras,
+    t: {
+      ...obras.t,
+      escena,
+      pieza: (forma, color, x, y, z, w, h, d, rx, ry, rz) => lote.pieza(color, x, y, z, w, h, d, forma, rx, ry, rz),
+    },
+    bloque: (color, x, y, z, w, h, d) => lote.pieza(color, x, y, z, w, h, d),
+  };
   const circular = laderas(o);
-  puntagrande(o);
+  const alumbrar = puntagrande(o);
   const romper = oleaje(o),
     nubes = alisio(o);
-  return (tiempo: number, reducir: boolean) => {
+  lote.reunir(escena, false);
+  lote.cubo.dispose();
+  lote.bola.dispose();
+  let tiempo = 0;
+  function actualizar(dt: number, reducir: boolean, noche = 0) {
+    if (!reducir) tiempo += dt;
     const t = reducir ? 0 : tiempo;
     romper(t);
-    circular(t);
+    circular(t, noche);
+    alumbrar(noche);
     nubes(t);
-  };
+  }
+  return { escena, actualizar };
 }

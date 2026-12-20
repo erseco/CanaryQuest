@@ -3941,8 +3941,35 @@ export const NAVE_REYES = {
   ],
 };
 
+export const COMEDOR = {
+  reencuentro: '¡Tú por aquí! ¿Todavía tienes el banderín que te dimos Yaiza y yo? Hoy dejo el terrero de Joapira y me pongo el delantal.',
+  nombre: 'Restaurante de La Peña', entrar: 'J · Entrar a comer', acceso: 'Entrar en el restaurante',
+  salir: 'Volver al porche', ver: 'J · Ver el lagarto', siguiente: 'J · Siguiente', otro: 'J · Otra vuelta',
+  luces: ['T · Puesta de sol', 'T · Noche', 'T · Mediodía'],
+  inicio: 'Baja la escalera hasta la ventana. Toca lo que te llame la atención o pulsa J para seguir la visita.',
+  piezas: [
+    { nombre: 'El guardián de la escalera',
+      texto: 'Un lagarto de cerámica se agarra a la pared. El de La Peña es un homenaje al lagarto gigante de El Hierro.',
+      reverso: 'Fíjate en las manchitas de colores del costado. Si quieres conocer al lagarto de verdad, baja al Lagartario de Guinea.' },
+    { nombre: 'Un jardín bajo techo',
+      texto: 'Al bajar ya no se ve el tejado. Los helechos rozan la barandilla y la piedra entra en la casa.',
+      reverso: 'La escalera se abre al comedor. Sigue el dibujo de las tablas hasta el pie del pilar.' },
+    { nombre: 'Piedra junto a la mesa',
+      texto: 'Las piedras que visten los pilares se recogieron en la isla. Mira entre las juntas. Algunas conservan hasta el musgo.',
+      reverso: 'También hay roca en las lámparas. Para cubrirlas se usó picón, esos trocitos de lava llenos de poros.' },
+    { nombre: 'La mesa de la esquina',
+      texto: 'Aquí han dejado pan, queso y dos mojos. Acerca la silla a la ventana. Una nube está pasando sobre el valle.',
+      reverso: 'En la mesa de al lado han dejado un sitio para ti. Cambia la luz con T y fíjate en el brillo de la madera.' },
+    { nombre: 'El valle desde el comedor',
+      texto: 'El cristal sigue la curva de la peña. Las casas blancas están ahí abajo, justo al lado del mar.',
+      reverso: 'Mira la punta que sobresale en la costa. Es el muelle del Hotel Puntagrande. De noche se encienden las ventanas.' },
+    { nombre: 'Dácil, la repostera',
+      texto: '¡Te estaba esperando! Acabo de traer queso fresco. A ver si adivinas qué vamos a preparar con estos moldes.',
+      reverso: '¡Quesadillas herreñas! Mira el borde. Al salir del horno parecen flores. El olor a anís se lo da la matalahúva.' },
+  ],
+};
 export const PASEO_PENA = {
-  bienvenida: 'Sigue las losas hacia el mar. T recorre los dos miradores y baja a la terraza.',
+  bienvenida: 'T te lleva por los jardines. Toca la puerta o pulsa J para bajar al restaurante.',
   rotulo: 'Mirador de La Peña', direccion: 'Las Puntas', jardin: 'Guarazoca',
 };
 export const PENA = {
@@ -3969,7 +3996,7 @@ export const PENA = {
   entrada: {
     nombre: 'La puerta de cristal', atajo: 'Al porche',
     texto: 'Teja curva, piedra del lugar y madera. Desde el camino parece una casita herreña. Acércate al cristal.',
-    reverso: 'La luz atraviesa el porche. Al otro lado de la puerta, una escalera baja al comedor que acabas de ver desde fuera.',
+    reverso: 'Tras el porche hay una escalera. Pulsa J para bajar al comedor que acabas de ver desde fuera.',
   },
   drago: {
     nombre: 'El drago del recodo', atajo: 'Al drago',

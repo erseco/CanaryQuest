@@ -62,6 +62,8 @@ export interface Sitio {
   hitos?: { nombre: string; superficies: T.Mesh[] }[];
   /** Fachadas visitables de trazado propio, en el orden de las casas del pueblo. */
   fachadas?: T.Mesh[];
+  /** El mismo paisaje a través de la ventana y al volver al camino. */
+  paisajeExterior?: T.Group;
   /** Barcos a flote. El cabo opcional se fija al casco ya colocado, también si es una copia. */
   amarres: [modelo: number, x: number, z: number, rumbo?: number, atar?: (barco: T.Group) => void][];
   /** Barcos en tierra: modelo, x, y, z y giro. */
@@ -542,7 +544,7 @@ export function crearMaqueta(
   }
   // Estos lugares construyen las fachadas de las casas visitables en su
   // propio trazado. Conservar el orden de las piezas y el azar de los demás.
-  if (!['betancuria', 'la-restinga', 'frontera', 'el-tamaduste', 'guinea', 'el-pinar', 'caleta-de-sebo', 'teror', 'los-reyes'].includes(pueblo))
+  if (!['betancuria', 'la-restinga', 'frontera', 'el-tamaduste', 'guinea', 'el-pinar', 'caleta-de-sebo', 'teror', 'los-reyes', 'la-pena'].includes(pueblo))
     for (const c of PUEBLOS[pueblo].casas) fachadas.push(casa(c.x, c.z, c.ancho, c.alto, c.fondo, c.color));
   let sitio: Sitio | undefined;
   const taller: Taller = {
@@ -1023,6 +1025,7 @@ export function crearMaqueta(
     cristal,
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
+    paisajeExterior: sitio?.paisajeExterior,
     despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,

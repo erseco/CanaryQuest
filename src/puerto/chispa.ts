@@ -148,7 +148,7 @@ export function crearChispa(pueblo: Pueblo, p: Partida, playa?: { x: number; z: 
     pos.y = casa ? alturaInterior(pos.z, casa) : alturaPaseo(pos.x, pos.z, pueblo);
     // Orientar el eje de los hombros y el lomo sobre la pendiente.
     // Una muestra tras un pretil o en otro piso no cuenta como apoyo.
-    if ((!casa || casa.interior === 'santuario') && !espera) {
+    if ((!casa || casa.interior === 'santuario' || casa.interior === 'comedor') && !espera) {
       const s = Math.sin(grupo.rotation.y),
         c = Math.cos(grupo.rotation.y);
       const desnivel = (dx: number, dz: number) => {

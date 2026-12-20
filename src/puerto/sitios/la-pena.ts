@@ -10,18 +10,20 @@ export function trazarPena(t: Taller): Sitio {
     muros = paredones(o);
   bancales(o);
   barandas(o, muros);
-  edificio(o, muros);
+  const puerta = edificio(o, muros);
   plantar(o);
   const valle = paisaje(o);
   muros.cerrar();
   o.cerrar();
   return {
+    fachadas: [puerta],
+    paisajeExterior: valle.escena,
     hitos: o.hitos,
     recortables: o.recortables,
     amarres: [],
     enSeco: [],
-    actualizar(_dt, tiempo, _pos, _dialogo, _hablar, reducir) {
-      valle(tiempo, reducir);
+    actualizar(dt, _tiempo, _pos, _dialogo, _hablar, reducir, _fase, _viajero, _detalle, noche) {
+      valle.actualizar(dt, reducir, noche);
     },
   };
 }

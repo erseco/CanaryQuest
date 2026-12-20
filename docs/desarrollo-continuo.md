@@ -303,6 +303,10 @@
   el salón debajo del jardín. Busca los roques en el balcón superior
   y el hotel al final de la cuesta. Al volver, el viajero aparece junto
   a la marquesina. La visita concede su postal.
+  J o la puerta de cristal abren el restaurante. Baja los 21 peldaños,
+  mira el lagarto y asómate a la cristalera. J recorre seis paradas
+  hasta Dácil y E cambia de plano. T enciende las lámparas y las
+  ventanas de Puntagrande. La repostera reconoce el banderín de Joapira.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa
@@ -807,5 +811,5 @@
 
 ## Prioridades
 
-- Bajar desde el porche de La Peña hasta los ventanales del comedor.
+- Preparar quesadillas herreñas con Dácil en la barra de La Peña.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

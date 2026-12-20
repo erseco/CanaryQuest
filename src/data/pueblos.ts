@@ -28,7 +28,8 @@ import * as JULAN_FISICO from '../puerto/sitios/julan-plano';
 import * as PINAR_FISICO from '../puerto/sitios/pinar-plano';
 import * as VILLA from '../puerto/sitios/valverde-plano';
 import * as RIO from '../puerto/sitios/tamaduste-plano';
-import { OBRADOR, MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, NAVE_REYES, CUPULA, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
+import { PUERTA_PENA } from '../puerto/pena/comedor-plano';
+import { COMEDOR, OBRADOR, MASPALOMAS, TEIDE, HILARIO, JAMEOS, CARMEN, NAVE_REYES, CUPULA, SEBO, JULAN, SELENE, QUESERIA, BETANCURIA, MUELLE_CRUZ, VALVERDE, PINAR, CALETA, COLECCION, GOLFO, GUINEA, MUDADA, ORCHILLA, RASTRO, RESTINGA, RISCO, TAMADUSTE, TRAMO } from './dialogos';
 import { huecoCaleta, LAJA, PALMAS as PALMAS_CALETA, SUELOS as SUELOS_CALETA, VALLAS as VALLAS_CALETA } from '../puerto/sitios/caleta-plano';
 import { PALMERAS as PALMERAS_CANTERAS, SUELOS as SUELOS_CANTERAS, VALLAS as VALLAS_CANTERAS } from '../puerto/sitios/canteras-plano';
 import {
@@ -128,7 +129,7 @@ export interface CasaPuerto {
   /** En los edificios con acceso lateral la puerta no da al frente. */
   acceso?: { x: number; z: number };
   interior?: 'marinero' | 'patio' | 'redes' | 'lonja' | 'cocina' | 'alfareria' | 'reloj'
-    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion' | 'carmen' | 'santuario' | 'gtc' | 'obrador';
+    | 'taberna' | 'panaderia' | 'terminal' | 'archivo' | 'nautica' | 'tienda' | 'heladeria' | 'queseria' | 'buceo' | 'mudada' | 'coleccion' | 'colmo' | 'geologia' | 'mentidero' | 'chachi' | 'exposicion' | 'carmen' | 'santuario' | 'gtc' | 'comedor' | 'obrador';
   oficio?: Oficio;
   objeto?: string;
   /** Quien recibe dentro: el personaje con el que se habla al entrar y cómo se le nombra. */
@@ -3643,7 +3644,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       sitio: 'pena', orillas: [], canales: [], palmeras: [], sinFaroles: true, sinMar: true,
       foco: [9.71, 2.8], bruma: [51, 155], suelos: PENA.SUELOS,
     },
-    inicio: PENA.INICIO, casas: [], rincones: PENA.PARADAS,
+    inicio: PENA.INICIO, rincones: PENA.PARADAS,
+    casas: [{
+      nombre: COMEDOR.nombre, x: 0, z: 0, ancho: 18.39, fondo: 6.815, alto: 4.1,
+      color: '#84604b', interior: 'comedor', acceso: PUERTA_PENA,
+    }],
     salidas: { tierra: 'frontera' }, carretera: PENA.SALIDA,
   },
   'los-reyes': {

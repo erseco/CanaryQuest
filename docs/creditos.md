@@ -2253,3 +2253,13 @@ pretil. Las pendientes, fincas, senderos, vehículos y el enlace directo
 con Las Puntas son interpretaciones del juego. Maqueta, texturas y
 postal originales bajo la licencia del proyecto. No se distribuyen
 fotos, panorámicas ni teselas de mapa.
+
+La visita al restaurante toma como referencia la escalera, el salón,
+los materiales y la iluminación que recogen las fuentes anteriores.
+Se consultaron también el [reportaje de Guía Repsol](https://www.guiarepsol.com/content/repsol-guia/es/home/viajar/vamos-de-excursion/mirador-pena-el-hierro.html)
+y la [visita de El Giróscopo](https://elgiroscopo.es/cesar-manrique-el-hierro-mirador-de-la-pena-canarias/).
+El relieve cerámico del lagarto es un diseño propio. El mobiliario,
+las dimensiones interiores, la barra de repostería y Dácil son una
+recreación para el juego. La [ficha de la quesadilla de El Hierro en CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Quesadilla_de_El_Hierro)
+describe sus ingredientes y su forma. Modelos y texturas originales
+bajo la licencia del proyecto.

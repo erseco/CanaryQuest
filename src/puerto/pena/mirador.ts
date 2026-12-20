@@ -90,7 +90,7 @@ export function edificio(o: Obras, { muro, mapa }: Muros) {
     g.translate(0, TERRAZA + subir, 0);
     o.anadir(g, color);
   }
-  const ventanal = acristalar(PENA.cristalera.nombre, fachada, TERRAZA, 3.257, 1.796);
+  acristalar(PENA.cristalera.nombre, fachada, TERRAZA, 3.257, 1.796);
   o.cal(0, 1.814, -3.42, 22.047, 3.491, 0.374, '#ffdea6');
   for (const x of [-7, -2.8, 1.4, 5.6, 9.1]) {
     t.pieza(poste, '#645147', x, 1.84, -7.914, 0.419, 3.34, 0.419);
@@ -202,5 +202,13 @@ export function edificio(o: Obras, { muro, mapa }: Muros) {
       bloque('#50403c', x + cos(a) * 0.416, CASA + h + 0.098, z + sin(a) * 0.416, 0.15, 0.38, 0.15);
     }
   }
-  return ventanal;
+  const hoja = new T.MeshStandardMaterial({
+    color: '#aae4e8',
+    transparent: true,
+    opacity: 0.091,
+    depthWrite: false,
+    roughness: 0.296,
+  });
+  o.recortables.push(hoja);
+  return o.t.superficie(caja, hoja, umbral + 0.052, CASA + 1.224, 0, 0.064, 2.284, 1.976, 1);
 }
