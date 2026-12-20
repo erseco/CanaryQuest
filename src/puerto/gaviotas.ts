@@ -178,6 +178,15 @@ export function avesDelPuerto(exterior: T.Object3D, pueblo: Pueblo, costa: numbe
       [16, 3.2, 16], [17.4, 3.65, 8.3], [20.7, 2.65, 5.85], [23, 1.52, 5.8], espigon], true, 4.6, 8.3);
     anadir([[-22, 3.2, 10], [-12, 5.5, 4.2], [1, 6.8, 3.6], [12, 5.9, 10],
       [6, 3.6, 17], [-6, 1.2, 16], [-19, 0.3, 14]], false, 5.2, 2.6);
+  } else if (pueblo === 'tacoron') {
+    // Despega al asomarnos al pretil y vuelve contra el mar.
+    const pretil: Punto = [1.246, 4.999, 7.194];
+    anadir([pretil, [1.628,5.751,8.48], [3.41,6.314,11.704], [7.634,5.536,17.432],
+      [3.55,3.546,25.642], [-5.632,1.981,24.227], [-6.197,4.319,18.127],
+      [-1.792,5.735,11.041], [.441,5.482,8.84], pretil], true, 4.247, 6.218, 2.826);
+    anadir([[-13.482,4.517,18.04],[-17.805,1.315,25.741],[-11.564,.782,33.061],
+      [2.632,2.184,31.227],[11.68,6.216,22.968],[9.242,7.05,15.891],
+      [-1.79,4.239,15.282]],false,5.619,4.132);
   } else if (pueblo === 'pozo-de-la-salud') {
     // El banco de Los Gorames y el extremo de la punta enmarcan la bahía.
     // El regreso discurre por fuera de las dos cortinas de espuma.

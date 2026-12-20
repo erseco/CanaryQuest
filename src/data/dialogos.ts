@@ -378,6 +378,10 @@ export const VISITAS = {
     nombre: 'El Sabinar', zona: 'La Frontera · El Hierro',
     descripcion: 'Bordea la sabina doblada por el viento y sigue a un bisbita entre las piedras de La Dehesa.',
   },
+  tacoron: {
+    nombre: 'Cala de Tacorón', zona: 'El Pinar · El Hierro',
+    descripcion: 'Baja desde la curva de la HI-410. Dos veredas de losas rojas rodean la cala y llegan al mar de las Calmas.',
+  },
   'pozo-de-la-salud': {
     nombre: 'Pozo de la Salud', zona: 'La Frontera · El Hierro',
     descripcion: 'Baja desde la plaza del balneario al brocal de Sabinosa. Busca la Casa Rosa y sigue la calle entre las casas de baño y la lava.',
@@ -4145,6 +4149,63 @@ export const FONDA = {
       reverso: 'Mira la punta del palo. Primero un golpe solo, luego dos muy juntos. En el huequito que queda, me contestas tú. Toca mi tambor o pulsa B.' },
   ],
 };
+export const PASEO_TACORON = {
+  bienvenida: 'Sigue las losas de color teja. Con T puedes recorrer las dos orillas de la cala.',
+  panel: 'TACORÓN', vuelta: 'HI-410', agua: 'MAR DE LAS CALMAS',
+};
+export const TACORON = {
+  mirador: {
+    nombre: 'Mirador de Tacorón', atajo: 'Al mirador',
+    texto: 'Mira la curva de la carretera. Desde aquí se ve la punta de lava que abriga la cala.',
+    reverso: 'La larga ladera de El Julan cae hacia el oeste. Sigue su perfil hasta que casi toque la línea del mar.',
+  },
+  quiosco: {
+    nombre: 'El quiosco de piedra', atajo: 'Al quiosco',
+    texto: 'Aquí se acaba el asfalto. Entre las piedras del pilar asoman pequeñas burbujas que dejó el gas en la lava.',
+    reverso: 'La terraza es un balcón sobre el malpaís. Los dos senderos se juntan justo debajo.',
+  },
+  dos: {
+    nombre: 'Dos brazos de lava', atajo: 'Ver la cala',
+    texto: 'Desde arriba se ve el dibujo de la cala. Dos brazos de piedra y una lengua de agua azul en medio.',
+    reverso: 'Las losas rojas señalan el camino. Cada vereda acaba en una plataforma distinta, al borde del agua.',
+  },
+  sombra: {
+    nombre: 'Los sombrajos', atajo: 'Al merendero',
+    texto: 'El sol se cuela entre las ramas del techo. Las patas de la mesa están hechas con piedritas negras.',
+    reverso: 'A la sombra se oye mejor el agua. Primero golpea en la punta y luego se escurre entre las grietas.',
+  },
+  cuerda: {
+    nombre: 'Los pliegues de la colada', atajo: 'A la colada',
+    texto: '¿Ves los cordones de piedra? La piel de la lava se enfrió mientras el interior seguía avanzando.',
+    reverso: 'Al empujarla por debajo, la corriente arrugó la piel. Un poco más allá la roca parece un montón de cascotes.',
+  },
+  calmas: {
+    nombre: 'El aro amarillo', atajo: 'Buscar el aro',
+    texto: 'La cuerda del salvavidas cuelga en vueltas. Al fondo de la ensenada el risco cambia de negro a rojo.',
+    reverso: 'Las juntas claras de las losas se ensanchan y se estrechan. ¿Cuántas puntas tiene la que pisas?',
+  },
+  paso: {
+    nombre: 'La escalerilla de poniente', atajo: 'A la escalerilla',
+    texto: 'El último peldaño parece doblado. Es la luz que cambia de dirección al pasar del agua al aire.',
+    reverso: 'En las grietas quedan charquitos. Con cada ola, un hilo de espuma salta de uno a otro.',
+  },
+  punta: {
+    nombre: 'El filo del malpaís', atajo: 'Volver al cruce',
+    texto: 'Ahora se ve la cala de frente. Donde antes llegaba la colada, las olas han ido abriendo pequeñas entradas.',
+    reverso: 'En la otra orilla se mueven destellos de plata. Sigue las curvas de la vereda hacia levante.',
+  },
+  banco: {
+    nombre: 'Plata bajo el agua', atajo: 'Ver los peces',
+    texto: '¡Ahí van! Los peces giran casi al mismo tiempo. El destello viene de sus costados al cambiar de dirección.',
+    reverso: 'Desde la otra punta el banco apenas se distingue. Fíjate en cómo el verde del bajo se pierde en el azul.',
+  },
+  lapillas: {
+    nombre: 'Hacia Las Lapillas', atajo: 'A la punta',
+    texto: 'Mira hacia el sureste. Por la costa de Las Lapillas se alternan pliegues suaves y bloques de lava quebrada.',
+    reverso: 'La entrada de agua dibuja una V en la roca. Más allá sigue la costa que lleva a La Restinga.',
+  },
+};
+
 export const PASEO_POZO = {
   bienvenida: 'Sigue las losetas rosas hasta los escalones del mar. T recorre la costa y J te lleva a la fonda.',
   cartel: 'POZO DE LA SALUD', hotel: 'Hotel Balneario', rosa: 'CASA ROSA', cal: 'TASO',

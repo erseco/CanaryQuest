@@ -280,6 +280,11 @@
   se guarda cada encuadre y el instante. La pared deja abrir cada toma.
   Se comprobó el zoom en cuatro formatos, la carga desde la portada, la
   repetición con el álbum previo y la liberación tras 20 reaperturas.
+- **Cala de Tacorón**. Desde La Restinga, el desvío al oeste termina en
+  el mirador de la HI-410. T recorre diez paradas por las dos veredas.
+  En poniente se ve el salvavidas y en levante giran los gueldes.
+  Se probaron las 132 rutas, la recarga en la punta, el regreso al puerto
+  y la posición de cada detalle en catorce tamaños de pantalla.
 - **Las Puntas**. El Hotel Puntagrande se elige con ese nombre y conserva
   la clave `frontera`. Se toca su fachada para llegar al pie de la
   escalera, la puerta azul para entrar o la señal para caminar a La Maceta.
@@ -857,5 +862,5 @@
 
 ## Prioridades
 
-- Volver a La Restinga y contrastar el desvío de Tacorón.
+- Seguir el vuelo del guincho junto a la cala de Tacorón.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

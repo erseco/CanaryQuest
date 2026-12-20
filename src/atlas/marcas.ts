@@ -117,6 +117,17 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     g.fillStyle(agua).fillTriangle(-1, -8, -9, 0, -4, 5);
     g.fillStyle(agua).fillTriangle(-9, -1, -10, 5, -4, 5);
     trazo(-11, 6, 10, 6, miel);
+  } else if (id === 'tacoron') {
+    // Escalerilla del mar de las Calmas.
+    trazo(-7, -5, -4, -8, papel);
+    trazo(-4, -8, -4, 3, papel);
+    trazo(1, -5, 4, -8, papel);
+    trazo(4, -8, 4, 3, papel);
+    for (const y of [-4, 0]) trazo(-4, y, 4, y, miel);
+    for (const x of [-10, -3, 4]) {
+      trazo(x, 6, x + 3, 4, agua);
+      trazo(x + 3, 4, x + 6, 6, agua);
+    }
   } else if (id === 'pozo-de-la-salud') {
     // Madero de la polea y boca cuadrada de piedra roja.
     trazo(-7, 5, -7, -8, miel, 3);

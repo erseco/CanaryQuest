@@ -2323,3 +2323,21 @@ inspira el juego de pregunta y respuesta. Sus cuatro patrones, tempos y
 cadencias son composiciones para el juego. La tablilla, las fichas, el
 tambor de viaje, la copla y los sonidos se han creado para CanaryQuest
 y comparten la licencia del proyecto.
+
+
+**Cala de Tacorón**. La curva de la carretera y la bajada al quiosco
+se han acortado para recorrerlas a pie. El trazado se inspira en la
+[vista aérea](https://www.google.com/maps/@27.6708154,-18.0262773,190m/data=!3m1!1e3)
+y las vistas de Street View del [mirador](https://www.google.com/maps/@27.6746448,-18.0247159,120a,75y,296.66h,79.12t/data=!3m7!1e1!3m5!1sgSDEvZGH2OYrIRD-ULRwew!2e0)
+y el [acceso al quiosco](https://www.google.com/maps/@27.6717019,-18.0262325,23a,75y,228.11h,82.82t/data=!3m7!1e1!3m5!1stN5euyQDzSTY1YjtoVzcCQ!2e0)
+de Google Maps (junio de 2025). También se consultaron las panorámicas
+de J. M. Cano (febrero de 2014) y G. Rizzetto (mayo de 2017) para
+los sombrajos y el borde de la colada. No se incorporan imágenes de
+estos servicios. Referencias de [Turismo de El Hierro](https://elhierro.travel/piscinas-naturales/el-hierro/tacoron/),
+[Caminos Naturales](https://caminosnaturales.es/es/red-de-caminos-naturales/camino-detalle/sector-canario/hierro/etapa4-circular)
+y el [IGME, memoria de la hoja de La Restinga](https://info.igme.es/cartografiadigital/datos/magna50/memorias/MMagna1108IN.pdf#page=54).
+El [guelde](https://www.fishipedia.es/pez/atherina-presbyter) figura entre
+las especies del [Mar de las Calmas](https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/participacion-publica/acuerdo-mar-de-las-calmas/Propuesta_declaracion_PN_Mar_de_las_Calmas_29072024.pdf#page=48).
+El paso del cardumen junto a la escalerilla es una escena imaginada.
+La maqueta, los materiales, las animaciones y la postal de la cala son
+obras propias de CanaryQuest bajo la licencia del proyecto.

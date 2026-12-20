@@ -1,0 +1,32 @@
+import type { Sitio, Taller } from '../maqueta';
+import { obras } from './pinar-taller';
+import { paredones } from '../pena/basaltos';
+import { colada } from '../tacoron/colada';
+import { laderas } from '../tacoron/laderas';
+import { veredas } from '../tacoron/veredas';
+import { edificios } from '../tacoron/quiosco';
+import { lajas } from '../tacoron/lajas';
+import { gueldes } from '../tacoron/gueldes';
+
+export function trazarTacoron(t: Taller): Sitio {
+  const o = obras(t),
+    m = paredones(o);
+  laderas(o);
+  colada(o);
+  veredas(o, m);
+  edificios(o, m);
+  lajas(o);
+  const mar = gueldes(o);
+  m.cerrar();
+  o.cerrar();
+  return {
+    hitos: o.hitos,
+    recortables: o.recortables,
+    amarres: [],
+    enSeco: [],
+    callar: mar.callar,
+    actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, _detalle, noche = 0) {
+      mar.actualizar(dt, tiempo, pos.x, pos.z, reducir, noche);
+    },
+  };
+}

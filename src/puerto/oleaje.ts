@@ -271,7 +271,23 @@ export const colorAgua = `
         c = mix(charca, min(espejo, vec3(1.11)), .51 - .298 * picado);
       }
     #endif
-    gl_FragColor = vec4(c, 1.);
+    #ifdef TACORON
+      // En la boca de la cala cambia rápidamente la profundidad.
+      // Al mirar de lado, el reflejo tapa de nuevo los gueldes.
+      float cala = smoothstep(-11.08, -8.13, p.x) * (1.-smoothstep(6.11,9.68,p.x))
+        * smoothstep(13.71,16.43,p.y) * (1.-smoothstep(20.64,24.38,p.y));
+      vec2 lecho = p - normalize(cameraPosition - pos).xz * (1.57/max(.08,picado));
+      lecho += .46*vec2(rafaga, rizo) + .32*vec2(b,a);
+      float hondonada = 1.-smoothstep(.41,1.,length((lecho-vec2(-1.,18.5))*vec2(.107,.171)));
+      float transparencia = cala * hondonada * (.227+.565*smoothstep(.04,.74,picado)) * (1.-.78*oscuridad)
+        * (1.-clamp(espuma + sol*.44 + viento*.28, 0., 1.));
+      vec3 claro = vec3(.064,.624,.556) * (.93 + .14 * rafaga + .049*rizo + .31*sol);
+      claro *= .888 + .133*rizo + .067 * agua;
+      c = mix(c, claro, cala * (.293 + .148*rafaga + .112*rizo) * (1. - oscuridad) * (1.-min(1.,espuma)));
+      gl_FragColor = vec4(c, 1. - transparencia);
+    #else
+      gl_FragColor = vec4(c, 1.);
+    #endif
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
