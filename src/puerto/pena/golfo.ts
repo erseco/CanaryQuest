@@ -1,0 +1,520 @@
+import * as T from 'three';
+import type { Obras } from '../sitios/pinar-taller';
+const { sin, cos, PI, hypot, min, max, floor } = Math;
+const { lerp, smoothstep: suave, clamp } = T.MathUtils;
+export const MAR = -25.571;
+
+// Curva de El Golfo vista desde La Peña, con la lejanía comprimida.
+// De la punta de La Dehesa a Salmor, cada sección da x, z, anchura
+// del llano antes de los escarpes y desnivel hasta la crestería.
+const perfiles = [
+  [-108, -95, 7, 9],
+  [-91, -95, 8, 13],
+  [-81, -93, 13, 16],
+  [-68, -91, 19, 23],
+  [-57, -89, 25, 26],
+  [-45, -86, 32, 28],
+  [-36, -82, 35, 30],
+  [-31, -76, 39, 33],
+  [-27.3, -68, 38, 34],
+  [-24.4, -59.47, 35, 34],
+  [-20.67, -55.97, 32, 32],
+  [-15.46, -49.814, 28, 30],
+  [-7.91, -45.14, 22, 28],
+  [0.95, -40.235, 15, 28],
+  [11.342, -35.463, 11, 26],
+  [22.87, -31.228, 7, 22],
+  [38.44, -28.443, 5, 21],
+  [49.678, -25.94, 4, 19],
+  [59.173, -22.39, 4, 19],
+  [76.481, -13.7, 3, 18],
+  [89.457, -8.63, 2, 16],
+  [109.183, -3.562, 2, 17],
+];
+function seccion(t: number) {
+  const i = clamp(floor(t), 0, perfiles.length - 2);
+  return perfiles[i].map((a, j) => lerp(a, perfiles[i + 1][j], t - i));
+}
+function orilla(t: number) {
+  const [x, z] = seccion(t);
+  const a = 0.742 * sin(6.165 * t) + 0.252 * sin(21.671 * t) + 0.167 * cos(33.718 * t);
+  return [x + a * 0.737, MAR + 0.194, z - a * 0.676];
+}
+
+function carretera(t: number) {
+  return 0.817 - 0.385 * suave(t, 7.27, 10.712) + 0.057 * sin(t * 2.675);
+}
+function laderas(o: Obras) {
+  const { escena, azar } = o.t;
+  const vertices: number[] = [],
+    colores: number[] = [],
+    triangulos: number[] = [];
+  const tinta = new T.Color();
+  function cara(p: number[], q: number[], r: number[], s: number[], color: string, tono = 1) {
+    const i = vertices.length / 3;
+    vertices.push(...p, ...q, ...r, ...s);
+    tinta.set(color).multiplyScalar(tono);
+    for (let k = 0; k < 4; k++) colores.push(tinta.r, tinta.g, tinta.b);
+    triangulos.push(i, i + 1, i + 2, i, i + 2, i + 3);
+  }
+  const huertas = [
+    '#557332',
+    '#887438',
+    '#7d9d3d',
+    '#436b42',
+    '#94874d',
+    '#6d9044',
+    '#a39066',
+    '#594937',
+    '#659247',
+    '#797b46',
+    '#577339',
+  ];
+  const riscos = ['#304a3c', '#364b40', '#52523e', '#556337', '#5d493f', '#526542', '#44403e', '#436043'];
+  const campos = ['#70603f', '#746c47', '#779544', '#786b4c', '#91895a', '#574933', '#67863f'];
+  const escala = (t: number, u: number) => {
+    const [x, z, l, h] = seccion(t);
+    const caida = u > 1,
+      subida = max(0, u - 1);
+    const y = MAR + 1.077 + min(1, u) * l * 0.151;
+    const d = min(u, 1) * l + subida * 16.873;
+    const grieta = sin(t * 3.685) + 0.673 * cos(t * 5.746) + 0.384 * sin(t * 16.76);
+    const poco = caida ? suave(subida, 0, 0.49) : 0;
+    const f = d + grieta * poco * 3.961;
+    const alto = suave(subida + grieta * 0.067, 0, 1.141);
+    const cresta = (h - 1.071 - l * 0.151 + 1.462 * grieta + 0.683 * sin(t * 27.523)) * alto;
+    const p = poco * suave(t, 1.117, 4.416) * (1 - suave(t, 12.137, 16.245));
+    const extremo = suave(t, 10.761, 15.389) * max(0, subida) * 12.564;
+    return [x - f * 0.737, y + cresta * p - extremo, z + f * 0.676];
+  };
+  const corte = perfiles.length - 1;
+  for (let i = 0; i < corte * 6; i++) {
+    const t = i / 6,
+      r = (i + 1) / 6;
+    const a = orilla(t),
+      b = orilla(r);
+    const pie = (v: number[]) => [v[0] + 0.636, MAR - 0.172, v[2] - 0.583];
+    cara(a, b, pie(b), pie(a), '#272f36');
+    cara(a, b, escala(r, 0), escala(t, 0), '#3a3536', 0.672 + 0.876 * azar());
+    for (let j = 0; j < 7; j++) {
+      const u = j / 7,
+        v = (j + 1) / 7;
+      cara(
+        escala(t, u),
+        escala(r, u),
+        escala(r, v),
+        escala(t, v),
+        campos[floor(azar() * campos.length)],
+        0.77 + azar() * 0.193,
+      );
+    }
+    for (let j = 0; j < 8; j++) {
+      const u = 1 + j * 0.177,
+        v = u + 0.177;
+      const k = sin(i * 0.621 + j * 0.436) * 0.239 + 0.81;
+      cara(
+        escala(t, u),
+        escala(r, u),
+        escala(r, v),
+        escala(t, v),
+        riscos[floor(azar() * riscos.length)],
+        k + 0.354 * azar(),
+      );
+    }
+  }
+  const parcela = (t: number, u: number, subir: number) => {
+    const p = escala(t, u);
+    p[1] += subir;
+    return p;
+  };
+  for (let j = 0; j < 11; j++)
+    for (let i = 0; i < 32; i++) {
+      const a = 3.538 + 0.293 * i + (j % 3) * 0.06 + azar() * 0.038;
+      const b = a + 0.162 + 0.081 * azar(),
+        u = 0.082 + j * 0.078,
+        v = u + 0.061 + azar() * 0.014;
+      const invernadero = azar() < 0.184;
+      const lado = azar() > 0.5 ? 0.034 : 0.162;
+      const campo = invernadero ? '#e4e6d7' : huertas[floor(azar() * huertas.length)];
+      const h = invernadero ? 0.171 : 0.079;
+      if (!invernadero && j < 7 && azar() < 0.387) {
+        // Una hilera de árboles baja entre dos fincas.
+        for (let k = 0; k < 4; k++) {
+          const [px, py, pz] = parcela(lerp(a, b, (k + 0.5) / 4), v, 0.209);
+          const r = 0.21 + azar() * 0.125;
+          o.t.pieza(o.t.formas.esfera, k % 3 ? '#3f7039' : '#507f35', px, py, pz, r, r + 0.16, r, 0.21, i, 0.14);
+        }
+      }
+      cara(parcela(a, u, h), parcela(b, u, h), parcela(b, v, h), parcela(a, v, h), campo, 0.904 + azar() * 0.158);
+      if (lado > 0.07)
+        cara(
+          parcela(a, u, h + 0.031),
+          parcela(b, u, h + 0.031),
+          parcela(b, u + 0.014, h + 0.031),
+          parcela(a, u + 0.014, h + 0.031),
+          invernadero ? '#f9fbfc' : '#463d2f',
+        );
+    }
+  // Carretera al pie del risco y dos enlaces hasta Las Puntas.
+  const camino = carretera;
+  for (let i = 20; i < 86; i++) {
+    const a = i / 6,
+      b = a + 0.166667;
+    for (const lado of [-1, 1]) {
+      const f = lado < 0 ? -0.013 : 0.013;
+      cara(
+        parcela(a, camino(a), 0.218),
+        parcela(b, camino(b), 0.218),
+        parcela(b, camino(b) + f, 0.218),
+        parcela(a, camino(a) + f, 0.218),
+        '#8c8d89',
+      );
+    }
+    const u = 0.025 + 0.032 * suave(a, 9.174, 12.862);
+    cara(
+      parcela(a, u, 0.185),
+      parcela(b, u, 0.185),
+      parcela(b, u + 0.016, 0.185),
+      parcela(a, u + 0.016, 0.185),
+      '#cbbaa5',
+    );
+  }
+  for (const a of [7.483, 8.886, 9.783]) {
+    const b = a + 0.057;
+    cara(
+      parcela(a, 0.031, 0.173),
+      parcela(b, 0.031, 0.173),
+      parcela(b, camino(a), 0.179),
+      parcela(a, camino(a), 0.179),
+      '#c4b393',
+    );
+  }
+  const paredes = ['#fff8e6', '#e8d9bf', '#ecb887', '#edeadd', '#d6e0d9'];
+  for (let i = 0; i < 193; i++) {
+    const fila = i < 64 ? 6.662 + azar() * 3.84 : 8.427 + azar() * 1.97;
+    const d = i < 64 ? 0.492 + azar() * 0.336 : 0.066 + azar() * 0.201;
+    if (Math.abs(camino(fila) - d) < 0.026) continue;
+    const [x, y, z] = escala(fila, d);
+    const w = azar() * 0.411 + 0.327,
+      f = azar() * 0.318 + 0.281,
+      h = 0.227 + 0.412 * azar();
+    const color = paredes[i % paredes.length];
+    const a = [x - w, y + h, z],
+      b = [x, y + h, z],
+      c = [x, y + h, z + f],
+      e = [x - w, y + h, z + f];
+    cara(a, b, c, e, i % 3 ? '#eddfc7' : '#aa4933');
+    cara(b, c, [x, y - 0.251, z + f], [x, y - 0.251, z], color);
+    cara(c, e, [x - w, y - 0.251, z + f], [x, y - 0.251, z + f], color);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(vertices, 3));
+  g.setAttribute('color', new T.Float32BufferAttribute(colores, 3));
+  g.setIndex(triangulos);
+  g.computeVertexNormals();
+  const camposAltos = new T.Mesh(
+    g,
+    new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 1, flatShading: true }),
+  );
+  camposAltos.name = 'Fincas y escarpes de El Golfo';
+  escena.add(camposAltos);
+  const coches: T.Mesh[] = [];
+  for (const tono of ['#fff8df', '#ed8434', '#c4d2e7']) {
+    const coche = new T.Mesh(
+      new T.BoxGeometry(0.357, 0.146, 0.137),
+      new T.MeshStandardMaterial({ color: tono, roughness: 0.7 }),
+    );
+    escena.add(coche);
+    coches.push(coche);
+  }
+  return (tiempo: number) => {
+    for (let i = 0; i < coches.length; i++) {
+      const t = 8.939 + 4.141 * sin(i * 2.12 + tiempo * 0.046);
+      const u = camino(t) + (cos(i * 2.12 + tiempo * 0.046) > 0 ? 0.006 : -0.006);
+      const [x, y, z] = parcela(t, u, 0.321),
+        [a, , b] = parcela(t + 0.019, camino(t + 0.019), 0.31);
+      const m = coches[i];
+      m.position.set(x, y, z);
+      m.rotation.y = -Math.atan2(b - z, a - x);
+    }
+  };
+}
+
+function puntagrande(o: Obras) {
+  const { t, bloque } = o;
+  const x = -23.319,
+    z = -63.262,
+    y = MAR + 1.481;
+  const { esfera } = t.formas;
+  // Portal azul, ventanas con dintel blanco, petos de los hastiales.
+  for (let i = 0; i < 43; i++) {
+    const u = i / 43;
+    t.pieza(
+      esfera,
+      i % 3 ? '#443c41' : '#322f34',
+      x + sin(i * 1.382) * 1.489 - 0.515 * u,
+      MAR + 0.19,
+      z - 2.067 + u * 7.242,
+      0.837 + t.azar() * 0.727,
+      0.536 + t.azar() * 0.423,
+      0.953 + t.azar() * 0.886,
+      0.136,
+      i,
+      0.198,
+    );
+  }
+  bloque('#675d58', x, MAR + 0.721, z - 0.381, 3.126, 1.552, 4.197);
+  bloque('#564b47', x, y + 0.521, z, 2.139, 1.313, 2.656);
+  bloque('#594c4a', x, y + 1.526, z, 1.967, 0.978, 2.437);
+  bloque('#3b3232', x, y + 1.989, z, 1.886, 0.086, 2.397);
+  for (const a of [-1, 1]) {
+    bloque('#655654', x + a * 0.959, y + 2.036, z, 0.112, 0.166, 2.367);
+    for (const b of [-1, 1]) bloque('#655654', x + a * 0.917, y + 2.12, z + b * 1.117, 0.19, 0.276, 0.239);
+    for (let i = -2; i <= 2; i++) {
+      bloque('#fff4d8', x + a * 1.007, y + 1.506, z + i * 0.451, 0.064, 0.54, 0.343);
+      bloque('#223d48', x + a * 1.046, y + 1.479, z + i * 0.451, 0.062, 0.374, 0.207);
+      t.pieza(esfera, '#e1bf73', x + a * 1.078, y + 0.619, z + i * 0.494, 0.084, 0.145, 0.145);
+    }
+    bloque('#fff7e2', x + a * 0.463, y + 1.53, z + 1.243, 0.432, 0.509, 0.063);
+    bloque('#2b4654', x + a * 0.463, y + 1.504, z + 1.293, 0.286, 0.323, 0.063);
+    bloque('#51433b', x + a * 0.902, y + 1.063, z + 1.285, 0.323, 2.313, 0.215);
+  }
+  bloque('#f8dfc7', x, y + 0.482, z + 1.354, 0.878, 1.016, 0.138);
+  bloque('#22637d', x, y + 0.45, z + 1.441, 0.719, 0.917, 0.056);
+  bloque('#b49162', x, y - 0.171, z + 3.517, 2.228, 0.409, 4.253);
+  bloque('#62544d', x, y - 0.396, z + 3.507, 2.31, 0.327, 4.369);
+  for (let i = 0; i < 3; i++) {
+    const u = -30.459 - (1.26 + i * 0.216) * i,
+      v = -76.392 - i * 1.67;
+    bloque('#524745', u, MAR + 0.468, v, 2.69, 0.713, 2.114);
+    bloque('#389eb1', u, MAR + 0.838, v, 2.335, 0.076, 1.764);
+    bloque('#f2db99', u, MAR + 0.891, v + 0.993, 2.879, 0.132, 0.188);
+  }
+}
+
+/** Hacer que la lámina local se pierda en el mar del horizonte,
+ * también al girar la cámara desde los extremos del camino. */
+function bruma(m: T.MeshStandardMaterial) {
+  m.transparent = true;
+  m.forceSinglePass = true;
+  m.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      ['diffuseColor.a *= 1. - smoothstep(85., 129., length(vViewPosition));', '#include <opaque_fragment>'].join('\n'),
+    );
+  };
+  m.customProgramCacheKey = () => 'pena-mar';
+  return m;
+}
+function oleaje(o: Obras) {
+  const { t } = o;
+  const { azar, escena } = t;
+  const { esfera } = t.formas;
+  const agua = new T.PlaneGeometry(279, 224, 42, 38);
+  agua.rotateX(-PI * 0.5);
+  agua.translate(0, MAR, -61.34);
+  const a = agua.attributes.position;
+  const rgb = new T.Float32BufferAttribute(new Float32Array(a.count * 3), 3);
+  const c = new T.Color(),
+    profundo = new T.Color('#115b97'),
+    azul = new T.Color('#378db2');
+  for (let i = 0; i < a.count; i++) {
+    const x = a.getX(i),
+      z = a.getZ(i);
+    const f = clamp(
+      0.19 + 0.111 * cos(z * 0.667 + x * 0.56) + 0.142 * sin(z * 1.634 - x * 0.439) + 0.645 * suave(hypot(x, z), 54, 131),
+      0,
+      1,
+    );
+    c.copy(profundo).lerp(azul, f);
+    rgb.setXYZ(i, c.r, c.g, c.b);
+  }
+  agua.setAttribute('color', rgb);
+  const fondo = new T.Mesh(agua, bruma(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.864, fog: false })));
+  fondo.renderOrder = -2;
+  fondo.name = 'Atlántico desde el risco';
+  escena.add(fondo);
+  const puntos: number[] = [],
+    tintes: number[] = [],
+    caras: number[] = [];
+  const raya = (x: number, z: number, r: number, d: number, giro: number, color: string) => {
+    const i = puntos.length / 3,
+      h = azar() * 0.046;
+    const ax = r * cos(giro),
+      az = r * sin(giro),
+      bx = -d * sin(giro),
+      bz = d * cos(giro);
+    c.set(color);
+    for (const [u, v] of [
+      [ax, az],
+      [-bx, -bz],
+      [-ax, -az],
+      [bx, bz],
+    ]) {
+      puntos.push(x + u, MAR + 0.087 + h, z + v);
+      tintes.push(c.r, c.g, c.b);
+    }
+    caras.push(i, i + 1, i + 2, i, i + 2, i + 3);
+  };
+  for (let k = 0; k < 1577; k++) {
+    const x = azar() * 192 - 95,
+      z = -14 - azar() * 123;
+    raya(
+      x,
+      z,
+      0.296 + 1.629 * azar(),
+      0.021 + 0.072 * azar(),
+      -0.084 + 0.142 * azar(),
+      k % 7 === 0 ? '#99c9dc' : '#438ab1',
+    );
+  }
+  for (let i = 0; i < 612; i++) {
+    const u = (i * (perfiles.length - 1)) / 612;
+    const [x, , z] = orilla(u);
+    const f = 0.356 + 0.919 * azar();
+    const [a, , b] = orilla(u + 0.023);
+    const giro = Math.atan2(b - z, a - x);
+    raya(x + 0.71 * f, z - 0.68 * f, 0.751 + 0.873 * azar(), 0.396 + 0.262 * azar(), giro, '#42b0b3');
+    raya(x + 0.64 * f, z - 0.61 * f, 0.454 + 0.673 * azar(), 0.151 + 0.206 * azar(), giro, '#e0fffc');
+    if (i % 4 === 0) raya(x + f * 1.623, z - f * 1.524, 0.862, 0.092, giro, '#a4e0ea');
+    if (i % 3 === 0)
+      t.pieza(
+        esfera,
+        i % 2 ? '#45343b' : '#343239',
+        x + 0.371,
+        MAR - 0.158,
+        z - 0.321,
+        0.743,
+        0.485,
+        0.627,
+        0.247,
+        i,
+        0.279,
+      );
+  }
+  function espuma(x: number, z: number, w: number, d: number, n: number) {
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.3999,
+        r = 0.849 + 0.303 * azar();
+      const p = x + r * cos(a) * w,
+        q = z + r * sin(a) * d;
+      raya(p, q, 0.731 + azar() * 0.684, 0.19 + azar() * 0.394, a + PI * 0.5, i % 2 ? '#67c7c7' : '#4a9eb0');
+      raya(p, q, 0.477 + azar() * 0.713, 0.19 + azar() * 0.193, a + PI * 0.5, '#efffff');
+    }
+  }
+  espuma(-23.314, -62.41, 3.176, 4.922, 72);
+  for (const [x, z, r, h] of [
+    [67.334, -33.936, 3.145, 4.116],
+    [61.472, -40.658, 1.781, 2.515],
+  ]) {
+    espuma(x, z, r * 1.311, r * 1.483, 57);
+    for (let i = 0; i < 17; i++) {
+      const a = i * 2.399,
+        u = 0.63 + azar() * 0.693;
+      t.pieza(
+        esfera,
+        '#453a36',
+        x + r * u * cos(a),
+        MAR,
+        z + r * u * sin(a),
+        0.392 + azar() * 0.779,
+        0.389 + azar() * 0.932,
+        0.689 + azar(),
+        0.62,
+        a,
+        0.351,
+      );
+    }
+    const grande = h > 3;
+    for (const s of [-1, 1]) {
+      const altura = s === 1 || !grande ? h : h * 0.61;
+      const color = grande ? (s === 1 ? '#504442' : '#635147') : '#92613d';
+      const forma = new T.CylinderGeometry(r * 0.397, r * 0.701, altura + 0.263, 7);
+      t.pieza(
+        forma,
+        color,
+        x + s * r * 0.433,
+        MAR + altura * 0.5 - 0.153,
+        z + s * 0.257,
+        1,
+        1,
+        1,
+        -0.114,
+        s * 0.91,
+        grande ? -s * 0.206 : 0.018,
+      );
+      forma.dispose();
+      for (let j = 0; j < 4; j++)
+        t.pieza(
+          esfera,
+          j % 3 === 2 ? '#5e4d44' : color,
+          x + s * r * 0.431 + r * cos(j * 2.216) * 0.291,
+          MAR + altura * 0.447,
+          z + r * sin(j * 2.216) * 0.493,
+          r * 0.36,
+          altura * 0.562,
+          r * 0.391,
+          -0.181,
+          j,
+          -0.11 * s,
+        );
+    }
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(puntos, 3));
+  g.setAttribute('color', new T.Float32BufferAttribute(tintes, 3));
+  g.setIndex(caras);
+  g.computeVertexNormals();
+  const espumaMar = new T.Mesh(
+    g,
+    bruma(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.949, side: T.DoubleSide })),
+  );
+  espumaMar.renderOrder = -1;
+  escena.add(espumaMar);
+  return (tiempo: number) =>
+    espumaMar.position.set(0.194 * sin(tiempo * 0.853), 0.035 * cos(tiempo * 1.257), 0.329 * sin(tiempo * 0.964));
+}
+
+/** Las nubes del alisio rebasan la cresta del valle. Un solo grupo
+ * de velos elípticos pierde altura por la vertiente de sotavento. */
+function alisio(o: Obras) {
+  const n = 48;
+  const g = new T.SphereGeometry(1, 9, 5);
+  const m = new T.MeshStandardMaterial({
+    color: '#fffdf8',
+    roughness: 1,
+    transparent: true,
+    opacity: 0.367,
+    depthWrite: false,
+  });
+  const banco = new T.InstancedMesh(g, m, n);
+  const tmp = new T.Object3D();
+  const { azar } = o.t;
+  for (let i = 0; i < n; i++) {
+    const u = i / n;
+    tmp.position.set(
+      -80.637 + 17.342 * u + azar() * 3.179,
+      3.737 + 4.248 * u + 2.118 * azar() - 2.146 * cos(u * 18.431),
+      -64.441 + 47.118 * u,
+    );
+    tmp.rotation.set(-0.088, 0.213 * sin(3 * u), -0.13);
+    tmp.scale.set(4.327 + azar() * 4.394, 0.615 + 2.221 * azar(), 2.362 + azar() * 3.825);
+    tmp.updateMatrix();
+    banco.setMatrixAt(i, tmp.matrix);
+  }
+  o.t.escena.add(banco);
+  return (t: number) => banco.position.set(1.134 * sin(t * 0.097), 0.331 * cos(t * 0.173), 1.656 * sin(t * 0.078));
+}
+
+export function paisaje(o: Obras) {
+  const circular = laderas(o);
+  puntagrande(o);
+  const romper = oleaje(o),
+    nubes = alisio(o);
+  return (tiempo: number, reducir: boolean) => {
+    const t = reducir ? 0 : tiempo;
+    romper(t);
+    circular(t);
+    nubes(t);
+  };
+}

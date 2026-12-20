@@ -1,0 +1,27 @@
+import type { Sitio, Taller } from '../maqueta';
+import { obras } from './pinar-taller';
+import { bancales, barandas } from '../pena/andenes';
+import { paredones } from '../pena/basaltos';
+import { edificio } from '../pena/mirador';
+import { paisaje } from '../pena/golfo';
+import { plantar } from '../pena/jardines';
+export function trazarPena(t: Taller): Sitio {
+  const o = obras(t),
+    muros = paredones(o);
+  bancales(o);
+  barandas(o, muros);
+  edificio(o, muros);
+  plantar(o);
+  const valle = paisaje(o);
+  muros.cerrar();
+  o.cerrar();
+  return {
+    hitos: o.hitos,
+    recortables: o.recortables,
+    amarres: [],
+    enSeco: [],
+    actualizar(_dt, tiempo, _pos, _dialogo, _hablar, reducir) {
+      valle(tiempo, reducir);
+    },
+  };
+}

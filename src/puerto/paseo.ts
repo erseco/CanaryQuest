@@ -9,9 +9,8 @@ export const MUELLE = { x: -6.5, z: 3.35 };
 /** Salida por carretera hacia el otro pueblo: en Mogán queda al final del barrio del espigón. */
 export function camino(pueblo: Pueblo, desde?: Pueblo) {
   const { salidas, carretera } = PUEBLOS[pueblo];
-  if (salidas.desvio && salidas.desvio.destino === desde) {
-    const { x, z } = salidas.desvio;
-    return { x, z };
+  for (const salida of [salidas.desvio, salidas.guagua]) {
+    if (salida && salida.destino === desde) return { x: salida.x, z: salida.z };
   }
   return carretera ?? { x: pueblo === 'mogan' ? 30.6 : 13.5, z: -5.3 };
 }

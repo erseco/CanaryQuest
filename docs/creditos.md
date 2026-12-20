@@ -2234,3 +2234,22 @@ y la [descripción de la abubilla de SEO/BirdLife](https://seo.org/ave/abubilla-
 Se ha ampliado su tamaño para ver las franjas de las alas y la cresta.
 La visita a las campanas es una escena inventada. Modelo, animación y
 reclamo sintetizado originales bajo la licencia del proyecto.
+
+## Mirador de La Peña
+
+El edificio de Guarazoca es obra de César Manrique. Para situar los
+dos pisos se consultaron la [declaración de Bien de Interés Cultural](https://www.gobiernodecanarias.org/boc/2001/039/013.html)
+y el [reportaje del Colegio de Aparejadores y Arquitectos Técnicos de Tenerife](https://www.coaat-tfe.com/images/boletin/bol07.pdf#page=12)
+sobre el salón y su reforma. La ficha del [drago de CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Drago_%28Dracaena_draco_subsp._draco%29)
+describe su ramificación.
+
+Se contrastaron el [trazado en Google Maps](https://www.google.com/maps/@27.8070226,-17.9808216,95m/data=!3m1!1e3)
+y la [llegada por carretera en Street View](https://www.google.com/maps/@27.8074136,-17.9806439,651a,75y,231.32h,90t/data=!3m7!1e1!3m5!1sLsAH7v5gMZ_0LIi-CXsePw!2e0)
+con las panorámicas de [Ronan Jameson](https://www.google.com/maps/@27.807078,-17.980853,3a,75y,187.58h,79.09t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgICEq_i7mwE!2e10!3e11),
+[Alberto José Mozo Sanz](https://www.google.com/maps/@27.8069187,-17.9807609,3a,75y,123.74h,77.58t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgICErOv6zwE!2e10!3e11)
+y [Adrian Candela](https://www.google.com/maps/@27.8066915,-17.9807608,3a,75y,14.16h,92.87t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgID45JDSKQ!2e10!3e11).
+La escala de la costa se comprime para reconocer el hotel desde el
+pretil. Las pendientes, fincas, senderos, vehículos y el enlace directo
+con Las Puntas son interpretaciones del juego. Maqueta, texturas y
+postal originales bajo la licencia del proyecto. No se distribuyen
+fotos, panorámicas ni teselas de mapa.

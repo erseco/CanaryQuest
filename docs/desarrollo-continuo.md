@@ -297,6 +297,12 @@
   un recodo hacia El Cantadal. Al avanzar el diálogo se mira desde
   las coladas hacia los roques. Comprueba el regreso a La Maceta con
   la flecha y la continuación de la partida en las dos entradas.
+- **Mirador de La Peña**. Llega desde el cartel de la parada de Las
+  Puntas o desde el mapa. T recorre diez paradas por los dos ramales.
+  Avanza el texto con E para cambiar de vista. Desde el banco se descubre
+  el salón debajo del jardín. Busca los roques en el balcón superior
+  y el hotel al final de la cuesta. Al volver, el viajero aparece junto
+  a la marquesina. La visita concede su postal.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa
@@ -778,7 +784,7 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
-- La portada deja recorrer 25 paisajes y visitar el que está a la vista.
+- La portada deja recorrer 26 paisajes y visitar el que está a la vista.
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
   en los 20 originales, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
@@ -801,5 +807,5 @@
 
 ## Prioridades
 
-- Subir al Mirador de La Peña y reconocer Las Puntas y los Roques de Salmor desde el risco.
+- Bajar desde el porche de La Peña hasta los ventanales del comedor.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

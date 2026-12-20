@@ -373,6 +373,10 @@ export const VISITAS = {
     nombre: 'Pedro Barba', zona: 'Teguise · La Graciosa',
     descripcion: 'Haz bajar la marea en el embarcadero. Sigue el camino de las caleras hasta el pozo que se esconde bajo el mar.',
   },
+  'la-pena': {
+    nombre: 'Mirador de La Peña', zona: 'Valverde · El Hierro',
+    descripcion: 'Asómate a El Golfo desde los jardines de César Manrique. Busca el hotel junto al mar y baja a la terraza del restaurante.',
+  },
   'los-reyes': {
     nombre: 'Santuario de Los Reyes', zona: 'La Frontera · El Hierro',
     descripcion: 'Cruza el arco del patio, haz sonar las dos campanas y busca la cancela en el camino de los pastores.',
@@ -1042,7 +1046,7 @@ export const GOLFO = {
   cruceSalmor: 'Toca un banco del mirador para fotografiar las aves. El camino de losas sigue hacia El Cantadal.',
   paradaSalmor: {
     nombre: 'Parada de Puntagrande',
-    texto: '¡Qué bien se está a la sombra! Desde aquí se ve el hotel de lado. Sigue el murete de piedra hasta los bancos que miran al mar.',
+    texto: 'Desde aquí se ve el hotel de lado. Sigue el murete hasta los bancos o toca el cartel de La Peña para subir al mirador.',
   },
   salmor: {
     nombre: 'Mirador de los Roques de Salmor',
@@ -3935,6 +3939,63 @@ export const NAVE_REYES = {
       texto: 'La imagen lleva un manto que se puede cambiar. En la Bajada, los pueblos se turnan para llevarla en andas hasta Valverde.',
       reverso: 'Cuenta las tres cabezas con alas a sus pies. Son querubines. El retablo se rehízo en 2010 y conserva piezas de tea del siglo XVIII.' },
   ],
+};
+
+export const PASEO_PENA = {
+  bienvenida: 'Sigue las losas hacia el mar. T recorre los dos miradores y baja a la terraza.',
+  rotulo: 'Mirador de La Peña', direccion: 'Las Puntas', jardin: 'Guarazoca',
+};
+export const PENA = {
+  palmas: {
+    nombre: 'Dos caminos entre palmeras', atajo: 'A las palmeras',
+    texto: 'Estamos en Guarazoca, en lo alto del risco de La Peña. Al llegar a las macetas hay que elegir camino.',
+    reverso: 'A la izquierda, la casita de teja. A la derecha, el banco de piedra. Ve primero al banco. Desde allí se entiende el secreto de la casa.',
+  },
+  risco: {
+    nombre: 'El banco del risco', atajo: 'Al banco',
+    texto: 'Apoya la espalda en la piedra. Desde este banco se ve el valle de El Golfo. Las tiras blancas entre los cultivos son invernaderos.',
+    reverso: 'Mira la casa de lado. Bajo el jardín asoma una fila de ventanales. ¡Hay otro piso colgado del risco!',
+  },
+  roques: {
+    nombre: 'Los dos Salmores', atajo: 'Ver los roques',
+    texto: 'Busca dos manchas oscuras entre las olas. El Roque Grande queda más cerca de la isla. El Roque Chico está más adentro en el mar.',
+    reverso: 'La espuma dibuja cada roca por separado. Ambos roques y los pequeños bajíos que los rodean forman parte de una reserva natural.',
+  },
+  cubierta: {
+    nombre: 'Un jardín en el tejado', atajo: 'Al jardín',
+    texto: 'Entre las flores asoma una chimenea de piedra. ¿Qué pintará una chimenea en un jardín?',
+    reverso: 'Bajo el picón está el techo del restaurante. César Manrique cubrió de plantas esta parte del edificio. Desde arriba casi desaparece.',
+  },
+  entrada: {
+    nombre: 'La puerta de cristal', atajo: 'Al porche',
+    texto: 'Teja curva, piedra del lugar y madera. Desde el camino parece una casita herreña. Acércate al cristal.',
+    reverso: 'La luz atraviesa el porche. Al otro lado de la puerta, una escalera baja al comedor que acabas de ver desde fuera.',
+  },
+  drago: {
+    nombre: 'El drago del recodo', atajo: 'Al drago',
+    texto: 'Sigue las ramas del drago con el dedo. Cada vez que un tallo florece, deja paso a varias ramas nuevas.',
+    reverso: 'Mira la copa desde arriba. Las hojas se juntan en ramos en las puntas. El sendero baja por detrás del tronco.',
+  },
+  revuelta: {
+    nombre: 'La vuelta del risco', atajo: 'Bajar la cuesta',
+    texto: 'Las piedras oscuras del pretil tienen motitas de color. En los muros de la isla crecen líquenes blancos y anaranjados.',
+    reverso: 'La casa ya se ve entera. Sigue el pasamanos de madera hasta la cristalera.',
+  },
+  cristalera: {
+    nombre: 'Una ventana a El Golfo', atajo: 'Al ventanal',
+    texto: 'El salón sigue la curva de la peña. Las ventanas llegan de lado a lado, hasta donde la roca vuelve a tapar la vista.',
+    reverso: 'Ahora mira hacia fuera. Al pie del risco, la carretera cruza el valle entre las fincas. Sigue una de las curvas con el dedo.',
+  },
+  puntas: {
+    nombre: 'Puntagrande a vista de pájaro', atajo: 'Buscar el hotel',
+    texto: 'Busca el muelle que se adentra en el mar. En la punta hay una casa de piedra con ventanas blancas.',
+    reverso: '¡El Hotel Puntagrande! Desde el hotel puedes caminar hacia la izquierda por la costa hasta las piscinas de La Maceta.',
+  },
+  tejas: {
+    nombre: 'La cumbrera de La Peña', atajo: 'Volver por detrás',
+    texto: 'Desde el camino alto, las palmeras asoman por encima de la teja. ¿Dónde quedaron la cristalera y el jardín?',
+    reverso: 'Para bajar a Las Puntas, rodea el jardín y busca el cartel en el suelo rojo de la entrada.',
+  },
 };
 
 export const PASEO_REYES = {

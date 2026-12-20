@@ -90,6 +90,13 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(-10, 2, 20, 2, miel);
     for (const x of [-6, 2]) caja(x, 4, 3, 3, miel);
     ola();
+  } else if (id === 'la-pena') {
+    // Cumbrera de teja y cristalera bajo el jardín del mirador.
+    g.fillStyle(0xd85b35).fillTriangle(-8, -4, 3, -10, 9, -4);
+    caja(-5, -4, 12, 4, papel);
+    caja(-10, -1, 20, 2, miel);
+    for (const x of [-9, -4, 1, 6]) caja(x, 2, 4, 5, agua);
+    trazo(-7, 8, 10, 8);
   } else if (id === 'los-reyes') {
     // Una nave encalada y la espadaña a la derecha.
     caja(-9, 0, 12, 8, papel);
