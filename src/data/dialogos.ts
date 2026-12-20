@@ -160,7 +160,7 @@ export const DIALOGOS: Record<string, string[]> = {
     '¡Miauu! Bizcocho te roza la pierna con la frente. Luego se vuelve y mira escaleras abajo.',
     'Ya se fía de ti. Tienes un corazón más. Bizcocho se sienta a tus pies y te mira.',
   ],
-  'bizcocho-completada': ['¡Gracias, mi cielo! Aquí siempre tendrá su cesta y un trocito de mi bufanda para dormir.'],
+  'bizcocho-completada': ['¡Gracias, mi cielo! Aquí siempre tendrá su cesta y la mantita que le tejí para dormir.'],
 };
 
 export const PAUSA = {
@@ -568,11 +568,11 @@ export const RISCO = {
 export const BIZCOCHO = {
   nombre: 'Bizcocho',
   pregunta: '¿Quieres adoptar a Bizcocho?',
-  propuesta: 'Doña Carmen te lo confía. Bizcocho te seguirá por las islas. Si prefieres esperar, podrás volver a su cesta en el Risco.',
+  propuesta: 'Doña Ana te lo confía. Bizcocho te seguirá por las islas. Si prefieres esperar, podrás volver a su cesta en el Risco.',
   adoptar: 'Sí, adoptarlo', esperar: 'Ahora no',
   contigo: 'Bizcocho te acompaña. En Menú → Mi viajero puedes dejarlo descansar o volver a llamarlo.',
   viaje: 'De viaje con Bizcocho',
-  invitacion: 'Bizcocho te espera con doña Carmen. Acércate a la cesta para adoptarlo.',
+  invitacion: 'Bizcocho te espera con doña Ana. Acércate a la cesta para adoptarlo.',
   paso: 'Seguir a Bizcocho',
   buscar: 'Buscar a Bizcocho',
   volver: 'Volver con Bizcocho',
@@ -581,9 +581,9 @@ export const BIZCOCHO = {
   cerca: 'Está en el callejón. Párate cerca de él y espera a que se acerque.',
   casa: 'La cesta de Bizcocho',
   encuentro: 'Ya confía en ti. Al cerrar el diálogo empezará a bajar hacia la avenida.',
-  llegada: 'Bizcocho baja por las escaleras. Acompáñalo hasta la cesta de doña Carmen.',
-  juntos: 'Bizcocho descansa con doña Carmen. Acércate a la cesta para verlo.',
-  cesta: 'Doña Carmen forró la cesta con un trocito de su bufanda. Bizcocho amasa la lana, primero con una pata y luego con la otra.',
+  llegada: 'Bizcocho baja por las escaleras. Acompáñalo hasta la cesta de doña Ana.',
+  juntos: 'Bizcocho descansa con doña Ana. Acércate a la cesta para verlo.',
+  cesta: 'Doña Ana le tejió a Bizcocho una manta de rayas. Bizcocho amasa la lana, primero con una pata y luego con la otra.',
   ronroneo: 'Fíjate en la punta blanca de la cola. Aún se mueve un poquito… ¡Se quedó dormido!',
   rastro: [
     'Busca al gato del pañuelo azul en Domingo Guerra del Río, junto al castillo.',

@@ -66,6 +66,8 @@ describe('Risco de San Nicolás', () => {
     }
     const callejon = { x: 5.0, z: 41.8 };
     expect(rutaPuerto(origen, callejon, 'risco-san-nicolas').at(-1)).toEqual(callejon);
-    expect(PUEBLOS['risco-san-nicolas'].personaje?.npc).toBe('vecina-risco');
+    expect(PUEBLOS['risco-san-nicolas'].personaje).toMatchObject({
+      npc: 'vecina-risco', nombre: 'Doña Ana', mision: 'bizcocho',
+    });
   });
 });

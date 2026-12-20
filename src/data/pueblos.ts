@@ -3478,11 +3478,11 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     municipio: 'Las Palmas de Gran Canaria',
     personaje: {
       npc: 'vecina-risco',
-      nombre: 'Doña Carmen',
+      nombre: 'Doña Ana',
       x: 31.95,
       z: 4.22,
       encargo: 'Rescata a Bizcocho',
-      buscar: 'Doña Carmen busca a su gatito en la Avenida Primero de Mayo.',
+      buscar: 'Doña Ana, la del pañuelo palestino rojo y blanco, busca a su gatito en la avenida Primero de Mayo.',
       mision: 'bizcocho',
     },
     poi: 'risco-san-nicolas',

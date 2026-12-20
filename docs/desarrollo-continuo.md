@@ -555,7 +555,7 @@
   Los puentes más largos se pliegan en dos para dejar la rueda a la vista.
 
 - **Risco de San Nicolás**. Las rampas enlazan con el rellano de cada
-  callejón. Habla con doña Carmen. Sigue las huellas o usa B para ir
+  callejón. Habla con doña Ana. Sigue las huellas o usa B para ir
   hacia el gatito del pañuelo azul. Párate un momento a su lado. En
   `refugio` se guarda la última esquina que te enseña. Tras pasar por
   Turia, Tajo y Venus, entra en Saturno desde el mirador. Al terminar,
