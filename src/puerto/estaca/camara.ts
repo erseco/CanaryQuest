@@ -156,20 +156,23 @@ export function mirarEstaca(
   const u = sin(giro),
     f = (1 - cos(giro)) / 2,
     v = (i: number) => lerp(a[i], b[i], f);
-  if (p.motivo === 'marina' && p.vuelo) {
+  if (p.motivo === 'marina' && p.vuelo?.amplitud !== undefined) {
     // Acompañamos al mismo ejemplar desde el este. Abrir la lente
     // al batir para que quepan las dos puntas en formato vertical.
-    const vuelo = p.vuelo.amplitud ?? 0;
+    // La primera página mira las tablas. La segunda gira en torno al
+    // ave incluso al interrumpir la transición con P o con un arrastre.
+    const vuelo = p.vuelo.amplitud;
+    const angulo = .507 * sin(giro - p.segunda);
     const lado = 1.955 - 1.082 * s(p.x, 6.46, 9.812) * s(p.z, 7.116, 10.77);
     const alto = 0.624 + 0.574 * vuelo,
       fondo = -1.571 - 1.035 * vuelo;
-    ajustar(c, min(v(6), v(7) * c.aspect) * (1 - 0.332 * f * vuelo) * clamp(ampliacion, 0.8, 1.128));
+    ajustar(c, min(b[6], b[7] * c.aspect) * (1 - 0.332 * vuelo) * clamp(ampliacion, 0.8, 1.128));
     c.position.set(
-      lerp(a[0], p.x + lado, f) + x * u,
-      lerp(a[1], p.y + alto, f) + h * abs(u),
-      lerp(a[2], p.z + fondo, f) + z * u,
+      p.x + lado * cos(angulo) + fondo * sin(angulo),
+      p.y + alto,
+      p.z + fondo * cos(angulo) - lado * sin(angulo),
     );
-    c.lookAt(lerp(a[3], p.x, f), lerp(a[4], p.y, f), lerp(a[5], p.z, f));
+    c.lookAt(p.x, p.y, p.z);
     return;
   }
   ajustar(c, min(v(6), v(7) * c.aspect) * clamp(ampliacion, 0.8, 1.128));

@@ -3403,7 +3403,7 @@ export async function abrirPuerto(
           iluminar(1);
         }
         const cola = detalle.segunda;
-        if (movimientoReducido.matches) angulo = cola;
+        if (movimientoReducido.matches || (estaca && detalle.vuelo)) angulo = cola;
         else giroRincon = angulo + Math.atan2(Math.sin(cola - angulo), Math.cos(cola - angulo));
       }
       refrescar();
@@ -4690,6 +4690,7 @@ export async function abrirPuerto(
     }
     else if (enVitrina && museo) museo.acercar(camara, distancia, ancho, alto);
     else if (detalle) {
+      if (siguiendoGaviota) angulo = T.MathUtils.clamp(angulo, Math.PI / 2, Math.PI * 1.5);
       mirarDetalle(camara, detalle, angulo, distancia);
       // El pie permanece oculto mientras se toca el instrumento. Medir
       // una vez al regresar al paseo o tras un cambio de orientación.

@@ -135,7 +135,9 @@ describe('Puerto de La Estaca', () => {
       mover(1 / 30, i / 30, 4.52, -2.817, false, c, d);
       posiciones.add(d.vuelo.pose);
       if (i > 90 && ave.position.distanceTo(pie) < 0.002) vuelve = true;
-      mirarDetalle(c, d, Math.PI, DISTANCIA_INICIAL);
+      // Se puede pausar con el giro de página a medias, girar
+      // manualmente y reanudar sin perder el ave.
+      mirarDetalle(c, d, [0, 0.719, 1.571, Math.PI, -1.571][i % 5], DISTANCIA_INICIAL);
       c.updateMatrixWorld(true);
       const p = ave.position.clone().project(c);
       if (!ave.visible || Math.hypot(p.x, p.y) > 0.001 || Math.abs(p.z) > 1) throw Error(String(i));

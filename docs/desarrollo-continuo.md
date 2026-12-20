@@ -164,7 +164,8 @@
   la placa de Mundi, la subida a Valverde y La Caleta, el varadero de las
   barcas, los pantalanes, el muelle pesquero y la playa con sus balsas.
   En la segunda vista del pantalán, J sigue a la gaviota a cámara lenta
-  y P la detiene o cambia de postura. Se simularon los once rincones,
+  y P la detiene o cambia de postura. Pausar nada más pulsar E y girar
+  con el dedo debe mantener el ave en cuadro. Se simularon los once rincones,
   el embarque y su cancelación, la vuelta al mapa, las dos carreteras y
   continuar desde la portada antes del regreso en ferry.
 - **La Caleta**. El Horno conecta por la acera y el paso de cebra con el
