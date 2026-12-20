@@ -67,6 +67,13 @@ Pulsa J o el botón de pantalla para ir a la escalera. Avanza con E y
 vuelve a pulsar J para subir al campanario. Continúa para oír el bronce,
 pasa al mirador con J y baja de nuevo a la plaza.
 
+En la plaza, T lleva al terrero Ramón Méndez. Vuelve a pulsar T para
+entrenar con Dácil y Yaiza en **Dos en la arena**. Toca las huellas o
+arrastra para seguirlas. Con teclado, mueve a la pareja con las flechas
+o WASD y suelta para plantar los pies. E frena, H activa la guía por
+pasos y R recoloca a las luchadoras. Tras quince apoyos puedes girar
+el banderín de Joapira en la mochila.
+
 En la costa de Valverde hay un enlace entre La Caleta y El Tamaduste.
 En la **Casa del camión de lata** puedes hablar con Celia y conducir por su
 pista de juguete. Toca el cesto, el carril libre o el otro camión. Con teclado

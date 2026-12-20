@@ -1,0 +1,39 @@
+.cuaderno .banderin-joapira {
+  background: radial-gradient(ellipse at center top, #357478, #123647);
+  color: #fff5da;
+  margin: 0.36rem auto 1rem;
+  border-radius: 0.62rem;
+  max-width: min(100%, 21rem);
+  text-align: center;
+  padding: 0.35rem 0.45rem 0.6rem;
+}
+.banderin-joapira canvas {
+  display: block;
+  width: 88%;
+  margin: auto;
+  height: auto;
+}
+.banderin-joapira figcaption span {
+  display: block;
+  font:
+    600 0.94rem/1.26 'Trebuchet MS',
+    sans-serif;
+  padding: 0.35rem 0.49rem 0.65rem;
+  min-height: 2.55em;
+}
+.banderin-joapira figcaption button {
+  min-height: 44px;
+  font:
+    600 0.94rem 'Trebuchet MS',
+    sans-serif;
+  padding: 0.29rem 0.71rem;
+  color: #152d42;
+  background: #ffc75a;
+  border: 2px solid #fff4bc;
+  border-radius: 1.75rem;
+  cursor: pointer;
+}
+.banderin-joapira figcaption button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}

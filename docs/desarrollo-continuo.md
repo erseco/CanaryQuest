@@ -161,6 +161,12 @@
   IGN ni OpenStreetMap. Se contrastaron la plaza y las calles de acceso
   con Maps y Street View. La cima se interpreta a partir de las fuentes
   insulares. La nueva postal se obtuvo del renderizado por software.
+- **Dos en la arena**. T lleva al terrero y abre el entrenamiento.
+  Toca las huellas o arrastra. Con las flechas, suelta dentro del aro
+  o frena con E. H permite avanzar de apoyo en apoyo. R recoloca a la
+  pareja. Se conserva cada paso. Tras las tres series, gira el banderín
+  en la mochila. Se simularon caídas, pausa, recarga, giro de pantalla,
+  juego libre, movimiento reducido y regreso a Mogán sin duplicar el premio.
 - **Guinea**. Enlace en ambos sentidos con Las Puntas. La recepción
   encuadra el Rodadero. El cristal acerca al lagarto gigante. En el
   poblado, los caminos enlazan la casa del peine, el aljibe, la era,
@@ -692,6 +698,6 @@
 
 ## Prioridades
 
-- Jugar en el terrero Ramón Méndez y descubrir el saludo y la ayuda al terminar la agarrada.
+- Recorrer la costa hasta Pedro Barba y encontrar las huellas de su pasado pesquero.
 - Volver a Santa María de Betancuria y al interior del observatorio.
-- Ampliar el recorrido desde Caleta de Sebo y enlazarlo con la memoria de sus habitantes.
+- Contrastar los controles de la plaza de Candelaria en un móvil real.

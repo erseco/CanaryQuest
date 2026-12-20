@@ -1,0 +1,44 @@
+dialog.diorama.brega {
+  background: linear-gradient(#36232adb, transparent 23%, transparent 71%, #291d25f0);
+}
+.brega p {
+  background: #342632f5;
+  border-color: #ffe8b7;
+}
+.brega.plantada p {
+  color: #fff9dd;
+  background: #104c4ef7;
+  border-color: #9cfff5;
+}
+.brega .campo {
+  cursor: crosshair;
+}
+@media (max-width: 380px) {
+  .brega .mandos button:not(.volver) {
+    padding-inline: 0.4em;
+    min-width: 4.7rem;
+  }
+  .brega h2 {
+    font-size: 16px;
+  }
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  .brega .mandos .guia {
+    font-size: 12px;
+    padding-inline: 0.15em;
+  }
+  .brega header h2 {
+    font-size: 16px;
+  }
+  .brega header small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 340px) and (min-aspect-ratio: 7/5) {
+  .brega header h2 {
+    font-size: 15px;
+  }
+  .brega .mandos button {
+    min-height: 39px;
+  }
+}

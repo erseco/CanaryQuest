@@ -7,7 +7,7 @@ import { tallerDePiezas } from './piezas';
 export type Apoyo = { posicion: T.Vector3; giro: T.Quaternion };
 export const SEMICADERA = 0.116;
 
-export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'guardiana' | 'graciosero' | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia' | 'vecina' | 'geologa' | 'cabrero' | 'cafetero' | 'cocinera' | 'panadera' | 'astronoma') {
+export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio | 'guardiana' | 'graciosero' | 'pescador' | 'quesera' | 'fotografa' | 'veraneante' | 'bordadora' | 'guia' | 'vecina' | 'geologa' | 'cabrero' | 'cafetero' | 'cocinera' | 'panadera' | 'astronoma' | 'arbitra') {
   const { pieza, reunir, bola, cubo } = tallerDePiezas();
   const poste = new T.CylinderGeometry(0.48, 0.55, 1, 10);
   const redondo = new T.IcosahedronGeometry(0.5, 1);
@@ -23,13 +23,14 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
   const nira = oficio === 'guardiana';
   const buzo = oficio === 'fotografa';
   const bordadora = oficio === 'bordadora';
+  const arbitra = oficio === 'arbitra';
   const astronoma = oficio === 'astronoma';
   const geologa = oficio === 'geologa';
   const verano = oficio === 'veraneante';
   const cabrero = oficio === 'cabrero';
   const cafetero = oficio === 'cafetero';
   const cocina = oficio === 'cocinera', panadera = oficio === 'panadera';
-  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', graciosero: '#fff1d2', guardiana: '#247d76', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354', guia: '#ce5d29', vecina: '#47878f', astronoma: '#24416c', geologa: '#356477', cabrero: '#4d7463', cafetero: '#f5e1c4', cocinera: '#ffcf73', panadera: '#9ac2c2' }[oficio]
+  const camisa = oficio ? { lonja: '#eff6d3', barro: '#9e4441', red: '#38989b', pescador: '#df9448', graciosero: '#fff1d2', guardiana: '#247d76', quesera: '#ffead2', fotografa: '#152e49', veraneante: '#b63e4d', bordadora: '#aa3354', guia: '#ce5d29', arbitra: '#fffce7', vecina: '#47878f', astronoma: '#24416c', geologa: '#356477', cabrero: '#4d7463', cafetero: '#f5e1c4', cocinera: '#ffcf73', panadera: '#9ac2c2' }[oficio]
     : pastor ? '#c89860' : '#168897';
   const piel = '#e6a370', cuero = '#9e4c2b', hilo = '#ffae4b', pelo = panadera ? '#6d4934' : nira ? '#3d2533' : felo ? '#c1bab0' : cafetero ? '#726762' : cabrero ? '#6d4938' : oficio === 'vecina' ? '#aaa1a0' : bordadora ? '#575063' : verano ? '#c8b7a3' : pastor ? '#a68862' : '#4a2d23';
   const pelvis = articulacion(grupo, 0, CADERA);
@@ -124,6 +125,16 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
         pieza('#327679', l * 0.077, 0.206 - i * 0.118, 0.226, 0.074, 0.066, 0.01, undefined, 0, 0, 0.78);
     }
     pieza('#bd3750', 0, -0.106, 0.226, 0.327, 0.032, 0.013);
+  } else if (arbitra) {
+    // Polo claro, silbato de metal y cordón azul.
+    for (const l of [-1, 1]) {
+      pieza('#182c51', l * .062, .323, .195, .014, .264, .019, cubo, .011, 0, -.489 * l);
+      pieza('#193854', l * .099, .421, .118, .097, .088, .067, cubo, 0, 0, .477 * l);
+    }
+    pieza('#ffa938', .164, .301, .144, .065, .075, .029, cubo, 0, .388, .784);
+    pieza('#243658', 0, .028, 0, .503, .067, .383, poste);
+    pieza('#8398a4', 0, .191, .201, .063, .082, .049, cubo, .253);
+    pieza('#cedcde', 0, .147, .216, .078, .058, .053, redondo);
   } else if (astronoma) {
     // Anorak de cuadros acolchados, bufanda a rayas y pase de visitante.
     for (let i = 0; i < 4; i++)
@@ -258,6 +269,13 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
     }
     pieza('#d2f3c9', 0, 0.344, 0.057, 0.072, 0.068, 0.077, bola);
     pieza('#22a494', 0, 0.205, -0.319, 0.219, 0.194, 0.219, redondo);
+  } else if (arbitra) {
+    pieza(pelo, 0, .126, -.044, .607, .393, .546, redondo);
+    pieza('#513139', -.149, .152, .153, .306, .152, .197, redondo, 0, .416, .571);
+    pieza('#3e2734', .092, .166, .166, .362, .144, .181, redondo, 0, -.253, -.41);
+    pieza('#ffb541', 0, .178, -.302, .176, .152, .121, redondo);
+    pieza('#513139', 0, .047, -.375, .272, .381, .175, redondo, .429);
+    for (const s of [-1, 1]) pieza(pelo, s*.244, .082, .062, .098, .208, .162, redondo);
   } else if (astronoma) {
     const montura = new T.TorusGeometry(.081, .012, 5, 16);
     for (const l of [-1, 1]) {

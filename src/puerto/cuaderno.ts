@@ -1,4 +1,5 @@
 import { cuantasLuces } from '../sistemas/AgujaTeide';
+import { BANDERIN } from '../sistemas/Apoyos';
 import { CAJA_SARO } from '../sistemas/TablasDomingo';
 import { PASAJE_TRIANA } from '../sistemas/Tranvia';
 import { TIRA } from '../sistemas/Rafagas';
@@ -70,6 +71,13 @@ export function crearCuaderno(partida: Partida, reintentar: () => void, verTalla
         contenido.append(aviso);
       }
       if (tipo === 'inventario') {
+        if (partida.inventario.includes(BANDERIN)) {
+          const figura = document.createElement('figure');
+          contenido.append(figura);
+          void import('./joapira/banderin').then(({ deJoapira }) => {
+            if (dialogo.open && figura.isConnected) deJoapira(figura);
+          }).catch(() => figura.remove());
+        }
         if (partida.inventario.includes(BILLETE)) {
           const marco = document.createElement('figure');
           contenido.append(marco);

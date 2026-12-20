@@ -1,3 +1,4 @@
+import { BANDERIN, marcaDeBrega } from './Apoyos';
 import { CAJA_SARO, marcaDomingo, type MarcaDomingo } from './TablasDomingo';
 import { leerRepique, type Golpe } from './Repique';
 import { CHAPA, recuperarCanes, type HuellaCanes } from './ParejasSantaAna';
@@ -84,6 +85,8 @@ export interface Partida {
   /** Últimas dos losas firmes de la ronda de Santa Ana. */
   canes?: HuellaCanes;
   domingo?: MarcaDomingo;
+  /** Apoyos completos en las tres series de Joapira. */
+  brega?: number;
   /** Sala de la brújula, puentes levantados y última losa del viajero. */
   disco?: HuellaSol;
   /** Luces que ya han atravesado el disco en el encuentro con Guayota. */
@@ -177,6 +180,11 @@ export const SaveManager = {
         const h = !dato.inventario.includes(SOL) && recuperarSol(dato.disco);
         if (h) dato.disco = h;
         else delete dato.disco;
+      }
+      if (dato.brega !== undefined) {
+        const marca = !dato.inventario.includes(BANDERIN) && marcaDeBrega(dato.brega);
+        if (marca) dato.brega = marca;
+        else delete dato.brega;
       }
       if (dato.domingo !== undefined) {
         const marca = !dato.inventario.includes(CAJA_SARO) && marcaDomingo(dato.domingo);

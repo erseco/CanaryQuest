@@ -2043,3 +2043,13 @@ Para la grada en media luna y los círculos de cal, véanse la
 y las [reglas de la Federación de Lucha Canaria](https://fedluchacanaria.com/archivos/reglasDeporteLuchaCanaria.pdf#page=2).
 El vuelo, la maqueta, su postal y el repique sintetizado son de creación
 propia y se distribuyen con la licencia del proyecto. El ritmo es inventado.
+
+El saludo, la definición de caída y la ayuda para levantarse en
+**Dos en la arena** se basan en las reglas primera y segunda de la
+[Federación de Lucha Canaria](https://fedluchacanaria.com/archivos/reglasDeporteLuchaCanaria.pdf#page=2).
+Los [ejercicios escolares de equilibrio](https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/.content/publicaciones/archivos/documento/unidades_didactica_lucha_canaria.pdf#page=43)
+sirvieron de referencia para plantear una actividad cooperativa.
+Las tres series y las huellas móviles se inventaron para el juego.
+Dácil y Yaiza son personajes ficticios. Modelos articulados, vestuario,
+banderín, animación y efectos sonoros de creación propia, distribuidos
+con la licencia del proyecto.
