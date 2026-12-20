@@ -1,0 +1,71 @@
+dialog.diorama.merienda {
+  background: linear-gradient(#103043bd, transparent 24%, transparent 73%, #123039dc);
+}
+.merienda .campo {
+  position: relative;
+  cursor: ew-resize;
+}
+.merienda.pausado .campo,
+.merienda.cruzar .campo {
+  cursor: auto;
+}
+.merienda .campo button {
+  position: absolute;
+  touch-action: none;
+  top: 4%;
+  min-width: clamp(48px, 14%, 94px);
+  aspect-ratio: 1.28;
+  padding: 0;
+  font:
+    700 clamp(25px, 6vmin, 38px)/1 system-ui,
+    sans-serif;
+  color: #fff5cb;
+  background: #104347d9;
+  border: 2px solid #fff4bb;
+  box-shadow: 0 3px #47392470;
+}
+.merienda .babor {
+  left: 1%;
+}
+.merienda .estribor {
+  right: 1%;
+}
+.merienda .campo .avisa {
+  color: #271d12;
+  background: #ffca54;
+  border-color: #fff8bb;
+  box-shadow:
+    0 4px #a95b25,
+    0 0 15px #ffdc72c7;
+}
+.merienda .campo .baja {
+  transform: translateY(3px);
+  background: #17745b;
+  color: #fff4af;
+  box-shadow: 0 2px #0f443c;
+}
+.merienda.alerta p {
+  background: #622520f2;
+  border-color: #ffc876;
+}
+.merienda p {
+  background: #07383ff5;
+  border-color: #ffe097;
+}
+.merienda .principal[aria-disabled='true'] {
+  background: #113a3d;
+  color: #ddf0e2;
+  border-color: #9fc6b5;
+  box-shadow: none;
+  cursor: default;
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.merienda[open] {
+    background: linear-gradient(to right, transparent 45%, #102d3917 64%, #122f35ef 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .merienda .campo .baja {
+    transform: none;
+  }
+}

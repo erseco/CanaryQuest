@@ -954,7 +954,8 @@ export const CUADERNO = {
     'panuelo-de-las-dos-coladas': 'Lola bordó los tres charcos de La Maceta. El mar llena las piscinas y, en los lavaderos, las familias sacaban agua salobre del pozo para hacer la colada.',
     'cuaderno-de-bajamar': 'El juyón se refugia bajo un callao. El burgado fabrica su concha. La brujita de roca busca una vacía. Vuelve a La Caleta para jugar otra vez.',
     'veleta-de-la-pena': 'Volaste como un cernícalo desde La Peña hasta las piscinas. Gira la veleta y mira de cerca cómo abre la cola para quedarse en el aire.',
-    'caja-de-quesadillas': 'Dácil te guardó tres quesadillas en una caja con el Hotel Puntagrande pintado en la tapa. Ábrela para recordar cómo las hiciste.',
+    'caja-de-quesadillas': 'Tres flores de queso. Dácil pintó el Hotel Puntagrande en la tapa. Toca la fachada del hotel para merendar con Yaiza o abre la caja para leer la receta.',
+    'pardela-de-papel': 'Yaiza dobló el papel de la merienda hasta darle alas de pardela. Si miras a lo largo del muelle de Las Puntas, verás planear a las de verdad.',
     'visor-de-garafia': 'Alineaste los reflejos en el simulador del GTC. Abre el visor para girar un cúmulo, una nebulosa y dos galaxias.',
     'caminero-de-cuerda': 'Encontraste orugas, grillos y saltamontes en La Dehesa. La llave mueve las patas y las alas de este bisbita de madera.',
     'trio-de-barro': 'Afinaste tres réplicas con arena en Betancuria. Tócalas aquí para guardar una melodía de hasta doce notas.',
@@ -1001,6 +1002,7 @@ export const CUADERNO = {
     'chapa-de-los-canes': 'Chapa de los canes',
     'veleta-de-la-pena': 'Veleta de La Peña',
     'caja-de-quesadillas': 'Caja de quesadillas',
+    'pardela-de-papel': 'Pardela de papel',
     'visor-de-garafia': 'Visor de Garafía',
     'caminero-de-cuerda': 'Caminero de cuerda',
     'trio-de-barro': 'Trío de barro',
@@ -3945,6 +3947,32 @@ export const NAVE_REYES = {
   ],
 };
 
+export const MERIENDA = {
+  fachada: 'Toca el hotel o las letras de La Frontera para llevar la merienda a Yaiza. La puerta azul da a la colección naval.',
+  titulo: 'La merienda del muelle', abrir: 'B · Merienda', seguir: 'B · Seguir reparto', repetir: 'B · Repartir otra vez',
+  mandos: '← → Equilibrar · E acción · H por pasos · P pausa · R reintentar · Esc salir',
+  etapa: (n:number) => `Las Puntas · ${n+1}/3`,
+  tramos: ['Tras la ermita', 'El mirador', 'Entre dos calas'],
+  volver: 'Repetir este tramo del muelle', guia: 'Por pasos', directo: 'En marcha',
+  salir: 'Volver', iniciar: 'En camino', paso: 'Dar un paso', agarrar: 'Sujetar', usado: 'Usado',
+  izquierda: 'Bajar el lado izquierdo de la bandeja', derecha: 'Bajar el lado derecho de la bandeja',
+  previo: '¡Que viene viento! Toca a un lado para bajar la bandeja hacia allí. Mantén la caja entre las franjas verdes.',
+  leccion: 'Sigue la flecha que brilla para sujetar la caja. También puedes pulsar «Dar un paso».',
+  turno: (n:number,total:number,dir:number) => `Paso ${n} de ${total}. ${dir<0?'Baja la izquierda. ←':'Baja la derecha. →'} Así la caja vuelve al centro.`,
+  pausa: 'El viajero ha dejado la bandeja a resguardo. Continúa cuando quieras.',
+  sostener: 'Si la caja se desliza, toca el lado que brilla o pulsa la flecha. «Sujetar» la centra una vez por tramo.',
+  apoyo: 'La caja está a salvo por un momento. Podrás volver a sujetarla en el tramo siguiente.',
+  compensar: 'Usa las flechas o toca los lados para compensar el viento. Suelta al acercarte al centro.',
+  tope: ['La caja se ha ido a la derecha. Toca a la izquierda para seguir. ←', 'La caja se ha ido a la izquierda. Toca a la derecha para seguir. →'],
+  vista: [
+    '¡Primer tramo! ¿Ves la piedra negra junto al agua? El hotel está al final del muelle.',
+    'Mira el cartel de La Maceta. El sendero sale a la izquierda. Nosotros seguimos hacia la puerta azul.',
+  ],
+  avanzar: 'Seguir', otra: 'Otra vez', premio: 'Pardela de papel',
+  fin: '¡Tres flores para merendar! Yaiza reparte las quesadillas y te pliega una pardela con el envoltorio. Búscala en tu mochila.',
+  conocida: '¡Aún llevas nuestro banderín! Hoy te regalo una pardela. La hice con el papel de los dulces de Dácil.',
+  practica: '¡Otra merienda en el muelle! Yaiza ha doblado las alas de tu pardela para que planee mejor.',
+};
 export const CERNIDO = {
   titulo: 'El ojo del cernícalo', abrir: 'B · Volar', seguir: 'B · Seguir vuelo', repetir: 'B · Volver a volar',
   regalo: 'Veleta de La Peña', ver: 'Girar la veleta', cuaderno: 'Observar las alas y la cola del cernícalo',
@@ -3982,6 +4010,7 @@ export const CERNIDO = {
 };
 
 export const QUESADILLAS = {
+  mapaHotel: 'Ver hotel',
   titulo: 'Las flores de Dácil',
   abrir: 'B · Cocinar', seguir: 'B · Seguir', repetir: 'B · Otra tanda',
   regalo: 'Caja de quesadillas', caja: 'Abrir la caja', cuaderno: 'Ver las tres flores y la receta de Dácil',
@@ -4014,7 +4043,7 @@ export const QUESADILLAS = {
   fuera: '¡A la caja! Vamos con las demás.',
   mover: 'Acercar', verter: 'Verter', dorar: 'Dorar', sacar: 'Sacar', esperar: 'Al fuego',
   siguiente: ['A los moldes', 'Al horno'], paso: 'En marcha',
-  lista: '¡Tres flores para llevar! Abre tu caja en el inventario. ¿Reconoces el hotel de la tapa?',
+  lista: '¡Tres flores! Llévalas a Yaiza. Toca la fachada del Hotel Puntagrande y elige «Merienda» para cruzar el muelle.',
   receta: [
     'Muele el queso fresco. Añade huevos, azúcar, limón rallado, canela y matalahúva. Amasa con harina.',
     'Forra los moldes de flor con una lámina fina de hojaldre y reparte la masa de queso.',

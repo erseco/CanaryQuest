@@ -2281,3 +2281,10 @@ cita la subespecie canaria. Para el cernido se consultaron la
 La ruta de cuatro corrientes, la corona de hojas y la veleta son
 invenciones de CanaryQuest. Las rachas y las notas se sintetizan en el
 juego. Maqueta y sonido originales bajo la licencia del proyecto.
+
+**La merienda del muelle** enlaza las quesadillas de La Peña con las
+dos curvas de Las Puntas. El [restaurante de Puntagrande](https://hotelpuntagrande.com/es/dining/)
+menciona quesos artesanos en su cocina. El encargo, la amistad entre
+Dácil y Yaiza y el regalo de papel son una historia de ficción.
+La bandeja, las animaciones de reparto, el plegado y las muestras
+de sonido son originales de CanaryQuest, bajo la licencia del proyecto.

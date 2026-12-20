@@ -500,10 +500,15 @@ export function persona(x: number, z: number, pastor: boolean, oficio?: Oficio |
       cabeza.rotation.y += lado * 0.512 * peso;
       cabeza.rotation.x -= 0.361 * peso;
     },
-    sujetar(altura: number, pendiente: number, distancia: number, mirada: number) {
+    sujetar(altura: number, pendiente: number, distancia: number, mirada: number, soporte?: T.Group) {
       // Codo por debajo de la vara. Dos eslabones en el plano por delante
       // de cada hombro, con los mismos desfases que la manga y la palma.
       const a = 0.196, b = Math.hypot(0.159, 0.012);
+      if (soporte) {
+        if (soporte.parent !== tronco) tronco.add(soporte);
+        soporte.position.set(0, altura - CADERA, distancia);
+        soporte.rotation.z = Math.atan(pendiente);
+      }
       cabeza.rotation.set(bordadora ? -0.228 : 0.261, mirada * 0.32, pendiente * 0.417);
       for (const [i, { brazo, codo }] of brazos.entries()) {
         const y = altura + (i ? 1 : -1) * 0.295 * pendiente - CADERA - brazo.position.y;

@@ -323,6 +323,12 @@
   Se probaron tres recargas, las dos llegadas, 16 recorridos con puntero
   y el giro de la veleta desde el inventario. Al frenar y volver a planear
   se conserva la flecha pulsada o el arrastre con el otro dedo.
+- **La merienda del muelle**. Abre la caja en la mochila y pulsa
+  «Ver hotel». Toca la fachada de Puntagrande o las letras de La Frontera
+  y pulsa B. Equilibra la caja con ← → o con el dedo. E la sujeta una
+  vez por tramo, H permite dar pasos sin reloj. Yaiza entrega la pardela
+  de papel. Se probaron ambos descansos tras recargar, la repetición
+  sin duplicados y los tres encuadres con Chispa y sin ella.
 - **Tres vuelos de Salmor**. En el mirador y el recodo hacia El Cantadal,
   pulsa J o «Fotografiar aves». Mantén el dedo sobre el ave al moverse
   o apunta con flechas y dispara con E. P detiene el vuelo. H activa
@@ -827,5 +833,5 @@
 
 ## Prioridades
 
-- Seguir el vuelo del cernícalo junto al risco y llevar la caja al hotel.
+- Hacer volar la pardela de papel y seguir la costa hasta el Pozo de la Salud.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

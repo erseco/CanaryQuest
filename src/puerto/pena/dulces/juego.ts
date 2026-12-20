@@ -45,6 +45,7 @@ export function abrirCocina(
   sonido: (fin: boolean) => void,
   salida?: () => SalidaSilbo | undefined,
   libro?: HTMLDialogElement,
+  verHotel?: () => void,
 ) {
   const {
     panel,
@@ -107,7 +108,7 @@ export function abrirCocina(
     pausa.textContent = j.pausa ? botones.continuar : botones.pausa;
     guia.textContent = j.fin ? t.girar : j.guia ? t.libre : t.guiar;
     principal.textContent = mando;
-    otra.textContent = t.otra;
+    otra.textContent = libro ? t.mapaHotel : t.otra;
     if (j.fin) guia.removeAttribute('aria-pressed');
     else guia.setAttribute('aria-pressed', String(j.guia));
     for (const b of [guia, principal, reinicio]) b.setAttribute('aria-disabled', String(!!j.movimiento));
@@ -119,7 +120,7 @@ export function abrirCocina(
     panel.classList.toggle('prisa', j.caliente >= 0 && !j.pausa);
     guia.hidden = reinicio.hidden = j.pausa || (j.completo && !j.fin);
     principal.hidden = j.pausa;
-    otra.hidden = !!libro || j.pausa || !j.fin;
+    otra.hidden = (!!libro && !verHotel) || j.pausa || !j.fin;
     panel.querySelector('footer small')!.textContent = libro ? t.libro : j.fin ? t.recuerdo : t.mandos;
     medir = cambio = true;
   }
@@ -196,7 +197,12 @@ export function abrirCocina(
   );
   vincular(cerrar, pausar, accion, ayudar, volver);
   otra.onclick = () => {
-    if (j.fin && !libro && !j.pausa) {
+    if (!abierto() || j.pausa || !j.fin) return;
+    if (libro && verHotel) {
+      cerrar();
+      libro.close();
+      verHotel();
+    } else if (!libro) {
       premio = false;
       instalar(new Quesadillas(0, reducido.matches, j.guia));
     }
