@@ -141,6 +141,8 @@ export function lagarto(o: Obras) {
       cola[i].rotation.z = i === 0 ? 0.067 : i > 4 ? -0.012 : 0;
     }
     if (mirar && !reducir) mirar.pose = v.pose;
-    return { ...v, y: v.y + 0.076, t };
+    // La cola es más larga que el hocico. Seguir las caderas también
+    // al dar la vuelta para conservar la punta sin perseguir cada latigazo.
+    return { ...v, x: v.x - 0.134 * cos(v.rumbo), y: v.y + 0.076, z: v.z + 0.134 * sin(v.rumbo), t };
   };
 }

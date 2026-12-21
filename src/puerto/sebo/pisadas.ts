@@ -34,6 +34,7 @@ const maximo = 32;
 const { sin, cos, min } = Math;
 interface Costa {
   piso: typeof pisoSebo;
+  volcanica?: boolean;
   altura: (x: number, z: number) => number;
 }
 
@@ -54,14 +55,14 @@ export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>, cos
   bota.count = 0;
   bota.instanceMatrix.setUsage(T.DynamicDrawUsage);
   const claro = new T.Color('#ffffff'),
-    tono = new T.Color('#bd9065'),
+    tono = new T.Color(costa?.volcanica ? '#929096' : '#bd9065'),
     tinta = new T.Color();
   const matriz = new T.Matrix4(),
     giro = new T.Matrix4();
   const soplo = Array.from({ length: maximo }, () => ({ edad: Infinity, duracion: 0 }));
   const granos = new T.InstancedMesh(
     new T.IcosahedronGeometry(1, 0),
-    new T.MeshStandardMaterial({ color: '#f9dbab', roughness: 1 }),
+    new T.MeshStandardMaterial({ color: costa?.volcanica ? '#785850' : '#f9dbab', roughness: 1 }),
     18,
   );
   granos.name = 'Jable suelto';
@@ -79,7 +80,7 @@ export function rastros({ escena, audio }: Pick<Taller, 'escena' | 'audio'>, cos
   const pisar: Pisada = (x, z, rumbo, derecha, carrera, reducir) => {
     const donde = piso(x, z);
     sonar(donde, (derecha ? 0.969 : 1.027) + 0.061 * carrera);
-    if (donde !== 'jable' || Math.abs(z) < 0.18) return;
+    if (donde !== 'jable' || (!costa?.volcanica && Math.abs(z) < 0.18)) return;
     // Los azulejos no cogen huella.
     if (!costa && RINCONES.some(p => Math.abs(p.x - x) < 0.686 && Math.abs(p.z - z) < 0.686)) return;
     const i = indice;

@@ -8,8 +8,14 @@ export function resaca(t: number, z: number) {
   const a = 1.43 * t + 0.222 * sin(0.56 * z + 0.31 * t) + 0.252 * sin(z * 1.164) + 0.095 * cos(2.943 * z + 0.917 * t);
   const f = 0.5 + 0.5 * cos(a - PI / 2 - 0.514);
   const u = 1 - (1 - f) ** 2;
+  // Cada rectángulo de arena mide 1,062 m. En un entrante la línea
+  // de espuma se acerca más a sus extremos que al centro de la franja.
+  const pendiente = 0.051 * (z - 5.751) + 0.327 * 0.551 * cos(z * 0.551 - 0.83);
+  const margen = 0.56 * Math.abs(pendiente);
+  const orilla = rompiente(z);
   return {
-    x: rompiente(z) + 0.187 - u * (1.185 + 0.196 * sin(z * 0.94 + t * 0.283)),
+    borde: orilla - 1.213 + margen,
+    x: orilla + 0.187 - u * (1.185 - margen + 0.196 * sin(z * 0.94 + t * 0.283)),
     mojada: u,
     arrastre: 0.5 - 0.5 * sin(a - PI / 2 - 0.514),
   };
@@ -58,7 +64,7 @@ export function olas(o: Obras) {
       for (let j = 0; j < m; j++) {
         const a = i * m + j,
           u = distancia[j];
-        const x = j === 0 ? rompiente(z) - 1.213 : r.x + u * (1.038 + 0.998 * r.mojada);
+        const x = j === 0 ? r.borde : r.x + u * (1.038 + 0.998 * r.mojada);
         const remolino = sin(z * 8.679 + t * 1.77 + 4.124 * u) * cos(z * 2.091 - t * 0.883 - 16.37 * u);
         const f = min(1, max(0, tiza[j] + remolino * 0.497 - (1 - r.mojada) * 0.134));
         const y = max(-0.836, arena(x, z)) + 0.028 + 0.048 * f * r.mojada * (1 - 0.527 * u) + 0.013 * remolino;

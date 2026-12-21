@@ -704,7 +704,7 @@ export async function abrirPuerto(
   const botas = oirPuerto(datosPartida?.salidaSilbo);
   const pisada: Pisada = (x, z, rumbo, derecha, carrera, reducir) => {
     if (pisar && !casaActual) return pisar(x, z, rumbo, derecha, carrera, reducir);
-    const arena = (timijiraque && x > 7.106 && z > -11.402 && z < 22.978) || (reyes && (x < -12 || z > 14.3)) || sabinar || garoe || (plano.playa && x < -14.5) || pueblo === 'dunas' || pueblo === 'cofete'
+    const arena = (reyes && (x < -12 || z > 14.3)) || sabinar || garoe || (plano.playa && x < -14.5) || pueblo === 'dunas' || pueblo === 'cofete'
       || (pueblo === 'las-canteras' && relieve(x, z) <= 0)
       || (pueblo === 'las-teresitas' && relieve(x, z) < 0);
     const tablas = azul && TARIMAS.some(({ r: [a,b,c,d] }) => x >= a && x <= c && z >= b && z <= d);
@@ -4041,6 +4041,10 @@ export async function abrirPuerto(
     if (propio && (!elegido || propio.distance <= elegido.distance)) return { gesto: 'andar' };
     // Evita pulsar un cartel o una puerta al otro lado de un desnivel.
     const objeto = elegido && (!punto || elegido.distance <= punto.distancia + 0.06) ? elegido.object : null;
+    // Mirando desde el mar, la espuma elevada puede pasar por delante
+    // de los últimos centímetros de arena aunque nunca llegue a pisarlos.
+    if (timijiraque && objeto && punto && lugares[aRincon.get(objeto)!]?.nombre === TIMIJIRAQUE.ola.nombre
+      && transitable(punto.x, punto.z, pueblo)) return { gesto: 'andar', hacer: () => ir(punto) };
     for (let obj: T.Object3D | null = objeto; obj; obj = obj.parent) {
       if (obj === chispa?.grupo) return { gesto: 'mirar', hacer: () => visitar(lugares.findIndex(l => l.punto === playaChispa)) };
       if (obj === pardelas?.g) return { gesto: 'mirar', hacer: volarConPardelas };

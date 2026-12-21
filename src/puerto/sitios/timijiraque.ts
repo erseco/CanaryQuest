@@ -10,6 +10,8 @@ import { lagarto } from '../timijiraque/lagarto';
 import { bando } from '../timijiraque/vencejos';
 import { salinas } from '../timijiraque/salinas';
 import { plaza } from '../timijiraque/plaza';
+import { rastros } from '../sebo/pisadas';
+import { arena } from './timijiraque-plano';
 import { olas } from '../timijiraque/olas';
 import { riscos } from '../timijiraque/honduras';
 import { rampas, playa, sombrillas, parque } from '../timijiraque/playa';
@@ -26,6 +28,11 @@ export function trazarTimijiraque(t: Taller): Sitio {
   parque(o, c);
   riscos(o, c);
   plaza(o, c);
+  const pasos = rastros(t, {
+    piso: (x, z) => (x > 7.106 && z > -11.402 && z < 22.978 ? 'jable' : 'muelle'),
+    altura: arena,
+    volcanica: true,
+  });
   const ola = olas(o),
     nela = salinas(o),
     vencejos = bando(o),
@@ -46,7 +53,11 @@ export function trazarTimijiraque(t: Taller): Sitio {
       }),
   );
   return {
-    callar: sonido.callar,
+    pisar: pasos.pisar,
+    callar() {
+      sonido.callar();
+      pasos.callar();
+    },
     hitos: o.hitos,
     recortables: o.recortables.filter(m => !materiales.has(m)),
     amarres: [],
@@ -54,8 +65,10 @@ export function trazarTimijiraque(t: Taller): Sitio {
     actualizar(dt, tiempo, pos, _dialogo, _hablar, reducir, _fase, _viajero, detalle, noche = 0) {
       if (dt <= 0) {
         sonido.callar();
+        pasos.callar();
         return;
       }
+      pasos.actualizar(dt, pos.x, pos.z, reducir);
       ola(reducir ? 0.931 : tiempo, noche);
       const v = vencejos(dt, reducir, detalle?.motivo === 'vencejo' ? detalle.vuelo : undefined);
       const l = tizon(dt, reducir, detalle?.motivo === 'lagarto' ? detalle.vuelo : undefined);

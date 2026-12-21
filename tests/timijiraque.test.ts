@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { PerspectiveCamera, Vector3 } from 'three';
+import { Group, Matrix4, Mesh, PerspectiveCamera, Vector3 } from 'three';
 import { PUEBLOS } from '../src/data/pueblos';
 import { TIMIJIRAQUE, VISITAS } from '../src/data/dialogos';
 import { SITIOS } from '../src/atlas/carta';
@@ -28,14 +28,16 @@ import {
   SOMBRA,
   PALMAS,
   PARADAS,
+  SUELOS,
   cota,
   rompiente,
   arena,
   siguienteTimijiraque,
 } from '../src/puerto/sitios/timijiraque-plano';
 import { relojAnimal } from '../src/puerto/observar-animal';
-import { vuelo, VUELTA as AIRE, POSICIONES as AVE } from '../src/puerto/timijiraque/vencejos';
-import { paso, VUELTA as MURO, POSICIONES as LAGARTO } from '../src/puerto/timijiraque/lagarto';
+import type { Obras } from '../src/puerto/sitios/pinar-taller';
+import { bando, vuelo, VUELTA as AIRE, POSICIONES as AVE } from '../src/puerto/timijiraque/vencejos';
+import { lagarto, paso, VUELTA as MURO, POSICIONES as LAGARTO } from '../src/puerto/timijiraque/lagarto';
 import { resaca, CICLO } from '../src/puerto/timijiraque/olas';
 import { muestra } from '../src/puerto/timijiraque/sonido';
 
@@ -218,6 +220,67 @@ describe('Timijiraque, entre el túnel de La Estaca y la Plaza del Pozo', () => 
     }
     expect(salida - entrada).toBeGreaterThan(0.94);
     expect(arena(entrada, 7)).toBeGreaterThan(arena(salida, 7));
+  });
+  it('conserva ambos bordes de cada franja, incluida la parte invisible del velo de agua', () => {
+    const franjas = SUELOS.filter(s => s.r[0] === 7.497);
+    expect(franjas).toHaveLength(30);
+    let holgura = Infinity;
+    for (const {
+      r: [, a, x, b],
+    } of franjas) {
+      for (let i = 0; i <= 28; i++) {
+        const z = a - 0.01 + (i * (b - a + 0.02)) / 28;
+        const { borde } = resaca(0.931, z);
+        holgura = Math.min(holgura, borde - x - 0.01);
+        for (let j = 0; j < 90; j++) if (resaca(j * 0.179, z).x < borde) throw Error('Frente fuera del velo');
+      }
+    }
+    expect(holgura).toBeGreaterThan(0.035);
+    expect(transitable(17.38, -4, id)).toBe(true);
+    expect(resaca(0.931, -4).borde).toBeGreaterThan(17.38);
+  });
+  it('encuadra la cola y ambas alas al volver de la curva con la máxima ampliación', () => {
+    for (const [motivo, crear, ciclo] of [
+      ['vencejo', bando, AIRE],
+      ['lagarto', lagarto, MURO],
+    ] as const) {
+      const escena = new Group();
+      const animar = crear({ t: { escena }, marcar: () => {}, tocar: () => new Mesh() } as unknown as Obras);
+      const detalle = PARADAS.find(r => r.detalle?.motivo === motivo)!.detalle!;
+      const sujeto = escena.children[0];
+      const v = new Vector3(),
+        vp = new Matrix4(),
+        mvp = new Matrix4();
+      for (const [w, h, cab, pie] of [
+        [390, 844, 66, 409],
+        [1280, 720, 75, 463],
+        [480, 320, 49, 134],
+      ]) {
+        const c = new PerspectiveCamera(37, w / h, 0.5, 175),
+          m = Math.min(0.38 * h, 0.384 * w);
+        encajarEnPantalla(c, w, h, cab, pie, h / 2 - m, h / 2 + m);
+        let limite = 0;
+        for (const pagina of [0, 1])
+          for (let i = 0; i < 60; i++) {
+            const { x, y, z } = animar(ciclo / 60, false, undefined);
+            mirarDetalle(c, { ...detalle, x, y, z }, pagina * detalle.segunda, 16);
+            c.updateMatrixWorld(true);
+            sujeto.updateWorldMatrix(true, true);
+            vp.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
+            sujeto.traverseVisible(q => {
+              if (!(q instanceof Mesh)) return;
+              const p = q.geometry.attributes.position;
+              mvp.multiplyMatrices(vp, q.matrixWorld);
+              for (let n = 0; n < p.count; n += 4) {
+                v.fromBufferAttribute(p, n).applyMatrix4(mvp);
+                limite = Math.max(limite, Math.abs(v.x), Math.abs((1 - v.y) * h - cab - pie) / (pie - cab));
+              }
+            });
+          }
+        expect(limite, motivo).toBeGreaterThan(0.28);
+        expect(limite, motivo).toBeLessThan(0.98);
+      }
+    }
   });
   it('el reclamo y el oleaje arrancan y terminan sin chasquidos', () => {
     const c = {

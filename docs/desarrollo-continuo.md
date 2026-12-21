@@ -480,7 +480,9 @@
   plaza. E cambia la vista. En los vencejos y el lagarto, J ralentiza
   el movimiento y P lo detiene o cambia de postura. Se comprobaron
   los 208 trayectos, los toques en 14 configuraciones y la vuelta a
-  La Estaca tras continuar desde el título.
+  La Estaca tras continuar desde el título. Las huellas se borran
+  antes en la arena húmeda. Al tocar el borde norte, la espuma deja
+  pasar el toque. Cola y alas caben en las dos vistas al ampliar.
 - **Árbol Garoé**. Desde la calle alta de Valverde, toma el desvío al
   centro de interpretación. T recorre el patio, el murete de piedra seca,
   el cruce al pie del risco, la tarima del til y las dos albercas.
