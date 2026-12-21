@@ -173,6 +173,7 @@ export function sumergir(
   }
   function accion() {
     if (!abierto() || j.pausa || (!premio && j.ocupado)) return;
+    mando.soltarPuntero();
     if (premio) {
       premio.cambiar();
       if (!audio.sonar('campana')) sonido(true);

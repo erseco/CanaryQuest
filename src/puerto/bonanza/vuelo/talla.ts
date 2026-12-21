@@ -99,11 +99,13 @@ export function mecanismo() {
     giro = 0.447,
     indice = 0,
     t = 0,
-    cuerda = 0;
+    transicion = 0;
+  const duracion = 0.617;
   const visto = new T.Vector3();
   function actualizar(dt: number, reducido: boolean) {
     t = reducido ? 0 : t + dt;
-    const k = reducido ? 1 : suave(t - cuerda, 0, 0.617);
+    transicion = reducido ? duracion : Math.min(duracion, transicion + dt);
+    const k = suave(transicion, 0, duracion);
     const v = indice === 0 ? 0 : indice - 1 + k;
     const punto = indice % 4;
     const etapa = (i: number) => (punto === i ? k : indice > 0 && (indice - 1) % 4 === i ? 1 - k : 0);
@@ -155,7 +157,7 @@ export function mecanismo() {
     avanzar: actualizar,
     cambiar: () => {
       indice++;
-      cuerda = t;
+      transicion = 0;
     },
     girar: (d: number) => {
       giro += d;

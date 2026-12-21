@@ -103,13 +103,14 @@ export class VueloBonanza {
     const a = this.maniobra;
     return a ? min(a.t / duracion[a.tipo], 1) : 0;
   }
-  private parar() {
-    this.vx = this.vy = this.mano.x = this.mano.y = 0;
+  private parar(conservarDireccion = false) {
+    this.vx = this.vy = 0;
+    if (!conservarDireccion) this.mano.x = this.mano.y = 0;
     this.destino = undefined;
     this.siguiendo = false;
   }
-  private colocar() {
-    this.parar();
+  private colocar(conservarDireccion = false) {
+    this.parar(conservarDireccion);
     this.fallo = this.reloj = 0;
     this.maniobra = undefined;
     this.inicio = this.tiempo;
@@ -156,11 +157,12 @@ export class VueloBonanza {
     this.y = this.pesca ? limite(this.y, -3.457, 3.457) : limite(this.y, 0.768, 6.382);
   }
   mover(x: number, y: number) {
-    if (this.pausa || this.ocupado || this.final) return;
+    if (this.pausa || this.final || (this.quieto && this.ocupado)) return;
     const largo = max(1, hypot(x, y));
     this.mano.x = x / largo;
     this.mano.y = y / largo;
-    if (!x && !y) return;
+    // Durante la maniobra solo se registra la dirección que sigue pulsada.
+    if (this.ocupado || (!x && !y)) return;
     this.siguiendo = false;
     this.destino = undefined;
     if (this.quieto) {
@@ -213,7 +215,7 @@ export class VueloBonanza {
       rumbo: this.rumbo,
       distancia: this.distancia,
     };
-    this.parar();
+    this.parar(!this.quieto);
     this.fallo = 0;
     if (this.reducido) {
       this.terminar();
@@ -227,7 +229,7 @@ export class VueloBonanza {
     this.maniobra = undefined;
     if (a.tipo === 'picado' || a.tipo === 'paso') {
       this.fase++;
-      this.colocar();
+      this.colocar(!this.quieto && !this.final);
       if (this.final) this.sonidos.push('pluma');
       else if (a.tipo === 'picado') this.sonidos.push('presa');
       else if (this.reducido) this.sonidos.push('arco');

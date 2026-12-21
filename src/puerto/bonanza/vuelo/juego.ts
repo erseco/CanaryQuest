@@ -163,6 +163,7 @@ export function volar(
   }
   function accion() {
     if (!abierto() || j.pausa || (!premio && j.ocupado)) return;
+    mando.soltarPuntero();
     if (premio) {
       premio.cambiar();
       if (!audio.sonar('pluma')) sonido(true);

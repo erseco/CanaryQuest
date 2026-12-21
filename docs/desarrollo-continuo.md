@@ -501,6 +501,8 @@
   pesca o cruza el dique. H detiene la deriva. P pausa. R repite una
   maniobra. Al volver, da cuerda a la Pluma de plata en la mochila.
   Se simularon las cuatro recargas y el vuelo en 14 configuraciones.
+  Mantén una flecha al salir del agua. Si pulsas E mientras apuntas,
+  al levantar el dedo se conserva la posición de la siguiente etapa.
 - **Timijiraque**. Desde La Estaca toma la carretera de la playa.
   T recorre doce paradas, desde el túnel hasta la mesa de Nora en la
   plaza. E cambia la vista. En los vencejos y el lagarto, J ralentiza

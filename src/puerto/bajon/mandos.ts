@@ -137,5 +137,9 @@ export function conducir(
   campo.onpointercancel = campo.onlostpointercapture = e => {
     if (e.pointerId === dedo) soltar();
   };
-  return { soltar };
+  // Al confirmar con otra mano, descartar el toque pendiente de la misma jugada.
+  function soltarPuntero() {
+    dedo = undefined;
+  }
+  return { soltar, soltarPuntero };
 }

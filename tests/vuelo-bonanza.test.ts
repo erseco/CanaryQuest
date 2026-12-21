@@ -39,6 +39,28 @@ describe('El vuelo de plata', () => {
       ]);
     }
   });
+  it('sale del agua con la dirección que se mantiene pulsada, incluso si se pulsó en el picado', () => {
+    for (const momento of ['antes', 'durante', 'soltar', 'pausar']) {
+      const j = new VueloBonanza();
+      j.ir(j.foco);
+      pasar(j, 51);
+      expect(j.centrado).toBe(true);
+      if (momento === 'antes') j.mover(-1, 0);
+      j.accion();
+      pasar(j, 41);
+      expect(j.ocupado).toBe(true);
+      if (momento !== 'antes') j.mover(-1, 0);
+      if (momento === 'soltar') j.mover(0, 0);
+      if (momento === 'pausar') {
+        j.pausar();
+        j.pausar();
+      }
+      pasar(j, 24);
+      expect(j.registro).toBe(1);
+      if (momento === 'antes' || momento === 'durante') expect(j.x).toBeLessThan(0);
+      else expect(j.x).toBeGreaterThan(2.6);
+    }
+  });
   it('el picado en vacío y el golpe de viento permiten volver a intentar cada maniobra', () => {
     for (const n of [undefined, 1, 2, 3] as const) {
       const j = new VueloBonanza(n);
