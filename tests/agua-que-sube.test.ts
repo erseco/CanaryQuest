@@ -18,6 +18,7 @@ import {
   distancia,
 } from '../src/sistemas/PasosDeSal';
 import { mirarSalinas } from '../src/puerto/timijiraque/maqueta/camara';
+import { sobreLaMesa } from '../src/puerto/timijiraque/maqueta/mandos';
 import { eco } from '../src/puerto/timijiraque/maqueta/sonido';
 import { piston } from '../src/puerto/timijiraque/maqueta/molinillo';
 import { palanca } from '../src/puerto/timijiraque/maqueta/bombas';
@@ -81,6 +82,32 @@ describe('El agua que sube en Timijiraque', () => {
     j.repetir();
     expect(j.indice).toBe(0);
     expect(j.golpes).toBe(2);
+  });
+  it('tolera un pequeño desplazamiento del dedo y descarta arrastres o toques que salen del tablero', () => {
+    const rect = { left: 8, top: 69, width: 296, height: 243 };
+    const fin = (clientX: number, clientY: number, pointerType = 'touch') => ({ clientX, clientY, pointerType });
+    expect(sobreLaMesa(85, 92, fin(89, 101), rect)).toBe(true);
+    expect(sobreLaMesa(85, 92, fin(89, 101, 'mouse'), rect)).toBe(false);
+    expect(sobreLaMesa(85, 92, fin(141, 82), rect)).toBe(false);
+    expect(sobreLaMesa(180, 71, fin(181, 67), rect)).toBe(false);
+    expect(sobreLaMesa(300, 293, fin(305, 292), rect)).toBe(false);
+  });
+  it('vuelve por ambos corchos sin reloj, con tecla o toque incluso en movimiento reducido', () => {
+    for (const cruce of [0, 1])
+      for (const modo of ['libre', 'pasos', 'toque']) {
+        const j = new AguaQueSube(estado(cruce, 2), modo !== 'pasos');
+        j.alternar();
+        for (const lado of [1, 1, -1, -1, 1, 1, 1]) {
+          const previo = j.indice;
+          if (modo === 'toque') j.tocar(j.plataforma(previo + lado));
+          else j.mover(lado, 0);
+          if (modo === 'pasos') esperar(j, () => j.libre);
+          expect(j.indice).toBe(previo + lado);
+          expect(j.z).toBeCloseTo(j.plataforma(j.indice).z);
+        }
+        expect(j.cruce).toBe(cruce + 1);
+        expect(j.sonidos).not.toContain('fuera');
+      }
   });
   it('controla ambos cruces con las flechas y la palanca, incluida la pausa durante el salto', () => {
     const j = new AguaQueSube();

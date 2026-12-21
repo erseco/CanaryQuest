@@ -492,6 +492,7 @@
   la biela. Se simularon los dos cruces y la cosecha en 14 configuraciones.
   Si se reduce el movimiento en un salto, la guía se activa al aterrizar
   en el primer fotograma. La pausa conserva el destino elegido a dedo.
+  La flecha izquierda vuelve al corcho anterior incluso sin oleaje.
 - **Árbol Garoé**. Desde la calle alta de Valverde, toma el desvío al
   centro de interpretación. T recorre el patio, el murete de piedra seca,
   el cruce al pie del risco, la tarima del til y las dos albercas.

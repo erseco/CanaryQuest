@@ -65,7 +65,7 @@ export class AguaQueSube {
   ritmo = 0;
   tiempo = 0;
   reloj = 0;
-  viaje?: { desde: number; hasta: number; u: number };
+  viaje?: { desde: number; hasta: number; u: number; retroceder: boolean };
   fase: Fase = 'libre';
   u = 0;
   guia: boolean;
@@ -397,13 +397,9 @@ export class AguaQueSube {
           this.denegar();
           return;
         }
-        if (
-          this.quieto &&
-          a.lado < 0 &&
-          abs(this.plataforma(this.indice).z - this.plataforma(this.indice - 1).z) > 0.01
-        ) {
-          this.denegar();
-          return;
+        if (this.quieto && a.lado < 0) {
+          this.atracar(-1);
+          if (this.viaje) return;
         }
         this.puntoInicial = this.plataforma(this.indice);
         this.activo = this.indice + a.lado;
@@ -439,16 +435,16 @@ export class AguaQueSube {
     this.z = p.z;
     this.y = p.y;
   }
-  private atracar() {
+  private atracar(lado = 1) {
     if (!this.quieto || this.cruce === 2 || this.golpes !== 2) return;
     const a = this.reloj;
-    this.alinear(1);
+    this.alinear(lado);
     const b = this.reloj;
     const desde = faseCorcho(a, this.cruce),
       hasta = faseCorcho(b, this.cruce);
     if (!this.reducido && abs(desde - hasta) > 0.007) {
       this.reloj = a;
-      this.viaje = { desde, hasta, u: 0 };
+      this.viaje = { desde, hasta, u: 0, retroceder: lado < 0 };
     }
     this.ocupar();
   }
@@ -578,6 +574,7 @@ export class AguaQueSube {
         this.viaje = undefined;
       }
       this.ocupar();
+      if (!this.viaje && v.retroceder) this.ejecutar({ tipo: 'saltar', lado: -1 });
       return;
     }
     if (!this.quieto) this.reloj += dt * (this.fase === 'salto' ? 0.394 : 1);

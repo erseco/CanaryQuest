@@ -68,6 +68,10 @@ export function mirarSalinas() {
     } else if (j.golpes === 2) {
       const b = j.plataforma(j.indice + 1);
       detectar(b, b.y, 0.743);
+      if (j.enAgua) {
+        const anterior = j.plataforma(j.indice - 1);
+        detectar(anterior, anterior.y, 0.743);
+      }
     }
     if (destino) return destino;
     toque.set((2 * px) / ancho - 1, 1 - (2 * py) / alto);

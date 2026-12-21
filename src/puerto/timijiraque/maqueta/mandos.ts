@@ -10,6 +10,18 @@ type Acciones = {
   leer: (x: number, z: number) => { x: number; z: number };
   cambiar: () => void;
 };
+type Marco = Pick<DOMRect, 'left' | 'top' | 'width' | 'height'>;
+export function sobreLaMesa(
+  x: number,
+  y: number,
+  fin: Pick<PointerEvent, 'clientX' | 'clientY' | 'pointerType'>,
+  m: Marco,
+) {
+  const u = fin.clientX,
+    v = fin.clientY;
+  if (Math.hypot(u - x, v - y) > (fin.pointerType === 'touch' ? 14 : 7)) return false;
+  return u >= m.left && v >= m.top && u < m.left + m.width && v < m.top + m.height;
+}
 export function conducir(
   panel: HTMLDialogElement,
   campo: HTMLElement,
@@ -39,6 +51,7 @@ export function conducir(
   let dedo: number | undefined,
     anterior = 0,
     inicio = 0,
+    alto = 0,
     giro = false;
   function soltar() {
     dedo = undefined;
@@ -105,10 +118,15 @@ export function conducir(
     dedo = e.pointerId;
     campo.setPointerCapture(dedo);
     inicio = anterior = e.clientX;
+    alto = e.clientY;
     giro = false;
   };
   campo.onpointermove = e => {
-    if (e.pointerId !== dedo || j.pausa || !panel.open || !f.maqueta()) return;
+    if (e.pointerId !== dedo || j.pausa || !panel.open) return;
+    if (!f.maqueta()) {
+      if (!giro && !sobreLaMesa(inicio, alto, e, campo.getBoundingClientRect())) giro = true;
+      return;
+    }
     if (!giro && Math.abs(e.clientX - inicio) < 4) return;
     giro = true;
     f.mover((e.clientX - anterior) * 0.028);
@@ -117,8 +135,9 @@ export function conducir(
   campo.onpointerup = e => {
     if (e.pointerId !== dedo || j.pausa || !panel.open) return;
     dedo = undefined;
+    if (giro || !sobreLaMesa(inicio, alto, e, campo.getBoundingClientRect())) return;
     if (f.maqueta()) {
-      if (!giro && Math.abs(e.clientX - inicio) < 4) f.accion();
+      if (Math.abs(e.clientX - inicio) < 4) f.accion();
     } else if (j.final) f.accion();
     else {
       j.tocar(f.leer(e.clientX, e.clientY));
