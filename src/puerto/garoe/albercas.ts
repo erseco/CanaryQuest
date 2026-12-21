@@ -1,6 +1,6 @@
 import * as T from 'three';
 import type { Obras } from '../sitios/pinar-taller';
-import { PIE } from '../sitios/garoe-plano';
+import { PIE, BARANDAS_ALBERCAS } from '../sitios/garoe-plano';
 import { GAROE, PASEO_GAROE } from '../../data/dialogos';
 import { PILAS } from './monte';
 import { barandal } from './senda';
@@ -95,10 +95,7 @@ export function albercas(o: Obras, c: Canteria) {
   const { pieza, formas, azar } = o.t;
   tablones(o, 18.127, -9.693, 22.128, -5.549, PIE, 0.239);
   tablones(o, 22.128, -10.65, 26.296, -7.471, PIE, 0.237);
-  barandal(o, 18.184, -5.472, 22.12, -5.472, 4);
-  barandal(o, 22.095, -5.472, 22.095, -7.438, 2);
-  barandal(o, 22.095, -7.438, 26.248, -7.438, 4);
-  barandal(o, 26.248, -7.438, 26.248, -10.693, 3);
+  for (const [x, z, X, Z, n] of BARANDAS_ALBERCAS) barandal(o, x, z, X, Z, n);
   for (const [i, { x, z, a, b }] of PILAS.entries()) {
     for (let j = 0; j < 21; j++) {
       const u = (PI * 2 * j) / 21;

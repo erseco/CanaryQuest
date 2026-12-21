@@ -482,6 +482,8 @@
   ranita, J pasa a cámara lenta y P detiene la acción. Con movimiento
   reducido, P muestra cuatro posturas. Se simularon 134 trayectos,
   la vuelta por el mapa y por Valverde y 252 toques en 14 formatos.
+  Las rutas bordean los seis pasamanos. El zoom permite dos pasos de
+  acercamiento al entrar y la cámara se eleva al cruzar el perfil del risco.
 - **El Sabinar**. Desde Orchilla, sigue la pista al norte. T enlaza siete
   paradas y E cambia de vista. Rodea el cordón, busca el segundo tronco,
   compara las copas con la vaguada y espera al caminero junto al panel.

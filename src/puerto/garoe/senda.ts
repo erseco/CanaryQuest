@@ -1,6 +1,6 @@
 import type { Obras } from '../sitios/pinar-taller';
 import { GAROE, PASEO_GAROE as letras } from '../../data/dialogos';
-import { cota, PIE, TARIMA, type Punto } from '../sitios/garoe-plano';
+import { cota, PIE, TARIMA, BARANDAS_ESCALERA, type Punto } from '../sitios/garoe-plano';
 import { suelo } from './monte';
 import { banco, tablones, pardo, type Canteria } from './muro';
 
@@ -132,7 +132,7 @@ export function paseo(o: Obras, c: Canteria) {
       c.piedra(x, cota(x, z) - 0.066, z, 0.776, 0.172, 0.181, 0, pardo, 0, 1.227);
     }
   }
-  for (const x of [9.551, 12.549]) barandal(o, x, -0.575, x, 3.519, 4);
+  for (const [x, z, X, Z, n] of BARANDAS_ESCALERA) barandal(o, x, z, X, Z, n);
   tablones(o, 7.193, 3.529, 15.651, 6.432, TARIMA, 0.233);
   tablones(o, 7.193, 6.433, 11.154, 10.639, TARIMA, 0.201);
   o.bloque('#6c4930', 13.407, TARIMA - 0.171, 6.395, 4.439, 0.219, 0.078);

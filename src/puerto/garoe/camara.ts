@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { suelo } from './perfil';
 import type { Rincon } from '../../data/pueblos';
 const { smoothstep, clamp, lerp } = T.MathUtils;
 
@@ -26,12 +27,21 @@ export function seguirGaroe(
   const pared = smoothstep(z + 0.24 * x, -5.117, 0.341) * (1 - smoothstep(x, 7.219, 12.681));
   const risco = smoothstep(x, 3.239, 9.876) * smoothstep(z, -3.517, 2.127);
   const copa = 1 - smoothstep(Math.hypot(x - 12.31, z - 8.465), 5.521, 9.115);
-  const y = Math.max(
+  let y = Math.max(
     6.513 + 5.623 * pared,
     6.214 + 6.594 * risco,
     5.653 + 7.61 * copa,
     mira + brazo * (0.713 + 0.201 * lejos - 0.212 * alArbol),
   );
+  // Al girar hacia el interior del barranco, una cresta puede ocultar
+  // al viajero aunque la cámara ya esté por encima de la tierra.
+  // El mismo perfil que pinta la malla, desde el viajero hasta el objetivo.
+  const pie = pos.y + 0.463;
+  for (let i = 1; i <= 96; i++) {
+    const u = i / 96;
+    const h = suelo(lerp(pos.x, x, u), lerp(pos.z, z, u)) + 0.814 * u;
+    y = Math.max(y, pie + (h - pie) / u);
+  }
   const pendiente = (y - mira) / brazo;
   lente(c, Math.hypot(1, pendiente) * clamp(c.aspect * 1.063, 0.465 + 0.216 * lejos, 1) * (0.911 - 0.158 * alArbol));
   c.position.set(x, y, z);

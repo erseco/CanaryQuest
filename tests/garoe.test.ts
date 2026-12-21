@@ -15,8 +15,28 @@ import {
   transitable,
   puebloDeTerminal,
 } from '../src/puerto/paseo';
-import { DISTANCIA_INICIAL, mirarDetalle, mirarPanorama, encajarEnPantalla } from '../src/puerto/encuadre';
-import { PARADAS, PATIO, CURVA, PIE, TARIMA, TIL, cota, siguienteGaroe } from '../src/puerto/sitios/garoe-plano';
+import {
+  DISTANCIA_INICIAL,
+  mirarDetalle,
+  mirarPanorama,
+  encajarEnPantalla,
+  seguirPaseo,
+} from '../src/puerto/encuadre';
+import {
+  PARADAS,
+  PATIO,
+  CURVA,
+  PIE,
+  TARIMA,
+  TIL,
+  cota,
+  siguienteGaroe,
+  SUELOS,
+  BARANDAS_ALBERCAS,
+  DISTANCIA_GAROE,
+  MINIMA_GAROE,
+  BARANDAS_ESCALERA,
+} from '../src/puerto/sitios/garoe-plano';
 import { suelo, PILAS } from '../src/puerto/garoe/monte';
 import { goteo } from '../src/puerto/garoe/lluvia';
 import { vuelo, relojAnimal, POSTURAS as AVE, PERIODO as CICLO_AVE } from '../src/puerto/garoe/herrerillo';
@@ -77,6 +97,18 @@ describe('Del patio del Garoé al fondo del barranco', () => {
       }
     }
   });
+  it('reserva espacio para los hombros en los seis pasamanos, incluso al doblar la esquina', () => {
+    for (const [a, b, c, d] of [...BARANDAS_ESCALERA, ...BARANDAS_ALBERCAS]) {
+      expect(a === c || b === d).toBe(true);
+      for (const {
+        r: [x, z, X, Z],
+      } of SUELOS) {
+        const dx = Math.max(0, Math.min(a, c) - X, x - Math.max(a, c)),
+          dz = Math.max(0, Math.min(b, d) - Z, z - Math.max(b, d));
+        expect(Math.hypot(dx, dz)).toBeGreaterThan(0.337);
+      }
+    }
+  });
   it('encadena las nueve miradas desde la pista y elige igual al cerrar el texto', () => {
     let siguiente = siguienteGaroe(camino(id).x, camino(id).z);
     expect(siguiente).toBe(GAROE.centro);
@@ -89,6 +121,25 @@ describe('Del patio del Garoé al fondo del barranco', () => {
     expect(siguiente).toBe(GAROE.centro);
   });
 
+  it('ofrece dos pasos de zoom y mantiene al viajero visible al girar junto al talud', () => {
+    expect(DISTANCIA_GAROE - MINIMA_GAROE).toBeCloseTo(6);
+    const c = new PerspectiveCamera(37, 1.53, 0.5, 175);
+    for (const d of [MINIMA_GAROE, DISTANCIA_GAROE, 19, 42, 58])
+      for (const { x, z } of PARADAS) {
+        const p = new Vector3(x, cota(x, z), z);
+        for (let i = 0; i < 32; i++) {
+          seguirPaseo(c, p.clone(), p, PUEBLOS[id].plano, (Math.PI * i) / 16, d, 0, 0.05);
+          let libre = Infinity;
+          for (let j = 1; j <= 51; j++) {
+            const q = p.clone();
+            q.y += 0.894;
+            q.lerp(c.position, j / 51);
+            libre = Math.min(libre, q.y - suelo(q.x, q.z));
+          }
+          expect(libre).toBeGreaterThan(0.1);
+        }
+      }
+  });
   it('deja la copa, el pie, las gotas y los animales entre la cabecera y el texto', () => {
     const panorama = PANORAMAS.find(p => p.pueblo === id)!;
     for (const [w, h, cab, pie] of [

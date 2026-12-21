@@ -8,6 +8,8 @@ export const PATIO = 7.925,
   CURVA = 4.658,
   PIE = 1.42,
   TARIMA = 2.875;
+export const DISTANCIA_GAROE = 15.26;
+export const MINIMA_GAROE = DISTANCIA_GAROE - 6;
 export const TIL = { x: 12.36, z: 8.35 };
 
 /** Desde el patio se bordea la loma en dirección ENE y se gira al SE.
@@ -32,9 +34,8 @@ export const RAMAL: Punto[] = [
   [10.803, -2.477],
   [13.62, -2.937],
   [15.917, -4.245],
-  [18.256, -6.892],
-  [21.803, -8.32],
-  [24.211, -9.398],
+  // Desde aquí las tablas delimitan el paso alrededor de la esquina de la baranda.
+  [17.175, -6.106],
 ];
 const tramo = (x: number, a: number, b: number) => Math.min(1, Math.max(0, (x - a) / (b - a)));
 export function cota(x: number, z: number) {
@@ -61,17 +62,29 @@ function banda(puntos: Punto[], radio: number) {
   }
   return losas;
 }
+// Dos extremos del pasamanos y número de vanos de la baranda.
+export const BARANDAS_ESCALERA = [
+  [9.551, -0.575, 9.551, 3.519, 4],
+  [12.549, -0.575, 12.549, 3.519, 4],
+] as const;
+export const BARANDAS_ALBERCAS = [
+  [18.184, -5.472, 22.12, -5.472, 4],
+  [22.095, -5.472, 22.095, -7.438, 2],
+  [22.095, -7.438, 26.248, -7.438, 4],
+  [26.248, -7.438, 26.248, -10.693, 3],
+] as const;
 export const SUELOS: Suelo[] = [
   { r: [-31.437, -2.947, -28.217, 17.92] },
   { r: [-29.573, -3.12, -23.134, 1.24] },
   { r: [-26.507, -0.193, -23.317, 6.239] },
   ...banda(BAJADA, 1.13),
   { r: [9.895, -3.44, 12.19, 4.35] },
-  { r: [7.94, 3.74, 14.971, 6.133] },
+  { r: [7.94, 3.893, 14.971, 6.133] },
   { r: [8.232, 5.821, 10.786, 10.119] },
   ...banda(RAMAL, 1.01),
-  { r: [18.4, -9.348, 21.926, -5.719] },
-  { r: [21.672, -10.376, 25.9, -7.664] },
+  { r: [17.397, -7.662, 18.955, -5.839] },
+  { r: [18.4, -9.348, 21.731, -5.839] },
+  { r: [21.617, -10.376, 25.882, -7.803] },
 ];
 export type Motivo = keyof typeof GAROE;
 const ver = (motivo: Motivo, x: number, z: number, a: number, b: number, c: number): Rincon => {
