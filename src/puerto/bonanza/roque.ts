@@ -1,5 +1,6 @@
 import { cantera } from '../timijiraque/cantera';
-import { local } from '../sitios/bonanza-plano';
+import type * as T from 'three';
+import { EJE, MAR, local } from '../sitios/bonanza-plano';
 import { BONANZA } from '../../data/dialogos';
 
 const { sin, cos, max, min, sqrt, exp, abs } = Math;
@@ -195,5 +196,18 @@ export function roque(o: Parameters<typeof cantera>[0]) {
   }
   const m = c.cerrar(BONANZA.arco.nombre);
   m.name = 'Dique de la Bonanza';
+  return m;
+}
+
+
+// Pie de la roca centrado para las otras orillas y las miniaturas.
+export function piedra(g: T.Group) {
+  let semilla = 241;
+  const m = roque({
+    t: { escena: g, azar: () => (semilla = (Math.imul(1664525, semilla) + 1013904223) >>> 0) / 4294967296 },
+    marcar: (_n, m) => m,
+    recortables: [],
+  });
+  m.geometry.translate(-EJE.x, -MAR, -EJE.z).rotateY(-EJE.angulo);
   return m;
 }

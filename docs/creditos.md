@@ -2529,3 +2529,21 @@ El vuelo de plata reutiliza el charrán articulado y el relieve del paseo.
 El doble cruce es una licencia de la aventura. La peana de cuerda,
 el banco de peces, el agua, el cielo y los sonidos se crearon para el
 juego y se publican con la licencia del proyecto.
+
+
+### El merendero de Las Playas
+
+Como referencias del entorno se consultaron [la vista aérea de Google Maps](https://www.google.com/maps/@27.7288959,-17.9491205,190m/data=!3m1!1e3)
+y [la parada de la HI-2 en Street View, junio de 2025](https://www.google.com/maps/@27.7291632,-17.949094,3a,75y,144.01h,69.83t).
+La parte baja se inspira en las panorámicas de [Felipe Lorenzo desde la pasarela, noviembre de 2018](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.728657,-17.9486878&heading=330.87&pitch=-5.71)
+y [Ayoze Sánchez Silva en los callaos, agosto de 2016](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=27.7287174,-17.9494157&heading=332.37&pitch=15.44).
+La escena acorta distancias y recrea el mobiliario de aquellas vistas.
+La maqueta, las figuras, el dibujo de la bajada, el cuaderno, la postal y
+los sonidos son originales y se publican con la licencia del proyecto.
+El juego prescinde de las imágenes y servicios de Google.
+
+Dara y su cuento son ficticios. [Turismo insular](https://elhierro.travel/municipios/valverde/)
+describe la Biblioplaya. El [censo de aves acuáticas invernantes de 2021](https://www.gobiernodecanarias.org/medioambiente/descargas/Biodiversidad/conservacion_especies/fauna/vertebrada/avifauna/acuaticas/Censo_Aves_%20Acuaticas_%20Invernantes%202021.pdf#page=37)
+documenta el vuelvepiedras en la isla. El encuentro en esta playa es
+imaginario. La anatomía, el plumaje y el uso del pico como palanca se
+basan en [SEO/BirdLife](https://seo.org/ave/vuelvepiedras-comun/).

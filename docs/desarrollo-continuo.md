@@ -503,6 +503,12 @@
   Se simularon las cuatro recargas y el vuelo en 14 configuraciones.
   Mantén una flecha al salir del agua. Si pulsas E mientras apuntas,
   al levantar el dedo se conserva la posición de la siguiente etapa.
+- **Las Playas**. Desde el roque toma la salida sur. T baja por la
+  rampa y vuelve por la escalera. Busca el cuaderno de Dara, los dos
+  columpios y la pluma. Sigue las huellas en la gravilla. E muestra
+  cómo el vuelvepiedras levanta un guijarro, J lo ralentiza y P congela
+  el gesto o avanza una postura. Se comprobaron los 240 trayectos,
+  182 toques, las cuatro posturas y el viaje de ida y vuelta a La Estaca.
 - **Timijiraque**. Desde La Estaca toma la carretera de la playa.
   T recorre doce paradas, desde el túnel hasta la mesa de Nora en la
   plaza. E cambia la vista. En los vencejos y el lagarto, J ralentiza
@@ -947,7 +953,7 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
-- La portada deja recorrer 30 paisajes y visitar el que está a la vista.
+- La portada deja recorrer los paisajes y visitar el que está a la vista.
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
   en los 20 originales, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
@@ -978,6 +984,7 @@
 
 ## Prioridades
 
-- Prolongar el recorrido de Las Playas hasta el merendero y el Parador.
+- Retomar el sendero de Las Puntas en el último mirador visitado.
+- Completar el cuento de Dara y prolongar el paseo hasta el Parador.
 - Abrir una segunda expedición de Rizo en el volcán submarino Tagoro.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

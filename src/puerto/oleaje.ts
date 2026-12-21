@@ -187,6 +187,13 @@ export const colorAgua = `
     float b = sin(p.y * 8. + p.x * .4 + sin(p.x * 3. - tiempo * .33) - tiempo);
     float costa = exp(-max(0., p.y - costaZ) * .28) * smoothstep(orilla.x - 4., orilla.x, p.x)
       * (1. - smoothstep(orilla.y, orilla.y + 4., p.x));
+    #ifdef LAS_PLAYAS
+      // Misma curva que la playa de callaos. Las bandas llegan oblicuas
+      // a la punta y rompen a los dos lados de la calzada de piedra.
+      float ribera = p.y-15.98-min(0.,p.x+6.)*.114-max(0.,p.x-3.)*.255-.254*cos(.368*p.x);
+      float pasarela = length(vec2(max(0.,abs(p.x-1.36)-1.51),max(0.,p.y-21.802)));
+      costa = 1.-smoothstep(.85,12.741,min(ribera,pasarela+2.35));
+    #endif
     #ifdef BONANZA
       // La franja es somera entre los callaos y el pie del dique.
       vec2 dique = p - vec2(10.941,14.86);
@@ -246,6 +253,14 @@ export const colorAgua = `
     float cascoOla = smoothstep(.88, 1., cos((1. - casco) * 41. - tiempo * 2.4 + .44 * a));
     float espuma = labio * (.33 + rotura * .56) + resaca * .43 * rotura
       + cascoOla * smoothstep(.62, .92, casco) * (.13 + .45 * rotura);
+    #ifdef LAS_PLAYAS
+      float ronda = tiempo*1.436+.124*p.x+.294*sin(.681*p.x+tiempo*.46);
+      float frente = smoothstep(.613,.998,cos(ronda+1.394*ribera+.447*rizo+.153*b));
+      float pared = smoothstep(.391,.945,cos(ronda+1.94*pasarela+.23*rizo));
+      espuma += (.786 * frente * (1.-smoothstep(.387,8.52,ribera))
+            + .8 * pared * (1.-smoothstep(.03,1.43,pasarela))) * smoothstep(-.48,.526,a+.43*b);
+      c += vec3(.018,.138,.167)*costa*(.764+.236*sin(ronda+1.394*ribera))*(1.-oscuridad);
+    #endif
     #ifdef BONANZA
       float golpe = 1.53*tiempo+1.94*playa+.411*sin(.98*p.x+rafaga)+.54*b;
       float sal = smoothstep(.72,.99,cos(golpe))*smoothstep(-.68,.7,a+.68*rizo);

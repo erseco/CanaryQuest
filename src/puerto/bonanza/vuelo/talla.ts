@@ -2,7 +2,8 @@ import * as T from 'three';
 import { tallerDePiezas, desmontarPiezas } from '../../piezas';
 import { figuraCharran } from '../charran';
 import { grupo } from '../../pena/madera';
-import { piedra, type Marco } from './escena';
+import type { Marco } from './escena';
+import { piedra } from '../roque';
 import { suave } from '../../../sistemas/VueloBonanza';
 
 const { min, max, sin, cos, PI } = Math;

@@ -996,7 +996,7 @@
 
 /* En La Estaca y el Garoé hay que conservar el atajo de la ruta
    al pausar un animal. Una fila de acciones y la cámara a un lado. */
-.puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article:has(button[data-accion="julan"]:not([hidden])) {
+.puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article:has(button[data-accion="julan"]:not([hidden])) {
   box-sizing: border-box;
   display: grid;
   width: min(421px, 100%);
@@ -1005,20 +1005,20 @@
   padding: 8px;
   gap: 5px;
 }
-.puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article:has(button[data-accion="carmen"]:not([hidden])),
-.puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article:has(button[data-accion="pausa-ave"]:not([hidden])) {
+.puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article:has(button[data-accion="carmen"]:not([hidden])),
+.puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article:has(button[data-accion="pausa-ave"]:not([hidden])) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article:has(button[data-accion="cernicalo"]:not([hidden])) {
+.puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article:has(button[data-accion="cernicalo"]:not([hidden])) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article :is(h2, p) {
+.puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article :is(h2, p) {
   grid-column: 1 / -1;
   width: auto;
   min-width: 0;
   margin: 0;
 }
-.puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article button[data-accion] {
+.puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article button[data-accion] {
   margin: 0;
   min-height: 44px;
   min-width: 0;
@@ -1027,39 +1027,39 @@
   line-height: 1.15;
 }
 @media (max-height: 554px), (max-width: 740px) {
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer {
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer {
     left: max(6px, env(safe-area-inset-left));
     right: max(6px, env(safe-area-inset-right));
     bottom: max(6px, env(safe-area-inset-bottom));
     gap: 5px;
     flex-wrap: nowrap;
   }
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer .camara {
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer .camara {
     display: grid;
     grid-template-columns: repeat(2, 44px);
     gap: 4px;
   }
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer .camara button { width: 44px; min-height: 44px; }
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article:has(button[data-accion="julan"]:not([hidden])) {
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer .camara button { width: 44px; min-height: 44px; }
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article:has(button[data-accion="julan"]:not([hidden])) {
     min-width: 0;
     width: min(542px, 100%);
     padding: 5px;
     gap: 4px;
   }
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article p {
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article p {
     font-size: 13px;
     line-height: 1.22;
     max-height: max(33px, min(112px, 100dvh - 211px));
     overflow: auto;
     overscroll-behavior: contain;
   }
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article button[data-accion] { font-size: 13px; padding-inline: 2px; }
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article button[data-accion] { font-size: 13px; padding-inline: 2px; }
 }
 @media (max-height: 554px) {
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article h2 { display: none; }
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article h2 { display: none; }
 }
 @media (max-width: 390px) {
-  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza).observando footer article button[data-accion] { font-size: 12px; }
+  .puerto:is(.estaca,.garoe,.timijiraque,.bonanza,.playas).observando footer article button[data-accion] { font-size: 12px; }
 }
 
 

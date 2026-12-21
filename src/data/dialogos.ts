@@ -374,6 +374,10 @@ export const VISITAS = {
     nombre: 'Santuario de Los Reyes', zona: 'La Frontera · El Hierro',
     descripcion: 'Cruza el arco del patio, haz sonar las dos campanas y busca la cancela en el camino de los pastores.',
   },
+  'las-playas': {
+    nombre: 'Las Playas', zona: 'Valverde · El Hierro',
+    descripcion: 'Baja al merendero de la bahía. Sigue unas huellas de tres dedos hasta la pasarela de piedra.',
+  },
   'roque-de-la-bonanza': {
     nombre: 'Roque de la Bonanza', zona: 'Valverde · El Hierro',
     descripcion: 'Descubre las dos ventanas en el dique. Cruza la bahía de Las Playas con un charrán y oye los callaos.',
@@ -4983,6 +4987,84 @@ export const PLATA = {
     'Con el pico por delante y las alas pegadas al cuerpo se lanza a por un pez.',
     'En esta aventura, el charrán cruza la rendija de lado. Gira la base para mirar por las dos ventanas.',
   ],
+};
+export const PASEO_PLAYAS = {
+  bienvenida: 'Sigue la barandilla azul hasta el merendero. T recorre la orilla y vuelve por la escalera.',
+  nombre: 'Las Playas', cartel: 'Merendero', curva: 'La Bonanza', finca: 'Parador', salida: 'HI-2',
+  norte: 'Roque', libro: 'El oído del agua', autora: 'Dara',
+};
+export const PLAYAS = {
+  panel: {
+    nombre: 'Dos bajadas', atajo: 'Leer el plano',
+    texto: 'Una línea azul lleva de este cartel a la playa. ¿Por qué da una vuelta tan larga?',
+    reverso: 'Es una rampa. Al otro extremo del aparcamiento hay un camino más corto, con escalones.',
+  },
+  curva: {
+    nombre: 'La curva azul', atajo: 'Bajar la rampa',
+    texto: 'Mira hacia la punta. ¿Reconoces el roque que tiene dos ventanas?',
+    reverso: 'Desde aquí, el Roque de la Bonanza casi se confunde con el risco. Bajo nuestros pies empieza el segundo tramo.',
+  },
+  libro: {
+    nombre: 'El cuaderno de Dara', atajo: 'Buscar a Dara',
+    texto: 'Me llamo Dara. Dibujo un cuento para la Biblioplaya. Me falta el mar. ¿Cómo dibujarías su sonido?',
+    reverso: 'En Valverde puedes coger un libro en una playa y dejarlo en otra. Me gustaría que el mío viajara hasta La Caleta.',
+  },
+  cesta: {
+    nombre: 'Un mantel de cuadros', atajo: 'Ir a la mesa',
+    texto: 'Pan, queso y dos naranjas. En la cesta hay un paquete envuelto en un paño. ¿Qué será?',
+    reverso: '¡Los lápices de Dara! Están ordenados como una ola, del azul oscuro al blanco.',
+  },
+  vaiven: {
+    nombre: 'Un columpio al viento', atajo: 'Ver el columpio',
+    texto: 'Fíjate en los asientos. Uno vuelve hacia ti mientras el otro se aleja.',
+    reverso: 'El asiento de las cadenas cortas tarda menos en ir y volver. Espera un poco y verás cómo coinciden.',
+  },
+  tobogan: {
+    nombre: 'La raya naranja', atajo: 'Ir al tobogán',
+    texto: 'Al bajar parecía un trazo de lápiz naranja sobre la piedra. Desde aquí se ve la torre de madera.',
+    reverso: 'En el cuaderno, Dara usó el mismo color para pintar dos patitas. ¿De quién serán?',
+  },
+  palma: {
+    nombre: 'A la sombra de la escalera', atajo: 'Buscar la palmera',
+    texto: 'Junto a la escalera crece una palmera pequeña. Entre las piedras hay una pluma con la punta oscura.',
+    reverso: 'A la vuelta subiremos por aquí. De momento, busca las huellas en la gravilla, de camino a la pasarela.',
+  },
+  huellas: {
+    nombre: 'Tres rayitas en la orilla', atajo: 'Seguir las huellas',
+    texto: 'Tres dedos hacia delante. Y otra pisada un poco más allá. ¿Ves cómo se separan al acercarse a la espuma?',
+    reverso: 'El ave echó a correr. Se ha parado junto a un guijarro, a la izquierda de la pasarela.',
+  },
+  vuelvepiedras: {
+    nombre: 'El vuelvepiedras', atajo: 'Buscar al ave',
+    texto: '¡Las patas naranjas del dibujo! Mira la punta del pico cuando se agacha.',
+    reverso: 'Mete el pico bajo un guijarro y hace palanca. Ahí se esconden los bichitos que va buscando.',
+    estados: [
+      'El pecho oscuro contrasta con la tripa blanca. Lleva el plumaje de invierno.',
+      'Asienta bien las patas y mete el pico bajo el borde del guijarro.',
+      'Con un golpe de cabeza le da la vuelta. ¡Hay algo debajo!',
+      'Picotea entre las piedras. Enseguida llega otra ola.',
+    ],
+  },
+  resaca: {
+    nombre: 'Cuando el agua se retira', atajo: 'Escuchar la ola',
+    texto: 'Primero llega la espuma. Cuando el agua retrocede se oyen muchos golpecitos, cada vez más juntos.',
+    reverso: 'Son los callaos. Los pequeños ruedan con el agua y chocan con los grandes. ¿Qué dibujaría Dara?',
+  },
+  punta: {
+    nombre: 'La punta de la pasarela', atajo: 'Ver la bahía',
+    texto: 'Parece que el camino de piedra se va a meter en el mar. Ahora mira hacia tierra.',
+    reverso: 'Se ven los dos sombrajos al pie del muro. ¿Encuentras el tobogán? A su lado está la escalera de vuelta.',
+  },
+  escalera: {
+    nombre: 'La vuelta por la escalera', atajo: 'Subir al rellano',
+    texto: 'Ya estamos a media altura. En este recodo nos damos la vuelta, igual que en la rampa de la otra punta.',
+    reverso: 'Unos escalones más y podremos ver por encima de los tejados de piedra.',
+  },
+  circo: {
+    nombre: 'Una playa entre paredes', atajo: 'Mirar el escarpe',
+    texto: 'Las paredes forman un gran arco. En lo alto se enganchan las nubes y aquí abajo da el sol.',
+    reverso: 'Estás al pie del escarpe de Las Playas. La carretera bordea la bahía desde el túnel hasta el Parador.',
+  },
 };
 export const PASEO_BONANZA = {
   bienvenida: 'Con T, rodea el roque. Con B, busca al charrán y vuela por las dos ventanas.',

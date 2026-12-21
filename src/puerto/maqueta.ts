@@ -128,6 +128,7 @@ export const trazados: Record<NonNullable<Plano['sitio']>, () => Promise<Trazado
   pozo: async () => (await import('./sitios/pozo-de-la-salud')).trazarPozo,
   pena: async () => (await import('./sitios/la-pena')).trazarPena,
   reyes: async () => (await import('./sitios/los-reyes')).trazarReyes,
+  playas: async () => (await import('./sitios/playas')).trazarPlayas,
   bonanza: async () => (await import('./sitios/bonanza')).trazarBonanza,
   timijiraque: async () => (await import('./sitios/timijiraque')).trazarTimijiraque,
   garoe: async () => (await import('./sitios/garoe')).trazarGaroe,
@@ -888,7 +889,7 @@ export function crearMaqueta(
         h / 8 + 0.025,
         0.45 - j * 0.018,
       );
-    const baja = plano.sitio === 'caleta' && h < 5;
+    const baja = (plano.sitio === 'caleta' || plano.sitio === 'playas') && h < 5;
     if (baja) {
       // Las bases de las hojas viejas quedan imbricadas en el tronco.
       for (let k = 0; k < 5; k++) for (let j = 0; j < 7; j++) {
@@ -1037,7 +1038,7 @@ export function crearMaqueta(
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
     paisajeExterior: sitio?.paisajeExterior,
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'la-estaca' || pueblo === 'tacoron' || pueblo === 'pozo-de-la-salud' || pueblo === 'timijiraque' || pueblo === 'roque-de-la-bonanza' || pueblo === 'garoe' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'la-estaca' || pueblo === 'tacoron' || pueblo === 'pozo-de-la-salud' || pueblo === 'timijiraque' || pueblo === 'roque-de-la-bonanza' || pueblo === 'las-playas' || pueblo === 'garoe' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,
     regarAljibe: sitio?.regarAljibe,

@@ -1,9 +1,8 @@
 import * as T from 'three';
 import type { VueloBonanza } from '../../../sistemas/VueloBonanza';
 import { MAR_ABIERTO } from '../../../sistemas/VueloBonanza';
-import { EJE, MAR } from '../../sitios/bonanza-plano';
 import { figuraCharran } from '../charran';
-import { roque } from '../roque';
+import { piedra } from '../roque';
 import { desmontarPiezas } from '../../piezas';
 import { maniobrar } from './rumbo';
 import { marDePlata } from './mar';
@@ -11,16 +10,6 @@ import { cardumen } from './banco';
 import { rastros } from './estela';
 
 export type Marco = { x: number; y: number; w: number; h: number };
-export function piedra(g: T.Group) {
-  let semilla = 241;
-  const m = roque({
-    t: { escena: g, azar: () => (semilla = (Math.imul(1664525, semilla) + 1013904223) >>> 0) / 4294967296 },
-    marcar: (_n, m) => m,
-    recortables: [],
-  });
-  m.geometry.translate(-EJE.x, -MAR, -EJE.z).rotateY(-EJE.angulo);
-  return m;
-}
 
 export function paisaje() {
   const escena = new T.Scene(),

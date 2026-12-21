@@ -108,6 +108,15 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(5, -4, 2, 4, miel);
     caja(-5, 3, 4, 5, agua);
     trazo(-11, 8, 11, 8, miel);
+  } else if (id === 'las-playas') {
+    // Columpio y pasarela de piedra.
+    trazo(-7, -9, 7, -9, papel, 3);
+    trazo(-7, -9, -11, 3, papel, 2);
+    trazo(7, -9, 11, 3, papel, 2);
+    trazo(-4, -9, -3, 0, miel);
+    trazo(4, -9, 3, 0, miel);
+    caja(-4, -1, 8, 3, miel);
+    ola();
   } else if (id === 'roque-de-la-bonanza') {
     // Columna del arco y contrafuerte sobre la espuma.
     trazo(-9, 3, -8, -5, papel, 3);
