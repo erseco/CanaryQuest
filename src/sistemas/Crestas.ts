@@ -115,7 +115,7 @@ const CORTES: Corte[] = [
 export function deslizar(n: number, p: Agua) {
   const x0 = p.x,
     y0 = p.y;
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < 12; k++) {
     const a = p.x,
       b = p.y;
     p.x = limite(a, -ANCHO, ANCHO);
@@ -152,11 +152,35 @@ export function deslizar(n: number, p: Agua) {
       const salir = dentro && d >= 1e-7 ? -RADIO - d : RADIO - d;
       p.x += nx * salir;
       p.y += ny * salir;
+      // Si el talud y el marco se tocan, desplaza la carcasa sobre la
+      // tangente hasta el margen. Limitar solo X la encajaría en la roca.
+      if (Math.abs(p.x) > ANCHO && ny > 0) {
+        const borde = limite(p.x, -ANCHO, ANCHO);
+        p.y += ((p.x - borde) * nx) / ny;
+        p.x = borde;
+      }
     }
     if (Math.abs(p.x - a) + Math.abs(p.y - b) < 1e-7) break;
   }
   return hypot(x0 - p.x, y0 - p.y) > 1e-5;
 }
+/** El modo por pasos parte del propio casco. Si otra cresta tapa el
+ * remolino, busca un tramo horizontal de agua libre sobre ella. */
+export function rodear(n: number, a: Agua, b: Agua): Agua[] {
+  const escalas: Agua[] = [];
+  const pasos = Math.ceil(distancia(a, b) / 0.045);
+  for (let i = 1; i < pasos; i++) {
+    const t = i / pasos;
+    const p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    if (!deslizar(n, p)) continue;
+    const y = ALTO - 0.155;
+    if (a.y < y) escalas.push({ x: a.x, y });
+    if (b.y < y) escalas.push({ x: b.x, y });
+    break;
+  }
+  return escalas;
+}
+
 /** Un hilo ascendente junto a la pared y remolinos cada vez más intensos.
  * El centro queda en calma. Las motas usan este mismo campo. */
 export function corriente(n: number, x: number, y: number, t: number): Agua {
@@ -183,7 +207,8 @@ export function animal(zona: number, ecos: number, t: number, desde: number, red
   const k = reducido ? 1 : suave(desde / (zona === 1 ? 1.693 : 1.168));
   const transicion = (v: number[]) => {
     const i = min(v.length - 1, ecos);
-    return (1 - k) * v[max(0, i - 1)] + k * v[i];
+    const previo = min(v.length - 1, max(0, ecos - 1));
+    return (1 - k) * v[previo] + k * v[i];
   };
   if (zona === 0) {
     const estirar = transicion([0.453, 1.377]) + 0.076 * sin(u * 1.35);
@@ -199,7 +224,7 @@ export function animal(zona: number, ecos: number, t: number, desde: number, red
     return {
       x: transicion([-1.073, 1.039]) + 0.508 * sin(0.948 * u) + nado * 1.159 * cos(u * 0.882),
       y: transicion([0.182, 2.411]) + 0.198 * cos(1.536 * u) + nado * 0.438 * sin(u),
-      giro: transicion([0, PI]) + 0.35 * sin(0.951 * u) + nado * u * 0.244,
+      giro: transicion([0, PI]) + 0.35 * sin(0.951 * u) + nado * 0.475 * sin((desde - 1) * 0.92),
       inclina: 0.132 * sin(u * 1.71) + (!reducido && ecos === 1 ? 0.456 * sin(PI * k) : 0),
     };
   }

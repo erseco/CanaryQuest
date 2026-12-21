@@ -10,6 +10,7 @@ import {
   giro,
   lectura,
   limite,
+  rodear,
   rumbo,
   suave,
   type Agua,
@@ -56,6 +57,7 @@ export class ElBajon {
   private arranque?: { p: Agua; desde: number; duracion: number };
   private atracando?: { p: Agua; desde: number; duracion: number };
   private quietud = true;
+  private escalas: Agua[] = [];
 
   constructor(memoria?: Inmersion, reducido = false) {
     this.zona = memoria?.zona ?? 0;
@@ -95,6 +97,11 @@ export class ElBajon {
         this.amarrado &&
         this.tiempo - this.marca < (this.ecos ? (this.zona === 1 ? 1.7 : 1.174) : 0.326))
     );
+  }
+  get aviso() {
+    if (this.amarrado) return this.tiempo - this.fallo < 1.462 ? 'fallo' : undefined;
+    if (this.tiempo - this.pulso < 2.323) return 'rumbo';
+    return this.tiempo - this.roce < 1.743 ? 'roce' : undefined;
   }
   get quieto() {
     return this.reducido || this.guia;
@@ -139,6 +146,7 @@ export class ElBajon {
     this.fallo = this.marca = this.pulso = this.oleada = this.roce = this.tiempo - 10;
   }
   private parar() {
+    this.escalas.length = 0;
     this.arranque = this.atracando = this.destino = undefined;
     this.vx = this.vy = this.mano.x = this.mano.y = 0;
   }
@@ -156,8 +164,9 @@ export class ElBajon {
   alternar() {
     if (this.pausa || this.hallazgo) return;
     this.guia = !this.guia;
-    if (this.enViaje || !this.amarrado) this.colocar();
-    else if (this.quieto) this.apuntar(this.objetivo);
+    this.parar();
+    this.quietud = true;
+    if (this.amarrado && this.quieto) this.apuntar(this.objetivo);
   }
   volver() {
     if (this.pausa || this.hallazgo) return;
@@ -167,6 +176,7 @@ export class ElBajon {
   private alcanzar() {
     const mando = { ...this.mano };
     this.paso++;
+    this.pulso = this.roce = this.tiempo - 10;
     this.version++;
     this.marca = this.tiempo;
     this.parar();
@@ -195,15 +205,19 @@ export class ElBajon {
     this.atracando = { p: { x: this.x, y: this.y }, desde: this.tiempo, duracion };
   }
   private seguir() {
-    this.colocar();
-    if (this.reducido) {
+    this.parar();
+    if (this.reducido || distancia(this, this.siguiente) < 0.026) {
       this.alcanzar();
       return;
     }
+    this.escalas = rodear(this.zona, this, this.siguiente);
+    this.tramo();
+  }
+  private tramo() {
     this.arranque = {
       p: { x: this.x, y: this.y },
       desde: this.tiempo,
-      duracion: distancia(this, this.siguiente) / 2.785,
+      duracion: max(0.048, distancia(this, this.escalas[0] ?? this.siguiente) / 2.785),
     };
   }
   private apuntar(p: Agua) {
@@ -328,10 +342,16 @@ export class ElBajon {
     if (paso) {
       const u = limite((this.tiempo - paso.desde) / paso.duracion, 0, 1),
         v = suave(u);
-      this.x = paso.p.x + (this.siguiente.x - paso.p.x) * v;
-      this.y = paso.p.y + (this.siguiente.y - paso.p.y) * v;
-      this.angulo = this.rumboDeseado = rumbo(paso.p, this.siguiente);
-      if (u >= 1) this.alcanzar();
+      const destino = this.escalas[0] ?? this.siguiente;
+      this.x = paso.p.x + (destino.x - paso.p.x) * v;
+      this.y = paso.p.y + (destino.y - paso.p.y) * v;
+      deslizar(this.zona, this);
+      this.rumboDeseado = rumbo(paso.p, destino);
+      this.angulo += giro(this.angulo, this.rumboDeseado) * (1 - Math.exp(-dt * 12.7));
+      if (u >= 1) {
+        if (this.escalas.shift()) this.tramo();
+        else this.alcanzar();
+      }
       return;
     }
     if (this.amarrado) {
@@ -387,8 +407,12 @@ export class ElBajon {
   }
   avanzar(dt: number) {
     if (this.pausa || !Number.isFinite(dt) || dt <= 0) return;
-    const delta = min(0.12, dt),
-      n = Math.ceil(delta * 120),
+    const delta = min(0.12, dt);
+    if (this.reducido && !this.activo && !this.ocupado) {
+      this.tiempo += delta;
+      return;
+    }
+    const n = Math.ceil(delta * 120),
       paso = delta / n;
     for (let i = 0; i < n; i++) {
       this.tiempo += paso;

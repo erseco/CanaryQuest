@@ -3,7 +3,7 @@ import { SaveManager } from '../src/sistemas/SaveManager';
 import { CAMPANA_BAJON, leerInmersion } from '../src/sistemas/Campana';
 import { CAMPANA as CAMPANA_DEL_CORREO } from '../src/sistemas/Correo';
 import { ElBajon } from '../src/sistemas/ElBajon';
-import { ALTO, ANCHO, corte, corriente, deslizar, distancia } from '../src/sistemas/Crestas';
+import { ALTO, ANCHO, animal, corte, corriente, deslizar, distancia } from '../src/sistemas/Crestas';
 import { eco } from '../src/puerto/bajon/sonido';
 
 const avanzar = (j: ElBajon, n: number) => {
@@ -134,6 +134,86 @@ describe('Rizo en El Bajón', () => {
     b.accion();
     expect(pos(b)).toEqual(b.camino[1]);
   });
+  it('renueva la sonda sin animar el mar y retira el aviso al pasar por una marca', () => {
+    const j = new ElBajon(undefined, true);
+    j.alternar();
+    j.accion();
+    expect(j.aviso).toBe('rumbo');
+    const inicial = pos(j);
+    j.pausar();
+    avanzar(j, 100);
+    expect(j.aviso).toBe('rumbo');
+    j.pausar();
+    avanzar(j, 100);
+    expect(j.aviso).toBeUndefined();
+    expect(pos(j)).toEqual(inicial);
+    j.accion();
+    expect(j.sonidos).toEqual(['sonda']);
+    expect(j.aviso).toBe('rumbo');
+    j.ir(j.siguiente);
+    expect(j.aviso).toBeUndefined();
+    j.ir(j.siguiente);
+    j.accion();
+    expect(j.aviso).toBe('fallo');
+    avanzar(j, 60);
+    expect(j.aviso).toBeUndefined();
+  });
+
+  it('continúa el giro del banco desde la última lectura aunque el visor lleve minutos abierto', () => {
+    for (const t of [60, 300, 1200]) {
+      let anterior = animal(1, 1, t, 12);
+      for (let i = 0; i < 180; i++) {
+        const a = animal(1, 2, t + i / 60, i / 60);
+        if (distancia(a, anterior) > 0.06 || Math.abs(a.giro - anterior.giro) > 0.029)
+          throw Error('Salto en el banco');
+        anterior = a;
+      }
+    }
+  });
+
+  it('toma el rumbo desde la posición manual, también al cambiar de modo junto a una cresta', () => {
+    const j = new ElBajon();
+    j.alternar();
+    for (let i = 0; i < 4; i++) {
+      j.mover(1, 0);
+      avanzar(j, 20);
+    }
+    const antes = pos(j);
+    j.mover(0, -1);
+    expect(pos(j)).toEqual(antes);
+    avanzar(j, 60);
+    expect(j.paso).toBe(1);
+
+    const r = new ElBajon();
+    r.ir({ x: 4.96, y: 3.64 });
+    avanzar(r, 80);
+    expect(r.x).toBeGreaterThan(3.9);
+    const fin = r.siguiente;
+    const origen = pos(r);
+    r.alternar();
+    r.accion();
+    expect(pos(r)).toEqual(origen);
+    for (let i = 0; i < 500 && !r.paso; i++) {
+      const prev = pos(r);
+      r.avanzar(1 / 60);
+      if (distancia(prev, r) > 0.075 || deslizar(r.zona, pos(r))) throw Error('Atajo por la roca');
+    }
+    expect(pos(r)).toEqual(fin);
+  });
+
+  it('respeta el margen del visor al bajar entre el basalto y el lateral', () => {
+    const j = new ElBajon(undefined, true);
+    j.alternar();
+    for (let i = 0; i < 3; i++) j.mover(0, 1);
+    for (let i = 0; i < 22; i++) j.mover(1, 0);
+    for (let i = 0; i < 20; i++) j.mover(0, -1);
+    expect(j.x).toBeLessThanOrEqual(ANCHO);
+    expect(deslizar(j.zona, pos(j))).toBe(false);
+    const y = j.y;
+    j.mover(0, 1);
+    expect(j.y).toBeGreaterThan(y);
+  });
+
   it('reconoce al chopón que sube y separa el labio, las manchas y la cola', () => {
     const j = new ElBajon({ zona: 1, paso: 3, ecos: 0 }, true);
     const bajo = j.objetivo;

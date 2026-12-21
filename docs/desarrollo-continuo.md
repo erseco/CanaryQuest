@@ -319,7 +319,9 @@
 - **Rizo y las dos cumbres**. B en La Restinga lleva al centro de buceo.
   Toca a Rizo bajo los marcos o pulsa B. Pasa por los remolinos y el aro.
   Gira con las flechas o toca la marca del pez. E registra los seis ecos.
-  H permite ir por pasos y R vuelve a la última marca. `bajon` conserva
+  H continúa desde donde está Rizo. Si hay una cresta, la rodea.
+  R vuelve a la última marca. La sonda se rearma también con el movimiento
+  reducido y el banco vira sin saltos al segundo eco. `bajon` conserva
   cada amarre y lectura hasta recibir la campana de cristal. E cambia el
   animal y H lo acerca. «Ver a Pancho» lleva de vuelta a la plaza.
   Se simularon seis recargas, el álbum de Fotosub, la mochila en La Maceta,

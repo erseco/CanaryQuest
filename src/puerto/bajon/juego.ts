@@ -16,13 +16,13 @@ function explicar(j: ElBajon, tactil: boolean) {
   if (j.ocupado) return j.enViaje ? t.viajando : j.ecos ? t.espera : t.anclando;
   if (j.amarrado) {
     if (j.centrado) return t.listo;
-    if (!j.guia && !tactil && j.tiempo - j.fallo < 1.462) return j.error > 0 ? t.izquierda : t.derecha;
+    if (!j.guia && !tactil && j.aviso === 'fallo') return j.error > 0 ? t.izquierda : t.derecha;
     const tarea = j.ecos === 0 ? t.apuntando[j.zona] : j.zona === 1 ? t.subiendo : j.ecos === 1 ? t.manchas : t.aleta;
     return tarea + ' ' + (j.guia ? t.guiaGiro : tactil ? t.tocar : t.mover);
   }
   if (j.guia) return t.pasos;
-  if (j.tiempo - j.pulso < 2.323) return t.sonar;
-  if (j.tiempo - j.roce < 1.743) return t.atasco;
+  if (j.aviso === 'rumbo') return t.sonar;
+  if (j.aviso === 'roce') return t.atasco;
   if (!j.faltan) return t.amarrar;
   if (j.paso) return t.proximo;
   if (j.zona === 2) return t.finalRuta;
@@ -233,8 +233,9 @@ export function sumergir(
     actualizar(dt: number, renderer: WebGLRenderer, ancho: number, alto: number) {
       if (!abierto()) return;
       const quieta = j.reducido && (!!premio || (!j.activo && !j.ocupado));
-      if (!medir && !sucio && w === ancho && h === alto && (j.pausa || quieta)) return;
+      const aviso = j.aviso;
       if (!premio) j.avanzar(dt);
+      if (!medir && !sucio && w === ancho && h === alto && (j.pausa || (quieta && aviso === j.aviso))) return;
       if (!j.pausa) premio?.avanzar(dt, j.reducido);
       emitir();
       pintar();
