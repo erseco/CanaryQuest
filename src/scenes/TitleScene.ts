@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { SaveManager, type Partida } from '../sistemas/SaveManager';
+import { nombrePaso } from '../sistemas/PasoLitoral';
 import { PUEBLOS } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
 import { GUARDADO, LUGARES, PORTADA as t } from '../data/dialogos';
@@ -16,6 +17,7 @@ function ultimaVisita(p: Partida) {
   const isla = ISLAS[p.islaActual]?.nombre;
   const lugar = p.pueblo && PUEBLOS[p.pueblo];
   if (!lugar || lugar.isla !== p.islaActual) return isla ?? '';
+  if (p.pasoLitoral) return nombrePaso(p.pasoLitoral) + ' · ' + isla;
   const entrada = p.escala && lugar.rincones.find(r => r.acceso === p.escala);
   return (entrada ? entrada.nombre : lugar.nombre) + ' · ' + isla;
 }
@@ -192,7 +194,7 @@ export class TitleScene extends Phaser.Scene {
     this.cameras.main.fadeOut(300);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       if (partida.pueblo && PUEBLOS[partida.pueblo]?.isla === partida.islaActual) {
-        this.scene.start('Puerto', { pueblo: partida.pueblo, escala: partida.escala });
+        this.scene.start('Puerto', { pueblo: partida.pueblo, escala: partida.escala, continuar: true });
         return;
       }
       this.scene.launch('UI');

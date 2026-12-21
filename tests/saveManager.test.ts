@@ -29,6 +29,23 @@ const almacen = new Map<string, string>();
 beforeEach(() => almacen.clear());
 
 describe('SaveManager', () => {
+  it('mantiene la escala del mapa al recuperar el paseo entre el hotel y las piscinas', () => {
+    const p: Partida = { ...SaveManager.nueva(), pueblo: 'frontera', islaActual: 'el-hierro', escala: 'la-maceta' };
+    SaveManager.guardar(p);
+    expect(SaveManager.cargar()?.pasoLitoral).toBeUndefined();
+    const paso = { x: -66, z: 6.04, destino: 'hotel' as const };
+    SaveManager.guardar({ ...p, pasoLitoral: paso });
+    expect(SaveManager.cargar()).toMatchObject({ escala: p.escala, pasoLitoral: paso });
+    for (const dato of [null, 1, [], { x: 50, z: 2.8 }, { x: '11', z: 1 }, { x: 0, z: -16 }]) {
+      SaveManager.guardar({ ...p, pasoLitoral: dato } as unknown as Partida);
+      const vuelta = SaveManager.cargar()!;
+      expect(vuelta.escala).toBe(p.escala);
+      expect(vuelta.pasoLitoral).toBeUndefined();
+    }
+    SaveManager.guardar({ ...p, pasoLitoral: { ...paso, destino: 'otro' } } as unknown as Partida);
+    expect(SaveManager.cargar()?.pasoLitoral).toEqual({ x: -66, z: 6.04 });
+  });
+
   it('reanuda media subida y reconoce a quien ya había llegado a La Rambleta', () => {
     const p = SaveManager.nueva();
     SaveManager.guardar({ ...p, mapaTeide: 1 });

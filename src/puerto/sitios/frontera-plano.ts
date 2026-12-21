@@ -56,10 +56,16 @@ export const SALINERO = { x: 70.717, y: 1.733, z: 15.602, escala: .435, giro: -1
 export const LLEGADA = { x: 80.82, z: 18.35 };
 export const ACCESO_MACETA = 'la-maceta';
 
+const RAMPA_MACETA = -67.85, EXPLANADA_HOTEL = 74.6;
+
 /** El paseo alto de los charcos termina en la rampa y el mirador del
  * hotel empieza en la explanada. Entre ambos se conserva el último extremo. */
+export function entreExtremos(x: number) {
+  return x > RAMPA_MACETA && x < EXPLANADA_HOTEL;
+}
+
 export function escalaDelPaseo(x: number, anterior?: string) {
-  if (x <= -67.85) return ACCESO_MACETA;
-  if (x >= 74.6) return undefined;
+  if (x <= RAMPA_MACETA) return ACCESO_MACETA;
+  if (x >= EXPLANADA_HOTEL) return undefined;
   return anterior;
 }

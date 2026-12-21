@@ -109,6 +109,7 @@ export function iniciarOrquestador(game: Phaser.Game): void {
       partida().islaActual = datos.islaId;
       delete partida().pueblo;
       delete partida().escala;
+      delete partida().pasoLitoral;
     }
     guardar();
   });

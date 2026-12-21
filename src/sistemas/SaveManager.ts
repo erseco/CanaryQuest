@@ -1,3 +1,4 @@
+import { continuarPaseo, type PasoLitoral } from './PasoLitoral';
 import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
 import { VENTANA_DE_LAVA, leerRelieve } from './VentanaDeLava';
 import { PLUMA_PLATA, leerVuelo, type EscalaVuelo } from './PlumaDePlata';
@@ -81,6 +82,7 @@ export interface Partida {
   /** Cara de la chapa elegida al probarla en el collar de Chispa. */
   chapa?: 'sol' | 'luna';
   escala?: string;
+  pasoLitoral?: PasoLitoral;
   simbolos: IslaId[];
   misiones: Record<string, EstadoMision>;
   tramoCanario?: ProgresoTramo;
@@ -224,6 +226,11 @@ export const SaveManager = {
       const dato: unknown = JSON.parse(crudo);
       if (!esPartidaValida(dato)) return null;
       if (!dato.pueblo || typeof dato.escala !== 'string') delete dato.escala;
+      if (dato.pasoLitoral !== undefined) {
+        const paso = continuarPaseo(dato);
+        if (paso) dato.pasoLitoral = paso;
+        else delete dato.pasoLitoral;
+      }
       if (!dato.oficios || typeof dato.oficios !== 'object' || Array.isArray(dato.oficios)) delete dato.oficios;
       if (dato.fletes !== undefined) {
         const fletes = contarFletes(dato.fletes);

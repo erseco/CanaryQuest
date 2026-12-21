@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { DIALOGOS, OBJETIVOS } from '../data/dialogos';
+import { continuarPaseo, nombrePaso } from '../sistemas/PasoLitoral';
 import { ID_QUESO } from '../sistemas/Queso';
 import { ID_SILBO } from '../sistemas/Silbo';
 import { MISIONES } from '../data/misiones';
@@ -20,7 +21,7 @@ export class PuertoScene extends Phaser.Scene {
     super('Puerto');
   }
 
-  async create(datos: { entrada?: Punto; pueblo?: Pueblo; escala?: string; llegada?: PuntoPuerto }): Promise<void> {
+  async create(datos: { entrada?: Punto; pueblo?: Pueblo; escala?: string; llegada?: PuntoPuerto; continuar?: boolean }): Promise<void> {
     const qm = this.registry.get('quest-manager') as QuestManager;
     const pueblo = datos.pueblo ?? 'mogan';
     const { isla: islaId, poi } = PUEBLOS[pueblo];
@@ -46,7 +47,11 @@ export class PuertoScene extends Phaser.Scene {
       return;
     }
     const acceso = datos.escala ? PUEBLOS[pueblo].rincones.find(r => r.acceso === datos.escala) : undefined;
-    const llegada = datos.llegada ?? acceso;
+    // Entrar por Lugares, una postal, el mapa o una carretera siempre
+    // lleva al acceso elegido. Solo la portada recupera la caminata.
+    const paso = datos.continuar && pueblo === 'frontera' && !datos.llegada ? continuarPaseo(partida) : undefined;
+    if (!paso) delete partida.pasoLitoral;
+    const llegada = datos.llegada ?? paso ?? acceso;
     if (acceso && !datos.llegada) partida.escala = acceso.acceso;
     else delete partida.escala;
     partida.pueblo = pueblo;
@@ -92,7 +97,7 @@ export class PuertoScene extends Phaser.Scene {
       iniciarUI();
       this.scene.start('Island', { islaId, lugar: partida.escala ?? poi });
     };
-    const nombre = acceso?.nombre ?? PUEBLOS[pueblo].nombre;
+    const nombre = paso ? nombrePaso(paso) : acceso?.nombre ?? PUEBLOS[pueblo].nombre;
     const postal = postalActiva(partida);
     const quitarLlegada = esperarLlegada(nombre, PUEBLOS[pueblo].municipio, ISLAS[islaId].nombre, () => {
       const imagen = this.textures.get('isla-' + islaId).getSourceImage() as HTMLImageElement;

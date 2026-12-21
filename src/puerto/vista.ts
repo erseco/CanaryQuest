@@ -1,7 +1,8 @@
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { cargarRecursos } from './recursos';
-import { ACCESO_MACETA, escalaDelPaseo, escaleraHotel } from './sitios/frontera-plano';
+import { recordarPaseo } from '../sistemas/PasoLitoral';
+import { ACCESO_MACETA, escaleraHotel } from './sitios/frontera-plano';
 import { GestosPaseo } from './gestos';
 import { MIRADA_INICIAL as ORCHILLA } from './sitios/orchilla-plano';
 import { horizonteMogan } from './sitios/mogan';
@@ -727,7 +728,8 @@ export async function abrirPuerto(
   const sendero = root.querySelector<HTMLButtonElement>('[data-accion="sendero"]');
   // El nombre del barrio cambia al empezar la rampa, varios metros antes
   // de los charcos. Al parar ahí, la flecha permite terminar el paseo.
-  let destinoPaseo: string | undefined;
+  const rumbo = litoral ? datosPartida?.partida.pasoLitoral?.destino : undefined;
+  let destinoPaseo: string | undefined = rumbo ? GOLFO[rumbo] : undefined;
   const haciaPuntas = () => destinoPaseo ? destinoPaseo === GOLFO.hotel
     : zona === GOLFO.maceta || (zona !== GOLFO.hotel && datosPartida?.partida.escala === ACCESO_MACETA);
   function actualizarSendero() {
@@ -739,7 +741,11 @@ export async function abrirPuerto(
     sendero.setAttribute('aria-label', ruta.length ? GOLFO.parar : haciaHotel ? GOLFO.salirPuntas : GOLFO.salirMaceta);
   }
   let zona = barrio.nombre;
-  function situarViajero() {
+  function marcarPaseo(parado: boolean) {
+    if (datosPartida && !casaActual && !escaparate &&
+      recordarPaseo(datosPartida.partida, pos, destinoPaseo, parado)) datosPartida.guardar();
+  }
+  function situarViajero(parado: boolean) {
     if (!litoral || escaparate) return;
     const sitio = pos.x >= 95.4 ? GOLFO.salmor.nombre : pos.x <= -62 ? GOLFO.maceta : pos.x >= 63 ? GOLFO.hotel
       : pos.x >= 18 ? GOLFO.aPuntas : GOLFO.paseo;
@@ -749,12 +755,7 @@ export async function abrirPuerto(
       refrescar();
     }
     actualizarSendero();
-    if (!datosPartida || datosPartida.partida.pueblo !== pueblo) return;
-    const escala = escalaDelPaseo(pos.x, datosPartida.partida.escala);
-    if (datosPartida.partida.escala === escala) return;
-    if (escala) datosPartida.partida.escala = escala;
-    else delete datosPartida.partida.escala;
-    datosPartida.guardar();
+    marcarPaseo(parado);
   }
   const lugares: {
     nombre: string;
@@ -4645,6 +4646,12 @@ export async function abrirPuerto(
   );
   window.addEventListener('keyup', (e) => teclas.delete(e.code), opts);
   window.addEventListener('blur', () => teclas.clear(), opts);
+  if (litoral && !escaparate) {
+    window.addEventListener('pagehide', () => marcarPaseo(true), opts);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) marcarPaseo(true);
+    }, opts);
+  }
   if (tacoron || pozo) document.addEventListener('visibilitychange', () => {
     if (document.hidden) enLaNave()?.callar?.();
   }, opts);
@@ -4815,7 +4822,7 @@ export async function abrirPuerto(
     }
     if (sendero && destinoPaseo && !ruta.length && (pos.x !== x0 || pos.z !== z0) && lugares[cercano()]?.nombre === destinoPaseo)
       destinoPaseo = undefined;
-    if (!casaActual) situarViajero();
+    if (!casaActual) situarViajero((pos.x === x0 && pos.z === z0) || (enRuta && !ruta.length));
     if (antes !== cercano() || (vega && !dialogo.length && andarHastaParada.textContent !== proximaVega().atajo)
       || (estaca && !casaActual && !dialogo.length && andarHastaParada.textContent !== proximaEstaca().atajo)
       || (tacoron && !dialogo.length && andarHastaParada.textContent !== proximoTacoron().atajo)

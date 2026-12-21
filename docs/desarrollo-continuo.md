@@ -483,8 +483,10 @@
   con y sin movimiento reducido.
 - **Sendero litoral**. Ocho tarimas táctiles, lavaderos, finca, arco,
   prismas de basalto y cinco gaviotas. El perfil en `sendero-plano.ts`
-  gobierna tanto el terreno como las colisiones. Se probaron los 32
-  toques, 240 recorridos, 5.572 apoyos y las doce paradas intermedias.
+  gobierna el terreno y las colisiones. «Continuar» recuerda la parada
+  y el sentido de la flecha en `pasoLitoral`. El mapa respeta el último
+  extremo alcanzado. Se reanudaron las doce paradas, la vuelta al hotel
+  y una bajada interrumpida en la rampa. «Lugares» lleva al acceso elegido.
 - **La calle General**. Se puede tocar la marquesina y la ermita triangular.
   La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
   patios tras comprobar la visibilidad desde la acera en vertical.
@@ -978,13 +980,12 @@
   El primer paso se comprueba desde la posición exacta junto al muro de La Caleta.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
-  real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos
-  grandes, también en un plano de prueba. Se subdividió el horizonte solo
-  en la simulación.
+  real en móvil. Al comprobar las huellas en Las Playas, el renderizador
+  de prueba de macOS omitió triángulos al cortar los bordes. Se contrastó
+  la superficie con rayos y se amplió la proyección en la simulación.
 
 ## Prioridades
 
-- Retomar el sendero de Las Puntas en el último mirador visitado.
 - Completar el cuento de Dara y prolongar el paseo hasta el Parador.
 - Abrir una segunda expedición de Rizo en el volcán submarino Tagoro.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.
