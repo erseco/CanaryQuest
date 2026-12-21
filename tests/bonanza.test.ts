@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Group, PerspectiveCamera, Raycaster, Vector3 } from 'three';
+import { Group, Matrix4, Mesh, PerspectiveCamera, Raycaster, Vector3 } from 'three';
 import { BONANZA as B, VISITAS } from '../src/data/dialogos';
 import { PUEBLOS } from '../src/data/pueblos';
 import { SITIOS } from '../src/atlas/carta';
@@ -27,8 +27,9 @@ import {
   MAR,
   siguienteBonanza,
 } from '../src/puerto/sitios/bonanza-plano';
+import { siguienteTimijiraque } from '../src/puerto/sitios/timijiraque-plano';
 import { roque } from '../src/puerto/bonanza/roque';
-import { CHAPUZON, vuelo, VUELTA, POSES } from '../src/puerto/bonanza/charran';
+import { CHAPUZON, figuraCharran, vuelo, VUELTA, POSES } from '../src/puerto/bonanza/charran';
 import { golpe, PERIODO } from '../src/puerto/bonanza/rompiente';
 import { muestra } from '../src/puerto/bonanza/sonido';
 import { mirarBonanza } from '../src/puerto/bonanza/camara';
@@ -48,6 +49,11 @@ describe('Por la orilla de Las Playas', () => {
     expect(PUEBLOS[pueblo].salidas.desvio?.destino).toBe(id);
     const salida = camino(pueblo, id);
     expect(salida.z).toBeGreaterThan(24);
+    const banco = PUEBLOS[pueblo].rincones.find(r => r.detalle?.motivo === 'banco')!;
+    expect(siguienteTimijiraque(salida.x, salida.z).nombre).toBe(banco.nombre);
+    // El pie del cartel tampoco puede caer en el radio táctil del banco.
+    expect(Math.hypot(salida.x - banco.x, salida.z - banco.z)).toBeGreaterThan(1.3 + 1.12);
+    expect(transitable(-2, 27.327, pueblo)).toBe(false);
     for (const a of [inicio(pueblo), camino(pueblo), ...PUEBLOS[pueblo].rincones]) {
       expect(rutaPuerto(a, salida, pueblo).at(-1)).toMatchObject(salida);
       expect(rutaPuerto(salida, a, pueblo).at(-1)).toMatchObject({ x: a.x, z: a.z });
@@ -144,6 +150,18 @@ describe('Por la orilla de Las Playas', () => {
       ])
         expect(hueco(x, y, d)).toBe(false);
     }
+    const camara = new PerspectiveCamera(37, 16 / 9, 0.5, 175);
+    for (const i of [2, 7]) {
+      let libre = Infinity;
+      for (let grados = -180; grados < 180; grados += 4) {
+        mirarBonanza(camara, PARADAS[i].detalle!, (grados * Math.PI) / 180, 1.147);
+        camara.updateMatrixWorld(true);
+        ray.set(camara.position, camara.getWorldDirection(new Vector3()));
+        libre = Math.min(libre, ray.intersectObject(m)[0]?.distance ?? Infinity);
+      }
+      expect(libre).toBeGreaterThan(2);
+      expect(libre).toBeLessThan(18);
+    }
     expect(m.geometry.index!.count / 3).toBeLessThan(10400);
     m.geometry.dispose();
     for (const material of [m.material].flat()) material.dispose();
@@ -176,6 +194,44 @@ describe('Por la orilla de Las Playas', () => {
         expect((1 - p.y) * h * 0.5).toBeGreaterThan(cab);
         expect((1 - p.y) * h * 0.5).toBeLessThan(pie);
       }
+    }
+  });
+  it('conserva las puntas de las alas en la lupa durante el vuelo entero', () => {
+    const { cuerpo, volar } = figuraCharran();
+    const d = PARADAS[6].detalle!,
+      vp = new Matrix4(),
+      mvp = new Matrix4(),
+      p = new Vector3();
+    for (const [w, h, cab, pie] of [
+      [320, 568, 58, 493],
+      [480, 320, 49, 134],
+      [1280, 720, 75, 463],
+      [375, 724, 66, 409],
+    ]) {
+      const c = new PerspectiveCamera(37, w / h, 0.5, 175),
+        m = Math.min(0.38 * h, 0.384 * w);
+      encajarEnPantalla(c, w, h, cab, pie, h / 2 - m, h / 2 + m);
+      let extremo = 0;
+      for (let i = 0; i < 60; i++) {
+        const v = vuelo((i * VUELTA) / 60);
+        volar(v);
+        cuerpo.position.set(v.x, v.y, v.z);
+        cuerpo.updateMatrixWorld(true);
+        mirarBonanza(c, { ...d, x: v.x, y: v.y, z: v.z }, d.segunda, 1.147);
+        c.updateMatrixWorld(true);
+        vp.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
+        cuerpo.traverseVisible(q => {
+          if (!(q instanceof Mesh)) return;
+          const a = q.geometry.attributes.position;
+          mvp.multiplyMatrices(vp, q.matrixWorld);
+          for (let j = 0; j < a.count; j += 4) {
+            p.fromBufferAttribute(a, j).applyMatrix4(mvp);
+            extremo = Math.max(extremo, Math.abs(p.x), Math.abs((1 - p.y) * h - cab - pie) / (pie - cab));
+          }
+        });
+      }
+      expect(extremo).toBeGreaterThan(0.28);
+      expect(extremo).toBeLessThan(0.99);
     }
   });
   it('encadena planeo, cernido, picado y recuperación sin giros bruscos ni saltos al repetir', () => {

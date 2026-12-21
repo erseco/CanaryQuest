@@ -490,7 +490,8 @@
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
 - **Roque de la Bonanza**. Toma el desvío sur de Timijiraque o pulsa
-  en la costa de Las Playas. T recorre nueve paradas. E descubre la
+  en la costa de Las Playas. El cartel queda pasado el banco por la
+  acera, junto a la farola. T recorre nueve paradas. E descubre la
   otra cara del arco. En el picado del charrán, J ralentiza el vuelo
   y P lo detiene o cambia de postura. La vía antigua está cerrada.
   Se simularon los 132 trayectos, 126 toques en 14 configuraciones,

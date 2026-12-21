@@ -5,7 +5,7 @@ import { paradaCercana } from '../alcance';
 // La HI-30 sale hacia el SO y gira al sur. Al este del túnel la
 // carretera antigua llega a las almohadillas por encima del muro.
 export const INICIO = { x: -1.676, z: -10.716 };
-export const LAS_PLAYAS = { x: -1.571, z: 25.741 };
+export const LAS_PLAYAS = { x: -2.057, z: 30.611 };
 export const SALIDA = { x: -1.317, z: -16.338 };
 export const CALLE = 3.275,
   PLAZA = 3.701,
@@ -41,6 +41,9 @@ export function cota(x: number, z: number) {
 
 export const SUELOS: Suelo[] = [
   { r: [-3.147, -12.674, -0.407, 26.497] },
+  // La acera deja paso entre el extremo del banco y el bordillo.
+  { r: [-3.147, 26.218, -2.423, 28.898] },
+  { r: [-3.147, 28.354, -0.776, 31.475] },
   { r: [-2.807, -13.968, -0.391, -12.41] },
   { r: [-2.345, -15.284, -0.338, -13.429] },
   { r: [-1.774, -16.67, -0.463, -14.255] },

@@ -141,6 +141,38 @@ export function anfiteatro(o: Obras, c: Cantera) {
     const p = orilla(-5.272 - i * 0.855, -0.61 + i * 0.172);
     c.roca(p.x + 3.716, 6.087 + 0.478 * i, p.z - 0.34, 3.145, 6.765 + 1.187 * i, 1.669, lava, 0.393);
   }
+  // El giro desde el mar deja ver el flanco de la galería. Las coladas
+  // continúan a espaldas de la vía vieja, a distinta altura y con talud.
+  let talud: Punto[] = [];
+  for (let i = 0; i < 42; i++) {
+    const s = -0.736 - 0.721 * i,
+      fila: Punto[] = [];
+    const alto = 10.114 + Math.min(i * 1.72, 29.815) + 0.635 * sin(1.663 * i) + 1.033 * sin(0.612 * i);
+    for (let j = 0; j <= 16; j++) {
+      const v = j / 16;
+      const d =
+        -1.426 +
+        Math.min(i / 7, 1.63) +
+        0.56 * sin(i * 0.729 + 0.721 * v) +
+        0.133 * sin(i * 3.642 - j * 0.662) -
+        0.112 * alto * v * v;
+      const a = orilla(s, d);
+      const h = -2.673 + v * alto + 0.433 * sin(i * 0.41 + j * 1.037) + 0.151 * cos(2.777 * i + j);
+      const punto: Punto = [a.x, h, a.z];
+      fila.push(punto);
+      if (!i || !j) continue;
+      const tonos = j < 5 || i === 19 ? lava : j === 10 || j === 11 ? ocre : pardo;
+      c.cara(
+        tonos[(j * 3 + Math.floor(i / 4)) % tonos.length],
+        talud[j - 1],
+        talud[j],
+        punto,
+        fila[j - 1],
+        0.894 + 0.145 * sin(i * 2.489 + j * 0.726),
+      );
+    }
+    talud = fila;
+  }
   // La carretera se pierde entre palmeras. Reducir la escala de la
   // calzada y las casas hacia el fondo, lejos de la zona transitable.
   for (let i = 0; i < 42; i++) {
