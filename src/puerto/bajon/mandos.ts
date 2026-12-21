@@ -15,7 +15,7 @@ export function conducir(
   campo: HTMLElement,
   principal: HTMLButtonElement,
   signal: AbortSignal,
-  j: ElBajon,
+  j: Pick<ElBajon, 'mover' | 'ir' | 'pausa' | 'reducido' | 'ocupado' | 'hallazgo' | 'quieto'>,
   f: Acciones,
 ) {
   const teclas = new Set<string>();

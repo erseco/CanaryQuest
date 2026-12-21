@@ -2523,3 +2523,9 @@ recoge la presencia del charrán común. Se consultaron las fichas del
 La maqueta, la postal tomada de ella, la animación y los efectos
 sintetizados son originales y se distribuyen bajo la licencia del
 proyecto. No se incluyen fotografías ni cartografía de terceros.
+
+
+El vuelo de plata reutiliza el charrán articulado y el relieve del paseo.
+El doble cruce es una licencia de la aventura. La peana de cuerda,
+el banco de peces, el agua, el cielo y los sonidos se crearon para el
+juego y se publican con la licencia del proyecto.

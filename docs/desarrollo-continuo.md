@@ -496,6 +496,11 @@
   y P lo detiene o cambia de postura. La vía antigua está cerrada.
   Se simularon los 132 trayectos, 126 toques en 14 configuraciones,
   la vuelta por el mapa y la continuación desde la portada.
+  **El vuelo de plata**. Pulsa B para ir al charrán y B para pilotar.
+  Mueve la sombra o la altura con las flechas, o toca el aro. Con E
+  pesca o cruza el dique. H detiene la deriva. P pausa. R repite una
+  maniobra. Al volver, da cuerda a la Pluma de plata en la mochila.
+  Se simularon las cuatro recargas y el vuelo en 14 configuraciones.
 - **Timijiraque**. Desde La Estaca toma la carretera de la playa.
   T recorre doce paradas, desde el túnel hasta la mesa de Nora en la
   plaza. E cambia la vista. En los vencejos y el lagarto, J ralentiza
@@ -971,7 +976,6 @@
 
 ## Prioridades
 
-- Volar con el charrán por las ventanas del roque.
 - Prolongar el recorrido de Las Playas hasta el merendero y el Parador.
 - Abrir una segunda expedición de Rizo en el volcán submarino Tagoro.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

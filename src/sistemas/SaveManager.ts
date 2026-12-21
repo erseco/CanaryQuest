@@ -1,5 +1,6 @@
 import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
 import { VENTANA_DE_LAVA, leerRelieve } from './VentanaDeLava';
+import { PLUMA_PLATA, leerVuelo, type EscalaVuelo } from './PlumaDePlata';
 import { CAMPANA_BAJON, leerInmersion, type Inmersion } from './Campana';
 import { MOLINO, leerSalinas, type Salinas } from './Salinas';
 import { NUBE, etapaGuardada } from './Nube';
@@ -124,6 +125,8 @@ export interface Partida {
   salinas?: Salinas;
   /** Tramo, última marca y lecturas de Rizo en El Bajón. */
   bajon?: Inmersion;
+  /** Última maniobra del charrán en el Roque de la Bonanza. */
+  vueloBonanza?: EscalaVuelo;
   /** Relieves iluminados antes de abrir la ventana de lava de La Caleta. */
   relieves?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
@@ -275,6 +278,11 @@ export const SaveManager = {
         const n = !dato.inventario.includes(VENTANA_DE_LAVA) && leerRelieve(dato.relieves);
         if (n) dato.relieves = n;
         else delete dato.relieves;
+      }
+      if (dato.vueloBonanza !== undefined) {
+        const n = !dato.inventario.includes(PLUMA_PLATA) && leerVuelo(dato.vueloBonanza);
+        if (n) dato.vueloBonanza = n;
+        else delete dato.vueloBonanza;
       }
       if (dato.bajon !== undefined) {
         const n = !dato.inventario.includes(CAMPANA_BAJON) && leerInmersion(dato.bajon);

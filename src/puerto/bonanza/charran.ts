@@ -168,7 +168,7 @@ export function figuraCharran() {
       cola.rotation.z = 0.074 - 0.141 * v.hover + 0.252 * v.salida;
     }
   }
-  return { cuerpo, volar };
+  return { cuerpo, cabeza, volar };
 }
 
 export function charran(o: Obras) {

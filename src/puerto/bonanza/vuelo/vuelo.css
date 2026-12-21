@@ -1,0 +1,74 @@
+dialog.diorama.sol-madera.vuelo-plata {
+  background: linear-gradient(#182433dd, transparent 20%, transparent 76%, #0a304ee8);
+}
+.sol-madera.vuelo-plata .campo { cursor: pointer; }
+.sol-madera.vuelo-plata.pluma .campo { cursor: grab; }
+.sol-madera.vuelo-plata.pluma .campo:active { cursor: grabbing; }
+.sol-madera.vuelo-plata p {
+  background: #12364cf7;
+  border-color: #ffd477;
+}
+.sol-madera.vuelo-plata.cruzar p {
+  border-color: #ffe193;
+  background: #0a4747;
+}
+.sol-madera.vuelo-plata.cruzar .principal {
+  background: #fff195;
+  border-color: #fffccb;
+}
+.sol-madera.vuelo-plata.pluma p {
+  background: #20314cf7;
+  border-color: #f4be63;
+}
+dialog.diorama.sol-madera.vuelo-plata.pausado[open] {
+  background: #061629a6;
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.sol-madera.vuelo-plata[open] {
+    background: linear-gradient(to right, transparent 40%, #09213212 57%, #17263af0 81%);
+  }
+  .sol-madera.vuelo-plata .guia:has(+ .volver[hidden]) { grid-column: span 2; }
+  .sol-madera.vuelo-plata .mandos button { padding-inline: 3px; }
+}
+@media (max-width: 525px), (max-height: 510px) {
+  .sol-madera.vuelo-plata p { line-height: 1.21; }
+}
+@media (max-height: 351px) and (min-aspect-ratio: 7/5) {
+  .sol-madera.vuelo-plata p { min-height: calc(5.96em + .5rem); }
+  .sol-madera.vuelo-plata header h2 { font-size: 15px; }
+}
+
+.sol-madera.vuelo-plata .campo {
+  touch-action: none;
+  user-select: none;
+}
+.sol-madera.vuelo-plata .principal { touch-action: manipulation; }
+.sol-madera.vuelo-plata .principal:active { transform: translateY(2px); }
+.sol-madera.vuelo-plata .guia[aria-pressed=true] {
+  border-color: #a1fff1;
+  background: #23556a;
+  color: #e7ffdb;
+}
+.sol-madera.vuelo-plata .guia[aria-pressed=true]:hover:not(:disabled) {
+  background: #1c6571;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol-madera.vuelo-plata .principal:active { transform: none; }
+}
+
+.sol-madera.vuelo-plata footer small { text-wrap: balance; }
+.sol-madera.vuelo-plata .principal[aria-disabled='true'] { cursor: progress; }
+@media (max-width: 390px) {
+  .sol-madera.vuelo-plata header h2 { font-size: 15px; }
+  .sol-madera.vuelo-plata header small { font-size: 11px; }
+}
+
+.sol-madera.vuelo-plata .principal { font-variant-numeric: tabular-nums; }
+.sol-madera.vuelo-plata .principal[aria-disabled=true] {
+  color: #ffebb2;
+  background: #193753;
+  border-color: #7fbfc9;
+}
+.sol-madera.vuelo-plata .guia[aria-disabled=true],
+.sol-madera.vuelo-plata .volver[aria-disabled=true] { opacity: .63; cursor: progress; }

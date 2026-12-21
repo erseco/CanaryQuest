@@ -1148,3 +1148,22 @@
 @media (max-height: 500px) {
   .puerto.interior article:has([data-accion="bajon"]:not([hidden])) h2 { display: none; }
 }
+
+.puerto.bonanza article [data-accion="plata"] {
+  color: #09324b;
+  background: #ffe599;
+  border-color: #fffae5;
+}
+.puerto.bonanza article [data-accion="plata"]:is(:hover, :focus-visible) { background: #fff3cc; }
+.puerto.bonanza.observando footer article:has(button[data-accion="plata"]:not([hidden])) {
+  width: min(498px, 100%);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 482px) {
+  .puerto.bonanza.observando footer article:has(button[data-accion="plata"]:not([hidden])) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .puerto.bonanza.observando footer article:has(button[data-accion="plata"]:not([hidden])) [data-accion="julan"] {
+    grid-column: span 2;
+  }
+}

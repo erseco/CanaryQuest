@@ -12,7 +12,11 @@ export const tapa = '#e6c6a1';
 /** La piedra careada de los paseos, los derrubios y las coladas se
  * dibujan en una única pasada. Las caras comparten el tono de cada laja.
  * Las albardillas y los morteros siguen la inclinación real de las rampas. */
-export function cantera(o: Obras) {
+export function cantera(o: {
+  t: Pick<Obras['t'], 'azar' | 'escena'>;
+  marcar: Obras['marcar'];
+  recortables: Obras['recortables'];
+}) {
   const { azar } = o.t;
   const vert: number[] = [],
     col: number[] = [],
@@ -157,6 +161,7 @@ export function cantera(o: Obras) {
     if (nombre) o.marcar(nombre, rocas);
     else o.recortables.push(m);
     o.t.escena.add(rocas);
+    return rocas;
   }
   return { cara, elige, roca, tramo, muro, cerrar };
 }

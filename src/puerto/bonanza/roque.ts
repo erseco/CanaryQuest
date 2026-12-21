@@ -1,4 +1,3 @@
-import type { Obras } from '../sitios/pinar-taller';
 import { cantera } from '../timijiraque/cantera';
 import { local } from '../sitios/bonanza-plano';
 import { BONANZA } from '../../data/dialogos';
@@ -110,7 +109,7 @@ function corte(p: Nodo, k: number) {
     eje + k * arista * vientre * ancho,
   );
 }
-export function roque(o: Obras) {
+export function roque(o: Parameters<typeof cantera>[0]) {
   const c = cantera(o),
     { azar } = o.t;
   function paño(l: Nodo[], signo: number) {
@@ -194,8 +193,7 @@ export function roque(o: Obras) {
     }
     anterior = fila;
   }
-  c.cerrar(BONANZA.arco.nombre);
-  const m = o.hitos.find(h => h.nombre === BONANZA.arco.nombre)!.superficies.at(-1)!;
+  const m = c.cerrar(BONANZA.arco.nombre);
   m.name = 'Dique de la Bonanza';
   return m;
 }
