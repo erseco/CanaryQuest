@@ -2,10 +2,10 @@
 description: Use this skill to write shell scripts or run shell commands to automate tasks in the browser or otherwise use Chrome DevTools via CLI.
 metadata:
     github-path: skills/chrome-devtools-cli
-    github-ref: refs/tags/chrome-devtools-mcp-v1.16.0
+    github-ref: refs/tags/chrome-devtools-mcp-v1.17.0
     github-repo: https://github.com/ChromeDevTools/chrome-devtools-mcp
     github-repo-id: "1054793726"
-    github-tree-sha: 49f6b5f398371cabef22a633eb5044966238d8fc
+    github-tree-sha: ba9ecd97e13f4fba09954c56d5cc68b9c2f26e20
 name: chrome-devtools-cli
 ---
 Automate Chrome via `chrome-devtools <tool> [args] [flags]`. First-time setup: [references/installation.md](references/installation.md).
@@ -18,7 +18,7 @@ Automate Chrome via `chrome-devtools <tool> [args] [flags]`. First-time setup: [
 
 - Required args are positional; optional args use `--flag`. Run `<tool> --help` for full options.
 - Output defaults to Markdown; pass `--output-format=json` for JSON.
-- Full filesystem access is on by default; pass `--allowUnrestrictedPaths=false` on `start` to restrict to OS temp dir.
+- Run `chrome-devtools start --help` for startup flags and defaults.
 - Tool calls time out after 180 seconds; pass `--rpc-timeout=5m` (`s`, `m` or `h`) for longer calls. A tool's `--timeout` does not change this limit.
 
 ## Core Commands

@@ -2,10 +2,10 @@
 description: 'Sets up and debugs Phaser 4 games (and pinned Phaser 3.90): Game config, Scene lifecycle, the loader, scene transitions and Phaser 3 to 4 migration. Use when code imports phaser, or on a black screen, assets undefined in create, or a HUD scene behind the game. Not for colliders (`phaser-arcade-physics`), HUD layout (`game-ui-ux`) or PixiJS (`pixijs-rendering`).'
 metadata:
     github-path: skills/web-engines/phaser-core
-    github-ref: refs/tags/v3.0.1
+    github-ref: refs/tags/v3.1.0
     github-repo: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
     github-repo-id: "1278883735"
-    github-tree-sha: aea67840a775c879c77dbcabab4422e8d9cb4955
+    github-tree-sha: 0e8063b0893569118fa8e03e2a3437ca18abd007
 name: phaser-core
 ---
 # Phaser 4 core
@@ -220,6 +220,11 @@ try {
   turns on `roundPixels`, which defaults to `false` in Phaser 4.
 - **Black screen with no error** → no scene started, or the canvas has no size. Run
   `game.scene.dump()` in the console to list scene states.
+- **`Cannot access 'BootScene' before initialization` in a one-file game** (Firefox: `can't
+  access lexical declaration 'BootScene' before initialization`; Safari: `Cannot access
+  uninitialized variable.`) → the config's
+  `scene: [...]` lists classes declared further down, and `class` declarations are not
+  hoisted. Put the scene classes above the config, or build the config after them.
 - **Two canvases after hot reload or a React/Vue remount** → a second `new Phaser.Game` ran
   while the first was alive. Keep one instance and call `game.destroy(true)` on unmount; the
   teardown finishes on the next frame. Leave `noReturn` false or no new game can start.
