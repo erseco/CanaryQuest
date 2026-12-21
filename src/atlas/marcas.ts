@@ -108,6 +108,15 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(5, -4, 2, 4, miel);
     caja(-5, 3, 4, 5, agua);
     trazo(-11, 8, 11, 8, miel);
+  } else if (id === 'timijiraque') {
+    // Boca del túnel y los tres huecos hacia la playa.
+    trazo(-10, 2, -10, -5, papel, 3);
+    trazo(-10, -5, -6, -9, papel, 3);
+    trazo(-6, -9, -1, -8, papel, 3);
+    trazo(-1, -8, 2, -5, papel, 3);
+    trazo(-2, -8, 10, -4, miel);
+    for (const x of [2, 6, 10]) caja(x - 1, -5, 2, 8, miel);
+    ola();
   } else if (id === 'garoe') {
     // Til en la hondonada y una gota a punto de caer.
     trazo(-7, 8, 0, -2, miel, 3);

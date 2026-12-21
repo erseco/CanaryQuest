@@ -7,6 +7,7 @@ import { paradaCercana } from '../alcance';
 export const INICIO = { x: 11.46, z: -16.77 };
 export const EMBARQUE = { x: 16.214, z: 12.21 };
 export const VALVERDE = { x: -18.85, z: -22.397 };
+export const TIMIJIRAQUE = { x: -24.013, z: 27.922 };
 export const CALETA = { x: -14.11, z: -22.434 };
 export const ALTO = 3.437;
 export const FERRY = { x: 13.425, z: 18.35 };

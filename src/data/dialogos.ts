@@ -268,7 +268,7 @@ export const CARTA = {
   activar: ' · E o toca para entrar',
   rumbo: (nombre: string) => 'Hacia ' + nombre + ' · E o toca para parar',
   abreviados: {
-    'las-palmas': 'Vegueta', 'gc-las-palmas': 'Puerto de Las Palmas', 'eh-aeropuerto': 'Aeropuerto',
+    'las-palmas': 'Vegueta', 'gc-las-palmas': 'Puerto de Las Palmas', 'eh-aeropuerto': 'Aeropuerto', 'la-caleta': 'La Caleta',
     'tf-norte': 'Tenerife Norte', 'tf-sur': 'Tenerife Sur', 'gc-aeropuerto': 'Aeropuerto',
     'lp-aeropuerto': 'Aeropuerto', 'fv-aeropuerto': 'Aeropuerto', 'lg-aeropuerto': 'Aeropuerto',
     'lz-aeropuerto': 'Aeropuerto', 'las-teresitas': 'Las Teresitas',
@@ -373,6 +373,10 @@ export const VISITAS = {
   'los-reyes': {
     nombre: 'Santuario de Los Reyes', zona: 'La Frontera · El Hierro',
     descripcion: 'Cruza el arco del patio, haz sonar las dos campanas y busca la cancela en el camino de los pastores.',
+  },
+  timijiraque: {
+    nombre: 'Timijiraque', zona: 'Valverde · El Hierro',
+    descripcion: 'Descubre una playa fósil en el risco, baja entre las sombrillas y busca la maqueta de las salinas en la plaza.',
   },
   garoe: {
     nombre: 'Árbol Garoé', zona: 'Valverde · El Hierro',
@@ -4919,4 +4923,85 @@ export const REMOS = {
   dedos: 'Arrastra o usa ← → para mover la máquina a mano.',
   vapor: 'Arrastra para girar la rueda o dale cuerda al vapor. Pulsa Máquina para ver los pistones.',
   embolos: 'El vapor se expandía en tres cilindros. Fíjate en cómo aumenta su tamaño de izquierda a derecha.',
+};
+
+export const PASEO_TIMIJIRAQUE = {
+  bienvenida: 'Sigue la acera rosa. T recorre doce paradas entre el túnel, la playa y la plaza.',
+  tunel: 'La Estaca', pueblo: 'Timijiraque', salida: 'Puerto de La Estaca',
+  antigua: 'Vía antigua', fosil: 'Tiñor', pozo: 'Plaza del Pozo', agua: 'Casa del Agua',
+  cafe: 'Bahía', salinas: 'Las salinas', limite: '30', sos: 'SOS',
+};
+export const TIMIJIRAQUE = {
+  tunel: {
+    nombre: 'La boca del túnel', atajo: 'Ver el túnel',
+    texto: '¿Cuánto falta para llegar a la playa? Cuenta los tres huecos del lado del mar. En cuanto se acaban, empieza Timijiraque.',
+    reverso: 'La luz de la bóveda se pierde camino de La Estaca. La carretera vieja bordea el risco por fuera.',
+  },
+  figura: {
+    nombre: 'El Enamorado', atajo: 'Ver la figura',
+    texto: 'Con una mano se hace sombra en los ojos. Desde aquí, ¿se verá llegar el barco?',
+    reverso: '«Te esperaré siempre» es el título de la escultura de Julio Nieto. En el pueblo le dicen «El Enamorado».',
+  },
+  colada: {
+    nombre: 'La playa en la pared', atajo: 'Buscar la arena',
+    texto: '¡Arena blanca en lo alto del risco! Donde hoy pasa la carretera hay conchas de una playa antigua.',
+    reverso: 'Sigue la veta blanca. Las piedras redondas que la aprietan son lavas del volcán de Tiñor que se enfriaron bajo el agua.',
+  },
+  vencejo: {
+    nombre: 'Vencejos en la curva', atajo: 'Seguir al vencejo',
+    texto: 'Oye ese silbido que viene del barranco. Primero pasa uno, luego dos. ¿Has visto qué largas tienen las alas?',
+    reverso: 'El vencejo unicolor persigue insectos en pleno vuelo. En la curva, las puntas de las alas dibujan una hoz.',
+    estados: [
+      'Se desliza con las alas bien abiertas. Busca la pequeña horquilla de la cola.',
+      '¡Arriba las alas! El pico es corto y la garganta un poco más clara que el pecho.',
+      'Bajan las alas. Las plumas de la punta se doblan un instante más tarde.',
+      'Un ala se inclina hacia la espuma. El vencejo cambia de rumbo sin frenar.',
+    ],
+  },
+  lagarto: {
+    nombre: 'Un vecino del muro', atajo: 'Ver al lagarto',
+    texto: 'Asoma un hocico entre dos piedras. Quédate quieto y verás salir la cola entera.',
+    reverso: 'Es el lagarto pequeño de El Hierro. Mira cómo se dobla de lado a lado cuando corre por la piedra caliente.',
+    estados: [
+      'Levanta la cabeza y respira. Mira la franja clara que le sale de detrás del ojo.',
+      '¡Qué rápida la lengua! La saca un instante y vuelve a esconderla.',
+      'Alarga una pata y empuja con la de atrás del otro lado. El cuerpo se curva en medio.',
+      'Ya se paró. La punta de la cola aún conserva la curva de la carrera.',
+    ],
+  },
+  sombra: {
+    nombre: 'Cuatro sombras en la arena', atajo: 'Ir a la sombra',
+    texto: 'De una sombrilla a la siguiente, la arena cambia de gris a negro. Bajo el borde asoman las puntas secas de las hojas.',
+    reverso: 'A ras del suelo se ven los callaos. El mar los hace rodar unos contra otros hasta pulirles las esquinas.',
+  },
+  ola: {
+    nombre: 'La raya de espuma', atajo: 'Seguir la ola',
+    texto: 'Mira la mancha de arena mojada. A ver si la próxima ola llega un poquito más arriba.',
+    reverso: 'Al retirarse el agua queda una red de burbujas. Escucha cómo cambia el ruido al volver la resaca.',
+  },
+  parque: {
+    nombre: 'El tejado azul', atajo: 'Ir al parque',
+    texto: 'Desde el muro de arriba apenas se ve el tejado. ¡Y aquí abajo caben un puente y un tobogán!',
+    reverso: 'Por encima del parque, las casas blancas se asoman al otro extremo de la cala. El paseo sigue la curva de la costa.',
+  },
+  banco: {
+    nombre: 'El banco del paseo', atajo: 'Subir al paseo',
+    texto: 'Después de la última escalera toca sentarse. Desde aquí se ven las dos rampas que bajan desde el túnel.',
+    reverso: 'Detrás de la carretera, los barrancos cortan la ladera en pliegues. En los lomos aún crecen cardones.',
+  },
+  bahia: {
+    nombre: 'La fachada azul', atajo: 'Cruzar al Bahía',
+    texto: 'Olor a café y un sol sobre la puerta. Desde la terraza se oye el mar incluso cuando pasa la guagua.',
+    reverso: 'Al lado está la Plaza del Pozo. Busca las dos palmeras y el pasamanos verde.',
+  },
+  pozo: {
+    nombre: 'Plaza del Pozo', atajo: 'Ir a la plaza',
+    texto: 'Nela ha sacado su maqueta a la plaza. «Tú que vienes de abajo, dime, ¿habías oído hablar de las salinas de Timijiraque?»',
+    reverso: '«Hoy cuesta encontrar las paredes entre las matas. Ven, que te enseño cómo subían el agua del mar».',
+  },
+  salina: {
+    nombre: 'La maqueta de Nela', atajo: 'Ver las salinas',
+    texto: '«Vamos a finales del siglo XVII. Una bomba de mano llenaba el estanque. Otra subía el agua al cocedero».',
+    reverso: '«Del cocedero se repartía entre estos cuadros, los tajos. El sol se llevaba el agua y nos dejaba la sal».',
+  },
 };

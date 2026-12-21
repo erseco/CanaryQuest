@@ -475,6 +475,12 @@
   La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
+- **Timijiraque**. Desde La Estaca toma la carretera de la playa.
+  T recorre doce paradas, desde el túnel hasta la mesa de Nela en la
+  plaza. E cambia la vista. En los vencejos y el lagarto, J ralentiza
+  el movimiento y P lo detiene o cambia de postura. Se comprobaron
+  los 208 trayectos, los toques en 14 configuraciones y la vuelta a
+  La Estaca tras continuar desde el título.
 - **Árbol Garoé**. Desde la calle alta de Valverde, toma el desvío al
   centro de interpretación. T recorre el patio, el murete de piedra seca,
   el cruce al pie del risco, la tarima del til y las dos albercas.
@@ -929,5 +935,6 @@
 
 ## Prioridades
 
-- Seguir la costa desde La Estaca hasta Timijiraque.
+- Poner en marcha las dos bombas de la maqueta de Nela y recoger sal.
+- Volver a La Restinga para bucear en El Bajón.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

@@ -187,6 +187,13 @@ export const colorAgua = `
     float b = sin(p.y * 8. + p.x * .4 + sin(p.x * 3. - tiempo * .33) - tiempo);
     float costa = exp(-max(0., p.y - costaZ) * .28) * smoothstep(orilla.x - 4., orilla.x, p.x)
       * (1. - smoothstep(orilla.y, orilla.y + 4., p.x));
+    #ifdef TIMIJIRAQUE
+      // La cala mira al este. El mismo arco guía la arena y el labio de resaca.
+      float seno = p.y-5.751;
+      float orillaNegra = p.x-16.021-.0255*seno*seno-.327*sin(p.y*.551-.83);
+      float bahia = smoothstep(-16.,-8.,p.y)*(1.-smoothstep(20.,27.,p.y));
+      costa = (1.-smoothstep(1.,13.,orillaNegra)) * bahia;
+    #endif
     #ifdef ESTACA
       // Fondo somero del Varadero al oeste y agua profunda en la canal
       // del ferry. El color de la dársena termina en el dique interior.
@@ -228,6 +235,14 @@ export const colorAgua = `
     float cascoOla = smoothstep(.88, 1., cos((1. - casco) * 41. - tiempo * 2.4 + .44 * a));
     float espuma = labio * (.33 + rotura * .56) + resaca * .43 * rotura
       + cascoOla * smoothstep(.62, .92, casco) * (.13 + .45 * rotura);
+    #ifdef TIMIJIRAQUE
+      float periodo = 1.43 * tiempo + .222 * sin(.56*p.y + .31*tiempo);
+      float serie = periodo + orillaNegra * 1.248 + .422 * rizo + .227 * b;
+      float linea = smoothstep(.804,.99,sin(serie)) * smoothstep(-.49,.74,.38*a + .74*rizo + .48*b);
+      espuma *= 1. - .9*bahia;
+      espuma += (.72*linea + .32*smoothstep(.949,.999,sin(serie + .438)))*costa;
+      c += vec3(.022,.151,.117)*costa*(.65+.35*cos(serie))*(1.-oscuridad);
+    #endif
     #ifdef PEDRO_BARBA
       espuma *= 1. - .87 * poza;
       c += vec3(.018,.064,.03) * poza * (1. - oscuridad) * (1. + a * b);

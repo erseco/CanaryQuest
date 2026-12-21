@@ -2,7 +2,7 @@ import * as T from 'three';
 import type { Obras } from '../sitios/pinar-taller';
 import { GAROE } from '../../data/dialogos';
 import { tallerDePiezas } from '../piezas';
-import { parte, relojAnimal, type Observacion } from './herrerillo';
+import { parte, relojAnimal, type Observacion } from '../observar-animal';
 import { NIVEL } from './albercas';
 
 const { sin, cos, PI } = Math;

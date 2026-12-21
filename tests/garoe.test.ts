@@ -39,7 +39,8 @@ import {
 } from '../src/puerto/sitios/garoe-plano';
 import { suelo, PILAS } from '../src/puerto/garoe/monte';
 import { goteo } from '../src/puerto/garoe/lluvia';
-import { vuelo, relojAnimal, POSTURAS as AVE, PERIODO as CICLO_AVE } from '../src/puerto/garoe/herrerillo';
+import { relojAnimal } from '../src/puerto/observar-animal';
+import { vuelo, POSTURAS as AVE, PERIODO as CICLO_AVE } from '../src/puerto/garoe/herrerillo';
 import { salto, POSTURAS as RANA, PERIODO as CICLO_RANA } from '../src/puerto/garoe/ranita';
 import { muestra } from '../src/puerto/garoe/sonido';
 import { SaveManager } from '../src/sistemas/SaveManager';

@@ -2451,3 +2451,28 @@ Para la flora y la fauna se consultaron el [plan de Ventejís](https://www.gobie
 y las fichas del [til](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tilo),
 el [herrerillo herreño](https://www.biodiversidadcanarias.es/centinela/especie/V00068/informe#page=1)
 y la [ranita meridional](https://www3.gobiernodecanarias.org/aplicaciones/redexos/especies/1456).
+
+## Timijiraque
+
+El trazado sigue la [vista aérea de la cala](https://www.google.com/maps/@27.7703757,-17.9147646,190m/data=!3m1!1e3)
+y las vistas públicas de [la salida del túnel](https://www.google.com/maps/@27.7707497,-17.9147441,3a,75y,57h,90t/data=!3m1!1e1)
+y [la plaza y el paso de peatones](https://www.google.com/maps/@27.7699518,-17.9149154,3a,75y,339h,90t/data=!3m1!1e1)
+de Google Street View de junio de 2025. El paseo en tres niveles se
+contrastó con la esfera de Julio Martinez Cano tomada desde la arena en
+febrero de 2014. La escena acorta distancias y simplifica los desniveles.
+La geometría, los materiales, las animaciones, el sonido sintetizado y
+la postal en WebP son obra original de CanaryQuest y comparten su licencia.
+No se incluyen fotos, teselas ni modelos de esas fuentes.
+
+El [Ayuntamiento de Valverde](https://aytovalverde.org/ayuntamiento/el-municipio/)
+identifica en la boca del túnel «Te esperaré siempre», de Julio Nieto.
+La figura de aros verdes representa el punto de encuentro. Las antiguas
+salinas apenas se conservan. Nela y su maqueta de la plaza son ficción.
+Las bombas proceden de la [descripción de las salinas herreñas](https://www.scielo.br/j/tem/a/q4kLNJGwYYPt8n83K4hFrrH/?lang=es).
+Para la arena y las lavas se consultaron la [ficha de la playa](https://elhierro.travel/playas/el-hierro/playa-de-timijiraque/)
+y el [corte geológico de Tiñor del IGME](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7017).
+El [Cabildo](https://www.elhierro.es/es/paisaje-protegido-de-timijiraque)
+y el [plan del paisaje protegido](https://www.idecanarias.es/resources/PLA_ENP_URB/EH/AD/H-07_Timijiraque/1005/TIP/pe_pp_timi_mi.pdf#page=24)
+describen la vegetación y la fauna. Referencias para los animales
+del paseo en las fichas del [vencejo unicolor](https://seo.org/ave/vencejo-unicolor/)
+y del [lagarto de El Hierro](https://www.vertebradosibericos.org/reptiles/identificacion/galcaeid.html).

@@ -127,6 +127,7 @@ export const trazados: Record<NonNullable<Plano['sitio']>, () => Promise<Trazado
   pozo: async () => (await import('./sitios/pozo-de-la-salud')).trazarPozo,
   pena: async () => (await import('./sitios/la-pena')).trazarPena,
   reyes: async () => (await import('./sitios/los-reyes')).trazarReyes,
+  timijiraque: async () => (await import('./sitios/timijiraque')).trazarTimijiraque,
   garoe: async () => (await import('./sitios/garoe')).trazarGaroe,
   sabinar: async () => (await import('./sitios/el-sabinar')).trazarSabinar,
   azul: async () => (await import('./sitios/charco-azul')).trazarAzul,
@@ -873,7 +874,7 @@ export function crearMaqueta(
   }
   // Palmera canaria: hojas lanceoladas con nervadura central y punta caída.
   function palmera(x: number, z: number, h: number) {
-    const cota = pueblo === 'valverde' ? alturaPaseo(x, z, pueblo) : 0;
+    const cota = pueblo === 'valverde' || pueblo === 'timijiraque' ? alturaPaseo(x, z, pueblo) : 0;
     for (let j = 0; j < 8; j++)
       pieza(
         poste,
@@ -1034,7 +1035,7 @@ export function crearMaqueta(
     fachadas: sitio?.fachadas ?? fachadas,
     hitos: sitio?.hitos ?? [],
     paisajeExterior: sitio?.paisajeExterior,
-    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'la-estaca' || pueblo === 'tacoron' || pueblo === 'pozo-de-la-salud' || pueblo === 'garoe' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
+    despejar: despejarPaseo([mate, mateVegetacion, cristal, pared, teja, ...cascos, ...(sitio?.recortables ?? [])], pueblo === 'betancuria' || pueblo === 'teror' || pueblo === 'charco-azul' || pueblo === 'la-estaca' || pueblo === 'tacoron' || pueblo === 'pozo-de-la-salud' || pueblo === 'timijiraque' || pueblo === 'garoe' || pueblo === 'el-sabinar' || pueblo === 'los-reyes' || pueblo === 'la-pena' || pueblo === 'joapira' || pueblo === 'pedro-barba'),
     descargar: sitio?.falua?.descargar,
     abrirCofre: sitio?.abrirCofre,
     regarAljibe: sitio?.regarAljibe,
