@@ -129,6 +129,35 @@ describe('El agua que sube en Timijiraque', () => {
     expect(j.z).toBeCloseTo(0);
     expect(j.conectado).toBe(true);
   });
+  it('adopta los pasos al aterrizar aunque el primer fotograma ya sea el último', () => {
+    for (const hz of [30, 40, 60, 90, 120]) {
+      const j = new AguaQueSube(estado(0, 2));
+      j.accion();
+      pasar(j, 3);
+      j.pausar();
+      j.reducir(true);
+      j.pausar();
+      j.avanzar(1 / hz);
+      expect(j.guia).toBe(true);
+      expect(j.indice).toBe(1);
+      j.tocar({ x: 0, z: 0 });
+      expect(j.indice).toBe(2);
+    }
+  });
+  it('conserva el tajo tocado al cambiar la preferencia durante una pausa', () => {
+    const j = new AguaQueSube({ ...estado(), secos: 9 });
+    j.tocar(TAJOS[3]);
+    pasar(j, 2);
+    expect(j.anda).toBe(true);
+    j.pausar();
+    j.reducir(true);
+    pasar(j, 10);
+    expect(j.cestos).toBe(0);
+    j.pausar();
+    j.avanzar(1 / 120);
+    expect(j.cestos).toBe(8);
+    expect(j.anda).toBe(false);
+  });
   it('admite reducir el movimiento en vuelo y termina una sola vez sin reloj', () => {
     const j = new AguaQueSube(estado(0, 2));
     j.accion();

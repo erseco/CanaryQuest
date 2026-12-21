@@ -271,7 +271,8 @@ export class AguaQueSube {
   }
   reducir(valor: boolean) {
     this.reducido = valor;
-    this.soltar();
+    // Mantener el destino elegido con el dedo aunque cambie la preferencia.
+    this.mover(0, 0);
     if (valor) {
       if (this.pausa) this.guiaPendiente = true;
       else this.ponerGuia(true);
@@ -513,7 +514,10 @@ export class AguaQueSube {
         this.sonidos.push('cobre');
         this.rumbo = PI;
       }
-      this.atracar();
+      // Al reducir el movimiento la vista puede quedar en reposo en
+      // este mismo fotograma. La guía debe estar lista antes del toque.
+      if (this.guiaPendiente === undefined) this.atracar();
+      else this.aplicarGuia();
     } else if (antes === 'llave') {
       this.llaves = girar(this.llaves, this.activo);
       this.version++;
@@ -555,13 +559,15 @@ export class AguaQueSube {
       if (!this.rastro.length) this.llegar();
     }
   }
+  private aplicarGuia() {
+    const valor = this.guiaPendiente;
+    if (valor === undefined || this.fase === 'salto') return;
+    this.guiaPendiente = undefined;
+    this.ponerGuia(valor);
+  }
   private pulso(dt: number) {
     this.tiempo += dt;
-    if (this.guiaPendiente !== undefined && this.fase !== 'salto') {
-      const valor = this.guiaPendiente;
-      this.guiaPendiente = undefined;
-      this.ponerGuia(valor);
-    }
+    this.aplicarGuia();
     if (this.reducido && this.rastro.length) this.llegar();
     if (this.viaje) {
       const v = this.viaje;

@@ -490,6 +490,8 @@
   y P pausa. La partida conserva el agua trasvasada y la sal seca.
   El molino de Punta Grande pasa al cuaderno. E le da viento y H acerca
   la biela. Se simularon los dos cruces y la cosecha en 14 configuraciones.
+  Si se reduce el movimiento en un salto, la guía se activa al aterrizar
+  en el primer fotograma. La pausa conserva el destino elegido a dedo.
 - **Árbol Garoé**. Desde la calle alta de Valverde, toma el desvío al
   centro de interpretación. T recorre el patio, el murete de piedra seca,
   el cruce al pie del risco, la tarima del til y las dos albercas.
