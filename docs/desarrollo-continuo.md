@@ -341,7 +341,11 @@
   piscinas, la partida interrumpida tras el primer sello, cinco tamaños,
   movimiento reducido y 20 reaperturas. Se probaron por separado los
   40 toques de los ocho peldaños y la salida con E desde la alfombra.
-  El paso lateral lleva al pescante.
+  El paso lateral lleva al pescante. De camino a la ermita, toca el
+  molino de la ensenada. B mueve las aspas, E enseña la biela y G
+  selecciona Timijiraque en el mapa. Tras la cosecha, «Ver hotel»
+  selecciona Puntagrande incluso si venías de las piscinas. Se simularon
+  la ida y vuelta, 126 toques y las dos vistas en 14 configuraciones.
 - **El correíllo**. En la sala, pulsa T o «Al telégrafo» para responder
   a las órdenes del puente. En «Sin prisa» las señales van por turnos.
   Cada tramo de la maniobra se guarda en `correo`. Tras el quinto,

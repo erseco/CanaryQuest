@@ -2476,8 +2476,10 @@ del Gobierno de Canarias. La evaporación se acelera. Los corchos, las
 ruedas y la disposición de los cuatro tajos se inventaron para el juego.
 El molino de juguete se inspira en la bomba de viento de las salinas de
 Punta Grande, en El Golfo, construidas en 1680. Su biela y su base son
-un diseño libre. Modelos, animaciones y sonidos sintetizados originales
-bajo la licencia del proyecto.
+un diseño libre. En el camino del Hotel Puntagrande a la ermita, la
+mesa con el molino y la cenefa de olas son una parada ficticia para
+probar el mecanismo. Modelos, animaciones y sonidos sintetizados
+originales bajo la licencia del proyecto.
 
 Para la arena y las lavas se consultaron la [ficha de la playa](https://elhierro.travel/playas/el-hierro/playa-de-timijiraque/)
 y el [corte geológico de Tiñor del IGME](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7017).

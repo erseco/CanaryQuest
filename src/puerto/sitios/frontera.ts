@@ -4,6 +4,7 @@ import { armarGolfo } from './escarpe';
 import { laMaceta } from './maceta';
 import { rocaCurva } from './abanico';
 import { PLAZAS } from './frontera-plano';
+import { molinoDelGolfo } from './molino';
 import { baranda, puntagrande } from './puntagrande';
 import { tendedero } from '../colada/tendedero';
 import { sanJuan } from './san-juan';
@@ -112,13 +113,15 @@ export function trazarFrontera(t: Taller): Sitio {
     pieza(caja, '#ddd1b9', 21.53 + 2.64 * i, 0.398, 2, 0.14, 0.018, 5.91);
 
   const salmor = miradorSalmor(t, muro, altura);
+  const molino = molinoDelGolfo(t);
   return {
+    vientoDeSal: molino.soplar, callar: molino.callar,
     falua, pardelas, corchos: piscinas.corchos, tender: patio.mostrar, fachadas: [entrada.puerta],
     hitos: [
       ...hitos, ...piscinas.hitos, ...paradas, patio.hito, ermita.hito,
       { nombre: GOLFO.abanico.nombre, superficies: [rocaCurva(t, lava)] },
       { nombre: GOLFO.plaza.nombre, superficies: [techo] },
-      ...salmor.hitos,
+      ...salmor.hitos, molino.hito,
     ],
     actualizar(...args) {
       pardelas.libres(args[1], args[2].x, args[5]);
@@ -126,6 +129,7 @@ export function trazarFrontera(t: Taller): Sitio {
       patio.actualizar(...args);
       ermita.actualizar(...args);
       entrada.actualizar(...args);
+      molino.actualizar(args[0], args[1], args[2], args[5]);
     },
     recortables: [muro, entrada.fondo, ermita.hormigon, ermita.acero, lava, piscinas.solarium, piscinas.madera, ...salmor.recortables],
     amarres: [[1, 51, -29], [0, -40, -24], [2, -95, -19]],

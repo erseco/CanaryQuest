@@ -171,30 +171,13 @@ function engranaje(o: Salero, mesa: T.Group) {
   };
 }
 
-export function molinillo() {
-  const escena = new T.Scene(),
-    mesa = grupo(escena);
-  const fondo = document.createElement('canvas');
-  fondo.width = 298;
-  fondo.height = 237;
-  const c = fondo.getContext('2d')!,
-    luz = c.createRadialGradient(149, 103, 7, 149, 103, 192);
-  luz.addColorStop(0, '#136c89');
-  luz.addColorStop(0.68, '#144759');
-  luz.addColorStop(1, '#0e2036');
-  c.fillStyle = luz;
-  c.fillRect(0, 0, fondo.width, fondo.height);
-  const telon = new T.CanvasTexture(fondo);
-  telon.colorSpace = T.SRGBColorSpace;
-  escena.background = telon;
+/** El mismo mecanismo en el paseo de Las Puntas y en la miniatura de Nora. */
+export function fabricarMolino(mesa: T.Group) {
   const o = tallerDeSal();
   peana(o, mesa);
   const aspas = velas(o, mesa),
     levar = engranaje(o, mesa);
   o.cerrar();
-  const sol = new T.DirectionalLight('#fff0d6', 2.486);
-  sol.position.set(-5.824, 8.819, 3.717);
-  escena.add(sol, new T.HemisphereLight('#fff6de', '#91c8db', 1.731));
   const gotas = new T.InstancedMesh(
     new T.IcosahedronGeometry(0.5),
     new T.MeshStandardMaterial({ color: '#69edff', emissive: '#0785aa' }),
@@ -204,10 +187,7 @@ export function molinillo() {
   gotas.instanceMatrix.setUsage(T.DynamicDrawUsage);
   mesa.add(gotas);
   const cota = new T.Matrix4();
-  const camara = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 85);
-  let detalle = false,
-    giro = -0.383,
-    angulo = 0.456,
+  let angulo = 0.456,
     fuerza = 0,
     muestra = false;
   function soplar(reducido: boolean) {
@@ -217,29 +197,17 @@ export function molinillo() {
       fuerza = 0;
     } else fuerza = min(6.521, fuerza + 4.864);
   }
-  function avanzar(dt: number, reducido: boolean) {
+  function avanzar(dt: number, reducido: boolean, brisa = 0) {
     if (reducido) {
       fuerza = 0;
       return;
     }
+    muestra = false;
     const f = fuerza;
     fuerza = max(0, fuerza - dt * (0.337 + 0.29 * fuerza));
-    angulo += (dt * (f + fuerza)) / 2;
+    angulo += dt * (brisa + (f + fuerza) / 2);
   }
-  function presentar(w: number, h: number, m: Marco) {
-    const y = detalle ? 2.102 : 1.581;
-    const escala = max(1, detalle ? min(m.w / 4.16, m.h / 4.333) : min(m.w / 7.367, m.h / 6.859));
-    const x = detalle ? eje.x : 0;
-    camara.left = -m.x / escala;
-    camara.right = (w - m.x) / escala;
-    camara.top = m.y / escala;
-    camara.bottom = (m.y - h) / escala;
-    camara.position.set(x, y + (detalle ? 3.514 : 8.311), 27);
-    camara.lookAt(x, y, 0);
-    camara.updateProjectionMatrix();
-    camara.updateMatrixWorld(true);
-    mesa.rotation.y = giro;
-    mesa.position.set(x, 0, 0).sub(new T.Vector3(x, 0, 0).applyQuaternion(mesa.quaternion));
+  function mover() {
     aspas.rotation.z = angulo;
     levar(angulo);
     gotas.count = 0;
@@ -258,12 +226,54 @@ export function molinillo() {
       gotas.instanceMatrix.needsUpdate = true;
     }
   }
+  mover();
+  return { soplar, avanzar, mover, enMarcha: () => fuerza > 0 };
+}
+export function molinillo() {
+  const escena = new T.Scene(),
+    mesa = grupo(escena);
+  const fondo = document.createElement('canvas');
+  fondo.width = 298;
+  fondo.height = 237;
+  const c = fondo.getContext('2d')!,
+    luz = c.createRadialGradient(149, 103, 7, 149, 103, 192);
+  luz.addColorStop(0, '#136c89');
+  luz.addColorStop(0.68, '#144759');
+  luz.addColorStop(1, '#0e2036');
+  c.fillStyle = luz;
+  c.fillRect(0, 0, fondo.width, fondo.height);
+  const telon = new T.CanvasTexture(fondo);
+  telon.colorSpace = T.SRGBColorSpace;
+  escena.background = telon;
+  const motor = fabricarMolino(mesa);
+  const sol = new T.DirectionalLight('#fff0d6', 2.486);
+  sol.position.set(-5.824, 8.819, 3.717);
+  escena.add(sol, new T.HemisphereLight('#fff6de', '#91c8db', 1.731));
+  const camara = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 85);
+  let detalle = false,
+    giro = -0.383;
+  function presentar(w: number, h: number, m: Marco) {
+    const y = detalle ? 2.102 : 1.581;
+    const escala = max(1, detalle ? min(m.w / 4.16, m.h / 4.333) : min(m.w / 7.367, m.h / 6.859));
+    const x = detalle ? eje.x : 0;
+    camara.left = -m.x / escala;
+    camara.right = (w - m.x) / escala;
+    camara.top = m.y / escala;
+    camara.bottom = (m.y - h) / escala;
+    camara.position.set(x, y + (detalle ? 3.514 : 8.311), 27);
+    camara.lookAt(x, y, 0);
+    camara.updateProjectionMatrix();
+    camara.updateMatrixWorld(true);
+    mesa.rotation.y = giro;
+    mesa.position.set(x, 0, 0).sub(new T.Vector3(x, 0, 0).applyQuaternion(mesa.quaternion));
+    motor.mover();
+  }
   return {
     escena,
     camara,
     presentar,
-    soplar,
-    avanzar,
+    soplar: motor.soplar,
+    avanzar: motor.avanzar,
     girar: (d: number) => {
       giro += d;
     },
@@ -272,7 +282,7 @@ export function molinillo() {
       giro = detalle ? PI + 0.323 : -0.383;
     },
     cerca: () => detalle,
-    enMarcha: () => fuerza > 0,
+    enMarcha: motor.enMarcha,
     cerrar: () => {
       telon.dispose();
       desmontarPiezas(escena);

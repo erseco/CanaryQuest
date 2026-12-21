@@ -52,6 +52,7 @@ export const VALLAS: Suelo['r'][] = [
   [80.88, 9.6, 81.9, 11.99],
   [79.81, 9.7, 80.89, 10.096], // doble hoja de la entrada
 ];
+export const SALINERO = { x: 70.717, y: 1.733, z: 15.602, escala: .435, giro: -1.087, paso: 18.614 };
 export const LLEGADA = { x: 80.82, z: 18.35 };
 export const ACCESO_MACETA = 'la-maceta';
 

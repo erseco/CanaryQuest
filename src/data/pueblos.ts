@@ -181,7 +181,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'cantil' | 'estaca' | 'pasarela-caleta' | 'tacoron' | 'pozo' | 'pena' | 'reyes' | 'garoe' | 'timijiraque' | 'sabinar' | 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'cantil' | 'estaca' | 'pasarela-caleta' | 'tacoron' | 'pozo' | 'pena' | 'reyes' | 'garoe' | 'timijiraque' | 'sabinar' | 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'molino' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -654,6 +654,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       { ...GOLFO.quiosco, colada: 'visitar', x: -64.64, z: 11.61, vista: -1.42 },
       ...GOLFO_FISICO.PARADAS,
       { ...GOLFO.ermita, x: 49.26, z: 6.19, vista: 0.48 },
+      { ...GOLFO.molino, x: GOLFO_FISICO.SALINERO.x + 1.26, z: GOLFO_FISICO.SALINERO.paso, vista: -0.742, pisar: true,
+        detalle: { tema: 'molino', x: GOLFO_FISICO.SALINERO.x, y: GOLFO_FISICO.SALINERO.y, z: GOLFO_FISICO.SALINERO.z, segunda: 2.139 } },
       { nombre: GOLFO.mirador, x: 77.3, z: 17.2, texto: GOLFO.camino, vista: -0.16 },
       { nombre: GOLFO.pescante, x: 78, z: 0.5, texto: GOLFO.muelle, vista: -2.46, cartel: true, pescante: true },
       { nombre: GOLFO.hotel, x: 80.4, z: 12.65, texto: GOLFO.escalera, vista: 0.47 },

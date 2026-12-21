@@ -73,6 +73,7 @@ export function cosechar(
   guardar: (n?: Salinas) => void,
   sonido: (fin: boolean) => void,
   salida?: () => SalidaSilbo | undefined,
+  alHotel?: () => void,
 ) {
   const {
     panel,
@@ -80,6 +81,7 @@ export function cosechar(
     guia,
     reinicio,
     principal,
+    otra: hotel,
     cuenta,
     nombre,
     aviso,
@@ -150,6 +152,7 @@ export function cosechar(
     guia.textContent = premio ? (cerca ? t.todo : t.pieza) : j.guia ? t.libre : t.guia;
     guia.setAttribute('aria-pressed', String(premio ? cerca : j.guia));
     reinicio.hidden = !!premio || j.pausa || j.final;
+    hotel.hidden = !premio || j.pausa || !alHotel;
     pie.textContent = pieTexto;
     panel.classList.toggle('aTiempo', ahora);
     panel.classList.toggle('pausado', j.pausa);
@@ -215,6 +218,13 @@ export function cosechar(
     continuar();
   }
   vincular(cerrar, pausar, accion, ayudar, volver);
+  hotel.textContent = t.hotel;
+  hotel.setAttribute('aria-label', t.buscarHotel);
+  hotel.onclick = () => {
+    if (!abierto() || hotel.hidden) return;
+    cerrar();
+    alHotel?.();
+  };
   const mando = conducir(panel, campo, principal, control.signal, j, {
     cerrar,
     pausar,

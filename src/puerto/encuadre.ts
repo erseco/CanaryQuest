@@ -17,6 +17,7 @@ import { mirarTriana, seguirTriana } from './triana/camara';
 import { LLEGADA, MIRADA_INICIAL, TORRE } from './sitios/orchilla-plano';
 import { TORRE as CAMPANARIO, LLEGADA as MENTIDERO } from './sitios/pinar-plano';
 import { CHICO, GRANDE } from './sitios/salmor-plano';
+import { SALINERO } from './sitios/frontera-plano';
 import { FARO as MASPALOMAS } from './sitios/dunas-plano';
 import { GARZAS } from './maspalomas/pesca';
 import { MURETE } from './sitios/julan-plano';
@@ -463,6 +464,21 @@ export function mirarDetalle(
     }
     camara.position.set(x + Math.sin(angulo) * radio, alto, z + Math.cos(angulo) * radio);
     camara.lookAt(x, T.MathUtils.lerp(y, 15.29, k), z);
+    return;
+  }
+  if (punto.tema === 'molino') {
+    // De la entrada de mar al mecanismo trasero, alrededor de la peana.
+    const cerca = .5 - .5 * Math.cos(angulo - SALINERO.giro);
+    const radio = 5.912 + .367 * cerca;
+    const dx = x - .057 * cerca;
+    const altura = y + .481 + .097 * cerca;
+    const escala = Math.min(.863, .842 * camara.aspect) * T.MathUtils.clamp(DISTANCIA_INICIAL / distancia, .776, 1.081);
+    if (camara.zoom !== escala) {
+      camara.zoom = escala;
+      camara.updateProjectionMatrix();
+    }
+    camara.position.set(dx + radio * Math.sin(angulo), altura + 2.453 - 1.127 * cerca, z + radio * Math.cos(angulo));
+    camara.lookAt(dx, altura, z);
     return;
   }
   if (punto.tema === 'ensenada') {

@@ -89,6 +89,7 @@ export interface Sitio {
   callar?: () => void;
   /** Toque a mano en el campanario de Betancuria. */
   repicar?: (indice: 0 | 1) => void;
+  vientoDeSal?: (reducido: boolean) => void;
   /** Actualización por fotograma para actores propios del lugar (p. ej. Bizcocho en el Risco). */
   actualizar?: (
     dt: number,
@@ -1048,6 +1049,7 @@ export function crearMaqueta(
     actualizarSitio: sitio?.actualizar,
     pisar: sitio?.pisar,
     callar: sitio?.callar,
+    vientoDeSal: sitio?.vientoDeSal,
     repicar: sitio?.repicar,
     puntoSitio: sitio?.puntoHablante,
     gato: sitio?.bizcocho,
