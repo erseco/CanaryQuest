@@ -475,6 +475,13 @@
   La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
+- **Árbol Garoé**. Desde la calle alta de Valverde, toma el desvío al
+  centro de interpretación. T recorre el patio, el murete de piedra seca,
+  el cruce al pie del risco, la tarima del til y las dos albercas.
+  Sigue la gota en la hoja. En la segunda vista del herrerillo o la
+  ranita, J pasa a cámara lenta y P detiene la acción. Con movimiento
+  reducido, P muestra cuatro posturas. Se simularon 134 trayectos,
+  la vuelta por el mapa y por Valverde y 252 toques en 14 formatos.
 - **El Sabinar**. Desde Orchilla, sigue la pista al norte. T enlaza siete
   paradas y E cambia de vista. Rodea el cordón, busca el segundo tronco,
   compara las copas con la vaguada y espera al caminero junto al panel.
@@ -883,7 +890,7 @@
   sin recargar, con una postal y una misión iniciada, y la recuperación
   del guardado al volver a disponer de espacio. También se conserva una
   partida en disco si no se pudo leer al iniciar el juego.
-- La portada deja recorrer 26 paisajes y visitar el que está a la vista.
+- La portada deja recorrer 30 paisajes y visitar el que está a la vista.
   Cada flecha prepara una sola visita. Se comprobó la entrada y el retorno
   en los 20 originales, el encuadre en siete tamaños y el descarte de respuestas
   tardías. Si falla una textura sigue activa la visita que se está viendo.
@@ -911,5 +918,6 @@
 
 ## Prioridades
 
-- En El Hierro, explorar el Garoé y las albercas del monte.
+- En el Garoé, jugar a conducir el agua de la niebla hasta una alberca.
+- Seguir la costa desde La Estaca hasta Timijiraque.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

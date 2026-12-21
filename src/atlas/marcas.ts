@@ -108,6 +108,14 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(5, -4, 2, 4, miel);
     caja(-5, 3, 4, 5, agua);
     trazo(-11, 8, 11, 8, miel);
+  } else if (id === 'garoe') {
+    // Til en la hondonada y una gota a punto de caer.
+    trazo(-7, 8, 0, -2, miel, 3);
+    trazo(-2, 1, -6, -5, miel);
+    trazo(-2, 1, 5, -4, miel);
+    for (const [x, y] of [[-7, -5], [-2, -8], [5, -6]]) g.fillStyle(0x9bcd76).fillCircle(x, y, 4);
+    g.fillStyle(agua).fillTriangle(6, -1, 9, 5, 3, 5).fillCircle(6, 5, 3);
+    trazo(-10, 9, -1, 9, papel);
   } else if (id === 'el-sabinar') {
     // Madera clara. El arco deformado por el viento llega al suelo.
     trazo(8, 6, 6, -3, papel, 3);

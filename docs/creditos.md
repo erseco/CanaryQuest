@@ -2421,3 +2421,28 @@ El tamaño relativo de los cilindros se inspira en los diámetros de la
 ficha del buque (419, 686 y 1007 mm). La transmisión está simplificada.
 Escenario, modelos, texturas, animaciones y sonidos originales de CanaryQuest,
 bajo la licencia del proyecto.
+
+
+**Árbol Garoé, Valverde**. Se consultaron el 20 de diciembre de 2026 la
+[vista aérea de Google Maps](https://www.google.com/maps/@27.7961184,-17.9424456,190m/data=!3m1!1e3)
+y las panorámicas públicas de Street View del [patio y la tienda](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqjeGjXQ&heading=122),
+[el recodo](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqjdH8Og&heading=45),
+[la bajada](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDqjeGjLQ&heading=144),
+[las dos tarimas](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICcsNPVxwE&heading=31),
+[el tronco](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIC6vZbspwE&heading=73)
+y [la vista desde los bancos](https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgIDq7ZPZYg&heading=11).
+Se han acortado el acceso y la cuesta. La posición de los animales,
+la escala de las hojas y el mobiliario se adaptan al paseo. El modelo,
+las texturas, las animaciones, el sonido sintetizado y la postal en WebP
+son originales de CanaryQuest, bajo la licencia del proyecto. Ningún
+píxel de las imágenes de referencia forma parte del juego.
+
+La historia del [Árbol Santo](https://www.meridianosau.es/centros/el-garoe-arbol-santo/)
+y el [til actual](https://elhierro.travel/museos-y-visitas-de-interes/el-hierro/arbol-garoe/)
+se han contrastado con el [Instituto de Estudios Hispánicos de Canarias](https://iehcan.com/wp-content/uploads/2014/11/4-Sanchez-2014.pdf#page=13).
+La [ficha del IGME](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7020)
+explica la infiltración y la circulación del agua sobre un paleosuelo.
+Para la flora y la fauna se consultaron el [plan de Ventejís](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/EL_HIERRO/H_06_PP_ventejis/Aprobacion_Definitiva/DocumentoInformativo.pdf#page=29)
+y las fichas del [til](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tilo),
+el [herrerillo herreño](https://www.biodiversidadcanarias.es/centinela/especie/V00068/informe#page=1)
+y la [ranita meridional](https://www3.gobiernodecanarias.org/aplicaciones/redexos/especies/1456).

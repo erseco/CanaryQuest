@@ -374,6 +374,10 @@ export const VISITAS = {
     nombre: 'Santuario de Los Reyes', zona: 'La Frontera · El Hierro',
     descripcion: 'Cruza el arco del patio, haz sonar las dos campanas y busca la cancela en el camino de los pastores.',
   },
+  garoe: {
+    nombre: 'Árbol Garoé', zona: 'Valverde · El Hierro',
+    descripcion: 'Baja desde los pastos de Ventejís hasta el Árbol Santo y busca una ranita en las albercas.',
+  },
   'el-sabinar': {
     nombre: 'El Sabinar', zona: 'La Frontera · El Hierro',
     descripcion: 'Bordea la sabina doblada por el viento y sigue a un bisbita entre las piedras de La Dehesa.',
@@ -4484,6 +4488,70 @@ export const REYES = {
     nombre: 'La cancela de los pastos', atajo: 'Pasar la cancela',
     texto: 'Al cruzar, mira atrás. La cancela vuelve a cerrarse para que el ganado se quede en los pastos de La Dehesa.',
     reverso: 'Busca el blanco y el amarillo en el poste. Es la marca del sendero de pequeño recorrido. Entre dos muros sigue la pista a El Sabinar.',
+  },
+};
+export const PASEO_GAROE = {
+  bienvenida: 'Sigue el murete hasta el Garoé o pulsa T para recorrer las nueve paradas.',
+  cartel: 'GAROÉ', centro: 'Centro de interpretación', til: 'El Árbol Santo', placa: 'Ocotea foetens', charcos: 'Albercas', regreso: 'Centro',
+  pausa: 'P · Pausa', seguir: 'P · Seguir', postura: 'P · Postura',
+};
+export const GAROE = {
+  centro: {
+    nombre: 'El patio del Garoé', atajo: 'Entrar al patio',
+    texto: 'Deja un momento la mochila en el banco. En este patio, el muro tiene el mismo color que la tierra del camino.',
+    reverso: 'Mira el árbol del escaparate. ¿Ves las gotas bajo las ramas? Vamos a buscarlo al fondo del barranco.',
+  },
+  lomas: {
+    nombre: 'Los pastos de Ventejís', atajo: 'Mirar las lomas',
+    texto: 'Desde el recodo puedes seguir la línea de las paredes de piedra entre los pastos. Las copas más oscuras se agrupan en los pliegues del terreno.',
+    reverso: 'Por ahí sube el alisio cargado de humedad. Cuando se mete la niebla cuesta ver hasta el sendero de enfrente.',
+  },
+  herrerillo: {
+    nombre: 'El herrerillo herreño', atajo: 'Oír al herrerillo',
+    texto: '¡Menudo salto! Del muro a la rama y de la rama al muro. Sigue la mancha azul y verás dos mejillas blancas.',
+    reverso: 'Cabe en una mano. Fíjate en cómo usa la cola para frenar al llegar a la piedra.',
+    estados: [
+      'La raya oscura cruza el ojo. Debajo asoma el blanco de la mejilla.',
+      'Un empujón con las dos patas y ya está en el aire. Lleva la cola casi cerrada.',
+      'Patas recogidas, cabeza al frente. Entre el ala azul y el cuello asoma el verde del lomo.',
+      'Estira las patas y abre la cola en abanico. Está a punto de posarse.',
+    ],
+  },
+  bocas: {
+    nombre: 'Al pie del risco', atajo: 'Bajar al risco',
+    texto: 'En la pared asoman dos bocas a ras de suelo. Los helechos crecen justo donde la piedra se mantiene húmeda.',
+    reverso: 'Aquí se separan los caminos. Sube entre las barandas de madera para ver el árbol o bordea el risco hacia las albercas.',
+  },
+  arbol: {
+    nombre: 'El Árbol Santo', atajo: 'Subir al Garoé',
+    texto: 'Un temporal derribó hacia 1610 el Garoé de los bimbaches. Bajo su copa recogían el agua que goteaba de las ramas.',
+    reverso: 'El til que ves lo plantó el guarda forestal Zósimo Hernández a mediados del siglo XX. Mira cómo se inclina el tronco buscando luz.',
+  },
+  hoja: {
+    nombre: 'La lluvia horizontal', atajo: 'Seguir una gota',
+    texto: 'Acércate a la punta de la hoja. Las gotitas de niebla se juntan. Ya pesa tanto la de abajo que… ¡ahí va!',
+    reverso: 'Se oye gotear hasta cuando no llueve. Los arbustos y los otros árboles de la ladera también atrapan agua de las nubes.',
+  },
+  agua: {
+    nombre: 'El agua de las albercas', atajo: 'Ir a las albercas',
+    texto: 'Parte de esa agua y de la lluvia se cuela entre los granos de lapilli y las escorias del volcán. Por dentro, la ladera está llena de huecos.',
+    reverso: 'Más abajo hay un suelo antiguo que apenas deja pasar el agua. Por encima corre de lado y rezuma en las paredes de las albercas excavadas.',
+  },
+  rana: {
+    nombre: 'Una ranita meridional', atajo: 'Buscar la ranita',
+    texto: 'Mira junto al helecho. Solo se distinguen los ojos dorados y una raya parda. Espera a que se mueva…',
+    reverso: '¿Cómo se sujeta a la hoja? Para verle las puntas de los dedos, pon la cámara lenta.',
+    estados: [
+      'Las patas traseras están plegadas. La franja parda del ojo le llega hasta el hombro.',
+      'Fíjate en lo largas que son las patas cuando las estira para saltar.',
+      'Abre las manos. En cada dedo tiene un pequeño disco que le ayuda a trepar.',
+      'Aterriza con las patas delanteras. La hoja se hunde un poco bajo la ranita.',
+    ],
+  },
+  vuelta: {
+    nombre: 'La vuelta al centro', atajo: 'Ver el regreso',
+    texto: 'Desde el extremo de la tarima se ve de un tirón toda la cuesta que hemos bajado. ¿Encuentras el recodo del herrerillo?',
+    reverso: 'A la vuelta escucha el cambio. Primero se pierde el goteo del risco. Luego se oye el viento peinando los pastos.',
   },
 };
 export const PASEO_SABINAR = {
