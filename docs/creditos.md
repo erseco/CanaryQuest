@@ -2442,6 +2442,11 @@ y el [til actual](https://elhierro.travel/museos-y-visitas-de-interes/el-hierro/
 se han contrastado con el [Instituto de Estudios Hispánicos de Canarias](https://iehcan.com/wp-content/uploads/2014/11/4-Sanchez-2014.pdf#page=13).
 La [ficha del IGME](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7020)
 explica la infiltración y la circulación del agua sobre un paleosuelo.
+Esa descripción inspira «El viaje de una gota». El corte del barranco es
+un esquema. Los saltos, los poros comunicados y las tres gotas por tramo
+son recursos del juego. La hoja, las orugas, los fondos, la roca, los
+efectos de agua, los sonidos y el frasco de la «Nube de Ventejís» se
+generan en el juego con código original y comparten su licencia.
 Para la flora y la fauna se consultaron el [plan de Ventejís](https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/EL_HIERRO/H_06_PP_ventejis/Aprobacion_Definitiva/DocumentoInformativo.pdf#page=29)
 y las fichas del [til](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Tilo),
 el [herrerillo herreño](https://www.biodiversidadcanarias.es/centinela/especie/V00068/informe#page=1)

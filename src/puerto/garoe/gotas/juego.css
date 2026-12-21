@@ -1,0 +1,55 @@
+dialog.diorama.sol-madera.gota {
+  background: linear-gradient(#153135cc, transparent 20%, transparent 76%, #06202fd6);
+}
+.sol-madera.gota .campo { cursor: crosshair; }
+.sol-madera.gota.porPasos .campo { cursor: pointer; }
+.sol-madera.gota.frasco .campo { cursor: grab; }
+.sol-madera.gota.frasco .campo:active { cursor: grabbing; }
+.sol-madera.gota p {
+  background: #0c303df7;
+  border-color: #9becec;
+}
+.sol-madera.gota.cruzar p {
+  border-color: #ffe193;
+  background: #104c42;
+}
+.sol-madera.gota.cruzar .principal {
+  background: #7fffd1;
+  border-color: #fffccb;
+}
+.sol-madera.gota.frasco p {
+  background: #143446f7;
+  border-color: #f4be63;
+}
+.sol-madera.gota.pausado {
+  background: #061629a6;
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.sol-madera.gota[open] {
+    background: linear-gradient(to right, transparent 40%, #09213212 57%, #061b2cf0 81%);
+  }
+  .sol-madera.gota .guia:has(+ .volver[hidden]) { grid-column: span 2; }
+  .sol-madera.gota .mandos button { padding-inline: 3px; }
+}
+@media (max-width: 525px), (max-height: 510px) {
+  .sol-madera.gota p { line-height: 1.21; }
+}
+@media (max-height: 351px) and (min-aspect-ratio: 7/5) {
+  .sol-madera.gota p { min-height: calc(5.96em + .5rem); }
+  .sol-madera.gota header h2 { font-size: 15px; }
+}
+
+.sol-madera.gota .campo {
+  touch-action: none;
+  user-select: none;
+}
+.sol-madera.gota .principal { touch-action: manipulation; }
+.sol-madera.gota .principal:active { transform: translateY(2px); }
+.sol-madera.gota .guia[aria-pressed=true] {
+  border-color: #adffd7;
+  background: #185646;
+  color: #e7ffdb;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol-madera.gota .principal:active { transform: none; }
+}

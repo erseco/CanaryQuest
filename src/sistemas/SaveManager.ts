@@ -1,5 +1,6 @@
 import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
 import { VENTANA_DE_LAVA, leerRelieve } from './VentanaDeLava';
+import { NUBE, etapaGuardada } from './Nube';
 import { CORREILLO, escalaDelFlete } from './Flete';
 import { MOVIL_CALMAS, tramoGueldes } from './EscamaTacoron';
 import { VELETA, marcaCernicalo } from './PlumaDelGolfo';
@@ -115,6 +116,8 @@ export interface Partida {
   gueldes?: number;
   /** Escalas terminadas en la lancha de La Estaca. */
   escalaEstaca?: number;
+  /** Estratos que ya atravesó la gota bajo el til del Garoé. */
+  nieblaGaroe?: number;
   /** Relieves iluminados antes de abrir la ventana de lava de La Caleta. */
   relieves?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
@@ -266,6 +269,11 @@ export const SaveManager = {
         const n = !dato.inventario.includes(VENTANA_DE_LAVA) && leerRelieve(dato.relieves);
         if (n) dato.relieves = n;
         else delete dato.relieves;
+      }
+      if (dato.nieblaGaroe !== undefined) {
+        const n = !dato.inventario.includes(NUBE) && etapaGuardada(dato.nieblaGaroe);
+        if (n) dato.nieblaGaroe = n;
+        else delete dato.nieblaGaroe;
       }
       if (dato.escalaEstaca !== undefined) {
         const n = !dato.inventario.includes(CORREILLO) && escalaDelFlete(dato.escalaEstaca);

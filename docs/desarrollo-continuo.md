@@ -484,6 +484,14 @@
   la vuelta por el mapa y por Valverde y 252 toques en 14 formatos.
   Las rutas bordean los seis pasamanos. El zoom permite dos pasos de
   acercamiento al entrar y la cámara se eleva al cruzar el perfil del risco.
+- **El viaje de una gota**. Con B en el Garoé se llega a la hoja. En esa
+  vista o la de las albercas, pulsa B o toca la hoja o el agua. Rueda con
+  las flechas o el dedo. Salta con E, cruza el poro y sigue la corriente
+  hasta el aro. H guía por pasos. Se guarda cada cambio de tramo.
+  La «Nube de Ventejís» se abre desde la mochila. Gira el frasco,
+  pulsa E para que llueva y H para ver el corte del terreno.
+  En simulación se probó la continuación desde la portada, el premio en
+  La Maceta y tres partidas con cambio de orientación durante el juego.
 - **El Sabinar**. Desde Orchilla, sigue la pista al norte. T enlaza siete
   paradas y E cambia de vista. Rodea el cordón, busca el segundo tronco,
   compara las copas con la vaguada y espera al caminero junto al panel.
@@ -920,6 +928,5 @@
 
 ## Prioridades
 
-- En el Garoé, jugar a conducir el agua de la niebla hasta una alberca.
 - Seguir la costa desde La Estaca hasta Timijiraque.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.
