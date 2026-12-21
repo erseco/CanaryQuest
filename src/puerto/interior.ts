@@ -12,6 +12,7 @@ import { barMentidero } from './domino/bar';
 import { salaEscolar } from './geologia/sala';
 import { casaDeColmo } from './guinea/casa';
 import { casaDeVerano, jugarEnLaMesa } from './mudada/casa';
+import { fabricarRizo } from './bajon/rizo';
 import { camaraSubmarina, revelar, vestuario } from './buceo';
 import { salaNaval } from './coleccion/sala';
 import type { PiezaNaval } from '../sistemas/Postal';
@@ -24,7 +25,9 @@ export function crearInterior(museo?: typeof montarExposicion, montarNave?: type
   const grupo = new T.Group(), sala = new T.Group(), mesa = new T.Group(), objeto = new T.Group();
   const pendulo = new T.Group(), vecino = new T.Group();
   const fotos = new T.Group(), vitrinas = new T.Group(), campana = new T.Group();
-  grupo.add(sala, mesa, objeto, pendulo, vecino, fotos, vitrinas, campana);
+  const submarino = new T.Group();
+  grupo.add(sala, mesa, objeto, pendulo, vecino, fotos, vitrinas, campana, submarino);
+  let rizo: ReturnType<typeof fabricarRizo> | undefined;
   grupo.visible = false;
   let actual: CasaPuerto | undefined;
   let obrador: ReturnType<typeof montarObrador> | undefined;
@@ -36,7 +39,7 @@ export function crearInterior(museo?: typeof montarExposicion, montarNave?: type
   let cargar: ((n: number) => void) | undefined;
   let artesana: ReturnType<typeof persona> | undefined;
   return {
-    grupo, mesa, objeto, vecino, fotos, vitrinas, campana,
+    grupo, mesa, objeto, vecino, fotos, vitrinas, campana, submarino,
     salas: () => exposicion,
     nave: () => nave,
     horno: () => obrador,
@@ -63,6 +66,12 @@ export function crearInterior(museo?: typeof montarExposicion, montarNave?: type
         materiales.forEach(mat => mat.dispose());
         grupo.children.forEach(g => g.clear());
         actual = casa;
+        rizo = casa.interior === 'buceo' ? fabricarRizo(submarino) : undefined;
+        if (rizo) {
+          rizo.soporte.position.set(0, 1.029, -2.396);
+          rizo.soporte.scale.setScalar(1.081);
+          rizo.mover(0, 0.123);
+        }
         marcar = casa.interior === 'coleccion' ? salaNaval(sala, mesa, vitrinas, campana, objeto) : undefined;
         inclinar = casa.interior === 'geologia' ? salaEscolar(casa, sala, mesa, objeto) : undefined;
         servir = casa.interior === 'chachi' ? cocinaChachi(sala, mesa, objeto)
@@ -84,6 +93,7 @@ export function crearInterior(museo?: typeof montarExposicion, montarNave?: type
     actualizar(t: number) {
       if (actual?.interior === 'reloj') pendulo.rotation.z = Math.sin(t * Math.PI) * 0.25;
       servir?.(t);
+      rizo?.mover(t, 0.143 + Math.sin(t * 0.943) * 0.169);
       artesana?.caminar(t * 3, 0);
       if (artesana && actual?.interior === 'chachi') {
         const pulso = Math.cos(t * 4.86);

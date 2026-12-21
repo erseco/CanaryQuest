@@ -2488,3 +2488,16 @@ y el [plan del paisaje protegido](https://www.idecanarias.es/resources/PLA_ENP_U
 describen la vegetación y la fauna. Referencias para los animales
 del paseo en las fichas del [vencejo unicolor](https://seo.org/ave/vencejo-unicolor/)
 y del [lagarto de El Hierro](https://www.vertebradosibericos.org/reptiles/identificacion/galcaeid.html).
+
+
+### El Bajón, La Restinga
+
+Las dos cumbres, la depresión y las especies de «Rizo y las dos cumbres»
+se inspiran en [Turismo de El Hierro](https://elhierro.travel/puntos-de-inmersion/el-hierro/el-bajon/)
+y en la [descripción de los bajones del Mar de las Calmas del MITECO, pp. 46 y 47](https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/participacion-publica/acuerdo-mar-de-las-calmas/Propuesta_declaracion_PN_Mar_de_las_Calmas_29072024.pdf#page=46).
+Para el aspecto de los animales se consultaron la ficha del [murión](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Muri%C3%B3n),
+la del [chopón](https://fish-commercial-names.ec.europa.eu/fish-names/species/kyphosus-sectatrix_es)
+y la [guía del Gobierno de Canarias, mero](https://www.gobiernodecanarias.org/medioambiente/descargas/Cofinanciacion-europea/PLANIFICACION_BLOQUE_B/Guia-visual-sp-litoral-RBA.pdf#page=132).
+El relieve y las corrientes están simplificados para el juego. Rizo,
+los amarres, la sonda y la campana son ficticios. Modelos, animaciones,
+efectos de luz y sonidos sintetizados originales bajo la licencia del proyecto.

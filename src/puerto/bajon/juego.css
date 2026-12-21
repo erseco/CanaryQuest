@@ -1,0 +1,65 @@
+dialog.diorama.sol-madera.bajon {
+  background: linear-gradient(#153135cc, transparent 20%, transparent 76%, #06202fd6);
+}
+.sol-madera.bajon .campo { cursor: pointer; }
+.sol-madera.bajon.cristal .campo { cursor: grab; }
+.sol-madera.bajon.cristal .campo:active { cursor: grabbing; }
+.sol-madera.bajon p {
+  background: #082845f7;
+  border-color: #9becec;
+}
+.sol-madera.bajon.lectura p {
+  border-color: #ffe193;
+  background: #0a4747;
+}
+.sol-madera.bajon.lectura .principal {
+  background: #fff195;
+  border-color: #fffccb;
+}
+.sol-madera.bajon.cristal p {
+  background: #172851f7;
+  border-color: #f4be63;
+}
+dialog.diorama.sol-madera.bajon.pausado[open] {
+  background: #061629a6;
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.sol-madera.bajon[open] {
+    background: linear-gradient(to right, transparent 40%, #09213212 57%, #061b2cf0 81%);
+  }
+  .sol-madera.bajon .guia:has(+ .volver[hidden]) { grid-column: span 2; }
+  .sol-madera.bajon .mandos button { padding-inline: 3px; }
+}
+@media (max-width: 525px), (max-height: 510px) {
+  .sol-madera.bajon p { line-height: 1.21; }
+}
+@media (max-height: 351px) and (min-aspect-ratio: 7/5) {
+  .sol-madera.bajon p { min-height: calc(5.96em + .5rem); }
+  .sol-madera.bajon header h2 { font-size: 15px; }
+}
+
+.sol-madera.bajon .campo {
+  touch-action: none;
+  user-select: none;
+}
+.sol-madera.bajon .principal { touch-action: manipulation; }
+.sol-madera.bajon .principal:active { transform: translateY(2px); }
+.sol-madera.bajon .guia[aria-pressed=true] {
+  border-color: #a1fff1;
+  background: #13505c;
+  color: #e7ffdb;
+}
+.sol-madera.bajon .guia[aria-pressed=true]:hover:not(:disabled) {
+  background: #1c6571;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol-madera.bajon .principal:active { transform: none; }
+}
+
+.sol-madera.bajon footer small { text-wrap: balance; }
+.sol-madera.bajon .principal[aria-disabled='true'] { cursor: progress; }
+@media (max-width: 390px) {
+  .sol-madera.bajon header h2 { font-size: 15px; }
+  .sol-madera.bajon header small { font-size: 11px; }
+}

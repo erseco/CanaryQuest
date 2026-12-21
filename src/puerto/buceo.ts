@@ -51,13 +51,13 @@ export function vestuario(sala: T.Group) {
     pieza(goma, x + 0.174, 1.83, z, 0.169, 0.128, 0.169, cilindro, 0, 0, mitad);
   }
   // Banco bajo las tres copias. Entre los equipos queda libre el pasillo.
-  pieza('#8c583f', 0, 0.507, -2.619, 2.32, 0.145, 0.583);
-  for (const x of [-0.982, 0.982]) pieza(goma, x, 0.25, -2.619, 0.131, 0.5, 0.48);
+  pieza('#8c583f', 0, 0.507, -2.491, 2.32, 0.145, 0.905);
+  for (const x of [-0.982, 0.982]) pieza(goma, x, 0.25, -2.491, 0.131, 0.5, 0.48);
   for (const x of [-0.917, 0, 0.917]) {
-    pieza(laton, x, 1.962, -2.841, 0.884, 0.693, 0.156);
-    pieza(blanco, x, 1.962, -2.751, 0.833, 0.651, 0.059);
-    pieza(mar, x, 1.988, -2.71, 0.773, 0.557, 0.044);
-    pieza(turquesa, x, 1.986, -2.683, 0.291, 0.291, 0.221, aro);
+    pieza(laton, x, 2.212, -2.841, 0.884, 0.693, 0.156);
+    pieza(blanco, x, 2.212, -2.751, 0.833, 0.651, 0.059);
+    pieza(mar, x, 2.238, -2.71, 0.773, 0.557, 0.044);
+    pieza(turquesa, x, 2.236, -2.683, 0.291, 0.291, 0.221, aro);
   }
   for (let j = 0; j < 4; j++) {
     const x = -3.49 + j * 0.348, z = -1.33 + j * 0.082;
@@ -121,7 +121,7 @@ export function revelar(pared: T.Group, fotos: Foto[]) {
     pos.setScalar(0);
     copia.rotation.x = INMERSION;
     copia.add(pez.grupo);
-    marco.position.set((i - 1) * 0.917, 1.988, -2.585);
+    marco.position.set((i - 1) * 0.917, 2.238, -2.585);
     marco.scale.set(escala, escala, 0.038);
     const { pieza, reunir } = tallerDePiezas();
     pieza('#137489', 0, 0, -1.65, 0.774 / escala, 0.558 / escala, 0.22);

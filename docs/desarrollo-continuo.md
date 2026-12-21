@@ -316,6 +316,14 @@
   se guarda cada encuadre y el instante. La pared deja abrir cada toma.
   Se comprobó el zoom en cuatro formatos, la carga desde la portada, la
   repetición con el álbum previo y la liberación tras 20 reaperturas.
+- **Rizo y las dos cumbres**. B en La Restinga lleva al centro de buceo.
+  Toca a Rizo bajo los marcos o pulsa B. Pasa por los remolinos y el aro.
+  Gira con las flechas o toca la marca del pez. E registra los seis ecos.
+  H permite ir por pasos y R vuelve a la última marca. `bajon` conserva
+  cada amarre y lectura hasta recibir la campana de cristal. E cambia el
+  animal y H lo acerca. «Ver a Pancho» lleva de vuelta a la plaza.
+  Se simularon seis recargas, el álbum de Fotosub, la mochila en La Maceta,
+  225 partidas con flechas y 14 con toques y cambios de orientación.
 - **Cala de Tacorón**. Desde La Restinga, el desvío al oeste termina en
   el mirador de la HI-410. T recorre las dos veredas.
   En poniente se ve el salvavidas y en levante giran los gueldes.
@@ -954,6 +962,6 @@
 
 ## Prioridades
 
-- Explorar El Bajón con un vehículo submarino desde La Restinga.
 - Seguir la costa de Timijiraque al Roque de la Bonanza.
+- Abrir una segunda expedición de Rizo en el volcán submarino Tagoro.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

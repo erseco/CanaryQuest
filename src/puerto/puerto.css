@@ -1112,3 +1112,39 @@
     line-height: 1.16;
   }
 }
+
+
+/* Fotosub, Naira, Rizo y la salida comparten el pie del centro de buceo. */
+.puerto article [data-accion="bajon"] {
+  min-height: 44px;
+  color: #043647;
+  background: #8ceadc;
+  border-color: #dbfff8;
+}
+.puerto article [data-accion="bajon"]:is(:hover, :focus-visible) { background: #d3fff2; }
+.puerto.interior article:has([data-accion="bajon"]:not([hidden])) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(390px, 100%);
+}
+.puerto.interior article:has([data-accion="bajon"]:not([hidden])) :is(h2, p) {
+  grid-column: 1 / -1;
+}
+.puerto.interior article:has([data-accion="bajon"]:not([hidden])) button {
+  min-width: 0;
+  margin: 0;
+  padding-inline: 3px;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 500px), (max-width: 375px) {
+  .puerto.interior article:has([data-accion="bajon"]:not([hidden])) {
+    gap: 3px;
+    padding: 4px;
+    max-height: 43dvh;
+  }
+  .puerto.interior article:has([data-accion="bajon"]:not([hidden])) button { font-size: 12px; }
+}
+@media (max-height: 500px) {
+  .puerto.interior article:has([data-accion="bajon"]:not([hidden])) h2 { display: none; }
+}

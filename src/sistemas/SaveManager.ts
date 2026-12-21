@@ -1,5 +1,6 @@
 import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
 import { VENTANA_DE_LAVA, leerRelieve } from './VentanaDeLava';
+import { CAMPANA_BAJON, leerInmersion, type Inmersion } from './Campana';
 import { MOLINO, leerSalinas, type Salinas } from './Salinas';
 import { NUBE, etapaGuardada } from './Nube';
 import { CORREILLO, escalaDelFlete } from './Flete';
@@ -121,6 +122,8 @@ export interface Partida {
   nieblaGaroe?: number;
   /** Bombeos, orilla alcanzada y sal recogida en la maqueta de Timijiraque. */
   salinas?: Salinas;
+  /** Tramo, última marca y lecturas de Rizo en El Bajón. */
+  bajon?: Inmersion;
   /** Relieves iluminados antes de abrir la ventana de lava de La Caleta. */
   relieves?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
@@ -272,6 +275,11 @@ export const SaveManager = {
         const n = !dato.inventario.includes(VENTANA_DE_LAVA) && leerRelieve(dato.relieves);
         if (n) dato.relieves = n;
         else delete dato.relieves;
+      }
+      if (dato.bajon !== undefined) {
+        const n = !dato.inventario.includes(CAMPANA_BAJON) && leerInmersion(dato.bajon);
+        if (n) dato.bajon = n;
+        else delete dato.bajon;
       }
       if (dato.salinas !== undefined) {
         const s = !dato.inventario.includes(MOLINO) && leerSalinas(dato.salinas);
