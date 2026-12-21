@@ -108,6 +108,15 @@ function insignia(g: Phaser.GameObjects.Graphics, id: string, tipo: string) {
     caja(5, -4, 2, 4, miel);
     caja(-5, 3, 4, 5, agua);
     trazo(-11, 8, 11, 8, miel);
+  } else if (id === 'roque-de-la-bonanza') {
+    // Columna del arco y contrafuerte sobre la espuma.
+    trazo(-9, 3, -8, -5, papel, 3);
+    trazo(-8, -5, -4, -10, papel, 4);
+    trazo(-4, -10, 0, -6, papel, 4);
+    trazo(0, -5, 0, 3, miel, 3);
+    g.fillStyle(miel).fillTriangle(0, -6, 11, 3, 0, 3);
+    trazo(-9, -4, -1, -6, papel, 2);
+    ola();
   } else if (id === 'timijiraque') {
     // Boca del túnel y los tres huecos hacia la playa.
     trazo(-10, 2, -10, -5, papel, 3);

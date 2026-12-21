@@ -12,6 +12,7 @@ export const SITIOS = {
   'orchilla': { isla:'el-hierro', carta:proyectarLugar(geografia['el-hierro']['orchilla']) },
   'la-pena': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['la-pena']) },
   'los-reyes': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['los-reyes']) },
+  'roque-de-la-bonanza': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['roque-de-la-bonanza']) },
   timijiraque: { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro'].timijiraque) },
   garoe: { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro'].garoe) },
   'el-sabinar': { isla: 'el-hierro', carta: proyectarLugar(geografia['el-hierro']['el-sabinar']) },

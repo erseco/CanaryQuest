@@ -5,6 +5,7 @@ import { paradaCercana } from '../alcance';
 // La HI-30 sale hacia el SO y gira al sur. Al este del túnel la
 // carretera antigua llega a las almohadillas por encima del muro.
 export const INICIO = { x: -1.676, z: -10.716 };
+export const LAS_PLAYAS = { x: -1.571, z: 25.741 };
 export const SALIDA = { x: -1.317, z: -16.338 };
 export const CALLE = 3.275,
   PLAZA = 3.701,

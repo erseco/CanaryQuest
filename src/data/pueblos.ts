@@ -14,6 +14,7 @@ import * as TACORON from '../puerto/sitios/tacoron-plano';
 import * as POZO from '../puerto/sitios/pozo-plano';
 import * as PENA from '../puerto/sitios/pena-plano';
 import * as LOS_REYES from '../puerto/sitios/reyes-plano';
+import * as BONANZA from '../puerto/sitios/bonanza-plano';
 import * as TIMIJIRAQUE from '../puerto/sitios/timijiraque-plano';
 import * as GAROE from '../puerto/sitios/garoe-plano';
 import * as SABINAR from '../puerto/sitios/sabinar-plano';
@@ -51,7 +52,7 @@ import {
 import * as DUNAS from '../puerto/sitios/dunas-plano';
 import * as SANTA_CRUZ from '../puerto/sitios/santa-cruz-plano';
 
-export type Pueblo = 'teide' | 'timanfaya' | 'jameos' | 'caleta-de-sebo' | 'pedro-barba' | 'el-julan' | 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'garoe' | 'timijiraque' | 'el-sabinar' | 'los-reyes' | 'la-pena' | 'la-estaca' | 'tacoron' | 'pozo-de-la-salud' | 'charco-azul' | 'joapira' | 'guinea' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
+export type Pueblo = 'teide' | 'timanfaya' | 'jameos' | 'caleta-de-sebo' | 'pedro-barba' | 'el-julan' | 'el-pinar' | 'mogan' | 'agaete' | 'la-restinga' | 'orchilla' | 'valverde' | 'la-caleta' | 'el-tamaduste' | 'garoe' | 'timijiraque' | 'roque-de-la-bonanza' | 'el-sabinar' | 'los-reyes' | 'la-pena' | 'la-estaca' | 'tacoron' | 'pozo-de-la-salud' | 'charco-azul' | 'joapira' | 'guinea' | 'frontera' | 'las-palmas' | 'playa-blanca' | 'las-canteras' | 'isleta' | 'las-teresitas' | 'chipude' | 'dunas' | 'loro-parque' | 'yaiza' | 'cofete' | 'san-sebastian' | 'la-laguna' | 'roque-de-los-muchachos' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'los-gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco-san-nicolas' | 'triana';
 /** Trazado del pueblo: con qué piezas de la maqueta se monta. */
 export interface Plano {
   /** Centro de cada orilla de mampostería, de 13,4 de ancho. */
@@ -69,7 +70,7 @@ export interface Plano {
   /** Palmeras: x, z y altura. */
   palmeras: [number, number, number][];
   /** Lugar con trazado propio en `src/puerto/sitios`, en vez del pueblo de orillas y canales. */
-  sitio?: 'teide' | 'timanfaya' | 'jameos' | 'sebo' | 'barba' | 'el-julan' | 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'garoe' | 'timijiraque' | 'sabinar' | 'reyes' | 'pena' | 'la-estaca' | 'tacoron' | 'pozo' | 'azul' | 'joapira' | 'guinea' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
+  sitio?: 'teide' | 'timanfaya' | 'jameos' | 'sebo' | 'barba' | 'el-julan' | 'el-pinar' | 'restinga' | 'orchilla' | 'valverde' | 'caleta' | 'tamaduste' | 'garoe' | 'timijiraque' | 'bonanza' | 'sabinar' | 'reyes' | 'pena' | 'la-estaca' | 'tacoron' | 'pozo' | 'azul' | 'joapira' | 'guinea' | 'frontera' | 'agaete' | 'vegueta' | 'playa-blanca' | 'canteras' | 'isleta' | 'teresitas' | 'chipude' | 'dunas' | 'loro' | 'yaiza' | 'cofete' | 'san-sebastian' | 'laguna' | 'roque' | 'aridane' | 'garajonay' | 'teror' | 'los-cristianos' | 'ajuy' | 'canadas' | 'puerto-del-rosario' | 'pajara' | 'garachico' | 'gigantes' | 'santa-cruz' | 'corralejo' | 'gran-tarajal' | 'betancuria' | 'puerto-de-la-cruz' | 'risco' | 'triana';
   /** Casas blancas de azotea, por plantas, en lugar de las de teja y buganvilla. */
   estilo?: 'blanca';
   /** Zonas pisables de un trazado propio: rectángulo x0, z0, x1, z1 y su altura. */
@@ -181,7 +182,7 @@ export interface Rincon {
   /** Giro de la cámara al llegar, para encuadrar lo que se describe; si se omite, no gira. */
   vista?: number;
   /** Primer plano con dos vistas de un objeto, al avanzar su texto. */
-  detalle?: { x: number; z: number; y: number; tema: 'cantil' | 'estaca' | 'pasarela-caleta' | 'tacoron' | 'pozo' | 'pena' | 'reyes' | 'garoe' | 'timijiraque' | 'sabinar' | 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'molino' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
+  detalle?: { x: number; z: number; y: number; tema: 'cantil' | 'estaca' | 'pasarela-caleta' | 'tacoron' | 'pozo' | 'pena' | 'reyes' | 'garoe' | 'timijiraque' | 'bonanza' | 'sabinar' | 'vega' | 'azul' | 'barba' | 'joapira' | 'teror' | 'charca' | 'faro-maspalomas' | 'vegueta' | 'triana' | 'aves' | 'molino' | 'ensenada' | 'salmor' | 'cantadal' | 'pancho' | 'lavapies' | 'columnas' | 'pilas' | 'lagarto' | 'rodadero' | 'tubo' | 'torre' | 'terrazas' | 'cuesta' | 'barranco' | 'vencejo' | 'linterna' | 'meridiano' | 'lajial'
     | 'espigon-roque' | 'rambleta' | 'hilario' | 'jameos' | 'sebo' | 'julan' | 'cernicalo' | 'gran-telescopio' | 'buscador' | 'graja' | 'puentes' | 'santa-maria' | 'campanario' | 'pimienta' | 'carro' | 'herrerillo' | 'mentidero' | 'publiteca' | 'la-paz' | 'san-antonio' | 'campanas' | 'taibique' | 'serin' | 'varada' | 'bizcocho' | 'mata';
     segunda: number;
     /** Fracción del recorrido de cámara en la copia de la visita activa. */
@@ -189,7 +190,7 @@ export interface Rincon {
     cabina?: { pausa: boolean; punto: number; siguiendo: boolean };
     /** Nota que suena en la esfera antigua del patio de Teror. */
     eco?: { indice: number; voz: 0 | 1 };
-    motivo?: TIMIJIRAQUE.Motivo | ESTACA.Motivo | TACORON.Motivo | POZO.Motivo | PENA.Motivo | LOS_REYES.Motivo | GAROE.Motivo | SABINAR.Motivo | VEGA.Motivo | AZUL.Motivo | COSTA_BARBA.Motivo | JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
+    motivo?: BONANZA.Motivo | TIMIJIRAQUE.Motivo | ESTACA.Motivo | TACORON.Motivo | POZO.Motivo | PENA.Motivo | LOS_REYES.Motivo | GAROE.Motivo | SABINAR.Motivo | VEGA.Motivo | AZUL.Motivo | COSTA_BARBA.Motivo | JOAPIRA.Motivo | VILLA_PINO.Motivo | SANTA_ANA.Motivo | CALLE_MAYOR.Motivo | RAMBLETA.Motivo | SEBO_FISICO.Motivo | JAMEOS_FISICOS.Motivo | ISLOTE.Motivo;
     reflejo?: ReturnType<typeof ISLOTE.enElMirador>;
     cuervo?: { amplitud: number; pausa: boolean; pose: number; voz: number };
     /** Mandos de observación de aves en los rincones. */
@@ -3707,6 +3708,17 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
     salidas: { tierra: 'frontera', desvio: { destino: 'pozo-de-la-salud', x: 20.146, z: 27.649 } },
     carretera: AZUL.SALIDA,
   },
+  'roque-de-la-bonanza': {
+    nombre: 'Roque de la Bonanza', isla: 'el-hierro', municipio: 'Valverde', poi: 'roque-de-la-bonanza',
+    plano: {
+      sitio: 'bonanza', orillas: [], canales: [], palmeras: [], sinBarcos: true, lava: true,
+      foco: [-4.26, 4.568], bruma: [51, 166], sinFaroles: true, marAbierto: 1.06,
+      cuesta: { mirada: .419, picado: .57, desnivel: 0 },
+      suelos: BONANZA.SUELOS, cota: BONANZA.cota,
+    },
+    inicio: BONANZA.INICIO, casas: [], rincones: BONANZA.PARADAS,
+    salidas: { tierra: 'timijiraque' }, carretera: BONANZA.SALIDA,
+  },
   timijiraque: {
     nombre: 'Timijiraque', isla: 'el-hierro', municipio: 'Valverde', poi: 'timijiraque',
     plano: {
@@ -3717,7 +3729,8 @@ export const PUEBLOS: Record<Pueblo, DatosPueblo> = {
       suelos: TIMIJIRAQUE.SUELOS, cota: TIMIJIRAQUE.cota, vallas: TIMIJIRAQUE.VALLAS,
     },
     inicio: TIMIJIRAQUE.INICIO, casas: [], rincones: TIMIJIRAQUE.PARADAS,
-    salidas: { tierra: 'la-estaca' }, carretera: TIMIJIRAQUE.SALIDA,
+    salidas: { tierra: 'la-estaca', desvio: { destino: 'roque-de-la-bonanza', ...TIMIJIRAQUE.LAS_PLAYAS } },
+    carretera: TIMIJIRAQUE.SALIDA,
   },
   'la-estaca': {
     nombre: 'Puerto de La Estaca', isla: 'el-hierro', municipio: 'Valverde', poi: 'eh-la-estaca',

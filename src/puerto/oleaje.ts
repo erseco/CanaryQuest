@@ -187,6 +187,17 @@ export const colorAgua = `
     float b = sin(p.y * 8. + p.x * .4 + sin(p.x * 3. - tiempo * .33) - tiempo);
     float costa = exp(-max(0., p.y - costaZ) * .28) * smoothstep(orilla.x - 4., orilla.x, p.x)
       * (1. - smoothstep(orilla.y, orilla.y + 4., p.x));
+    #ifdef BONANZA
+      // La franja es somera entre los callaos y el pie del dique.
+      vec2 dique = p - vec2(10.941,14.86);
+      float eje = dot(dique,vec2(-.458,-.889));
+      float espesor = dot(dique,vec2(.889,-.458));
+      float flanco = length(vec2(max(0.,abs(eje)-4.5),espesor));
+      float curva = length(p - vec2(-12.84,3.737));
+      float playa = p.x > -11.4 ? p.y-.249*p.x-1.42 : p.y < 3.1 ? 5.21-curva : p.x+17.73+.256*(p.y-3.1);
+      costa = 1.-smoothstep(.2,14.,min(flanco-1.,playa));
+      costa *= 1.-smoothstep(20.,32.,p.x);
+    #endif
     #ifdef TIMIJIRAQUE
       // La cala mira al este. El mismo arco guía la arena y el labio de resaca.
       float seno = p.y-5.751;
@@ -235,6 +246,13 @@ export const colorAgua = `
     float cascoOla = smoothstep(.88, 1., cos((1. - casco) * 41. - tiempo * 2.4 + .44 * a));
     float espuma = labio * (.33 + rotura * .56) + resaca * .43 * rotura
       + cascoOla * smoothstep(.62, .92, casco) * (.13 + .45 * rotura);
+    #ifdef BONANZA
+      float golpe = 1.53*tiempo+1.94*playa+.411*sin(.98*p.x+rafaga)+.54*b;
+      float sal = smoothstep(.72,.99,cos(golpe))*smoothstep(-.68,.7,a+.68*rizo);
+      float vuelta = smoothstep(.73,.996,sin(3.43*flanco+tiempo*1.72+.35*rizo+.28*b));
+      espuma += .89*sal*(1.-smoothstep(.54,6.812,abs(playa))) + .81*vuelta*(1.-smoothstep(2.,5.,flanco))*(.49+.51*rotura);
+      c += vec3(.009,.17,.126)*costa*(.681+.319*cos(golpe))*(1.-oscuridad);
+    #endif
     #ifdef TIMIJIRAQUE
       float periodo = 1.43 * tiempo + .222 * sin(.56*p.y + .31*tiempo);
       float serie = periodo + orillaNegra * 1.248 + .422 * rizo + .227 * b;

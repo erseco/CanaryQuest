@@ -489,6 +489,12 @@
   La hoja de acero descubre la pila al acercarse. Se ajustó la fila de
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
+- **Roque de la Bonanza**. Toma el desvío sur de Timijiraque o pulsa
+  en la costa de Las Playas. T recorre nueve paradas. E descubre la
+  otra cara del arco. En el picado del charrán, J ralentiza el vuelo
+  y P lo detiene o cambia de postura. La vía antigua está cerrada.
+  Se simularon los 132 trayectos, 126 toques en 14 configuraciones,
+  la vuelta por el mapa y la continuación desde la portada.
 - **Timijiraque**. Desde La Estaca toma la carretera de la playa.
   T recorre doce paradas, desde el túnel hasta la mesa de Nora en la
   plaza. E cambia la vista. En los vencejos y el lagarto, J ralentiza
@@ -964,6 +970,7 @@
 
 ## Prioridades
 
-- Seguir la costa de Timijiraque al Roque de la Bonanza.
+- Volar con el charrán por las ventanas del roque.
+- Prolongar el recorrido de Las Playas hasta el merendero y el Parador.
 - Abrir una segunda expedición de Rizo en el volcán submarino Tagoro.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

@@ -4,6 +4,7 @@ import { mirarTacoron, seguirTacoron } from './tacoron/camara';
 import { mirarPozo, seguirPozo } from './pozo/camara';
 import { mirarPena, seguirPena } from './pena/camara';
 import { mirarReyes, seguirReyes } from './reyes/camara';
+import { mirarBonanza, seguirBonanza } from './bonanza/camara';
 import { mirarTimijiraque, seguirTimijiraque } from './timijiraque/camara';
 import { mirarGaroe, seguirGaroe } from './garoe/camara';
 import { mirarSabinar, seguirSabinar } from './sabinar/camara';
@@ -37,7 +38,7 @@ export function seguirPaseo(
   // Solo el seguimiento urbano cambia la lente a cada paso. Recuperar el
   // zoom recibido si se reutiliza esa cámara para otro paseo.
   const anterior = lenteDeEntrada.get(camara);
-  if (plano.sitio === 'la-estaca' || plano.sitio === 'tacoron' || plano.sitio === 'pozo' || plano.sitio === 'pena' || plano.sitio === 'reyes' || plano.sitio === 'timijiraque' || plano.sitio === 'garoe' || plano.sitio === 'sabinar' || plano.sitio === 'azul' || plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
+  if (plano.sitio === 'la-estaca' || plano.sitio === 'tacoron' || plano.sitio === 'pozo' || plano.sitio === 'pena' || plano.sitio === 'reyes' || plano.sitio === 'bonanza' || plano.sitio === 'timijiraque' || plano.sitio === 'garoe' || plano.sitio === 'sabinar' || plano.sitio === 'azul' || plano.sitio === 'barba' || plano.sitio === 'joapira' || plano.sitio === 'teror' || plano.sitio === 'triana' || plano.sitio === 'vegueta') {
     if (anterior === undefined) lenteDeEntrada.set(camara, camara.zoom);
   } else if (anterior !== undefined) {
     lenteDeEntrada.delete(camara);
@@ -246,6 +247,7 @@ export function seguirPaseo(
   if (plano.sitio === 'pozo') return seguirPozo(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'pena') return seguirPena(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'reyes') return seguirReyes(camara, centro, pos, alcance, frente, lado);
+  if (plano.sitio === 'bonanza') return seguirBonanza(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'timijiraque') return seguirTimijiraque(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'garoe') return seguirGaroe(camara, centro, pos, alcance, frente, lado);
   if (plano.sitio === 'sabinar') return seguirSabinar(camara, centro, pos, alcance, frente, lado);
@@ -406,6 +408,7 @@ export function mirarDetalle(
   if (punto.tema === 'pozo') return mirarPozo(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'pena') return mirarPena(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'reyes') return mirarReyes(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
+  if (punto.tema === 'bonanza') return mirarBonanza(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'timijiraque') return mirarTimijiraque(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'garoe') return mirarGaroe(camara, punto, angulo, DISTANCIA_INICIAL / distancia);
   if (punto.tema === 'sabinar') return mirarSabinar(camara, punto, angulo, DISTANCIA_INICIAL / distancia);

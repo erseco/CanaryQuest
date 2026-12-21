@@ -2501,3 +2501,25 @@ y la [guía del Gobierno de Canarias, mero](https://www.gobiernodecanarias.org/m
 El relieve y las corrientes están simplificados para el juego. Rizo,
 los amarres, la sonda y la campana son ficticios. Modelos, animaciones,
 efectos de luz y sonidos sintetizados originales bajo la licencia del proyecto.
+
+## Roque de la Bonanza y Las Playas
+
+Referencias de situación y forma del túnel, curva de la HI-2, señales
+y perfil de la costa en [Google Maps](https://www.google.com/maps/@27.7298296,-17.9419133,190m/data=!3m1!1e3)
+y [Street View](https://www.google.com/maps/@27.7305285,-17.9417723,3a,75y,144.93h,90t).
+Se consultaron las vistas de junio de 2025 y la panorámica de Adrián
+Candela de julio de 2018 desde el mirador. Los recorridos están
+comprimidos. La franja peatonal ampliada, los bancos y los carteles
+del juego son ficticios. El ramal antiguo queda fuera del paseo.
+
+El [IGME](https://info.igme.es/ielig/LIGInfo.aspx?codigo=IC7010) describe
+las coladas y los diques de la bahía. Para el relieve del roque se
+consultaron [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Roque_de_Bonanza)
+y la [ficha de Turismo de El Hierro](https://elhierro.travel/puntos-de-inmersion/el-hierro/roque-de-la-bonanza/).
+El [documento informativo del Monumento Natural de Las Playas](https://www.idecanarias.es/resources/PLA_ENP_URB/EH/AD/H-05_Las_Playas/111/TIP/nc_mn_play_mi.pdf#page=19)
+recoge la presencia del charrán común. Se consultaron las fichas del
+[charrán de SEO/BirdLife](https://seo.org/ave/charran-comun/) y de la
+[irama del Jardín del Drago](https://www.aytolalaguna.es/servicios/medio-ambiente/guia-botanica-del-jardin-del-drago/Tabaibal-Cardonal/Schizogyne-sericea/index.html).
+La maqueta, la postal tomada de ella, la animación y los efectos
+sintetizados son originales y se distribuyen bajo la licencia del
+proyecto. No se incluyen fotografías ni cartografía de terceros.

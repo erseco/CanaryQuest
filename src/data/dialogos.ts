@@ -374,6 +374,10 @@ export const VISITAS = {
     nombre: 'Santuario de Los Reyes', zona: 'La Frontera · El Hierro',
     descripcion: 'Cruza el arco del patio, haz sonar las dos campanas y busca la cancela en el camino de los pastores.',
   },
+  'roque-de-la-bonanza': {
+    nombre: 'Roque de la Bonanza', zona: 'Valverde · El Hierro',
+    descripcion: 'Descubre las dos ventanas en el dique. Cruza la bahía de Las Playas con un charrán y oye los callaos.',
+  },
   timijiraque: {
     nombre: 'Timijiraque', zona: 'Valverde · El Hierro',
     descripcion: 'Descubre una playa fósil en el risco, baja entre las sombrillas y busca la maqueta de las salinas en la plaza.',
@@ -4940,6 +4944,64 @@ export const REMOS = {
   embolos: 'El vapor se expandía en tres cilindros. Fíjate en cómo aumenta su tamaño de izquierda a derecha.',
 };
 
+export const PASEO_BONANZA = {
+  bienvenida: 'Con T, mira el roque desde ambos lados y sigue el picado del charrán.',
+  parada: 'STOP', tunel: 'Timijiraque', antigua: 'Paso cerrado', panel: 'Las Playas',
+  destino: 'Roque de la Bonanza', sur: 'Parador', salida: 'La Bonanza',
+};
+export const BONANZA = {
+  paso: {
+    nombre: 'El turno del túnel', atajo: 'Ver el semáforo',
+    texto: '¿Por qué hay un semáforo? Aquí los coches se turnan. Mira las luces amarillas que se pierden en la bóveda.',
+    reverso: 'Al otro lado queda Timijiraque. En este lado, la carretera rodea la bahía de Las Playas.',
+  },
+  via: {
+    nombre: 'La curva vacía', atajo: 'Mirar el ramal',
+    texto: 'La vía vieja dobla al pie del risco. ¿Ves la señal? El paso está cerrado.',
+    reverso: 'Desde el apartadero, el roque parece una aguja. Busca al charrán para verlo por el otro lado.',
+  },
+  arco: {
+    nombre: 'Roque de la Bonanza', atajo: 'Buscar el arco',
+    texto: '¿Un solo pico? Sin mover los pies, cambia de vista. El charrán nos presta sus ojos.',
+    reverso: '¡Ahí estaba el arco! El mar se llevó la roca más blanda y quedó en pie un dique volcánico.',
+  },
+  salado: {
+    nombre: 'Un arbusto de plata', atajo: 'Buscar el salado',
+    texto: 'En la piedra oscura se ve una mata casi blanca. ¿También le ha llegado la espuma?',
+    reverso: 'Es la irama, también llamada salado blanco. Entre sus hojas plateadas asoman flores amarillas.',
+  },
+  callaos: {
+    nombre: 'El ruido de los callaos', atajo: 'Oír la orilla',
+    texto: 'Espera a que se retire la ola. Después del golpe, suena un puñado de piedras.',
+    reverso: 'Cada vez que el agua mueve los callaos chocan y se desgastan. Busca uno al que le quede alguna esquina.',
+  },
+  dique: {
+    nombre: 'Rayas en el risco', atajo: 'Mirar el risco',
+    texto: 'Las capas de lava bajan hacia el mar. Una raya oscura las cruza casi en vertical. ¿Cuál llegó después?',
+    reverso: 'La raya. El magma entró en una grieta de las coladas y allí se enfrió. Es un dique, como el roque.',
+  },
+  charran: {
+    nombre: 'El picado del charrán', atajo: 'Seguir al charrán',
+    texto: 'Planea sobre el agua y por un instante se queda en el aire. ¡Está mirando hacia abajo!',
+    reverso: 'El charrán común se lanza de cabeza a por peces pequeños. ¿Llegaste a verle la punta negra del pico?',
+    estados: [
+      'El capirote negro llega hasta la nuca. Es su plumaje de verano.',
+      'Antes de lanzarse, mueve las alas sobre el mismo punto.',
+      '¡Al agua! Recoge las alas y apunta con el pico.',
+      'Con la cola abierta y un golpe de alas vuelve a ganar altura.',
+    ],
+  },
+  ventana: {
+    nombre: 'La otra ventana', atajo: 'Buscar otro hueco',
+    texto: 'En el pie más bajo del roque hay una rendija. Fíjate en lo que asoma detrás.',
+    reverso: 'Desde la otra cara se ve el agua. Cuando pasa la espuma, la ventanita se enciende.',
+  },
+  bahia: {
+    nombre: 'La muesca de Las Playas', atajo: 'Ver la bahía',
+    texto: 'Mira la curva entera. Los riscos rodean la playa como las gradas de un teatro.',
+    reverso: 'Grandes deslizamientos abrieron esta muesca en la isla. Al fondo de la bahía queda el Parador.',
+  },
+};
 export const PASEO_TIMIJIRAQUE = {
   bienvenida: 'T recorre la cala. Con B, visita a Nora en la plaza y pon en marcha las salinas.',
   tunel: 'La Estaca', pueblo: 'Timijiraque', salida: 'Puerto de La Estaca',
