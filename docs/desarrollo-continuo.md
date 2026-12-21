@@ -943,6 +943,9 @@
   Los animales se apartan al dar media vuelta en el sendero. En la punta de
   la pasarela de La Caleta, si Chispa ocupa el último peldaño, Bizcocho
   debe quedar al otro lado del viajero al volver de la vista.
+- Las rutas recuerdan los pasos libres entre celdas del último pueblo.
+  Se compararon 21.156 trayectos en 56 lugares. Todos conservaron cada giro.
+  El primer paso se comprueba desde la posición exacta junto al muro de La Caleta.
 - Las vistas por software no sustituyen al navegador. Quedan pendientes
   el recorte de fachadas, las capas de controles, la escucha y el rendimiento
   real en móvil. El renderizador de prueba de macOS dejó huecos en triángulos

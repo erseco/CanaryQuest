@@ -194,6 +194,11 @@ function salirDelBorde(desde: PuntoPuerto, hasta: PuntoPuerto, pueblo: Pueblo): 
 
 const DIRECCIONES = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 
+// El plano no cambia al caminar. Para cada centro de la cuadrícula basta recordar
+// en qué direcciones se probó a salir (bits 0–3) y cuáles tenían paso (4–7).
+// Solo se conserva la cuadrícula del último pueblo en el que hubo que buscar un rodeo.
+let pasosDelPueblo: { pueblo: Pueblo; salidas: Uint8Array } | undefined;
+
 // El camino directo sirve en una plaza. En callejones y muelles la cuadrícula busca el rodeo
 // y después se quitan los recodos que el viajero puede atravesar en línea recta.
 export function rutaPuerto(
@@ -209,6 +214,10 @@ export function rutaPuerto(
   const [x0, z0, x1, z1] = zonas[pueblo];
   const izq = Math.floor(x0 * 2) - 1, norte = Math.floor(z0 * 2) - 1;
   const ancho = Math.ceil(x1 * 2) - izq + 2, alto = Math.ceil(z1 * 2) - norte + 2;
+  if (pasosDelPueblo?.pueblo !== pueblo) {
+    pasosDelPueblo = { pueblo, salidas: new Uint8Array(ancho * alto) };
+  }
+  const { salidas } = pasosDelPueblo;
   const vistos = new Uint8Array(ancho * alto);
   const cola = [desde], padres = [-1];
   let fin = -1;
@@ -219,12 +228,23 @@ export function rutaPuerto(
       break;
     }
     const cx = Math.round(p.x * 2), cz = Math.round(p.z * 2);
-    for (const [dx, dz] of DIRECCIONES) {
+    const origen = (cz - norte) * ancho + cx - izq;
+    // El primer tramo sale de la posición exacta del viajero, que puede estar
+    // al otro lado de un muro respecto al centro de su celda.
+    const conocidas = i === 0 ? 0 : salidas[origen];
+    for (let d = 0; d < DIRECCIONES.length; d++) {
+      const [dx, dz] = DIRECCIONES[d];
       const x = cx + dx, z = cz + dz;
       const clave = (z - norte) * ancho + x - izq;
       if (vistos[clave]) continue;
+      const bit = 1 << d;
+      if ((conocidas & bit) && !(conocidas & (bit << 4))) continue;
       const q = { x: x / 2, z: z / 2 };
-      if (!libre(p, q)) continue;
+      if (!(conocidas & bit)) {
+        const pasa = libre(p, q);
+        if (i !== 0) salidas[origen] |= pasa ? bit | (bit << 4) : bit;
+        if (!pasa) continue;
+      }
       vistos[clave] = 1;
       cola.push(q);
       padres.push(i);

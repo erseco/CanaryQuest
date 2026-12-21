@@ -93,6 +93,28 @@ it('la esquina detrás del parapeto de La Maceta no admite un destino aislado', 
   expect(rutaPuerto(inicio('frontera'), borde, 'frontera')).toEqual([]);
 });
 
+it('en La Caleta comprueba el primer paso desde la posición exacta aunque conozca la celda', () => {
+  const hasta = { x: -6.6, z: 22.2 };
+  const centro = { x: 6, z: 10.5 };
+  const esquina = { x: 5.74, z: 10.25 };
+  // Al salir desde el centro se pasa por (5.5, 10.5). Desde la esquina,
+  // aprovechar su salida hacia el oeste cortaría la pared.
+  for (const desde of [centro, esquina, centro]) {
+    const ruta = rutaPuerto(desde, hasta, 'la-caleta');
+    expect(ruta.at(-1)).toEqual(hasta);
+    let anterior = desde;
+    for (const punto of ruta) {
+      const n = Math.ceil(Math.hypot(punto.x - anterior.x, punto.z - anterior.z) * 100);
+      for (let i = 0; i < n; i++) {
+        const x = anterior.x + (punto.x - anterior.x) * i / n;
+        const z = anterior.z + (punto.z - anterior.z) * i / n;
+        if (!transitable(x, z, 'la-caleta')) throw new Error(`La ruta cruza una pared en ${x}, ${z}`);
+      }
+      anterior = punto;
+    }
+  }
+});
+
 it('desde el margen transitable de Orchilla se vuelve sin caer al nivel del mar', () => {
   const borde = { x: 12.005, z: -9 }; // 5 mm al este de la explanada
   const salida = inicio('orchilla');
