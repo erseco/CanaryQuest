@@ -492,6 +492,7 @@
   pulsa E para que llueva y H para ver el corte del terreno.
   En simulación se probó la continuación desde la portada, el premio en
   La Maceta y tres partidas con cambio de orientación durante el juego.
+  El poro permite regresar y avisa si faltan gotas en el mismo lado.
 - **El Sabinar**. Desde Orchilla, sigue la pista al norte. T enlaza siete
   paradas y E cambia de vista. Rodea el cordón, busca el segundo tronco,
   compara las copas con la vaguada y espera al caminero junto al panel.

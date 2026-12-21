@@ -3,6 +3,7 @@ import { ALTO_BARRERA, TRAMOS, RADIO, distancia, obstaculo, senda, cruce, type P
 const { min, max, abs, hypot, exp } = Math;
 export type NotaNube =
   'salto' | 'suelo' | 'perla' | 'barrera' | 'abrir' | 'viaje' | 'brote' | 'lluvia' | 'salida' | 'final';
+const DURACION_PORO = 0.617;
 type Fase = 'inicio' | 'rodar' | 'poro' | 'llegada' | 'fin';
 export class GotaDeNiebla {
   etapa: number;
@@ -55,6 +56,25 @@ export class GotaDeNiebla {
   get enPoro() {
     return this.enMarcha && this.h < 0.035 && this.vy === 0 ? this.mapa.poro(this) : -1;
   }
+  get pasoPorRoca() {
+    return this.fase === 'poro' ? min(1, (this.t - this.desde) / DURACION_PORO) : 0;
+  }
+  get puntoVisible(): PuntoGota {
+    return this.pasoPorRoca >= 0.5 ? this.mapa.poros[1 - this.hueco] : this;
+  }
+  /** La grieta de la segunda pantalla divide la roca en dos. Se puede
+   * volver en cualquier momento, pero conviene recoger cada lado primero. */
+  get gotasDeMiLado() {
+    if (!this.mapa.poros.length) return 0;
+    const corte = this.mapa.poros[0].z + 0.5;
+    return this.mapa.perlas.filter((p, i) => !this.tomas[i] && p.z > corte === this.z > corte).length;
+  }
+  get zonaActual() {
+    if (!this.mapa.poros.length) return undefined;
+    const inferior = this.z > this.mapa.poros[0].z + 0.5;
+    if (this.gotasDeMiLado) return inferior ? 'abajo' : 'arriba';
+    return this.abierta && inferior ? 'salida' : 'cruzar';
+  }
   get corriente() {
     return this.mapa.mapa[Math.round(this.z)]?.[Math.round(this.x)] === '>';
   }
@@ -105,21 +125,25 @@ export class GotaDeNiebla {
   pausar() {
     this.soltar();
     this.pausa = !this.pausa;
-    if (!this.pausa && this.alReanudar) {
-      this.alReanudar = false;
-      if (this.reducido && !this.guia) this.alternar();
+    if (!this.pausa && this.alReanudar !== undefined) {
+      this.reducir(this.alReanudar);
+      this.alReanudar = undefined;
     }
   }
+  private alReanudar?: boolean;
   reducir(activo: boolean) {
+    if (this.pausa) {
+      this.alReanudar = activo;
+      return;
+    }
     this.reducido = activo;
     if (!activo || this.guia) return;
-    if (!this.enMarcha) {
+    if (this.enMarcha) this.alternar();
+    else {
       this.guia = true;
       if (this.fase === 'poro') this.brotar();
-    } else if (!this.pausa) this.alternar();
-    else this.alReanudar = true;
+    }
   }
-  private alReanudar = false;
   alternar() {
     if (!this.enMarcha || this.pausa) return;
     this.soltar();
@@ -309,7 +333,7 @@ export class GotaDeNiebla {
       this.t += dt;
       resto -= dt;
       if (this.fase === 'poro') {
-        if (this.t - this.desde >= 0.617) this.brotar();
+        if (this.pasoPorRoca >= 1) this.brotar();
       } else if (this.fase === 'rodar' && !this.guia) this.rodar(dt);
     }
   }

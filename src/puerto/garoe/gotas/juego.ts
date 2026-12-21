@@ -20,15 +20,17 @@ function explicar(j: GotaDeNiebla, tactil: boolean) {
     const hacia = a.x > j.x ? t.derecha : a.x < j.x ? t.izquierda : a.z > j.z ? t.abajo : t.arriba;
     return j.accionGuia === 'salto' ? t.brinco(hacia) : t.guiada(j.pasoSugerido, hacia);
   }
-  if (j.enPoro !== -1) return t.cruzar;
+  if (j.enPoro !== -1 && j.zonaActual === 'cruzar') return t.cruzar;
   if (j.t - j.choque < 0.995 && j.h < 0.08) return t.tope;
   if (j.abierta) {
-    if (j.etapa === 1 && j.z > 5) return t.fondo;
+    if (j.zonaActual === 'salida') return t.fondo;
     return t.pasa[j.etapa];
   }
   if (j.t - j.borde < 1.356) return t.aun;
   if (j.corriente) return t.movimiento;
-  if (j.etapa === 1) return t.lapilli;
+  if (j.zonaActual === 'cruzar') return t.vuelveAlPoro;
+  if (j.zonaActual === 'abajo') return t.otraAbajo;
+  if (j.zonaActual === 'arriba') return j.gotasDeMiLado === 1 ? t.otraArriba : t.lapilli;
   if (j.etapa === 2) return t.paleosuelo;
   if (j.fase === 'inicio' || j.cantidad === 0) return tactil ? t.yema : t.inicio;
   return t.buscar;
@@ -38,7 +40,7 @@ function accionSiguiente(j: GotaDeNiebla) {
   if (j.fase === 'llegada') return t.seguirViaje;
   if (j.fase === 'poro') return t.entrar;
   if (j.guia) return j.accionGuia === 'salto' ? t.saltar : j.accionGuia === 'poro' ? t.entrar : t.avanzar;
-  return j.enPoro === -1 ? t.saltar : t.entrar;
+  return j.enPoro === -1 ? t.saltar : j.zonaActual === 'cruzar' ? t.entrar : t.volverPoro;
 }
 export function rodar(
   puerto: HTMLElement,

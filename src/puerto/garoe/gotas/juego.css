@@ -50,6 +50,10 @@ dialog.diorama.sol-madera.gota {
   background: #185646;
   color: #e7ffdb;
 }
+.sol-madera.gota .guia[aria-pressed=true]:hover:not(:disabled) {
+  background: #216853;
+  color: #fff;
+}
 @media (prefers-reduced-motion: reduce) {
   .sol-madera.gota .principal:active { transform: none; }
 }

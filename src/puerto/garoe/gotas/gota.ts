@@ -74,7 +74,8 @@ export function gotita(o: TallerSalon, g: T.Group) {
   let angulo = 0,
     anterior = 0;
   function mover(j: GotaDeNiebla, t: number) {
-    const b = j.fase === 'poro' ? Math.abs((j.t - j.desde) / 0.617 - 0.5) * 2 : 1;
+    const { x, z } = j.puntoVisible;
+    const b = Math.abs(j.pasoPorRoca - 0.5) * 2;
     const a = j.fase === 'poro' ? 1 - r(1 - b, 0, 0.674) : 1;
     const pulso = j.t - max(...j.brillos);
     const caer = j.t - j.chapoteo;
@@ -85,9 +86,9 @@ export function gotita(o: TallerSalon, g: T.Group) {
     const d = (0.349 + 0.018 * j.cantidad) * a * (lento ? 1 : 1 + 0.284 * exp(-pulso * 5.684) * sin(pulso * 16.493));
     const suelo = j.h < 0.249 && j.h > 0 && j.vy === 0 ? j.h : 0;
     const alAgua = j.final ? (lento ? 1 : min(1, (j.t - j.desde) / 0.736)) : 0;
-    raiz.position.set(j.x + alAgua * 1.075, alAgua * 2.35 - 2.775 * alAgua ** 2, j.z);
+    raiz.position.set(x + alAgua * 1.075, alAgua * 2.35 - 2.775 * alAgua ** 2, z);
     sombra.visible = !j.final;
-    sombra.position.set(j.x + 0.074 + min(0.3, j.h * 0.25), suelo + 0.024, j.z - 0.037);
+    sombra.position.set(x + 0.074 + min(0.3, j.h * 0.25), suelo + 0.024, z - 0.037);
     oscuridad.material.opacity = 0.571 - 0.257 * j.h;
     sombra.scale.setScalar((0.974 - 0.164 * j.h) * a);
     gota.scale.set(d / peso, d * peso, d / peso);
@@ -102,7 +103,7 @@ export function gotita(o: TallerSalon, g: T.Group) {
     ojos.scale.y = lento ? 1 : 1 - 0.929 * r(cos(t * 1.873 + 2.356), 0.956, 0.9998);
     halo.visible = j.h > 0.071 || j.fase === 'poro' || alAgua === 1;
     halo.position.y = 0.089 + suelo;
-    halo.scale.setScalar(0.985 + 0.127 * j.h);
+    halo.scale.setScalar((0.985 + 0.127 * j.h) * a);
   }
   return { raiz, mover, agua };
 }

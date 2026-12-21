@@ -109,6 +109,47 @@ describe('El viaje de una gota por el Garoé', () => {
     pasar(j, 13);
     expect(j.enPoro).toBe(0);
   });
+  it('reaparece en la otra boca y señala la gota de esa zona antes de ofrecer el regreso', () => {
+    const j = new GotaDeNiebla(1);
+    j.alternar();
+    for (let i = 0; i < 12; i++) j.accion();
+    j.alternar();
+    expect(j.cantidad).toBe(2);
+    expect(j.zonaActual).toBe('cruzar');
+    j.accion();
+    pasar(j, 4);
+    expect(j.puntoVisible).toMatchObject(j.mapa.poros[0]);
+    pasar(j, 5);
+    expect(j.puntoVisible).toMatchObject(j.mapa.poros[1]);
+    expect(j.fase).toBe('poro');
+    pasar(j, 5);
+    expect(j.enPoro).toBe(1);
+    expect(j.zonaActual).toBe('abajo');
+    expect(j.gotasDeMiLado).toBe(1);
+    j.accion();
+    pasar(j, 14);
+    expect(j.enPoro).toBe(0);
+    expect(j.zonaActual).toBe('cruzar');
+  });
+  it('cambiar el movimiento con el poro en pausa aplaza la salida y el sonido', () => {
+    const j = new GotaDeNiebla(1);
+    j.alternar();
+    for (let i = 0; i < 12; i++) j.accion();
+    j.alternar();
+    j.accion();
+    pasar(j, 4);
+    j.pausar();
+    const s = j.pasoPorRoca;
+    j.reducir(true);
+    pasar(j, 44);
+    expect(j.pasoPorRoca).toBe(s);
+    expect(j.fase).toBe('poro');
+    expect(j.sonidos).not.toContain('brote');
+    j.pausar();
+    expect(j.guia).toBe(true);
+    expect(j.enPoro).toBe(1);
+    expect(j.sonidos.filter(s => s === 'brote')).toHaveLength(1);
+  });
   it('la corriente arrastra a ras de suelo y se puede nadar en contra', () => {
     const j = new GotaDeNiebla(2);
     j.x = 2;
