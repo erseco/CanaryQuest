@@ -13,13 +13,13 @@ export function salinas(o: Obras) {
   const { x, z } = MESA,
     y = PLAZA + 0.783;
   const nombre = t.salina.nombre;
-  const nela = persona(x - 1.765, z - 0.303, false, 'vecina');
-  nela.position.y = PLAZA;
-  nela.scale.setScalar(1.087);
-  nela.name = t.pozo.nombre;
-  o.t.escena.add(nela);
-  nela.traverse(a => {
-    if (a instanceof T.Mesh) o.marcar(nela.name, a);
+  const nora = persona(x - 1.765, z - 0.303, false, 'vecina');
+  nora.position.y = PLAZA;
+  nora.scale.setScalar(1.087);
+  nora.name = t.pozo.nombre;
+  o.t.escena.add(nora);
+  nora.traverse(a => {
+    if (a instanceof T.Mesh) o.marcar(nora.name, a);
   });
   for (const i of [-1, 1])
     for (const j of [-1, 1]) o.bloque('#6f3a24', x + i * 1.081, y - 0.419, z + j * 0.512, 0.117, 0.752, 0.117);
@@ -72,11 +72,11 @@ export function salinas(o: Obras) {
     if (!reducir) tiempo += dt;
     const f = reducir ? 1 : tiempo;
     const cerca = ver ? 1 : 1 - T.MathUtils.smoothstep(hypot(p.x - x, p.z - z), 2, 5);
-    nela.caminar(0, 0, 0, f);
-    nela.rotation.y = 1.151 - cerca * 0.344;
-    nela.senalar(1, cerca * (0.429 + 0.137 * sin(f * 2.36)));
-    nela.cabeza.rotation.y = 0.071 - 0.136 * cos(f * 1.931);
-    nela.cabeza.rotation.x = 0.056 + 0.112 * sin(f * 1.876);
+    nora.caminar(0, 0, 0, f);
+    nora.rotation.y = 1.151 - cerca * 0.344;
+    nora.senalar(1, cerca * (0.429 + 0.137 * sin(f * 2.36)));
+    nora.cabeza.rotation.y = 0.071 - 0.136 * cos(f * 1.931);
+    nora.cabeza.rotation.x = 0.056 + 0.112 * sin(f * 1.876);
     for (const [i, m] of palancas.entries()) m.rotation.z = 0.503 * sin(f * 3.579 + i * 3.14);
   };
 }

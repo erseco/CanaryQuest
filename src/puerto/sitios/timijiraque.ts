@@ -34,7 +34,7 @@ export function trazarTimijiraque(t: Taller): Sitio {
     volcanica: true,
   });
   const ola = olas(o),
-    nela = salinas(o),
+    nora = salinas(o),
     vencejos = bando(o),
     tizon = lagarto(o),
     sonido = sonidos(t.audio);
@@ -79,7 +79,7 @@ export function trazarTimijiraque(t: Taller): Sitio {
         detalle.z = p.z;
       }
       sonido.actualizar(tiempo, pos.x, pos.z, reducir ? tiempo : v.t);
-      nela(dt, reducir, pos, detalle?.motivo === 'pozo' || detalle?.motivo === 'salina');
+      nora(dt, reducir, pos, detalle?.motivo === 'pozo' || detalle?.motivo === 'salina');
     },
   };
 }

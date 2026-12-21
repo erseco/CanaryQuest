@@ -2467,8 +2467,18 @@ No se incluyen fotos, teselas ni modelos de esas fuentes.
 El [Ayuntamiento de Valverde](https://aytovalverde.org/ayuntamiento/el-municipio/)
 identifica en la boca del túnel «Te esperaré siempre», de Julio Nieto.
 La figura de aros verdes representa el punto de encuentro. Las antiguas
-salinas apenas se conservan. Nela y su maqueta de la plaza son ficción.
+salinas apenas se conservan. Nora y su maqueta de la plaza son ficción.
 Las bombas proceden de la [descripción de las salinas herreñas](https://www.scielo.br/j/tem/a/q4kLNJGwYYPt8n83K4hFrrH/?lang=es).
+«El agua que sube» sigue el recorrido descrito desde el mar al estanque,
+al cocedero y a los tajos. Para la evaporación y la recogida se consultó
+[Marino y las salinas](https://www3.gobiernodecanarias.org/medusa/ecoescuela/ensenaspatrimonio/files/2024/05/salinas_fuerteventura_v7.pdf#page=12),
+del Gobierno de Canarias. La evaporación se acelera. Los corchos, las
+ruedas y la disposición de los cuatro tajos se inventaron para el juego.
+El molino de juguete se inspira en la bomba de viento de las salinas de
+Punta Grande, en El Golfo, construidas en 1680. Su biela y su base son
+un diseño libre. Modelos, animaciones y sonidos sintetizados originales
+bajo la licencia del proyecto.
+
 Para la arena y las lavas se consultaron la [ficha de la playa](https://elhierro.travel/playas/el-hierro/playa-de-timijiraque/)
 y el [corte geológico de Tiñor del IGME](https://info.igme.es/ielig/LIGInfo.aspx?Codigo=IC7017).
 El [Cabildo](https://www.elhierro.es/es/paisaje-protegido-de-timijiraque)

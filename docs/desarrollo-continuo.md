@@ -476,13 +476,20 @@
   patios tras comprobar la visibilidad desde la acera en vertical.
   Se probaron cuatro tamaños, movimiento reducido y 27.267 apoyos.
 - **Timijiraque**. Desde La Estaca toma la carretera de la playa.
-  T recorre doce paradas, desde el túnel hasta la mesa de Nela en la
+  T recorre doce paradas, desde el túnel hasta la mesa de Nora en la
   plaza. E cambia la vista. En los vencejos y el lagarto, J ralentiza
   el movimiento y P lo detiene o cambia de postura. Se comprobaron
   los 208 trayectos, los toques en 14 configuraciones y la vuelta a
   La Estaca tras continuar desde el título. Las huellas se borran
   antes en la arena húmeda. Al tocar el borde norte, la espuma deja
   pasar el toque. Cola y alas caben en las dos vistas al ampliar.
+  B te lleva a la maqueta de Nora. En «El agua que sube», acciona las
+  bombas al asomar la boya, salta por los corchos y usa las ruedas para
+  repartir la salmuera. Puedes soplar sobre cada tajo. Toca los objetos
+  o usa las flechas y E. H permite ir por pasos, R vuelve a la orilla
+  y P pausa. La partida conserva el agua trasvasada y la sal seca.
+  El molino de Punta Grande pasa al cuaderno. E le da viento y H acerca
+  la biela. Se simularon los dos cruces y la cosecha en 14 configuraciones.
 - **Árbol Garoé**. Desde la calle alta de Valverde, toma el desvío al
   centro de interpretación. T recorre el patio, el murete de piedra seca,
   el cruce al pie del risco, la tarima del til y las dos albercas.
@@ -937,6 +944,6 @@
 
 ## Prioridades
 
-- Poner en marcha las dos bombas de la maqueta de Nela y recoger sal.
-- Volver a La Restinga para bucear en El Bajón.
+- Explorar El Bajón con un vehículo submarino desde La Restinga.
+- Seguir la costa de Timijiraque al Roque de la Bonanza.
 - Contrastar los controles de la plaza de Candelaria en un móvil real.

@@ -1,0 +1,65 @@
+dialog.diorama.sol-madera.salinas {
+  background: linear-gradient(#153135cc, transparent 20%, transparent 76%, #06202fd6);
+}
+.sol-madera.salinas .campo { cursor: pointer; }
+.sol-madera.salinas.molino .campo { cursor: grab; }
+.sol-madera.salinas.molino .campo:active { cursor: grabbing; }
+.sol-madera.salinas p {
+  background: #113441f9;
+  border-color: #9becec;
+}
+.sol-madera.salinas.aTiempo p {
+  border-color: #ffe193;
+  background: #0a4747;
+}
+.sol-madera.salinas.aTiempo .principal {
+  background: #fff195;
+  border-color: #fffccb;
+}
+.sol-madera.salinas.molino p {
+  background: #422736f7;
+  border-color: #f4be63;
+}
+dialog.diorama.sol-madera.salinas.pausado[open] {
+  background: #061629a6;
+}
+@media (min-aspect-ratio: 7/5) and (max-height: 580px) {
+  dialog.diorama.sol-madera.salinas[open] {
+    background: linear-gradient(to right, transparent 40%, #09213212 57%, #061b2cf0 81%);
+  }
+  .sol-madera.salinas .guia:has(+ .volver[hidden]) { grid-column: span 2; }
+  .sol-madera.salinas .mandos button { padding-inline: 3px; }
+}
+@media (max-width: 525px), (max-height: 510px) {
+  .sol-madera.salinas p { line-height: 1.21; }
+}
+@media (max-height: 351px) and (min-aspect-ratio: 7/5) {
+  .sol-madera.salinas p { min-height: calc(5.96em + .5rem); }
+  .sol-madera.salinas header h2 { font-size: 15px; }
+}
+
+.sol-madera.salinas .campo {
+  touch-action: none;
+  user-select: none;
+}
+.sol-madera.salinas .principal { touch-action: manipulation; }
+.sol-madera.salinas .principal:active { transform: translateY(2px); }
+.sol-madera.salinas .guia[aria-pressed=true] {
+  border-color: #a1fff1;
+  background: #13505c;
+  color: #e7ffdb;
+}
+.sol-madera.salinas .guia[aria-pressed=true]:hover:not(:disabled) {
+  background: #1c6571;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol-madera.salinas .principal:active { transform: none; }
+}
+
+.sol-madera.salinas footer small { text-wrap: balance; }
+.sol-madera.salinas .principal[aria-disabled='true'] { cursor: progress; }
+@media (max-width: 390px) {
+  .sol-madera.salinas header h2 { font-size: 15px; }
+  .sol-madera.salinas header small { font-size: 11px; }
+}

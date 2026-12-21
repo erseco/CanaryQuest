@@ -68,7 +68,7 @@ function plumaje(padre: T.Group, l: number, filas: Perfil[], punta = false) {
   );
   padre.add(plumaje);
 }
-function vencejo(o: Obras, indice: number) {
+export function figuraVencejo(indice = 0) {
   const cuerpo = new T.Group();
   const { pieza: p, reunir, bola } = tallerDePiezas();
   const ovo = new T.IcosahedronGeometry(0.5, indice ? 0 : 1);
@@ -134,14 +134,7 @@ function vencejo(o: Obras, indice: number) {
     return { raiz, extremo, l, cola };
   });
   ovo.dispose();
-  cuerpo.traverse(a => {
-    if (a instanceof T.Mesh) o.marcar(cuerpo.name, a);
-  });
-  o.t.escena.add(cuerpo);
-  cuerpo.scale.setScalar(indice ? 0.731 : 1);
-  return (s: number) => {
-    const v = vuelo(s);
-    cuerpo.position.set(v.x + indice * 0.131, v.y + indice * 0.513, v.z + indice * 0.853);
+  function volar(v: ReturnType<typeof vuelo>) {
     cuerpo.rotation.set(-v.alabeo, v.rumbo, v.picado, 'YZX');
     for (const { raiz, extremo, l, cola } of alas) {
       raiz.rotation.x = -l * v.brazo;
@@ -150,6 +143,20 @@ function vencejo(o: Obras, indice: number) {
       cola.rotation.y = l * (0.173 + 0.192 * v.alabeo);
       cola.rotation.z = -v.picado * 0.131;
     }
+  }
+  return { cuerpo, volar };
+}
+function vencejo(o: Obras, indice: number) {
+  const { cuerpo, volar } = figuraVencejo(indice);
+  cuerpo.traverse(a => {
+    if (a instanceof T.Mesh) o.marcar(cuerpo.name, a);
+  });
+  o.t.escena.add(cuerpo);
+  cuerpo.scale.setScalar(indice ? 0.731 : 1);
+  return (s: number) => {
+    const v = vuelo(s);
+    cuerpo.position.set(v.x + indice * 0.131, v.y + indice * 0.513, v.z + indice * 0.853);
+    volar(v);
     return v;
   };
 }

@@ -1,5 +1,6 @@
 import { TAMBOR_POZO, leerCompasPozo, marcaCoplas, type Pulso } from './Coplas';
 import { VENTANA_DE_LAVA, leerRelieve } from './VentanaDeLava';
+import { MOLINO, leerSalinas, type Salinas } from './Salinas';
 import { NUBE, etapaGuardada } from './Nube';
 import { CORREILLO, escalaDelFlete } from './Flete';
 import { MOVIL_CALMAS, tramoGueldes } from './EscamaTacoron';
@@ -118,6 +119,8 @@ export interface Partida {
   escalaEstaca?: number;
   /** Estratos que ya atravesó la gota bajo el til del Garoé. */
   nieblaGaroe?: number;
+  /** Bombeos, orilla alcanzada y sal recogida en la maqueta de Timijiraque. */
+  salinas?: Salinas;
   /** Relieves iluminados antes de abrir la ventana de lava de La Caleta. */
   relieves?: number;
   /** Trabajo de la primera tanda de quesadillas en La Peña. */
@@ -269,6 +272,11 @@ export const SaveManager = {
         const n = !dato.inventario.includes(VENTANA_DE_LAVA) && leerRelieve(dato.relieves);
         if (n) dato.relieves = n;
         else delete dato.relieves;
+      }
+      if (dato.salinas !== undefined) {
+        const s = !dato.inventario.includes(MOLINO) && leerSalinas(dato.salinas);
+        if (s) dato.salinas = s;
+        else delete dato.salinas;
       }
       if (dato.nieblaGaroe !== undefined) {
         const n = !dato.inventario.includes(NUBE) && etapaGuardada(dato.nieblaGaroe);
