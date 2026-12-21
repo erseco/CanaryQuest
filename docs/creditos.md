@@ -80,6 +80,8 @@ franjas verdes y azul de la cola, el morro verde y «Binter» en el techo.
 
 ## La ruta de las señales
 
+Los modelos 3D de Lidia, Vera y Marisa son creaciones propias de CanaryQuest (GPL-3.0).
+
 Ilustraciones originales dibujadas con Canvas en el juego, bajo la licencia del
 repositorio. El catalejo de la pescadora es un diseño original de latón y cuero.
 La vieja de Mogán sigue la descripción de [CanariWiki](https://www3.gobiernodecanarias.org/medusa/wiki/index.php?title=Vieja).

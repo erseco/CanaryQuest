@@ -14,6 +14,7 @@ import { ofrecerAdopcion } from './sitios/bizcocho';
 import type { Panorama } from '../data/panoramas';
 import { DISTANCIA_INICIAL, dejarHuecoAlPie, encajarEnPantalla, marcoPanorama, mirarDetalle, mirarPanorama, seguirPaseo } from './encuadre';
 import { paredRecortada } from './visibilidad';
+import { persona } from './persona';
 import { crearCartel, separarCarteles } from './carteles';
 import { ANCHO_COSTA, aguaEnCaleta, colorAgua, huellaCosta, mecerBarcos, NIVEL_MAR, verticeAgua } from './oleaje';
 import { pasosLibres, type Pisada } from './zancada';
@@ -3030,20 +3031,30 @@ export async function abrirPuerto(
     },
     gesto: 'usar',
   });
+  const aRincon = new Map<T.Object3D, number>();
   const rotulos = carteles.map(({ indice, texto }) => {
     const { punto, gesto } = lugares[indice];
     const dibujo = lugares[indice].nombre === GOLFO.pescante ? 'gancho'
       : lugares[indice].nombre === CALETA.aves.nombre ? 'ave'
       : indice === indiceBarco ? 'ancla' : indice === indiceTramo ? 'pez'
       : indice === indiceRastro ? 'huellas' : gesto === 'salir' ? 'camino' : 'lugar';
-    const rotulo = crearCartel(texto, dibujo, punto, alturaPaseo(punto.x, punto.z, pueblo));
+    // El cartel y la guía comparten sitio, a un paso de donde se detiene el viajero.
+    const sitio = indice === indiceTramo ? { x: punto.x - 1, z: punto.z } : punto;
+    const base = alturaPaseo(sitio.x, sitio.z, pueblo);
+    if (tramo && indice === indiceTramo) {
+      const guia = persona(sitio.x, sitio.z, false, tramo.personaje);
+      guia.position.y = base;
+      guia.rotation.y = 0.95;
+      exterior.add(guia);
+      aRincon.set(guia, indice);
+    }
+    const rotulo = crearCartel(texto, dibujo, sitio, base);
     exterior.add(rotulo.cartel);
     return rotulo;
   });
   const senales = rotulos.map(r => r.cartel);
   const ramales = estaca ? carteles.flatMap(({ indice }, i) =>
     lugares[indice].gesto === 'salir' && indice !== indiceBarco && lugares[indice].punto.z < 0 ? [senales[i]] : []) : [];
-  const aRincon = new Map<T.Object3D, number>();
   for (const { nombre, superficies } of hitos) {
     const casa = pinar || julan || sebo || estaca ? barrio.casas.findIndex(c => c.nombre === nombre) : -1;
     const indice = casa >= 0 ? casa : lugares.findIndex(l => l.nombre === nombre);

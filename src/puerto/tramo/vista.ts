@@ -162,6 +162,7 @@ export function crearVistaTramo(
   }
 
   return {
+    personaje: CONVERSACIONES[lugar].id,
     abrir,
     cerrar,
     get abierta() { return !!panel?.open; },
