@@ -20,7 +20,7 @@ jobs:
 
       - name: Update agent skills
         id: update
-        uses: erseco/update-agent-skills@v1
+        uses: erseco/update-agent-skills@e007de6e6164e90d771e80cef109c8d2eef2eef2 # v1.3.0
         with:
           dir: .agents/skills
 
