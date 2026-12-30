@@ -9,9 +9,10 @@ on:
 permissions:
   contents: read
 
-# Solo un despliegue a Pages a la vez; no cancelar uno en curso.
+# Solo un despliegue a Pages a la vez; no cancelar uno en curso. Cada PR va en
+# su propio grupo: GitHub solo guarda una ejecución en espera por grupo.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'push' && 'pages' || github.ref }}
   cancel-in-progress: false
 
 jobs:
