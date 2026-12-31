@@ -38,3 +38,5 @@ jobs:
         env:
           DESTINO: ${{ inputs.destino }}
         run: xvfb-run -a node scripts/probar-reles.mjs ${{ matrix.browser }} "$DESTINO"
+      - name: Probar nueve participantes con relés públicos en la rama seleccionada
+        run: xvfb-run -a node scripts/probar-carga.mjs ${{ matrix.browser }}

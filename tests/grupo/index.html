@@ -9,7 +9,8 @@
       import { prepararAula } from '../../src/puerto/aula/sala';
       import { leerInvitacion } from '../../src/sistemas/Invitacion';
       import { SaveManager } from '../../src/sistemas/SaveManager';
-      import { inicio } from '../../src/puerto/paseo';
+      import { encuentro } from '../../src/sistemas/Aula';
+      import { alturaPaseo, inicio } from '../../src/puerto/paseo';
       import '../../src/puerto/menuPaseo.css';
 
       // El panel, las figuras y los canales reales, sin renderizar el paisaje 3D.
@@ -20,11 +21,32 @@
       const jugador = new Group();
       const mover = punto => jugador.position.set(punto.x, 0, punto.z);
       mover(inicio(pueblo));
-      const vista = prepararAula(document.body, new Group(), pueblo, jugador, partida,
+      const exterior = new Group();
+      const vista = prepararAula(document.body, exterior, pueblo, jugador, partida,
         () => document.body.dataset.sello = partida.selladas[0], mover, new AbortController().signal, () => {}, () => {});
-      const camara = new PerspectiveCamera();
+      const meta = encuentro(pueblo);
+      const altura = alturaPaseo(meta.x, meta.z, pueblo);
+      const camara = new PerspectiveCamera(45, innerWidth / innerHeight, .1, 80);
+      camara.position.set(meta.x, altura + 6.6, meta.z + 9);
+      camara.lookAt(meta.x, altura + 1, meta.z);
+      // Solo para las pruebas de carga. Medir cambios de rumbo en las figuras recibidas.
+      let vuelta = 0;
+      const rumbos = new Map();
+      window.carga = () => [...rumbos.values()].map(s => s.size);
       setInterval(() => {
-        if (!document.body.dataset.pausa) vista.actualizar(.1, Date.now() / 1000, camara, true, false, 800, 600);
+        const datos = document.body.dataset;
+        if (datos.pausa) return;
+        if (datos.marcha && vuelta < 100) {
+          const a = ++vuelta * .05 + vista.plaza * .7;
+          jugador.position.set(meta.x + .3 * Math.cos(a), 0, meta.z + .3 * Math.sin(a));
+          jugador.rotation.y = a;
+          datos.pasos = vuelta;
+        }
+        vista.actualizar(.1, Date.now() / 1000, camara, true, false, innerWidth, innerHeight);
+        if (datos.marcha) for (const figura of exterior.children) {
+          if (!rumbos.has(figura)) rumbos.set(figura, new Set());
+          rumbos.get(figura).add(Math.round(figura.rotation.y * 10));
+        }
       }, 100);
       document.querySelector('button').onclick = () => vista.abrir(true);
       vista.abrir(true, invitacion?.codigo);

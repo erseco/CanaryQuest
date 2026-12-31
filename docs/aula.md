@@ -136,3 +136,13 @@ y WebKit). Comprueba tráfico Nostr real, QR, enlace, selección exclusiva,
 señales, salida, reentrada por código y cierre. Los registros indican los
 tiempos y los reintentos. La prueba depende de servicios externos y solo
 se ejecuta a petición. No forma parte de la CI ni del despliegue.
+
+Después se realiza una prueba de carga de la **rama seleccionada** en ambos
+destinos. Usa el panel, las figuras y los canales reales sin renderizar el
+paisaje, como en la prueba de grupo, pero conecta con los relés públicos.
+Abre nueve sesiones independientes por sala, comprueba los nueve personajes,
+la señal de la última plaza, 100 pasos por sesión, el movimiento de los ocho
+compañeros en cada pantalla, los nombres en 390 × 720, los sellos y el cierre.
+En WebKit se repite con una segunda sala y un navegador recién iniciado.
+Para ejecutarla aparte, usa `node scripts/probar-carga.mjs webkit` o sustituye
+`webkit` por `firefox` o `chromium`. No mide los FPS de un dispositivo físico.
