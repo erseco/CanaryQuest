@@ -11,10 +11,14 @@ const nombres = ['Airam', 'Yaiza', 'Yeray', 'Ithaisa', 'Jonay', 'Guacimara', 'Ay
 async function ronda(navegador, base) {
   const errores = [];
   const grupo = [];
+  let avisosRTC = 0;
   async function abrir(url) {
     const p = await navegador.newPage({ viewport: { width: 390, height: 720 } });
     p.setDefaultTimeout(65000);
     p.on('pageerror', e => errores.push(e.name));
+    p.on('console', m => {
+      if (m.text().includes('Error sending binary data through RTCDataChannel')) avisosRTC++;
+    });
     let eventos = 0;
     // Observar la señalización sin interceptar WebSockets ni registrar invitaciones.
     p.on('websocket', ws => {
@@ -65,8 +69,10 @@ async function ronda(navegador, base) {
         'Nombres solapados');
     }
   }
+  const durante = avisosRTC;
   await guia.getByText('Cerrar la sala').click();
   await Promise.all(grupo.slice(1).map(({ p }) => p.locator('.sala-aula [role=status]').filter({ hasText: 'cerrado' }).waitFor()));
+  console.log('Avisos RTCDataChannel durante la partida', durante, 'al cerrar', avisosRTC - durante);
   assert.deepEqual(errores, []);
   console.log('100 pasos por participante, 72 figuras remotas en movimiento, rótulos, sellos y cierre verificados');
 }

@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest';
 import { crearSalas } from '../src/sistemas/Salas';
 import { PUEBLOS, type Pueblo } from '../src/data/pueblos';
 import { inicio, rutaPuerto } from '../src/puerto/paseo';
-import { CODIGO, encuentro, leerPaso, MINUTOS, reunidos, sellarPostal } from '../src/sistemas/Aula';
+import { CODIGO, encuentro, leerPaso, MINUTOS, posicion, reunidos, sellarPostal } from '../src/sistemas/Aula';
 import { SaveManager } from '../src/sistemas/SaveManager';
 
 const faro = encuentro('mogan')!;
@@ -31,7 +31,7 @@ it('solo sella una vez cada postal ganada y no afecta a las misiones', () => {
   expect(p).toEqual({ ...antes, selladas: ['mogan'] });
 });
 
-function aula() {
+function aula(compacto = false) {
   const salas = crearSalas();
   function conectar(entrada: object, ahora = 0) {
     const mensajes: string[] = [];
@@ -42,7 +42,7 @@ function aula() {
     const ultimo = () => JSON.parse(mensajes.at(-1)!);
     return { canal, entrada: ultimo(), ultimo, enviar };
   }
-  const guia = conectar({ tipo: 'crear' });
+  const guia = conectar({ tipo: 'crear', compacto });
   const entrada = { tipo: 'entrar', codigo: guia.entrada.codigo };
   return { salas, guia, entrada, conectar };
 }
@@ -197,4 +197,24 @@ it('negocia posiciones compactas sin perder el atuendo ni mezclar plazas al reco
   vuelta.enviar(mover);
   salas.actualizar(600);
   expect(vuelta.ultimo().grupo[1]).toEqual({ numero: 2, personaje: 'nauzet', paso: null });
+});
+
+it.each([4, 6, 9])('mantiene los mensajes de movimiento por debajo de 250 bytes con %i participantes en el faro', n => {
+  const { guia, salas, entrada, conectar } = aula(true);
+  const grupo = [guia, ...Array.from({ length: n - 1 }, () => conectar({ ...entrada, compacto: true }))];
+  for (const m of grupo) m.enviar({ tipo: 'paso', paso });
+  salas.actualizar(0);
+  expect(guia.ultimo().grupo).toHaveLength(n);
+  for (let i = 1; i <= 100; i++) {
+    const pos = grupo.map((_, j) => {
+      const a = i * .05 + j * 2 * Math.PI / n;
+      return posicion({ ...paso, x: faro.x + .3 * Math.cos(a), z: faro.z + .3 * Math.sin(a),
+        giro: Math.atan2(Math.sin(a), Math.cos(a)), ropa: { camisa: 'pino', gafas: false, sombrero: false } }, 'mogan');
+    });
+    grupo.forEach((m, j) => m.enviar({ tipo: 'mover', pos: pos[j] }));
+    salas.actualizar(i * 100);
+    const recibido = grupo[n - 1].ultimo();
+    expect(recibido).toEqual({ tipo: 'pasos', pos });
+    expect(new TextEncoder().encode(JSON.stringify(recibido)).length).toBeLessThan(250);
+  }
 });
