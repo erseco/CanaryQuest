@@ -5,6 +5,7 @@ import type { Partida } from '../../sistemas/SaveManager';
 import { CODIGO, encuentro, MINUTOS, reunidos, sellarPostal } from '../../sistemas/Aula';
 import { paraPasear } from '../../sistemas/Viajero';
 import { figurasAula } from './figuras';
+import { irA } from '../../sistemas/saltar';
 import { enlaceSala } from '../../sistemas/Invitacion';
 import { redAula } from './red';
 import './sala.css';
@@ -46,8 +47,9 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
       <div class="acciones-aula"><button>${t.senalar}</button><button></button></div>
     </div>
     <div role="status"></div>
+    <button class="viajar-aula" hidden></button>
     <button class="seguir-aula">${t.volver}</button>`;
-  const [cerrar, crear, entrar, copiar, qr, ir, avisar, salir, volver] = panel.querySelectorAll('button');
+  const [cerrar, crear, entrar, copiar, qr, ir, avisar, salir, viajar, volver] = panel.querySelectorAll('button');
   const acceso = panel.querySelector('form')!;
   const input = panel.querySelector('input')!;
   const enlace = panel.querySelector<HTMLInputElement>('.enlace-aula')!;
@@ -71,6 +73,7 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     const dentro = !!sala.numero;
     root.classList.toggle('en-equipo', dentro);
     acceso.hidden = dentro;
+    viajar.hidden = true;
     grupo.hidden = !dentro;
     crear.disabled = entrar.disabled = input.disabled = sala.conectando;
     mando.textContent = dentro ? t.sala(sala.grupo.length) : t.titulo;
@@ -104,7 +107,15 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     }
   }, n => {
     if (meta) decir(t.mira(t.jugadores[n - 1], meta.nombre));
+  }, (destino, codigo) => {
+    const lugar = PUEBLOS[destino].nombre;
+    decir(t.otro(lugar));
+    viajar.hidden = false;
+    viajar.textContent = t.invitacion(lugar);
+    viajar.onclick = () => irA('Puerto', { pueblo: destino, grupo: codigo });
+    viajar.focus();
   });
+  input.oninput = () => { viajar.hidden = true; };
   crear.onclick = () => red.conectar();
   acceso.onsubmit = e => {
     e.preventDefault();

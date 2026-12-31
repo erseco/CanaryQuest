@@ -14,7 +14,8 @@ selecciona el enlace que aparece y cópialo a mano.
 
 Al abrir el enlace o escanear el QR en otro dispositivo, pulsa **Unirse en…**.
 El juego abre el lugar con el código preparado. Revisa el aviso y pulsa
-**Entrar** para conectarte. La invitación va en el fragmento de la URL,
+**Entrar** para conectarte. Si escribes el código en otro pueblo, pulsa
+**Unirse en…** para ir al lugar correcto y confirma la entrada. La invitación va en el fragmento de la URL,
 que se retira de la barra al cargar la portada. Evita publicar el enlace.
 
 ## GitHub Pages
@@ -99,3 +100,14 @@ datos. Los costes dependen del servidor y el tráfico que contrate el centro.
   y la conservación de direcciones IP de su infraestructura.
 - La pérdida de red no impide continuar individualmente. El sello de la
   postal se guarda con la partida local, sin códigos ni datos del grupo.
+
+## Pruebas automáticas del modo P2P
+
+Tras `npm ci`, instala el motor elegido con `npx playwright install chromium`
+y ejecuta `node scripts/probar-grupo.mjs chromium`. También se admiten
+`firefox` y `webkit`. La prueba utiliza el panel con las figuras del juego
+sin dibujar el paisaje. Intercepta la señalización Nostr con un relé local
+y requiere que el sistema permita conexiones WebRTC entre navegadores.
+Comprueba el QR, las dos formas de entrada, las cuatro plazas, el rechazo
+de la quinta, el encuentro y el cierre. La disponibilidad de los relés
+públicos y la red del centro se comprueban aparte.

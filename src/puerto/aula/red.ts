@@ -1,11 +1,12 @@
 import { conectarCentro, type Conexion } from './canal';
 import { AULA as t } from '../../data/dialogos';
-import { PUEBLOS, type Pueblo } from '../../data/pueblos';
+import type { Pueblo } from '../../data/pueblos';
 import { CODIGO, esPueblo, leerPaso, PLAZAS, type Compa, type Paso } from '../../sistemas/Aula';
 
 const numeroValido = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= PLAZAS;
 
-export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: string) => void, senal: (n: number) => void) {
+export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: string) => void, senal: (n: number) => void,
+  otroLugar: (lugar: Pueblo, codigo: string) => void) {
   let canal: Conexion | undefined;
   let intento = 0;
   let billete: string | undefined, reserva = 0, reintento = 0, espera = 0;
@@ -74,7 +75,10 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
           break;
         case 'otro': {
           const lugar: unknown = dato.pueblo;
-          return dejar(esPueblo(lugar) ? t.otro(PUEBLOS[lugar].nombre) : t.invalida);
+          if (!codigo || !esPueblo(lugar) || lugar === pueblo) return dejar(t.invalida);
+          dejar('');
+          otroLugar(lugar, codigo);
+          return;
         }
         case 'cerrada': return dejar(t.cerrada);
         case 'invalida': return dejar(t.invalida);

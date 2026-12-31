@@ -81,13 +81,27 @@ try {
   await invitado.locator('.unirse-aula button').click();
   await equipo.filter({ hasText: 'Luna' }).waitFor();
   await invitado.locator('.equipo-aula').filter({ hasText: 'Luna' }).waitFor();
-  for (const pagina of [guia, invitado]) await pagina.getByText('Ir al encuentro').click();
-  for (const pagina of [guia, invitado]) {
+  const grupo = [guia, invitado];
+  for (const nombre of ['Pino', 'Mar']) {
+    const pagina = await abrir(enlace);
+    await pagina.locator('.unirse-aula button').click();
+    await pagina.locator('.equipo-aula').filter({ hasText: nombre }).waitFor();
+    grupo.push(pagina);
+  }
+  const quinto = await abrir(enlace);
+  await quinto.locator('.unirse-aula button').click();
+  await quinto.locator('.sala-aula [role=status]').filter({ hasText: 'Ya hay cuatro' }).waitFor();
+  await quinto.close();
+  console.log('Cuatro plazas ocupadas y quinto participante rechazado');
+  for (const pagina of grupo) await pagina.getByText('Ir al encuentro').click();
+  for (const pagina of grupo) {
     await pagina.locator('body[data-sello="mogan"]').waitFor();
     await pagina.locator('[data-accion="aula"]').click();
   }
   await guia.getByText('Cerrar la sala').click();
-  await invitado.locator('.sala-aula [role=status]').filter({ hasText: 'cerrado' }).waitFor();
+  for (const pagina of grupo.slice(1)) {
+    await pagina.locator('.sala-aula [role=status]').filter({ hasText: 'cerrado' }).waitFor();
+  }
   assert.deepEqual(errores, []);
   console.log('Código, sellos locales y cierre verificados', motor.name(), navegador.version());
 } finally {

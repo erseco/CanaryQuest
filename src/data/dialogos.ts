@@ -234,7 +234,7 @@ export const AULA = {
   senalar: 'Señalar el lugar', ir: 'Ir al encuentro', salir: 'Salir de la sala', cerrar: 'Cerrar la sala',
   logrado: '¡Lo lograron! Tu postal lleva el sello «En equipo».',
   pausa: 'Sal al exterior y cierra los diálogos para caminar con el grupo.',
-  otro: (sitio: string) => `La sala está en ${sitio}. Ve allí y usa el mismo código.`,
+  otro: (sitio: string) => `La sala está en ${sitio}. Puedes viajar allí con el código preparado.`,
   llena: 'Ya hay cuatro personas en la sala. Espera a que se libre una plaza.',
   invalida: 'No encuentro esa sala. Revisa el código o pide uno nuevo.',
   cerrada: 'La sala se ha cerrado. Puedes seguir explorando a tu ritmo.',
