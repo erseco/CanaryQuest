@@ -17,6 +17,13 @@ por código y comparte los movimientos de cada figura con sus compañeros.
 decide si se gana el sello local. Las misiones y el inventario siguen en
 cada dispositivo.
 
+Los dos canales negocian `compacto` al entrar. El anfitrión manda el grupo
+completo al cambiar las plazas, la presencia o el aspecto. Entre esos cambios
+envía una lista de posiciones absolutas en milésimas, en el mismo orden,
+con `null` para las figuras ausentes. Si el redondeo sale del suelo transitable
+se usa la posición completa. Los clientes anteriores siguen recibiendo el
+formato original. Una reconexión siempre establece una base nueva.
+
 ```
 BootScene ─► PreloadScene ─► TitleScene
                                  │ elegir partida (nueva/continuar)
