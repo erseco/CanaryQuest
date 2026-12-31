@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prueba de Galerías de lava</title>
+    <style>body { margin: 0; overflow: hidden } canvas { display: block }</style>
+  </head>
+  <body>
+    <main class="puerto"><button id="abrir">Abrir</button></main>
+    <script type="module">
+      import { WebGLRenderer } from 'three';
+      import { abrirGalerias } from '../../src/puerto/lava/juego';
+      const root = document.querySelector('main');
+      const renderer = new WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      root.append(renderer.domElement);
+      const abrir = document.getElementById('abrir');
+      let juego;
+      abrir.onclick = () => {
+        abrir.focus();
+        juego = abrirGalerias(root, { personaje: 'yaiza', camisa: 'mar' }, () => {});
+        window.paso(0);
+      };
+      // Reloj de prueba para no depender de la velocidad de WebGL por software.
+      window.paso = dt => {
+        if (renderer.domElement.width !== innerWidth || renderer.domElement.height !== innerHeight)
+          renderer.setSize(innerWidth, innerHeight);
+        juego.actualizar(dt, renderer, innerWidth, innerHeight);
+      };
+      abrir.click();
+    </script>
+  </body>
+</html>

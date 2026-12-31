@@ -150,6 +150,24 @@ no** o ya lo rescataste en otra versión, vuelve a hablar con doña Ana
 o visita su cesta. En **Mi viajero** puedes elegir si te acompaña Bizcocho,
 Chispa o los dos.
 
+## Galerías de lava
+
+En cualquier paseo 3D, abre **Menú → Galerías de lava · 1 jugador**.
+Si estás en una sala de grupo, sal de ella primero. La mazmorra usa tu
+personaje y se puede repetir sin modificar las misiones ni el inventario.
+Cruza tres cámaras y derrota al Guardián de la Caldera. Al pasar por un
+portal recuperas hasta 30 puntos de vida.
+
+- Toca el suelo para caminar o arrastra para orientar al personaje. También
+  puedes moverte con las flechas o WASD.
+- Toca una criatura para perseguirla y atacarla. Mantén **Atacar** o la
+  barra espaciadora para encadenar golpes contra el enemigo más cercano.
+- Elige espada (1) para barrer en arco, pica (2) para atravesar una fila u
+  honda (3) para disparar en movimiento.
+- Las marcas rojas anticipan los ataques. Usa **Esquivar** o Mayús para
+  rodar hacia donde te mueves o retroceder si estás quieto.
+- Pulsa P para pausar y Esc para volver al paseo. Al salir termina el intento.
+
 ## Paseos en grupo
 
 En la portada elige **Jugar en grupo** o abre **Menú → Jugar en grupo** durante

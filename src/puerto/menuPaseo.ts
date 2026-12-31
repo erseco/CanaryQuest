@@ -1,4 +1,4 @@
-import { PUERTO as t, PORTADA, LUGARES, CUADERNO, VIAJERO, POSTALES, AULA, PAUSA } from '../data/dialogos';
+import { PUERTO as t, PORTADA, LUGARES, CUADERNO, VIAJERO, POSTALES, AULA, LAVA, PAUSA } from '../data/dialogos';
 import { AjustesStore } from '../sistemas/Ajustes';
 import './menuPaseo.css';
 
@@ -23,7 +23,8 @@ export function menuPaseo(audio?: AjustesPaseo, pausa?: 'mapa' | 'detalle') {
       <button data-accion="inventario">${CUADERNO.inventario}</button>
       <button data-accion="misiones">${CUADERNO.misiones}</button>
       <button data-accion="postales">${POSTALES.titulo}</button>
-      ${!pausa && audio ? `<button data-accion="aula">${AULA.titulo}</button>` : ''}
+      ${!pausa && audio ? `<button data-accion="aula">${AULA.titulo}</button>
+      <button data-accion="lava">${LAVA.menu}</button>` : ''}
       ${pausa ? `<button data-accion="guardar">${PAUSA.guardar}</button>` : `<button data-accion="luz" aria-label="${t.luz}"></button>`}
       ${document.fullscreenEnabled ? `<button data-accion="pantalla">${t.pantalla}</button>` : ''}
     </div>
