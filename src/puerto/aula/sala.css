@@ -120,3 +120,11 @@
   .puerto .sala-aula label { margin: 6px 0 4px; }
   .puerto .sala-aula .seguir-aula { margin-top: 6px; }
 }
+.sala-aula .qr-aula {
+  display: block;
+  width: min(100%, 270px);
+  margin: 12px auto;
+  background: white;
+}
+.sala-aula .qr-aula[hidden] { display: none; }
+.sala-aula .enlace-aula { width: 100%; margin-top: 8px; box-sizing: border-box; }

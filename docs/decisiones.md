@@ -162,3 +162,19 @@ la creó y cada participante conserva su propia partida.
 alojamiento. Un reinicio termina las salas. Las pruebas ordinarias de
 Vitest cubren tanto las reglas del encuentro como la gestión de las plazas.
 La edición individual mantiene las herramientas y el despliegue habituales.
+
+## ADR-12. Salas entre navegadores en el sitio estático
+
+**Contexto.** Una familia o un grupo de amigos quiere compartir un paseo
+desde GitHub Pages sin instalar el servidor de aula.
+
+**Decisión.** Se amplía el ADR-11. Sin la marca de aula, la creación o
+entrada explícita en una sala carga Trystero. El navegador anfitrión
+ejecuta el mismo gestor de salas que Bun. El código identifica la sala y
+sirve como contraseña de señalización. El enlace y el QR añaden el lugar.
+La edición de aula usa exclusivamente el WebSocket del centro.
+
+**Consecuencias.** El modo P2P depende de relés públicos, de la conectividad
+WebRTC y de que el anfitrión mantenga el paseo activo. La invitación se
+debe compartir solo con personas de confianza. El modo individual y el
+de aula no inician conexiones con estos servicios.

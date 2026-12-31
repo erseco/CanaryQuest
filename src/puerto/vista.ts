@@ -183,6 +183,7 @@ export async function abrirPuerto(
   escaparate: Panorama | false = false,
   datosPartida?: AjustesPaseo & {
     partida: Partida;
+    grupo?: string;
     guardar: () => void;
     sonido: (fin: boolean) => void;
     enRastro?: () => boolean;
@@ -3719,7 +3720,7 @@ export async function abrirPuerto(
                 guardar();
                 sonido(true);
               }, r => ir(r), abort.signal);
-              trabajo = aula.abrir(libre);
+              trabajo = aula.abrir(libre, datosPartida.grupo);
             });
           }
           break;
@@ -5136,6 +5137,7 @@ export async function abrirPuerto(
     animacion = requestAnimationFrame(frame);
   }
   animacion = requestAnimationFrame(frame);
+  if (datosPartida?.grupo !== undefined) menu.querySelector<HTMLButtonElement>('[data-accion="aula"]')?.click();
   return {
     estreno() {
       if (!datosPartida) return;

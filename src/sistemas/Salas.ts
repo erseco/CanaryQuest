@@ -1,7 +1,7 @@
-import type { Pueblo } from '../src/data/pueblos';
-import { CODIGO, esPueblo, leerPaso, MINUTOS, PLAZAS, type Compa } from '../src/sistemas/Aula';
+import type { Pueblo } from '../data/pueblos';
+import { CODIGO, esPueblo, leerPaso, MINUTOS, PLAZAS, type Compa } from './Aula';
 
-interface Canal {
+export interface Canal {
   send(texto: string): void;
   close(): void;
 }
@@ -19,8 +19,12 @@ interface Sala {
   cambio: boolean;
 }
 
+export function codigoSala() {
+  return crypto.randomUUID().slice(0, 8).toUpperCase();
+}
+
 /** Una sala vive en memoria. Solo se comparte la lista pública de figuras. */
-export function crearSalas() {
+export function crearSalas(local?: { anfitrion: Canal; codigo: string }) {
   const salas = new Map<string, Sala>();
   const activos = new Map<Canal, { sala: Sala; yo: Miembro }>();
   const pendientes = new Map<Canal, number>();
@@ -63,10 +67,10 @@ export function crearSalas() {
     const { pueblo, codigo, billete, tipo } = dato ?? {};
     if (!esPueblo(pueblo)) return terminar(canal, 'invalida');
     let sala: Sala | undefined;
-    if (tipo === 'crear') {
+    if (tipo === 'crear' && (!local || local.anfitrion === canal)) {
       if (salas.size >= 32) return terminar(canal, 'ocupado');
-      let id: string;
-      do { id = crypto.randomUUID().slice(0, 8).toUpperCase(); } while (salas.has(id));
+      let id = local?.codigo ?? codigoSala();
+      while (salas.has(id)) id = codigoSala();
       sala = { codigo: id, grupo: [], pueblo, fin: ahora + MINUTOS * 60000, cambio: true };
       salas.set(id, sala);
     } else if (tipo === 'entrar' && typeof codigo === 'string' && CODIGO.test(codigo)) {

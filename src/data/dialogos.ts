@@ -217,6 +217,11 @@ export const POSTALES = {
 };
 
 export const AULA = {
+  invitacion: (lugar: string) => `Unirse en ${lugar}`,
+  p2p: 'La conexión directa usa servicios públicos para encontrar al grupo. Los participantes pueden ver tu dirección IP. Comparte la invitación solo con personas de confianza.',
+  copiar: 'Copiar enlace', copiado: 'Enlace copiado', qr: 'Mostrar QR', ocultar: 'Ocultar QR',
+  enlace: 'Enlace de invitación', imagen: 'Código QR de la invitación',
+  sinQR: 'No se pudo mostrar el QR. Comparte el código o el enlace.',
   titulo: 'Jugar en grupo', volver: 'Volver al paseo', crear: 'Crear sala privada',
   entrar: 'Entrar', codigo: 'Código de sala', ejemplo: '8 letras y cifras', conectar: 'Conectando…',
   privacidad: 'Elijan el mismo lugar. El grupo verá el aspecto y los movimientos de tu personaje y las señales que envíes.',

@@ -150,15 +150,18 @@ no** o ya lo rescataste en otra versión, vuelve a hablar con doña Ana
 o visita su cesta. En **Mi viajero** puedes elegir si te acompaña Bizcocho,
 Chispa o los dos.
 
-## Paseos en grupo para el aula
+## Paseos en grupo
 
-En una [instalación de aula](docs/aula.md), hasta cuatro personas pueden
-conocerse por sus avatares, caminar por el mismo lugar y ganar un sello en
-su postal. Entra en **Menú → Jugar en grupo** y crea una sala o utiliza el
-código del grupo. En Mogán el reto es reunirse en el faro del espigón.
+En la portada elige **Jugar en grupo** o abre **Menú → Jugar en grupo** durante
+un paseo. Crea una sala y comparte el código de ocho caracteres, el enlace
+o el QR. El enlace y el QR llevan al lugar del grupo. Con el código, elijan
+el mismo lugar. Hasta cuatro personas pueden caminar juntas y ganar un sello
+en su postal. En Mogán el reto es reunirse en el faro del espigón.
 
-La edición pública de GitHub Pages es individual. El centro puede ofrecer
-las salas en su propio servidor con `npm run aula` y Bun.
+En GitHub Pages el navegador de quien crea la sala coordina el paseo por
+WebRTC. La conexión usa servicios externos de señalización. Para trabajar
+en un centro con su propio servidor y sin esos servicios se puede usar
+`npm run aula` con Bun. Consulta [cómo jugar y qué datos se comparten](docs/aula.md).
 
 ## Desarrollo
 

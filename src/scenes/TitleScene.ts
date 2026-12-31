@@ -3,7 +3,8 @@ import { SaveManager, type Partida } from '../sistemas/SaveManager';
 import { nombrePaso } from '../sistemas/PasoLitoral';
 import { PUEBLOS } from '../data/pueblos';
 import { ISLAS } from '../data/islas';
-import { GUARDADO, LUGARES, PORTADA as t } from '../data/dialogos';
+import { leerInvitacion } from '../sistemas/Invitacion';
+import { AULA, GUARDADO, LUGARES, PORTADA as t } from '../data/dialogos';
 import { Musica } from '../sistemas/Musica';
 import { iniciarOrquestador } from '../sistemas/Orquestador';
 import { abrirLugares } from '../lugares';
@@ -75,6 +76,18 @@ export class TitleScene extends Phaser.Scene {
       b.addEventListener('focus', () => this.seleccionar(i));
       b.addEventListener('click', () => this.elegir(i));
     });
+    const invitacion = leerInvitacion(location.hash);
+    if (invitacion) history.replaceState(history.state, '', location.pathname + location.search);
+    const grupo = document.createElement('button');
+    grupo.className = 'portada-lugares';
+    grupo.textContent = invitacion ? AULA.invitacion(PUEBLOS[invitacion.pueblo].nombre) : AULA.titulo;
+    grupo.onclick = () => {
+      if (this.eligiendo) return;
+      this.eligiendo = true;
+      irA('Puerto', { pueblo: invitacion?.pueblo ?? guardada?.pueblo ?? 'mogan', grupo: invitacion?.codigo ?? '' });
+    };
+    portada.querySelector('nav')!.after(grupo);
+    if (invitacion) grupo.focus();
     this.seleccionar(0);
     let carta: HTMLDialogElement | undefined;
     portada.querySelector('.portada-lugares')!.addEventListener('click', () => { carta = abrirLugares(); });
