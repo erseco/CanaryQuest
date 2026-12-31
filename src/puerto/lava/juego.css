@@ -1,0 +1,147 @@
+dialog.diorama.lava {
+  --oro: #ffcd7d;
+  --bronce: #bb895b;
+  --noche: #1c1323;
+  --borde: max(18px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --pie: max(36px, env(safe-area-inset-bottom));
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  touch-action: none;
+  background: linear-gradient(#0d0614cb, transparent 22%, transparent 76%, #0d0614dc),
+    radial-gradient(ellipse at center, transparent 47%, #10091694 92%, #100916e0);
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  color: #fff3db;
+}
+dialog.lava [hidden], dialog.lava:not([open]) { display: none; }
+.lava > * { position: absolute; }
+.lava .campo { inset: 0; cursor: crosshair; touch-action: none; }
+.lava .vida, .lava .opciones { top: max(20px, env(safe-area-inset-top)); display: flex; align-items: center; gap: .45rem; }
+.lava .vida { left: var(--borde); font: bold 16px Georgia, serif; text-align: left; pointer-events: none; }
+.lava .vida i {
+  height: 45px;
+  width: 45px;
+  background: radial-gradient(circle at 33% 24%, #fff8cc, #ff544b 14%, #ba1b38 48%, #5d1138 74%, #ff9949);
+  border-radius: 50%;
+  border: 2px solid #efb766;
+  box-shadow: inset 0 0 6px #330617, 0 0 0 4px #312332, 0 0 0 5px var(--bronce), 0 0 24px #fa441155;
+  margin: 4px;
+}
+.lava progress { display: block; height: 11px; width: clamp(92px, 13vw, 190px); margin-top: 5px; background: #2a1322; border: 1px solid var(--bronce); accent-color: #fa5143; border-radius: 4px; overflow: hidden; }
+.lava progress::-webkit-progress-bar { background: #2a1322; }
+.lava progress::-webkit-progress-value { background: linear-gradient(#ff9968, #e33339 50%, #962236); }
+.lava progress::-moz-progress-bar { background: linear-gradient(#ff9968, #e33339 50%, #962236); }
+.lava header, .lava section, .lava .arsenal, .lava .mensaje, .lava .cruzar { left: 50%; transform: translateX(-50%); }
+.lava header {
+  top: max(15px, env(safe-area-inset-top));
+  display: block;
+  pointer-events: none;
+  width: max-content;
+  text-shadow: 0 1px 5px #0e0613;
+  background: radial-gradient(ellipse closest-side, #120e1cd9, transparent);
+}
+.lava header small, .lava .mensaje, .lava .teclas { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.lava header small { color: var(--oro); }
+.lava header small::before, .lava header small::after { content: ' ◆ '; margin-inline: .5em; }
+.lava h2 { font: bold clamp(22px, 2.45vw, 32px)/1.08 Georgia, serif; text-shadow: 0 2px 6px #0e0716; }
+.lava header strong { font-size: 13px; font-weight: 600; color: #ffcc9a; }
+.lava header progress { width: 100%; }
+.lava .opciones { right: var(--borde); }
+.lava button {
+  min-height: 44px;
+  min-width: 44px;
+  background: linear-gradient(#362637, var(--noche));
+  color: #ffdfad;
+  border: 1px solid var(--bronce);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 3px #1c1323, 0 3px 8px #0e0613ab;
+  font-size: 14px;
+}
+.lava button:hover:not(:disabled) { background: #53344b; }
+.lava .salir { font: 28px Georgia, serif; padding: 0; }
+.lava section {
+  bottom: calc(var(--pie) + 99px);
+  width: min(91%, 440px);
+  padding: 20px 20px 17px;
+  background: linear-gradient(114deg, #26172af7, #15101efc 58%, #2f1e2bf7);
+  border: 1px solid var(--bronce);
+  box-shadow: inset 0 0 0 4px #17101e, inset 0 0 0 5px #9f704759, 0 15px 44px #100719aa;
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+.lava section::before { content: ''; position: absolute; width: 13px; height: 13px; background: #ef9644; border: 3px double #532533; top: -10px; left: calc(50% - 9px); transform: rotate(45deg); }
+.lava section p { font: 500 14px/1.45 system-ui, sans-serif; background: none; padding: 0; margin: 8px auto 13px; text-wrap: balance; }
+.lava section h2 { color: #ffda92; }
+.lava section button, .lava .cruzar button {
+  color: #321622;
+  border-color: #ffdda0;
+  background: linear-gradient(#ffda85, #ee9947);
+  box-shadow: inset 0 0 0 2px #c78446, 0 3px 0 #794034;
+  padding-inline: 28px;
+  font: bold 17px Georgia, serif;
+}
+.lava section button:hover:not(:disabled), .lava .cruzar button:hover:not(:disabled) { background: #ffdb9c; }
+.lava .arsenal { bottom: var(--pie); display: flex; gap: 7px; }
+.lava .arsenal button { width: 82px; height: 76px; padding: 4px 0; position: relative; font-size: 13px; }
+.lava .arsenal button[aria-pressed=true] { border-color: #ffdd89; color: #ffe4a8; background: linear-gradient(#915127,#4d2426); box-shadow: inset 0 0 0 3px #351821, 0 0 13px #fc933647; }
+.lava button svg { display: block; height: 36px; margin: 0 auto 3px; }
+.lava .arsenal kbd { position: absolute; left: 6px; top: 4px; font: bold 11px Georgia, serif; opacity: .8; }
+.lava .acciones { bottom: var(--pie); right: var(--borde); display: flex; gap: 10px; align-items: center; }
+.lava .acciones button { border-radius: 50%; font-size: 12px; width: 78px; height: 78px; padding: 0; touch-action: none; }
+.lava .acciones .atacar { background: radial-gradient(#aa3827, #6e2030 68%); color: #ffe5b6; width: 90px; height: 90px; }
+.lava .acciones button:active { background: #90402d; border-color: #ffeda9; }
+.lava .acciones button:disabled { filter: grayscale(1); opacity: .62; }
+.lava .mensaje, .lava .cruzar { bottom: calc(var(--pie) + 91px); }
+.lava .mensaje { pointer-events: none; font-size: 13px; letter-spacing: .025em; color: #ffe9c4; width: max-content; max-width: 88%; background: #371322ed; border: 1px solid #e18b59; padding: 6px 12px; border-radius: 6px; }
+.lava .mensaje:empty, .lava:not([data-estado=juego]) .mensaje { display: none; }
+.lava .cruzar:not([hidden]) ~ .mensaje { bottom: calc(var(--pie) + 145px); }
+.lava .teclas { bottom: 10px; width: 100%; font-size: 11px; pointer-events: none; text-transform: none; letter-spacing: .012em; color: #e7c7b2; }
+.lava .palanca { pointer-events: none; transform: translate(-50%, -50%); width: 84px; height: 84px; border: 2px solid #ffdc988c; border-radius: 50%; background: #27162670; display: grid; place-items: center; }
+.lava .palanca i { display: block; width: 36px; height: 36px; background: #fff1bbab; border-radius: 50%; }
+@media (max-width: 780px), (max-height: 530px), (pointer: coarse) {
+  dialog.lava { --borde: max(9px, env(safe-area-inset-left), env(safe-area-inset-right)); --pie: max(10px, env(safe-area-inset-bottom)); }
+  .lava .teclas, .lava .arsenal kbd { display: none; }
+  .lava .vida, .lava .opciones { top: max(9px, env(safe-area-inset-top)); }
+  .lava .vida i { width: 30px; height: 30px; }
+  .lava .vida { font-size: 13px; gap: 4px; }
+  .lava .vida progress { width: 74px; }
+  .lava header h2 { font-size: 19px; }
+  .lava .arsenal button { width: 61px; height: 60px; font-size: 11px; }
+  .lava button svg { height: 28px; }
+  .lava .acciones button { width: 63px; height: 63px; font-size: 11px; }
+  .lava .acciones .atacar { width: 73px; height: 73px; }
+  .lava .arsenal { gap: 4px; }
+  .lava[data-estado=juego] .arsenal { left: var(--borde); transform: none; }
+  .lava section { bottom: calc(var(--pie) + 76px); }
+}
+@media (max-width: 520px) {
+  .lava header { top: calc(max(9px, env(safe-area-inset-top)) + 46px); }
+  .lava section { padding: 13px 10px; }
+  .lava section p { font-size: 13px; }
+  .lava section h2 { font-size: 21px; }
+  .lava .mensaje { font-size: 11px; }
+}
+@media (max-width: 365px) {
+  .lava .arsenal button { width: 48px; }
+  .lava .acciones { gap: 3px; }
+  .lava .acciones .atacar { width: 62px; height: 62px; }
+}
+@media (max-height: 530px) and (min-width: 521px) {
+  .lava header { top: 5px; }
+  .lava section:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 11px 16px;
+    bottom: calc(var(--pie) + 68px);
+    width: min(94%, 610px);
+  }
+  .lava section button { grid-area: 1 / 2 / 3; padding-inline: 14px; font-size: 15px; }
+  .lava section h2 { font-size: 19px; }
+  .lava section p { font-size: 12px; line-height: 1.25; margin: 4px auto 0; }
+  .lava .arsenal button { width: 54px; }
+  .lava .mensaje, .lava .cruzar:not([hidden]) ~ .mensaje { bottom: 61px; font-size: 11px; }
+  .lava .cruzar { bottom: 10px; }
+}

@@ -5318,3 +5318,21 @@ export const SALINAS = {
   atras: 'La biela de madera convierte el giro en un vaivén. Mira la varilla que entra y sale del cilindro verde.',
   girar: 'Arrastra o usa ← → para girar el molino. Con E sopla el viento. Con H mira por detrás.',
 };
+
+export const LAVA = {
+  nombre: 'Galerías de lava', menu: 'Galerías de lava · 1 jugador',
+  salas: ['La boca del volcán', 'La bóveda de cristal', 'La caldera'],
+  camara: (n: number) => `Cámara ${n} de 3`,
+  restantes: (n: number) => n === 1 ? 'Queda 1 criatura' : `Quedan ${n} criaturas`,
+  armas: { hoja: 'Espada', pica: 'Pica', honda: 'Honda' },
+  detalle: { hoja: 'Espada de obsidiana · Barrido cercano', pica: 'Pica de basalto · Atraviesa en línea', honda: 'Honda de cristal · Ataque a distancia' },
+  vida: 'Vida', equipo: 'Elegir arma', atacar: 'Atacar', rodar: 'Esquivar',
+  ayuda: 'Toca el suelo para moverte. Elige una criatura o mantén pulsado Atacar. Esquiva las marcas rojas.',
+  teclas: 'WASD o flechas para moverte · Espacio para atacar · Mayús para esquivar · 1–3 para cambiar de arma',
+  jugar: 'Entrar en combate', seguir: 'Continuar', pausa: 'Pausa', salir: 'Volver al paseo', repetir: 'Jugar de nuevo',
+  derrota: 'Has caído', victoria: 'El volcán descansa', perder: 'Cambia de arma y esquiva cuando el suelo se ilumine.',
+  ganar: 'Has vencido al Guardián de la Caldera y liberado las tres cámaras.',
+  pasar: 'Cruzar el portal', puerta: 'El portal está abierto. Al cruzarlo recuperas 30 de vida.',
+  jefe: 'Guardián de la Caldera', furia: 'Guardián en furia', carga: '¡Apártate de la embestida!',
+  golpe: '¡Sal del círculo!', estallido: '¡Esquiva la lluvia de fuego!',
+};

@@ -3700,6 +3700,8 @@ export async function abrirPuerto(
     gestos.cancelar();
     dedoVuelo = undefined;
     if (anteElMolino()) callar?.();
+    const lava = menu.querySelector<HTMLButtonElement>('[data-accion="lava"]');
+    if (lava) lava.hidden = !!aula?.plaza;
     menu.showModal();
   }
   root.addEventListener(
@@ -3710,6 +3712,13 @@ export async function abrirPuerto(
       switch (boton) {
         case 'menu':
           abrirMenu();
+          break;
+        case 'lava':
+          if (datosPartida && !aula?.plaza) {
+            const { partida, sonido, salidaSilbo } = datosPartida;
+            iniciar(() => import('./lava/juego'), ({ abrirGalerias }) =>
+              abrirGalerias(root, paraPasear(partida), sonido, salidaSilbo));
+          }
           break;
         case 'aula':
           if (datosPartida) {
