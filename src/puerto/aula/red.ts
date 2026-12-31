@@ -2,7 +2,7 @@ import { conectarCentro, type Conexion } from './canal';
 import { AULA as t } from '../../data/dialogos';
 import type { Pueblo } from '../../data/pueblos';
 import { esPersonaje, type Personaje } from '../../sistemas/Viajero';
-import { CODIGO, esPueblo, leerPaso, PLAZAS, type Compa, type Paso } from '../../sistemas/Aula';
+import { CODIGO, esPueblo, leerPaso, moverPaso, posicion, PLAZAS, type Compa, type Paso } from '../../sistemas/Aula';
 
 const INTENTOS = 3;
 const numeroValido = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= PLAZAS;
@@ -12,7 +12,7 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
   let canal: Conexion | undefined;
   let intento = 0;
   let billete: string | undefined, reserva = 0, reintento = 0, espera = 0;
-  let anterior = '';
+  let anterior = '', ropa = '', compacto = false;
   let preferido: Personaje | undefined;
   const sala = { personaje: undefined as Personaje | undefined, numero: 0, codigo: '', grupo: [] as Compa[], conectando: false };
 
@@ -44,7 +44,7 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
     sala.conectando = true;
     if (turno === 1) cambiar(billete ? t.volverRed : t.conectar);
     const actual = ++intento;
-    const entrada = JSON.stringify({ tipo: codigo ? 'entrar' : 'crear', pueblo, codigo, billete, peticion, personaje: preferido });
+    const entrada = JSON.stringify({ tipo: codigo ? 'entrar' : 'crear', pueblo, codigo, billete, peticion, compacto: true, personaje: preferido });
     const error = (texto: string) => { if (actual === intento) dejar(texto); };
     const plazo = billete ? Math.min(7500, reserva - Date.now()) : centro ? 5500 : 15000;
     espera = window.setTimeout(perdida, plazo);
@@ -66,7 +66,8 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
           sala.conectando = false;
           billete = dato.billete;
           reserva = 0;
-          anterior = '';
+          anterior = ropa = '';
+          compacto = dato.compacto === true;
           const aviso = preferido && preferido !== personaje ? t.asignado(t.jugadores[personaje]) : '';
           cambiar(vuelta ? t.recuperada : aviso);
           break;
@@ -85,6 +86,19 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
           const yo = grupo.find(c => c.numero === sala.numero);
           if (!yo) return dejar(t.sinRed);
           sala.personaje = yo.personaje;
+          sala.grupo = grupo;
+          cambiar();
+          break;
+        }
+        case 'pasos': {
+          const pos = dato.pos;
+          if (!compacto || !sala.grupo.length || !Array.isArray(pos) || pos.length !== sala.grupo.length) return dejar(t.sinRed);
+          const grupo: Compa[] = [];
+          for (const [i, m] of sala.grupo.entries()) {
+            const paso = moverPaso(pos[i], m.paso, pueblo);
+            if (!paso && (m.paso || pos[i] !== null)) return dejar(t.sinRed);
+            grupo.push({ ...m, paso });
+          }
           sala.grupo = grupo;
           cambiar();
           break;
@@ -138,8 +152,11 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
     if (!sala.numero || sala.conectando || !canal || canal.saturado()) return;
     const texto = JSON.stringify({ tipo: 'paso', paso });
     if (texto === anterior) return;
+    const aspecto = paso ? JSON.stringify(paso.ropa) : '';
+    const pos = compacto && paso && aspecto === ropa ? posicion(paso, pueblo) : null;
     anterior = texto;
-    canal.send(texto);
+    ropa = aspecto;
+    canal.send(pos ? JSON.stringify({ tipo: 'mover', pos }) : texto);
   }
   function elegir(personaje: Personaje) {
     if (canal && !sala.conectando) canal.send(JSON.stringify({ tipo: 'elegir', personaje }));

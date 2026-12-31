@@ -171,3 +171,27 @@ it('reserva el personaje en interiores y cortes de red y lo libera al salir o ca
   salas.actualizar(20070);
   expect(conectar(peticion, 20071).entrada.personaje).toBe('nauzet');
 });
+
+it('negocia posiciones compactas sin perder el atuendo ni mezclar plazas al reconectar', () => {
+  const { guia, salas, entrada, conectar } = aula();
+  const nuevo = conectar({ ...entrada, compacto: true });
+  const mover = { tipo: 'mover', pos: [Math.round(paso.x * 1000), Math.round(paso.z * 1000), 1200] };
+  nuevo.enviar({ tipo: 'paso', paso });
+  nuevo.enviar(mover);
+  salas.actualizar(100);
+  expect(nuevo.ultimo().tipo).toBe('grupo');
+  nuevo.enviar(mover);
+  salas.actualizar(200);
+  expect(nuevo.ultimo()).toEqual({ tipo: 'pasos', pos: [null, mover.pos] });
+  expect(guia.ultimo().grupo[1].paso).toMatchObject({ giro: 1.2, ropa: { personaje: 'yaiza', gafas: true } });
+  nuevo.enviar({ tipo: 'mover', pos: [0, 0, 9999] });
+  nuevo.enviar({ tipo: 'mover', pos: [...mover.pos, 'texto'] });
+  nuevo.enviar({ tipo: 'elegir', personaje: 'nauzet' });
+  salas.actualizar(300);
+  expect(nuevo.ultimo().grupo[1].paso).toMatchObject({ giro: 1.2, ropa: { personaje: 'nauzet' } });
+  salas.desconectar(nuevo.canal, 400);
+  const vuelta = conectar({ ...entrada, compacto: true, billete: nuevo.entrada.billete }, 500);
+  vuelta.enviar(mover);
+  salas.actualizar(600);
+  expect(vuelta.ultimo().grupo[1]).toEqual({ numero: 2, personaje: 'nauzet', paso: null });
+});

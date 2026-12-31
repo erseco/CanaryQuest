@@ -49,6 +49,17 @@ export function leerPaso(p: unknown, pueblo: Pueblo): Paso | null {
   } };
 }
 
+/** Coordenadas absolutas en milésimas. En los bordes se conserva el paso exacto. */
+export function posicion(paso: Paso, pueblo: Pueblo) {
+  const x = Math.round(paso.x * 1000), z = Math.round(paso.z * 1000);
+  return transitable(x / 1000, z / 1000, pueblo) ? [x, z, Math.round(paso.giro * 1000)] : null;
+}
+
+export function moverPaso(p: unknown, anterior: Paso | null, pueblo: Pueblo) {
+  if (!anterior || !Array.isArray(p) || p.length !== 3 || !p.every(Number.isSafeInteger)) return null;
+  return leerPaso({ x: p[0] / 1000, z: p[1] / 1000, giro: p[2] / 1000, ropa: anterior.ropa }, pueblo);
+}
+
 export function reunidos(pueblo: Pueblo, grupo: Compa[]) {
   const meta = encuentro(pueblo);
   return !!meta && grupo.length >= 2 && grupo.every(({ paso }) =>
