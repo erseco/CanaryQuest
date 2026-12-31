@@ -21,7 +21,7 @@
       const mover = punto => jugador.position.set(punto.x, 0, punto.z);
       mover(inicio(pueblo));
       const vista = prepararAula(document.body, new Group(), pueblo, jugador, partida,
-        () => document.body.dataset.sello = partida.selladas[0], mover, new AbortController().signal);
+        () => document.body.dataset.sello = partida.selladas[0], mover, new AbortController().signal, () => {}, () => {});
       const camara = new PerspectiveCamera();
       setInterval(() => vista.actualizar(.1, Date.now() / 1000, camara, true, false, 800, 600), 100);
       document.querySelector('button').onclick = () => vista.abrir(true);

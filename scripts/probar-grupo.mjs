@@ -66,23 +66,31 @@ try {
 
   const invitado = await abrir(enlace);
   assert.equal(await invitado.locator('#clave-aula').inputValue(), codigo.replace(' ', ''));
+  assert.equal(await invitado.locator('.unirse-aula button').innerText(), 'Unirme a la partida');
+  assert.equal(await invitado.getByText('Crear sala privada').isVisible(), false);
   await invitado.locator('.unirse-aula button').click();
   const equipo = guia.locator('.equipo-aula');
-  await equipo.filter({ hasText: 'Luna' }).waitFor();
-  await invitado.locator('.equipo-aula').filter({ hasText: 'Luna' }).waitFor();
+  await equipo.filter({ hasText: 'Dácil' }).waitFor();
+  await invitado.locator('.equipo-aula').filter({ hasText: 'Dácil' }).waitFor();
+  const elegir = nombre => invitado.locator('.personajes').getByText(nombre).click();
+  await elegir('Airam');
+  await equipo.filter({ hasText: 'Airam 1 · Airam 2' }).waitFor();
+  await guia.locator('.compa-aula').filter({ hasText: 'Airam 2' }).waitFor({ state: 'attached' });
+  await elegir('Dácil');
+  await equipo.filter({ hasText: 'Airam · Dácil' }).waitFor();
   await invitado.getByText('Señalar el lugar').click();
-  await guia.locator('.sala-aula [role=status]').filter({ hasText: 'Luna señala' }).waitFor();
+  await guia.locator('.sala-aula [role=status]').filter({ hasText: 'Dácil señala' }).waitFor();
   await invitado.getByText('Salir de la sala').click();
-  await equipo.filter({ hasText: /^Sol$/ }).waitFor();
+  await equipo.filter({ hasText: /^Airam$/ }).waitFor();
   console.log('Entrada por enlace, señal y salida verificadas');
 
   await invitado.locator('[data-accion="aula"]').click();
   await invitado.locator('#clave-aula').fill(codigo.toLowerCase());
   await invitado.locator('.unirse-aula button').click();
-  await equipo.filter({ hasText: 'Luna' }).waitFor();
-  await invitado.locator('.equipo-aula').filter({ hasText: 'Luna' }).waitFor();
+  await equipo.filter({ hasText: 'Dácil' }).waitFor();
+  await invitado.locator('.equipo-aula').filter({ hasText: 'Dácil' }).waitFor();
   const grupo = [guia, invitado];
-  for (const nombre of ['Pino', 'Mar']) {
+  for (const nombre of ['Yeray', 'Nayra']) {
     const pagina = await abrir(enlace);
     await pagina.locator('.unirse-aula button').click();
     await pagina.locator('.equipo-aula').filter({ hasText: nombre }).waitFor();

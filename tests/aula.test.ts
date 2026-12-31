@@ -131,3 +131,15 @@ it('reserva la creación de la sala P2P al canal local del anfitrión', () => {
   expect(JSON.parse(remoto.send.mock.calls[0][0])).toEqual({ tipo: 'invalida' });
   expect(remoto.close).toHaveBeenCalledOnce();
 });
+
+it('limita el personaje al catálogo y conserva su nombre cuando entra en un interior', () => {
+  const { guia, salas } = aula();
+  const enviar = (personaje: string) => guia.enviar({ tipo: 'paso', paso: { ...paso, ropa: { ...paso.ropa, personaje } } });
+  enviar('nombre libre');
+  salas.actualizar(10);
+  expect(JSON.stringify(guia.ultimo())).not.toContain('nombre libre');
+  enviar('nayra');
+  guia.enviar({ tipo: 'paso', paso: null });
+  salas.actualizar(20);
+  expect(guia.ultimo().grupo[0]).toEqual({ numero: 1, paso: null, personaje: 'nayra' });
+});

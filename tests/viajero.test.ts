@@ -63,3 +63,17 @@ it('el mapa del teleférico exige acertar ambos retos en orden y respeta el atue
   p.pueblo = 'mogan';
   expect(paraPasear(p)).toEqual({ camisa: 'pino', sombrero: true, gafas: true });
 });
+
+it('asigna personajes por plaza sin modificar la partida y conserva las elecciones válidas', () => {
+  const p = SaveManager.nueva();
+  const estilos = [1, 2, 3, 4].map(n => atuendo(p, n));
+  expect(estilos.map(a => a.personaje)).toEqual(['airam', 'dacil', 'yeray', 'nayra']);
+  expect(new Set(estilos.map(a => a.camisa)).size).toBe(4);
+  expect(p.atuendo).toBeUndefined();
+  p.atuendo = estilos[3];
+  recuperarViajero(p);
+  expect(atuendo(p, 1)).toEqual(estilos[3]);
+  Object.assign(p.atuendo, { personaje: 'constructor' });
+  recuperarViajero(p);
+  expect(p.atuendo.personaje).toBeUndefined();
+});

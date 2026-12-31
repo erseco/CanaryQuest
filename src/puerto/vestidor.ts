@@ -1,7 +1,7 @@
 import * as T from 'three';
-import { VIAJERO as t } from '../data/dialogos';
+import { AULA, VIAJERO as t } from '../data/dialogos';
 import { PUEBLOS } from '../data/pueblos';
-import { atuendo, CAMISAS, paraPasear, PREMIOS, type Camisa } from '../sistemas/Viajero';
+import { atuendo, CAMISAS, PERSONAJES, paraPasear, PREMIOS, type Camisa } from '../sistemas/Viajero';
 import type { Partida } from '../sistemas/SaveManager';
 import type { Diorama } from './cargarJuego';
 import { mostrarDiorama, ventanaDiorama } from './diorama';
@@ -13,6 +13,7 @@ import { probarChapa } from './chispa';
 import { crearGatito } from './sitios/gatito';
 import { prepararRopa } from './ropa';
 import './diorama.css';
+import { selectorPersonaje } from './personajes';
 import './vestidor.css';
 
 /** En el mapa no está cargada la maqueta del paseo. El lienzo solo vive mientras te pruebas la ropa. */
@@ -41,8 +42,8 @@ export function vestidorMapa(root: HTMLElement, partida: Partida, guardar: () =>
   }, { once: true });
 }
 
-export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () => void): Diorama {
-  const estilo = atuendo(partida);
+export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () => void, plaza = 0): Diorama {
+  const estilo = atuendo(partida, plaza);
   const n = partida.visitas?.length ?? 0;
   const cumbre = partida.pueblo === 'teide';
   const panel = document.createElement('dialog');
@@ -55,6 +56,7 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
     <div class="probador"><div></div><button class="giro">↻ ${t.girar}</button></div>
     <section>
       <div class="ajustes">
+      <div class="eleccion-viajero"><strong>${AULA.personaje}</strong></div>
       <strong>${t.camisa} · <span aria-live="polite"></span></strong>
       <div class="camisas"></div>
       <strong>${t.complementos}</strong>
@@ -109,7 +111,13 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
 
   const camisas = panel.querySelector('.camisas')!;
   const prendas = panel.querySelector('.prendas')!;
+  const marcar = selectorPersonaje(panel.querySelector('.eleccion-viajero')!, id => {
+    estilo.personaje = id;
+    estilo.camisa = PERSONAJES[id].camisa;
+    actualizar();
+  });
   function actualizar() {
+    marcar(estilo.personaje ?? 'airam');
     const puesto = paraPasear(partida, estilo);
     vestir(puesto);
     panel.querySelector('strong span')!.textContent = t.colores[estilo.camisa];
