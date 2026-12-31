@@ -7,6 +7,7 @@ export interface Canal {
 }
 interface Miembro extends Compa {
   billete: string;
+  peticion?: string;
   canal?: Canal;
   reserva: number;
   aviso: number;
@@ -55,6 +56,7 @@ export function crearSalas(local?: { anfitrion: Canal; codigo: string }) {
       if (dato?.tipo === 'salir') return salir(sala, yo);
       if (dato?.tipo === 'paso') {
         yo.paso = leerPaso(dato.paso, sala.pueblo);
+        if (yo.paso) yo.personaje = yo.paso.ropa.personaje;
         sala.cambio = true;
       }
       if (dato?.tipo === 'mira' && ahora >= yo.aviso) {
@@ -79,8 +81,12 @@ export function crearSalas(local?: { anfitrion: Canal; codigo: string }) {
     if (!sala || ahora >= sala.fin) return terminar(canal, 'invalida');
     if (sala.pueblo !== pueblo) return terminar(canal, 'otro', sala.pueblo);
     let yo: Miembro;
-    if (billete !== undefined && tipo === 'entrar') {
-      const anterior = sala.grupo.find(m => m.billete === billete);
+    // Solo se deduplican las entradas P2P, nunca la creación ni los billetes del aula.
+    const peticion = local && tipo === 'entrar' && typeof dato.peticion === 'string'
+      && /^[a-f0-9-]{36}$/.test(dato.peticion) ? dato.peticion : undefined;
+    const repetida = peticion && sala.grupo.find(m => m.peticion === peticion);
+    if ((billete !== undefined && tipo === 'entrar') || repetida) {
+      const anterior = billete !== undefined ? sala.grupo.find(m => m.billete === billete) : repetida;
       if (!anterior || ahora >= anterior.reserva) return terminar(canal, 'invalida');
       if (anterior.canal) terminar(anterior.canal, 'salir');
       yo = anterior;
@@ -88,7 +94,7 @@ export function crearSalas(local?: { anfitrion: Canal; codigo: string }) {
       if (sala.grupo.length >= PLAZAS) return terminar(canal, 'llena');
       let numero = 1;
       while (sala.grupo.some(m => m.numero === numero)) numero++;
-      yo = { numero, paso: null, billete: crypto.randomUUID(), reserva: Infinity, aviso: 0 };
+      yo = { numero, paso: null, peticion, billete: crypto.randomUUID(), reserva: Infinity, aviso: 0 };
       sala.grupo.push(yo);
     }
     pendientes.delete(canal);
@@ -120,7 +126,7 @@ export function crearSalas(local?: { anfitrion: Canal; codigo: string }) {
       }
       if (!sala.cambio) continue;
       sala.cambio = false;
-      const grupo = sala.grupo.map(({ numero, paso }) => ({ numero, paso }));
+      const grupo = sala.grupo.map(({ numero, paso, personaje }) => ({ numero, paso, personaje }));
       const estado = JSON.stringify({ tipo: 'grupo', grupo });
       for (const m of sala.grupo) m.canal?.send(estado);
     }

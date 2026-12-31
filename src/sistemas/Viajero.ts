@@ -8,7 +8,20 @@ export const CAMISAS = {
   mar: '#168897', coral: '#de4b43', pino: '#378754', retama: '#ecaa25', violeta: '#8855ba',
 };
 export type Camisa = keyof typeof CAMISAS;
+export const PERSONAJES = {
+  airam: { piel: '#e6a370', pelo: '#4a2d23', camisa: 'mar' },
+  dacil: { piel: '#945134', pelo: '#271c26', camisa: 'coral' },
+  yeray: { piel: '#b9744d', pelo: '#251923', camisa: 'retama' },
+  nayra: { piel: '#ffcb9c', pelo: '#9d4324', camisa: 'violeta' },
+} as const;
+export type Personaje = keyof typeof PERSONAJES;
+export const VIAJEROS = Object.keys(PERSONAJES) as Personaje[];
+export function esPersonaje(id: unknown): id is Personaje {
+  return typeof id === 'string' && Object.hasOwn(PERSONAJES, id);
+}
+
 export interface Atuendo {
+  personaje?: Personaje;
   camisa: Camisa;
   gafas: boolean;
   sombrero: boolean;
@@ -18,12 +31,14 @@ export interface Atuendo {
 
 export const PREMIOS = { gafas: 2, sombrero: 3 };
 
-export function atuendo(p: Partida): Atuendo {
+export function atuendo(p: Partida, plaza = 0): Atuendo {
   const n = p.visitas?.length ?? 0;
   const a = p.atuendo;
+  const personaje = esPersonaje(a?.personaje) ? a.personaje : VIAJEROS[plaza - 1];
   const gorro = p.mapaTeide === 2 && a?.gorro === true;
   return {
-    camisa: typeof a?.camisa === 'string' && Object.hasOwn(CAMISAS, a.camisa) ? a.camisa : 'mar',
+    ...(personaje && { personaje }),
+    camisa: typeof a?.camisa === 'string' && Object.hasOwn(CAMISAS, a.camisa) ? a.camisa : personaje ? PERSONAJES[personaje].camisa : 'mar',
     gafas: n >= PREMIOS.gafas && a?.gafas === true,
     sombrero: !gorro && n >= PREMIOS.sombrero && a?.sombrero === true,
     ...(p.mapaTeide && a?.abrigo === true && { abrigo: true }),

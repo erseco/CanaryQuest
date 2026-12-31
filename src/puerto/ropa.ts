@@ -1,21 +1,31 @@
 import * as T from 'three';
-import { CAMISAS, type Atuendo } from '../sistemas/Viajero';
+import { CAMISAS, PERSONAJES, type Atuendo } from '../sistemas/Viajero';
 import type { persona } from './persona';
 import { tallerDePiezas } from './piezas';
 
 /** La camisa y las mangas comparten malla con las manos y la mochila. */
 export function prepararRopa(modelo: ReturnType<typeof persona>) {
   const tela = new T.Color(CAMISAS.mar);
-  const r = Math.fround(tela.r), g = Math.fround(tela.g), b = Math.fround(tela.b);
-  const mangas: { colores: T.BufferAttribute; indices: number[] }[] = [];
+  // Identificar los vértices una sola vez, antes de cambiar los colores del modelo.
+  const paleta = {
+    camisa: [CAMISAS.mar], piel: [PERSONAJES.airam.piel, '#edab74'],
+    pelo: [PERSONAJES.airam.pelo, '#633921', '#673922', '#804023'],
+  };
+  type Zona = keyof typeof paleta;
+  const zonas = (Object.keys(paleta) as Zona[]).map(zona => ({
+    zona, tonos: paleta[zona].map(hex => new T.Color(hex).toArray().map(Math.fround)),
+  }));
+  const partes: { zona: Zona; colores: T.BufferAttribute; indices: number[] }[] = [];
   modelo.traverse(o => {
     if (!(o instanceof T.Mesh)) return;
     const colores = o.geometry.getAttribute('color') as T.BufferAttribute;
-    const indices = [];
-    for (let i = 0; i < colores.count; i++) {
-      if (colores.getX(i) === r && colores.getY(i) === g && colores.getZ(i) === b) indices.push(i);
+    for (const { zona, tonos } of zonas) {
+      const indices = [];
+      for (let i = 0; i < colores.count; i++) {
+        if (tonos.some(([r, g, b]) => colores.getX(i) === r && colores.getY(i) === g && colores.getZ(i) === b)) indices.push(i);
+      }
+      if (indices.length) partes.push({ zona, colores, indices });
     }
-    if (indices.length) mangas.push({ colores, indices });
   });
   const { pieza, reunir, bola } = tallerDePiezas();
   const gafas = new T.Group(), sombrero = new T.Group();
@@ -58,9 +68,29 @@ export function prepararRopa(modelo: ReturnType<typeof persona>) {
   pieza('#ca3843', 0.105, 0.288, 0.342, 0.14, 0.315, 0.067, undefined, -0.057, 0, 0.255);
   pieza(borde, 0.134, 0.184, 0.349, 0.145, 0.035, 0.073, undefined, -0.057, 0, 0.255);
   reunir(abrigo);
+  const coletas = new T.Group(), rizos = new T.Group(), melena = new T.Group();
+  modelo.cabeza.add(coletas, rizos, melena);
+  for (const l of [-1, 1]) {
+    pieza(PERSONAJES.dacil.pelo, l * .306, .054, -.142, .335, .394, .365, bola);
+    pieza('#ffca55', l * .25, .075, -.088, .115, .29, .287, bola);
+  }
+  reunir(coletas);
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5;
+    pieza(PERSONAJES.yeray.pelo, .243 * Math.cos(a), .195, .21 * Math.sin(a), .243, .277, .235, bola);
+  }
+  reunir(rizos);
+  for (const l of [-1, 1]) pieza(PERSONAJES.nayra.pelo, l * .237, -.046, -.052, .225, .641, .401, bola);
+  pieza(PERSONAJES.nayra.pelo, 0, -.078, -.211, .605, .625, .34, bola);
+  reunir(melena);
   return (a: Atuendo) => {
-    const color = tela.set(a.abrigo ? '#2c5077' : CAMISAS[a.camisa]);
-    for (const { colores, indices } of mangas) {
+    const id = a.personaje ?? 'airam';
+    coletas.visible = id === 'dacil';
+    rizos.visible = id === 'yeray';
+    melena.visible = id === 'nayra';
+    const tonos = { ...PERSONAJES[id], camisa: a.abrigo ? '#2c5077' : CAMISAS[a.camisa] };
+    for (const { zona, colores, indices } of partes) {
+      const color = tela.set(tonos[zona]);
       for (const i of indices) colores.setXYZ(i, color.r, color.g, color.b);
       colores.needsUpdate = true;
     }

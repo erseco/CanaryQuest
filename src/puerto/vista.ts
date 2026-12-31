@@ -3719,7 +3719,10 @@ export async function abrirPuerto(
               aula = prepararAula(root, exterior, pueblo, jugador, partida, () => {
                 guardar();
                 sonido(true);
-              }, r => ir(r), abort.signal);
+              }, r => ir(r), abort.signal, estilo => {
+                vestir?.(estilo);
+                sol.shadow.needsUpdate = true;
+              }, guardar);
               trabajo = aula.abrir(libre, datosPartida.grupo);
             });
           }
@@ -3734,7 +3737,7 @@ export async function abrirPuerto(
               vestir(paraPasear(partida));
               sol.shadow.needsUpdate = true;
               guardar();
-            }));
+            }, aula?.plaza));
           }
           break;
         case 'misi':

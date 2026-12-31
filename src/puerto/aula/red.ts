@@ -1,8 +1,10 @@
 import { conectarCentro, type Conexion } from './canal';
 import { AULA as t } from '../../data/dialogos';
 import type { Pueblo } from '../../data/pueblos';
+import { esPersonaje } from '../../sistemas/Viajero';
 import { CODIGO, esPueblo, leerPaso, PLAZAS, type Compa, type Paso } from '../../sistemas/Aula';
 
+const INTENTOS = 3;
 const numeroValido = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= PLAZAS;
 
 export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: string) => void, senal: (n: number) => void,
@@ -28,16 +30,21 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
     sala.conectando = false;
     cambiar(texto);
   }
-  async function conectar(codigo = '') {
-    if (canal || (sala.conectando && !billete)) return;
+  function conectar(codigo = '') {
+    if (canal || sala.conectando) return;
+    // Si se pierde la confirmación, repetir la misma petición no ocupa otra plaza.
+    const peticion = !centro && codigo ? crypto.randomUUID() : undefined;
+    return abrir(codigo, 1, peticion);
+  }
+  async function abrir(codigo: string, turno: number, peticion?: string) {
     if (billete && Date.now() >= reserva) return dejar(t.sinRed);
     sala.conectando = true;
-    cambiar(billete ? t.volverRed : t.conectar);
+    if (turno === 1) cambiar(billete ? t.volverRed : t.conectar);
     const actual = ++intento;
-    const entrada = JSON.stringify({ tipo: codigo ? 'entrar' : 'crear', pueblo, codigo, billete });
+    const entrada = JSON.stringify({ tipo: codigo ? 'entrar' : 'crear', pueblo, codigo, billete, peticion });
     const error = (texto: string) => { if (actual === intento) dejar(texto); };
-    espera = window.setTimeout(() => error(t.sinRed), billete
-      ? Math.max(0, reserva - Date.now()) : centro ? 5500 : 20000);
+    const plazo = billete ? Math.min(7500, reserva - Date.now()) : centro ? 5500 : 15000;
+    espera = window.setTimeout(perdida, plazo);
     function recibir(texto: string) {
       if (actual !== intento) return;
       let dato;
@@ -63,7 +70,8 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
           const grupo: Compa[] = [];
           for (const m of dato.grupo) {
             if (!numeroValido(m?.numero) || grupo.some(c => c.numero === m.numero)) return dejar(t.sinRed);
-            grupo.push({ numero: m.numero, paso: leerPaso(m.paso, pueblo) });
+            grupo.push({ numero: m.numero, paso: leerPaso(m.paso, pueblo),
+              personaje: esPersonaje(m.personaje) ? m.personaje : undefined });
           }
           if (!grupo.some(c => c.numero === sala.numero)) return dejar(t.sinRed);
           sala.grupo = grupo;
@@ -89,16 +97,22 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
     }
     function perdida() {
       if (actual !== intento) return;
+      if (!billete && (!peticion || turno >= INTENTOS)) return dejar(t.sinRed);
       intento++;
-      canal?.close();
       window.clearTimeout(espera);
+      canal?.close();
       canal = undefined;
       sala.grupo = [];
-      if (!billete) return dejar(t.sinRed);
-      if (!reserva) reserva = Date.now() + 16000;
       sala.conectando = true;
-      cambiar(t.volverRed);
-      reintento = window.setTimeout(() => conectar(sala.codigo), 1200);
+      if (billete) {
+        if (!reserva) reserva = Date.now() + 16000;
+        if (Date.now() >= reserva) return dejar(t.sinRed);
+        cambiar(t.volverRed);
+        reintento = window.setTimeout(() => abrir(sala.codigo, 1), 1200);
+      } else {
+        cambiar(t.reintento(turno + 1, INTENTOS));
+        reintento = window.setTimeout(() => abrir(codigo, turno + 1, peticion), turno * 1000);
+      }
     }
     const eventos = { recibir, perdida, error };
     try {
@@ -107,7 +121,7 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
         const { conectarP2P } = await import('./p2p');
         if (actual === intento) canal = conectarP2P(codigo, entrada, eventos);
       }
-    } catch { error(t.sinRed); }
+    } catch { perdida(); }
   }
   function enviar(paso: Paso | null) {
     if (!sala.numero || sala.conectando || !canal || canal.saturado()) return;

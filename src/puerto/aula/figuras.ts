@@ -1,7 +1,6 @@
 import * as T from 'three';
-import { AULA } from '../../data/dialogos';
 import type { Pueblo } from '../../data/pueblos';
-import type { Compa, Paso } from '../../sistemas/Aula';
+import { nombreEnSala, type Compa, type Paso } from '../../sistemas/Aula';
 import { girar, pasoViajero } from '../marcha';
 import { alturaPaseo, transitable } from '../paseo';
 import { persona } from '../persona';
@@ -14,11 +13,10 @@ const huecos = [[1.45, 0], [-1.45, 0], [0, -1.84], [0, 1.84], [.84, -.59], [-.84
 export function figurasAula(root: HTMLElement, exterior: T.Group, pueblo: Pueblo) {
   const suelo = (x: number, z: number) => alturaPaseo(x, z, pueblo);
   const punto = new T.Vector3();
-  function crear(numero: number, paso: Paso) {
+  function crear(paso: Paso) {
     const cuerpo = persona(paso.x, paso.z, false);
     const nombre = document.createElement('span');
     nombre.className = 'compa-aula';
-    nombre.textContent = AULA.jugadores[numero - 1];
     root.append(nombre);
     exterior.add(cuerpo);
     return {
@@ -39,7 +37,9 @@ export function figurasAula(root: HTMLElement, exterior: T.Group, pueblo: Pueblo
     }
     for (const { numero, paso } of grupo) {
       if (!paso || numero === yo) continue;
-      const f = figuras.get(numero) ?? crear(numero, paso);
+      const f = figuras.get(numero) ?? crear(paso);
+      const nombre = nombreEnSala(grupo, numero);
+      if (f.nombre.textContent !== nombre) f.nombre.textContent = nombre;
       figuras.set(numero, f);
       // Quien usa el mismo destino termina en el mismo píxel. Solo se separan las figuras al dibujarlas.
       const libre = (x: number, z: number) => ocupados.every(o => Math.hypot(o.x - x, o.z - z) > 0.67);
@@ -91,15 +91,15 @@ export function figurasAula(root: HTMLElement, exterior: T.Group, pueblo: Pueblo
     while (rotulos.length) {
       const fila = [rotulos.shift()!];
       for (const r of rotulos.slice()) {
-        if (fila.some(a => r.x - a.x < 54 && Math.abs(r.y - a.y) < 27)) {
+        if (fila.some(a => r.x - a.x < 78 && Math.abs(r.y - a.y) < 27)) {
           fila.push(r);
           rotulos.splice(rotulos.indexOf(r), 1);
         }
       }
       const centro = (fila[0].x + fila.at(-1)!.x) / 2;
-      const inicio = T.MathUtils.clamp(centro - fila.length * 26, 0, ancho - fila.length * 52);
+      const inicio = T.MathUtils.clamp(centro - fila.length * 39, 0, ancho - fila.length * 78);
       fila.forEach(({ nombre, y }, i) => {
-        nombre.style.left = (inicio + 26 + i * 52) + 'px';
+        nombre.style.left = (inicio + 39 + i * 78) + 'px';
         nombre.style.top = y + 'px';
       });
     }

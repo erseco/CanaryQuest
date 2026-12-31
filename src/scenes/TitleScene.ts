@@ -71,23 +71,30 @@ export class TitleScene extends Phaser.Scene {
       visita.textContent = ' ' + ultimaVisita(guardada) + (SaveManager.temporal() ? ' · ' + GUARDADO.etiqueta : '');
       this.botones[0].append(visita);
     }
-    this.botones.forEach((b, i) => {
-      b.addEventListener('pointerenter', () => this.seleccionar(i));
-      b.addEventListener('focus', () => this.seleccionar(i));
-      b.addEventListener('click', () => this.elegir(i));
-    });
     const invitacion = leerInvitacion(location.hash);
     if (invitacion) history.replaceState(history.state, '', location.pathname + location.search);
     const grupo = document.createElement('button');
     grupo.className = 'portada-grupo';
-    grupo.textContent = invitacion ? AULA.invitacion(PUEBLOS[invitacion.pueblo].nombre) : AULA.titulo;
+    grupo.textContent = invitacion ? AULA.unirme : AULA.titulo;
     grupo.onclick = () => {
       if (this.eligiendo) return;
       this.eligiendo = true;
       irA('Puerto', { pueblo: invitacion?.pueblo ?? guardada?.pueblo ?? 'mogan', grupo: invitacion?.codigo ?? '' });
     };
-    portada.querySelector('nav')!.after(grupo);
-    if (invitacion) grupo.focus();
+    const nav = portada.querySelector('nav')!;
+    if (invitacion) {
+      const destino = document.createElement('small');
+      destino.textContent = PUEBLOS[invitacion.pueblo].nombre + ' · ' + invitacion.codigo;
+      grupo.append(destino);
+      nav.prepend(grupo);
+      this.botones.unshift(grupo);
+      grupo.focus();
+    } else nav.after(grupo);
+    this.botones.forEach((b, i) => {
+      b.addEventListener('pointerenter', () => this.seleccionar(i));
+      b.addEventListener('focus', () => this.seleccionar(i));
+      if (b !== grupo) b.addEventListener('click', () => this.elegir(i));
+    });
     this.seleccionar(0);
     let carta: HTMLDialogElement | undefined;
     portada.querySelector('.portada-lugares')!.addEventListener('click', () => { carta = abrirLugares(); });
@@ -155,6 +162,7 @@ export class TitleScene extends Phaser.Scene {
 
   private elegir(i: number): void {
     if (this.eligiendo || this.confirmacion?.open) return;
+    if (this.botones[i].classList.contains('portada-grupo')) return this.botones[i].click();
     const nueva = this.botones[i].dataset.nueva === 'true';
     const guardada = SaveManager.cargar();
     if (!nueva || !guardada) {

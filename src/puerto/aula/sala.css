@@ -128,3 +128,27 @@
 }
 .sala-aula .qr-aula[hidden] { display: none; }
 .sala-aula .enlace-aula { width: 100%; margin-top: 8px; box-sizing: border-box; }
+.sala-aula.invitacion .unirse-aula { display: grid; grid-template-columns: 1fr; }
+.sala-aula.invitacion .unirse-aula input { width: 100%; }
+.puerto .sala-aula.invitacion .unirse-aula button { min-height: 54px; font-size: 19px; }
+.compa-aula { white-space: nowrap; }
+.puerto .sala-aula form > button[hidden] { display: none; }
+@media (max-height: 680px) {
+  .puerto .sala-aula.invitacion { padding: 10px 16px; font-size: 14px; }
+  .sala-aula.invitacion .sitio-aula { margin: 0 0 6px; }
+  .puerto .sala-aula.invitacion :is(p, label) { margin: 5px 0; }
+}
+@media (min-width: 560px) and (max-height: 540px) {
+  .sala-aula.invitacion[open] {
+    width: min(94vw, 750px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 18px;
+    align-items: center;
+  }
+  .invitacion .cabecera-menu { grid-column: 1 / -1; }
+  .invitacion .eleccion-viajero { grid-area: 3/1; }
+  .invitacion form { grid-area: 2/2/6; }
+  .invitacion [role=status], .invitacion .seguir-aula { grid-column: 1; }
+  .puerto .sala-aula.invitacion .seguir-aula { margin-top: 4px; }
+}

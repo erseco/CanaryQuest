@@ -12,15 +12,18 @@ Quien crea la sala puede leer el código, copiar el enlace o mostrar el QR.
 El QR se genera en el dispositivo. Si el navegador bloquea el portapapeles,
 selecciona el enlace que aparece y cópialo a mano.
 
-Al abrir el enlace o escanear el QR en otro dispositivo, pulsa **Unirse en…**.
+Al abrir el enlace o escanear el QR en otro dispositivo, pulsa **Unirme a la partida**.
 El juego abre el lugar con el código preparado. Revisa el aviso y pulsa
-**Entrar** para conectarte. Si escribes el código en otro pueblo, pulsa
+**Unirme a la partida** para conectarte. Si escribes el código en otro pueblo, pulsa
 **Unirse en…** para ir al lugar correcto y confirma la entrada. La invitación va en el fragmento de la URL,
 que se retira de la barra al cargar la portada. Evita publicar el enlace.
 
 ## GitHub Pages
 
-Solo al crear una sala o pulsar **Entrar** se carga Trystero. Usa relés
+Solo al crear una sala o confirmar la entrada se carga Trystero. Si la
+conexión tarda más de 15 segundos, se reintenta hasta dos veces. Puedes
+cancelar cerrando el panel. Si la sala está llena o cerrada, el juego
+muestra el aviso sin insistir. Trystero usa relés
 públicos de Nostr para presentar los navegadores y servidores STUN para
 buscar rutas de conexión. Estos servicios reciben direcciones IP y datos
 técnicos. Los participantes también pueden conocer las IP de sus compañeros.
@@ -41,7 +44,10 @@ se puede seguir jugando en solitario.
 2. Una persona abre **Menú → Jugar en grupo → Crear sala privada** y lee el
    código de ocho caracteres a las otras tres. El código solo se comparte con
    el grupo. El resto lo introduce en **Jugar en grupo → Entrar**.
-3. Sol, Luna, Pino y Mar son los nombres de las cuatro plazas. Se puede
+3. Las plazas asignan por defecto a Airam, Dácil, Yeray y Nayra. Puedes
+   cambiar de personaje antes de entrar, durante el paseo o en **Mi viajero**.
+   La elección se guarda en tu partida. Si dos personas eligen el mismo
+   personaje, se añade el número de plaza para distinguirlas. Se puede
    caminar libremente, señalar el destino a los compañeros desde la sala o
    tocar **Ir al encuentro**. En Puerto de Mogán hay que llegar al faro del
    espigón. En cada paseo el punto es distinto.

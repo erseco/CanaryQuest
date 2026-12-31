@@ -16,6 +16,9 @@ export function conectarP2P(codigo: string, entrada: string, eventos: Eventos): 
   salas?.recibir(local, entrada);
 
   const room = joinRoom({
+    // Mandar las rutas ICE junto con la oferta o respuesta evita que WebKit
+    // reciba candidatos sueltos, repetidos o desordenados desde varios relés.
+    trickleIce: false,
     appId: 'CanaryQuest-v1', password: clave, identity: 'none', maxReceiveBytes: 4096,
   }, clave);
   const mensajes = room.makeAction<string>('paseo');
