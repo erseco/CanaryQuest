@@ -68,7 +68,7 @@ export function escenario(ropa: Atuendo) {
       modelo.animar(t, j.furia);
     }
     // Presentar al viajero mirando al jugador antes de que arranque el reloj.
-    const p = j.estado === 'inicio' ? { x: 0, z: .1, giro: -.25 } : j.heroe;
+    const p = j.estado === 'inicio' ? { x: .46, z: h < 640 ? -1.12 : -.36, giro: -.25 } : j.heroe;
     const u = 1 - j.golpe / .26, ataque = sin(PI * u);
     cuerpo.position.set(p.x, j.esquiva * .84, p.z);
     cuerpo.rotation.set(0, p.giro, j.estado === 'derrota' ? 1.24 : 0);

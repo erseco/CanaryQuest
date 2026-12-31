@@ -5327,7 +5327,7 @@ export const LAVA = {
   armas: { hoja: 'Espada', pica: 'Pica', honda: 'Honda' },
   detalle: { hoja: 'Espada de obsidiana · Barrido cercano', pica: 'Pica de basalto · Atraviesa en línea', honda: 'Honda de cristal · Ataque a distancia' },
   vida: 'Vida', equipo: 'Elegir arma', atacar: 'Atacar', rodar: 'Esquivar',
-  ayuda: 'Toca el suelo para caminar o una criatura para perseguirla y atacar. Esquiva las marcas rojas.',
+  ayuda: 'Toca el suelo para moverte. Elige una criatura o mantén pulsado Atacar. Esquiva las marcas rojas.',
   teclas: 'WASD o flechas para moverte · Espacio para atacar · Mayús para esquivar · 1–3 para cambiar de arma',
   jugar: 'Entrar en combate', seguir: 'Continuar', pausa: 'Pausa', salir: 'Volver al paseo', repetir: 'Jugar de nuevo',
   derrota: 'Has caído', victoria: 'El volcán descansa', perder: 'Cambia de arma y esquiva cuando el suelo se ilumine.',

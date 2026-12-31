@@ -90,6 +90,7 @@ dialog.lava [hidden], dialog.lava:not([open]) { display: none; }
 .lava .acciones { bottom: var(--pie); right: var(--borde); display: flex; gap: 10px; align-items: center; }
 .lava .acciones button { border-radius: 50%; font-size: 12px; width: 78px; height: 78px; padding: 0; touch-action: none; }
 .lava .acciones .atacar { background: radial-gradient(#aa3827, #6e2030 68%); color: #ffe5b6; width: 90px; height: 90px; }
+.lava .acciones button:active { background: #90402d; border-color: #ffeda9; }
 .lava .acciones button:disabled { filter: grayscale(1); opacity: .62; }
 .lava .mensaje, .lava .cruzar { bottom: calc(var(--pie) + 91px); }
 .lava .mensaje { pointer-events: none; font-size: 13px; letter-spacing: .025em; color: #ffe9c4; width: max-content; max-width: 88%; background: #371322ed; border: 1px solid #e18b59; padding: 6px 12px; border-radius: 6px; }
@@ -128,9 +129,18 @@ dialog.lava [hidden], dialog.lava:not([open]) { display: none; }
 }
 @media (max-height: 530px) and (min-width: 521px) {
   .lava header { top: 5px; }
-  .lava section { padding: 10px 14px; bottom: calc(var(--pie) + 67px); width: 360px; }
+  .lava section:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 14px;
+    padding: 11px 16px;
+    bottom: calc(var(--pie) + 68px);
+    width: min(94%, 610px);
+  }
+  .lava section button { grid-area: 1 / 2 / 3; padding-inline: 14px; font-size: 15px; }
   .lava section h2 { font-size: 19px; }
-  .lava section p { font-size: 12px; margin: 4px auto; }
+  .lava section p { font-size: 12px; line-height: 1.25; margin: 4px auto 0; }
   .lava .arsenal button { width: 54px; }
   .lava .mensaje, .lava .cruzar:not([hidden]) ~ .mensaje { bottom: 61px; font-size: 11px; }
   .lava .cruzar { bottom: 10px; }

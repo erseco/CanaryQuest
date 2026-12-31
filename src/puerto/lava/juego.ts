@@ -49,6 +49,7 @@ export function abrirGalerias(puerto: HTMLElement, ropa: Atuendo, sonido: (fin: 
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
   const modelo = escenario(ropa);
   const teclas = new Set<string>();
+  let equipada: Arma | undefined;
   let j = new Mazmorra(), pulsado = false, clave = '', pintar = true, ancho = 0, alto = 0;
   let dedo: { id: number; x: number; y: number; arrastre: boolean } | undefined;
   let dx = 0, dz = 0;
@@ -92,7 +93,11 @@ export function abrirGalerias(puerto: HTMLElement, ropa: Atuendo, sonido: (fin: 
     pausa.hidden = !juego;
     pausa.textContent = t.pausa;
     evadir.disabled = j.recarga > 0;
-    botones.forEach((b, i) => b.setAttribute('aria-pressed', String(j.arma === armas[i])));
+    if (equipada !== j.arma) {
+      equipada = j.arma;
+      atacar.querySelector('svg')!.innerHTML = iconos[equipada];
+      botones.forEach((b, i) => b.setAttribute('aria-pressed', String(j.arma === armas[i])));
+    }
     if (fin) {
       soltar();
       empezar.focus();
@@ -182,6 +187,7 @@ export function abrirGalerias(puerto: HTMLElement, ropa: Atuendo, sonido: (fin: 
   }, opts);
   window.addEventListener('keyup', e => teclas.delete(e.code), opts);
   window.addEventListener('blur', pausar, opts);
+  puerto.querySelector('canvas')?.addEventListener('webglcontextrestored', () => { pintar = true; }, opts);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); }, opts);
 
   function impacto(grave: boolean) {
