@@ -104,17 +104,21 @@ try {
   await equipo.filter({ hasText: 'Yaiza' }).waitFor();
   await invitado.locator('.equipo-aula').filter({ hasText: 'Yaiza' }).waitFor();
   const grupo = [guia, invitado];
-  for (const nombre of ['Yeray', 'Ithaisa']) {
+  for (const nombre of ['Yeray', 'Ithaisa', 'Jonay', 'Guacimara', 'Ayoze', 'Guayarmina', 'Nauzet']) {
     const pagina = await abrir(enlace);
     await pagina.locator('.unirse-aula button').click();
     await pagina.locator('.equipo-aula').filter({ hasText: nombre }).waitFor();
     grupo.push(pagina);
   }
-  const quinto = await abrir(enlace);
-  await quinto.locator('.unirse-aula button').click();
-  await quinto.locator('.sala-aula [role=status]').filter({ hasText: 'Ya hay cuatro' }).waitFor();
-  await quinto.close();
-  console.log('Cuatro plazas ocupadas y quinto participante rechazado');
+  for (const pagina of grupo) {
+    await pagina.locator('[data-accion="aula"]').filter({ hasText: '9/9' }).waitFor({ state: 'attached' });
+    assert.equal(await pagina.locator('.personajes button:disabled').count(), 8);
+  }
+  const decimo = await abrir(enlace);
+  await decimo.locator('.unirse-aula button').click();
+  await decimo.locator('.sala-aula [role=status]').filter({ hasText: 'Ya hay nueve' }).waitFor();
+  await decimo.close();
+  console.log('Nueve plazas ocupadas y décimo participante rechazado');
   for (const pagina of grupo) await pagina.getByText('Ir al encuentro').click();
   for (const pagina of grupo) {
     await pagina.locator('body[data-sello="mogan"]').waitFor();

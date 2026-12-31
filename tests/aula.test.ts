@@ -47,7 +47,7 @@ function aula() {
   return { salas, guia, entrada, conectar };
 }
 
-it('separa salas, identifica el destino y rechaza el quinto participante hasta que se libera su plaza', () => {
+it('separa salas, identifica el destino y rechaza el décimo participante hasta que se libera su plaza', () => {
   const { guia, salas, entrada, conectar } = aula();
   expect(entrada.codigo).toMatch(CODIGO);
   expect(conectar({ ...entrada, pueblo: 'teror' }).entrada).toEqual({ tipo: 'otro', pueblo: 'mogan' });
@@ -56,6 +56,8 @@ it('separa salas, identifica el destino y rechaza el quinto participante hasta q
   const segundo = conectar(entrada);
   const tercero = conectar(entrada);
   const cuarto = conectar(entrada);
+  const resto = Array.from({ length: 5 }, () => conectar(entrada));
+  expect(resto.at(-1)!.entrada.numero).toBe(9);
   expect(conectar(entrada).entrada.tipo).toBe('llena');
   segundo.enviar({ tipo: 'mira' });
   expect(cuarto.ultimo()).toEqual({ tipo: 'mira', numero: 2 });
@@ -63,7 +65,8 @@ it('separa salas, identifica el destino y rechaza el quinto participante hasta q
   tercero.enviar({ tipo: 'salir' });
   expect(conectar(entrada).entrada.numero).toBe(3);
   salas.actualizar(100);
-  expect(guia.ultimo().grupo).toHaveLength(4);
+  expect(guia.ultimo().grupo).toHaveLength(9);
+  expect(new Set(guia.ultimo().grupo.map((m: { personaje: string }) => m.personaje)).size).toBe(9);
   expect(otra.ultimo().grupo).toHaveLength(1);
   guia.enviar({ tipo: 'salir' });
   expect(cuarto.ultimo().tipo).toBe('cerrada');

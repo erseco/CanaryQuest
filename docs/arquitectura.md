@@ -11,7 +11,7 @@ mensajes de juego únicamente con el anfitrión.
 
 En la [edición de aula](aula.md), `scripts/aula.ts` sirve ese mismo build
 con una marca en la portada. El paseo carga `src/puerto/aula/sala.ts` al
-abrir **Jugar en grupo**. En ambos modos, `src/sistemas/Salas.ts` agrupa hasta cuatro conexiones
+abrir **Jugar en grupo**. En ambos modos, `src/sistemas/Salas.ts` agrupa hasta nueve conexiones
 por código y comparte los movimientos de cada figura con sus compañeros.
 `src/sistemas/Aula.ts` valida las posiciones, selecciona el encuentro y
 decide si se gana el sello local. Las misiones y el inventario siguen en
