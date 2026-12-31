@@ -217,6 +217,11 @@ export const POSTALES = {
 };
 
 export const AULA = {
+  invitacion: (lugar: string) => `Unirse en ${lugar}`,
+  p2p: 'La conexión directa usa servicios públicos para encontrar al grupo. Los participantes pueden ver tu dirección IP. Comparte la invitación solo con personas de confianza.',
+  copiar: 'Copiar enlace', copiado: 'Enlace copiado', qr: 'Mostrar QR', ocultar: 'Ocultar QR',
+  enlace: 'Enlace de invitación', imagen: 'Código QR de la invitación',
+  sinQR: 'No se pudo mostrar el QR. Comparte el código o el enlace.',
   titulo: 'Jugar en grupo', volver: 'Volver al paseo', crear: 'Crear sala privada',
   entrar: 'Entrar', codigo: 'Código de sala', ejemplo: '8 letras y cifras', conectar: 'Conectando…',
   privacidad: 'Elijan el mismo lugar. El grupo verá el aspecto y los movimientos de tu personaje y las señales que envíes.',
@@ -229,7 +234,7 @@ export const AULA = {
   senalar: 'Señalar el lugar', ir: 'Ir al encuentro', salir: 'Salir de la sala', cerrar: 'Cerrar la sala',
   logrado: '¡Lo lograron! Tu postal lleva el sello «En equipo».',
   pausa: 'Sal al exterior y cierra los diálogos para caminar con el grupo.',
-  otro: (sitio: string) => `La sala está en ${sitio}. Ve allí y usa el mismo código.`,
+  otro: (sitio: string) => `La sala está en ${sitio}. Puedes viajar allí con el código preparado.`,
   llena: 'Ya hay cuatro personas en la sala. Espera a que se libre una plaza.',
   invalida: 'No encuentro esa sala. Revisa el código o pide uno nuevo.',
   cerrada: 'La sala se ha cerrado. Puedes seguir explorando a tu ritmo.',

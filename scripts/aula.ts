@@ -1,5 +1,5 @@
 import { env, file, Glob, serve } from 'bun';
-import { crearSalas } from './salas';
+import { crearSalas } from '../src/sistemas/Salas';
 
 // El centro publica el juego y las salas bajo un único origen HTTPS.
 const port = Number(env.PUERTO_AULA ?? 4174);

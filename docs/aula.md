@@ -1,8 +1,38 @@
 # Un paseo en grupo
 
 La sala reúne de dos a cuatro personas en un mismo paseo 3D. Cada una juega
-desde su dispositivo y conserva sus misiones y su aspecto. La edición de
-GitHub Pages sigue siendo individual.
+desde su dispositivo y conserva sus misiones y su aspecto. Se puede jugar en el sitio estático o en la instalación del centro.
+Las salas de ambos modos son independientes.
+
+## Invitar a alguien
+
+En la portada, **Jugar en grupo** abre el último pueblo guardado o Puerto
+de Mogán. Para elegir otro, entra en él y usa **Menú → Jugar en grupo**.
+Quien crea la sala puede leer el código, copiar el enlace o mostrar el QR.
+El QR se genera en el dispositivo. Si el navegador bloquea el portapapeles,
+selecciona el enlace que aparece y cópialo a mano.
+
+Al abrir el enlace o escanear el QR en otro dispositivo, pulsa **Unirse en…**.
+El juego abre el lugar con el código preparado. Revisa el aviso y pulsa
+**Entrar** para conectarte. Si escribes el código en otro pueblo, pulsa
+**Unirse en…** para ir al lugar correcto y confirma la entrada. La invitación va en el fragmento de la URL,
+que se retira de la barra al cargar la portada. Evita publicar el enlace.
+
+## GitHub Pages
+
+Solo al crear una sala o pulsar **Entrar** se carga Trystero. Usa relés
+públicos de Nostr para presentar los navegadores y servidores STUN para
+buscar rutas de conexión. Estos servicios reciben direcciones IP y datos
+técnicos. Los participantes también pueden conocer las IP de sus compañeros.
+No hay cuentas de juego. La identidad de Trystero es temporal. El navegador
+anfitrión gestiona las plazas y distribuye el estado del grupo por WebRTC.
+
+Mantén abierta y en primer plano la pestaña anfitriona. Si el móvil la
+suspende, el grupo puede perder la conexión. La red puede bloquear los
+relés o el tráfico directo. El juego no incluye un servidor TURN ni
+cambia de modo automáticamente. Para redes restringidas o para evitar
+los servicios externos, usa la instalación de aula. En ambos casos
+se puede seguir jugando en solitario.
 
 ## En clase
 
@@ -65,8 +95,19 @@ datos. Los costes dependen del servidor y el tráfico que contrate el centro.
   conexión se reserva la plaza durante 20 segundos con un identificador
   temporal que permanece en memoria. Al recargar se necesita el código.
 - Las salas duran como máximo 45 minutos. Se borran al cerrarlas, al salir
-  quien las creó o al parar el servidor. El servidor del juego no escribe
+  quien las creó o al parar el servidor o cerrar la pestaña anfitriona en P2P. El servidor del juego no escribe
   los movimientos en disco. El centro debe revisar los registros de acceso
   y la conservación de direcciones IP de su infraestructura.
 - La pérdida de red no impide continuar individualmente. El sello de la
   postal se guarda con la partida local, sin códigos ni datos del grupo.
+
+## Pruebas automáticas del modo P2P
+
+Tras `npm ci`, instala el motor elegido con `npx playwright install chromium`
+y ejecuta `node scripts/probar-grupo.mjs chromium`. También se admiten
+`firefox` y `webkit`. La prueba utiliza el panel con las figuras del juego
+sin dibujar el paisaje. Intercepta la señalización Nostr con un relé local
+y requiere que el sistema permita conexiones WebRTC entre navegadores.
+Comprueba el QR, las dos formas de entrada, las cuatro plazas, el rechazo
+de la quinta, el encuentro y el cierre. La disponibilidad de los relés
+públicos y la red del centro se comprueban aparte.

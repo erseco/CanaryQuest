@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { crearSalas } from '../scripts/salas';
+import { crearSalas } from '../src/sistemas/Salas';
 import { PUEBLOS, type Pueblo } from '../src/data/pueblos';
 import { inicio, rutaPuerto } from '../src/puerto/paseo';
 import { CODIGO, encuentro, leerPaso, MINUTOS, reunidos, sellarPostal } from '../src/sistemas/Aula';
@@ -116,4 +116,18 @@ it('conserva el último paso de cada intervalo y cierra la sala si la guía pier
   salas.actualizar(20150);
   expect(otro.ultimo().tipo).toBe('cerrada');
   expect(otro.canal.close).toHaveBeenCalledOnce();
+});
+
+it('reserva la creación de la sala P2P al canal local del anfitrión', () => {
+  const anfitrion = { send: vi.fn(), close: vi.fn() };
+  const remoto = { send: vi.fn(), close: vi.fn() };
+  const codigo = 'ABCD1234';
+  const salas = crearSalas({ anfitrion, codigo });
+  for (const canal of [anfitrion, remoto]) {
+    salas.conectar(canal);
+    salas.recibir(canal, JSON.stringify({ tipo: 'crear', pueblo: 'mogan' }));
+  }
+  expect(JSON.parse(anfitrion.send.mock.calls[0][0])).toMatchObject({ tipo: 'entrada', numero: 1, codigo });
+  expect(JSON.parse(remoto.send.mock.calls[0][0])).toEqual({ tipo: 'invalida' });
+  expect(remoto.close).toHaveBeenCalledOnce();
 });

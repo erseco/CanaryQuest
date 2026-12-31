@@ -21,7 +21,7 @@ export class PuertoScene extends Phaser.Scene {
     super('Puerto');
   }
 
-  async create(datos: { entrada?: Punto; pueblo?: Pueblo; escala?: string; llegada?: PuntoPuerto; continuar?: boolean }): Promise<void> {
+  async create(datos: { entrada?: Punto; grupo?: string; pueblo?: Pueblo; escala?: string; llegada?: PuntoPuerto; continuar?: boolean }): Promise<void> {
     const qm = this.registry.get('quest-manager') as QuestManager;
     const pueblo = datos.pueblo ?? 'mogan';
     const { isla: islaId, poi } = PUEBLOS[pueblo];
@@ -139,6 +139,7 @@ export class PuertoScene extends Phaser.Scene {
         false,
         {
           partida,
+          grupo: datos.grupo,
           enRastro,
           guardar: () => this.game.events.emit('guardar-partida'),
           ajustar: () => Musica.aplicarAjustes(this.game),

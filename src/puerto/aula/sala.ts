@@ -5,11 +5,14 @@ import type { Partida } from '../../sistemas/SaveManager';
 import { CODIGO, encuentro, MINUTOS, reunidos, sellarPostal } from '../../sistemas/Aula';
 import { paraPasear } from '../../sistemas/Viajero';
 import { figurasAula } from './figuras';
+import { irA } from '../../sistemas/saltar';
+import { enlaceSala } from '../../sistemas/Invitacion';
 import { redAula } from './red';
 import './sala.css';
 
 export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Pueblo, jugador: T.Group,
   partida: Partida, premiar: () => void, caminar: (r: Rincon) => void, signal: AbortSignal) {
+  const centro = !!document.querySelector('meta[name="canaryquest-aula"]');
   const meta = encuentro(pueblo);
   const mando = root.querySelector<HTMLButtonElement>('[data-accion="aula"]')!;
   const figuras = figurasAula(root, exterior, pueblo);
@@ -22,6 +25,7 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     <div class="sitio-aula">${PUEBLOS[pueblo].nombre}</div>
     <form>
       <p>${t.privacidad}</p>
+      ${centro ? '' : `<p>${t.p2p}</p>`}
       <button class="seguir" type="button">${t.crear}</button>
       <label for="clave-aula">${t.codigo}</label>
       <div class="unirse-aula">
@@ -31,6 +35,11 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     </form>
     <div class="grupo-aula" hidden>
       <div class="codigo-aula"><span></span><b></b></div>
+      <div class="acciones-aula">
+        <button>${t.copiar}</button><button aria-expanded="false">${t.qr}</button>
+      </div>
+      <input class="enlace-aula" aria-label="${t.enlace}" readonly hidden>
+      <img class="qr-aula" alt="${t.imagen}" hidden>
       <p>${t.invitar(MINUTOS)}</p>
       <div class="equipo-aula" aria-live="polite"></div>
       <p class="meta-aula"></p>
@@ -38,10 +47,13 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
       <div class="acciones-aula"><button>${t.senalar}</button><button></button></div>
     </div>
     <div role="status"></div>
+    <button class="viajar-aula" hidden></button>
     <button class="seguir-aula">${t.volver}</button>`;
-  const [cerrar, crear, entrar, ir, avisar, salir, volver] = panel.querySelectorAll('button');
+  const [cerrar, crear, entrar, copiar, qr, ir, avisar, salir, viajar, volver] = panel.querySelectorAll('button');
   const acceso = panel.querySelector('form')!;
   const input = panel.querySelector('input')!;
+  const enlace = panel.querySelector<HTMLInputElement>('.enlace-aula')!;
+  const imagen = panel.querySelector<HTMLImageElement>('.qr-aula')!;
   const grupo = panel.querySelector<HTMLElement>('.grupo-aula')!;
   const estado = panel.querySelector<HTMLElement>('[role=status]')!;
   const equipo = panel.querySelector<HTMLElement>('.equipo-aula')!;
@@ -61,10 +73,19 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     const dentro = !!sala.numero;
     root.classList.toggle('en-equipo', dentro);
     acceso.hidden = dentro;
+    viajar.hidden = true;
     grupo.hidden = !dentro;
     crear.disabled = entrar.disabled = input.disabled = sala.conectando;
     mando.textContent = dentro ? t.sala(sala.grupo.length) : t.titulo;
-    if (!dentro) return;
+    if (!dentro) {
+      enlace.hidden = imagen.hidden = true;
+      enlace.value = '';
+      imagen.removeAttribute('src');
+      qr.textContent = t.qr;
+      qr.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    enlace.value = enlaceSala(location.href, pueblo, sala.codigo);
     equipo.textContent = nombres();
     panel.querySelector('.codigo-aula span')!.textContent = t.tu(t.jugadores[sala.numero - 1]);
     panel.querySelector('.codigo-aula b')!.textContent = sala.codigo.slice(0, 4) + ' ' + sala.codigo.slice(4);
@@ -75,7 +96,7 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     salir.textContent = sala.numero === 1 ? t.cerrar : t.salir;
   }
   const nombres = () => red.sala.grupo.map(m => t.jugadores[m.numero - 1]).join(' · ');
-  const red = redAula(pueblo, texto => {
+  const red = redAula(pueblo, centro, texto => {
     const { sala } = red;
     if (texto !== undefined) decir(texto);
     figuras.reunir(sala.grupo, sala.numero);
@@ -86,13 +107,45 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     }
   }, n => {
     if (meta) decir(t.mira(t.jugadores[n - 1], meta.nombre));
+  }, (destino, codigo) => {
+    const lugar = PUEBLOS[destino].nombre;
+    decir(t.otro(lugar));
+    viajar.hidden = false;
+    viajar.textContent = t.invitacion(lugar);
+    viajar.onclick = () => irA('Puerto', { pueblo: destino, grupo: codigo });
+    viajar.focus();
   });
+  input.oninput = () => { viajar.hidden = true; };
   crear.onclick = () => red.conectar();
   acceso.onsubmit = e => {
     e.preventDefault();
     const codigo = input.value.replace(/[ -]/g, '').toUpperCase();
     if (!CODIGO.test(codigo)) { decir(t.invalida); input.focus(); return; }
     red.conectar(codigo);
+  };
+  copiar.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(enlace.value);
+      decir(t.copiado);
+    } catch {
+      enlace.hidden = false;
+      enlace.select();
+    }
+  };
+  qr.onclick = async () => {
+    const url = enlace.value;
+    if (imagen.hidden) {
+      try {
+        const { renderSVG } = await import('uqr');
+        if (signal.aborted || url !== enlace.value) return;
+        const svg = renderSVG(url, { border: 4, pixelSize: 6 });
+        imagen.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      } catch { decir(t.sinQR); return; }
+    }
+    imagen.hidden = !imagen.hidden;
+    qr.textContent = imagen.hidden ? t.qr : t.ocultar;
+    qr.setAttribute('aria-expanded', String(!imagen.hidden));
+    if (!imagen.hidden) imagen.scrollIntoView({ block: 'nearest' });
   };
   ir.onclick = () => {
     if (!exteriorLibre || !meta) return;
@@ -113,12 +166,16 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     aviso.remove();
   }, { once: true });
   return {
-    abrir(libre: boolean) {
+    abrir(libre: boolean, codigo?: string) {
       exteriorLibre = libre;
       aviso.textContent = '';
       if (!red.sala.conectando) estado.textContent = '';
       pintar();
       panel.showModal();
+      if (codigo) {
+        input.value = codigo;
+        entrar.focus();
+      }
       return panel;
     },
     actualizar(dt: number, tiempo: number, camara: T.Camera, ver: boolean, reducir: boolean, ancho: number, alto: number) {
