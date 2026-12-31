@@ -71,9 +71,19 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     timer = window.setTimeout(() => { aviso.textContent = ''; }, 4300);
   }
   const aspecto = () => paraPasear(partida, atuendo(partida, red.sala.numero));
+  // Los navegadores pueden suspender los fotogramas de una pestaña en segundo plano.
+  // Al entrar o cambiar de personaje, publicar el aspecto sin esperar al próximo paso.
+  let visible = jugador.visible;
+  function compartir() {
+    const { x, z } = jugador.position;
+    const a = jugador.rotation.y;
+    red.enviar(visible ? { x, z, giro: Math.atan2(Math.sin(a), Math.cos(a)), ropa: aspecto() } : null);
+  }
   const marcar = selectorPersonaje(panel.querySelector('.eleccion-viajero')!, id => {
     partida.atuendo = { ...atuendo(partida), personaje: id, camisa: PERSONAJES[id].camisa };
     guardar();
+    vestir(aspecto());
+    compartir();
     pintar();
   });
   let plaza = 0, invitado = false;
@@ -89,7 +99,7 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     entrar.textContent = invitacion ? (sala.conectando ? estado.textContent : t.unirme) : t.entrar;
     volver.textContent = !dentro && sala.conectando ? t.cancelar : t.volver;
     marcar(aspecto().personaje);
-    if (plaza !== sala.numero || panel.open) vestir(aspecto());
+    if (plaza !== sala.numero) vestir(aspecto());
     plaza = sala.numero;
     acceso.hidden = dentro;
     viajar.hidden = true;
@@ -117,7 +127,10 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
   const nombres = () => red.sala.grupo.map(m => nombreEnSala(red.sala.grupo, m.numero)).join(' · ');
   const red = redAula(pueblo, centro, texto => {
     const { sala } = red;
-    if (texto !== undefined) decir(texto);
+    if (texto !== undefined) {
+      decir(texto);
+      if (sala.numero && !sala.conectando) compartir();
+    }
     figuras.reunir(sala.grupo, sala.numero);
     if (texto !== undefined || equipo.textContent !== nombres()) pintar();
     if (reunidos(pueblo, sala.grupo) && sellarPostal(partida, pueblo)) {
@@ -175,6 +188,8 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
   salir.onclick = () => { red.dejar(''); panel.close(); };
   volver.onclick = cerrar.onclick = () => panel.close();
   panel.onclose = () => {
+    // El evento de cierre se entrega en diferido y puede pertenecer a la visita anterior.
+    if (panel.open) return;
     if (!red.sala.numero && red.sala.conectando) red.dejar('');
     input.value = '';
     invitado = false;
@@ -190,23 +205,21 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     abrir(libre: boolean, codigo?: string) {
       exteriorLibre = libre;
       invitado = !!codigo;
+      visible = jugador.visible && libre;
       aviso.textContent = '';
       if (!red.sala.conectando) estado.textContent = '';
       pintar();
       panel.showModal();
-      if (codigo) {
-        input.value = codigo;
-        entrar.focus();
-      }
+      input.value = codigo ?? '';
+      if (codigo) entrar.focus();
       return panel;
     },
     actualizar(dt: number, tiempo: number, camara: T.Camera, ver: boolean, reducir: boolean, ancho: number, alto: number) {
+      visible = ver;
       if (!red.sala.numero) return;
       if (tiempo >= siguiente) {
         siguiente = tiempo + .1;
-        const { x, z } = jugador.position;
-        const a = jugador.rotation.y;
-        red.enviar(ver ? { x, z, giro: Math.atan2(Math.sin(a), Math.cos(a)), ropa: aspecto() } : null);
+        compartir();
       }
       figuras.animar(dt, tiempo, camara, ver, reducir, ancho, alto);
     },

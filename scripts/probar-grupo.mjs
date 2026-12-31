@@ -73,11 +73,13 @@ try {
   await equipo.filter({ hasText: 'Dácil' }).waitFor();
   await invitado.locator('.equipo-aula').filter({ hasText: 'Dácil' }).waitFor();
   const elegir = nombre => invitado.locator('.personajes').getByText(nombre).click();
+  await invitado.evaluate(() => { document.body.dataset.pausa = '1'; });
   await elegir('Airam');
   await equipo.filter({ hasText: 'Airam 1 · Airam 2' }).waitFor();
   await guia.locator('.compa-aula').filter({ hasText: 'Airam 2' }).waitFor({ state: 'attached' });
   await elegir('Dácil');
   await equipo.filter({ hasText: 'Airam · Dácil' }).waitFor();
+  await invitado.evaluate(() => { delete document.body.dataset.pausa; });
   await invitado.getByText('Señalar el lugar').click();
   await guia.locator('.sala-aula [role=status]').filter({ hasText: 'Dácil señala' }).waitFor();
   await invitado.getByText('Salir de la sala').click();
@@ -86,7 +88,11 @@ try {
 
   await invitado.locator('[data-accion="aula"]').click();
   await invitado.locator('#clave-aula').fill(codigo.toLowerCase());
-  await invitado.locator('.unirse-aula button').click();
+  await invitado.locator('.unirse-aula button').evaluate(b => {
+    b.click();
+    // Un cierre anterior puede llegar cuando el panel ya se ha vuelto a abrir.
+    document.querySelector('.sala-aula').dispatchEvent(new Event('close'));
+  });
   await equipo.filter({ hasText: 'Dácil' }).waitFor();
   await invitado.locator('.equipo-aula').filter({ hasText: 'Dácil' }).waitFor();
   const grupo = [guia, invitado];
