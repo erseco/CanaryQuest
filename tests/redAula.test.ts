@@ -10,7 +10,7 @@ const codigo = 'ABCD1234';
 const cambiar = vi.fn();
 const crear = () => redAula('mogan', false, cambiar, vi.fn(), vi.fn());
 const eventos = (i: number) => abrir.mock.calls[i][2];
-const aceptar = (i: number) => eventos(i).recibir(JSON.stringify({ tipo: 'entrada', numero: 2, codigo, billete: 'plaza' }));
+const aceptar = (i: number) => eventos(i).recibir(JSON.stringify({ tipo: 'entrada', numero: 2, personaje: 'yaiza', codigo, billete: 'plaza' }));
 
 beforeEach(() => {
   vi.useFakeTimers();

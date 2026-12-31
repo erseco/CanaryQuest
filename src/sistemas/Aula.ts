@@ -18,10 +18,7 @@ export interface Compa {
 }
 
 export function nombreEnSala(grupo: Compa[], numero: number) {
-  const personaje = (m: Compa) => m.personaje ?? VIAJEROS[m.numero - 1];
-  const id = personaje(grupo.find(m => m.numero === numero) ?? { numero, paso: null });
-  const nombre = AULA.jugadores[id];
-  return grupo.some(m => m.numero !== numero && personaje(m) === id) ? nombre + ' ' + numero : nombre;
+  return AULA.jugadores[grupo.find(m => m.numero === numero)?.personaje ?? VIAJEROS[numero - 1]];
 }
 
 export const PLAZAS = 4;

@@ -68,22 +68,30 @@ try {
   assert.equal(await invitado.locator('#clave-aula').inputValue(), codigo.replace(' ', ''));
   assert.equal(await invitado.locator('.unirse-aula button').innerText(), 'Unirme a la partida');
   assert.equal(await invitado.getByText('Crear sala privada').isVisible(), false);
+  const retrato = (p, nombre) => p.locator('.personajes').getByText(nombre, { exact: true });
+  assert.equal(await invitado.locator('.personajes button').count(), 9);
+  await retrato(invitado, 'Airam').click();
   await invitado.locator('.unirse-aula button').click();
   const equipo = guia.locator('.equipo-aula');
-  await equipo.filter({ hasText: 'Dácil' }).waitFor();
-  await invitado.locator('.equipo-aula').filter({ hasText: 'Dácil' }).waitFor();
-  const elegir = nombre => invitado.locator('.personajes').getByText(nombre).click();
+  await equipo.filter({ hasText: 'Yaiza' }).waitFor();
+  await invitado.locator('.equipo-aula').filter({ hasText: 'Yaiza' }).waitFor();
+  assert(await retrato(invitado, 'Airam').isDisabled());
+  assert(await retrato(guia, 'Yaiza').isDisabled());
+  const elegir = nombre => retrato(invitado, nombre).click();
   await invitado.evaluate(() => { document.body.dataset.pausa = '1'; });
-  await elegir('Airam');
-  await equipo.filter({ hasText: 'Airam 1 · Airam 2' }).waitFor();
-  await guia.locator('.compa-aula').filter({ hasText: 'Airam 2' }).waitFor({ state: 'attached' });
-  await elegir('Dácil');
-  await equipo.filter({ hasText: 'Airam · Dácil' }).waitFor();
+  await elegir('Guayarmina');
+  await equipo.filter({ hasText: 'Airam · Guayarmina' }).waitFor();
+  assert(await retrato(guia, 'Guayarmina').isDisabled());
+  assert(await retrato(guia, 'Yaiza').isEnabled());
+  await guia.locator('.compa-aula').filter({ hasText: 'Guayarmina' }).waitFor({ state: 'attached' });
+  await elegir('Yaiza');
+  await equipo.filter({ hasText: 'Airam · Yaiza' }).waitFor();
   await invitado.evaluate(() => { delete document.body.dataset.pausa; });
   await invitado.getByText('Señalar el lugar').click();
-  await guia.locator('.sala-aula [role=status]').filter({ hasText: 'Dácil señala' }).waitFor();
+  await guia.locator('.sala-aula [role=status]').filter({ hasText: 'Yaiza señala' }).waitFor();
   await invitado.getByText('Salir de la sala').click();
   await equipo.filter({ hasText: /^Airam$/ }).waitFor();
+  assert(await retrato(guia, 'Yaiza').isEnabled());
   console.log('Entrada por enlace, señal y salida verificadas');
 
   await invitado.locator('[data-accion="aula"]').click();
@@ -93,10 +101,10 @@ try {
     // Un cierre anterior puede llegar cuando el panel ya se ha vuelto a abrir.
     document.querySelector('.sala-aula').dispatchEvent(new Event('close'));
   });
-  await equipo.filter({ hasText: 'Dácil' }).waitFor();
-  await invitado.locator('.equipo-aula').filter({ hasText: 'Dácil' }).waitFor();
+  await equipo.filter({ hasText: 'Yaiza' }).waitFor();
+  await invitado.locator('.equipo-aula').filter({ hasText: 'Yaiza' }).waitFor();
   const grupo = [guia, invitado];
-  for (const nombre of ['Yeray', 'Nayra']) {
+  for (const nombre of ['Yeray', 'Ithaisa']) {
     const pagina = await abrir(enlace);
     await pagina.locator('.unirse-aula button').click();
     await pagina.locator('.equipo-aula').filter({ hasText: nombre }).waitFor();

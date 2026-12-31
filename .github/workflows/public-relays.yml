@@ -1,0 +1,40 @@
+name: Trystero · Relés públicos
+
+on:
+  workflow_dispatch:
+    inputs:
+      destino:
+        description: Probar GitHub Pages o el build de la rama seleccionada
+        type: choice
+        options: [pages, build]
+        default: pages
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  reles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx vite build
+      - name: Probar invitación y reconexión con los relés públicos de Trystero
+        env:
+          DESTINO: ${{ inputs.destino }}
+        run: xvfb-run -a node scripts/probar-reles.mjs ${{ matrix.browser }} "$DESTINO"

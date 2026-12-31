@@ -88,18 +88,19 @@ export function figurasAula(root: HTMLElement, exterior: T.Group, pueblo: Pueblo
     }
     // En el extremo de un muelle pueden coincidir hasta tres etiquetas. Conservar su orden de izquierda a derecha.
     rotulos.sort((a, b) => a.x - b.x);
+    const hueco = Math.min(104, ancho / 3);
     while (rotulos.length) {
       const fila = [rotulos.shift()!];
       for (const r of rotulos.slice()) {
-        if (fila.some(a => r.x - a.x < 78 && Math.abs(r.y - a.y) < 27)) {
+        if (fila.some(a => r.x - a.x < hueco && Math.abs(r.y - a.y) < 27)) {
           fila.push(r);
           rotulos.splice(rotulos.indexOf(r), 1);
         }
       }
       const centro = (fila[0].x + fila.at(-1)!.x) / 2;
-      const inicio = T.MathUtils.clamp(centro - fila.length * 39, 0, ancho - fila.length * 78);
+      const inicio = T.MathUtils.clamp(centro - fila.length * hueco / 2, 0, ancho - fila.length * hueco);
       fila.forEach(({ nombre, y }, i) => {
-        nombre.style.left = (inicio + 39 + i * 78) + 'px';
+        nombre.style.left = (inicio + (i + .5) * hueco) + 'px';
         nombre.style.top = y + 'px';
       });
     }

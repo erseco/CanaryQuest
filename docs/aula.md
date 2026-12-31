@@ -44,10 +44,12 @@ se puede seguir jugando en solitario.
 2. Una persona abre **Menú → Jugar en grupo → Crear sala privada** y lee el
    código de ocho caracteres a las otras tres. El código solo se comparte con
    el grupo. El resto lo introduce en **Jugar en grupo → Entrar**.
-3. Las plazas asignan por defecto a Airam, Dácil, Yeray y Nayra. Puedes
-   cambiar de personaje antes de entrar, durante el paseo o en **Mi viajero**.
-   La elección se guarda en tu partida. Si dos personas eligen el mismo
-   personaje, se añade el número de plaza para distinguirlas. Se puede
+3. Elige entre Airam, Yaiza, Yeray, Ithaisa, Jonay, Guacimara, Ayoze,
+   Guayarmina y Nauzet. Puedes cambiar de personaje antes de entrar,
+   en la sala o en **Mi viajero**. Los personajes en uso aparecen tachados.
+   Si tu preferido está ocupado al entrar, se te asigna otro libre para
+   esa sala. Quien elige primero conserva el personaje hasta cambiarlo,
+   salir o agotar la reserva de reconexión. Se puede
    caminar libremente, señalar el destino a los compañeros desde la sala o
    tocar **Ir al encuentro**. En Puerto de Mogán hay que llegar al faro del
    espigón. En cada paseo el punto es distinto.
@@ -117,3 +119,20 @@ y requiere que el sistema permita conexiones WebRTC entre navegadores.
 Comprueba el QR, las dos formas de entrada, las cuatro plazas, el rechazo
 de la quinta, el encuentro y el cierre. La disponibilidad de los relés
 públicos y la red del centro se comprueban aparte.
+
+
+## Prueba manual con los relés públicos
+
+En [Actions → Trystero · Relés públicos](https://github.com/erseco/CanaryQuest/actions/workflows/public-relays.yml)
+pulsa **Run workflow**, elige una rama y selecciona el destino.
+
+- **pages** prueba el sitio publicado. Usa `main` tras el despliegue. La
+  prueba comprueba que el paquete servido coincide con el de la rama.
+- **build** sirve temporalmente el juego de la rama seleccionada en el
+  ejecutor de GitHub. No publica nada.
+
+Cada ejecución abre dos sesiones independientes por motor (Chromium, Firefox
+y WebKit). Comprueba tráfico Nostr real, QR, enlace, selección exclusiva,
+señales, salida, reentrada por código y cierre. Los registros indican los
+tiempos y los reintentos. La prueba depende de servicios externos y solo
+se ejecuta a petición. No forma parte de la CI ni del despliegue.

@@ -227,7 +227,12 @@ export const AULA = {
   privacidad: 'Tu grupo verá tu personaje, sus movimientos y las señales que envíes.',
   invitar: (minutos: number) => `Comparte el código solo con tu grupo. La sala dura ${minutos} minutos y se cierra si quien la creó sale del paseo.`,
   unirme: 'Unirme a la partida', invitado: 'Te han invitado', cancelar: 'Cancelar conexión',
-  personaje: 'Elige tu personaje', jugadores: { airam: 'Airam', dacil: 'Dácil', yeray: 'Yeray', nayra: 'Nayra' },
+  personaje: 'Elige tu personaje', enUso: 'En uso', elegido: 'Ese personaje ya está en uso. Elige otro.',
+  asignado: (nombre: string) => `Tu personaje ya está en uso. En esta sala eres ${nombre}. Puedes elegir otro.`,
+  jugadores: {
+    airam: 'Airam', yaiza: 'Yaiza', yeray: 'Yeray', ithaisa: 'Ithaisa', jonay: 'Jonay',
+    guacimara: 'Guacimara', ayoze: 'Ayoze', guayarmina: 'Guayarmina', nauzet: 'Nauzet',
+  },
   sala: (n: number) => `Sala · ${n}/4`,
   tu: (nombre: string) => `Tú eres ${nombre}`,
   punto: (sitio: string) => `Reúnanse en «${sitio}» para ganar un sello en la postal.`,

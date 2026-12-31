@@ -77,7 +77,8 @@ it('comparte solo posición válida, aspecto y gestos previstos', () => {
   otro.enviar({ tipo: 'paso', paso: { ...paso, x: -350 } });
   salas.actualizar(100);
   expect(otro.ultimo()).toEqual({ tipo: 'grupo', grupo: [
-    { numero: 1, paso: leerPaso(paso, 'mogan') }, { numero: 2, paso: null },
+    { numero: 1, personaje: 'airam', paso: leerPaso({ ...paso, ropa: { ...paso.ropa, personaje: 'airam' } }, 'mogan') },
+    { numero: 2, personaje: 'yaiza', paso: null },
   ] });
   expect(JSON.stringify(otro.ultimo())).not.toMatch(/chat|nombre|billete|codigo/);
   expect(leerPaso({ ...paso, x: '5' }, 'mogan')).toBeNull();
@@ -132,14 +133,41 @@ it('reserva la creación de la sala P2P al canal local del anfitrión', () => {
   expect(remoto.close).toHaveBeenCalledOnce();
 });
 
-it('limita el personaje al catálogo y conserva su nombre cuando entra en un interior', () => {
-  const { guia, salas } = aula();
-  const enviar = (personaje: string) => guia.enviar({ tipo: 'paso', paso: { ...paso, ropa: { ...paso.ropa, personaje } } });
-  enviar('nombre libre');
+it('asigna personajes distintos desde la admisión y decide los cambios antes del siguiente paso', () => {
+  const { guia, salas, entrada, conectar } = aula();
+  const a = conectar({ ...entrada, personaje: 'guayarmina' });
+  const b = conectar({ ...entrada, personaje: 'guayarmina' });
+  expect(a.entrada.personaje).toBe('guayarmina');
+  expect(b.entrada.personaje).not.toBe(a.entrada.personaje);
+  for (const invitado of [a, b]) invitado.enviar({ tipo: 'elegir', personaje: 'jonay' });
+  expect(b.ultimo().tipo).toBe('enUso');
+  b.enviar({ tipo: 'paso', paso: { ...paso, ropa: { ...paso.ropa, personaje: 'jonay' } } });
+  guia.enviar({ tipo: 'elegir', personaje: 'nombre libre' });
   salas.actualizar(10);
-  expect(JSON.stringify(guia.ultimo())).not.toContain('nombre libre');
-  enviar('nayra');
-  guia.enviar({ tipo: 'paso', paso: null });
+  const grupo = guia.ultimo().grupo;
+  expect(grupo.map((m: { personaje: string }) => m.personaje)).toEqual(['airam', 'jonay', b.entrada.personaje]);
+  expect(grupo[2].paso.ropa.personaje).toBe(b.entrada.personaje);
+  b.enviar({ tipo: 'elegir', personaje: 'guayarmina' });
   salas.actualizar(20);
-  expect(guia.ultimo().grupo[0]).toEqual({ numero: 1, paso: null, personaje: 'nayra' });
+  expect(guia.ultimo().grupo[2].paso.ropa.personaje).toBe('guayarmina');
+});
+
+it('reserva el personaje en interiores y cortes de red y lo libera al salir o caducar', () => {
+  const { guia, salas, entrada, conectar } = aula();
+  const peticion = { ...entrada, personaje: 'nauzet' };
+  const a = conectar(peticion);
+  a.enviar({ tipo: 'paso', paso: null });
+  guia.enviar({ tipo: 'elegir', personaje: 'nauzet' });
+  expect(guia.ultimo().tipo).toBe('enUso');
+  salas.desconectar(a.canal, 20);
+  const b = conectar(peticion, 30);
+  expect(b.entrada.personaje).not.toBe('nauzet');
+  const recuperado = conectar({ ...entrada, billete: a.entrada.billete, personaje: 'ayoze' }, 50);
+  expect(recuperado.entrada.personaje).toBe('nauzet');
+  recuperado.enviar({ tipo: 'salir' });
+  const c = conectar(peticion, 60);
+  expect(c.entrada.personaje).toBe('nauzet');
+  salas.desconectar(c.canal, 70);
+  salas.actualizar(20070);
+  expect(conectar(peticion, 20071).entrada.personaje).toBe('nauzet');
 });

@@ -9,10 +9,15 @@ export const CAMISAS = {
 };
 export type Camisa = keyof typeof CAMISAS;
 export const PERSONAJES = {
-  airam: { piel: '#e6a370', pelo: '#4a2d23', camisa: 'mar' },
-  dacil: { piel: '#945134', pelo: '#271c26', camisa: 'coral' },
-  yeray: { piel: '#b9744d', pelo: '#251923', camisa: 'retama' },
-  nayra: { piel: '#ffcb9c', pelo: '#9d4324', camisa: 'violeta' },
+  airam: { piel: '#e6a370', pelo: '#4a2d23', camisa: 'mar', peinado: 'corto' },
+  yaiza: { piel: '#945134', pelo: '#271c26', camisa: 'coral', peinado: 'coletas' },
+  yeray: { piel: '#b9744d', pelo: '#251923', camisa: 'retama', peinado: 'rizos' },
+  ithaisa: { piel: '#ffcb9c', pelo: '#9d4324', camisa: 'violeta', peinado: 'melena' },
+  jonay: { piel: '#d88b60', pelo: '#231e1f', camisa: 'pino', peinado: 'corto' },
+  guacimara: { piel: '#b86d45', pelo: '#422126', camisa: 'mar', peinado: 'melena' },
+  ayoze: { piel: '#ffbf8a', pelo: '#975122', camisa: 'coral', peinado: 'rizos' },
+  guayarmina: { piel: '#f1a67b', pelo: '#663112', camisa: 'pino', peinado: 'coletas' },
+  nauzet: { piel: '#83452e', pelo: '#20191d', camisa: 'violeta', peinado: 'corto' },
 } as const;
 export type Personaje = keyof typeof PERSONAJES;
 export const VIAJEROS = Object.keys(PERSONAJES) as Personaje[];
@@ -72,6 +77,10 @@ export function recuperarViajero(p: Partida) {
   if (p.pueblo === 'teide' || p.visitas?.includes('teide') || p.disco || p.inventario.includes(SOL)
     || m?.estado === 'activa' || m?.estado === 'completada' || p.simbolos.includes('tenerife')) p.mapaTeide = 2;
   else if (p.mapaTeide !== 1 && p.mapaTeide !== 2) delete p.mapaTeide;
+  // Mantener el aspecto de las partidas guardadas con el catálogo anterior.
+  const anterior: unknown = p.atuendo?.personaje;
+  if (p.atuendo && anterior === 'dacil') p.atuendo.personaje = 'yaiza';
+  if (p.atuendo && anterior === 'nayra') p.atuendo.personaje = 'ithaisa';
   if (p.atuendo) p.atuendo = atuendo(p);
   else delete p.atuendo;
 }

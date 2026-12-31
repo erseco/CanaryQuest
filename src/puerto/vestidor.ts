@@ -13,6 +13,7 @@ import { probarChapa } from './chispa';
 import { crearGatito } from './sitios/gatito';
 import { prepararRopa } from './ropa';
 import './diorama.css';
+import type { prepararAula } from './aula/sala';
 import { selectorPersonaje } from './personajes';
 import './vestidor.css';
 
@@ -42,8 +43,9 @@ export function vestidorMapa(root: HTMLElement, partida: Partida, guardar: () =>
   }, { once: true });
 }
 
-export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () => void, plaza = 0): Diorama {
-  const estilo = atuendo(partida, plaza);
+export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () => void, aula?: ReturnType<typeof prepararAula>): Diorama {
+  const estilo = aula?.estiloActual() ?? atuendo(partida);
+  let ocupados = aula?.ocupados;
   const n = partida.visitas?.length ?? 0;
   const cumbre = partida.pueblo === 'teide';
   const panel = document.createElement('dialog');
@@ -117,7 +119,7 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
     actualizar();
   });
   function actualizar() {
-    marcar(estilo.personaje ?? 'airam');
+    marcar(estilo.personaje ?? 'airam', ocupados);
     const puesto = paraPasear(partida, estilo);
     vestir(puesto);
     panel.querySelector('strong span')!.textContent = t.colores[estilo.camisa];
@@ -244,7 +246,8 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
   };
   volver.onclick = cerrar;
   panel.querySelector<HTMLButtonElement>('.principal')!.onclick = () => {
-    partida.atuendo = estilo;
+    if (aula?.plaza) aula.elegir(estilo);
+    else partida.atuendo = estilo;
     if (chispa !== undefined) partida.chispa = chispa;
     if (bizcocho !== undefined) partida.bizcocho = bizcocho;
     if (aspecto === 'playa') delete partida.chapa;
@@ -272,6 +275,10 @@ export function abrirVestidor(root: HTMLElement, partida: Partida, guardar: () =
     panel,
     cerrar,
     actualizar(dt, renderer, w, h) {
+      if (ocupados !== aula?.ocupados) {
+        ocupados = aula?.ocupados;
+        marcar(estilo.personaje, ocupados);
+      }
       tiempo += dt;
       const r = ventanaDiorama(zona, w, h);
       const escala = Math.min(r.h / 2.24, r.w / (chispa && bizcocho ? 3.12 : chispa || bizcocho ? 2.585 : 1.8));
