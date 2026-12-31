@@ -68,26 +68,31 @@ export function prepararRopa(modelo: ReturnType<typeof persona>) {
   pieza('#ca3843', 0.105, 0.288, 0.342, 0.14, 0.315, 0.067, undefined, -0.057, 0, 0.255);
   pieza(borde, 0.134, 0.184, 0.349, 0.145, 0.035, 0.073, undefined, -0.057, 0, 0.255);
   reunir(abrigo);
-  const coletas = new T.Group(), rizos = new T.Group(), melena = new T.Group();
-  modelo.cabeza.add(coletas, rizos, melena);
-  for (const l of [-1, 1]) {
-    pieza(PERSONAJES.dacil.pelo, l * .306, .054, -.142, .335, .394, .365, bola);
-    pieza('#ffca55', l * .25, .075, -.088, .115, .29, .287, bola);
+  const peinados = new Map<string, T.Group>();
+  for (const [id, { peinado, pelo }] of Object.entries(PERSONAJES)) {
+    if (peinado === 'corto') continue;
+    const grupo = new T.Group();
+    if (peinado === 'coletas') {
+      for (const l of [-1, 1]) {
+        pieza(pelo, l * .306, .054, -.142, .335, .394, .365, bola);
+        pieza('#ffca55', l * .25, .075, -.088, .115, .29, .287, bola);
+      }
+    } else if (peinado === 'rizos') {
+      for (let i = 0; i < 10; i++) {
+        const a = i * Math.PI / 5;
+        pieza(pelo, .243 * Math.cos(a), .195, .21 * Math.sin(a), .243, .277, .235, bola);
+      }
+    } else {
+      for (const l of [-1, 1]) pieza(pelo, l * .237, -.046, -.052, .225, .641, .401, bola);
+      pieza(pelo, 0, -.078, -.211, .605, .625, .34, bola);
+    }
+    reunir(grupo);
+    modelo.cabeza.add(grupo);
+    peinados.set(id, grupo);
   }
-  reunir(coletas);
-  for (let i = 0; i < 10; i++) {
-    const a = i * Math.PI / 5;
-    pieza(PERSONAJES.yeray.pelo, .243 * Math.cos(a), .195, .21 * Math.sin(a), .243, .277, .235, bola);
-  }
-  reunir(rizos);
-  for (const l of [-1, 1]) pieza(PERSONAJES.nayra.pelo, l * .237, -.046, -.052, .225, .641, .401, bola);
-  pieza(PERSONAJES.nayra.pelo, 0, -.078, -.211, .605, .625, .34, bola);
-  reunir(melena);
   return (a: Atuendo) => {
     const id = a.personaje ?? 'airam';
-    coletas.visible = id === 'dacil';
-    rizos.visible = id === 'yeray';
-    melena.visible = id === 'nayra';
+    for (const [nombre, grupo] of peinados) grupo.visible = nombre === id;
     const tonos = { ...PERSONAJES[id], camisa: a.abrigo ? '#2c5077' : CAMISAS[a.camisa] };
     for (const { zona, colores, indices } of partes) {
       const color = tela.set(tonos[zona]);

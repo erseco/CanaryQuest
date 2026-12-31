@@ -1,7 +1,7 @@
 import { conectarCentro, type Conexion } from './canal';
 import { AULA as t } from '../../data/dialogos';
 import type { Pueblo } from '../../data/pueblos';
-import { esPersonaje } from '../../sistemas/Viajero';
+import { esPersonaje, type Personaje } from '../../sistemas/Viajero';
 import { CODIGO, esPueblo, leerPaso, PLAZAS, type Compa, type Paso } from '../../sistemas/Aula';
 
 const INTENTOS = 3;
@@ -13,7 +13,8 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
   let intento = 0;
   let billete: string | undefined, reserva = 0, reintento = 0, espera = 0;
   let anterior = '';
-  const sala = { numero: 0, codigo: '', grupo: [] as Compa[], conectando: false };
+  let preferido: Personaje | undefined;
+  const sala = { personaje: undefined as Personaje | undefined, numero: 0, codigo: '', grupo: [] as Compa[], conectando: false };
 
   function dejar(texto?: string) {
     window.clearTimeout(espera);
@@ -24,14 +25,16 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
     canal = undefined;
     billete = undefined;
     reserva = 0;
+    sala.personaje = undefined;
     sala.codigo = '';
     sala.numero = 0;
     sala.grupo = [];
     sala.conectando = false;
     cambiar(texto);
   }
-  function conectar(codigo = '') {
+  function conectar(codigo = '', personaje?: Personaje) {
     if (canal || sala.conectando) return;
+    preferido = personaje;
     // Si se pierde la confirmación, repetir la misma petición no ocupa otra plaza.
     const peticion = !centro && codigo ? crypto.randomUUID() : undefined;
     return abrir(codigo, 1, peticion);
@@ -41,7 +44,7 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
     sala.conectando = true;
     if (turno === 1) cambiar(billete ? t.volverRed : t.conectar);
     const actual = ++intento;
-    const entrada = JSON.stringify({ tipo: codigo ? 'entrar' : 'crear', pueblo, codigo, billete, peticion });
+    const entrada = JSON.stringify({ tipo: codigo ? 'entrar' : 'crear', pueblo, codigo, billete, peticion, personaje: preferido });
     const error = (texto: string) => { if (actual === intento) dejar(texto); };
     const plazo = billete ? Math.min(7500, reserva - Date.now()) : centro ? 5500 : 15000;
     espera = window.setTimeout(perdida, plazo);
@@ -52,28 +55,36 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
       switch (dato?.tipo) {
         case 'entrada': {
           if (codigo && codigo !== dato.codigo) return dejar(t.invalida);
-          if (!numeroValido(dato.numero) || typeof dato.codigo !== 'string' || !CODIGO.test(dato.codigo)
+          const personaje: unknown = dato.personaje;
+          if (!esPersonaje(personaje) || !numeroValido(dato.numero) || typeof dato.codigo !== 'string' || !CODIGO.test(dato.codigo)
             || typeof dato.billete !== 'string') return dejar(t.sinRed);
           window.clearTimeout(espera);
           const vuelta = !!billete;
           sala.codigo = dato.codigo;
           sala.numero = dato.numero;
+          sala.personaje = personaje;
           sala.conectando = false;
           billete = dato.billete;
           reserva = 0;
           anterior = '';
-          cambiar(vuelta ? t.recuperada : '');
+          const aviso = preferido && preferido !== personaje ? t.asignado(t.jugadores[personaje]) : '';
+          cambiar(vuelta ? t.recuperada : aviso);
           break;
         }
+        case 'enUso': return cambiar(t.elegido);
         case 'grupo': {
           if (!sala.numero || !Array.isArray(dato.grupo) || dato.grupo.length > PLAZAS) return dejar(t.sinRed);
           const grupo: Compa[] = [];
           for (const m of dato.grupo) {
-            if (!numeroValido(m?.numero) || grupo.some(c => c.numero === m.numero)) return dejar(t.sinRed);
-            grupo.push({ numero: m.numero, paso: leerPaso(m.paso, pueblo),
-              personaje: esPersonaje(m.personaje) ? m.personaje : undefined });
+            if (!numeroValido(m?.numero) || !esPersonaje(m.personaje)
+              || grupo.some(c => c.numero === m.numero || c.personaje === m.personaje)) return dejar(t.sinRed);
+            const paso = leerPaso(m.paso, pueblo);
+            if (paso) paso.ropa.personaje = m.personaje;
+            grupo.push({ numero: m.numero, paso, personaje: m.personaje });
           }
-          if (!grupo.some(c => c.numero === sala.numero)) return dejar(t.sinRed);
+          const yo = grupo.find(c => c.numero === sala.numero);
+          if (!yo) return dejar(t.sinRed);
+          sala.personaje = yo.personaje;
           sala.grupo = grupo;
           cambiar();
           break;
@@ -130,8 +141,11 @@ export function redAula(pueblo: Pueblo, centro: boolean, cambiar: (texto?: strin
     anterior = texto;
     canal.send(texto);
   }
+  function elegir(personaje: Personaje) {
+    if (canal && !sala.conectando) canal.send(JSON.stringify({ tipo: 'elegir', personaje }));
+  }
   function indicar() {
     if (canal && !sala.conectando) canal.send('{"tipo":"mira"}');
   }
-  return { sala, conectar, dejar, enviar, indicar };
+  return { sala, conectar, dejar, enviar, elegir, indicar };
 }

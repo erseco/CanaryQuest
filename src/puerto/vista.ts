@@ -3734,10 +3734,10 @@ export async function abrirPuerto(
           if (datosPartida && vestir) {
             const { partida, guardar } = datosPartida;
             iniciar(() => import('./vestidor'), ({ abrirVestidor }) => abrirVestidor(root, partida, () => {
-              vestir(paraPasear(partida));
+              if (!aula?.plaza) vestir(paraPasear(partida));
               sol.shadow.needsUpdate = true;
               guardar();
-            }, aula?.plaza));
+            }, aula));
           }
           break;
         case 'misi':

@@ -1,4 +1,5 @@
 import type { Pueblo } from '../data/pueblos';
+import { esPersonaje, VIAJEROS, type Personaje } from './Viajero';
 import { CODIGO, esPueblo, leerPaso, MINUTOS, PLAZAS, type Compa } from './Aula';
 
 export interface Canal {
@@ -6,6 +7,7 @@ export interface Canal {
   close(): void;
 }
 interface Miembro extends Compa {
+  personaje: Personaje;
   billete: string;
   peticion?: string;
   canal?: Canal;
@@ -54,9 +56,19 @@ export function crearSalas(local?: { anfitrion: Canal; codigo: string }) {
     if (sesion) {
       const { sala, yo } = sesion;
       if (dato?.tipo === 'salir') return salir(sala, yo);
+      // La reserva pertenece a la plaza, incluso en interiores o durante una reconexión.
+      if (dato?.tipo === 'elegir') {
+        if (!esPersonaje(dato.personaje) || sala.grupo.some(m => m !== yo && m.personaje === dato.personaje)) {
+          canal.send(JSON.stringify({ tipo: 'enUso' }));
+          return;
+        }
+        yo.personaje = dato.personaje;
+        if (yo.paso) yo.paso.ropa.personaje = yo.personaje;
+        sala.cambio = true;
+      }
       if (dato?.tipo === 'paso') {
         yo.paso = leerPaso(dato.paso, sala.pueblo);
-        if (yo.paso) yo.personaje = yo.paso.ropa.personaje;
+        if (yo.paso) yo.paso.ropa.personaje = yo.personaje;
         sala.cambio = true;
       }
       if (dato?.tipo === 'mira' && ahora >= yo.aviso) {
@@ -94,14 +106,17 @@ export function crearSalas(local?: { anfitrion: Canal; codigo: string }) {
       if (sala.grupo.length >= PLAZAS) return terminar(canal, 'llena');
       let numero = 1;
       while (sala.grupo.some(m => m.numero === numero)) numero++;
-      yo = { numero, paso: null, peticion, billete: crypto.randomUUID(), reserva: Infinity, aviso: 0 };
+      const libre = (id: Personaje) => !sala.grupo.some(m => m.personaje === id);
+      const preferido = esPersonaje(dato.personaje) ? dato.personaje : VIAJEROS[numero - 1];
+      const personaje = libre(preferido) ? preferido : VIAJEROS.find(libre)!;
+      yo = { numero, personaje, paso: null, peticion, billete: crypto.randomUUID(), reserva: Infinity, aviso: 0 };
       sala.grupo.push(yo);
     }
     pendientes.delete(canal);
     yo.canal = canal;
     yo.reserva = Infinity;
     activos.set(canal, { sala, yo });
-    canal.send(JSON.stringify({ tipo: 'entrada', codigo: sala.codigo, numero: yo.numero, billete: yo.billete }));
+    canal.send(JSON.stringify({ tipo: 'entrada', codigo: sala.codigo, numero: yo.numero, personaje: yo.personaje, billete: yo.billete }));
     sala.cambio = true;
   }
   function desconectar(canal: Canal, ahora = Date.now()) {

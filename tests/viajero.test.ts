@@ -67,7 +67,7 @@ it('el mapa del teleférico exige acertar ambos retos en orden y respeta el atue
 it('asigna personajes por plaza sin modificar la partida y conserva las elecciones válidas', () => {
   const p = SaveManager.nueva();
   const estilos = [1, 2, 3, 4].map(n => atuendo(p, n));
-  expect(estilos.map(a => a.personaje)).toEqual(['airam', 'dacil', 'yeray', 'nayra']);
+  expect(estilos.map(a => a.personaje)).toEqual(['airam', 'yaiza', 'yeray', 'ithaisa']);
   expect(new Set(estilos.map(a => a.camisa)).size).toBe(4);
   expect(p.atuendo).toBeUndefined();
   p.atuendo = estilos[3];
@@ -76,4 +76,13 @@ it('asigna personajes por plaza sin modificar la partida y conserva las eleccion
   Object.assign(p.atuendo, { personaje: 'constructor' });
   recuperarViajero(p);
   expect(p.atuendo.personaje).toBeUndefined();
+});
+
+it('conserva el atuendo de los dos retratos renombrados al recuperar la partida', () => {
+  for (const [antes, ahora] of [['dacil', 'yaiza'], ['nayra', 'ithaisa']]) {
+    const p = SaveManager.nueva();
+    Object.assign(p, { atuendo: { personaje: antes, camisa: 'pino' } });
+    recuperarViajero(p);
+    expect(p.atuendo).toMatchObject({ personaje: ahora, camisa: 'pino' });
+  }
 });
