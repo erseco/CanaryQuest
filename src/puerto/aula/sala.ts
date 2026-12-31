@@ -2,7 +2,7 @@ import type * as T from 'three';
 import { AULA as t, PUERTO } from '../../data/dialogos';
 import { PUEBLOS, type Pueblo, type Rincon } from '../../data/pueblos';
 import type { Partida } from '../../sistemas/SaveManager';
-import { CODIGO, encuentro, MINUTOS, nombreEnSala, reunidos, sellarPostal } from '../../sistemas/Aula';
+import { CODIGO, encuentro, MINUTOS, PLAZAS, nombreEnSala, reunidos, sellarPostal } from '../../sistemas/Aula';
 import { atuendo, paraPasear, PERSONAJES, type Atuendo, type Personaje } from '../../sistemas/Viajero';
 import { figurasAula } from './figuras';
 import { irA } from '../../sistemas/saltar';
@@ -127,7 +127,7 @@ export function prepararAula(root: HTMLElement, exterior: T.Group, pueblo: Puebl
     viajar.hidden = true;
     grupo.hidden = !dentro;
     crear.disabled = entrar.disabled = input.disabled = sala.conectando;
-    mando.textContent = dentro ? t.sala(sala.grupo.length) : t.titulo;
+    mando.textContent = dentro ? t.sala(sala.grupo.length, PLAZAS) : t.titulo;
     if (!dentro) {
       enlace.hidden = imagen.hidden = true;
       enlace.value = '';

@@ -160,7 +160,7 @@ const PERFIL = {
   toneMappingExposure: 1.0,
   /** Factor de resolución de las sombras: 1 mantiene los 1024/2048 actuales. */
   sombras: 1,
-  /** Resolución dinámica con histéresis: desactivada hasta validarla en navegador. */
+  /** Forzar la resolución dinámica también fuera de los grupos grandes. */
   adaptativo: false,
   /** Reflejo del agua: 0 = Reflector cada fotograma (comportamiento actual);
    * N > 0 = refrescar la textura del reflejo solo cada N fotogramas (el shader de
@@ -685,9 +685,10 @@ export async function abrirPuerto(
     faseCaminar = 0,
     inclinacionGiro = 0,
     correr = false;
-  // Resolución dinámica con histéresis (desactivada por defecto): baja o sube el
+  // Resolución dinámica con histéresis: baja o sube el
   // pixel ratio un escalón tras N fotogramas seguidos fuera del presupuesto.
-  let ratioActual = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio),
+  let ratioMaximo = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio),
+    ratioActual = ratioMaximo,
     lentas = 0,
     rapidas = 0;
   let pendiente: number | undefined;
@@ -4699,8 +4700,9 @@ export async function abrirPuerto(
     alto = root.clientHeight;
     // Con la resolución adaptativa activada se parte del ratio nativo y `frame` lo
     // ajusta; sin ella, queda fijado en el tope del perfil.
-    ratioActual = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio);
-    renderer.setPixelRatio(PERFIL.adaptativo ? ratioActual : Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio));
+    ratioActual = ratioMaximo = Math.min(window.devicePixelRatio, PERFIL.maxPixelRatio);
+    lentas = rapidas = 0;
+    renderer.setPixelRatio(ratioActual);
     renderer.setSize(ancho, alto, false);
     camara.aspect = ancho / alto;
     medirToque = enBuceo() || ((estaca || pozo || pena || reyes || roque) && !!casaActual) || ajustarDetalle() || !verCoro.hidden || !verNorte.hidden;
@@ -4732,28 +4734,23 @@ export async function abrirPuerto(
     }
     if (maqueta && trabajo === maqueta.panel) trabajo = undefined;
     maqueta = undefined;
-    if (PERFIL.adaptativo) {
-      // Presupuesto de 16.7 ms (≈60 fps): se baja el ratio tras N fotogramas
-      // lentos seguidos y solo se sube tras N holgados, para no oscilar.
-      const presupuesto = 16.7,
-        ms = dt * 1000,
-        n = 30;
-      if (ms > presupuesto) {
-        lentas++;
-        rapidas = 0;
-      } else {
-        rapidas++;
-        lentas = 0;
-      }
-      if (lentas >= n && ratioActual > 1.0) {
-        ratioActual = Math.max(1.0, ratioActual - 0.25);
+    if (PERFIL.adaptativo || (aula && aula.ocupados.length >= 4)) {
+      // Bajar tras 30 fotogramas lentos consecutivos. Exigir más
+      // margen para recuperar definición y no oscilar en torno a 30 fps.
+      lentas = dt > .034 ? lentas + 1 : 0;
+      rapidas = dt > 0 && dt < .021 ? rapidas + 1 : 0;
+      if (lentas >= 30 && ratioActual > 1) {
+        ratioActual = Math.max(1, ratioActual - .25);
         lentas = 0;
         renderer.setPixelRatio(ratioActual);
-      } else if (rapidas >= n && ratioActual < PERFIL.maxPixelRatio) {
-        ratioActual = Math.min(PERFIL.maxPixelRatio, ratioActual + 0.25);
+      } else if (rapidas >= 120 && ratioActual < ratioMaximo) {
+        ratioActual = Math.min(ratioMaximo, ratioActual + .25);
         rapidas = 0;
         renderer.setPixelRatio(ratioActual);
       }
+    } else {
+      lentas = rapidas = 0;
+      if (ratioActual !== ratioMaximo) renderer.setPixelRatio(ratioActual = ratioMaximo);
     }
     const reducir = movimientoReducido.matches;
     const antes = cercano(),

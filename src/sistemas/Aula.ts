@@ -21,7 +21,7 @@ export function nombreEnSala(grupo: Compa[], numero: number) {
   return AULA.jugadores[grupo.find(m => m.numero === numero)?.personaje ?? VIAJEROS[numero - 1]];
 }
 
-export const PLAZAS = 4;
+export const PLAZAS = VIAJEROS.length;
 export const MINUTOS = 45;
 export const CODIGO = /^[0-9A-F]{8}$/;
 

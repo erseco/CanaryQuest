@@ -155,7 +155,7 @@ Chispa o los dos.
 En la portada elige **Jugar en grupo** o abre **Menú → Jugar en grupo** durante
 un paseo. Crea una sala y comparte el código de ocho caracteres, el enlace
 o el QR. El enlace y el QR llevan al lugar del grupo. Con el código, elijan
-el mismo lugar. Hasta cuatro personas pueden caminar juntas y ganar un sello
+el mismo lugar. Hasta nueve personas pueden caminar juntas y ganar un sello
 en su postal. En Mogán el reto es reunirse en el faro del espigón.
 
 En GitHub Pages el navegador de quien crea la sala coordina el paseo por

@@ -1,6 +1,6 @@
 # Un paseo en grupo
 
-La sala reúne de dos a cuatro personas en un mismo paseo 3D. Cada una juega
+La sala reúne de dos a nueve personas en un mismo paseo 3D. Cada una juega
 desde su dispositivo y conserva sus misiones y su aspecto. Se puede jugar en el sitio estático o en la instalación del centro.
 Las salas de ambos modos son independientes.
 
@@ -42,7 +42,7 @@ se puede seguir jugando en solitario.
 1. Abran la dirección del centro y entren al mismo lugar. En **Menú → Mi
    viajero** cada participante puede elegir el color de su camisa.
 2. Una persona abre **Menú → Jugar en grupo → Crear sala privada** y lee el
-   código de ocho caracteres a las otras tres. El código solo se comparte con
+   código de ocho caracteres al resto del grupo. El código solo se comparte con
    el grupo. El resto lo introduce en **Jugar en grupo → Entrar**.
 3. Elige entre Airam, Yaiza, Yeray, Ithaisa, Jonay, Guacimara, Ayoze,
    Guayarmina y Nauzet. Puedes cambiar de personaje antes de entrar,
@@ -88,7 +88,7 @@ datos. Los costes dependen del servidor y el tráfico que contrate el centro.
    para dirigir la raíz completa a `127.0.0.1:4174` y admitir la actualización
    a WebSocket en `/sala`, conservando la cabecera `Origin`. Se puede elegir
    otro puerto con `PUERTO_AULA`. Una sola instancia debe atender al grupo.
-4. Prueba la entrada, los movimientos, el límite de cuatro, la reconexión y
+4. Prueba la entrada, los movimientos, el límite de nueve, la reconexión y
    el cierre con dispositivos del centro antes de la sesión. Si el alumnado
    entra desde casa, comprueba también la conectividad desde otra red.
    Los navegadores guardan la partida por origen. Una partida de GitHub Pages
@@ -116,8 +116,8 @@ y ejecuta `node scripts/probar-grupo.mjs chromium`. También se admiten
 `firefox` y `webkit`. La prueba utiliza el panel con las figuras del juego
 sin dibujar el paisaje. Intercepta la señalización Nostr con un relé local
 y requiere que el sistema permita conexiones WebRTC entre navegadores.
-Comprueba el QR, las dos formas de entrada, las cuatro plazas, el rechazo
-de la quinta, el encuentro y el cierre. La disponibilidad de los relés
+Comprueba el QR, las dos formas de entrada, las nueve plazas, el rechazo
+de la décima, el encuentro y el cierre. La disponibilidad de los relés
 públicos y la red del centro se comprueban aparte.
 
 
