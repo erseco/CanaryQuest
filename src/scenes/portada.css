@@ -104,14 +104,14 @@
   line-height: 1.24;
   text-wrap: balance;
 }
-.portada .portada-lugares {
+.portada :is(.portada-lugares, .portada-grupo) {
   margin-top: .75rem;
   padding: 0 1rem;
   color: var(--arena);
   text-shadow: 0 2px 4px #071e2b;
   font-weight: 750;
 }
-.portada .portada-lugares:hover { color: var(--sol); background: #09263485; }
+.portada :is(.portada-lugares, .portada-grupo):hover { color: var(--sol); background: #09263485; }
 .portada footer {
   display: flex;
   align-items: flex-end;
@@ -208,7 +208,7 @@
   .portada .rosa { width: 28px; }
   .portada nav { gap: .56rem; }
   .portada nav button { padding: .42rem .77rem; }
-  .portada .portada-lugares { margin-top: .18rem; }
+  .portada :is(.portada-lugares, .portada-grupo) { margin-top: .18rem; }
   .portada-juego { max-width: 43vw; }
   .portada .portada-sonido { top: max(10px,env(safe-area-inset-top)); width: 44px; height: 44px; }
 }
@@ -240,7 +240,7 @@
   .portada-lema { max-width: 100%; font-size: clamp(.92rem,3.74vw,1.37rem); }
   .portada-juego { grid-row: 3; width: min(90vw, 348px); margin-bottom: .7rem; }
   .portada nav button { padding-block: .5em; }
-  .portada .portada-lugares { margin-top: .39rem; }
+  .portada :is(.portada-lugares, .portada-grupo) { margin-top: .39rem; }
   .portada footer { grid-row: 4; width: 100%; justify-content: center; }
   .portada-lugar { width: min(100%, 418px); }
   .portada-controles { display: none; }
@@ -259,7 +259,7 @@
   .portada nav { gap: .5rem; }
   .portada nav button { padding-block: .39rem; }
   .portada nav small { font-size: .738rem; }
-  .portada .portada-lugares { margin-top: .21rem; }
+  .portada :is(.portada-lugares, .portada-grupo) { margin-top: .21rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .portada, .portada button, .portada nav button { transition: none; }

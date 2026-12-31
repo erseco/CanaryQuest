@@ -38,6 +38,7 @@ const errores = [];
 async function abrir(url) {
   const pagina = await navegador.newPage({ viewport: { width: 390, height: 720 } });
   pagina.on('pageerror', error => errores.push(error.message));
+  pagina.on('console', msg => { if (msg.type() === 'error') console.error(msg.text()); });
   await pagina.routeWebSocket(/^wss:/, senalizacion);
   await pagina.goto(url);
   await pagina.locator('#clave-aula').waitFor();
@@ -49,6 +50,7 @@ try {
   const base = servidor.resolvedUrls.local[0] + 'tests/grupo/';
   const guia = await abrir(base);
   await guia.getByText('Crear sala privada').click();
+  await guia.locator('.codigo-aula b').waitFor();
   const codigo = await guia.locator('.codigo-aula b').innerText();
   const enlace = await guia.locator('.enlace-aula').inputValue();
   assert.equal(enlace, base + '#join=' + codigo.replace(' ', '') + '&pueblo=mogan');
@@ -56,6 +58,7 @@ try {
   const imagen = guia.locator('.qr-aula');
   await imagen.waitFor();
   await imagen.evaluate(el => el.decode());
+  await imagen.scrollIntoViewIfNeeded();
   const png = PNG.sync.read(await imagen.screenshot());
   assert.equal(jsQR(new Uint8ClampedArray(png.data), png.width, png.height)?.data, enlace);
   await guia.getByText('Ocultar QR').click();
@@ -66,6 +69,7 @@ try {
   await invitado.locator('.unirse-aula button').click();
   const equipo = guia.locator('.equipo-aula');
   await equipo.filter({ hasText: 'Luna' }).waitFor();
+  await invitado.locator('.equipo-aula').filter({ hasText: 'Luna' }).waitFor();
   await invitado.getByText('Señalar el lugar').click();
   await guia.locator('.sala-aula [role=status]').filter({ hasText: 'Luna señala' }).waitFor();
   await invitado.getByText('Salir de la sala').click();
@@ -76,6 +80,7 @@ try {
   await invitado.locator('#clave-aula').fill(codigo.toLowerCase());
   await invitado.locator('.unirse-aula button').click();
   await equipo.filter({ hasText: 'Luna' }).waitFor();
+  await invitado.locator('.equipo-aula').filter({ hasText: 'Luna' }).waitFor();
   for (const pagina of [guia, invitado]) await pagina.getByText('Ir al encuentro').click();
   for (const pagina of [guia, invitado]) {
     await pagina.locator('body[data-sello="mogan"]').waitFor();

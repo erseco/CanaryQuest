@@ -79,7 +79,7 @@ export class TitleScene extends Phaser.Scene {
     const invitacion = leerInvitacion(location.hash);
     if (invitacion) history.replaceState(history.state, '', location.pathname + location.search);
     const grupo = document.createElement('button');
-    grupo.className = 'portada-lugares';
+    grupo.className = 'portada-grupo';
     grupo.textContent = invitacion ? AULA.invitacion(PUEBLOS[invitacion.pueblo].nombre) : AULA.titulo;
     grupo.onclick = () => {
       if (this.eligiendo) return;
